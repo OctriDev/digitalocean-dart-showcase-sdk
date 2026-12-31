@@ -11,18 +11,28 @@ class FloatingIpResponse implements SdkJsonModel {
 
   const FloatingIpResponse({this.floatingIp});
 
-  FloatingIpResponse Function({FloatingIp? floatingIp}) get copyWith => _copyWith;
+  FloatingIpResponse Function({FloatingIp? floatingIp}) get copyWith =>
+      _copyWith;
 
-  FloatingIpResponse _copyWith({Object? floatingIp = sdkOmittedValue}) => FloatingIpResponse(
-    floatingIp: identical(floatingIp, sdkOmittedValue) ? this.floatingIp : floatingIp as FloatingIp?,
-  );
+  FloatingIpResponse _copyWith({Object? floatingIp = sdkOmittedValue}) =>
+      FloatingIpResponse(
+        floatingIp: identical(floatingIp, sdkOmittedValue)
+            ? this.floatingIp
+            : floatingIp as FloatingIp?,
+      );
 
-  factory FloatingIpResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIpResponse(
-    floatingIp: json['floating_ip'] != null ? FloatingIp.fromJson(json['floating_ip'] as Map<String, dynamic>) : null,
-  ), json);
+  factory FloatingIpResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FloatingIpResponse(
+            floatingIp: json['floating_ip'] != null
+                ? FloatingIp.fromJson(
+                    json['floating_ip'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (floatingIp case final value?) 'floating_ip': value.toJson(),
-  };
+        if (floatingIp case final value?) 'floating_ip': value.toJson(),
+      };
 }

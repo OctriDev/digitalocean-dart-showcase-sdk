@@ -7,8 +7,10 @@ part of 'byoip_prefixes.dart';
 /// Typed representation of the `ByoipPrefixListResources` API schema.
 class ByoipPrefixListResources implements SdkJsonModel {
   final List<ByoipPrefixResource>? ips;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
@@ -24,43 +26,67 @@ class ByoipPrefixListResources implements SdkJsonModel {
     Object? ips = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ByoipPrefixListResources(
-    ips: identical(ips, sdkOmittedValue) ? this.ips : ips as List<ByoipPrefixResource>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      ByoipPrefixListResources(
+        ips: identical(ips, sdkOmittedValue)
+            ? this.ips
+            : ips as List<ByoipPrefixResource>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory ByoipPrefixListResources.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ByoipPrefixListResources(
-    ips: (json['ips'] as List?)?.map((e) => ByoipPrefixResource.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory ByoipPrefixListResources.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ByoipPrefixListResources(
+            ips: (json['ips'] as List?)
+                ?.map((e) =>
+                    ByoipPrefixResource.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ips case final value?) 'ips': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (ips case final value?)
+          'ips': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `ByoipPrefixResource` API schema.
 class ByoipPrefixResource implements SdkJsonModel {
   /// Unique identifier for the allocation
   final int? id;
+
   /// The BYOIP prefix UUID
   final String? byoip;
+
   /// Region where the allocation is made
   final String? region;
+
   /// The resource associated with the allocation
   final String? resource;
+
   /// Time when the allocation was assigned
   final String? assignedAt;
 
-  const ByoipPrefixResource({this.id, this.byoip, this.region, this.resource, this.assignedAt});
+  const ByoipPrefixResource(
+      {this.id, this.byoip, this.region, this.resource, this.assignedAt});
 
   ByoipPrefixResource Function({
     int? id,
@@ -76,28 +102,39 @@ class ByoipPrefixResource implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? resource = sdkOmittedValue,
     Object? assignedAt = sdkOmittedValue,
-  }) => ByoipPrefixResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    byoip: identical(byoip, sdkOmittedValue) ? this.byoip : byoip as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as String?,
-    assignedAt: identical(assignedAt, sdkOmittedValue) ? this.assignedAt : assignedAt as String?,
-  );
+  }) =>
+      ByoipPrefixResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        byoip:
+            identical(byoip, sdkOmittedValue) ? this.byoip : byoip as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as String?,
+        assignedAt: identical(assignedAt, sdkOmittedValue)
+            ? this.assignedAt
+            : assignedAt as String?,
+      );
 
-  factory ByoipPrefixResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ByoipPrefixResource(
-    id: (json['id'] as num?)?.toInt(),
-    byoip: json['byoip'] as String?,
-    region: json['region'] as String?,
-    resource: json['resource'] as String?,
-    assignedAt: json['assigned_at'] as String?,
-  ), json);
+  factory ByoipPrefixResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ByoipPrefixResource(
+            id: (json['id'] as num?)?.toInt(),
+            byoip: json['byoip'] as String?,
+            region: json['region'] as String?,
+            resource: json['resource'] as String?,
+            assignedAt: json['assigned_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (byoip case final value?) 'byoip': value,
-    if (region case final value?) 'region': value,
-    if (resource case final value?) 'resource': value,
-    if (assignedAt case final value?) 'assigned_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (byoip case final value?) 'byoip': value,
+        if (region case final value?) 'region': value,
+        if (resource case final value?) 'resource': value,
+        if (assignedAt case final value?) 'assigned_at': value,
+      };
 }

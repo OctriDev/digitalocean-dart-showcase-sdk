@@ -7,12 +7,15 @@ part of 'partner_network_connect.dart';
 /// Typed representation of the `AllPartnerAttachmentRemoteRoutes` API schema.
 class AllPartnerAttachmentRemoteRoutes implements SdkJsonModel {
   final List<PartnerAttachmentRemoteRoute>? remoteRoutes;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
-  const AllPartnerAttachmentRemoteRoutes({this.remoteRoutes, this.links, required this.meta});
+  const AllPartnerAttachmentRemoteRoutes(
+      {this.remoteRoutes, this.links, required this.meta});
 
   AllPartnerAttachmentRemoteRoutes Function({
     List<PartnerAttachmentRemoteRoute>? remoteRoutes,
@@ -24,33 +27,50 @@ class AllPartnerAttachmentRemoteRoutes implements SdkJsonModel {
     Object? remoteRoutes = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllPartnerAttachmentRemoteRoutes(
-    remoteRoutes: identical(
-      remoteRoutes,
-      sdkOmittedValue,
-    ) ? this.remoteRoutes : remoteRoutes as List<PartnerAttachmentRemoteRoute>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllPartnerAttachmentRemoteRoutes(
+        remoteRoutes: identical(
+          remoteRoutes,
+          sdkOmittedValue,
+        )
+            ? this.remoteRoutes
+            : remoteRoutes as List<PartnerAttachmentRemoteRoute>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllPartnerAttachmentRemoteRoutes.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AllPartnerAttachmentRemoteRoutes(
-    remoteRoutes: (json['remote_routes'] as List?)?.map(
-      (e) => PartnerAttachmentRemoteRoute.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllPartnerAttachmentRemoteRoutes.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllPartnerAttachmentRemoteRoutes(
+            remoteRoutes: (json['remote_routes'] as List?)
+                ?.map((e) => PartnerAttachmentRemoteRoute.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (remoteRoutes case final value?) 'remote_routes': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (remoteRoutes case final value?)
+          'remote_routes': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `PartnerAttachmentRemoteRoute` API schema.
@@ -60,19 +80,23 @@ class PartnerAttachmentRemoteRoute implements SdkJsonModel {
 
   const PartnerAttachmentRemoteRoute({this.cidr});
 
-  PartnerAttachmentRemoteRoute Function({String? cidr}) get copyWith => _copyWith;
+  PartnerAttachmentRemoteRoute Function({String? cidr}) get copyWith =>
+      _copyWith;
 
-  PartnerAttachmentRemoteRoute _copyWith({Object? cidr = sdkOmittedValue}) => PartnerAttachmentRemoteRoute(
-    cidr: identical(cidr, sdkOmittedValue) ? this.cidr : cidr as String?,
-  );
+  PartnerAttachmentRemoteRoute _copyWith({Object? cidr = sdkOmittedValue}) =>
+      PartnerAttachmentRemoteRoute(
+        cidr: identical(cidr, sdkOmittedValue) ? this.cidr : cidr as String?,
+      );
 
   factory PartnerAttachmentRemoteRoute.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PartnerAttachmentRemoteRoute(
-    cidr: json['cidr'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          PartnerAttachmentRemoteRoute(
+            cidr: json['cidr'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cidr case final value?) 'cidr': value,
-  };
+        if (cidr case final value?) 'cidr': value,
+      };
 }

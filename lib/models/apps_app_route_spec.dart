@@ -9,6 +9,7 @@ class AppRouteSpec implements SdkJsonModel {
   /// (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across
   /// all components within an app.
   final String? path;
+
   /// An optional flag to preserve the path that is forwarded to the backend service. By default, the HTTP request path
   /// will be trimmed from the left when forwarded to the component. For example, a component with `path=/api` will have
   /// requests to `/api/list` trimmed to `/list`. If this value is `true`, the path will remain `/api/list`.
@@ -16,27 +17,33 @@ class AppRouteSpec implements SdkJsonModel {
 
   const AppRouteSpec({this.path, this.preservePathPrefix});
 
-  AppRouteSpec Function({String? path, bool? preservePathPrefix}) get copyWith => _copyWith;
+  AppRouteSpec Function({String? path, bool? preservePathPrefix})
+      get copyWith => _copyWith;
 
   AppRouteSpec _copyWith({
     Object? path = sdkOmittedValue,
     Object? preservePathPrefix = sdkOmittedValue,
-  }) => AppRouteSpec(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    preservePathPrefix: identical(
-      preservePathPrefix,
-      sdkOmittedValue,
-    ) ? this.preservePathPrefix : preservePathPrefix as bool?,
-  );
+  }) =>
+      AppRouteSpec(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        preservePathPrefix: identical(
+          preservePathPrefix,
+          sdkOmittedValue,
+        )
+            ? this.preservePathPrefix
+            : preservePathPrefix as bool?,
+      );
 
-  factory AppRouteSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppRouteSpec(
-    path: json['path'] as String?,
-    preservePathPrefix: json['preserve_path_prefix'] as bool?,
-  ), json);
+  factory AppRouteSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppRouteSpec(
+        path: json['path'] as String?,
+        preservePathPrefix: json['preserve_path_prefix'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (path case final value?) 'path': value,
-    if (preservePathPrefix case final value?) 'preserve_path_prefix': value,
-  };
+        if (path case final value?) 'path': value,
+        if (preservePathPrefix case final value?) 'preserve_path_prefix': value,
+      };
 }

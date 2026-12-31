@@ -11,8 +11,10 @@ class TriggerOutputWrite implements SdkJsonModel {
   /// to a configured address. slack = the collected run output is posted to a Slack incoming webhook URL (channel fixed
   /// by the webhook at install time).
   final TriggerOutputMode mode;
+
   /// Destination address; required iff mode=email.
   final String? email;
+
   /// Slack destination on create/update. webhook_url is required when mode=slack; must be
   /// https://hooks.slack.com/services/...; stored encrypted and never returned.
   final SlackOutputWrite? slack;
@@ -29,25 +31,39 @@ class TriggerOutputWrite implements SdkJsonModel {
     Object? mode = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? slack = sdkOmittedValue,
-  }) => TriggerOutputWrite(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as TriggerOutputMode,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    slack: identical(slack, sdkOmittedValue) ? this.slack : slack as SlackOutputWrite?,
-  );
+  }) =>
+      TriggerOutputWrite(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as TriggerOutputMode,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        slack: identical(slack, sdkOmittedValue)
+            ? this.slack
+            : slack as SlackOutputWrite?,
+      );
 
-  factory TriggerOutputWrite.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TriggerOutputWrite(
-    mode: sdkRequired<TriggerOutputMode>(
-      json['mode'] != null ? TriggerOutputMode.fromJson(json['mode'] as String) : null,
-      'mode',
-    ),
-    email: json['email'] as String?,
-    slack: json['slack'] != null ? SlackOutputWrite.fromJson(json['slack'] as Map<String, dynamic>) : null,
-  ), json);
+  factory TriggerOutputWrite.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TriggerOutputWrite(
+            mode: sdkRequired<TriggerOutputMode>(
+              json['mode'] != null
+                  ? TriggerOutputMode.fromJson(json['mode'] as String)
+                  : null,
+              'mode',
+            ),
+            email: json['email'] as String?,
+            slack: json['slack'] != null
+                ? SlackOutputWrite.fromJson(
+                    json['slack'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'mode': mode.toJson(),
-    if (email case final value?) 'email': value,
-    if (slack case final value?) 'slack': value.toJson(),
-  };
+        'mode': mode.toJson(),
+        if (email case final value?) 'email': value,
+        if (slack case final value?) 'slack': value.toJson(),
+      };
 }

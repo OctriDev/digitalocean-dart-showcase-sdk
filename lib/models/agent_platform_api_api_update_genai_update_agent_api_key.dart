@@ -8,12 +8,15 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateAgentAPIKeyInputPublic implements SdkJsonModel {
   /// Agent id
   final String? agentUuid;
+
   /// API key ID
   final String? apiKeyUuid;
+
   /// Name
   final String? name;
 
-  const ApiUpdateAgentAPIKeyInputPublic({this.agentUuid, this.apiKeyUuid, this.name});
+  const ApiUpdateAgentAPIKeyInputPublic(
+      {this.agentUuid, this.apiKeyUuid, this.name});
 
   ApiUpdateAgentAPIKeyInputPublic Function({
     String? agentUuid,
@@ -25,25 +28,32 @@ class ApiUpdateAgentAPIKeyInputPublic implements SdkJsonModel {
     Object? agentUuid = sdkOmittedValue,
     Object? apiKeyUuid = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiUpdateAgentAPIKeyInputPublic(
-    agentUuid: identical(agentUuid, sdkOmittedValue) ? this.agentUuid : agentUuid as String?,
-    apiKeyUuid: identical(apiKeyUuid, sdkOmittedValue) ? this.apiKeyUuid : apiKeyUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiUpdateAgentAPIKeyInputPublic(
+        agentUuid: identical(agentUuid, sdkOmittedValue)
+            ? this.agentUuid
+            : agentUuid as String?,
+        apiKeyUuid: identical(apiKeyUuid, sdkOmittedValue)
+            ? this.apiKeyUuid
+            : apiKeyUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory ApiUpdateAgentAPIKeyInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateAgentAPIKeyInputPublic(
-    agentUuid: json['agent_uuid'] as String?,
-    apiKeyUuid: json['api_key_uuid'] as String?,
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateAgentAPIKeyInputPublic(
+            agentUuid: json['agent_uuid'] as String?,
+            apiKeyUuid: json['api_key_uuid'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuid case final value?) 'agent_uuid': value,
-    if (apiKeyUuid case final value?) 'api_key_uuid': value,
-    if (name case final value?) 'name': value,
-  };
+        if (agentUuid case final value?) 'agent_uuid': value,
+        if (apiKeyUuid case final value?) 'api_key_uuid': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Typed representation of the `ApiUpdateAgentAPIKeyOutput` API schema.
@@ -53,20 +63,29 @@ class ApiUpdateAgentAPIKeyOutput implements SdkJsonModel {
 
   const ApiUpdateAgentAPIKeyOutput({this.apiKeyInfo});
 
-  ApiUpdateAgentAPIKeyOutput Function({ApiAgentAPIKeyInfo? apiKeyInfo}) get copyWith => _copyWith;
+  ApiUpdateAgentAPIKeyOutput Function({ApiAgentAPIKeyInfo? apiKeyInfo})
+      get copyWith => _copyWith;
 
-  ApiUpdateAgentAPIKeyOutput _copyWith({Object? apiKeyInfo = sdkOmittedValue}) => ApiUpdateAgentAPIKeyOutput(
-    apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue) ? this.apiKeyInfo : apiKeyInfo as ApiAgentAPIKeyInfo?,
-  );
+  ApiUpdateAgentAPIKeyOutput _copyWith(
+          {Object? apiKeyInfo = sdkOmittedValue}) =>
+      ApiUpdateAgentAPIKeyOutput(
+        apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue)
+            ? this.apiKeyInfo
+            : apiKeyInfo as ApiAgentAPIKeyInfo?,
+      );
 
-  factory ApiUpdateAgentAPIKeyOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiUpdateAgentAPIKeyOutput(
-    apiKeyInfo: json['api_key_info'] != null ? ApiAgentAPIKeyInfo.fromJson(
-      json['api_key_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiUpdateAgentAPIKeyOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateAgentAPIKeyOutput(
+            apiKeyInfo: json['api_key_info'] != null
+                ? ApiAgentAPIKeyInfo.fromJson(
+                    json['api_key_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
-  };
+        if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
+      };
 }

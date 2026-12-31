@@ -8,15 +8,20 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateModelRouterInputPublic implements SdkJsonModel {
   /// Model router description
   final String? description;
+
   /// Optional array value serialized in the `fallback_models` wire field.
   final List<Map<String, dynamic>>? fallbackModels;
+
   /// Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens
   final String? name;
+
   /// Router policies
   final List<ApiModelRouterTaskPolicy>? policies;
+
   /// DEPRECATED: this field does not affect deployment and model routers are always
   /// deployed to all regions. Must be omitted or set to ["all"].
   final List<String>? regions;
+
   /// Model router id
   final String? uuid;
 
@@ -45,39 +50,55 @@ class ApiUpdateModelRouterInputPublic implements SdkJsonModel {
     Object? policies = sdkOmittedValue,
     Object? regions = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiUpdateModelRouterInputPublic(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    fallbackModels: identical(
-      fallbackModels,
-      sdkOmittedValue,
-    ) ? this.fallbackModels : fallbackModels as List<Map<String, dynamic>>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    policies: identical(policies, sdkOmittedValue) ? this.policies : policies as List<ApiModelRouterTaskPolicy>?,
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiUpdateModelRouterInputPublic(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        fallbackModels: identical(
+          fallbackModels,
+          sdkOmittedValue,
+        )
+            ? this.fallbackModels
+            : fallbackModels as List<Map<String, dynamic>>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        policies: identical(policies, sdkOmittedValue)
+            ? this.policies
+            : policies as List<ApiModelRouterTaskPolicy>?,
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
   factory ApiUpdateModelRouterInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateModelRouterInputPublic(
-    description: json['description'] as String?,
-    fallbackModels: (json['fallback_models'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    name: json['name'] as String?,
-    policies: (json['policies'] as List?)?.map(
-      (e) => ApiModelRouterTaskPolicy.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    uuid: json['uuid'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateModelRouterInputPublic(
+            description: json['description'] as String?,
+            fallbackModels: (json['fallback_models'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+            name: json['name'] as String?,
+            policies: (json['policies'] as List?)
+                ?.map((e) => ApiModelRouterTaskPolicy.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (fallbackModels case final value?) 'fallback_models': value,
-    if (name case final value?) 'name': value,
-    if (policies case final value?) 'policies': value.map((item) => item.toJson()).toList(),
-    if (regions case final value?) 'regions': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (description case final value?) 'description': value,
+        if (fallbackModels case final value?) 'fallback_models': value,
+        if (name case final value?) 'name': value,
+        if (policies case final value?)
+          'policies': value.map((item) => item.toJson()).toList(),
+        if (regions case final value?) 'regions': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// Information about an updated model router
@@ -87,20 +108,29 @@ class ApiUpdateModelRouterOutput implements SdkJsonModel {
 
   const ApiUpdateModelRouterOutput({this.modelRouter});
 
-  ApiUpdateModelRouterOutput Function({ApiModelRouter? modelRouter}) get copyWith => _copyWith;
+  ApiUpdateModelRouterOutput Function({ApiModelRouter? modelRouter})
+      get copyWith => _copyWith;
 
-  ApiUpdateModelRouterOutput _copyWith({Object? modelRouter = sdkOmittedValue}) => ApiUpdateModelRouterOutput(
-    modelRouter: identical(modelRouter, sdkOmittedValue) ? this.modelRouter : modelRouter as ApiModelRouter?,
-  );
+  ApiUpdateModelRouterOutput _copyWith(
+          {Object? modelRouter = sdkOmittedValue}) =>
+      ApiUpdateModelRouterOutput(
+        modelRouter: identical(modelRouter, sdkOmittedValue)
+            ? this.modelRouter
+            : modelRouter as ApiModelRouter?,
+      );
 
-  factory ApiUpdateModelRouterOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiUpdateModelRouterOutput(
-    modelRouter: json['model_router'] != null ? ApiModelRouter.fromJson(
-      json['model_router'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiUpdateModelRouterOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateModelRouterOutput(
+            modelRouter: json['model_router'] != null
+                ? ApiModelRouter.fromJson(
+                    json['model_router'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (modelRouter case final value?) 'model_router': value.toJson(),
-  };
+        if (modelRouter case final value?) 'model_router': value.toJson(),
+      };
 }

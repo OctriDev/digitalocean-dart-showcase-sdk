@@ -8,10 +8,13 @@ part of 'shared.dart';
 class CompletionUsageCacheCreation implements SdkJsonModel {
   /// Number of prompt tokens written to 5m cache.
   final int ephemeral5mInputTokens;
+
   /// Number of prompt tokens written to 1h cache.
   final int ephemeral1hInputTokens;
 
-  const CompletionUsageCacheCreation({required this.ephemeral5mInputTokens, required this.ephemeral1hInputTokens});
+  const CompletionUsageCacheCreation(
+      {required this.ephemeral5mInputTokens,
+      required this.ephemeral1hInputTokens});
 
   CompletionUsageCacheCreation Function({
     int ephemeral5mInputTokens,
@@ -21,48 +24,60 @@ class CompletionUsageCacheCreation implements SdkJsonModel {
   CompletionUsageCacheCreation _copyWith({
     Object? ephemeral5mInputTokens = sdkOmittedValue,
     Object? ephemeral1hInputTokens = sdkOmittedValue,
-  }) => CompletionUsageCacheCreation(
-    ephemeral5mInputTokens: identical(
-      ephemeral5mInputTokens,
-      sdkOmittedValue,
-    ) ? this.ephemeral5mInputTokens : ephemeral5mInputTokens as int,
-    ephemeral1hInputTokens: identical(
-      ephemeral1hInputTokens,
-      sdkOmittedValue,
-    ) ? this.ephemeral1hInputTokens : ephemeral1hInputTokens as int,
-  );
+  }) =>
+      CompletionUsageCacheCreation(
+        ephemeral5mInputTokens: identical(
+          ephemeral5mInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.ephemeral5mInputTokens
+            : ephemeral5mInputTokens as int,
+        ephemeral1hInputTokens: identical(
+          ephemeral1hInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.ephemeral1hInputTokens
+            : ephemeral1hInputTokens as int,
+      );
 
   factory CompletionUsageCacheCreation.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CompletionUsageCacheCreation(
-    ephemeral5mInputTokens: sdkRequired<int>(
-      (json['ephemeral_5m_input_tokens'] as num?)?.toInt(),
-      'ephemeral_5m_input_tokens',
-    ),
-    ephemeral1hInputTokens: sdkRequired<int>(
-      (json['ephemeral_1h_input_tokens'] as num?)?.toInt(),
-      'ephemeral_1h_input_tokens',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          CompletionUsageCacheCreation(
+            ephemeral5mInputTokens: sdkRequired<int>(
+              (json['ephemeral_5m_input_tokens'] as num?)?.toInt(),
+              'ephemeral_5m_input_tokens',
+            ),
+            ephemeral1hInputTokens: sdkRequired<int>(
+              (json['ephemeral_1h_input_tokens'] as num?)?.toInt(),
+              'ephemeral_1h_input_tokens',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ephemeral_5m_input_tokens': ephemeral5mInputTokens,
-    'ephemeral_1h_input_tokens': ephemeral1hInputTokens,
-  };
+        'ephemeral_5m_input_tokens': ephemeral5mInputTokens,
+        'ephemeral_1h_input_tokens': ephemeral1hInputTokens,
+      };
 }
 
 /// Usage statistics for the completion request.
 class CompletionUsage implements SdkJsonModel {
   /// Number of tokens in the generated completion.
   final int completionTokens;
+
   /// Number of tokens in the prompt.
   final int promptTokens;
+
   /// Number of prompt tokens written to cache.
   final int cacheCreatedInputTokens;
+
   /// Breakdown of prompt tokens written to cache.
   final CompletionUsageCacheCreation cacheCreation;
+
   /// Number of prompt tokens read from cache.
   final int cacheReadInputTokens;
+
   /// Total number of tokens used in the request (prompt + completion).
   final int totalTokens;
 
@@ -91,51 +106,70 @@ class CompletionUsage implements SdkJsonModel {
     Object? cacheCreation = sdkOmittedValue,
     Object? cacheReadInputTokens = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
-  }) => CompletionUsage(
-    completionTokens: identical(completionTokens, sdkOmittedValue) ? this.completionTokens : completionTokens as int,
-    promptTokens: identical(promptTokens, sdkOmittedValue) ? this.promptTokens : promptTokens as int,
-    cacheCreatedInputTokens: identical(
-      cacheCreatedInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreatedInputTokens : cacheCreatedInputTokens as int,
-    cacheCreation: identical(
-      cacheCreation,
-      sdkOmittedValue,
-    ) ? this.cacheCreation : cacheCreation as CompletionUsageCacheCreation,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int,
-  );
+  }) =>
+      CompletionUsage(
+        completionTokens: identical(completionTokens, sdkOmittedValue)
+            ? this.completionTokens
+            : completionTokens as int,
+        promptTokens: identical(promptTokens, sdkOmittedValue)
+            ? this.promptTokens
+            : promptTokens as int,
+        cacheCreatedInputTokens: identical(
+          cacheCreatedInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreatedInputTokens
+            : cacheCreatedInputTokens as int,
+        cacheCreation: identical(
+          cacheCreation,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreation
+            : cacheCreation as CompletionUsageCacheCreation,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int,
+      );
 
-  factory CompletionUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CompletionUsage(
-    completionTokens: sdkRequired<int>((json['completion_tokens'] as num?)?.toInt(), 'completion_tokens'),
-    promptTokens: sdkRequired<int>((json['prompt_tokens'] as num?)?.toInt(), 'prompt_tokens'),
-    cacheCreatedInputTokens: sdkRequired<int>(
-      (json['cache_created_input_tokens'] as num?)?.toInt(),
-      'cache_created_input_tokens',
-    ),
-    cacheCreation: sdkRequired<CompletionUsageCacheCreation>(
-      json['cache_creation'] != null ? CompletionUsageCacheCreation.fromJson(
-        json['cache_creation'] as Map<String, dynamic>
-      ) : null,
-      'cache_creation',
-    ),
-    cacheReadInputTokens: sdkRequired<int>(
-      (json['cache_read_input_tokens'] as num?)?.toInt(),
-      'cache_read_input_tokens',
-    ),
-    totalTokens: sdkRequired<int>((json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
-  ), json);
+  factory CompletionUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CompletionUsage(
+        completionTokens: sdkRequired<int>(
+            (json['completion_tokens'] as num?)?.toInt(), 'completion_tokens'),
+        promptTokens: sdkRequired<int>(
+            (json['prompt_tokens'] as num?)?.toInt(), 'prompt_tokens'),
+        cacheCreatedInputTokens: sdkRequired<int>(
+          (json['cache_created_input_tokens'] as num?)?.toInt(),
+          'cache_created_input_tokens',
+        ),
+        cacheCreation: sdkRequired<CompletionUsageCacheCreation>(
+          json['cache_creation'] != null
+              ? CompletionUsageCacheCreation.fromJson(
+                  json['cache_creation'] as Map<String, dynamic>)
+              : null,
+          'cache_creation',
+        ),
+        cacheReadInputTokens: sdkRequired<int>(
+          (json['cache_read_input_tokens'] as num?)?.toInt(),
+          'cache_read_input_tokens',
+        ),
+        totalTokens: sdkRequired<int>(
+            (json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'completion_tokens': completionTokens,
-    'prompt_tokens': promptTokens,
-    'cache_created_input_tokens': cacheCreatedInputTokens,
-    'cache_creation': cacheCreation.toJson(),
-    'cache_read_input_tokens': cacheReadInputTokens,
-    'total_tokens': totalTokens,
-  };
+        'completion_tokens': completionTokens,
+        'prompt_tokens': promptTokens,
+        'cache_created_input_tokens': cacheCreatedInputTokens,
+        'cache_creation': cacheCreation.toJson(),
+        'cache_read_input_tokens': cacheReadInputTokens,
+        'total_tokens': totalTokens,
+      };
 }

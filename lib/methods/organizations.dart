@@ -22,7 +22,8 @@ Future<CreateTeamResponse> organizationsCreateTeam(ClientConfig config,
           config: config,
           body: {'name': name, 'invitations': SdkUtils.optional(invitations)},
           operationId: 'organizationsCreateTeam',
-          fromJsonRaw: (value) => CreateTeamResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateTeamResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -31,11 +32,11 @@ Future<CreateTeamResponse> organizationsCreateTeam(ClientConfig config,
             '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This endpoint must be called
 /// in an organization context.
@@ -44,15 +45,16 @@ Future<ListTeams> organizationsListTeams(ClientConfig config,
   return (await sdkRequest<ListTeams>('GET', '/v2/organizations/teams',
           config: config,
           operationId: 'organizationsListTeams',
-          fromJsonRaw: (value) => ListTeams.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListTeams.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

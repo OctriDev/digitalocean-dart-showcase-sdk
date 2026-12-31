@@ -8,6 +8,7 @@ part of 'apps_apps.dart';
 class AppsRollbackAppRequest implements SdkJsonModel {
   /// The ID of the deployment to rollback to.
   final String? deploymentId;
+
   /// Whether to skip pinning the rollback deployment. If false, the rollback deployment will be pinned and any new
   /// deployments including Auto Deploy on Push hooks will be disabled until the rollback is either manually committed
   /// or reverted via the CommitAppRollback or RevertAppRollback endpoints respectively. If true, the rollback will be
@@ -16,24 +17,33 @@ class AppsRollbackAppRequest implements SdkJsonModel {
 
   const AppsRollbackAppRequest({this.deploymentId, this.skipPin});
 
-  AppsRollbackAppRequest Function({String? deploymentId, bool? skipPin}) get copyWith => _copyWith;
+  AppsRollbackAppRequest Function({String? deploymentId, bool? skipPin})
+      get copyWith => _copyWith;
 
   AppsRollbackAppRequest _copyWith({
     Object? deploymentId = sdkOmittedValue,
     Object? skipPin = sdkOmittedValue,
-  }) => AppsRollbackAppRequest(
-    deploymentId: identical(deploymentId, sdkOmittedValue) ? this.deploymentId : deploymentId as String?,
-    skipPin: identical(skipPin, sdkOmittedValue) ? this.skipPin : skipPin as bool?,
-  );
+  }) =>
+      AppsRollbackAppRequest(
+        deploymentId: identical(deploymentId, sdkOmittedValue)
+            ? this.deploymentId
+            : deploymentId as String?,
+        skipPin: identical(skipPin, sdkOmittedValue)
+            ? this.skipPin
+            : skipPin as bool?,
+      );
 
-  factory AppsRollbackAppRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsRollbackAppRequest(
-    deploymentId: json['deployment_id'] as String?,
-    skipPin: json['skip_pin'] as bool?,
-  ), json);
+  factory AppsRollbackAppRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsRollbackAppRequest(
+            deploymentId: json['deployment_id'] as String?,
+            skipPin: json['skip_pin'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deploymentId case final value?) 'deployment_id': value,
-    if (skipPin case final value?) 'skip_pin': value,
-  };
+        if (deploymentId case final value?) 'deployment_id': value,
+        if (skipPin case final value?) 'skip_pin': value,
+      };
 }

@@ -8,32 +8,43 @@ part of 'droplet_actions.dart';
 class DropletActionChangeKernel implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;
+
   /// A unique number used to identify and reference a specific kernel.
   final int? kernel;
 
   const DropletActionChangeKernel({required this.type, this.kernel});
 
-  DropletActionChangeKernel Function({DropletActionType type, int? kernel}) get copyWith => _copyWith;
+  DropletActionChangeKernel Function({DropletActionType type, int? kernel})
+      get copyWith => _copyWith;
 
   DropletActionChangeKernel _copyWith({
     Object? type = sdkOmittedValue,
     Object? kernel = sdkOmittedValue,
-  }) => DropletActionChangeKernel(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DropletActionType,
-    kernel: identical(kernel, sdkOmittedValue) ? this.kernel : kernel as int?,
-  );
+  }) =>
+      DropletActionChangeKernel(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DropletActionType,
+        kernel:
+            identical(kernel, sdkOmittedValue) ? this.kernel : kernel as int?,
+      );
 
-  factory DropletActionChangeKernel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletActionChangeKernel(
-    type: sdkRequired<DropletActionType>(
-      json['type'] != null ? DropletActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    kernel: (json['kernel'] as num?)?.toInt(),
-  ), json);
+  factory DropletActionChangeKernel.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletActionChangeKernel(
+            type: sdkRequired<DropletActionType>(
+              json['type'] != null
+                  ? DropletActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            kernel: (json['kernel'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (kernel case final value?) 'kernel': value,
-  };
+        'type': type.toJson(),
+        if (kernel case final value?) 'kernel': value,
+      };
 }

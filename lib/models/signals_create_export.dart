@@ -10,20 +10,31 @@ class CreateExportRequest implements SdkJsonModel {
   /// `agent_id`. `inference` exports Serverless Inference Signals conversations for the whole team (team-wide; omit
   /// `agent_id`). Defaults to `agent` when `agent_id` is provided and to `inference` when it is omitted.
   final CreateExportRequestType? type;
+
   /// The environment whose data should be exported. For Harness Runtime, this is the Environment Config ID. Required
   /// when `type` is `agent`; must be omitted when `type` is `inference`.
   final String? agentId;
+
   /// Filter the export to only include the specified signal types. Use the export options endpoint to list available
   /// values.
   final List<String>? signalType;
+
   /// Optional list of specific session IDs to include in the export.
   final List<String>? sessionIds;
+
   /// Include only sessions that started at or after this timestamp.
   final String? startTime;
+
   /// Include only sessions that started at or before this timestamp.
   final String? endTime;
 
-  const CreateExportRequest({this.type, this.agentId, this.signalType, this.sessionIds, this.startTime, this.endTime});
+  const CreateExportRequest(
+      {this.type,
+      this.agentId,
+      this.signalType,
+      this.sessionIds,
+      this.startTime,
+      this.endTime});
 
   CreateExportRequest Function({
     CreateExportRequestType? type,
@@ -41,31 +52,53 @@ class CreateExportRequest implements SdkJsonModel {
     Object? sessionIds = sdkOmittedValue,
     Object? startTime = sdkOmittedValue,
     Object? endTime = sdkOmittedValue,
-  }) => CreateExportRequest(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateExportRequestType?,
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String?,
-    signalType: identical(signalType, sdkOmittedValue) ? this.signalType : signalType as List<String>?,
-    sessionIds: identical(sessionIds, sdkOmittedValue) ? this.sessionIds : sessionIds as List<String>?,
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as String?,
-    endTime: identical(endTime, sdkOmittedValue) ? this.endTime : endTime as String?,
-  );
+  }) =>
+      CreateExportRequest(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateExportRequestType?,
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String?,
+        signalType: identical(signalType, sdkOmittedValue)
+            ? this.signalType
+            : signalType as List<String>?,
+        sessionIds: identical(sessionIds, sdkOmittedValue)
+            ? this.sessionIds
+            : sessionIds as List<String>?,
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as String?,
+        endTime: identical(endTime, sdkOmittedValue)
+            ? this.endTime
+            : endTime as String?,
+      );
 
-  factory CreateExportRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateExportRequest(
-    type: json['type'] != null ? CreateExportRequestType.fromJson(json['type'] as String) : null,
-    agentId: json['agent_id'] as String?,
-    signalType: (json['signal_type'] as List?)?.map((e) => e as String).toList(),
-    sessionIds: (json['session_ids'] as List?)?.map((e) => e as String).toList(),
-    startTime: json['start_time'] as String?,
-    endTime: json['end_time'] as String?,
-  ), json);
+  factory CreateExportRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateExportRequest(
+            type: json['type'] != null
+                ? CreateExportRequestType.fromJson(json['type'] as String)
+                : null,
+            agentId: json['agent_id'] as String?,
+            signalType: (json['signal_type'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            sessionIds: (json['session_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            startTime: json['start_time'] as String?,
+            endTime: json['end_time'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (agentId case final value?) 'agent_id': value,
-    if (signalType case final value?) 'signal_type': value,
-    if (sessionIds case final value?) 'session_ids': value,
-    if (startTime case final value?) 'start_time': value,
-    if (endTime case final value?) 'end_time': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (agentId case final value?) 'agent_id': value,
+        if (signalType case final value?) 'signal_type': value,
+        if (sessionIds case final value?) 'session_ids': value,
+        if (startTime case final value?) 'start_time': value,
+        if (endTime case final value?) 'end_time': value,
+      };
 }

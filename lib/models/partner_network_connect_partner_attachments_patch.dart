@@ -11,21 +11,25 @@ class PartnerAttachmentUpdatableName implements SdkJsonModel {
 
   const PartnerAttachmentUpdatableName({required this.name});
 
-  PartnerAttachmentUpdatableName Function({String name}) get copyWith => _copyWith;
+  PartnerAttachmentUpdatableName Function({String name}) get copyWith =>
+      _copyWith;
 
-  PartnerAttachmentUpdatableName _copyWith({Object? name = sdkOmittedValue}) => PartnerAttachmentUpdatableName(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  PartnerAttachmentUpdatableName _copyWith({Object? name = sdkOmittedValue}) =>
+      PartnerAttachmentUpdatableName(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
   factory PartnerAttachmentUpdatableName.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PartnerAttachmentUpdatableName(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+      sdkKeepRawJson(
+          PartnerAttachmentUpdatableName(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class PartnerAttachmentUpdatableVPCIDs implements SdkJsonModel {
@@ -34,31 +38,44 @@ class PartnerAttachmentUpdatableVPCIDs implements SdkJsonModel {
 
   const PartnerAttachmentUpdatableVPCIDs({required this.vpcIds});
 
-  PartnerAttachmentUpdatableVPCIDs Function({List<String> vpcIds}) get copyWith => _copyWith;
+  PartnerAttachmentUpdatableVPCIDs Function({List<String> vpcIds})
+      get copyWith => _copyWith;
 
-  PartnerAttachmentUpdatableVPCIDs _copyWith({Object? vpcIds = sdkOmittedValue}) => PartnerAttachmentUpdatableVPCIDs(
-    vpcIds: identical(vpcIds, sdkOmittedValue) ? this.vpcIds : vpcIds as List<String>,
-  );
+  PartnerAttachmentUpdatableVPCIDs _copyWith(
+          {Object? vpcIds = sdkOmittedValue}) =>
+      PartnerAttachmentUpdatableVPCIDs(
+        vpcIds: identical(vpcIds, sdkOmittedValue)
+            ? this.vpcIds
+            : vpcIds as List<String>,
+      );
 
-  factory PartnerAttachmentUpdatableVPCIDs.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PartnerAttachmentUpdatableVPCIDs(
-    vpcIds: sdkRequired<List<String>>((json['vpc_ids'] as List?)?.map((e) => e as String).toList(), 'vpc_ids'),
-  ), json);
+  factory PartnerAttachmentUpdatableVPCIDs.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PartnerAttachmentUpdatableVPCIDs(
+            vpcIds: sdkRequired<List<String>>(
+                (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
+                'vpc_ids'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'vpc_ids': vpcIds,
-  };
+        'vpc_ids': vpcIds,
+      };
 }
 
 /// BGP configurations
 class PartnerAttachmentUpdatableBgpBgp implements SdkJsonModel {
   /// IP of the DO router
   final String localRouterIp;
+
   /// IP of the NaaS provider router
   final String peerRouterIp;
+
   /// ASN of the peer router
   final int peerRouterAsn;
+
   /// BGP Auth Key
   final String authKey;
 
@@ -81,28 +98,44 @@ class PartnerAttachmentUpdatableBgpBgp implements SdkJsonModel {
     Object? peerRouterIp = sdkOmittedValue,
     Object? peerRouterAsn = sdkOmittedValue,
     Object? authKey = sdkOmittedValue,
-  }) => PartnerAttachmentUpdatableBgpBgp(
-    localRouterIp: identical(localRouterIp, sdkOmittedValue) ? this.localRouterIp : localRouterIp as String,
-    peerRouterIp: identical(peerRouterIp, sdkOmittedValue) ? this.peerRouterIp : peerRouterIp as String,
-    peerRouterAsn: identical(peerRouterAsn, sdkOmittedValue) ? this.peerRouterAsn : peerRouterAsn as int,
-    authKey: identical(authKey, sdkOmittedValue) ? this.authKey : authKey as String,
-  );
+  }) =>
+      PartnerAttachmentUpdatableBgpBgp(
+        localRouterIp: identical(localRouterIp, sdkOmittedValue)
+            ? this.localRouterIp
+            : localRouterIp as String,
+        peerRouterIp: identical(peerRouterIp, sdkOmittedValue)
+            ? this.peerRouterIp
+            : peerRouterIp as String,
+        peerRouterAsn: identical(peerRouterAsn, sdkOmittedValue)
+            ? this.peerRouterAsn
+            : peerRouterAsn as int,
+        authKey: identical(authKey, sdkOmittedValue)
+            ? this.authKey
+            : authKey as String,
+      );
 
-  factory PartnerAttachmentUpdatableBgpBgp.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PartnerAttachmentUpdatableBgpBgp(
-    localRouterIp: sdkRequired<String>(json['local_router_ip'] as String?, 'local_router_ip'),
-    peerRouterIp: sdkRequired<String>(json['peer_router_ip'] as String?, 'peer_router_ip'),
-    peerRouterAsn: sdkRequired<int>((json['peer_router_asn'] as num?)?.toInt(), 'peer_router_asn'),
-    authKey: sdkRequired<String>(json['auth_key'] as String?, 'auth_key'),
-  ), json);
+  factory PartnerAttachmentUpdatableBgpBgp.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PartnerAttachmentUpdatableBgpBgp(
+            localRouterIp: sdkRequired<String>(
+                json['local_router_ip'] as String?, 'local_router_ip'),
+            peerRouterIp: sdkRequired<String>(
+                json['peer_router_ip'] as String?, 'peer_router_ip'),
+            peerRouterAsn: sdkRequired<int>(
+                (json['peer_router_asn'] as num?)?.toInt(), 'peer_router_asn'),
+            authKey:
+                sdkRequired<String>(json['auth_key'] as String?, 'auth_key'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'local_router_ip': localRouterIp,
-    'peer_router_ip': peerRouterIp,
-    'peer_router_asn': peerRouterAsn,
-    'auth_key': authKey,
-  };
+        'local_router_ip': localRouterIp,
+        'peer_router_ip': peerRouterIp,
+        'peer_router_asn': peerRouterAsn,
+        'auth_key': authKey,
+      };
 }
 
 class PartnerAttachmentUpdatableBgp implements SdkJsonModel {
@@ -111,21 +144,30 @@ class PartnerAttachmentUpdatableBgp implements SdkJsonModel {
 
   const PartnerAttachmentUpdatableBgp({this.bgp});
 
-  PartnerAttachmentUpdatableBgp Function({PartnerAttachmentUpdatableBgpBgp? bgp}) get copyWith => _copyWith;
+  PartnerAttachmentUpdatableBgp Function(
+      {PartnerAttachmentUpdatableBgpBgp? bgp}) get copyWith => _copyWith;
 
-  PartnerAttachmentUpdatableBgp _copyWith({Object? bgp = sdkOmittedValue}) => PartnerAttachmentUpdatableBgp(
-    bgp: identical(bgp, sdkOmittedValue) ? this.bgp : bgp as PartnerAttachmentUpdatableBgpBgp?,
-  );
+  PartnerAttachmentUpdatableBgp _copyWith({Object? bgp = sdkOmittedValue}) =>
+      PartnerAttachmentUpdatableBgp(
+        bgp: identical(bgp, sdkOmittedValue)
+            ? this.bgp
+            : bgp as PartnerAttachmentUpdatableBgpBgp?,
+      );
 
   factory PartnerAttachmentUpdatableBgp.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PartnerAttachmentUpdatableBgp(
-    bgp: json['bgp'] != null ? PartnerAttachmentUpdatableBgpBgp.fromJson(json['bgp'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          PartnerAttachmentUpdatableBgp(
+            bgp: json['bgp'] != null
+                ? PartnerAttachmentUpdatableBgpBgp.fromJson(
+                    json['bgp'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bgp case final value?) 'bgp': value.toJson(),
-  };
+        if (bgp case final value?) 'bgp': value.toJson(),
+      };
 }
 
 sealed class PartnerAttachmentUpdatable extends SdkUnion {
@@ -134,46 +176,61 @@ sealed class PartnerAttachmentUpdatable extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = PartnerAttachmentUpdatableName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PartnerAttachmentUpdatableNameModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PartnerAttachmentUpdatableNameModel(value);
+        }
       } catch (_) {}
       try {
         final value = PartnerAttachmentUpdatableVPCIDs.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PartnerAttachmentUpdatableVPCIDsModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PartnerAttachmentUpdatableVPCIDsModel(value);
+        }
       } catch (_) {}
       try {
         final value = PartnerAttachmentUpdatableBgp.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PartnerAttachmentUpdatableBgpModel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PartnerAttachmentUpdatableBgpModel(value);
+        }
       } catch (_) {}
     }
     try {
-      return PartnerAttachmentUpdatableNameModel(PartnerAttachmentUpdatableName.fromJson(json as Map<String, dynamic>));
+      return PartnerAttachmentUpdatableNameModel(
+          PartnerAttachmentUpdatableName.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return PartnerAttachmentUpdatableVPCIDsModel(
-        PartnerAttachmentUpdatableVPCIDs.fromJson(json as Map<String, dynamic>)
-      );
+          PartnerAttachmentUpdatableVPCIDs.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return PartnerAttachmentUpdatableBgpModel(PartnerAttachmentUpdatableBgp.fromJson(json as Map<String, dynamic>));
+      return PartnerAttachmentUpdatableBgpModel(
+          PartnerAttachmentUpdatableBgp.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for PartnerAttachmentUpdatable");
   }
 }
 
-final class PartnerAttachmentUpdatableNameModel extends PartnerAttachmentUpdatable {
+final class PartnerAttachmentUpdatableNameModel
+    extends PartnerAttachmentUpdatable {
   final PartnerAttachmentUpdatableName value;
   const PartnerAttachmentUpdatableNameModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PartnerAttachmentUpdatableVPCIDsModel extends PartnerAttachmentUpdatable {
+final class PartnerAttachmentUpdatableVPCIDsModel
+    extends PartnerAttachmentUpdatable {
   final PartnerAttachmentUpdatableVPCIDs value;
   const PartnerAttachmentUpdatableVPCIDsModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class PartnerAttachmentUpdatableBgpModel extends PartnerAttachmentUpdatable {
+final class PartnerAttachmentUpdatableBgpModel
+    extends PartnerAttachmentUpdatable {
   final PartnerAttachmentUpdatableBgp value;
   const PartnerAttachmentUpdatableBgpModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -8,37 +8,54 @@ part of 'shared_subscription.dart';
 class Subscription implements SdkJsonModel {
   /// Optional object value serialized in the `tier` wire field.
   final SubscriptionTierBase? tier;
+
   /// The time at which the subscription was created.
   final String? createdAt;
+
   /// The time at which the subscription was last updated.
   final String? updatedAt;
 
   const Subscription({this.tier, this.createdAt, this.updatedAt});
 
-  Subscription Function({SubscriptionTierBase? tier, String? createdAt, String? updatedAt}) get copyWith => _copyWith;
+  Subscription Function(
+      {SubscriptionTierBase? tier,
+      String? createdAt,
+      String? updatedAt}) get copyWith => _copyWith;
 
   Subscription _copyWith({
     Object? tier = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => Subscription(
-    tier: identical(tier, sdkOmittedValue) ? this.tier : tier as SubscriptionTierBase?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      Subscription(
+        tier: identical(tier, sdkOmittedValue)
+            ? this.tier
+            : tier as SubscriptionTierBase?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory Subscription.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Subscription(
-    tier: json['tier'] != null ? SubscriptionTierBase.fromJson(json['tier'] as Map<String, dynamic>) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory Subscription.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Subscription(
+        tier: json['tier'] != null
+            ? SubscriptionTierBase.fromJson(
+                json['tier'] as Map<String, dynamic>)
+            : null,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tier case final value?) 'tier': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (tier case final value?) 'tier': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Typed representation of the `SubscriptionResponse` API schema.
@@ -48,42 +65,57 @@ class SubscriptionResponse implements SdkJsonModel {
 
   const SubscriptionResponse({this.subscription});
 
-  SubscriptionResponse Function({Subscription? subscription}) get copyWith => _copyWith;
+  SubscriptionResponse Function({Subscription? subscription}) get copyWith =>
+      _copyWith;
 
-  SubscriptionResponse _copyWith({Object? subscription = sdkOmittedValue}) => SubscriptionResponse(
-    subscription: identical(subscription, sdkOmittedValue) ? this.subscription : subscription as Subscription?,
-  );
+  SubscriptionResponse _copyWith({Object? subscription = sdkOmittedValue}) =>
+      SubscriptionResponse(
+        subscription: identical(subscription, sdkOmittedValue)
+            ? this.subscription
+            : subscription as Subscription?,
+      );
 
-  factory SubscriptionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SubscriptionResponse(
-    subscription: json['subscription'] != null ? Subscription.fromJson(
-      json['subscription'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory SubscriptionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubscriptionResponse(
+            subscription: json['subscription'] != null
+                ? Subscription.fromJson(
+                    json['subscription'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (subscription case final value?) 'subscription': value.toJson(),
-  };
+        if (subscription case final value?) 'subscription': value.toJson(),
+      };
 }
 
 /// Typed representation of the `SubscriptionTierBase` API schema.
 class SubscriptionTierBase implements SdkJsonModel {
   /// The name of the subscription tier.
   final String? name;
+
   /// The slug identifier of the subscription tier.
   final String? slug;
+
   /// The number of repositories included in the subscription tier. `0` indicates that the subscription tier includes
   /// unlimited repositories.
   final int? includedRepositories;
+
   /// The amount of storage included in the subscription tier in bytes.
   final int? includedStorageBytes;
+
   /// A boolean indicating whether the subscription tier supports additional storage above what is included in the base
   /// plan at an additional cost per GiB used.
   final bool? allowStorageOverage;
+
   /// The amount of outbound data transfer included in the subscription tier in bytes.
   final int? includedBandwidthBytes;
+
   /// The monthly cost of the subscription tier in cents.
   final int? monthlyPriceInCents;
+
   /// The price paid in cents per GiB for additional storage beyond what is included in the subscription plan.
   final int? storageOveragePriceInCents;
 
@@ -118,55 +150,82 @@ class SubscriptionTierBase implements SdkJsonModel {
     Object? includedBandwidthBytes = sdkOmittedValue,
     Object? monthlyPriceInCents = sdkOmittedValue,
     Object? storageOveragePriceInCents = sdkOmittedValue,
-  }) => SubscriptionTierBase(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    includedRepositories: identical(
-      includedRepositories,
-      sdkOmittedValue,
-    ) ? this.includedRepositories : includedRepositories as int?,
-    includedStorageBytes: identical(
-      includedStorageBytes,
-      sdkOmittedValue,
-    ) ? this.includedStorageBytes : includedStorageBytes as int?,
-    allowStorageOverage: identical(
-      allowStorageOverage,
-      sdkOmittedValue,
-    ) ? this.allowStorageOverage : allowStorageOverage as bool?,
-    includedBandwidthBytes: identical(
-      includedBandwidthBytes,
-      sdkOmittedValue,
-    ) ? this.includedBandwidthBytes : includedBandwidthBytes as int?,
-    monthlyPriceInCents: identical(
-      monthlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInCents : monthlyPriceInCents as int?,
-    storageOveragePriceInCents: identical(
-      storageOveragePriceInCents,
-      sdkOmittedValue,
-    ) ? this.storageOveragePriceInCents : storageOveragePriceInCents as int?,
-  );
+  }) =>
+      SubscriptionTierBase(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        includedRepositories: identical(
+          includedRepositories,
+          sdkOmittedValue,
+        )
+            ? this.includedRepositories
+            : includedRepositories as int?,
+        includedStorageBytes: identical(
+          includedStorageBytes,
+          sdkOmittedValue,
+        )
+            ? this.includedStorageBytes
+            : includedStorageBytes as int?,
+        allowStorageOverage: identical(
+          allowStorageOverage,
+          sdkOmittedValue,
+        )
+            ? this.allowStorageOverage
+            : allowStorageOverage as bool?,
+        includedBandwidthBytes: identical(
+          includedBandwidthBytes,
+          sdkOmittedValue,
+        )
+            ? this.includedBandwidthBytes
+            : includedBandwidthBytes as int?,
+        monthlyPriceInCents: identical(
+          monthlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInCents
+            : monthlyPriceInCents as int?,
+        storageOveragePriceInCents: identical(
+          storageOveragePriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.storageOveragePriceInCents
+            : storageOveragePriceInCents as int?,
+      );
 
-  factory SubscriptionTierBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SubscriptionTierBase(
-    name: json['name'] as String?,
-    slug: json['slug'] as String?,
-    includedRepositories: (json['included_repositories'] as num?)?.toInt(),
-    includedStorageBytes: (json['included_storage_bytes'] as num?)?.toInt(),
-    allowStorageOverage: json['allow_storage_overage'] as bool?,
-    includedBandwidthBytes: (json['included_bandwidth_bytes'] as num?)?.toInt(),
-    monthlyPriceInCents: (json['monthly_price_in_cents'] as num?)?.toInt(),
-    storageOveragePriceInCents: (json['storage_overage_price_in_cents'] as num?)?.toInt(),
-  ), json);
+  factory SubscriptionTierBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubscriptionTierBase(
+            name: json['name'] as String?,
+            slug: json['slug'] as String?,
+            includedRepositories:
+                (json['included_repositories'] as num?)?.toInt(),
+            includedStorageBytes:
+                (json['included_storage_bytes'] as num?)?.toInt(),
+            allowStorageOverage: json['allow_storage_overage'] as bool?,
+            includedBandwidthBytes:
+                (json['included_bandwidth_bytes'] as num?)?.toInt(),
+            monthlyPriceInCents:
+                (json['monthly_price_in_cents'] as num?)?.toInt(),
+            storageOveragePriceInCents:
+                (json['storage_overage_price_in_cents'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (slug case final value?) 'slug': value,
-    if (includedRepositories case final value?) 'included_repositories': value,
-    if (includedStorageBytes case final value?) 'included_storage_bytes': value,
-    if (allowStorageOverage case final value?) 'allow_storage_overage': value,
-    if (includedBandwidthBytes case final value?) 'included_bandwidth_bytes': value,
-    if (monthlyPriceInCents case final value?) 'monthly_price_in_cents': value,
-    if (storageOveragePriceInCents case final value?) 'storage_overage_price_in_cents': value,
-  };
+        if (name case final value?) 'name': value,
+        if (slug case final value?) 'slug': value,
+        if (includedRepositories case final value?)
+          'included_repositories': value,
+        if (includedStorageBytes case final value?)
+          'included_storage_bytes': value,
+        if (allowStorageOverage case final value?)
+          'allow_storage_overage': value,
+        if (includedBandwidthBytes case final value?)
+          'included_bandwidth_bytes': value,
+        if (monthlyPriceInCents case final value?)
+          'monthly_price_in_cents': value,
+        if (storageOveragePriceInCents case final value?)
+          'storage_overage_price_in_cents': value,
+      };
 }

@@ -8,14 +8,19 @@ part of 'billing.dart';
 class PrepaymentConfig implements SdkJsonModel {
   /// Maximum spend allowed before the prepayment gate blocks usage. Decimal dollars, e.g. `"100.00"`.
   final String? spendLimit;
+
   /// Whether automatic prepayment top-up is enabled.
   final bool? isAutoPrepayEnabled;
+
   /// Amount to charge when auto top-up triggers. Decimal dollars, e.g. `"50.00"`.
   final String? prepayAmount;
+
   /// Balance threshold that triggers auto top-up. Decimal dollars, e.g. `"10.00"`.
   final String? prepayThreshold;
+
   /// Time at which the prepayment configuration was created.
   final String? createdAt;
+
   /// Time at which the prepayment configuration was last updated.
   final String? updatedAt;
 
@@ -44,65 +49,99 @@ class PrepaymentConfig implements SdkJsonModel {
     Object? prepayThreshold = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => PrepaymentConfig(
-    spendLimit: identical(spendLimit, sdkOmittedValue) ? this.spendLimit : spendLimit as String?,
-    isAutoPrepayEnabled: identical(
-      isAutoPrepayEnabled,
-      sdkOmittedValue,
-    ) ? this.isAutoPrepayEnabled : isAutoPrepayEnabled as bool?,
-    prepayAmount: identical(prepayAmount, sdkOmittedValue) ? this.prepayAmount : prepayAmount as String?,
-    prepayThreshold: identical(prepayThreshold, sdkOmittedValue) ? this.prepayThreshold : prepayThreshold as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      PrepaymentConfig(
+        spendLimit: identical(spendLimit, sdkOmittedValue)
+            ? this.spendLimit
+            : spendLimit as String?,
+        isAutoPrepayEnabled: identical(
+          isAutoPrepayEnabled,
+          sdkOmittedValue,
+        )
+            ? this.isAutoPrepayEnabled
+            : isAutoPrepayEnabled as bool?,
+        prepayAmount: identical(prepayAmount, sdkOmittedValue)
+            ? this.prepayAmount
+            : prepayAmount as String?,
+        prepayThreshold: identical(prepayThreshold, sdkOmittedValue)
+            ? this.prepayThreshold
+            : prepayThreshold as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory PrepaymentConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PrepaymentConfig(
-    spendLimit: json['spend_limit'] as String?,
-    isAutoPrepayEnabled: json['is_auto_prepay_enabled'] as bool?,
-    prepayAmount: json['prepay_amount'] as String?,
-    prepayThreshold: json['prepay_threshold'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory PrepaymentConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PrepaymentConfig(
+            spendLimit: json['spend_limit'] as String?,
+            isAutoPrepayEnabled: json['is_auto_prepay_enabled'] as bool?,
+            prepayAmount: json['prepay_amount'] as String?,
+            prepayThreshold: json['prepay_threshold'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (spendLimit case final value?) 'spend_limit': value,
-    if (isAutoPrepayEnabled case final value?) 'is_auto_prepay_enabled': value,
-    if (prepayAmount case final value?) 'prepay_amount': value,
-    if (prepayThreshold case final value?) 'prepay_threshold': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (spendLimit case final value?) 'spend_limit': value,
+        if (isAutoPrepayEnabled case final value?)
+          'is_auto_prepay_enabled': value,
+        if (prepayAmount case final value?) 'prepay_amount': value,
+        if (prepayThreshold case final value?) 'prepay_threshold': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Typed representation of the `PrepaymentConfigResponse` API schema.
 class PrepaymentConfigResponse implements SdkJsonModel {
   /// Optional object value serialized in the `config` wire field.
   final PrepaymentConfig? config;
+
   /// Optional object value serialized in the `status` wire field.
   final PrepaymentStatus? status;
 
   const PrepaymentConfigResponse({this.config, this.status});
 
-  PrepaymentConfigResponse Function({PrepaymentConfig? config, PrepaymentStatus? status}) get copyWith => _copyWith;
+  PrepaymentConfigResponse Function(
+      {PrepaymentConfig? config,
+      PrepaymentStatus? status}) get copyWith => _copyWith;
 
   PrepaymentConfigResponse _copyWith({
     Object? config = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => PrepaymentConfigResponse(
-    config: identical(config, sdkOmittedValue) ? this.config : config as PrepaymentConfig?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as PrepaymentStatus?,
-  );
+  }) =>
+      PrepaymentConfigResponse(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as PrepaymentConfig?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as PrepaymentStatus?,
+      );
 
-  factory PrepaymentConfigResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PrepaymentConfigResponse(
-    config: json['config'] != null ? PrepaymentConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-    status: json['status'] != null ? PrepaymentStatus.fromJson(json['status'] as Map<String, dynamic>) : null,
-  ), json);
+  factory PrepaymentConfigResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PrepaymentConfigResponse(
+            config: json['config'] != null
+                ? PrepaymentConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+            status: json['status'] != null
+                ? PrepaymentStatus.fromJson(
+                    json['status'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (config case final value?) 'config': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

@@ -11,18 +11,28 @@ class KafkaTopicResponse implements SdkJsonModel {
 
   const KafkaTopicResponse({this.topic});
 
-  KafkaTopicResponse Function({KafkaTopicVerbose? topic}) get copyWith => _copyWith;
+  KafkaTopicResponse Function({KafkaTopicVerbose? topic}) get copyWith =>
+      _copyWith;
 
-  KafkaTopicResponse _copyWith({Object? topic = sdkOmittedValue}) => KafkaTopicResponse(
-    topic: identical(topic, sdkOmittedValue) ? this.topic : topic as KafkaTopicVerbose?,
-  );
+  KafkaTopicResponse _copyWith({Object? topic = sdkOmittedValue}) =>
+      KafkaTopicResponse(
+        topic: identical(topic, sdkOmittedValue)
+            ? this.topic
+            : topic as KafkaTopicVerbose?,
+      );
 
-  factory KafkaTopicResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaTopicResponse(
-    topic: json['topic'] != null ? KafkaTopicVerbose.fromJson(json['topic'] as Map<String, dynamic>) : null,
-  ), json);
+  factory KafkaTopicResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KafkaTopicResponse(
+            topic: json['topic'] != null
+                ? KafkaTopicVerbose.fromJson(
+                    json['topic'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (topic case final value?) 'topic': value.toJson(),
-  };
+        if (topic case final value?) 'topic': value.toJson(),
+      };
 }

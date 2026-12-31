@@ -8,16 +8,22 @@ part of 'agent_platform_api_api.dart';
 class ApiAuditHeader implements SdkJsonModel {
   /// Optional `uint64`-formatted value serialized in the `actor_id` wire field.
   final String? actorId;
+
   /// Optional `string` value serialized in the `actor_ip` wire field.
   final String? actorIp;
+
   /// Optional `string` value serialized in the `actor_uuid` wire field.
   final String? actorUuid;
+
   /// Optional `string` value serialized in the `context_urn` wire field.
   final String? contextUrn;
+
   /// Optional `string` value serialized in the `origin_application` wire field.
   final String? originApplication;
+
   /// Optional `uint64`-formatted value serialized in the `user_id` wire field.
   final String? userId;
+
   /// Optional `string` value serialized in the `user_uuid` wire field.
   final String? userUuid;
 
@@ -49,37 +55,54 @@ class ApiAuditHeader implements SdkJsonModel {
     Object? originApplication = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
     Object? userUuid = sdkOmittedValue,
-  }) => ApiAuditHeader(
-    actorId: identical(actorId, sdkOmittedValue) ? this.actorId : actorId as String?,
-    actorIp: identical(actorIp, sdkOmittedValue) ? this.actorIp : actorIp as String?,
-    actorUuid: identical(actorUuid, sdkOmittedValue) ? this.actorUuid : actorUuid as String?,
-    contextUrn: identical(contextUrn, sdkOmittedValue) ? this.contextUrn : contextUrn as String?,
-    originApplication: identical(
-      originApplication,
-      sdkOmittedValue,
-    ) ? this.originApplication : originApplication as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    userUuid: identical(userUuid, sdkOmittedValue) ? this.userUuid : userUuid as String?,
-  );
+  }) =>
+      ApiAuditHeader(
+        actorId: identical(actorId, sdkOmittedValue)
+            ? this.actorId
+            : actorId as String?,
+        actorIp: identical(actorIp, sdkOmittedValue)
+            ? this.actorIp
+            : actorIp as String?,
+        actorUuid: identical(actorUuid, sdkOmittedValue)
+            ? this.actorUuid
+            : actorUuid as String?,
+        contextUrn: identical(contextUrn, sdkOmittedValue)
+            ? this.contextUrn
+            : contextUrn as String?,
+        originApplication: identical(
+          originApplication,
+          sdkOmittedValue,
+        )
+            ? this.originApplication
+            : originApplication as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        userUuid: identical(userUuid, sdkOmittedValue)
+            ? this.userUuid
+            : userUuid as String?,
+      );
 
-  factory ApiAuditHeader.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAuditHeader(
-    actorId: json['actor_id'] as String?,
-    actorIp: json['actor_ip'] as String?,
-    actorUuid: json['actor_uuid'] as String?,
-    contextUrn: json['context_urn'] as String?,
-    originApplication: json['origin_application'] as String?,
-    userId: json['user_id'] as String?,
-    userUuid: json['user_uuid'] as String?,
-  ), json);
+  factory ApiAuditHeader.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiAuditHeader(
+        actorId: json['actor_id'] as String?,
+        actorIp: json['actor_ip'] as String?,
+        actorUuid: json['actor_uuid'] as String?,
+        contextUrn: json['context_urn'] as String?,
+        originApplication: json['origin_application'] as String?,
+        userId: json['user_id'] as String?,
+        userUuid: json['user_uuid'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actorId case final value?) 'actor_id': value,
-    if (actorIp case final value?) 'actor_ip': value,
-    if (actorUuid case final value?) 'actor_uuid': value,
-    if (contextUrn case final value?) 'context_urn': value,
-    if (originApplication case final value?) 'origin_application': value,
-    if (userId case final value?) 'user_id': value,
-    if (userUuid case final value?) 'user_uuid': value,
-  };
+        if (actorId case final value?) 'actor_id': value,
+        if (actorIp case final value?) 'actor_ip': value,
+        if (actorUuid case final value?) 'actor_uuid': value,
+        if (contextUrn case final value?) 'context_urn': value,
+        if (originApplication case final value?) 'origin_application': value,
+        if (userId case final value?) 'user_id': value,
+        if (userUuid case final value?) 'user_uuid': value,
+      };
 }

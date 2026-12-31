@@ -3,7 +3,8 @@
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
 import 'package:octridev_digitalocean/methods/signals.dart' as signals_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +21,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsCreateDeletion answers 400 with its declared error body', () async {
+    test('signalsCreateDeletion answers 400 with its declared error body',
+        () async {
       final example = MethodExample('signals_create_deletion', '400');
       await example.expectError(
         400,
@@ -47,7 +49,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsCreateExport answers 400 with its declared error body', () async {
+    test('signalsCreateExport answers 400 with its declared error body',
+        () async {
       final example = MethodExample('signals_create_export', '400');
       await example.expectError(
         400,
@@ -65,35 +68,42 @@ void main() {
 
     test('signalsGetConsent', () async {
       final example = MethodExample('signals_get_consent');
-      final actual = await signals_methods.signalsGetConsent(config, agentId: '019fb3d2-8a56-72cc-8bf9-9d21510b2a99');
+      final actual = await signals_methods.signalsGetConsent(config,
+          agentId: '019fb3d2-8a56-72cc-8bf9-9d21510b2a99');
       example.expectAnswer(actual);
     });
 
-    test('signalsGetConsent answers 400 with its declared error body', () async {
+    test('signalsGetConsent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('signals_get_consent', '400');
       await example.expectError(
         400,
-        () => signals_methods.signalsGetConsent(config, agentId: '019fb3d2-8a56-72cc-8bf9-9d21510b2a99'),
+        () => signals_methods.signalsGetConsent(config,
+            agentId: '019fb3d2-8a56-72cc-8bf9-9d21510b2a99'),
       );
     });
 
     test('signalsGetDeletion', () async {
       final example = MethodExample('signals_get_deletion');
-      final actual = await signals_methods.signalsGetDeletion(config, deletionId: '01J9ZX0N5Q7M2K3R4S5T6V7W8X');
+      final actual = await signals_methods.signalsGetDeletion(config,
+          deletionId: '01J9ZX0N5Q7M2K3R4S5T6V7W8X');
       example.expectAnswer(actual);
     });
 
-    test('signalsGetDeletion answers 401 with its declared error body', () async {
+    test('signalsGetDeletion answers 401 with its declared error body',
+        () async {
       final example = MethodExample('signals_get_deletion', '401');
       await example.expectError(
         401,
-        () => signals_methods.signalsGetDeletion(config, deletionId: '01J9ZX0N5Q7M2K3R4S5T6V7W8X'),
+        () => signals_methods.signalsGetDeletion(config,
+            deletionId: '01J9ZX0N5Q7M2K3R4S5T6V7W8X'),
       );
     });
 
     test('signalsGetExport', () async {
       final example = MethodExample('signals_get_export');
-      final actual = await signals_methods.signalsGetExport(config, exportId: '9f13c09c-c877-436b-9863-dcc39c9dd737');
+      final actual = await signals_methods.signalsGetExport(config,
+          exportId: '9f13c09c-c877-436b-9863-dcc39c9dd737');
       example.expectAnswer(actual);
     });
 
@@ -101,7 +111,8 @@ void main() {
       final example = MethodExample('signals_get_export', '401');
       await example.expectError(
         401,
-        () => signals_methods.signalsGetExport(config, exportId: '9f13c09c-c877-436b-9863-dcc39c9dd737'),
+        () => signals_methods.signalsGetExport(config,
+            exportId: '9f13c09c-c877-436b-9863-dcc39c9dd737'),
       );
     });
 
@@ -114,11 +125,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsGetExportDownload answers 401 with its declared error body', () async {
+    test('signalsGetExportDownload answers 401 with its declared error body',
+        () async {
       final example = MethodExample('signals_get_export_download', '401');
       await example.expectError(
         401,
-        () => signals_methods.signalsGetExportDownload(config, exportId: '9f13c09c-c877-436b-9863-dcc39c9dd737'),
+        () => signals_methods.signalsGetExportDownload(config,
+            exportId: '9f13c09c-c877-436b-9863-dcc39c9dd737'),
       );
     });
 
@@ -128,9 +141,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsGetExportOptions answers 401 with its declared error body', () async {
+    test('signalsGetExportOptions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('signals_get_export_options', '401');
-      await example.expectError(401, () => signals_methods.signalsGetExportOptions(config));
+      await example.expectError(
+          401, () => signals_methods.signalsGetExportOptions(config));
     });
 
     test('signalsListAgentSessions', () async {
@@ -147,7 +162,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsListAgentSessions answers 401 with its declared error body', () async {
+    test('signalsListAgentSessions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('signals_list_agent_sessions', '401');
       await example.expectError(
         401,
@@ -172,11 +188,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsListConsents answers 400 with its declared error body', () async {
+    test('signalsListConsents answers 400 with its declared error body',
+        () async {
       final example = MethodExample('signals_list_consents', '400');
       await example.expectError(
         400,
-        () => signals_methods.signalsListConsents(config, source: SignalsListConsentsSource.fromJson('inference')),
+        () => signals_methods.signalsListConsents(config,
+            source: SignalsListConsentsSource.fromJson('inference')),
       );
     });
 
@@ -190,25 +208,30 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsListDeletions answers 400 with its declared error body', () async {
+    test('signalsListDeletions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('signals_list_deletions', '400');
       await example.expectError(
         400,
-        () => signals_methods.signalsListDeletions(config, limit: 20, after: 'eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0='),
+        () => signals_methods.signalsListDeletions(config,
+            limit: 20, after: 'eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0='),
       );
     });
 
     test('signalsListExports', () async {
       final example = MethodExample('signals_list_exports');
-      final actual = await signals_methods.signalsListExports(config, limit: 20, after: 'eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=');
+      final actual = await signals_methods.signalsListExports(config,
+          limit: 20, after: 'eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=');
       example.expectAnswer(actual);
     });
 
-    test('signalsListExports answers 401 with its declared error body', () async {
+    test('signalsListExports answers 401 with its declared error body',
+        () async {
       final example = MethodExample('signals_list_exports', '401');
       await example.expectError(
         401,
-        () => signals_methods.signalsListExports(config, limit: 20, after: 'eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0='),
+        () => signals_methods.signalsListExports(config,
+            limit: 20, after: 'eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0='),
       );
     });
 
@@ -226,7 +249,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsListSessionDialogues answers 401 with its declared error body', () async {
+    test('signalsListSessionDialogues answers 401 with its declared error body',
+        () async {
       final example = MethodExample('signals_list_session_dialogues', '401');
       await example.expectError(
         401,
@@ -252,7 +276,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsUpdateConsent answers 400 with its declared error body', () async {
+    test('signalsUpdateConsent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('signals_update_consent', '400');
       await example.expectError(
         400,
@@ -274,7 +299,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('signalsUpdateTeamConsent answers 400 with its declared error body', () async {
+    test('signalsUpdateTeamConsent answers 400 with its declared error body',
+        () async {
       final example = MethodExample('signals_update_team_consent', '400');
       await example.expectError(
         400,

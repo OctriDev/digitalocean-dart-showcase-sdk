@@ -6,9 +6,9 @@ part of '../digital_ocean.dart';
 class AccountNamespace {
   final ClientConfig _config;
   AccountNamespace(ClientConfig config) : _config = config;
+
   /// To show information about the current user account, send a GET request to `/v2/account`.
   Future<AccountResponse> get({RequestOptions? requestOptions}) async {
     return account_methods.accountGet(_config, requestOptions: requestOptions);
   }
-
 }

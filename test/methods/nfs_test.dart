@@ -3,7 +3,8 @@
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
 import 'package:octridev_digitalocean/methods/nfs.dart' as nfs_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -44,13 +45,15 @@ void main() {
         shareId: 'baf4827c-6fa9-456f-9dbd-9ddfcacd0720',
         name: 'other-vpc',
         path: '/other-vpc',
-        accessPolicy: AccessPolicy.fromJson((example.argument('accessPolicy') as Map).cast<String, dynamic>()),
+        accessPolicy: AccessPolicy.fromJson(
+            (example.argument('accessPolicy') as Map).cast<String, dynamic>()),
         vpcId: '3f34cdb2-1e4f-4100-b5c7-f55f2762085f',
       );
       example.expectAnswer(actual);
     });
 
-    test('nfsCreateAccessPoint answers 400 with its declared error body', () async {
+    test('nfsCreateAccessPoint answers 400 with its declared error body',
+        () async {
       final example = MethodExample('nfs_create_access_point', '400');
       await example.expectError(
         400,
@@ -59,21 +62,25 @@ void main() {
           shareId: 'baf4827c-6fa9-456f-9dbd-9ddfcacd0720',
           name: 'other-vpc',
           path: '/other-vpc',
-          accessPolicy: AccessPolicy.fromJson((example.argument('accessPolicy') as Map).cast<String, dynamic>()),
+          accessPolicy: AccessPolicy.fromJson(
+              (example.argument('accessPolicy') as Map)
+                  .cast<String, dynamic>()),
           vpcId: '3f34cdb2-1e4f-4100-b5c7-f55f2762085f',
         ),
       );
     });
 
     test('nfsDelete', () async {
-      await nfs_methods.nfsDelete(config, nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1');
+      await nfs_methods.nfsDelete(config,
+          nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1');
     });
 
     test('nfsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('nfs_delete', '401');
       await example.expectError(
         401,
-        () => nfs_methods.nfsDelete(config, nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1'),
+        () => nfs_methods.nfsDelete(config,
+            nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1'),
       );
     });
 
@@ -86,11 +93,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('nfsDeleteAccessPoint answers 400 with its declared error body', () async {
+    test('nfsDeleteAccessPoint answers 400 with its declared error body',
+        () async {
       final example = MethodExample('nfs_delete_access_point', '400');
       await example.expectError(
         400,
-        () => nfs_methods.nfsDeleteAccessPoint(config, accessPointId: 'becd9f04-8afa-4ccd-b03e-9676447df603'),
+        () => nfs_methods.nfsDeleteAccessPoint(config,
+            accessPointId: 'becd9f04-8afa-4ccd-b03e-9676447df603'),
       );
     });
 
@@ -102,7 +111,8 @@ void main() {
       );
     });
 
-    test('nfsDeleteSnapshot answers 401 with its declared error body', () async {
+    test('nfsDeleteSnapshot answers 401 with its declared error body',
+        () async {
       final example = MethodExample('nfs_delete_snapshot', '401');
       await example.expectError(
         401,
@@ -116,7 +126,8 @@ void main() {
 
     test('nfsGet', () async {
       final example = MethodExample('nfs_get');
-      final actual = await nfs_methods.nfsGet(config, nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1');
+      final actual = await nfs_methods.nfsGet(config,
+          nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1');
       example.expectAnswer(actual);
     });
 
@@ -124,21 +135,25 @@ void main() {
       final example = MethodExample('nfs_get', '401');
       await example.expectError(
         401,
-        () => nfs_methods.nfsGet(config, nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1'),
+        () => nfs_methods.nfsGet(config,
+            nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1'),
       );
     });
 
     test('nfsGetAccessPoint', () async {
       final example = MethodExample('nfs_get_access_point');
-      final actual = await nfs_methods.nfsGetAccessPoint(config, accessPointId: 'becd9f04-8afa-4ccd-b03e-9676447df603');
+      final actual = await nfs_methods.nfsGetAccessPoint(config,
+          accessPointId: 'becd9f04-8afa-4ccd-b03e-9676447df603');
       example.expectAnswer(actual);
     });
 
-    test('nfsGetAccessPoint answers 401 with its declared error body', () async {
+    test('nfsGetAccessPoint answers 401 with its declared error body',
+        () async {
       final example = MethodExample('nfs_get_access_point', '401');
       await example.expectError(
         401,
-        () => nfs_methods.nfsGetAccessPoint(config, accessPointId: 'becd9f04-8afa-4ccd-b03e-9676447df603'),
+        () => nfs_methods.nfsGetAccessPoint(config,
+            accessPointId: 'becd9f04-8afa-4ccd-b03e-9676447df603'),
       );
     });
 
@@ -156,7 +171,9 @@ void main() {
       final example = MethodExample('nfs_get_snapshot', '401');
       await example.expectError(
         401,
-        () => nfs_methods.nfsGetSnapshot(config, nfsSnapshotId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d', region: 'atl1'),
+        () => nfs_methods.nfsGetSnapshot(config,
+            nfsSnapshotId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d',
+            region: 'atl1'),
       );
     });
 
@@ -168,7 +185,8 @@ void main() {
 
     test('nfsList answers 401 with its declared error body', () async {
       final example = MethodExample('nfs_list', '401');
-      await example.expectError(401, () => nfs_methods.nfsList(config, region: 'atl1'));
+      await example.expectError(
+          401, () => nfs_methods.nfsList(config, region: 'atl1'));
     });
 
     test('nfsListAccessPoints', () async {
@@ -181,7 +199,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('nfsListAccessPoints answers 400 with its declared error body', () async {
+    test('nfsListAccessPoints answers 400 with its declared error body',
+        () async {
       final example = MethodExample('nfs_list_access_points', '400');
       await example.expectError(
         400,
@@ -207,7 +226,8 @@ void main() {
       final example = MethodExample('nfs_list_snapshot', '401');
       await example.expectError(
         401,
-        () => nfs_methods.nfsListSnapshot(config, region: 'atl1', shareId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d'),
+        () => nfs_methods.nfsListSnapshot(config,
+            region: 'atl1', shareId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d'),
       );
     });
   });

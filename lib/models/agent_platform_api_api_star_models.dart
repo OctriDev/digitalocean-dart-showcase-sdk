@@ -8,16 +8,23 @@ part of 'agent_platform_api_api_star.dart';
 class ApiStarMetric implements SdkJsonModel {
   /// Optional `string` value serialized in the `metric_uuid` wire field.
   final String? metricUuid;
+
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// The success threshold for the star metric.
   /// This is a value that the metric must reach to be considered successful.
   final double? successThreshold;
+
   /// The success threshold for the star metric.
   /// This is a percentage value between 0 and 100.
   final int? successThresholdPct;
 
-  const ApiStarMetric({this.metricUuid, this.name, this.successThreshold, this.successThresholdPct});
+  const ApiStarMetric(
+      {this.metricUuid,
+      this.name,
+      this.successThreshold,
+      this.successThresholdPct});
 
   ApiStarMetric Function({
     String? metricUuid,
@@ -31,68 +38,94 @@ class ApiStarMetric implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? successThreshold = sdkOmittedValue,
     Object? successThresholdPct = sdkOmittedValue,
-  }) => ApiStarMetric(
-    metricUuid: identical(metricUuid, sdkOmittedValue) ? this.metricUuid : metricUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    successThreshold: identical(
-      successThreshold,
-      sdkOmittedValue,
-    ) ? this.successThreshold : successThreshold as double?,
-    successThresholdPct: identical(
-      successThresholdPct,
-      sdkOmittedValue,
-    ) ? this.successThresholdPct : successThresholdPct as int?,
-  );
+  }) =>
+      ApiStarMetric(
+        metricUuid: identical(metricUuid, sdkOmittedValue)
+            ? this.metricUuid
+            : metricUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        successThreshold: identical(
+          successThreshold,
+          sdkOmittedValue,
+        )
+            ? this.successThreshold
+            : successThreshold as double?,
+        successThresholdPct: identical(
+          successThresholdPct,
+          sdkOmittedValue,
+        )
+            ? this.successThresholdPct
+            : successThresholdPct as int?,
+      );
 
-  factory ApiStarMetric.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiStarMetric(
-    metricUuid: json['metric_uuid'] as String?,
-    name: json['name'] as String?,
-    successThreshold: (json['success_threshold'] as num?)?.toDouble(),
-    successThresholdPct: (json['success_threshold_pct'] as num?)?.toInt(),
-  ), json);
+  factory ApiStarMetric.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiStarMetric(
+        metricUuid: json['metric_uuid'] as String?,
+        name: json['name'] as String?,
+        successThreshold: (json['success_threshold'] as num?)?.toDouble(),
+        successThresholdPct: (json['success_threshold_pct'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metricUuid case final value?) 'metric_uuid': value,
-    if (name case final value?) 'name': value,
-    if (successThreshold case final value?) 'success_threshold': value,
-    if (successThresholdPct case final value?) 'success_threshold_pct': value,
-  };
+        if (metricUuid case final value?) 'metric_uuid': value,
+        if (name case final value?) 'name': value,
+        if (successThreshold case final value?) 'success_threshold': value,
+        if (successThresholdPct case final value?)
+          'success_threshold_pct': value,
+      };
 }
 
 /// Star metric summary with identifying details and threshold.
 class ApiStarMetricSummary implements SdkJsonModel {
   /// Optional `string` value serialized in the `metric_name` wire field.
   final String? metricName;
+
   /// Optional `string` value serialized in the `metric_uuid` wire field.
   final String? metricUuid;
+
   /// Optional `float`-formatted value serialized in the `threshold` wire field.
   final double? threshold;
 
-  const ApiStarMetricSummary({this.metricName, this.metricUuid, this.threshold});
+  const ApiStarMetricSummary(
+      {this.metricName, this.metricUuid, this.threshold});
 
-  ApiStarMetricSummary Function({String? metricName, String? metricUuid, double? threshold}) get copyWith => _copyWith;
+  ApiStarMetricSummary Function(
+      {String? metricName,
+      String? metricUuid,
+      double? threshold}) get copyWith => _copyWith;
 
   ApiStarMetricSummary _copyWith({
     Object? metricName = sdkOmittedValue,
     Object? metricUuid = sdkOmittedValue,
     Object? threshold = sdkOmittedValue,
-  }) => ApiStarMetricSummary(
-    metricName: identical(metricName, sdkOmittedValue) ? this.metricName : metricName as String?,
-    metricUuid: identical(metricUuid, sdkOmittedValue) ? this.metricUuid : metricUuid as String?,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as double?,
-  );
+  }) =>
+      ApiStarMetricSummary(
+        metricName: identical(metricName, sdkOmittedValue)
+            ? this.metricName
+            : metricName as String?,
+        metricUuid: identical(metricUuid, sdkOmittedValue)
+            ? this.metricUuid
+            : metricUuid as String?,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as double?,
+      );
 
-  factory ApiStarMetricSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiStarMetricSummary(
-    metricName: json['metric_name'] as String?,
-    metricUuid: json['metric_uuid'] as String?,
-    threshold: (json['threshold'] as num?)?.toDouble(),
-  ), json);
+  factory ApiStarMetricSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiStarMetricSummary(
+            metricName: json['metric_name'] as String?,
+            metricUuid: json['metric_uuid'] as String?,
+            threshold: (json['threshold'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metricName case final value?) 'metric_name': value,
-    if (metricUuid case final value?) 'metric_uuid': value,
-    if (threshold case final value?) 'threshold': value,
-  };
+        if (metricName case final value?) 'metric_name': value,
+        if (metricUuid case final value?) 'metric_uuid': value,
+        if (threshold case final value?) 'threshold': value,
+      };
 }

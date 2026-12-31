@@ -8,37 +8,49 @@ part of 'harness_runtime.dart';
 class CronConfig implements SdkJsonModel {
   /// Cron expression; must parse with the scanner's cron library.
   final String? cronExpr;
+
   /// IANA timezone (e.g. "America/New_York").
   final String? timezone;
+
   /// Read-only; server-computed next fire time.
   final String? nextRunAt;
 
   const CronConfig({this.cronExpr, this.timezone, this.nextRunAt});
 
-  CronConfig Function({String? cronExpr, String? timezone, String? nextRunAt}) get copyWith => _copyWith;
+  CronConfig Function({String? cronExpr, String? timezone, String? nextRunAt})
+      get copyWith => _copyWith;
 
   CronConfig _copyWith({
     Object? cronExpr = sdkOmittedValue,
     Object? timezone = sdkOmittedValue,
     Object? nextRunAt = sdkOmittedValue,
-  }) => CronConfig(
-    cronExpr: identical(cronExpr, sdkOmittedValue) ? this.cronExpr : cronExpr as String?,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String?,
-    nextRunAt: identical(nextRunAt, sdkOmittedValue) ? this.nextRunAt : nextRunAt as String?,
-  );
+  }) =>
+      CronConfig(
+        cronExpr: identical(cronExpr, sdkOmittedValue)
+            ? this.cronExpr
+            : cronExpr as String?,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String?,
+        nextRunAt: identical(nextRunAt, sdkOmittedValue)
+            ? this.nextRunAt
+            : nextRunAt as String?,
+      );
 
-  factory CronConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CronConfig(
-    cronExpr: json['cron_expr'] as String?,
-    timezone: json['timezone'] as String?,
-    nextRunAt: json['next_run_at'] as String?,
-  ), json);
+  factory CronConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CronConfig(
+        cronExpr: json['cron_expr'] as String?,
+        timezone: json['timezone'] as String?,
+        nextRunAt: json['next_run_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cronExpr case final value?) 'cron_expr': value,
-    if (timezone case final value?) 'timezone': value,
-    if (nextRunAt case final value?) 'next_run_at': value,
-  };
+        if (cronExpr case final value?) 'cron_expr': value,
+        if (timezone case final value?) 'timezone': value,
+        if (nextRunAt case final value?) 'next_run_at': value,
+      };
 }
 
 /// Per-signal DigitalOcean Insights telemetry opt-in, mirroring the Insights-owned schema insights.telemetry.opt_in.
@@ -48,41 +60,52 @@ class InsightsOptIn implements SdkJsonModel {
   /// Accepted and stored for parity with the Insights schema, but metrics are always collected: unregistered metrics
   /// are dropped at ingest rather than opted out of here.
   final bool? metrics;
+
   /// Whether the agent's logs are sent to Insights.
   final bool? logs;
+
   /// Whether the agent's traces are sent to Insights.
   final bool? traces;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const InsightsOptIn({this.metrics, this.logs, this.traces, this.clear = const {}});
+  const InsightsOptIn(
+      {this.metrics, this.logs, this.traces, this.clear = const {}});
 
-  InsightsOptIn Function({bool? metrics, bool? logs, bool? traces}) get copyWith => _copyWith;
+  InsightsOptIn Function({bool? metrics, bool? logs, bool? traces})
+      get copyWith => _copyWith;
 
   InsightsOptIn _copyWith({
     Object? metrics = sdkOmittedValue,
     Object? logs = sdkOmittedValue,
     Object? traces = sdkOmittedValue,
-  }) => InsightsOptIn(
-    metrics: identical(metrics, sdkOmittedValue) ? this.metrics : metrics as bool?,
-    logs: identical(logs, sdkOmittedValue) ? this.logs : logs as bool?,
-    traces: identical(traces, sdkOmittedValue) ? this.traces : traces as bool?,
-    clear: clear,
-  );
+  }) =>
+      InsightsOptIn(
+        metrics: identical(metrics, sdkOmittedValue)
+            ? this.metrics
+            : metrics as bool?,
+        logs: identical(logs, sdkOmittedValue) ? this.logs : logs as bool?,
+        traces:
+            identical(traces, sdkOmittedValue) ? this.traces : traces as bool?,
+        clear: clear,
+      );
 
-  factory InsightsOptIn.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InsightsOptIn(
-    metrics: json['metrics'] as bool?,
-    logs: json['logs'] as bool?,
-    traces: json['traces'] as bool?,
-  ), json);
+  factory InsightsOptIn.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InsightsOptIn(
+        metrics: json['metrics'] as bool?,
+        logs: json['logs'] as bool?,
+        traces: json['traces'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'metrics', 'logs', 'traces'}),
-    if (metrics case final value?) 'metrics': value,
-    if (logs case final value?) 'logs': value,
-    if (traces case final value?) 'traces': value,
-  };
+        ...sdkClearedFields(clear, const {'metrics', 'logs', 'traces'}),
+        if (metrics case final value?) 'metrics': value,
+        if (logs case final value?) 'logs': value,
+        if (traces case final value?) 'traces': value,
+      };
 }
 
 /// Customer-declared tool-execution permission policy (spec.permissions). REQUEST only: the policy engine resolves it
@@ -91,16 +114,20 @@ class InsightsOptIn implements SdkJsonModel {
 class Permissions implements SdkJsonModel {
   /// Disposition for tool calls that match no rule. Defaults to "ask" when omitted.
   final PermissionsDefaultAction? defaultAction;
+
   /// Ordered match→action rules. Declared order is authoritative: the LAST matching rule wins (author-order
   /// last-match).
   final List<PermissionRule>? rules;
+
   /// Filesystem boundary, enforced by the microVM (read-only root + bind-mounted writable roots) for every agent.
   final PermissionFilesystem? filesystem;
+
   /// Network boundary. Narrows (subtract-only) spec.sandbox.egress; link-local/internal addresses stay blocked by the
   /// broader egress policy.
   final PermissionNetwork? network;
 
-  const Permissions({this.defaultAction, this.rules, this.filesystem, this.network});
+  const Permissions(
+      {this.defaultAction, this.rules, this.filesystem, this.network});
 
   Permissions Function({
     PermissionsDefaultAction? defaultAction,
@@ -114,34 +141,52 @@ class Permissions implements SdkJsonModel {
     Object? rules = sdkOmittedValue,
     Object? filesystem = sdkOmittedValue,
     Object? network = sdkOmittedValue,
-  }) => Permissions(
-    defaultAction: identical(
-      defaultAction,
-      sdkOmittedValue,
-    ) ? this.defaultAction : defaultAction as PermissionsDefaultAction?,
-    rules: identical(rules, sdkOmittedValue) ? this.rules : rules as List<PermissionRule>?,
-    filesystem: identical(filesystem, sdkOmittedValue) ? this.filesystem : filesystem as PermissionFilesystem?,
-    network: identical(network, sdkOmittedValue) ? this.network : network as PermissionNetwork?,
-  );
+  }) =>
+      Permissions(
+        defaultAction: identical(
+          defaultAction,
+          sdkOmittedValue,
+        )
+            ? this.defaultAction
+            : defaultAction as PermissionsDefaultAction?,
+        rules: identical(rules, sdkOmittedValue)
+            ? this.rules
+            : rules as List<PermissionRule>?,
+        filesystem: identical(filesystem, sdkOmittedValue)
+            ? this.filesystem
+            : filesystem as PermissionFilesystem?,
+        network: identical(network, sdkOmittedValue)
+            ? this.network
+            : network as PermissionNetwork?,
+      );
 
-  factory Permissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Permissions(
-    defaultAction: json['defaultAction'] != null
-      ? PermissionsDefaultAction.fromJson(json['defaultAction'] as String)
-      : null,
-    rules: (json['rules'] as List?)?.map((e) => PermissionRule.fromJson(e as Map<String, dynamic>)).toList(),
-    filesystem: json['filesystem'] != null ? PermissionFilesystem.fromJson(
-      json['filesystem'] as Map<String, dynamic>
-    ) : null,
-    network: json['network'] != null ? PermissionNetwork.fromJson(json['network'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Permissions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Permissions(
+        defaultAction: json['defaultAction'] != null
+            ? PermissionsDefaultAction.fromJson(json['defaultAction'] as String)
+            : null,
+        rules: (json['rules'] as List?)
+            ?.map((e) => PermissionRule.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        filesystem: json['filesystem'] != null
+            ? PermissionFilesystem.fromJson(
+                json['filesystem'] as Map<String, dynamic>)
+            : null,
+        network: json['network'] != null
+            ? PermissionNetwork.fromJson(
+                json['network'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (defaultAction case final value?) 'defaultAction': value.toJson(),
-    if (rules case final value?) 'rules': value.map((item) => item.toJson()).toList(),
-    if (filesystem case final value?) 'filesystem': value.toJson(),
-    if (network case final value?) 'network': value.toJson(),
-  };
+        if (defaultAction case final value?) 'defaultAction': value.toJson(),
+        if (rules case final value?)
+          'rules': value.map((item) => item.toJson()).toList(),
+        if (filesystem case final value?) 'filesystem': value.toJson(),
+        if (network case final value?) 'network': value.toJson(),
+      };
 }
 
 /// Slack destination on create/update. webhook_url is required when mode=slack; must be
@@ -155,16 +200,23 @@ class SlackOutputWrite implements SdkJsonModel {
 
   SlackOutputWrite Function({String webhookUrl}) get copyWith => _copyWith;
 
-  SlackOutputWrite _copyWith({Object? webhookUrl = sdkOmittedValue}) => SlackOutputWrite(
-    webhookUrl: identical(webhookUrl, sdkOmittedValue) ? this.webhookUrl : webhookUrl as String,
-  );
+  SlackOutputWrite _copyWith({Object? webhookUrl = sdkOmittedValue}) =>
+      SlackOutputWrite(
+        webhookUrl: identical(webhookUrl, sdkOmittedValue)
+            ? this.webhookUrl
+            : webhookUrl as String,
+      );
 
-  factory SlackOutputWrite.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SlackOutputWrite(
-    webhookUrl: sdkRequired<String>(json['webhook_url'] as String?, 'webhook_url'),
-  ), json);
+  factory SlackOutputWrite.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SlackOutputWrite(
+            webhookUrl: sdkRequired<String>(
+                json['webhook_url'] as String?, 'webhook_url'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'webhook_url': webhookUrl,
-  };
+        'webhook_url': webhookUrl,
+      };
 }

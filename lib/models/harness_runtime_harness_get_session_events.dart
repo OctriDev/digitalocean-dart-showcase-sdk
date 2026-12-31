@@ -9,34 +9,49 @@ part of 'harness_runtime.dart';
 class StreamEvent implements SdkJsonModel {
   /// Optional `string` value serialized in the `event_id` wire field.
   final String? eventId;
+
   /// Optional `string` value serialized in the `run_id` wire field.
   final String? runId;
+
   /// DO Team ID rendered as a decimal string.
   final String? tenantId;
+
   /// Optional `string` value serialized in the `session_id` wire field.
   final String? sessionId;
+
   /// Optional `string` value serialized in the `trace_parent` wire field.
   final String? traceParent;
+
   /// Optional `date-time`-formatted value serialized in the `timestamp` wire field.
   final String? timestamp;
+
   /// Producer-supplied sequence number; nonzero values increase monotonically within an ingress stream.
   final int? seq;
+
   /// Optional `string` value serialized in the `source_event_id` wire field.
   final String? sourceEventId;
+
   /// Optional `string` value serialized in the `source_event_type` wire field.
   final String? sourceEventType;
+
   /// Optional runtime-native tenant identifier; distinct from authoritative tenant_id.
   final String? sourceTenantId;
+
   /// Server-assigned component that submitted the event.
   final StreamEventProducer? producer;
+
   /// Optional `string` value serialized in the `definition_id` wire field.
   final String? definitionId;
+
   /// Optional `string` value serialized in the `revision_id` wire field.
   final String? revisionId;
+
   /// Optional `string` value serialized in the `credential_binding_set_id` wire field.
   final String? credentialBindingSetId;
+
   /// Canonical SPI event type. The SSE `event:` field carries the same value.
   final StreamEventType? type;
+
   /// Type-specific payload, discriminated by `type` (canonical SPI shapes; numeric fields are JSON numbers):
   /// - run.started: {agent}
   /// - run.token_delta: {text}
@@ -114,64 +129,102 @@ class StreamEvent implements SdkJsonModel {
     Object? credentialBindingSetId = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => StreamEvent(
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as String?,
-    tenantId: identical(tenantId, sdkOmittedValue) ? this.tenantId : tenantId as String?,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    traceParent: identical(traceParent, sdkOmittedValue) ? this.traceParent : traceParent as String?,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String?,
-    seq: identical(seq, sdkOmittedValue) ? this.seq : seq as int?,
-    sourceEventId: identical(sourceEventId, sdkOmittedValue) ? this.sourceEventId : sourceEventId as String?,
-    sourceEventType: identical(sourceEventType, sdkOmittedValue) ? this.sourceEventType : sourceEventType as String?,
-    sourceTenantId: identical(sourceTenantId, sdkOmittedValue) ? this.sourceTenantId : sourceTenantId as String?,
-    producer: identical(producer, sdkOmittedValue) ? this.producer : producer as StreamEventProducer?,
-    definitionId: identical(definitionId, sdkOmittedValue) ? this.definitionId : definitionId as String?,
-    revisionId: identical(revisionId, sdkOmittedValue) ? this.revisionId : revisionId as String?,
-    credentialBindingSetId: identical(
-      credentialBindingSetId,
-      sdkOmittedValue,
-    ) ? this.credentialBindingSetId : credentialBindingSetId as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as StreamEventType?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as Map<String, dynamic>?,
-  );
+  }) =>
+      StreamEvent(
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        runId:
+            identical(runId, sdkOmittedValue) ? this.runId : runId as String?,
+        tenantId: identical(tenantId, sdkOmittedValue)
+            ? this.tenantId
+            : tenantId as String?,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        traceParent: identical(traceParent, sdkOmittedValue)
+            ? this.traceParent
+            : traceParent as String?,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String?,
+        seq: identical(seq, sdkOmittedValue) ? this.seq : seq as int?,
+        sourceEventId: identical(sourceEventId, sdkOmittedValue)
+            ? this.sourceEventId
+            : sourceEventId as String?,
+        sourceEventType: identical(sourceEventType, sdkOmittedValue)
+            ? this.sourceEventType
+            : sourceEventType as String?,
+        sourceTenantId: identical(sourceTenantId, sdkOmittedValue)
+            ? this.sourceTenantId
+            : sourceTenantId as String?,
+        producer: identical(producer, sdkOmittedValue)
+            ? this.producer
+            : producer as StreamEventProducer?,
+        definitionId: identical(definitionId, sdkOmittedValue)
+            ? this.definitionId
+            : definitionId as String?,
+        revisionId: identical(revisionId, sdkOmittedValue)
+            ? this.revisionId
+            : revisionId as String?,
+        credentialBindingSetId: identical(
+          credentialBindingSetId,
+          sdkOmittedValue,
+        )
+            ? this.credentialBindingSetId
+            : credentialBindingSetId as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as StreamEventType?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as Map<String, dynamic>?,
+      );
 
-  factory StreamEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StreamEvent(
-    eventId: json['event_id'] as String?,
-    runId: json['run_id'] as String?,
-    tenantId: json['tenant_id'] as String?,
-    sessionId: json['session_id'] as String?,
-    traceParent: json['trace_parent'] as String?,
-    timestamp: json['timestamp'] as String?,
-    seq: (json['seq'] as num?)?.toInt(),
-    sourceEventId: json['source_event_id'] as String?,
-    sourceEventType: json['source_event_type'] as String?,
-    sourceTenantId: json['source_tenant_id'] as String?,
-    producer: json['producer'] != null ? StreamEventProducer.fromJson(json['producer'] as String) : null,
-    definitionId: json['definition_id'] as String?,
-    revisionId: json['revision_id'] as String?,
-    credentialBindingSetId: json['credential_binding_set_id'] as String?,
-    type: json['type'] != null ? StreamEventType.fromJson(json['type'] as String) : null,
-    data: json['data'] == null ? null : json['data'] as Map<String, dynamic>,
-  ), json);
+  factory StreamEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      StreamEvent(
+        eventId: json['event_id'] as String?,
+        runId: json['run_id'] as String?,
+        tenantId: json['tenant_id'] as String?,
+        sessionId: json['session_id'] as String?,
+        traceParent: json['trace_parent'] as String?,
+        timestamp: json['timestamp'] as String?,
+        seq: (json['seq'] as num?)?.toInt(),
+        sourceEventId: json['source_event_id'] as String?,
+        sourceEventType: json['source_event_type'] as String?,
+        sourceTenantId: json['source_tenant_id'] as String?,
+        producer: json['producer'] != null
+            ? StreamEventProducer.fromJson(json['producer'] as String)
+            : null,
+        definitionId: json['definition_id'] as String?,
+        revisionId: json['revision_id'] as String?,
+        credentialBindingSetId: json['credential_binding_set_id'] as String?,
+        type: json['type'] != null
+            ? StreamEventType.fromJson(json['type'] as String)
+            : null,
+        data:
+            json['data'] == null ? null : json['data'] as Map<String, dynamic>,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eventId case final value?) 'event_id': value,
-    if (runId case final value?) 'run_id': value,
-    if (tenantId case final value?) 'tenant_id': value,
-    if (sessionId case final value?) 'session_id': value,
-    if (traceParent case final value?) 'trace_parent': value,
-    if (timestamp case final value?) 'timestamp': value,
-    if (seq case final value?) 'seq': value,
-    if (sourceEventId case final value?) 'source_event_id': value,
-    if (sourceEventType case final value?) 'source_event_type': value,
-    if (sourceTenantId case final value?) 'source_tenant_id': value,
-    if (producer case final value?) 'producer': value.toJson(),
-    if (definitionId case final value?) 'definition_id': value,
-    if (revisionId case final value?) 'revision_id': value,
-    if (credentialBindingSetId case final value?) 'credential_binding_set_id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (data case final value?) 'data': value,
-  };
+        if (eventId case final value?) 'event_id': value,
+        if (runId case final value?) 'run_id': value,
+        if (tenantId case final value?) 'tenant_id': value,
+        if (sessionId case final value?) 'session_id': value,
+        if (traceParent case final value?) 'trace_parent': value,
+        if (timestamp case final value?) 'timestamp': value,
+        if (seq case final value?) 'seq': value,
+        if (sourceEventId case final value?) 'source_event_id': value,
+        if (sourceEventType case final value?) 'source_event_type': value,
+        if (sourceTenantId case final value?) 'source_tenant_id': value,
+        if (producer case final value?) 'producer': value.toJson(),
+        if (definitionId case final value?) 'definition_id': value,
+        if (revisionId case final value?) 'revision_id': value,
+        if (credentialBindingSetId case final value?)
+          'credential_binding_set_id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (data case final value?) 'data': value,
+      };
 }

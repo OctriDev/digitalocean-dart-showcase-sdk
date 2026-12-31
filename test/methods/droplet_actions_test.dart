@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/droplet_actions.dart' as droplet_actions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/droplet_actions.dart'
+    as droplet_actions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,29 +13,35 @@ void main() {
   groupMethodTests('droplet_actions', (config) {
     test('dropletActionsGet', () async {
       final example = MethodExample('dropletActions_get');
-      final actual = await droplet_actions_methods.dropletActionsGet(config, dropletId: 3164444, actionId: 36804636);
+      final actual = await droplet_actions_methods.dropletActionsGet(config,
+          dropletId: 3164444, actionId: 36804636);
       example.expectAnswer(actual);
     });
 
-    test('dropletActionsGet answers 401 with its declared error body', () async {
+    test('dropletActionsGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dropletActions_get', '401');
       await example.expectError(
         401,
-        () => droplet_actions_methods.dropletActionsGet(config, dropletId: 3164444, actionId: 36804636),
+        () => droplet_actions_methods.dropletActionsGet(config,
+            dropletId: 3164444, actionId: 36804636),
       );
     });
 
     test('dropletActionsList', () async {
       final example = MethodExample('dropletActions_list');
-      final actual = await droplet_actions_methods.dropletActionsList(config, dropletId: 3164444, perPage: 2, page: 1);
+      final actual = await droplet_actions_methods.dropletActionsList(config,
+          dropletId: 3164444, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('dropletActionsList answers 401 with its declared error body', () async {
+    test('dropletActionsList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dropletActions_list', '401');
       await example.expectError(
         401,
-        () => droplet_actions_methods.dropletActionsList(config, dropletId: 3164444, perPage: 2, page: 1),
+        () => droplet_actions_methods.dropletActionsList(config,
+            dropletId: 3164444, perPage: 2, page: 1),
       );
     });
 
@@ -50,7 +58,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dropletActionsPost answers 401 with its declared error body', () async {
+    test('dropletActionsPost answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dropletActions_post', '401');
       await example.expectError(
         401,
@@ -75,14 +84,16 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dropletActionsPostByTag answers 401 with its declared error body', () async {
+    test('dropletActionsPostByTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dropletActions_post_byTag', '401');
       await example.expectError(
         401,
         () => droplet_actions_methods.dropletActionsPostByTag(
           config,
           tagName: 'env:prod',
-          body: DropletActionsPostByTagBody.fromJson({'type': 'enable_backups'}),
+          body:
+              DropletActionsPostByTagBody.fromJson({'type': 'enable_backups'}),
         ),
       );
     });

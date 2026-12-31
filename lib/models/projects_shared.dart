@@ -13,32 +13,44 @@ class ExistingProject implements SdkJsonModel {
 
   ExistingProject Function({Project? project}) get copyWith => _copyWith;
 
-  ExistingProject _copyWith({Object? project = sdkOmittedValue}) => ExistingProject(
-    project: identical(project, sdkOmittedValue) ? this.project : project as Project?,
-  );
+  ExistingProject _copyWith({Object? project = sdkOmittedValue}) =>
+      ExistingProject(
+        project: identical(project, sdkOmittedValue)
+            ? this.project
+            : project as Project?,
+      );
 
-  factory ExistingProject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingProject(
-    project: json['project'] != null ? Project.fromJson(json['project'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingProject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExistingProject(
+        project: json['project'] != null
+            ? Project.fromJson(json['project'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (project case final value?) 'project': value.toJson(),
-  };
+        if (project case final value?) 'project': value.toJson(),
+      };
 }
 
 /// Typed representation of the `Project` API schema.
 class Project implements SdkJsonModel {
   /// The unique universal identifier of this project.
   final String? id;
+
   /// The unique universal identifier of the project owner.
   final String? ownerUuid;
+
   /// The integer id of the project owner.
   final int? ownerId;
+
   /// The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
   final String? name;
+
   /// The description of the project. The maximum length is 255 characters.
   final String? description;
+
   /// The purpose of the project. The maximum length is 255 characters. It can
   /// have one of the following values:
   /// - Just trying out DigitalOcean
@@ -53,12 +65,16 @@ class Project implements SdkJsonModel {
   /// If another value for purpose is specified, for example, "your custom purpose",
   /// your purpose will be stored as `Other: your custom purpose`.
   final String? purpose;
+
   /// The environment of the project's resources.
   final ProjectBaseEnvironment? environment;
+
   /// A time value given in ISO8601 combined date and time format that represents when the project was created.
   final String? createdAt;
+
   /// A time value given in ISO8601 combined date and time format that represents when the project was updated.
   final String? updatedAt;
+
   /// If true, all resources will be added to this project if no project is specified.
   final bool? isDefault;
 
@@ -99,59 +115,85 @@ class Project implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? isDefault = sdkOmittedValue,
-  }) => Project(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    ownerUuid: identical(ownerUuid, sdkOmittedValue) ? this.ownerUuid : ownerUuid as String?,
-    ownerId: identical(ownerId, sdkOmittedValue) ? this.ownerId : ownerId as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    purpose: identical(purpose, sdkOmittedValue) ? this.purpose : purpose as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as ProjectBaseEnvironment?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    isDefault: identical(isDefault, sdkOmittedValue) ? this.isDefault : isDefault as bool?,
-  );
+  }) =>
+      Project(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        ownerUuid: identical(ownerUuid, sdkOmittedValue)
+            ? this.ownerUuid
+            : ownerUuid as String?,
+        ownerId: identical(ownerId, sdkOmittedValue)
+            ? this.ownerId
+            : ownerId as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        purpose: identical(purpose, sdkOmittedValue)
+            ? this.purpose
+            : purpose as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as ProjectBaseEnvironment?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        isDefault: identical(isDefault, sdkOmittedValue)
+            ? this.isDefault
+            : isDefault as bool?,
+      );
 
-  factory Project.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Project(
-    id: json['id'] as String?,
-    ownerUuid: json['owner_uuid'] as String?,
-    ownerId: (json['owner_id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    purpose: json['purpose'] as String?,
-    environment: json['environment'] != null ? ProjectBaseEnvironment.fromJson(json['environment'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    isDefault: json['is_default'] as bool?,
-  ), json);
+  factory Project.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Project(
+        id: json['id'] as String?,
+        ownerUuid: json['owner_uuid'] as String?,
+        ownerId: (json['owner_id'] as num?)?.toInt(),
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        purpose: json['purpose'] as String?,
+        environment: json['environment'] != null
+            ? ProjectBaseEnvironment.fromJson(json['environment'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        isDefault: json['is_default'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (ownerUuid case final value?) 'owner_uuid': value,
-    if (ownerId case final value?) 'owner_id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (purpose case final value?) 'purpose': value,
-    if (environment case final value?) 'environment': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (isDefault case final value?) 'is_default': value,
-  };
+        if (id case final value?) 'id': value,
+        if (ownerUuid case final value?) 'owner_uuid': value,
+        if (ownerId case final value?) 'owner_id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (purpose case final value?) 'purpose': value,
+        if (environment case final value?) 'environment': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (isDefault case final value?) 'is_default': value,
+      };
 }
 
 /// Typed representation of the `ProjectBase` API schema.
 class ProjectBase implements SdkJsonModel {
   /// The unique universal identifier of this project.
   final String? id;
+
   /// The unique universal identifier of the project owner.
   final String? ownerUuid;
+
   /// The integer id of the project owner.
   final int? ownerId;
+
   /// The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
   final String? name;
+
   /// The description of the project. The maximum length is 255 characters.
   final String? description;
+
   /// The purpose of the project. The maximum length is 255 characters. It can
   /// have one of the following values:
   /// - Just trying out DigitalOcean
@@ -166,10 +208,13 @@ class ProjectBase implements SdkJsonModel {
   /// If another value for purpose is specified, for example, "your custom purpose",
   /// your purpose will be stored as `Other: your custom purpose`.
   final String? purpose;
+
   /// The environment of the project's resources.
   final ProjectBaseEnvironment? environment;
+
   /// A time value given in ISO8601 combined date and time format that represents when the project was created.
   final String? createdAt;
+
   /// A time value given in ISO8601 combined date and time format that represents when the project was updated.
   final String? updatedAt;
 
@@ -207,50 +252,71 @@ class ProjectBase implements SdkJsonModel {
     Object? environment = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ProjectBase(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    ownerUuid: identical(ownerUuid, sdkOmittedValue) ? this.ownerUuid : ownerUuid as String?,
-    ownerId: identical(ownerId, sdkOmittedValue) ? this.ownerId : ownerId as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    purpose: identical(purpose, sdkOmittedValue) ? this.purpose : purpose as String?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as ProjectBaseEnvironment?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      ProjectBase(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        ownerUuid: identical(ownerUuid, sdkOmittedValue)
+            ? this.ownerUuid
+            : ownerUuid as String?,
+        ownerId: identical(ownerId, sdkOmittedValue)
+            ? this.ownerId
+            : ownerId as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        purpose: identical(purpose, sdkOmittedValue)
+            ? this.purpose
+            : purpose as String?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as ProjectBaseEnvironment?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory ProjectBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectBase(
-    id: json['id'] as String?,
-    ownerUuid: json['owner_uuid'] as String?,
-    ownerId: (json['owner_id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    purpose: json['purpose'] as String?,
-    environment: json['environment'] != null ? ProjectBaseEnvironment.fromJson(json['environment'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory ProjectBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ProjectBase(
+        id: json['id'] as String?,
+        ownerUuid: json['owner_uuid'] as String?,
+        ownerId: (json['owner_id'] as num?)?.toInt(),
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        purpose: json['purpose'] as String?,
+        environment: json['environment'] != null
+            ? ProjectBaseEnvironment.fromJson(json['environment'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (ownerUuid case final value?) 'owner_uuid': value,
-    if (ownerId case final value?) 'owner_id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (purpose case final value?) 'purpose': value,
-    if (environment case final value?) 'environment': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (ownerUuid case final value?) 'owner_uuid': value,
+        if (ownerId case final value?) 'owner_id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (purpose case final value?) 'purpose': value,
+        if (environment case final value?) 'environment': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Typed representation of the `ProjectBaseRequest` API schema.
 class ProjectBaseRequest implements SdkJsonModel {
   /// The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
   final String? name;
+
   /// The description of the project. The maximum length is 255 characters.
   final String? description;
+
   /// The purpose of the project. The maximum length is 255 characters. It can
   /// have one of the following values:
   /// - Just trying out DigitalOcean
@@ -265,10 +331,12 @@ class ProjectBaseRequest implements SdkJsonModel {
   /// If another value for purpose is specified, for example, "your custom purpose",
   /// your purpose will be stored as `Other: your custom purpose`.
   final String? purpose;
+
   /// The environment of the project's resources.
   final ProjectBaseRequestEnvironment? environment;
 
-  const ProjectBaseRequest({this.name, this.description, this.purpose, this.environment});
+  const ProjectBaseRequest(
+      {this.name, this.description, this.purpose, this.environment});
 
   ProjectBaseRequest Function({
     String? name,
@@ -282,40 +350,53 @@ class ProjectBaseRequest implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? purpose = sdkOmittedValue,
     Object? environment = sdkOmittedValue,
-  }) => ProjectBaseRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    purpose: identical(purpose, sdkOmittedValue) ? this.purpose : purpose as String?,
-    environment: identical(
-      environment,
-      sdkOmittedValue,
-    ) ? this.environment : environment as ProjectBaseRequestEnvironment?,
-  );
+  }) =>
+      ProjectBaseRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        purpose: identical(purpose, sdkOmittedValue)
+            ? this.purpose
+            : purpose as String?,
+        environment: identical(
+          environment,
+          sdkOmittedValue,
+        )
+            ? this.environment
+            : environment as ProjectBaseRequestEnvironment?,
+      );
 
-  factory ProjectBaseRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectBaseRequest(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    purpose: json['purpose'] as String?,
-    environment: json['environment'] != null
-      ? ProjectBaseRequestEnvironment.fromJson(json['environment'] as String)
-      : null,
-  ), json);
+  factory ProjectBaseRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectBaseRequest(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            purpose: json['purpose'] as String?,
+            environment: json['environment'] != null
+                ? ProjectBaseRequestEnvironment.fromJson(
+                    json['environment'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (purpose case final value?) 'purpose': value,
-    if (environment case final value?) 'environment': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (purpose case final value?) 'purpose': value,
+        if (environment case final value?) 'environment': value.toJson(),
+      };
 }
 
 /// Typed representation of the `ProjectRequest` API schema.
 class ProjectRequest implements SdkJsonModel {
   /// The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
   final String? name;
+
   /// The description of the project. The maximum length is 255 characters.
   final String? description;
+
   /// The purpose of the project. The maximum length is 255 characters. It can
   /// have one of the following values:
   /// - Just trying out DigitalOcean
@@ -330,12 +411,19 @@ class ProjectRequest implements SdkJsonModel {
   /// If another value for purpose is specified, for example, "your custom purpose",
   /// your purpose will be stored as `Other: your custom purpose`.
   final String? purpose;
+
   /// The environment of the project's resources.
   final ProjectBaseRequestEnvironment? environment;
+
   /// If true, all resources will be added to this project if no project is specified.
   final bool? isDefault;
 
-  const ProjectRequest({this.name, this.description, this.purpose, this.environment, this.isDefault});
+  const ProjectRequest(
+      {this.name,
+      this.description,
+      this.purpose,
+      this.environment,
+      this.isDefault});
 
   ProjectRequest Function({
     String? name,
@@ -351,33 +439,45 @@ class ProjectRequest implements SdkJsonModel {
     Object? purpose = sdkOmittedValue,
     Object? environment = sdkOmittedValue,
     Object? isDefault = sdkOmittedValue,
-  }) => ProjectRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    purpose: identical(purpose, sdkOmittedValue) ? this.purpose : purpose as String?,
-    environment: identical(
-      environment,
-      sdkOmittedValue,
-    ) ? this.environment : environment as ProjectBaseRequestEnvironment?,
-    isDefault: identical(isDefault, sdkOmittedValue) ? this.isDefault : isDefault as bool?,
-  );
+  }) =>
+      ProjectRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        purpose: identical(purpose, sdkOmittedValue)
+            ? this.purpose
+            : purpose as String?,
+        environment: identical(
+          environment,
+          sdkOmittedValue,
+        )
+            ? this.environment
+            : environment as ProjectBaseRequestEnvironment?,
+        isDefault: identical(isDefault, sdkOmittedValue)
+            ? this.isDefault
+            : isDefault as bool?,
+      );
 
-  factory ProjectRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectRequest(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    purpose: json['purpose'] as String?,
-    environment: json['environment'] != null
-      ? ProjectBaseRequestEnvironment.fromJson(json['environment'] as String)
-      : null,
-    isDefault: json['is_default'] as bool?,
-  ), json);
+  factory ProjectRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ProjectRequest(
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        purpose: json['purpose'] as String?,
+        environment: json['environment'] != null
+            ? ProjectBaseRequestEnvironment.fromJson(
+                json['environment'] as String)
+            : null,
+        isDefault: json['is_default'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (purpose case final value?) 'purpose': value,
-    if (environment case final value?) 'environment': value.toJson(),
-    if (isDefault case final value?) 'is_default': value,
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (purpose case final value?) 'purpose': value,
+        if (environment case final value?) 'environment': value.toJson(),
+        if (isDefault case final value?) 'is_default': value,
+      };
 }

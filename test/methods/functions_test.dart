@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/functions.dart' as functions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/functions.dart'
+    as functions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('functionsAccessKeyCreate answers 400 with its declared error body', () async {
+    test('functionsAccessKeyCreate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('functionsAccessKey_create', '400');
       await example.expectError(
         400,
@@ -43,7 +46,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('functionsAccessKeyDelete answers 401 with its declared error body', () async {
+    test('functionsAccessKeyDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functionsAccessKey_delete', '401');
       await example.expectError(
         401,
@@ -64,11 +68,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('functionsAccessKeyList answers 401 with its declared error body', () async {
+    test('functionsAccessKeyList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functionsAccessKey_list', '401');
       await example.expectError(
         401,
-        () => functions_methods.functionsAccessKeyList(config, namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'),
+        () => functions_methods.functionsAccessKeyList(config,
+            namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'),
       );
     });
 
@@ -83,7 +89,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('functionsAccessKeyUpdate answers 400 with its declared error body', () async {
+    test('functionsAccessKeyUpdate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('functionsAccessKey_update', '400');
       await example.expectError(
         400,
@@ -98,15 +105,18 @@ void main() {
 
     test('functionsCreateNamespace', () async {
       final example = MethodExample('functions_create_namespace');
-      final actual = await functions_methods.functionsCreateNamespace(config, region: 'nyc1', label: 'my namespace');
+      final actual = await functions_methods.functionsCreateNamespace(config,
+          region: 'nyc1', label: 'my namespace');
       example.expectAnswer(actual);
     });
 
-    test('functionsCreateNamespace answers 401 with its declared error body', () async {
+    test('functionsCreateNamespace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functions_create_namespace', '401');
       await example.expectError(
         401,
-        () => functions_methods.functionsCreateNamespace(config, region: 'nyc1', label: 'my namespace'),
+        () => functions_methods.functionsCreateNamespace(config,
+            region: 'nyc1', label: 'my namespace'),
       );
     });
 
@@ -119,12 +129,16 @@ void main() {
         function: 'hello',
         type: 'SCHEDULED',
         isEnabled: true,
-        scheduledDetails: ScheduledDetails.fromJson({'cron': '* * * * *', 'body': {'name': 'Welcome to DO!'}}),
+        scheduledDetails: ScheduledDetails.fromJson({
+          'cron': '* * * * *',
+          'body': {'name': 'Welcome to DO!'}
+        }),
       );
       example.expectAnswer(actual);
     });
 
-    test('functionsCreateTrigger answers 400 with its declared error body', () async {
+    test('functionsCreateTrigger answers 400 with its declared error body',
+        () async {
       final example = MethodExample('functions_create_trigger', '400');
       await example.expectError(
         400,
@@ -135,16 +149,21 @@ void main() {
           function: 'hello',
           type: 'SCHEDULED',
           isEnabled: true,
-          scheduledDetails: ScheduledDetails.fromJson({'cron': '* * * * *', 'body': {'name': 'Welcome to DO!'}}),
+          scheduledDetails: ScheduledDetails.fromJson({
+            'cron': '* * * * *',
+            'body': {'name': 'Welcome to DO!'}
+          }),
         ),
       );
     });
 
     test('functionsDeleteNamespace', () async {
-      await functions_methods.functionsDeleteNamespace(config, namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx');
+      await functions_methods.functionsDeleteNamespace(config,
+          namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx');
     });
 
-    test('functionsDeleteNamespace answers 401 with its declared error body', () async {
+    test('functionsDeleteNamespace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functions_delete_namespace', '401');
       await example.expectError(
         401,
@@ -163,7 +182,8 @@ void main() {
       );
     });
 
-    test('functionsDeleteTrigger answers 401 with its declared error body', () async {
+    test('functionsDeleteTrigger answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functions_delete_trigger', '401');
       await example.expectError(
         401,
@@ -184,11 +204,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('functionsGetNamespace answers 401 with its declared error body', () async {
+    test('functionsGetNamespace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functions_get_namespace', '401');
       await example.expectError(
         401,
-        () => functions_methods.functionsGetNamespace(config, namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'),
+        () => functions_methods.functionsGetNamespace(config,
+            namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'),
       );
     });
 
@@ -202,7 +224,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('functionsGetTrigger answers 401 with its declared error body', () async {
+    test('functionsGetTrigger answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functions_get_trigger', '401');
       await example.expectError(
         401,
@@ -220,9 +243,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('functionsListNamespaces answers 401 with its declared error body', () async {
+    test('functionsListNamespaces answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functions_list_namespaces', '401');
-      await example.expectError(401, () => functions_methods.functionsListNamespaces(config));
+      await example.expectError(
+          401, () => functions_methods.functionsListNamespaces(config));
     });
 
     test('functionsListTriggers', () async {
@@ -234,11 +259,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('functionsListTriggers answers 401 with its declared error body', () async {
+    test('functionsListTriggers answers 401 with its declared error body',
+        () async {
       final example = MethodExample('functions_list_triggers', '401');
       await example.expectError(
         401,
-        () => functions_methods.functionsListTriggers(config, namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'),
+        () => functions_methods.functionsListTriggers(config,
+            namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'),
       );
     });
 
@@ -249,12 +276,16 @@ void main() {
         namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
         triggerName: 'my trigger',
         isEnabled: true,
-        scheduledDetails: ScheduledDetails.fromJson({'cron': '* * * * *', 'body': {'name': 'Welcome to DO!'}}),
+        scheduledDetails: ScheduledDetails.fromJson({
+          'cron': '* * * * *',
+          'body': {'name': 'Welcome to DO!'}
+        }),
       );
       example.expectAnswer(actual);
     });
 
-    test('functionsUpdateTrigger answers 400 with its declared error body', () async {
+    test('functionsUpdateTrigger answers 400 with its declared error body',
+        () async {
       final example = MethodExample('functions_update_trigger', '400');
       await example.expectError(
         400,
@@ -263,7 +294,10 @@ void main() {
           namespaceId: 'fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
           triggerName: 'my trigger',
           isEnabled: true,
-          scheduledDetails: ScheduledDetails.fromJson({'cron': '* * * * *', 'body': {'name': 'Welcome to DO!'}}),
+          scheduledDetails: ScheduledDetails.fromJson({
+            'cron': '* * * * *',
+            'body': {'name': 'Welcome to DO!'}
+          }),
         ),
       );
     });

@@ -5,12 +5,12 @@ part of 'action_gateway_connections.dart';
 
 // action_gateway_connections domain models
 final class ConnectionsListSort {
-
   final String value;
 
   const ConnectionsListSort._(this.value);
 
-  factory ConnectionsListSort.fromJson(String value) => ConnectionsListSort._(value);
+  factory ConnectionsListSort.fromJson(String value) =>
+      ConnectionsListSort._(value);
 
   static const createdAt = ConnectionsListSort._('created_at');
   static const provider = ConnectionsListSort._('provider');
@@ -19,42 +19,48 @@ final class ConnectionsListSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConnectionsListSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConnectionsListSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ConnectionsListSortDirection {
-
   final String value;
 
   const ConnectionsListSortDirection._(this.value);
 
-  factory ConnectionsListSortDirection.fromJson(String value) => ConnectionsListSortDirection._(value);
+  factory ConnectionsListSortDirection.fromJson(String value) =>
+      ConnectionsListSortDirection._(value);
 
   static const asc = ConnectionsListSortDirection._('asc');
   static const desc = ConnectionsListSortDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConnectionsListSortDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConnectionsListSortDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ConnectionsListStatus {
-
   final String value;
 
   const ConnectionsListStatus._(this.value);
 
-  factory ConnectionsListStatus.fromJson(String value) => ConnectionsListStatus._(value);
+  factory ConnectionsListStatus.fromJson(String value) =>
+      ConnectionsListStatus._(value);
 
   static const pending = ConnectionsListStatus._('pending');
   static const active = ConnectionsListStatus._('active');
@@ -62,10 +68,13 @@ final class ConnectionsListStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConnectionsListStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConnectionsListStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -6,7 +6,6 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of event
 final class AppEventType {
-
   final String value;
 
   const AppEventType._(this.value);
@@ -19,22 +18,25 @@ final class AppEventType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Supported compute component by DigitalOcean App Platform.
 final class AppInstanceComponentType {
-
   final String value;
 
   const AppInstanceComponentType._(this.value);
 
-  factory AppInstanceComponentType.fromJson(String value) => AppInstanceComponentType._(value);
+  factory AppInstanceComponentType.fromJson(String value) =>
+      AppInstanceComponentType._(value);
 
   static const service = AppInstanceComponentType._('SERVICE');
   static const worker = AppInstanceComponentType._('WORKER');
@@ -42,22 +44,25 @@ final class AppInstanceComponentType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppInstanceComponentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppInstanceComponentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The phase of the job invocation
 final class AppJobInvocationPhase {
-
   final String value;
 
   const AppJobInvocationPhase._(this.value);
 
-  factory AppJobInvocationPhase.fromJson(String value) => AppJobInvocationPhase._(value);
+  factory AppJobInvocationPhase.fromJson(String value) =>
+      AppJobInvocationPhase._(value);
 
   static const unknown = AppJobInvocationPhase._('UNKNOWN');
   static const pending = AppJobInvocationPhase._('PENDING');
@@ -69,22 +74,25 @@ final class AppJobInvocationPhase {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppJobInvocationPhase && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppJobInvocationPhase && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of trigger that initiated the job invocation.
 final class AppJobInvocationTriggerType {
-
   final String value;
 
   const AppJobInvocationTriggerType._(this.value);
 
-  factory AppJobInvocationTriggerType.fromJson(String value) => AppJobInvocationTriggerType._(value);
+  factory AppJobInvocationTriggerType.fromJson(String value) =>
+      AppJobInvocationTriggerType._(value);
 
   static const manual = AppJobInvocationTriggerType._('MANUAL');
   static const schedule = AppJobInvocationTriggerType._('SCHEDULE');
@@ -92,12 +100,15 @@ final class AppJobInvocationTriggerType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppJobInvocationTriggerType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppJobInvocationTriggerType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// - UNSPECIFIED: Default job type, will auto-complete to POST_DEPLOY kind.
@@ -105,7 +116,6 @@ final class AppJobInvocationTriggerType {
 /// - POST_DEPLOY: Indicates a job that runs after an app deployment.
 /// - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
 final class AppJobSpecKind {
-
   final String value;
 
   const AppJobSpecKind._(this.value);
@@ -119,12 +129,15 @@ final class AppJobSpecKind {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppJobSpecKind && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppJobSpecKind && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A code identifier that represents the failing condition.
@@ -142,74 +155,90 @@ final class AppJobSpecKind {
 ///   - `image_source_missing_digest` - indicates that the deployment contains at least one component with an image
 ///     source that is missing a digest.
 final class AppRollbackValidationConditionCode {
-
   final String value;
 
   const AppRollbackValidationConditionCode._(this.value);
 
-  factory AppRollbackValidationConditionCode.fromJson(String value) => AppRollbackValidationConditionCode._(value);
+  factory AppRollbackValidationConditionCode.fromJson(String value) =>
+      AppRollbackValidationConditionCode._(value);
 
-  static const incompatiblePhase = AppRollbackValidationConditionCode._('incompatible_phase');
-  static const incompatibleResult = AppRollbackValidationConditionCode._('incompatible_result');
-  static const exceededRevisionLimit = AppRollbackValidationConditionCode._('exceeded_revision_limit');
+  static const incompatiblePhase =
+      AppRollbackValidationConditionCode._('incompatible_phase');
+  static const incompatibleResult =
+      AppRollbackValidationConditionCode._('incompatible_result');
+  static const exceededRevisionLimit =
+      AppRollbackValidationConditionCode._('exceeded_revision_limit');
   static const appPinned = AppRollbackValidationConditionCode._('app_pinned');
-  static const databaseConfigConflict = AppRollbackValidationConditionCode._('database_config_conflict');
-  static const regionConflict = AppRollbackValidationConditionCode._('region_conflict');
-  static const staticSiteRequiresRebuild = AppRollbackValidationConditionCode._('static_site_requires_rebuild');
-  static const imageSourceMissingDigest = AppRollbackValidationConditionCode._('image_source_missing_digest');
+  static const databaseConfigConflict =
+      AppRollbackValidationConditionCode._('database_config_conflict');
+  static const regionConflict =
+      AppRollbackValidationConditionCode._('region_conflict');
+  static const staticSiteRequiresRebuild =
+      AppRollbackValidationConditionCode._('static_site_requires_rebuild');
+  static const imageSourceMissingDigest =
+      AppRollbackValidationConditionCode._('image_source_missing_digest');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppRollbackValidationConditionCode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppRollbackValidationConditionCode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Whether to let the pending call run.
 final class ApprovalDecisionDecision {
-
   final String value;
 
   const ApprovalDecisionDecision._(this.value);
 
-  factory ApprovalDecisionDecision.fromJson(String value) => ApprovalDecisionDecision._(value);
+  factory ApprovalDecisionDecision.fromJson(String value) =>
+      ApprovalDecisionDecision._(value);
 
   static const approve = ApprovalDecisionDecision._('approve');
   static const deny = ApprovalDecisionDecision._('deny');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApprovalDecisionDecision && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApprovalDecisionDecision && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `status` wire field.
 final class ApprovalDecisionResponseStatus {
-
   final String value;
 
   const ApprovalDecisionResponseStatus._(this.value);
 
-  factory ApprovalDecisionResponseStatus.fromJson(String value) => ApprovalDecisionResponseStatus._(value);
+  factory ApprovalDecisionResponseStatus.fromJson(String value) =>
+      ApprovalDecisionResponseStatus._(value);
 
   static const approved = ApprovalDecisionResponseStatus._('approved');
   static const denied = ApprovalDecisionResponseStatus._('denied');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApprovalDecisionResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApprovalDecisionResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The protocol which the service uses to serve traffic on the http_port.
@@ -217,36 +246,39 @@ final class ApprovalDecisionResponseStatus {
 /// - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by
 ///   serving HTTP/2 cleartext (h2c).
 final class AppServiceSpecProtocol {
-
   final String value;
 
   const AppServiceSpecProtocol._(this.value);
 
-  factory AppServiceSpecProtocol.fromJson(String value) => AppServiceSpecProtocol._(value);
+  factory AppServiceSpecProtocol.fromJson(String value) =>
+      AppServiceSpecProtocol._(value);
 
   static const http = AppServiceSpecProtocol._('HTTP');
   static const http2 = AppServiceSpecProtocol._('HTTP2');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppServiceSpecProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppServiceSpecProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// - DOCKER_HUB: The DockerHub container registry type.
 /// - DOCR: The DigitalOcean container registry type.
 /// - GHCR: The Github container registry type.
 final class AppsImageSourceSpecRegistryType {
-
   final String value;
 
   const AppsImageSourceSpecRegistryType._(this.value);
 
-  factory AppsImageSourceSpecRegistryType.fromJson(String value) => AppsImageSourceSpecRegistryType._(value);
+  factory AppsImageSourceSpecRegistryType.fromJson(String value) =>
+      AppsImageSourceSpecRegistryType._(value);
 
   static const dockerHub = AppsImageSourceSpecRegistryType._('DOCKER_HUB');
   static const docr = AppsImageSourceSpecRegistryType._('DOCR');
@@ -254,17 +286,19 @@ final class AppsImageSourceSpecRegistryType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsImageSourceSpecRegistryType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsImageSourceSpecRegistryType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The slug form of the geographical origin of the app. Default: `nearest available`
 final class AppSpecRegion {
-
   final String value;
 
   const AppSpecRegion._(this.value);
@@ -284,10 +318,13 @@ final class AppSpecRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppSpecRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppSpecRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

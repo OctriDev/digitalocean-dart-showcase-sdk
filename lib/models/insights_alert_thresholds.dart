@@ -9,8 +9,10 @@ part of 'insights_alert.dart';
 class AlertThresholds implements SdkJsonModel {
   /// Warning threshold value.
   final double? warning;
+
   /// Critical threshold value.
   final double? critical;
+
   /// Comparison operator applied to the aggregated metric value. Allowed
   /// values:
   /// - `THRESHOLD_OPERATOR_EQUAL` = equal
@@ -33,25 +35,36 @@ class AlertThresholds implements SdkJsonModel {
     Object? warning = sdkOmittedValue,
     Object? critical = sdkOmittedValue,
     Object? operator_ = sdkOmittedValue,
-  }) => AlertThresholds(
-    warning: identical(warning, sdkOmittedValue) ? this.warning : warning as double?,
-    critical: identical(critical, sdkOmittedValue) ? this.critical : critical as double?,
-    operator_: identical(operator_, sdkOmittedValue) ? this.operator_ : operator_ as AlertThresholdsOperator,
-  );
+  }) =>
+      AlertThresholds(
+        warning: identical(warning, sdkOmittedValue)
+            ? this.warning
+            : warning as double?,
+        critical: identical(critical, sdkOmittedValue)
+            ? this.critical
+            : critical as double?,
+        operator_: identical(operator_, sdkOmittedValue)
+            ? this.operator_
+            : operator_ as AlertThresholdsOperator,
+      );
 
-  factory AlertThresholds.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AlertThresholds(
-    warning: (json['warning'] as num?)?.toDouble(),
-    critical: (json['critical'] as num?)?.toDouble(),
-    operator_: sdkRequired<AlertThresholdsOperator>(
-      json['operator'] != null ? AlertThresholdsOperator.fromJson(json['operator'] as String) : null,
-      'operator',
-    ),
-  ), json);
+  factory AlertThresholds.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AlertThresholds(
+        warning: (json['warning'] as num?)?.toDouble(),
+        critical: (json['critical'] as num?)?.toDouble(),
+        operator_: sdkRequired<AlertThresholdsOperator>(
+          json['operator'] != null
+              ? AlertThresholdsOperator.fromJson(json['operator'] as String)
+              : null,
+          'operator',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (warning case final value?) 'warning': value,
-    if (critical case final value?) 'critical': value,
-    'operator': operator_.toJson(),
-  };
+        if (warning case final value?) 'warning': value,
+        if (critical case final value?) 'critical': value,
+        'operator': operator_.toJson(),
+      };
 }

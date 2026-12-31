@@ -8,17 +8,23 @@ part of 'harness_runtime_agent.dart';
 class AgentConfigSummary implements SdkJsonModel {
   /// Required `uuid`-formatted value serialized in the `id` wire field.
   final String id;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// The manifest contract the server accepted at create time: the manifest's own apiVersion for legacy envelope parses
   /// (currently agents.digitalocean.com/v1alpha1), or agents.digitalocean.com/flat.v1 for flat-format parses.
   final String agentspecSchemaVersion;
+
   /// Lowercase SHA-256 hex digest of the canonical sanitized manifest JSON.
   final String contentHash;
+
   /// Authenticated user identity that created the config.
   final String createdBy;
+
   /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
+
   /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
@@ -50,40 +56,58 @@ class AgentConfigSummary implements SdkJsonModel {
     Object? createdBy = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => AgentConfigSummary(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    agentspecSchemaVersion: identical(
-      agentspecSchemaVersion,
-      sdkOmittedValue,
-    ) ? this.agentspecSchemaVersion : agentspecSchemaVersion as String,
-    contentHash: identical(contentHash, sdkOmittedValue) ? this.contentHash : contentHash as String,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      AgentConfigSummary(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        agentspecSchemaVersion: identical(
+          agentspecSchemaVersion,
+          sdkOmittedValue,
+        )
+            ? this.agentspecSchemaVersion
+            : agentspecSchemaVersion as String,
+        contentHash: identical(contentHash, sdkOmittedValue)
+            ? this.contentHash
+            : contentHash as String,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory AgentConfigSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentConfigSummary(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    agentspecSchemaVersion: sdkRequired<String>(
-      json['agentspec_schema_version'] as String?,
-      'agentspec_schema_version',
-    ),
-    contentHash: sdkRequired<String>(json['content_hash'] as String?, 'content_hash'),
-    createdBy: sdkRequired<String>(json['created_by'] as String?, 'created_by'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory AgentConfigSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentConfigSummary(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            agentspecSchemaVersion: sdkRequired<String>(
+              json['agentspec_schema_version'] as String?,
+              'agentspec_schema_version',
+            ),
+            contentHash: sdkRequired<String>(
+                json['content_hash'] as String?, 'content_hash'),
+            createdBy: sdkRequired<String>(
+                json['created_by'] as String?, 'created_by'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'agentspec_schema_version': agentspecSchemaVersion,
-    'content_hash': contentHash,
-    'created_by': createdBy,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'name': name,
+        'agentspec_schema_version': agentspecSchemaVersion,
+        'content_hash': contentHash,
+        'created_by': createdBy,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

@@ -27,24 +27,26 @@ Future<ResourcesList> projectsListResources(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<ResourcesList>('GET',
+  return (await sdkRequest<ResourcesList>(
+          'GET',
           '/v2/projects/${SdkUtils.pathSegment('project_id', projectId)}'
-'/resources',
+              '/resources',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'projectsListResources',
-          fromJsonRaw: (value) => ResourcesList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ResourcesList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To assign resources to a project, send a POST request to `/v2/projects/$PROJECT_ID/resources`. You must have both
 /// `project:assign_resource` and `&lt;resource&gt;:read` scopes to assign new resources. For example, to assign a
@@ -60,24 +62,26 @@ Future<AssignedResourcesList> projectsAssignResources(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('project_id', projectId);
 
-  return (await sdkRequest<AssignedResourcesList>('POST',
+  return (await sdkRequest<AssignedResourcesList>(
+          'POST',
           '/v2/projects/${SdkUtils.pathSegment('project_id', projectId)}'
-'/resources',
+              '/resources',
           config: config,
           body: {'resources': SdkUtils.optional(resources)},
           operationId: 'projectsAssignResources',
-          fromJsonRaw: (value) => AssignedResourcesList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AssignedResourcesList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list all your resources in your default project, send a GET request to `/v2/projects/default/resources`. Only
 /// resources that you are authorized to see will be returned. For example, to see Droplets in a project, include the
@@ -88,18 +92,18 @@ Future<ResourcesList> projectsListResourcesDefault(ClientConfig config,
           'GET', '/v2/projects/default/resources',
           config: config,
           operationId: 'projectsListResourcesDefault',
-          fromJsonRaw: (value) => ResourcesList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ResourcesList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To assign resources to your default project, send a POST request to `/v2/projects/default/resources`. You must have
 /// both `project:assign_resource` and `&lt;resource&gt;:read` scopes to assign new resources. For example, to assign a
@@ -108,21 +112,25 @@ Future<ResourcesList> projectsListResourcesDefault(ClientConfig config,
 ///
 /// [resources] A list of uniform resource names (URNs) to be added to a
 ///   project. Only resources that you are authorized to see will be returned.
-Future<AssignedResourcesList> projectsAssignResourcesDefault(ClientConfig config,
-    {List<String>? resources, RequestOptions? requestOptions}) async {
+Future<AssignedResourcesList> projectsAssignResourcesDefault(
+    ClientConfig config,
+    {List<String>? resources,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<AssignedResourcesList>(
           'POST', '/v2/projects/default/resources',
           config: config,
           body: {'resources': SdkUtils.optional(resources)},
           operationId: 'projectsAssignResourcesDefault',
-          fromJsonRaw: (value) => AssignedResourcesList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AssignedResourcesList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

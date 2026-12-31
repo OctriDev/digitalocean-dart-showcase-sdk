@@ -10,34 +10,43 @@ class NfsActionSwitchPerformanceTierParams implements SdkJsonModel {
 
   const NfsActionSwitchPerformanceTierParams({required this.performanceTier});
 
-  NfsActionSwitchPerformanceTierParams Function({String performanceTier}) get copyWith => _copyWith;
+  NfsActionSwitchPerformanceTierParams Function({String performanceTier})
+      get copyWith => _copyWith;
 
-  NfsActionSwitchPerformanceTierParams _copyWith({
-    Object? performanceTier = sdkOmittedValue
-  }) => NfsActionSwitchPerformanceTierParams(
-    performanceTier: identical(performanceTier, sdkOmittedValue) ? this.performanceTier : performanceTier as String,
-  );
+  NfsActionSwitchPerformanceTierParams _copyWith(
+          {Object? performanceTier = sdkOmittedValue}) =>
+      NfsActionSwitchPerformanceTierParams(
+        performanceTier: identical(performanceTier, sdkOmittedValue)
+            ? this.performanceTier
+            : performanceTier as String,
+      );
 
-  factory NfsActionSwitchPerformanceTierParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NfsActionSwitchPerformanceTierParams(
-    performanceTier: sdkRequired<String>(json['performance_tier'] as String?, 'performance_tier'),
-  ), json);
+  factory NfsActionSwitchPerformanceTierParams.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NfsActionSwitchPerformanceTierParams(
+            performanceTier: sdkRequired<String>(
+                json['performance_tier'] as String?, 'performance_tier'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'performance_tier': performanceTier,
-  };
+        'performance_tier': performanceTier,
+      };
 }
 
 /// Typed representation of the `NfsActionSwitchPerformanceTier` API schema.
 class NfsActionSwitchPerformanceTier implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;
+
   /// The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
   final String? region;
   final NfsActionSwitchPerformanceTierParams? params;
 
-  const NfsActionSwitchPerformanceTier({required this.type, this.region, this.params});
+  const NfsActionSwitchPerformanceTier(
+      {required this.type, this.region, this.params});
 
   NfsActionSwitchPerformanceTier Function({
     NfsActionType type,
@@ -49,28 +58,40 @@ class NfsActionSwitchPerformanceTier implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? params = sdkOmittedValue,
-  }) => NfsActionSwitchPerformanceTier(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NfsActionType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    params: identical(params, sdkOmittedValue) ? this.params : params as NfsActionSwitchPerformanceTierParams?,
-  );
+  }) =>
+      NfsActionSwitchPerformanceTier(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NfsActionType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        params: identical(params, sdkOmittedValue)
+            ? this.params
+            : params as NfsActionSwitchPerformanceTierParams?,
+      );
 
   factory NfsActionSwitchPerformanceTier.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NfsActionSwitchPerformanceTier(
-    type: sdkRequired<NfsActionType>(
-      json['type'] != null ? NfsActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: json['region'] as String?,
-    params: json['params'] != null
-      ? NfsActionSwitchPerformanceTierParams.fromJson(json['params'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          NfsActionSwitchPerformanceTier(
+            type: sdkRequired<NfsActionType>(
+              json['type'] != null
+                  ? NfsActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            region: json['region'] as String?,
+            params: json['params'] != null
+                ? NfsActionSwitchPerformanceTierParams.fromJson(
+                    json['params'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (region case final value?) 'region': value,
-    if (params case final value?) 'params': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (region case final value?) 'region': value,
+        if (params case final value?) 'params': value.toJson(),
+      };
 }

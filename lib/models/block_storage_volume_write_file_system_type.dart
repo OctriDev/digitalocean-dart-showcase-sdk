@@ -14,18 +14,26 @@ class VolumeWriteFileSystemType implements SdkJsonModel {
 
   const VolumeWriteFileSystemType({this.filesystemType});
 
-  VolumeWriteFileSystemType Function({String? filesystemType}) get copyWith => _copyWith;
+  VolumeWriteFileSystemType Function({String? filesystemType}) get copyWith =>
+      _copyWith;
 
-  VolumeWriteFileSystemType _copyWith({Object? filesystemType = sdkOmittedValue}) => VolumeWriteFileSystemType(
-    filesystemType: identical(filesystemType, sdkOmittedValue) ? this.filesystemType : filesystemType as String?,
-  );
+  VolumeWriteFileSystemType _copyWith(
+          {Object? filesystemType = sdkOmittedValue}) =>
+      VolumeWriteFileSystemType(
+        filesystemType: identical(filesystemType, sdkOmittedValue)
+            ? this.filesystemType
+            : filesystemType as String?,
+      );
 
-  factory VolumeWriteFileSystemType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeWriteFileSystemType(
-    filesystemType: json['filesystem_type'] as String?,
-  ), json);
+  factory VolumeWriteFileSystemType.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumeWriteFileSystemType(
+            filesystemType: json['filesystem_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (filesystemType case final value?) 'filesystem_type': value,
-  };
+        if (filesystemType case final value?) 'filesystem_type': value,
+      };
 }

@@ -7,8 +7,10 @@ part of 'floating_ips.dart';
 /// Typed representation of the `FloatingIpList` API schema.
 class FloatingIpList implements SdkJsonModel {
   final List<FloatingIp>? floatingIps;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
@@ -24,25 +26,41 @@ class FloatingIpList implements SdkJsonModel {
     Object? floatingIps = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => FloatingIpList(
-    floatingIps: identical(floatingIps, sdkOmittedValue) ? this.floatingIps : floatingIps as List<FloatingIp>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      FloatingIpList(
+        floatingIps: identical(floatingIps, sdkOmittedValue)
+            ? this.floatingIps
+            : floatingIps as List<FloatingIp>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory FloatingIpList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIpList(
-    floatingIps: (json['floating_ips'] as List?)?.map((e) => FloatingIp.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory FloatingIpList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FloatingIpList(
+        floatingIps: (json['floating_ips'] as List?)
+            ?.map((e) => FloatingIp.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (floatingIps case final value?) 'floating_ips': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (floatingIps case final value?)
+          'floating_ips': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

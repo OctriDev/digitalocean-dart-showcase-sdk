@@ -8,6 +8,7 @@ part of 'monitoring.dart';
 class SinkResource implements SdkJsonModel {
   /// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
   final String urn;
+
   /// resource name
   final String? name;
 
@@ -15,19 +16,23 @@ class SinkResource implements SdkJsonModel {
 
   SinkResource Function({String urn, String? name}) get copyWith => _copyWith;
 
-  SinkResource _copyWith({Object? urn = sdkOmittedValue, Object? name = sdkOmittedValue}) => SinkResource(
-    urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  SinkResource _copyWith(
+          {Object? urn = sdkOmittedValue, Object? name = sdkOmittedValue}) =>
+      SinkResource(
+        urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory SinkResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SinkResource(
-    urn: sdkRequired<String>(json['urn'] as String?, 'urn'),
-    name: json['name'] as String?,
-  ), json);
+  factory SinkResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SinkResource(
+        urn: sdkRequired<String>(json['urn'] as String?, 'urn'),
+        name: json['name'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'urn': urn,
-    if (name case final value?) 'name': value,
-  };
+        'urn': urn,
+        if (name case final value?) 'name': value,
+      };
 }

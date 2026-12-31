@@ -8,29 +8,39 @@ part of 'insights_logs.dart';
 class LogsPaginationResponse implements SdkJsonModel {
   /// Whether more results are available.
   final bool? hasMore;
+
   /// Opaque cursor to fetch the next page.
   final String? nextCursor;
 
   const LogsPaginationResponse({this.hasMore, this.nextCursor});
 
-  LogsPaginationResponse Function({bool? hasMore, String? nextCursor}) get copyWith => _copyWith;
+  LogsPaginationResponse Function({bool? hasMore, String? nextCursor})
+      get copyWith => _copyWith;
 
   LogsPaginationResponse _copyWith({
     Object? hasMore = sdkOmittedValue,
     Object? nextCursor = sdkOmittedValue,
-  }) => LogsPaginationResponse(
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-    nextCursor: identical(nextCursor, sdkOmittedValue) ? this.nextCursor : nextCursor as String?,
-  );
+  }) =>
+      LogsPaginationResponse(
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+        nextCursor: identical(nextCursor, sdkOmittedValue)
+            ? this.nextCursor
+            : nextCursor as String?,
+      );
 
-  factory LogsPaginationResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsPaginationResponse(
-    hasMore: json['has_more'] as bool?,
-    nextCursor: json['next_cursor'] as String?,
-  ), json);
+  factory LogsPaginationResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LogsPaginationResponse(
+            hasMore: json['has_more'] as bool?,
+            nextCursor: json['next_cursor'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hasMore case final value?) 'has_more': value,
-    if (nextCursor case final value?) 'next_cursor': value,
-  };
+        if (hasMore case final value?) 'has_more': value,
+        if (nextCursor case final value?) 'next_cursor': value,
+      };
 }

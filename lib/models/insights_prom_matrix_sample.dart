@@ -10,32 +10,53 @@ class PromMatrixSample implements SdkJsonModel {
   /// example `do_droplets_cpu_time`), even when the request used a dotted selector (for example
   /// `do.droplets.cpu_time`).
   final Map<String, dynamic> metric;
+
   /// Required array value serialized in the `values` wire field.
   final List<List<PromSampleItem>> values;
 
   const PromMatrixSample({required this.metric, required this.values});
 
-  PromMatrixSample Function({Map<String, dynamic> metric, List<List<PromSampleItem>> values}) get copyWith => _copyWith;
+  PromMatrixSample Function(
+      {Map<String, dynamic> metric,
+      List<List<PromSampleItem>> values}) get copyWith => _copyWith;
 
-  PromMatrixSample _copyWith({Object? metric = sdkOmittedValue, Object? values = sdkOmittedValue}) => PromMatrixSample(
-    metric: identical(metric, sdkOmittedValue) ? this.metric : metric as Map<String, dynamic>,
-    values: identical(values, sdkOmittedValue) ? this.values : values as List<List<PromSampleItem>>,
-  );
+  PromMatrixSample _copyWith(
+          {Object? metric = sdkOmittedValue,
+          Object? values = sdkOmittedValue}) =>
+      PromMatrixSample(
+        metric: identical(metric, sdkOmittedValue)
+            ? this.metric
+            : metric as Map<String, dynamic>,
+        values: identical(values, sdkOmittedValue)
+            ? this.values
+            : values as List<List<PromSampleItem>>,
+      );
 
-  factory PromMatrixSample.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PromMatrixSample(
-    metric: sdkRequired<Map<String, dynamic>>(
-      json['metric'] == null ? null : json['metric'] as Map<String, dynamic>,
-      'metric',
-    ),
-    values: sdkRequired<List<List<PromSampleItem>>>(
-      (json['values'] as List?)?.map((e) => (e as List).map((item) => PromSampleItem.fromJson(item)).toList()).toList(),
-      'values',
-    ),
-  ), json);
+  factory PromMatrixSample.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PromMatrixSample(
+            metric: sdkRequired<Map<String, dynamic>>(
+              json['metric'] == null
+                  ? null
+                  : json['metric'] as Map<String, dynamic>,
+              'metric',
+            ),
+            values: sdkRequired<List<List<PromSampleItem>>>(
+              (json['values'] as List?)
+                  ?.map((e) => (e as List)
+                      .map((item) => PromSampleItem.fromJson(item))
+                      .toList())
+                  .toList(),
+              'values',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'metric': metric,
-    'values': values.map((item) => item.map((item) => item.toJson()).toList()).toList(),
-  };
+        'metric': metric,
+        'values': values
+            .map((item) => item.map((item) => item.toJson()).toList())
+            .toList(),
+      };
 }

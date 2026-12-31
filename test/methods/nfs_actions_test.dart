@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/nfs_actions.dart' as nfs_actions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/nfs_actions.dart'
+    as nfs_actions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,7 +16,11 @@ void main() {
       final actual = await nfs_actions_methods.nfsCreateAction(
         config,
         nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d',
-        body: NfsCreateActionBody.fromJson({'type': 'resize', 'region': 'atl1', 'params': {'size_gib': 2048}}),
+        body: NfsCreateActionBody.fromJson({
+          'type': 'resize',
+          'region': 'atl1',
+          'params': {'size_gib': 2048}
+        }),
       );
       example.expectAnswer(actual);
     });
@@ -26,7 +32,11 @@ void main() {
         () => nfs_actions_methods.nfsCreateAction(
           config,
           nfsId: '0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d',
-          body: NfsCreateActionBody.fromJson({'type': 'resize', 'region': 'atl1', 'params': {'size_gib': 2048}}),
+          body: NfsCreateActionBody.fromJson({
+            'type': 'resize',
+            'region': 'atl1',
+            'params': {'size_gib': 2048}
+          }),
         ),
       );
     });

@@ -8,13 +8,11 @@ part of 'webhook_bearer_token.dart';
 /// is write-only: send the full value to set or rotate. Omit `token` on update
 /// to keep the existing token.
 class WebhookBearerToken implements SdkJsonModel {
-
   const WebhookBearerToken();
 
-  factory WebhookBearerToken.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBearerToken(
-  ), json);
+  factory WebhookBearerToken.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(WebhookBearerToken(), json);
 
   @override
-  Map<String, dynamic> toJson() => {
-  };
+  Map<String, dynamic> toJson() => {};
 }

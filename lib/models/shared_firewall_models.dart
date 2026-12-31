@@ -8,61 +8,85 @@ part of 'shared_firewall.dart';
 class FirewallPendingChangesItem implements SdkJsonModel {
   /// Optional `integer` value serialized in the `droplet_id` wire field.
   final int? dropletId;
+
   /// Optional `boolean` value serialized in the `removing` wire field.
   final bool? removing;
+
   /// Optional `string` value serialized in the `status` wire field.
   final String? status;
 
-  const FirewallPendingChangesItem({this.dropletId, this.removing, this.status});
+  const FirewallPendingChangesItem(
+      {this.dropletId, this.removing, this.status});
 
-  FirewallPendingChangesItem Function({int? dropletId, bool? removing, String? status}) get copyWith => _copyWith;
+  FirewallPendingChangesItem Function(
+      {int? dropletId,
+      bool? removing,
+      String? status}) get copyWith => _copyWith;
 
   FirewallPendingChangesItem _copyWith({
     Object? dropletId = sdkOmittedValue,
     Object? removing = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => FirewallPendingChangesItem(
-    dropletId: identical(dropletId, sdkOmittedValue) ? this.dropletId : dropletId as int?,
-    removing: identical(removing, sdkOmittedValue) ? this.removing : removing as bool?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      FirewallPendingChangesItem(
+        dropletId: identical(dropletId, sdkOmittedValue)
+            ? this.dropletId
+            : dropletId as int?,
+        removing: identical(removing, sdkOmittedValue)
+            ? this.removing
+            : removing as bool?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory FirewallPendingChangesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallPendingChangesItem(
-    dropletId: (json['droplet_id'] as num?)?.toInt(),
-    removing: json['removing'] as bool?,
-    status: json['status'] as String?,
-  ), json);
+  factory FirewallPendingChangesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FirewallPendingChangesItem(
+            dropletId: (json['droplet_id'] as num?)?.toInt(),
+            removing: json['removing'] as bool?,
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dropletId case final value?) 'droplet_id': value,
-    if (removing case final value?) 'removing': value,
-    if (status case final value?) 'status': value,
-  };
+        if (dropletId case final value?) 'droplet_id': value,
+        if (removing case final value?) 'removing': value,
+        if (status case final value?) 'status': value,
+      };
 }
 
 /// Typed representation of the `Firewall` API schema.
 class Firewall implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a firewall.
   final String? id;
+
   /// A status string indicating the current state of the firewall. This can be "waiting", "succeeded", or "failed".
   final FirewallStatus? status;
+
   /// A time value given in ISO8601 combined date and time format that represents when the firewall was created.
   final String? createdAt;
+
   /// An array of objects each containing the fields "droplet_id", "removing", and "status". It is provided to detail
   /// exactly which Droplets are having their security policies updated. When empty, all changes have been successfully
   /// applied.
   final List<FirewallPendingChangesItem>? pendingChanges;
+
   /// A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters
   /// must either be alphanumeric characters, a period (.), or a dash (-).
   final String? name;
+
   /// An array containing the IDs of the Droplets assigned to the firewall. &lt;br&gt;&lt;br&gt;Requires `droplet:read`
   /// scope.
   final List<int>? dropletIds;
+
   /// Optional API value serialized in the `tags` wire field.
   final List<String>? tags;
+
   /// Optional array value serialized in the `inbound_rules` wire field.
   final List<FirewallRulesInboundRulesItem>? inboundRules;
+
   /// Optional array value serialized in the `outbound_rules` wire field.
   final List<FirewallRulesOutboundRulesItem>? outboundRules;
 
@@ -100,69 +124,99 @@ class Firewall implements SdkJsonModel {
     Object? tags = sdkOmittedValue,
     Object? inboundRules = sdkOmittedValue,
     Object? outboundRules = sdkOmittedValue,
-  }) => Firewall(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FirewallStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    pendingChanges: identical(
-      pendingChanges,
-      sdkOmittedValue,
-    ) ? this.pendingChanges : pendingChanges as List<FirewallPendingChangesItem>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    inboundRules: identical(
-      inboundRules,
-      sdkOmittedValue,
-    ) ? this.inboundRules : inboundRules as List<FirewallRulesInboundRulesItem>?,
-    outboundRules: identical(
-      outboundRules,
-      sdkOmittedValue,
-    ) ? this.outboundRules : outboundRules as List<FirewallRulesOutboundRulesItem>?,
-  );
+  }) =>
+      Firewall(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FirewallStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        pendingChanges: identical(
+          pendingChanges,
+          sdkOmittedValue,
+        )
+            ? this.pendingChanges
+            : pendingChanges as List<FirewallPendingChangesItem>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        inboundRules: identical(
+          inboundRules,
+          sdkOmittedValue,
+        )
+            ? this.inboundRules
+            : inboundRules as List<FirewallRulesInboundRulesItem>?,
+        outboundRules: identical(
+          outboundRules,
+          sdkOmittedValue,
+        )
+            ? this.outboundRules
+            : outboundRules as List<FirewallRulesOutboundRulesItem>?,
+      );
 
-  factory Firewall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Firewall(
-    id: json['id'] as String?,
-    status: json['status'] != null ? FirewallStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    pendingChanges: (json['pending_changes'] as List?)?.map(
-      (e) => FirewallPendingChangesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    name: json['name'] as String?,
-    dropletIds: (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    inboundRules: (json['inbound_rules'] as List?)?.map(
-      (e) => FirewallRulesInboundRulesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    outboundRules: (json['outbound_rules'] as List?)?.map(
-      (e) => FirewallRulesOutboundRulesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory Firewall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Firewall(
+        id: json['id'] as String?,
+        status: json['status'] != null
+            ? FirewallStatus.fromJson(json['status'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        pendingChanges: (json['pending_changes'] as List?)
+            ?.map((e) =>
+                FirewallPendingChangesItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        name: json['name'] as String?,
+        dropletIds: (json['droplet_ids'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+        inboundRules: (json['inbound_rules'] as List?)
+            ?.map((e) => FirewallRulesInboundRulesItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        outboundRules: (json['outbound_rules'] as List?)
+            ?.map((e) => FirewallRulesOutboundRulesItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (pendingChanges case final value?) 'pending_changes': value.map((item) => item.toJson()).toList(),
-    if (name case final value?) 'name': value,
-    if (dropletIds case final value?) 'droplet_ids': value,
-    if (tags case final value?) 'tags': value,
-    if (inboundRules case final value?) 'inbound_rules': value.map((item) => item.toJson()).toList(),
-    if (outboundRules case final value?) 'outbound_rules': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (pendingChanges case final value?)
+          'pending_changes': value.map((item) => item.toJson()).toList(),
+        if (name case final value?) 'name': value,
+        if (dropletIds case final value?) 'droplet_ids': value,
+        if (tags case final value?) 'tags': value,
+        if (inboundRules case final value?)
+          'inbound_rules': value.map((item) => item.toJson()).toList(),
+        if (outboundRules case final value?)
+          'outbound_rules': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Required object value serialized in the `inbound_rules[]` wire field.
 class FirewallRulesInboundRulesItem implements SdkJsonModel {
   /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
   final FirewallRulesInboundRulesItemProtocol protocol;
+
   /// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g.
   /// "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
   final String ports;
+
   /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
   /// compatibility, this field is optional. When not set, it defaults to `allow`.
   final FirewallRulesInboundRulesItemAction? action;
+
   /// An object specifying locations from which inbound traffic will be accepted.
   final FirewallRuleTarget sources;
 
@@ -185,46 +239,67 @@ class FirewallRulesInboundRulesItem implements SdkJsonModel {
     Object? ports = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? sources = sdkOmittedValue,
-  }) => FirewallRulesInboundRulesItem(
-    protocol: identical(protocol, sdkOmittedValue) ? this.protocol : protocol as FirewallRulesInboundRulesItemProtocol,
-    ports: identical(ports, sdkOmittedValue) ? this.ports : ports as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as FirewallRulesInboundRulesItemAction?,
-    sources: identical(sources, sdkOmittedValue) ? this.sources : sources as FirewallRuleTarget,
-  );
+  }) =>
+      FirewallRulesInboundRulesItem(
+        protocol: identical(protocol, sdkOmittedValue)
+            ? this.protocol
+            : protocol as FirewallRulesInboundRulesItemProtocol,
+        ports: identical(ports, sdkOmittedValue) ? this.ports : ports as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as FirewallRulesInboundRulesItemAction?,
+        sources: identical(sources, sdkOmittedValue)
+            ? this.sources
+            : sources as FirewallRuleTarget,
+      );
 
   factory FirewallRulesInboundRulesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FirewallRulesInboundRulesItem(
-    protocol: sdkRequired<FirewallRulesInboundRulesItemProtocol>(
-      json['protocol'] != null ? FirewallRulesInboundRulesItemProtocol.fromJson(json['protocol'] as String) : null,
-      'protocol',
-    ),
-    ports: sdkRequired<String>(json['ports'] as String?, 'ports'),
-    action: json['action'] != null ? FirewallRulesInboundRulesItemAction.fromJson(json['action'] as String) : null,
-    sources: sdkRequired<FirewallRuleTarget>(
-      json['sources'] != null ? FirewallRuleTarget.fromJson(json['sources'] as Map<String, dynamic>) : null,
-      'sources',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          FirewallRulesInboundRulesItem(
+            protocol: sdkRequired<FirewallRulesInboundRulesItemProtocol>(
+              json['protocol'] != null
+                  ? FirewallRulesInboundRulesItemProtocol.fromJson(
+                      json['protocol'] as String)
+                  : null,
+              'protocol',
+            ),
+            ports: sdkRequired<String>(json['ports'] as String?, 'ports'),
+            action: json['action'] != null
+                ? FirewallRulesInboundRulesItemAction.fromJson(
+                    json['action'] as String)
+                : null,
+            sources: sdkRequired<FirewallRuleTarget>(
+              json['sources'] != null
+                  ? FirewallRuleTarget.fromJson(
+                      json['sources'] as Map<String, dynamic>)
+                  : null,
+              'sources',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'protocol': protocol.toJson(),
-    'ports': ports,
-    if (action case final value?) 'action': value.toJson(),
-    'sources': sources.toJson(),
-  };
+        'protocol': protocol.toJson(),
+        'ports': ports,
+        if (action case final value?) 'action': value.toJson(),
+        'sources': sources.toJson(),
+      };
 }
 
 /// Required object value serialized in the `outbound_rules[]` wire field.
 class FirewallRulesOutboundRulesItem implements SdkJsonModel {
   /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
   final FirewallRulesOutboundRulesItemProtocol protocol;
+
   /// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g.
   /// "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
   final String ports;
+
   /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
   /// compatibility, this field is optional. When not set, it defaults to `allow`.
   final FirewallRulesOutboundRulesItemAction? action;
+
   /// An object specifying locations to which outbound traffic that will be allowed.
   final FirewallRuleTarget destinations;
 
@@ -247,46 +322,67 @@ class FirewallRulesOutboundRulesItem implements SdkJsonModel {
     Object? ports = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? destinations = sdkOmittedValue,
-  }) => FirewallRulesOutboundRulesItem(
-    protocol: identical(protocol, sdkOmittedValue) ? this.protocol : protocol as FirewallRulesOutboundRulesItemProtocol,
-    ports: identical(ports, sdkOmittedValue) ? this.ports : ports as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as FirewallRulesOutboundRulesItemAction?,
-    destinations: identical(destinations, sdkOmittedValue) ? this.destinations : destinations as FirewallRuleTarget,
-  );
+  }) =>
+      FirewallRulesOutboundRulesItem(
+        protocol: identical(protocol, sdkOmittedValue)
+            ? this.protocol
+            : protocol as FirewallRulesOutboundRulesItemProtocol,
+        ports: identical(ports, sdkOmittedValue) ? this.ports : ports as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as FirewallRulesOutboundRulesItemAction?,
+        destinations: identical(destinations, sdkOmittedValue)
+            ? this.destinations
+            : destinations as FirewallRuleTarget,
+      );
 
   factory FirewallRulesOutboundRulesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FirewallRulesOutboundRulesItem(
-    protocol: sdkRequired<FirewallRulesOutboundRulesItemProtocol>(
-      json['protocol'] != null ? FirewallRulesOutboundRulesItemProtocol.fromJson(json['protocol'] as String) : null,
-      'protocol',
-    ),
-    ports: sdkRequired<String>(json['ports'] as String?, 'ports'),
-    action: json['action'] != null ? FirewallRulesOutboundRulesItemAction.fromJson(json['action'] as String) : null,
-    destinations: sdkRequired<FirewallRuleTarget>(
-      json['destinations'] != null ? FirewallRuleTarget.fromJson(json['destinations'] as Map<String, dynamic>) : null,
-      'destinations',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          FirewallRulesOutboundRulesItem(
+            protocol: sdkRequired<FirewallRulesOutboundRulesItemProtocol>(
+              json['protocol'] != null
+                  ? FirewallRulesOutboundRulesItemProtocol.fromJson(
+                      json['protocol'] as String)
+                  : null,
+              'protocol',
+            ),
+            ports: sdkRequired<String>(json['ports'] as String?, 'ports'),
+            action: json['action'] != null
+                ? FirewallRulesOutboundRulesItemAction.fromJson(
+                    json['action'] as String)
+                : null,
+            destinations: sdkRequired<FirewallRuleTarget>(
+              json['destinations'] != null
+                  ? FirewallRuleTarget.fromJson(
+                      json['destinations'] as Map<String, dynamic>)
+                  : null,
+              'destinations',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'protocol': protocol.toJson(),
-    'ports': ports,
-    if (action case final value?) 'action': value.toJson(),
-    'destinations': destinations.toJson(),
-  };
+        'protocol': protocol.toJson(),
+        'ports': ports,
+        if (action case final value?) 'action': value.toJson(),
+        'destinations': destinations.toJson(),
+      };
 }
 
 /// Typed representation of the `FirewallRules` API schema.
 class FirewallRules implements SdkJsonModel {
   /// Optional array value serialized in the `inbound_rules` wire field.
   final List<FirewallRulesInboundRulesItem>? inboundRules;
+
   /// Optional array value serialized in the `outbound_rules` wire field.
   final List<FirewallRulesOutboundRulesItem>? outboundRules;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const FirewallRules({this.inboundRules, this.outboundRules, this.clear = const {}});
+  const FirewallRules(
+      {this.inboundRules, this.outboundRules, this.clear = const {}});
 
   FirewallRules Function({
     List<FirewallRulesInboundRulesItem>? inboundRules,
@@ -296,33 +392,44 @@ class FirewallRules implements SdkJsonModel {
   FirewallRules _copyWith({
     Object? inboundRules = sdkOmittedValue,
     Object? outboundRules = sdkOmittedValue,
-  }) => FirewallRules(
-    inboundRules: identical(
-      inboundRules,
-      sdkOmittedValue,
-    ) ? this.inboundRules : inboundRules as List<FirewallRulesInboundRulesItem>?,
-    outboundRules: identical(
-      outboundRules,
-      sdkOmittedValue,
-    ) ? this.outboundRules : outboundRules as List<FirewallRulesOutboundRulesItem>?,
-    clear: clear,
-  );
+  }) =>
+      FirewallRules(
+        inboundRules: identical(
+          inboundRules,
+          sdkOmittedValue,
+        )
+            ? this.inboundRules
+            : inboundRules as List<FirewallRulesInboundRulesItem>?,
+        outboundRules: identical(
+          outboundRules,
+          sdkOmittedValue,
+        )
+            ? this.outboundRules
+            : outboundRules as List<FirewallRulesOutboundRulesItem>?,
+        clear: clear,
+      );
 
-  factory FirewallRules.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallRules(
-    inboundRules: (json['inbound_rules'] as List?)?.map(
-      (e) => FirewallRulesInboundRulesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    outboundRules: (json['outbound_rules'] as List?)?.map(
-      (e) => FirewallRulesOutboundRulesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory FirewallRules.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FirewallRules(
+        inboundRules: (json['inbound_rules'] as List?)
+            ?.map((e) => FirewallRulesInboundRulesItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        outboundRules: (json['outbound_rules'] as List?)
+            ?.map((e) => FirewallRulesOutboundRulesItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'inbound_rules', 'outbound_rules'}),
-    if (inboundRules case final value?) 'inbound_rules': value.map((item) => item.toJson()).toList(),
-    if (outboundRules case final value?) 'outbound_rules': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'inbound_rules', 'outbound_rules'}),
+        if (inboundRules case final value?)
+          'inbound_rules': value.map((item) => item.toJson()).toList(),
+        if (outboundRules case final value?)
+          'outbound_rules': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `FirewallRuleTarget` API schema.
@@ -330,16 +437,25 @@ class FirewallRuleTarget implements SdkJsonModel {
   /// An array of strings containing the IPv4 addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the
   /// firewall will allow traffic.
   final List<String>? addresses;
+
   /// An array containing the IDs of the Droplets to which the firewall will allow traffic.
   final List<int>? dropletIds;
+
   /// An array containing the IDs of the load balancers to which the firewall will allow traffic.
   final List<String>? loadBalancerUids;
+
   /// An array containing the IDs of the Kubernetes clusters to which the firewall will allow traffic.
   final List<String>? kubernetesIds;
+
   /// Optional API value serialized in the `tags` wire field.
   final List<String>? tags;
 
-  const FirewallRuleTarget({this.addresses, this.dropletIds, this.loadBalancerUids, this.kubernetesIds, this.tags});
+  const FirewallRuleTarget(
+      {this.addresses,
+      this.dropletIds,
+      this.loadBalancerUids,
+      this.kubernetesIds,
+      this.tags});
 
   FirewallRuleTarget Function({
     List<String>? addresses,
@@ -355,31 +471,52 @@ class FirewallRuleTarget implements SdkJsonModel {
     Object? loadBalancerUids = sdkOmittedValue,
     Object? kubernetesIds = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => FirewallRuleTarget(
-    addresses: identical(addresses, sdkOmittedValue) ? this.addresses : addresses as List<String>?,
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>?,
-    loadBalancerUids: identical(
-      loadBalancerUids,
-      sdkOmittedValue,
-    ) ? this.loadBalancerUids : loadBalancerUids as List<String>?,
-    kubernetesIds: identical(kubernetesIds, sdkOmittedValue) ? this.kubernetesIds : kubernetesIds as List<String>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  }) =>
+      FirewallRuleTarget(
+        addresses: identical(addresses, sdkOmittedValue)
+            ? this.addresses
+            : addresses as List<String>?,
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>?,
+        loadBalancerUids: identical(
+          loadBalancerUids,
+          sdkOmittedValue,
+        )
+            ? this.loadBalancerUids
+            : loadBalancerUids as List<String>?,
+        kubernetesIds: identical(kubernetesIds, sdkOmittedValue)
+            ? this.kubernetesIds
+            : kubernetesIds as List<String>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
-  factory FirewallRuleTarget.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallRuleTarget(
-    addresses: (json['addresses'] as List?)?.map((e) => e as String).toList(),
-    dropletIds: (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    loadBalancerUids: (json['load_balancer_uids'] as List?)?.map((e) => e as String).toList(),
-    kubernetesIds: (json['kubernetes_ids'] as List?)?.map((e) => e as String).toList(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory FirewallRuleTarget.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FirewallRuleTarget(
+            addresses:
+                (json['addresses'] as List?)?.map((e) => e as String).toList(),
+            dropletIds: (json['droplet_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            loadBalancerUids: (json['load_balancer_uids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            kubernetesIds: (json['kubernetes_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (addresses case final value?) 'addresses': value,
-    if (dropletIds case final value?) 'droplet_ids': value,
-    if (loadBalancerUids case final value?) 'load_balancer_uids': value,
-    if (kubernetesIds case final value?) 'kubernetes_ids': value,
-    if (tags case final value?) 'tags': value,
-  };
+        if (addresses case final value?) 'addresses': value,
+        if (dropletIds case final value?) 'droplet_ids': value,
+        if (loadBalancerUids case final value?) 'load_balancer_uids': value,
+        if (kubernetesIds case final value?) 'kubernetes_ids': value,
+        if (tags case final value?) 'tags': value,
+      };
 }

@@ -11,13 +11,16 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelEvaluationRunProgress implements SdkJsonModel {
   /// Dataset rows whose candidate model call has completed (success or failure).
   final int? candidateRowsEvaluated;
+
   /// Candidate-success rows the judge has finished (scored or skipped). Caps at
   /// the number of candidate successes, which may be below total_rows.
   final int? judgeRowsEvaluated;
+
   /// Total dataset rows for the run, sourced from the evaluation dataset.
   final int? totalRows;
 
-  const ApiModelEvaluationRunProgress({this.candidateRowsEvaluated, this.judgeRowsEvaluated, this.totalRows});
+  const ApiModelEvaluationRunProgress(
+      {this.candidateRowsEvaluated, this.judgeRowsEvaluated, this.totalRows});
 
   ApiModelEvaluationRunProgress Function({
     int? candidateRowsEvaluated,
@@ -29,29 +32,40 @@ class ApiModelEvaluationRunProgress implements SdkJsonModel {
     Object? candidateRowsEvaluated = sdkOmittedValue,
     Object? judgeRowsEvaluated = sdkOmittedValue,
     Object? totalRows = sdkOmittedValue,
-  }) => ApiModelEvaluationRunProgress(
-    candidateRowsEvaluated: identical(
-      candidateRowsEvaluated,
-      sdkOmittedValue,
-    ) ? this.candidateRowsEvaluated : candidateRowsEvaluated as int?,
-    judgeRowsEvaluated: identical(
-      judgeRowsEvaluated,
-      sdkOmittedValue,
-    ) ? this.judgeRowsEvaluated : judgeRowsEvaluated as int?,
-    totalRows: identical(totalRows, sdkOmittedValue) ? this.totalRows : totalRows as int?,
-  );
+  }) =>
+      ApiModelEvaluationRunProgress(
+        candidateRowsEvaluated: identical(
+          candidateRowsEvaluated,
+          sdkOmittedValue,
+        )
+            ? this.candidateRowsEvaluated
+            : candidateRowsEvaluated as int?,
+        judgeRowsEvaluated: identical(
+          judgeRowsEvaluated,
+          sdkOmittedValue,
+        )
+            ? this.judgeRowsEvaluated
+            : judgeRowsEvaluated as int?,
+        totalRows: identical(totalRows, sdkOmittedValue)
+            ? this.totalRows
+            : totalRows as int?,
+      );
 
   factory ApiModelEvaluationRunProgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiModelEvaluationRunProgress(
-    candidateRowsEvaluated: (json['candidate_rows_evaluated'] as num?)?.toInt(),
-    judgeRowsEvaluated: (json['judge_rows_evaluated'] as num?)?.toInt(),
-    totalRows: (json['total_rows'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          ApiModelEvaluationRunProgress(
+            candidateRowsEvaluated:
+                (json['candidate_rows_evaluated'] as num?)?.toInt(),
+            judgeRowsEvaluated: (json['judge_rows_evaluated'] as num?)?.toInt(),
+            totalRows: (json['total_rows'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (candidateRowsEvaluated case final value?) 'candidate_rows_evaluated': value,
-    if (judgeRowsEvaluated case final value?) 'judge_rows_evaluated': value,
-    if (totalRows case final value?) 'total_rows': value,
-  };
+        if (candidateRowsEvaluated case final value?)
+          'candidate_rows_evaluated': value,
+        if (judgeRowsEvaluated case final value?) 'judge_rows_evaluated': value,
+        if (totalRows case final value?) 'total_rows': value,
+      };
 }

@@ -8,28 +8,37 @@ part of 'kubernetes_kubernetes.dart';
 class KubernetesNodePoolUpdate implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a specific node pool.
   final String? id;
+
   /// A human-readable name for the node pool.
   final String name;
+
   /// The number of Droplet instances in the node pool.
   final int count;
+
   /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`,
   /// `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
   final List<String>? tags;
+
   /// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be
   /// applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is
   /// not deleted from the nodes in the pool.
   final Map<String, dynamic>? labels;
+
   /// An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and
   /// any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
   final List<KubernetesNodePoolTaint>? taints;
+
   /// A boolean value indicating whether auto-scaling is enabled for this node pool.
   final bool? autoScale;
+
   /// The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
   /// set to `false`.
   final int? minNodes;
+
   /// The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
   /// set to `false`.
   final int? maxNodes;
+
   /// An object specifying the details of a specific worker node in a node pool.
   final List<Node>? nodes;
 
@@ -70,43 +79,70 @@ class KubernetesNodePoolUpdate implements SdkJsonModel {
     Object? minNodes = sdkOmittedValue,
     Object? maxNodes = sdkOmittedValue,
     Object? nodes = sdkOmittedValue,
-  }) => KubernetesNodePoolUpdate(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as Map<String, dynamic>?,
-    taints: identical(taints, sdkOmittedValue) ? this.taints : taints as List<KubernetesNodePoolTaint>?,
-    autoScale: identical(autoScale, sdkOmittedValue) ? this.autoScale : autoScale as bool?,
-    minNodes: identical(minNodes, sdkOmittedValue) ? this.minNodes : minNodes as int?,
-    maxNodes: identical(maxNodes, sdkOmittedValue) ? this.maxNodes : maxNodes as int?,
-    nodes: identical(nodes, sdkOmittedValue) ? this.nodes : nodes as List<Node>?,
-  );
+  }) =>
+      KubernetesNodePoolUpdate(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as Map<String, dynamic>?,
+        taints: identical(taints, sdkOmittedValue)
+            ? this.taints
+            : taints as List<KubernetesNodePoolTaint>?,
+        autoScale: identical(autoScale, sdkOmittedValue)
+            ? this.autoScale
+            : autoScale as bool?,
+        minNodes: identical(minNodes, sdkOmittedValue)
+            ? this.minNodes
+            : minNodes as int?,
+        maxNodes: identical(maxNodes, sdkOmittedValue)
+            ? this.maxNodes
+            : maxNodes as int?,
+        nodes: identical(nodes, sdkOmittedValue)
+            ? this.nodes
+            : nodes as List<Node>?,
+      );
 
-  factory KubernetesNodePoolUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KubernetesNodePoolUpdate(
-    id: json['id'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    labels: json['labels'] == null ? null : json['labels'] as Map<String, dynamic>,
-    taints: (json['taints'] as List?)?.map((e) => KubernetesNodePoolTaint.fromJson(e as Map<String, dynamic>)).toList(),
-    autoScale: json['auto_scale'] as bool?,
-    minNodes: (json['min_nodes'] as num?)?.toInt(),
-    maxNodes: (json['max_nodes'] as num?)?.toInt(),
-    nodes: (json['nodes'] as List?)?.map((e) => Node.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory KubernetesNodePoolUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KubernetesNodePoolUpdate(
+            id: json['id'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            labels: json['labels'] == null
+                ? null
+                : json['labels'] as Map<String, dynamic>,
+            taints: (json['taints'] as List?)
+                ?.map((e) =>
+                    KubernetesNodePoolTaint.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            autoScale: json['auto_scale'] as bool?,
+            minNodes: (json['min_nodes'] as num?)?.toInt(),
+            maxNodes: (json['max_nodes'] as num?)?.toInt(),
+            nodes: (json['nodes'] as List?)
+                ?.map((e) => Node.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'name': name,
-    'count': count,
-    if (tags case final value?) 'tags': value,
-    if (labels case final value?) 'labels': value,
-    if (taints case final value?) 'taints': value.map((item) => item.toJson()).toList(),
-    if (autoScale case final value?) 'auto_scale': value,
-    if (minNodes case final value?) 'min_nodes': value,
-    if (maxNodes case final value?) 'max_nodes': value,
-    if (nodes case final value?) 'nodes': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        'name': name,
+        'count': count,
+        if (tags case final value?) 'tags': value,
+        if (labels case final value?) 'labels': value,
+        if (taints case final value?)
+          'taints': value.map((item) => item.toJson()).toList(),
+        if (autoScale case final value?) 'auto_scale': value,
+        if (minNodes case final value?) 'min_nodes': value,
+        if (maxNodes case final value?) 'max_nodes': value,
+        if (nodes case final value?)
+          'nodes': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -8,26 +8,37 @@ part of 'agent_platform_api_api_agent.dart';
 class ApiAgentFunction implements SdkJsonModel {
   /// Api key
   final String? apiKey;
+
   /// Creation date / time
   final String? createdAt;
+
   /// Created by user id from DO
   final String? createdBy;
+
   /// Agent description
   final String? description;
+
   /// Optional `string` value serialized in the `faas_name` wire field.
   final String? faasName;
+
   /// Optional `string` value serialized in the `faas_namespace` wire field.
   final String? faasNamespace;
+
   /// Optional object value serialized in the `input_schema` wire field.
   final Map<String, dynamic>? inputSchema;
+
   /// Name
   final String? name;
+
   /// Optional object value serialized in the `output_schema` wire field.
   final Map<String, dynamic>? outputSchema;
+
   /// Last modified
   final String? updatedAt;
+
   /// Download your agent here
   final String? url;
+
   /// Unique id
   final String? uuid;
 
@@ -74,49 +85,75 @@ class ApiAgentFunction implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiAgentFunction(
-    apiKey: identical(apiKey, sdkOmittedValue) ? this.apiKey : apiKey as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    faasName: identical(faasName, sdkOmittedValue) ? this.faasName : faasName as String?,
-    faasNamespace: identical(faasNamespace, sdkOmittedValue) ? this.faasNamespace : faasNamespace as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, dynamic>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    outputSchema: identical(outputSchema, sdkOmittedValue) ? this.outputSchema : outputSchema as Map<String, dynamic>?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiAgentFunction(
+        apiKey: identical(apiKey, sdkOmittedValue)
+            ? this.apiKey
+            : apiKey as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        faasName: identical(faasName, sdkOmittedValue)
+            ? this.faasName
+            : faasName as String?,
+        faasNamespace: identical(faasNamespace, sdkOmittedValue)
+            ? this.faasNamespace
+            : faasNamespace as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, dynamic>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        outputSchema: identical(outputSchema, sdkOmittedValue)
+            ? this.outputSchema
+            : outputSchema as Map<String, dynamic>?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiAgentFunction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentFunction(
-    apiKey: json['api_key'] as String?,
-    createdAt: json['created_at'] as String?,
-    createdBy: json['created_by'] as String?,
-    description: json['description'] as String?,
-    faasName: json['faas_name'] as String?,
-    faasNamespace: json['faas_namespace'] as String?,
-    inputSchema: json['input_schema'] == null ? null : json['input_schema'] as Map<String, dynamic>,
-    name: json['name'] as String?,
-    outputSchema: json['output_schema'] == null ? null : json['output_schema'] as Map<String, dynamic>,
-    updatedAt: json['updated_at'] as String?,
-    url: json['url'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiAgentFunction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAgentFunction(
+            apiKey: json['api_key'] as String?,
+            createdAt: json['created_at'] as String?,
+            createdBy: json['created_by'] as String?,
+            description: json['description'] as String?,
+            faasName: json['faas_name'] as String?,
+            faasNamespace: json['faas_namespace'] as String?,
+            inputSchema: json['input_schema'] == null
+                ? null
+                : json['input_schema'] as Map<String, dynamic>,
+            name: json['name'] as String?,
+            outputSchema: json['output_schema'] == null
+                ? null
+                : json['output_schema'] as Map<String, dynamic>,
+            updatedAt: json['updated_at'] as String?,
+            url: json['url'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKey case final value?) 'api_key': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (createdBy case final value?) 'created_by': value,
-    if (description case final value?) 'description': value,
-    if (faasName case final value?) 'faas_name': value,
-    if (faasNamespace case final value?) 'faas_namespace': value,
-    if (inputSchema case final value?) 'input_schema': value,
-    if (name case final value?) 'name': value,
-    if (outputSchema case final value?) 'output_schema': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (url case final value?) 'url': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (apiKey case final value?) 'api_key': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (createdBy case final value?) 'created_by': value,
+        if (description case final value?) 'description': value,
+        if (faasName case final value?) 'faas_name': value,
+        if (faasNamespace case final value?) 'faas_namespace': value,
+        if (inputSchema case final value?) 'input_schema': value,
+        if (name case final value?) 'name': value,
+        if (outputSchema case final value?) 'output_schema': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (url case final value?) 'url': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

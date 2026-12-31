@@ -8,12 +8,16 @@ part of 'floating_ips.dart';
 class FloatingIpRegion implements SdkJsonModel {
   /// The display name of the region. This will be a full name that is used in the control panel and other interfaces.
   final String name;
+
   /// A human-readable string that is used as a unique identifier for each region.
   final String slug;
+
   /// This attribute is set to an array which contains features available in this region
   final List<String> features;
+
   /// This is a boolean value that represents whether new Droplets can be created in this region.
   final bool available;
+
   /// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
   /// sizes:read is required to view.
   final List<String> sizes;
@@ -25,8 +29,7 @@ class FloatingIpRegion implements SdkJsonModel {
     required this.features,
     required this.available,
     required this.sizes,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
   });
 
   FloatingIpRegion Function({
@@ -43,55 +46,80 @@ class FloatingIpRegion implements SdkJsonModel {
     Object? features = sdkOmittedValue,
     Object? available = sdkOmittedValue,
     Object? sizes = sdkOmittedValue,
-  }) => FloatingIpRegion(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    features: identical(features, sdkOmittedValue) ? this.features : features as List<String>,
-    available: identical(available, sdkOmittedValue) ? this.available : available as bool,
-    sizes: identical(sizes, sdkOmittedValue) ? this.sizes : sizes as List<String>,
-    additionalProperties: additionalProperties,
-  );
+  }) =>
+      FloatingIpRegion(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        features: identical(features, sdkOmittedValue)
+            ? this.features
+            : features as List<String>,
+        available: identical(available, sdkOmittedValue)
+            ? this.available
+            : available as bool,
+        sizes: identical(sizes, sdkOmittedValue)
+            ? this.sizes
+            : sizes as List<String>,
+        additionalProperties: additionalProperties,
+      );
 
-  factory FloatingIpRegion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIpRegion(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    features: sdkRequired<List<String>>((json['features'] as List?)?.map((e) => e as String).toList(), 'features'),
-    available: sdkRequired<bool>(json['available'] as bool?, 'available'),
-    sizes: sdkRequired<List<String>>((json['sizes'] as List?)?.map((e) => e as String).toList(), 'sizes'),
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{'name', 'slug', 'features', 'available', 'sizes'}.contains(key)
-    ),
-  ), json);
+  factory FloatingIpRegion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FloatingIpRegion(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            features: sdkRequired<List<String>>(
+                (json['features'] as List?)?.map((e) => e as String).toList(),
+                'features'),
+            available:
+                sdkRequired<bool>(json['available'] as bool?, 'available'),
+            sizes: sdkRequired<List<String>>(
+                (json['sizes'] as List?)?.map((e) => e as String).toList(),
+                'sizes'),
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'name',
+                    'slug',
+                    'features',
+                    'available',
+                    'sizes'
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    'name': name,
-    'slug': slug,
-    'features': features,
-    'available': available,
-    'sizes': sizes,
-  };
+        ...additionalProperties,
+        'name': name,
+        'slug': slug,
+        'features': features,
+        'available': available,
+        'sizes': sizes,
+      };
 }
 
 /// Typed representation of the `FloatingIp` API schema.
 class FloatingIp implements SdkJsonModel {
   /// The public IP address of the floating IP. It also serves as its identifier.
   final String? ip;
+
   /// Optional API value serialized in the `region` wire field.
   final FloatingIpRegion? region;
+
   /// The Droplet that the floating IP has been assigned to. When you query a floating IP, if it is assigned to a
   /// Droplet, the entire Droplet object will be returned. If it is not assigned, the value will be null.
   /// &lt;br&gt;&lt;br&gt;Requires `droplet:read` scope.
   final FloatingIpDroplet? droplet;
+
   /// A boolean value indicating whether or not the floating IP has pending actions preventing new ones from being
   /// submitted.
   final bool? locked;
+
   /// The UUID of the project to which the reserved IP currently belongs.&lt;br&gt;&lt;br&gt;Requires `project:read`
   /// scope.
   final String? projectId;
 
-  const FloatingIp({this.ip, this.region, this.droplet, this.locked, this.projectId});
+  const FloatingIp(
+      {this.ip, this.region, this.droplet, this.locked, this.projectId});
 
   FloatingIp Function({
     String? ip,
@@ -107,30 +135,44 @@ class FloatingIp implements SdkJsonModel {
     Object? droplet = sdkOmittedValue,
     Object? locked = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => FloatingIp(
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as FloatingIpRegion?,
-    droplet: identical(droplet, sdkOmittedValue) ? this.droplet : droplet as FloatingIpDroplet?,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      FloatingIp(
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as FloatingIpRegion?,
+        droplet: identical(droplet, sdkOmittedValue)
+            ? this.droplet
+            : droplet as FloatingIpDroplet?,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
-  factory FloatingIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIp(
-    ip: json['ip'] as String?,
-    region: json['region'] != null ? FloatingIpRegion.fromJson(json['region'] as Map<String, dynamic>) : null,
-    droplet: json['droplet'] != null ? FloatingIpDroplet.fromJson(json['droplet']) : null,
-    locked: json['locked'] as bool?,
-    projectId: json['project_id'] as String?,
-  ), json);
+  factory FloatingIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FloatingIp(
+        ip: json['ip'] as String?,
+        region: json['region'] != null
+            ? FloatingIpRegion.fromJson(json['region'] as Map<String, dynamic>)
+            : null,
+        droplet: json['droplet'] != null
+            ? FloatingIpDroplet.fromJson(json['droplet'])
+            : null,
+        locked: json['locked'] as bool?,
+        projectId: json['project_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ip case final value?) 'ip': value,
-    if (region case final value?) 'region': value.toJson(),
-    if (droplet case final value?) 'droplet': value.toJson(),
-    if (locked case final value?) 'locked': value,
-    if (projectId case final value?) 'project_id': value,
-  };
+        if (ip case final value?) 'ip': value,
+        if (region case final value?) 'region': value.toJson(),
+        if (droplet case final value?) 'droplet': value.toJson(),
+        if (locked case final value?) 'locked': value,
+        if (projectId case final value?) 'project_id': value,
+      };
 }
 
 sealed class FloatingIpDroplet extends SdkUnion {
@@ -139,11 +181,18 @@ sealed class FloatingIpDroplet extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = Droplet.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FloatingIpDropletDroplet(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return FloatingIpDropletDroplet(value);
+        }
       } catch (_) {}
     }
-    if (json is Map) { return FloatingIpDropletMap(Map<String, Object?>.from(json)); }
-    try { return FloatingIpDropletDroplet(Droplet.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    if (json is Map) {
+      return FloatingIpDropletMap(Map<String, Object?>.from(json));
+    }
+    try {
+      return FloatingIpDropletDroplet(
+          Droplet.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for FloatingIpDroplet");
   }
 }
@@ -151,11 +200,13 @@ sealed class FloatingIpDroplet extends SdkUnion {
 final class FloatingIpDropletMap extends FloatingIpDroplet {
   final Map<String, Object?> value;
   const FloatingIpDropletMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class FloatingIpDropletDroplet extends FloatingIpDroplet {
   final Droplet value;
   const FloatingIpDropletDroplet(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

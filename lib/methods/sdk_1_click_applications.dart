@@ -18,17 +18,18 @@ Future<OneClicksAll> oneClicksList(ClientConfig config,
           config: config,
           query: {'type': type},
           operationId: 'oneClicksList',
-          fromJsonRaw: (value) => OneClicksAll.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OneClicksAll.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To install a Kubernetes 1-Click application on a cluster, send a POST request to `/v2/1-clicks/kubernetes`. The
 /// `addon_slugs` and `cluster_uuid` must be provided as body parameter in order to specify which 1-Click application(s)
@@ -47,13 +48,15 @@ Future<OneClicksCreateResponse> oneClicksInstallKubernetes(ClientConfig config,
           config: config,
           body: {'addon_slugs': addonSlugs, 'cluster_uuid': clusterUuid},
           operationId: 'oneClicksInstallKubernetes',
-          fromJsonRaw: (value) => OneClicksCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OneClicksCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

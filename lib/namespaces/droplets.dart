@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class DropletsNamespace {
   final ClientConfig _config;
   DropletsNamespace(ClientConfig config) : _config = config;
+
   /// To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body will be a JSON
   /// object with a key of `droplets`. This will be set to an array containing objects each representing a Droplet.
   /// These will contain the standard Droplet attributes. ### Filtering Results by Tag It's possible to request filtered
@@ -51,7 +52,8 @@ class DropletsNamespace {
   /// check the status of each individual Droplet create event.
   Future<DropletsCreateResponse> create(
       {DropletsCreateBody? body, RequestOptions? requestOptions}) async {
-    return droplets_methods.dropletsCreate(_config, body: body, requestOptions: requestOptions);
+    return droplets_methods.dropletsCreate(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name of
@@ -60,20 +62,23 @@ class DropletsNamespace {
   /// request was processed successfully.
   Future<void> destroyByTag(
       {required String tagName, RequestOptions? requestOptions}) async {
-    return droplets_methods.dropletsDestroyByTag(_config, tagName: tagName, requestOptions: requestOptions);
+    return droplets_methods.dropletsDestroyByTag(_config,
+        tagName: tagName, requestOptions: requestOptions);
   }
 
   /// To show information about an individual Droplet, send a GET request to `/v2/droplets/$DROPLET_ID`.
   Future<ExistingDroplet> get(
       {required int dropletId, RequestOptions? requestOptions}) async {
-    return droplets_methods.dropletsGet(_config, dropletId: dropletId, requestOptions: requestOptions);
+    return droplets_methods.dropletsGet(_config,
+        dropletId: dropletId, requestOptions: requestOptions);
   }
 
   /// To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`. A successful request will receive a 204
   /// status code with no body in response. This indicates that the request was processed successfully.
   Future<void> destroy(
       {required int dropletId, RequestOptions? requestOptions}) async {
-    return droplets_methods.dropletsDestroy(_config, dropletId: dropletId, requestOptions: requestOptions);
+    return droplets_methods.dropletsDestroy(_config,
+        dropletId: dropletId, requestOptions: requestOptions);
   }
 
   /// To retrieve any backups associated with a Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/backups`. You
@@ -97,7 +102,8 @@ class DropletsNamespace {
   /// `/v2/droplets/$DROPLET_ID/backups/policy`.
   Future<DropletBackupPolicyResponse> getBackupPolicy(
       {required int dropletId, RequestOptions? requestOptions}) async {
-    return droplets_methods.dropletsGetBackupPolicy(_config, dropletId: dropletId, requestOptions: requestOptions);
+    return droplets_methods.dropletsGetBackupPolicy(_config,
+        dropletId: dropletId, requestOptions: requestOptions);
   }
 
   /// To list information about the backup policies for all Droplets in the account, send a GET request to
@@ -116,7 +122,8 @@ class DropletsNamespace {
   /// `/v2/droplets/backups/supported_policies`.
   Future<DropletsSupportedBackupPolicies> listSupportedBackupPolicies(
       {RequestOptions? requestOptions}) async {
-    return droplets_methods.dropletsListSupportedBackupPolicies(_config, requestOptions: requestOptions);
+    return droplets_methods.dropletsListSupportedBackupPolicies(_config,
+        requestOptions: requestOptions);
   }
 
   /// To retrieve the snapshots that have been created from a Droplet, send a GET request to
@@ -177,7 +184,8 @@ class DropletsNamespace {
   /// other Droplets associated with your account.
   Future<NeighborDroplets> listNeighbors(
       {required int dropletId, RequestOptions? requestOptions}) async {
-    return droplets_methods.dropletsListNeighbors(_config, dropletId: dropletId, requestOptions: requestOptions);
+    return droplets_methods.dropletsListNeighbors(_config,
+        dropletId: dropletId, requestOptions: requestOptions);
   }
 
   /// To list the associated billable resources that can be destroyed along with a Droplet, send a GET request to the
@@ -269,9 +277,8 @@ class DropletsNamespace {
   /// This will be set to an array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a
   /// physical server. An empty array indicates that all Droplets associated with your account are located on separate
   /// physical hardware.
-  Future<NeighborIds> listNeighborsIds(
-      {RequestOptions? requestOptions}) async {
-    return droplets_methods.dropletsListNeighborsIds(_config, requestOptions: requestOptions);
+  Future<NeighborIds> listNeighborsIds({RequestOptions? requestOptions}) async {
+    return droplets_methods.dropletsListNeighborsIds(_config,
+        requestOptions: requestOptions);
   }
-
 }

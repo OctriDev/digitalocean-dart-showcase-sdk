@@ -8,22 +8,31 @@ part of 'agent_platform_api_api.dart';
 class ApiScheduledIndexingInfo implements SdkJsonModel {
   /// Created at timestamp
   final String? createdAt;
+
   /// Days for execution (day is represented same as in a cron expression, e.g. Monday begins with 1 )
   final List<int>? days;
+
   /// Deleted at timestamp (if soft deleted)
   final String? deletedAt;
+
   /// Whether the schedule is currently active
   final bool? isActive;
+
   /// Knowledge base uuid associated with this schedule
   final String? knowledgeBaseUuid;
+
   /// Last time the schedule was executed
   final String? lastRanAt;
+
   /// Next scheduled run
   final String? nextRunAt;
+
   /// Scheduled time of execution (HH:MM:SS format)
   final String? time;
+
   /// Updated at timestamp
   final String? updatedAt;
+
   /// Unique identifier for the scheduled indexing entry
   final String? uuid;
 
@@ -64,46 +73,66 @@ class ApiScheduledIndexingInfo implements SdkJsonModel {
     Object? time = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiScheduledIndexingInfo(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    days: identical(days, sdkOmittedValue) ? this.days : days as List<int>?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-    isActive: identical(isActive, sdkOmittedValue) ? this.isActive : isActive as bool?,
-    knowledgeBaseUuid: identical(
-      knowledgeBaseUuid,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseUuid : knowledgeBaseUuid as String?,
-    lastRanAt: identical(lastRanAt, sdkOmittedValue) ? this.lastRanAt : lastRanAt as String?,
-    nextRunAt: identical(nextRunAt, sdkOmittedValue) ? this.nextRunAt : nextRunAt as String?,
-    time: identical(time, sdkOmittedValue) ? this.time : time as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiScheduledIndexingInfo(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        days: identical(days, sdkOmittedValue) ? this.days : days as List<int>?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+        isActive: identical(isActive, sdkOmittedValue)
+            ? this.isActive
+            : isActive as bool?,
+        knowledgeBaseUuid: identical(
+          knowledgeBaseUuid,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseUuid
+            : knowledgeBaseUuid as String?,
+        lastRanAt: identical(lastRanAt, sdkOmittedValue)
+            ? this.lastRanAt
+            : lastRanAt as String?,
+        nextRunAt: identical(nextRunAt, sdkOmittedValue)
+            ? this.nextRunAt
+            : nextRunAt as String?,
+        time: identical(time, sdkOmittedValue) ? this.time : time as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiScheduledIndexingInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiScheduledIndexingInfo(
-    createdAt: json['created_at'] as String?,
-    days: (json['days'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    deletedAt: json['deleted_at'] as String?,
-    isActive: json['is_active'] as bool?,
-    knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
-    lastRanAt: json['last_ran_at'] as String?,
-    nextRunAt: json['next_run_at'] as String?,
-    time: json['time'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiScheduledIndexingInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiScheduledIndexingInfo(
+            createdAt: json['created_at'] as String?,
+            days: (json['days'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            deletedAt: json['deleted_at'] as String?,
+            isActive: json['is_active'] as bool?,
+            knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
+            lastRanAt: json['last_ran_at'] as String?,
+            nextRunAt: json['next_run_at'] as String?,
+            time: json['time'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (days case final value?) 'days': value,
-    if (deletedAt case final value?) 'deleted_at': value,
-    if (isActive case final value?) 'is_active': value,
-    if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
-    if (lastRanAt case final value?) 'last_ran_at': value,
-    if (nextRunAt case final value?) 'next_run_at': value,
-    if (time case final value?) 'time': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (days case final value?) 'days': value,
+        if (deletedAt case final value?) 'deleted_at': value,
+        if (isActive case final value?) 'is_active': value,
+        if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
+        if (lastRanAt case final value?) 'last_ran_at': value,
+        if (nextRunAt case final value?) 'next_run_at': value,
+        if (time case final value?) 'time': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

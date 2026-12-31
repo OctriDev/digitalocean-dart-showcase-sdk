@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/floating_ips.dart' as floating_ips_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/floating_ips.dart'
+    as floating_ips_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -18,43 +20,58 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('floatingIpsCreate answers 401 with its declared error body', () async {
+    test('floatingIpsCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('floatingIPs_create', '401');
       await example.expectError(
         401,
-        () => floating_ips_methods.floatingIpsCreate(config, body: FloatingIpCreate.fromJson({'droplet_id': 2457247})),
+        () => floating_ips_methods.floatingIpsCreate(config,
+            body: FloatingIpCreate.fromJson({'droplet_id': 2457247})),
       );
     });
 
     test('floatingIpsDelete', () async {
-      await floating_ips_methods.floatingIpsDelete(config, floatingIp: '45.55.96.47');
+      await floating_ips_methods.floatingIpsDelete(config,
+          floatingIp: '45.55.96.47');
     });
 
-    test('floatingIpsDelete answers 401 with its declared error body', () async {
+    test('floatingIpsDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('floatingIPs_delete', '401');
-      await example.expectError(401, () => floating_ips_methods.floatingIpsDelete(config, floatingIp: '45.55.96.47'));
+      await example.expectError(
+          401,
+          () => floating_ips_methods.floatingIpsDelete(config,
+              floatingIp: '45.55.96.47'));
     });
 
     test('floatingIpsGet', () async {
       final example = MethodExample('floatingIPs_get');
-      final actual = await floating_ips_methods.floatingIpsGet(config, floatingIp: '45.55.96.47');
+      final actual = await floating_ips_methods.floatingIpsGet(config,
+          floatingIp: '45.55.96.47');
       example.expectAnswer(actual);
     });
 
     test('floatingIpsGet answers 401 with its declared error body', () async {
       final example = MethodExample('floatingIPs_get', '401');
-      await example.expectError(401, () => floating_ips_methods.floatingIpsGet(config, floatingIp: '45.55.96.47'));
+      await example.expectError(
+          401,
+          () => floating_ips_methods.floatingIpsGet(config,
+              floatingIp: '45.55.96.47'));
     });
 
     test('floatingIpsList', () async {
       final example = MethodExample('floatingIPs_list');
-      final actual = await floating_ips_methods.floatingIpsList(config, perPage: 2, page: 1);
+      final actual = await floating_ips_methods.floatingIpsList(config,
+          perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('floatingIpsList answers 401 with its declared error body', () async {
       final example = MethodExample('floatingIPs_list', '401');
-      await example.expectError(401, () => floating_ips_methods.floatingIpsList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () => floating_ips_methods.floatingIpsList(config,
+              perPage: 2, page: 1));
     });
   });
 }

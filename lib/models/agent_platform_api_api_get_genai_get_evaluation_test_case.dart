@@ -11,26 +11,33 @@ class ApiGetEvaluationTestCaseOutput implements SdkJsonModel {
 
   const ApiGetEvaluationTestCaseOutput({this.evaluationTestCase});
 
-  ApiGetEvaluationTestCaseOutput Function({ApiEvaluationTestCase? evaluationTestCase}) get copyWith => _copyWith;
+  ApiGetEvaluationTestCaseOutput Function(
+      {ApiEvaluationTestCase? evaluationTestCase}) get copyWith => _copyWith;
 
-  ApiGetEvaluationTestCaseOutput _copyWith({
-    Object? evaluationTestCase = sdkOmittedValue
-  }) => ApiGetEvaluationTestCaseOutput(
-    evaluationTestCase: identical(
-      evaluationTestCase,
-      sdkOmittedValue,
-    ) ? this.evaluationTestCase : evaluationTestCase as ApiEvaluationTestCase?,
-  );
+  ApiGetEvaluationTestCaseOutput _copyWith(
+          {Object? evaluationTestCase = sdkOmittedValue}) =>
+      ApiGetEvaluationTestCaseOutput(
+        evaluationTestCase: identical(
+          evaluationTestCase,
+          sdkOmittedValue,
+        )
+            ? this.evaluationTestCase
+            : evaluationTestCase as ApiEvaluationTestCase?,
+      );
 
   factory ApiGetEvaluationTestCaseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetEvaluationTestCaseOutput(
-    evaluationTestCase: json['evaluation_test_case'] != null ? ApiEvaluationTestCase.fromJson(
-      json['evaluation_test_case'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiGetEvaluationTestCaseOutput(
+            evaluationTestCase: json['evaluation_test_case'] != null
+                ? ApiEvaluationTestCase.fromJson(
+                    json['evaluation_test_case'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluationTestCase case final value?) 'evaluation_test_case': value.toJson(),
-  };
+        if (evaluationTestCase case final value?)
+          'evaluation_test_case': value.toJson(),
+      };
 }

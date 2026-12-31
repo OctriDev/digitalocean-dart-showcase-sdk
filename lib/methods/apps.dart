@@ -34,17 +34,18 @@ Future<AppsResponse> appsList(ClientConfig config,
             'with_projects': withProjects
           },
           operationId: 'appsList',
-          fromJsonRaw: (value) => AppsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a new app by submitting an app specification. For documentation on app specifications (`AppSpec` objects),
 /// please refer to [the product
@@ -67,17 +68,18 @@ Future<AppResponse> appsCreate(ClientConfig config,
           body: {'spec': spec, 'project_id': SdkUtils.optional(projectId)},
           extraHeaders: SdkUtils.serializeHeaders({'Accept': accept}),
           operationId: 'appsCreate',
-          fromJsonRaw: (value) => AppResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app deleted. If
 /// needed, be sure to back up your app specification so that you may re-create it at a later time.
@@ -89,18 +91,18 @@ Future<AppsDeleteAppResponse> appsDelete(ClientConfig config,
           'DELETE', '/v2/apps/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'appsDelete',
-          fromJsonRaw: (value) => AppsDeleteAppResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsDeleteAppResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieve details about an existing app by either its ID or name. To retrieve an app by its name, do not include an
 /// ID in the request path. Information about the current active deployment as well as any in progress ones will also be
@@ -115,18 +117,19 @@ Future<AppResponse> appsGet(ClientConfig config,
           config: config,
           query: {'name': name},
           operationId: 'appsGet',
-          fromJsonRaw: (value) => AppResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Update an existing app by submitting a new app specification. For documentation on app specifications (`AppSpec`
 /// objects), please refer to [the product
@@ -149,21 +152,23 @@ Future<AppResponse> appsUpdate(ClientConfig config,
           config: config,
           body: {
             'spec': spec,
-            'update_all_source_versions': SdkUtils.optional(updateAllSourceVersions)
+            'update_all_source_versions':
+                SdkUtils.optional(updateAllSourceVersions)
           },
           operationId: 'appsUpdate',
-          fromJsonRaw: (value) => AppResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
 /// `components` to limit the restart; omit it to restart all components. A successful response includes the resulting
@@ -182,18 +187,19 @@ Future<AppsDeploymentResponse> appsRestart(ClientConfig config,
           config: config,
           body: {'components': SdkUtils.optional(components)},
           operationId: 'appsRestart',
-          fromJsonRaw: (value) => AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve the logs of the active deployment if one exists. The response will include links to either real-time logs
 /// of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will return
@@ -217,9 +223,10 @@ Future<AppsGetLogsResponse> appsGetLogsActiveDeployment(ClientConfig config,
     bool? follow,
     String? podConnectionTimeout,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsGetLogsResponse>('GET',
+  return (await sdkRequest<AppsGetLogsResponse>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/components'
-'/${SdkUtils.pathSegment('component_name', componentName)}/logs',
+              '/${SdkUtils.pathSegment('component_name', componentName)}/logs',
           config: config,
           query: {
             'type': type,
@@ -227,18 +234,19 @@ Future<AppsGetLogsResponse> appsGetLogsActiveDeployment(ClientConfig config,
             'pod_connection_timeout': podConnectionTimeout
           },
           operationId: 'appsGetLogsActiveDeployment',
-          fromJsonRaw: (value) => AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns a websocket URL that allows sending/receiving console input and output to a component of the active
 /// deployment if one exists.
@@ -252,24 +260,26 @@ Future<AppsGetExecResponse> appsGetExecActiveDeployment(ClientConfig config,
     required String componentName,
     String? instanceName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsGetExecResponse>('GET',
+  return (await sdkRequest<AppsGetExecResponse>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/components'
-'/${SdkUtils.pathSegment('component_name', componentName)}/exec',
+              '/${SdkUtils.pathSegment('component_name', componentName)}/exec',
           config: config,
           query: {'instance_name': instanceName},
           operationId: 'appsGetExecActiveDeployment',
-          fromJsonRaw: (value) => AppsGetExecResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsGetExecResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve the list of running instances for a given application, including instance names and component types. Please
 /// note that these instances are ephemeral and may change over time. It is recommended not to make persistent changes
@@ -282,18 +292,18 @@ Future<AppInstances> appsGetInstances(ClientConfig config,
           'GET', '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/instances',
           config: config,
           operationId: 'appsGetInstances',
-          fromJsonRaw: (value) => AppInstances.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppInstances.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
 /// results.
@@ -332,18 +342,19 @@ Future<AppsDeploymentsResponse> appsListDeployments(ClientConfig config,
             'deployment_types': deploymentTypes
           },
           operationId: 'appsListDeployments',
-          fromJsonRaw: (value) => AppsDeploymentsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsDeploymentsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
 /// deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
@@ -364,18 +375,19 @@ Future<AppsDeploymentResponse> appsCreateDeployment(ClientConfig config,
           config: config,
           body: {'force_build': SdkUtils.optional(forceBuild)},
           operationId: 'appsCreateDeployment',
-          fromJsonRaw: (value) => AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and inspect
 /// its phase and progress to check its current state.
@@ -388,23 +400,24 @@ Future<AppsDeploymentResponse> appsGetDeployment(ClientConfig config,
     {required String appId,
     required String deploymentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsDeploymentResponse>('GET',
+  return (await sdkRequest<AppsDeploymentResponse>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}',
           config: config,
           operationId: 'appsGetDeployment',
-          fromJsonRaw: (value) => AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
 /// deployment to stop. The response contains the deployment after it has been cancelled.
@@ -417,23 +430,24 @@ Future<AppsDeploymentResponse> appsCancelDeployment(ClientConfig config,
     {required String appId,
     required String deploymentId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsDeploymentResponse>('POST',
+  return (await sdkRequest<AppsDeploymentResponse>(
+          'POST',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}/cancel',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/cancel',
           config: config,
           operationId: 'appsCancelDeployment',
-          fromJsonRaw: (value) => AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either real-time
 /// logs of an in-progress or active deployment or archived logs of a past deployment.
@@ -457,10 +471,11 @@ Future<AppsGetLogsResponse> appsGetLogs(ClientConfig config,
     bool? follow,
     String? podConnectionTimeout,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsGetLogsResponse>('GET',
+  return (await sdkRequest<AppsGetLogsResponse>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}/components'
-'/${SdkUtils.pathSegment('component_name', componentName)}/logs',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/components'
+              '/${SdkUtils.pathSegment('component_name', componentName)}/logs',
           config: config,
           query: {
             'type': type,
@@ -468,18 +483,19 @@ Future<AppsGetLogsResponse> appsGetLogs(ClientConfig config,
             'pod_connection_timeout': podConnectionTimeout
           },
           operationId: 'appsGetLogs',
-          fromJsonRaw: (value) => AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be
 /// limited to only that component. The response will include links to either real-time logs of an in-progress or active
@@ -501,9 +517,10 @@ Future<AppsGetLogsResponse> appsGetLogsAggregate(ClientConfig config,
     bool? follow,
     String? podConnectionTimeout,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsGetLogsResponse>('GET',
+  return (await sdkRequest<AppsGetLogsResponse>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}/logs',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/logs',
           config: config,
           query: {
             'type': type,
@@ -511,18 +528,19 @@ Future<AppsGetLogsResponse> appsGetLogsAggregate(ClientConfig config,
             'pod_connection_timeout': podConnectionTimeout
           },
           operationId: 'appsGetLogsAggregate',
-          fromJsonRaw: (value) => AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
 /// deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
@@ -540,25 +558,27 @@ Future<AppsGetExecResponse> appsGetExec(ClientConfig config,
     required String componentName,
     String? instanceName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsGetExecResponse>('GET',
+  return (await sdkRequest<AppsGetExecResponse>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}/components'
-'/${SdkUtils.pathSegment('component_name', componentName)}/exec',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/components'
+              '/${SdkUtils.pathSegment('component_name', componentName)}/exec',
           config: config,
           query: {'instance_name': instanceName},
           operationId: 'appsGetExec',
-          fromJsonRaw: (value) => AppsGetExecResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsGetExecResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve the logs of the active deployment if one exists. The response will include links to either real-time logs
 /// of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will return
@@ -573,13 +593,13 @@ Future<AppsGetExecResponse> appsGetExec(ClientConfig config,
 /// [follow] Whether the logs should follow live updates.
 /// [podConnectionTimeout] An optional time duration to wait if the underlying
 ///   component instance is not immediately available. Default: `3m`.
-Future<AppsGetLogsResponse>
-    appsGetLogsActiveDeploymentAggregate(ClientConfig config,
-        {required String appId,
-        required AppsGetLogsActiveDeploymentType type,
-        bool? follow,
-        String? podConnectionTimeout,
-        RequestOptions? requestOptions}) async {
+Future<AppsGetLogsResponse> appsGetLogsActiveDeploymentAggregate(
+    ClientConfig config,
+    {required String appId,
+    required AppsGetLogsActiveDeploymentType type,
+    bool? follow,
+    String? podConnectionTimeout,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsGetLogsResponse>(
           'GET', '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/logs',
           config: config,
@@ -589,18 +609,19 @@ Future<AppsGetLogsResponse>
             'pod_connection_timeout': podConnectionTimeout
           },
           operationId: 'appsGetLogsActiveDeploymentAggregate',
-          fromJsonRaw: (value) => AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
 /// `per_page` to paginate the results.
@@ -636,18 +657,19 @@ Future<AppJobInvocations> appsListJobInvocations(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'appsListJobInvocations',
-          fromJsonRaw: (value) => AppJobInvocations.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppJobInvocations.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the invocation and optionally
 /// provide `job_name` to specify the job associated with it.
@@ -662,24 +684,26 @@ Future<AppJobInvocation> appsGetJobInvocation(ClientConfig config,
     required String jobInvocationId,
     String? jobName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppJobInvocation>('GET',
+  return (await sdkRequest<AppJobInvocation>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/job-invocations'
-'/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}',
+              '/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}',
           config: config,
           query: {'job_name': jobName},
           operationId: 'appsGetJobInvocation',
-          fromJsonRaw: (value) => AppJobInvocation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppJobInvocation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to identify the invocation, and
 /// provide `job_name` to identify the associated job when needed. The response includes the invocation's phase and
@@ -695,25 +719,27 @@ Future<AppJobInvocation> appsCancelJobInvocation(ClientConfig config,
     required String jobInvocationId,
     String? jobName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppJobInvocation>('POST',
+  return (await sdkRequest<AppJobInvocation>(
+          'POST',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/job-invocations'
-'/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}'
-'/cancel',
+              '/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}'
+              '/cancel',
           config: config,
           query: {'job_name': jobName},
           operationId: 'appsCancelJobInvocation',
-          fromJsonRaw: (value) => AppJobInvocation.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppJobInvocation.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be
 /// limited to only that component. If deployment is omitted the active deployment will be selected (if available). The
@@ -739,10 +765,11 @@ Future<AppsGetLogsResponse> appsGetJobInvocationLogs(ClientConfig config,
     String? podConnectionTimeout,
     String? tailLines,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsGetLogsResponse>('GET',
+  return (await sdkRequest<AppsGetLogsResponse>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/jobs'
-'/${SdkUtils.pathSegment('job_name', jobName)}/invocations'
-'/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}/logs',
+              '/${SdkUtils.pathSegment('job_name', jobName)}/invocations'
+              '/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}/logs',
           config: config,
           query: {
             'type': type,
@@ -752,18 +779,19 @@ Future<AppsGetLogsResponse> appsGetJobInvocationLogs(ClientConfig config,
             'tail_lines': tailLines
           },
           operationId: 'appsGetJobInvocationLogs',
-          fromJsonRaw: (value) => AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List all events for an app, including deployments and autoscaling events.
 ///
@@ -789,18 +817,19 @@ Future<AppEvents> appsListEvents(ClientConfig config,
           config: config,
           query: {'page': page, 'per_page': perPage, 'event_types': eventTypes},
           operationId: 'appsListEvents',
-          fromJsonRaw: (value) => AppEvents.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppEvents.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details you
 /// need.
@@ -813,23 +842,24 @@ Future<GetEvent> appsGetEvent(ClientConfig config,
     {required String appId,
     required String eventId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetEvent>('GET',
+  return (await sdkRequest<GetEvent>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/events'
-'/${SdkUtils.pathSegment('event_id', eventId)}',
+              '/${SdkUtils.pathSegment('event_id', eventId)}',
           config: config,
           operationId: 'appsGetEvent',
-          fromJsonRaw: (value) => GetEvent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetEvent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event to
 /// cancel. The response includes the event details after the cancellation request.
@@ -842,23 +872,24 @@ Future<CancelEvent> appsCancelEvent(ClientConfig config,
     {required String appId,
     required String eventId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CancelEvent>('POST',
+  return (await sdkRequest<CancelEvent>(
+          'POST',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/events'
-'/${SdkUtils.pathSegment('event_id', eventId)}/cancel',
+              '/${SdkUtils.pathSegment('event_id', eventId)}/cancel',
           config: config,
           operationId: 'appsCancelEvent',
-          fromJsonRaw: (value) => CancelEvent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CancelEvent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieve the logs of an autoscaling event for an app.
 ///
@@ -878,9 +909,10 @@ Future<AppsGetLogsResponse> appsGetEventLogs(ClientConfig config,
     bool? follow,
     String? podConnectionTimeout,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsGetLogsResponse>('GET',
+  return (await sdkRequest<AppsGetLogsResponse>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/events'
-'/${SdkUtils.pathSegment('event_id', eventId)}/logs',
+              '/${SdkUtils.pathSegment('event_id', eventId)}/logs',
           config: config,
           query: {
             'type': type,
@@ -888,18 +920,19 @@ Future<AppsGetLogsResponse> appsGetEventLogs(ClientConfig config,
             'pod_connection_timeout': podConnectionTimeout
           },
           operationId: 'appsGetEventLogs',
-          fromJsonRaw: (value) => AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsGetLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List all instance sizes for `service`, `worker`, and `job` components.
 Future<AppsListInstanceSizesResponse> appsListInstanceSizes(ClientConfig config,
@@ -908,17 +941,17 @@ Future<AppsListInstanceSizesResponse> appsListInstanceSizes(ClientConfig config,
           'GET', '/v2/apps/tiers/instance_sizes',
           config: config,
           operationId: 'appsListInstanceSizes',
-          fromJsonRaw: (value) => AppsListInstanceSizesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AppsListInstanceSizesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
 ///
@@ -929,18 +962,18 @@ Future<AppsGetInstanceSizeResponse> appsGetInstanceSize(ClientConfig config,
           '/v2/apps/tiers/instance_sizes/${SdkUtils.pathSegment('slug', slug)}',
           config: config,
           operationId: 'appsGetInstanceSize',
-          fromJsonRaw: (value) => AppsGetInstanceSizeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AppsGetInstanceSizeResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose a
 /// region when configuring an app.
@@ -951,17 +984,17 @@ Future<AppsListRegionsResponse> appsListRegions(ClientConfig config,
   return (await sdkRequest<AppsListRegionsResponse>('GET', '/v2/apps/regions',
           config: config,
           operationId: 'appsListRegions',
-          fromJsonRaw: (value) => AppsListRegionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsListRegionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To propose and validate a spec for a new or existing app, send a POST request to the `/v2/apps/propose` endpoint.
 /// The request returns some information about the proposed app, including app cost and upgrade cost. If an existing app
@@ -979,17 +1012,18 @@ Future<AppProposeResponse> appsValidateAppSpec(ClientConfig config,
           config: config,
           body: {'spec': spec, 'app_id': SdkUtils.optional(appId)},
           operationId: 'appsValidateAppSpec',
-          fromJsonRaw: (value) => AppProposeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppProposeResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List alerts associated to the app and any components. This includes configuration information about the alerts
 /// including emails, slack webhooks, and triggering events or conditions.
@@ -1001,18 +1035,18 @@ Future<AppsListAlertsResponse> appsListAlerts(ClientConfig config,
           'GET', '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/alerts',
           config: config,
           operationId: 'appsListAlerts',
-          fromJsonRaw: (value) => AppsListAlertsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsListAlertsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
 /// `slack_webhooks`, or both; each email address must be associated with a user who has access to the app. The response
@@ -1032,27 +1066,29 @@ Future<AppsAlertResponse> appsAssignAlertDestinations(ClientConfig config,
     List<String>? emails,
     List<AppAlertSlackWebhook>? slackWebhooks,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AppsAlertResponse>('POST',
+  return (await sdkRequest<AppsAlertResponse>(
+          'POST',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/alerts'
-'/${SdkUtils.pathSegment('alert_id', alertId)}/destinations',
+              '/${SdkUtils.pathSegment('alert_id', alertId)}/destinations',
           config: config,
           body: {
             'emails': SdkUtils.optional(emails),
             'slack_webhooks': SdkUtils.optional(slackWebhooks)
           },
           operationId: 'appsAssignAlertDestinations',
-          fromJsonRaw: (value) => AppsAlertResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsAlertResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Rollback an app to a previous deployment. A new deployment will be created to perform the rollback. The app will be
 /// pinned to the rollback deployment preventing any new deployments from being created, either manually or through Auto
@@ -1080,18 +1116,19 @@ Future<AppsDeploymentResponse> appsCreateRollback(ClientConfig config,
             'skip_pin': SdkUtils.optional(skipPin)
           },
           operationId: 'appsCreateRollback',
-          fromJsonRaw: (value) => AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Check whether an app can be rolled back to a specific deployment. This endpoint can also be used to check if there
 /// are any warnings or validation conditions that will cause the rollback to proceed under unideal circumstances. For
@@ -1118,18 +1155,19 @@ Future<AppsValidateRollback> appsValidateRollback(ClientConfig config,
             'skip_pin': SdkUtils.optional(skipPin)
           },
           operationId: 'appsValidateRollback',
-          fromJsonRaw: (value) => AppsValidateRollback.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsValidateRollback.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Commit an app rollback. This action permanently applies the rollback and unpins the app to resume new deployments.
 ///
@@ -1143,15 +1181,14 @@ Future<void> appsCommitRollback(ClientConfig config,
           operationId: 'appsCommitRollback',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Revert an app rollback. This action reverts the active rollback by creating a new deployment from the latest app
 /// spec prior to the rollback and unpins the app to resume new deployments.
@@ -1163,62 +1200,64 @@ Future<AppsDeploymentResponse> appsRevertRollback(ClientConfig config,
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/rollback/revert',
           config: config,
           operationId: 'appsRevertRollback',
-          fromJsonRaw: (value) => AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Retrieve daily bandwidth usage metrics for a single app.
 ///
 /// [appId] The app ID
 /// [date] Optional day to query. Only the date component of the timestamp will
 ///   be considered. Default: yesterday.
-Future<AppMetricsBandwidthUsage>
-    appsGetMetricsBandwidthDaily(ClientConfig config,
-        {required String appId,
-        String? date,
-        RequestOptions? requestOptions}) async {
+Future<AppMetricsBandwidthUsage> appsGetMetricsBandwidthDaily(
+    ClientConfig config,
+    {required String appId,
+    String? date,
+    RequestOptions? requestOptions}) async {
   if (date != null) {
     sdkValidateDateTime('date', date);
   }
 
-  return (await sdkRequest<AppMetricsBandwidthUsage>('GET',
+  return (await sdkRequest<AppMetricsBandwidthUsage>(
+          'GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/metrics'
-'/bandwidth_daily',
+              '/bandwidth_daily',
           config: config,
           query: {'date': date},
           operationId: 'appsGetMetricsBandwidthDaily',
-          fromJsonRaw: (value) => AppMetricsBandwidthUsage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppMetricsBandwidthUsage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve daily bandwidth usage metrics for multiple apps.
 ///
 /// [appIds] A list of app IDs to query bandwidth metrics for.
 /// [date] Optional day to query. Only the date component of the timestamp will
 ///   be considered. Default: yesterday.
-Future<AppMetricsBandwidthUsage>
-    appsListMetricsBandwidthDaily(ClientConfig config,
-        {required List<String> appIds,
-        String? date,
-        RequestOptions? requestOptions}) async {
+Future<AppMetricsBandwidthUsage> appsListMetricsBandwidthDaily(
+    ClientConfig config,
+    {required List<String> appIds,
+    String? date,
+    RequestOptions? requestOptions}) async {
   validateItems('app_ids', appIds, max: 100);
   if (date != null) {
     sdkValidateDateTime('date', date);
@@ -1229,18 +1268,19 @@ Future<AppMetricsBandwidthUsage>
           config: config,
           body: {'app_ids': appIds, 'date': SdkUtils.optional(date)},
           operationId: 'appsListMetricsBandwidthDaily',
-          fromJsonRaw: (value) => AppMetricsBandwidthUsage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppMetricsBandwidthUsage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve information like health status, cpu and memory utilization of app components.
 ///
@@ -1251,14 +1291,15 @@ Future<AppHealthResponse> appsGetHealth(ClientConfig config,
           'GET', '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/health',
           config: config,
           operationId: 'appsGetHealth',
-          fromJsonRaw: (value) => AppHealthResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AppHealthResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

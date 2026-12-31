@@ -12,21 +12,31 @@ class UpdateConsentResponse implements SdkJsonModel {
 
   const UpdateConsentResponse({required this.consent});
 
-  UpdateConsentResponse Function({ConsentRecord consent}) get copyWith => _copyWith;
+  UpdateConsentResponse Function({ConsentRecord consent}) get copyWith =>
+      _copyWith;
 
-  UpdateConsentResponse _copyWith({Object? consent = sdkOmittedValue}) => UpdateConsentResponse(
-    consent: identical(consent, sdkOmittedValue) ? this.consent : consent as ConsentRecord,
-  );
+  UpdateConsentResponse _copyWith({Object? consent = sdkOmittedValue}) =>
+      UpdateConsentResponse(
+        consent: identical(consent, sdkOmittedValue)
+            ? this.consent
+            : consent as ConsentRecord,
+      );
 
-  factory UpdateConsentResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateConsentResponse(
-    consent: sdkRequired<ConsentRecord>(
-      json['consent'] != null ? ConsentRecord.fromJson(json['consent'] as Map<String, dynamic>) : null,
-      'consent',
-    ),
-  ), json);
+  factory UpdateConsentResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateConsentResponse(
+            consent: sdkRequired<ConsentRecord>(
+              json['consent'] != null
+                  ? ConsentRecord.fromJson(
+                      json['consent'] as Map<String, dynamic>)
+                  : null,
+              'consent',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'consent': consent.toJson(),
-  };
+        'consent': consent.toJson(),
+      };
 }

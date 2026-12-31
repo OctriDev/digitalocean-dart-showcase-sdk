@@ -11,47 +11,64 @@ class AccessPointListResponse implements SdkJsonModel {
 
   const AccessPointListResponse({required this.accessPoints});
 
-  AccessPointListResponse Function({List<AccessPointResponse> accessPoints}) get copyWith => _copyWith;
+  AccessPointListResponse Function({List<AccessPointResponse> accessPoints})
+      get copyWith => _copyWith;
 
-  AccessPointListResponse _copyWith({Object? accessPoints = sdkOmittedValue}) => AccessPointListResponse(
-    accessPoints: identical(
-      accessPoints,
-      sdkOmittedValue,
-    ) ? this.accessPoints : accessPoints as List<AccessPointResponse>,
-  );
+  AccessPointListResponse _copyWith({Object? accessPoints = sdkOmittedValue}) =>
+      AccessPointListResponse(
+        accessPoints: identical(
+          accessPoints,
+          sdkOmittedValue,
+        )
+            ? this.accessPoints
+            : accessPoints as List<AccessPointResponse>,
+      );
 
-  factory AccessPointListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessPointListResponse(
-    accessPoints: sdkRequired<List<AccessPointResponse>>(
-      (json['access_points'] as List?)?.map((e) => AccessPointResponse.fromJson(e as Map<String, dynamic>)).toList(),
-      'access_points',
-    ),
-  ), json);
+  factory AccessPointListResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AccessPointListResponse(
+            accessPoints: sdkRequired<List<AccessPointResponse>>(
+              (json['access_points'] as List?)
+                  ?.map((e) =>
+                      AccessPointResponse.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'access_points',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access_points': accessPoints.map((item) => item.toJson()).toList(),
-  };
+        'access_points': accessPoints.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class NfsListAccessPointsStatus {
-
   final String value;
 
   const NfsListAccessPointsStatus._(this.value);
 
-  factory NfsListAccessPointsStatus.fromJson(String value) => NfsListAccessPointsStatus._(value);
+  factory NfsListAccessPointsStatus.fromJson(String value) =>
+      NfsListAccessPointsStatus._(value);
 
-  static const accessPointCreating = NfsListAccessPointsStatus._('ACCESS_POINT_CREATING');
-  static const accessPointActive = NfsListAccessPointsStatus._('ACCESS_POINT_ACTIVE');
-  static const accessPointFailed = NfsListAccessPointsStatus._('ACCESS_POINT_FAILED');
-  static const accessPointDeleted = NfsListAccessPointsStatus._('ACCESS_POINT_DELETED');
+  static const accessPointCreating =
+      NfsListAccessPointsStatus._('ACCESS_POINT_CREATING');
+  static const accessPointActive =
+      NfsListAccessPointsStatus._('ACCESS_POINT_ACTIVE');
+  static const accessPointFailed =
+      NfsListAccessPointsStatus._('ACCESS_POINT_FAILED');
+  static const accessPointDeleted =
+      NfsListAccessPointsStatus._('ACCESS_POINT_DELETED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NfsListAccessPointsStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NfsListAccessPointsStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

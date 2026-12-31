@@ -8,12 +8,15 @@ part of 'security.dart';
 class ScanFindingsItemMitigationStepsItem implements SdkJsonModel {
   /// Optional `integer` value serialized in the `step` wire field.
   final int? step;
+
   /// Optional `string` value serialized in the `title` wire field.
   final String? title;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
-  const ScanFindingsItemMitigationStepsItem({this.step, this.title, this.description});
+  const ScanFindingsItemMitigationStepsItem(
+      {this.step, this.title, this.description});
 
   ScanFindingsItemMitigationStepsItem Function({
     int? step,
@@ -25,45 +28,60 @@ class ScanFindingsItemMitigationStepsItem implements SdkJsonModel {
     Object? step = sdkOmittedValue,
     Object? title = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => ScanFindingsItemMitigationStepsItem(
-    step: identical(step, sdkOmittedValue) ? this.step : step as int?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      ScanFindingsItemMitigationStepsItem(
+        step: identical(step, sdkOmittedValue) ? this.step : step as int?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory ScanFindingsItemMitigationStepsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ScanFindingsItemMitigationStepsItem(
-    step: (json['step'] as num?)?.toInt(),
-    title: json['title'] as String?,
-    description: json['description'] as String?,
-  ), json);
+  factory ScanFindingsItemMitigationStepsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ScanFindingsItemMitigationStepsItem(
+            step: (json['step'] as num?)?.toInt(),
+            title: json['title'] as String?,
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (step case final value?) 'step': value,
-    if (title case final value?) 'title': value,
-    if (description case final value?) 'description': value,
-  };
+        if (step case final value?) 'step': value,
+        if (title case final value?) 'title': value,
+        if (description case final value?) 'description': value,
+      };
 }
 
 /// The results of the scan.
 class ScanFindingsItem implements SdkJsonModel {
   /// The unique identifier for the rule that triggered the finding.
   final String? ruleUuid;
+
   /// The name of the rule that triggered the finding.
   final String? name;
+
   /// A description of the risk associated with the finding.
   final String? details;
+
   /// When the finding was discovered.
   final String? foundAt;
+
   /// The severity of the finding.
   final ScanFindingsItemSeverity? severity;
+
   /// A description of the business impact of the finding.
   final String? businessImpact;
+
   /// A description of the technical details related to the finding.
   final String? technicalDetails;
+
   /// The mitigation steps to resolve the finding.
   final List<ScanFindingsItemMitigationStepsItem>? mitigationSteps;
+
   /// The number of affected resources for the finding.
   final int? affectedResourcesCount;
 
@@ -101,63 +119,92 @@ class ScanFindingsItem implements SdkJsonModel {
     Object? technicalDetails = sdkOmittedValue,
     Object? mitigationSteps = sdkOmittedValue,
     Object? affectedResourcesCount = sdkOmittedValue,
-  }) => ScanFindingsItem(
-    ruleUuid: identical(ruleUuid, sdkOmittedValue) ? this.ruleUuid : ruleUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    details: identical(details, sdkOmittedValue) ? this.details : details as String?,
-    foundAt: identical(foundAt, sdkOmittedValue) ? this.foundAt : foundAt as String?,
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as ScanFindingsItemSeverity?,
-    businessImpact: identical(businessImpact, sdkOmittedValue) ? this.businessImpact : businessImpact as String?,
-    technicalDetails: identical(
-      technicalDetails,
-      sdkOmittedValue,
-    ) ? this.technicalDetails : technicalDetails as String?,
-    mitigationSteps: identical(
-      mitigationSteps,
-      sdkOmittedValue,
-    ) ? this.mitigationSteps : mitigationSteps as List<ScanFindingsItemMitigationStepsItem>?,
-    affectedResourcesCount: identical(
-      affectedResourcesCount,
-      sdkOmittedValue,
-    ) ? this.affectedResourcesCount : affectedResourcesCount as int?,
-  );
+  }) =>
+      ScanFindingsItem(
+        ruleUuid: identical(ruleUuid, sdkOmittedValue)
+            ? this.ruleUuid
+            : ruleUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        details: identical(details, sdkOmittedValue)
+            ? this.details
+            : details as String?,
+        foundAt: identical(foundAt, sdkOmittedValue)
+            ? this.foundAt
+            : foundAt as String?,
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as ScanFindingsItemSeverity?,
+        businessImpact: identical(businessImpact, sdkOmittedValue)
+            ? this.businessImpact
+            : businessImpact as String?,
+        technicalDetails: identical(
+          technicalDetails,
+          sdkOmittedValue,
+        )
+            ? this.technicalDetails
+            : technicalDetails as String?,
+        mitigationSteps: identical(
+          mitigationSteps,
+          sdkOmittedValue,
+        )
+            ? this.mitigationSteps
+            : mitigationSteps as List<ScanFindingsItemMitigationStepsItem>?,
+        affectedResourcesCount: identical(
+          affectedResourcesCount,
+          sdkOmittedValue,
+        )
+            ? this.affectedResourcesCount
+            : affectedResourcesCount as int?,
+      );
 
-  factory ScanFindingsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScanFindingsItem(
-    ruleUuid: json['rule_uuid'] as String?,
-    name: json['name'] as String?,
-    details: json['details'] as String?,
-    foundAt: json['found_at'] as String?,
-    severity: json['severity'] != null ? ScanFindingsItemSeverity.fromJson(json['severity'] as String) : null,
-    businessImpact: json['business_impact'] as String?,
-    technicalDetails: json['technical_details'] as String?,
-    mitigationSteps: (json['mitigation_steps'] as List?)?.map(
-      (e) => ScanFindingsItemMitigationStepsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    affectedResourcesCount: (json['affected_resources_count'] as num?)?.toInt(),
-  ), json);
+  factory ScanFindingsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ScanFindingsItem(
+            ruleUuid: json['rule_uuid'] as String?,
+            name: json['name'] as String?,
+            details: json['details'] as String?,
+            foundAt: json['found_at'] as String?,
+            severity: json['severity'] != null
+                ? ScanFindingsItemSeverity.fromJson(json['severity'] as String)
+                : null,
+            businessImpact: json['business_impact'] as String?,
+            technicalDetails: json['technical_details'] as String?,
+            mitigationSteps: (json['mitigation_steps'] as List?)
+                ?.map((e) => ScanFindingsItemMitigationStepsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            affectedResourcesCount:
+                (json['affected_resources_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ruleUuid case final value?) 'rule_uuid': value,
-    if (name case final value?) 'name': value,
-    if (details case final value?) 'details': value,
-    if (foundAt case final value?) 'found_at': value,
-    if (severity case final value?) 'severity': value.toJson(),
-    if (businessImpact case final value?) 'business_impact': value,
-    if (technicalDetails case final value?) 'technical_details': value,
-    if (mitigationSteps case final value?) 'mitigation_steps': value.map((item) => item.toJson()).toList(),
-    if (affectedResourcesCount case final value?) 'affected_resources_count': value,
-  };
+        if (ruleUuid case final value?) 'rule_uuid': value,
+        if (name case final value?) 'name': value,
+        if (details case final value?) 'details': value,
+        if (foundAt case final value?) 'found_at': value,
+        if (severity case final value?) 'severity': value.toJson(),
+        if (businessImpact case final value?) 'business_impact': value,
+        if (technicalDetails case final value?) 'technical_details': value,
+        if (mitigationSteps case final value?)
+          'mitigation_steps': value.map((item) => item.toJson()).toList(),
+        if (affectedResourcesCount case final value?)
+          'affected_resources_count': value,
+      };
 }
 
 /// Typed representation of the `Scan` API schema.
 class Scan implements SdkJsonModel {
   /// The unique identifier for the scan.
   final String? id;
+
   /// The status of the scan.
   final ScanStatus? status;
+
   /// When scan was created.
   final String? createdAt;
+
   /// Optional array value serialized in the `findings` wire field.
   final List<ScanFindingsItem>? findings;
 
@@ -175,25 +222,39 @@ class Scan implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? findings = sdkOmittedValue,
-  }) => Scan(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ScanStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    findings: identical(findings, sdkOmittedValue) ? this.findings : findings as List<ScanFindingsItem>?,
-  );
+  }) =>
+      Scan(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ScanStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        findings: identical(findings, sdkOmittedValue)
+            ? this.findings
+            : findings as List<ScanFindingsItem>?,
+      );
 
-  factory Scan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Scan(
-    id: json['id'] as String?,
-    status: json['status'] != null ? ScanStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    findings: (json['findings'] as List?)?.map((e) => ScanFindingsItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory Scan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Scan(
+        id: json['id'] as String?,
+        status: json['status'] != null
+            ? ScanStatus.fromJson(json['status'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        findings: (json['findings'] as List?)
+            ?.map((e) => ScanFindingsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (findings case final value?) 'findings': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (findings case final value?)
+          'findings': value.map((item) => item.toJson()).toList(),
+      };
 }

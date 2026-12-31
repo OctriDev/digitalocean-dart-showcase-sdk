@@ -7,34 +7,49 @@ part of 'apps_app_job.dart';
 /// Typed representation of the `AppJobInvocations` API schema.
 class AppJobInvocations implements SdkJsonModel {
   final List<AppJobInvocation>? jobInvocations;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
 
   const AppJobInvocations({this.jobInvocations, this.links});
 
-  AppJobInvocations Function({List<AppJobInvocation>? jobInvocations, PageLinks? links}) get copyWith => _copyWith;
+  AppJobInvocations Function(
+      {List<AppJobInvocation>? jobInvocations,
+      PageLinks? links}) get copyWith => _copyWith;
 
   AppJobInvocations _copyWith({
     Object? jobInvocations = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => AppJobInvocations(
-    jobInvocations: identical(
-      jobInvocations,
-      sdkOmittedValue,
-    ) ? this.jobInvocations : jobInvocations as List<AppJobInvocation>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-  );
+  }) =>
+      AppJobInvocations(
+        jobInvocations: identical(
+          jobInvocations,
+          sdkOmittedValue,
+        )
+            ? this.jobInvocations
+            : jobInvocations as List<AppJobInvocation>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+      );
 
-  factory AppJobInvocations.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppJobInvocations(
-    jobInvocations: (json['job_invocations'] as List?)?.map(
-      (e) => AppJobInvocation.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AppJobInvocations.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppJobInvocations(
+            jobInvocations: (json['job_invocations'] as List?)
+                ?.map(
+                    (e) => AppJobInvocation.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (jobInvocations case final value?) 'job_invocations': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-  };
+        if (jobInvocations case final value?)
+          'job_invocations': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+      };
 }

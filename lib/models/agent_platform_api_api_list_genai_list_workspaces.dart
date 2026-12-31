@@ -11,18 +11,28 @@ class ApiListWorkspacesOutput implements SdkJsonModel {
 
   const ApiListWorkspacesOutput({this.workspaces});
 
-  ApiListWorkspacesOutput Function({List<ApiWorkspace>? workspaces}) get copyWith => _copyWith;
+  ApiListWorkspacesOutput Function({List<ApiWorkspace>? workspaces})
+      get copyWith => _copyWith;
 
-  ApiListWorkspacesOutput _copyWith({Object? workspaces = sdkOmittedValue}) => ApiListWorkspacesOutput(
-    workspaces: identical(workspaces, sdkOmittedValue) ? this.workspaces : workspaces as List<ApiWorkspace>?,
-  );
+  ApiListWorkspacesOutput _copyWith({Object? workspaces = sdkOmittedValue}) =>
+      ApiListWorkspacesOutput(
+        workspaces: identical(workspaces, sdkOmittedValue)
+            ? this.workspaces
+            : workspaces as List<ApiWorkspace>?,
+      );
 
-  factory ApiListWorkspacesOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiListWorkspacesOutput(
-    workspaces: (json['workspaces'] as List?)?.map((e) => ApiWorkspace.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiListWorkspacesOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListWorkspacesOutput(
+            workspaces: (json['workspaces'] as List?)
+                ?.map((e) => ApiWorkspace.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workspaces case final value?) 'workspaces': value.map((item) => item.toJson()).toList(),
-  };
+        if (workspaces case final value?)
+          'workspaces': value.map((item) => item.toJson()).toList(),
+      };
 }

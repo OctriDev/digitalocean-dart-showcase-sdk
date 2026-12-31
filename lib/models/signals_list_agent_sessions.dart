@@ -11,62 +11,79 @@ class ListSessionsResponseResponsePageInfo implements SdkJsonModel {
 
   const ListSessionsResponseResponsePageInfo({this.hasNextPage});
 
-  ListSessionsResponseResponsePageInfo Function({bool? hasNextPage}) get copyWith => _copyWith;
+  ListSessionsResponseResponsePageInfo Function({bool? hasNextPage})
+      get copyWith => _copyWith;
 
   ListSessionsResponseResponsePageInfo _copyWith(
-    {Object? hasNextPage = sdkOmittedValue}
-  ) => ListSessionsResponseResponsePageInfo(
-    hasNextPage: identical(hasNextPage, sdkOmittedValue) ? this.hasNextPage : hasNextPage as bool?,
-  );
+          {Object? hasNextPage = sdkOmittedValue}) =>
+      ListSessionsResponseResponsePageInfo(
+        hasNextPage: identical(hasNextPage, sdkOmittedValue)
+            ? this.hasNextPage
+            : hasNextPage as bool?,
+      );
 
-  factory ListSessionsResponseResponsePageInfo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSessionsResponseResponsePageInfo(
-    hasNextPage: json['has_next_page'] as bool?,
-  ), json);
+  factory ListSessionsResponseResponsePageInfo.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSessionsResponseResponsePageInfo(
+            hasNextPage: json['has_next_page'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hasNextPage case final value?) 'has_next_page': value,
-  };
+        if (hasNextPage case final value?) 'has_next_page': value,
+      };
 }
 
 /// Required object value serialized in the `edges[]` wire field.
 class ListSessionsResponseResponseEdgesItem implements SdkJsonModel {
   /// An opaque cursor for pagination.
   final String? cursor;
+
   /// A session represents a conversation monitored by Signals, such as a Harness Runtime environment session or a
   /// Serverless Inference chat completion.
   final Session2? node;
 
   const ListSessionsResponseResponseEdgesItem({this.cursor, this.node});
 
-  ListSessionsResponseResponseEdgesItem Function({String? cursor, Session2? node}) get copyWith => _copyWith;
+  ListSessionsResponseResponseEdgesItem Function(
+      {String? cursor, Session2? node}) get copyWith => _copyWith;
 
   ListSessionsResponseResponseEdgesItem _copyWith({
     Object? cursor = sdkOmittedValue,
     Object? node = sdkOmittedValue,
-  }) => ListSessionsResponseResponseEdgesItem(
-    cursor: identical(cursor, sdkOmittedValue) ? this.cursor : cursor as String?,
-    node: identical(node, sdkOmittedValue) ? this.node : node as Session2?,
-  );
+  }) =>
+      ListSessionsResponseResponseEdgesItem(
+        cursor: identical(cursor, sdkOmittedValue)
+            ? this.cursor
+            : cursor as String?,
+        node: identical(node, sdkOmittedValue) ? this.node : node as Session2?,
+      );
 
-  factory ListSessionsResponseResponseEdgesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSessionsResponseResponseEdgesItem(
-    cursor: json['cursor'] as String?,
-    node: json['node'] != null ? Session2.fromJson(json['node'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ListSessionsResponseResponseEdgesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSessionsResponseResponseEdgesItem(
+            cursor: json['cursor'] as String?,
+            node: json['node'] != null
+                ? Session2.fromJson(json['node'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cursor case final value?) 'cursor': value,
-    if (node case final value?) 'node': value.toJson(),
-  };
+        if (cursor case final value?) 'cursor': value,
+        if (node case final value?) 'node': value.toJson(),
+      };
 }
 
 /// Typed representation of the `ListSessionsResponseResponse` API schema.
 class ListSessionsResponseResponse implements SdkJsonModel {
   /// Optional array value serialized in the `edges` wire field.
   final List<ListSessionsResponseResponseEdgesItem>? edges;
+
   /// Optional object value serialized in the `page_info` wire field.
   final ListSessionsResponseResponsePageInfo? pageInfo;
 
@@ -80,26 +97,36 @@ class ListSessionsResponseResponse implements SdkJsonModel {
   ListSessionsResponseResponse _copyWith({
     Object? edges = sdkOmittedValue,
     Object? pageInfo = sdkOmittedValue,
-  }) => ListSessionsResponseResponse(
-    edges: identical(edges, sdkOmittedValue) ? this.edges : edges as List<ListSessionsResponseResponseEdgesItem>?,
-    pageInfo: identical(pageInfo, sdkOmittedValue) ? this.pageInfo : pageInfo as ListSessionsResponseResponsePageInfo?,
-  );
+  }) =>
+      ListSessionsResponseResponse(
+        edges: identical(edges, sdkOmittedValue)
+            ? this.edges
+            : edges as List<ListSessionsResponseResponseEdgesItem>?,
+        pageInfo: identical(pageInfo, sdkOmittedValue)
+            ? this.pageInfo
+            : pageInfo as ListSessionsResponseResponsePageInfo?,
+      );
 
   factory ListSessionsResponseResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListSessionsResponseResponse(
-    edges: (json['edges'] as List?)?.map(
-      (e) => ListSessionsResponseResponseEdgesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    pageInfo: json['page_info'] != null ? ListSessionsResponseResponsePageInfo.fromJson(
-      json['page_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ListSessionsResponseResponse(
+            edges: (json['edges'] as List?)
+                ?.map((e) => ListSessionsResponseResponseEdgesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            pageInfo: json['page_info'] != null
+                ? ListSessionsResponseResponsePageInfo.fromJson(
+                    json['page_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (edges case final value?) 'edges': value.map((item) => item.toJson()).toList(),
-    if (pageInfo case final value?) 'page_info': value.toJson(),
-  };
+        if (edges case final value?)
+          'edges': value.map((item) => item.toJson()).toList(),
+        if (pageInfo case final value?) 'page_info': value.toJson(),
+      };
 }
 
 /// A session represents a conversation monitored by Signals, such as a Harness Runtime environment session or a
@@ -107,16 +134,25 @@ class ListSessionsResponseResponse implements SdkJsonModel {
 class Session2 implements SdkJsonModel {
   /// The unique identifier for the session.
   final String sessionId;
+
   /// The total number of conversation turns in this session.
   final int? totalTurns;
+
   /// When the session started.
   final String? startedAt;
+
   /// The duration of the session in seconds.
   final double? durationSeconds;
+
   /// The number of signals detected in this session.
   final int? signalCount;
 
-  const Session2({required this.sessionId, this.totalTurns, this.startedAt, this.durationSeconds, this.signalCount});
+  const Session2(
+      {required this.sessionId,
+      this.totalTurns,
+      this.startedAt,
+      this.durationSeconds,
+      this.signalCount});
 
   Session2 Function({
     String sessionId,
@@ -132,28 +168,42 @@ class Session2 implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? durationSeconds = sdkOmittedValue,
     Object? signalCount = sdkOmittedValue,
-  }) => Session2(
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String,
-    totalTurns: identical(totalTurns, sdkOmittedValue) ? this.totalTurns : totalTurns as int?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    durationSeconds: identical(durationSeconds, sdkOmittedValue) ? this.durationSeconds : durationSeconds as double?,
-    signalCount: identical(signalCount, sdkOmittedValue) ? this.signalCount : signalCount as int?,
-  );
+  }) =>
+      Session2(
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String,
+        totalTurns: identical(totalTurns, sdkOmittedValue)
+            ? this.totalTurns
+            : totalTurns as int?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        durationSeconds: identical(durationSeconds, sdkOmittedValue)
+            ? this.durationSeconds
+            : durationSeconds as double?,
+        signalCount: identical(signalCount, sdkOmittedValue)
+            ? this.signalCount
+            : signalCount as int?,
+      );
 
-  factory Session2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Session2(
-    sessionId: sdkRequired<String>(json['session_id'] as String?, 'session_id'),
-    totalTurns: (json['total_turns'] as num?)?.toInt(),
-    startedAt: json['started_at'] as String?,
-    durationSeconds: (json['duration_seconds'] as num?)?.toDouble(),
-    signalCount: (json['signal_count'] as num?)?.toInt(),
-  ), json);
+  factory Session2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Session2(
+        sessionId:
+            sdkRequired<String>(json['session_id'] as String?, 'session_id'),
+        totalTurns: (json['total_turns'] as num?)?.toInt(),
+        startedAt: json['started_at'] as String?,
+        durationSeconds: (json['duration_seconds'] as num?)?.toDouble(),
+        signalCount: (json['signal_count'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'session_id': sessionId,
-    if (totalTurns case final value?) 'total_turns': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (durationSeconds case final value?) 'duration_seconds': value,
-    if (signalCount case final value?) 'signal_count': value,
-  };
+        'session_id': sessionId,
+        if (totalTurns case final value?) 'total_turns': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (durationSeconds case final value?) 'duration_seconds': value,
+        if (signalCount case final value?) 'signal_count': value,
+      };
 }

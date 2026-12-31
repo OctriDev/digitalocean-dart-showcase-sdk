@@ -14,17 +14,22 @@ class CancelEvent implements SdkJsonModel {
   CancelEvent Function({AppEvent? event}) get copyWith => _copyWith;
 
   CancelEvent _copyWith({Object? event = sdkOmittedValue}) => CancelEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as AppEvent?,
-  );
+        event:
+            identical(event, sdkOmittedValue) ? this.event : event as AppEvent?,
+      );
 
-  factory CancelEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CancelEvent(
-    event: json['event'] != null ? AppEvent.fromJson(json['event'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CancelEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CancelEvent(
+        event: json['event'] != null
+            ? AppEvent.fromJson(json['event'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (event case final value?) 'event': value.toJson(),
-  };
+        if (event case final value?) 'event': value.toJson(),
+      };
 }
 
 /// Typed representation of the `GetEvent` API schema.
@@ -37,27 +42,32 @@ class GetEvent implements SdkJsonModel {
   GetEvent Function({AppEvent? event}) get copyWith => _copyWith;
 
   GetEvent _copyWith({Object? event = sdkOmittedValue}) => GetEvent(
-    event: identical(event, sdkOmittedValue) ? this.event : event as AppEvent?,
-  );
+        event:
+            identical(event, sdkOmittedValue) ? this.event : event as AppEvent?,
+      );
 
-  factory GetEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetEvent(
-    event: json['event'] != null ? AppEvent.fromJson(json['event'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GetEvent(
+        event: json['event'] != null
+            ? AppEvent.fromJson(json['event'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (event case final value?) 'event': value.toJson(),
-  };
+        if (event case final value?) 'event': value.toJson(),
+      };
 }
 
 /// Typed representation of the `InstanceSizeCpuType` API schema.
 final class InstanceSizeCpuType {
-
   final String value;
 
   const InstanceSizeCpuType._(this.value);
 
-  factory InstanceSizeCpuType.fromJson(String value) => InstanceSizeCpuType._(value);
+  factory InstanceSizeCpuType.fromJson(String value) =>
+      InstanceSizeCpuType._(value);
 
   static const unspecified = InstanceSizeCpuType._('UNSPECIFIED');
   static const shared = InstanceSizeCpuType._('SHARED');
@@ -65,12 +75,15 @@ final class InstanceSizeCpuType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InstanceSizeCpuType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InstanceSizeCpuType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 // Schema = String

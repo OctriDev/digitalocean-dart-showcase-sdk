@@ -10,15 +10,25 @@ sealed class VolumesCreateBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = VolumesExt4Request.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumesCreateBodyExt4Request(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VolumesCreateBodyExt4Request(value);
+        }
       } catch (_) {}
       try {
         final value = VolumesXfs.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumesCreateBodyXfs(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VolumesCreateBodyXfs(value);
+        }
       } catch (_) {}
     }
-    try { return VolumesCreateBodyExt4Request(VolumesExt4Request.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return VolumesCreateBodyXfs(VolumesXfs.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return VolumesCreateBodyExt4Request(
+          VolumesExt4Request.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return VolumesCreateBodyXfs(
+          VolumesXfs.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for VolumesCreateBody");
   }
 }
@@ -26,11 +36,13 @@ sealed class VolumesCreateBody extends SdkUnion {
 final class VolumesCreateBodyExt4Request extends VolumesCreateBody {
   final VolumesExt4Request value;
   const VolumesCreateBodyExt4Request(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class VolumesCreateBodyXfs extends VolumesCreateBody {
   final VolumesXfs value;
   const VolumesCreateBodyXfs(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

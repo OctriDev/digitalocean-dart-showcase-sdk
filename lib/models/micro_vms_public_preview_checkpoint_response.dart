@@ -11,18 +11,28 @@ class CheckpointResponse implements SdkJsonModel {
 
   const CheckpointResponse({this.checkpoint});
 
-  CheckpointResponse Function({Checkpoint2? checkpoint}) get copyWith => _copyWith;
+  CheckpointResponse Function({Checkpoint2? checkpoint}) get copyWith =>
+      _copyWith;
 
-  CheckpointResponse _copyWith({Object? checkpoint = sdkOmittedValue}) => CheckpointResponse(
-    checkpoint: identical(checkpoint, sdkOmittedValue) ? this.checkpoint : checkpoint as Checkpoint2?,
-  );
+  CheckpointResponse _copyWith({Object? checkpoint = sdkOmittedValue}) =>
+      CheckpointResponse(
+        checkpoint: identical(checkpoint, sdkOmittedValue)
+            ? this.checkpoint
+            : checkpoint as Checkpoint2?,
+      );
 
-  factory CheckpointResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckpointResponse(
-    checkpoint: json['checkpoint'] != null ? Checkpoint2.fromJson(json['checkpoint'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CheckpointResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CheckpointResponse(
+            checkpoint: json['checkpoint'] != null
+                ? Checkpoint2.fromJson(
+                    json['checkpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (checkpoint case final value?) 'checkpoint': value.toJson(),
-  };
+        if (checkpoint case final value?) 'checkpoint': value.toJson(),
+      };
 }

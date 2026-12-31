@@ -11,22 +11,30 @@ class AllDedicatedInferencesLinks implements SdkJsonModel {
 
   const AllDedicatedInferencesLinks({this.pages});
 
-  AllDedicatedInferencesLinks Function({Map<String, String>? pages}) get copyWith => _copyWith;
+  AllDedicatedInferencesLinks Function({Map<String, String>? pages})
+      get copyWith => _copyWith;
 
-  AllDedicatedInferencesLinks _copyWith({Object? pages = sdkOmittedValue}) => AllDedicatedInferencesLinks(
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as Map<String, String>?,
-  );
+  AllDedicatedInferencesLinks _copyWith({Object? pages = sdkOmittedValue}) =>
+      AllDedicatedInferencesLinks(
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as Map<String, String>?,
+      );
 
-  factory AllDedicatedInferencesLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllDedicatedInferencesLinks(
-    pages: json['pages'] == null ? null : Map<String, dynamic>.from(json['pages'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory AllDedicatedInferencesLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllDedicatedInferencesLinks(
+            pages: json['pages'] == null
+                ? null
+                : Map<String, dynamic>.from(json['pages'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pages case final value?) 'pages': value,
-  };
+        if (pages case final value?) 'pages': value,
+      };
 }
 
 /// Required object value serialized in the `meta` wire field.
@@ -38,30 +46,39 @@ class AllDedicatedInferencesMeta implements SdkJsonModel {
 
   AllDedicatedInferencesMeta Function({int total}) get copyWith => _copyWith;
 
-  AllDedicatedInferencesMeta _copyWith({Object? total = sdkOmittedValue}) => AllDedicatedInferencesMeta(
-    total: identical(total, sdkOmittedValue) ? this.total : total as int,
-  );
+  AllDedicatedInferencesMeta _copyWith({Object? total = sdkOmittedValue}) =>
+      AllDedicatedInferencesMeta(
+        total: identical(total, sdkOmittedValue) ? this.total : total as int,
+      );
 
-  factory AllDedicatedInferencesMeta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllDedicatedInferencesMeta(
-    total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
-  ), json);
+  factory AllDedicatedInferencesMeta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllDedicatedInferencesMeta(
+            total: sdkRequired<int>((json['total'] as num?)?.toInt(), 'total'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'total': total,
-  };
+        'total': total,
+      };
 }
 
 /// Typed representation of the `AllDedicatedInferences` API schema.
 class AllDedicatedInferences implements SdkJsonModel {
   /// Array of Dedicated Inference instances.
   final List<DedicatedInference> dedicatedInferences;
+
   /// Required object value serialized in the `links` wire field.
   final AllDedicatedInferencesLinks links;
+
   /// Required object value serialized in the `meta` wire field.
   final AllDedicatedInferencesMeta meta;
 
-  const AllDedicatedInferences({required this.dedicatedInferences, required this.links, required this.meta});
+  const AllDedicatedInferences(
+      {required this.dedicatedInferences,
+      required this.links,
+      required this.meta});
 
   AllDedicatedInferences Function({
     List<DedicatedInference> dedicatedInferences,
@@ -73,47 +90,65 @@ class AllDedicatedInferences implements SdkJsonModel {
     Object? dedicatedInferences = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllDedicatedInferences(
-    dedicatedInferences: identical(
-      dedicatedInferences,
-      sdkOmittedValue,
-    ) ? this.dedicatedInferences : dedicatedInferences as List<DedicatedInference>,
-    links: identical(links, sdkOmittedValue) ? this.links : links as AllDedicatedInferencesLinks,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as AllDedicatedInferencesMeta,
-  );
+  }) =>
+      AllDedicatedInferences(
+        dedicatedInferences: identical(
+          dedicatedInferences,
+          sdkOmittedValue,
+        )
+            ? this.dedicatedInferences
+            : dedicatedInferences as List<DedicatedInference>,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as AllDedicatedInferencesLinks,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as AllDedicatedInferencesMeta,
+      );
 
-  factory AllDedicatedInferences.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllDedicatedInferences(
-    dedicatedInferences: sdkRequired<List<DedicatedInference>>(
-      (json['dedicated_inferences'] as List?)?.map(
-        (e) => DedicatedInference.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'dedicated_inferences',
-    ),
-    links: sdkRequired<AllDedicatedInferencesLinks>(
-      json['links'] != null ? AllDedicatedInferencesLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-      'links',
-    ),
-    meta: sdkRequired<AllDedicatedInferencesMeta>(
-      json['meta'] != null ? AllDedicatedInferencesMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllDedicatedInferences.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllDedicatedInferences(
+            dedicatedInferences: sdkRequired<List<DedicatedInference>>(
+              (json['dedicated_inferences'] as List?)
+                  ?.map((e) =>
+                      DedicatedInference.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'dedicated_inferences',
+            ),
+            links: sdkRequired<AllDedicatedInferencesLinks>(
+              json['links'] != null
+                  ? AllDedicatedInferencesLinks.fromJson(
+                      json['links'] as Map<String, dynamic>)
+                  : null,
+              'links',
+            ),
+            meta: sdkRequired<AllDedicatedInferencesMeta>(
+              json['meta'] != null
+                  ? AllDedicatedInferencesMeta.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'dedicated_inferences': dedicatedInferences.map((item) => item.toJson()).toList(),
-    'links': links.toJson(),
-    'meta': meta.toJson(),
-  };
+        'dedicated_inferences':
+            dedicatedInferences.map((item) => item.toJson()).toList(),
+        'links': links.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 final class DedicatedInferencesListRegion {
-
   final String value;
 
   const DedicatedInferencesListRegion._(this.value);
 
-  factory DedicatedInferencesListRegion.fromJson(String value) => DedicatedInferencesListRegion._(value);
+  factory DedicatedInferencesListRegion.fromJson(String value) =>
+      DedicatedInferencesListRegion._(value);
 
   static const nyc2 = DedicatedInferencesListRegion._('nyc2');
   static const tor1 = DedicatedInferencesListRegion._('tor1');
@@ -121,10 +156,13 @@ final class DedicatedInferencesListRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DedicatedInferencesListRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DedicatedInferencesListRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

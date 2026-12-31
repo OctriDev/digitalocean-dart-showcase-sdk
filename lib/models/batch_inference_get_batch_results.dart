@@ -8,12 +8,16 @@ part of 'batch_inference.dart';
 class BatchResultsResponse implements SdkJsonModel {
   /// Required `uuid`-formatted value serialized in the `batch_id` wire field.
   final String batchId;
+
   /// When `false`, keep polling batch status and retry later.
   final bool resultAvailable;
+
   /// Presigned URL for the main results JSONL.
   final String? outputFileUrl;
+
   /// Presigned URL for the error sidecar JSONL, if any.
   final String? errorFileUrl;
+
   /// When the presigned URLs expire.
   final String? expiresAt;
 
@@ -39,28 +43,44 @@ class BatchResultsResponse implements SdkJsonModel {
     Object? outputFileUrl = sdkOmittedValue,
     Object? errorFileUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => BatchResultsResponse(
-    batchId: identical(batchId, sdkOmittedValue) ? this.batchId : batchId as String,
-    resultAvailable: identical(resultAvailable, sdkOmittedValue) ? this.resultAvailable : resultAvailable as bool,
-    outputFileUrl: identical(outputFileUrl, sdkOmittedValue) ? this.outputFileUrl : outputFileUrl as String?,
-    errorFileUrl: identical(errorFileUrl, sdkOmittedValue) ? this.errorFileUrl : errorFileUrl as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      BatchResultsResponse(
+        batchId: identical(batchId, sdkOmittedValue)
+            ? this.batchId
+            : batchId as String,
+        resultAvailable: identical(resultAvailable, sdkOmittedValue)
+            ? this.resultAvailable
+            : resultAvailable as bool,
+        outputFileUrl: identical(outputFileUrl, sdkOmittedValue)
+            ? this.outputFileUrl
+            : outputFileUrl as String?,
+        errorFileUrl: identical(errorFileUrl, sdkOmittedValue)
+            ? this.errorFileUrl
+            : errorFileUrl as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory BatchResultsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BatchResultsResponse(
-    batchId: sdkRequired<String>(json['batch_id'] as String?, 'batch_id'),
-    resultAvailable: sdkRequired<bool>(json['result_available'] as bool?, 'result_available'),
-    outputFileUrl: json['output_file_url'] as String?,
-    errorFileUrl: json['error_file_url'] as String?,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory BatchResultsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BatchResultsResponse(
+            batchId:
+                sdkRequired<String>(json['batch_id'] as String?, 'batch_id'),
+            resultAvailable: sdkRequired<bool>(
+                json['result_available'] as bool?, 'result_available'),
+            outputFileUrl: json['output_file_url'] as String?,
+            errorFileUrl: json['error_file_url'] as String?,
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'batch_id': batchId,
-    'result_available': resultAvailable,
-    if (outputFileUrl case final value?) 'output_file_url': value,
-    if (errorFileUrl case final value?) 'error_file_url': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        'batch_id': batchId,
+        'result_available': resultAvailable,
+        if (outputFileUrl case final value?) 'output_file_url': value,
+        if (errorFileUrl case final value?) 'error_file_url': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }

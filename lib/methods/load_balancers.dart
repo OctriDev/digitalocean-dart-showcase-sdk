@@ -23,17 +23,17 @@ Future<LoadBalancerCreateResponse> loadBalancersCreate(ClientConfig config,
           config: config,
           body: body,
           operationId: 'loadBalancersCreate',
-          fromJsonRaw: (value) => LoadBalancerCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => LoadBalancerCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To list all of the load balancer instances on your account, send a GET request to `/v2/load_balancers`.
 ///
@@ -52,17 +52,18 @@ Future<AllLoadBalancers> loadBalancersList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'loadBalancersList',
-          fromJsonRaw: (value) => AllLoadBalancers.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllLoadBalancers.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To show information about a load balancer instance, send a GET request to `/v2/load_balancers/$LOAD_BALANCER_ID`.
 ///
@@ -73,18 +74,18 @@ Future<ExistingLoadBalancer> loadBalancersGet(ClientConfig config,
           'GET', '/v2/load_balancers/${SdkUtils.pathSegment('lb_id', lbId)}',
           config: config,
           operationId: 'loadBalancersGet',
-          fromJsonRaw: (value) => ExistingLoadBalancer.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingLoadBalancer.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Replaces the settings for a load balancer. Send a full representation, including existing attributes you want to
 /// retain; any omitted attribute is reset to its default value. Choose either `droplet_ids` or `tag` to assign
@@ -105,18 +106,18 @@ Future<UpdatedLoadBalancer> loadBalancersUpdate(ClientConfig config,
           config: config,
           body: body,
           operationId: 'loadBalancersUpdate',
-          fromJsonRaw: (value) => UpdatedLoadBalancer.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdatedLoadBalancer.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a load balancer instance, disassociating any Droplets assigned to it and removing it from your account,
 /// send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID`. A successful request will receive a 204 status code
@@ -132,15 +133,14 @@ Future<void> loadBalancersDelete(ClientConfig config,
           operationId: 'loadBalancersDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a Global load balancer CDN cache, send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID/cache`. A
 /// successful request will receive a 204 status code with no body in response. This indicates that the request was
@@ -156,15 +156,14 @@ Future<void> loadBalancersDeleteCache(ClientConfig config,
           operationId: 'loadBalancersDeleteCache',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To assign a Droplet to a load balancer instance, send a POST request to
 /// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
@@ -192,11 +191,11 @@ Future<void> loadBalancersAddDroplets(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To remove a Droplet from a load balancer instance, send a DELETE request to
 /// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
@@ -223,11 +222,11 @@ Future<void> loadBalancersRemoveDroplets(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Adds one or more forwarding rules to a load balancer. Provide at least one rule in `forwarding_rules`, with the
 /// required entry and target protocols and ports. A 204 response confirms the rules were added and returns no body.
@@ -245,9 +244,10 @@ Future<void> loadBalancersAddForwardingRules(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateItems('forwarding_rules', forwardingRules, min: 1);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/load_balancers/${SdkUtils.pathSegment('lb_id', lbId)}'
-'/forwarding_rules',
+              '/forwarding_rules',
           config: config,
           body: {'forwarding_rules': forwardingRules},
           decoder: SdkResponseDecoder.empty,
@@ -258,11 +258,11 @@ Future<void> loadBalancersAddForwardingRules(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Removes one or more forwarding rules from a load balancer. Provide at least one rule in `forwarding_rules`,
 /// including each rule's entry and target protocols and ports. A 204 response confirms the rules were removed and
@@ -281,9 +281,10 @@ Future<void> loadBalancersRemoveForwardingRules(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateItems('forwarding_rules', forwardingRules, min: 1);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/load_balancers/${SdkUtils.pathSegment('lb_id', lbId)}'
-'/forwarding_rules',
+              '/forwarding_rules',
           config: config,
           body: {'forwarding_rules': forwardingRules},
           decoder: SdkResponseDecoder.empty,
@@ -294,7 +295,8 @@ Future<void> loadBalancersRemoveForwardingRules(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

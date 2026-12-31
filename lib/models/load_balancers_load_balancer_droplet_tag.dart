@@ -13,16 +13,20 @@ class LoadBalancerDropletTag implements SdkJsonModel {
 
   LoadBalancerDropletTag Function({String? tag}) get copyWith => _copyWith;
 
-  LoadBalancerDropletTag _copyWith({Object? tag = sdkOmittedValue}) => LoadBalancerDropletTag(
-    tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String?,
-  );
+  LoadBalancerDropletTag _copyWith({Object? tag = sdkOmittedValue}) =>
+      LoadBalancerDropletTag(
+        tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String?,
+      );
 
-  factory LoadBalancerDropletTag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LoadBalancerDropletTag(
-    tag: json['tag'] as String?,
-  ), json);
+  factory LoadBalancerDropletTag.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LoadBalancerDropletTag(
+            tag: json['tag'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tag case final value?) 'tag': value,
-  };
+        if (tag case final value?) 'tag': value,
+      };
 }

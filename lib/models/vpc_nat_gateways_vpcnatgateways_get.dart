@@ -11,20 +11,27 @@ class VpcNatGateway implements SdkJsonModel {
 
   const VpcNatGateway({this.vpcNatGateway});
 
-  VpcNatGateway Function({VpcNatGatewayGet? vpcNatGateway}) get copyWith => _copyWith;
+  VpcNatGateway Function({VpcNatGatewayGet? vpcNatGateway}) get copyWith =>
+      _copyWith;
 
-  VpcNatGateway _copyWith({Object? vpcNatGateway = sdkOmittedValue}) => VpcNatGateway(
-    vpcNatGateway: identical(vpcNatGateway, sdkOmittedValue) ? this.vpcNatGateway : vpcNatGateway as VpcNatGatewayGet?,
-  );
+  VpcNatGateway _copyWith({Object? vpcNatGateway = sdkOmittedValue}) =>
+      VpcNatGateway(
+        vpcNatGateway: identical(vpcNatGateway, sdkOmittedValue)
+            ? this.vpcNatGateway
+            : vpcNatGateway as VpcNatGatewayGet?,
+      );
 
-  factory VpcNatGateway.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcNatGateway(
-    vpcNatGateway: json['vpc_nat_gateway'] != null ? VpcNatGatewayGet.fromJson(
-      json['vpc_nat_gateway'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory VpcNatGateway.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcNatGateway(
+        vpcNatGateway: json['vpc_nat_gateway'] != null
+            ? VpcNatGatewayGet.fromJson(
+                json['vpc_nat_gateway'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcNatGateway case final value?) 'vpc_nat_gateway': value.toJson(),
-  };
+        if (vpcNatGateway case final value?) 'vpc_nat_gateway': value.toJson(),
+      };
 }

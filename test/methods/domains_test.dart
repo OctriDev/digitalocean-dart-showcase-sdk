@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/methods/domains.dart' as domains_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,13 +11,17 @@ void main() {
   groupMethodTests('domains', (config) {
     test('domainsCreate', () async {
       final example = MethodExample('domains_create');
-      final actual = await domains_methods.domainsCreate(config, name: 'example.com', ipAddress: null);
+      final actual = await domains_methods.domainsCreate(config,
+          name: 'example.com', ipAddress: null);
       example.expectAnswer(actual);
     });
 
     test('domainsCreate answers 401 with its declared error body', () async {
       final example = MethodExample('domains_create', '401');
-      await example.expectError(401, () => domains_methods.domainsCreate(config, name: 'example.com', ipAddress: null));
+      await example.expectError(
+          401,
+          () => domains_methods.domainsCreate(config,
+              name: 'example.com', ipAddress: null));
     });
 
     test('domainsDelete', () async {
@@ -25,29 +30,36 @@ void main() {
 
     test('domainsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('domains_delete', '401');
-      await example.expectError(401, () => domains_methods.domainsDelete(config, domainName: 'example.com'));
+      await example.expectError(
+          401,
+          () =>
+              domains_methods.domainsDelete(config, domainName: 'example.com'));
     });
 
     test('domainsGet', () async {
       final example = MethodExample('domains_get');
-      final actual = await domains_methods.domainsGet(config, domainName: 'example.com');
+      final actual =
+          await domains_methods.domainsGet(config, domainName: 'example.com');
       example.expectAnswer(actual);
     });
 
     test('domainsGet answers 401 with its declared error body', () async {
       final example = MethodExample('domains_get', '401');
-      await example.expectError(401, () => domains_methods.domainsGet(config, domainName: 'example.com'));
+      await example.expectError(401,
+          () => domains_methods.domainsGet(config, domainName: 'example.com'));
     });
 
     test('domainsList', () async {
       final example = MethodExample('domains_list');
-      final actual = await domains_methods.domainsList(config, perPage: 2, page: 1);
+      final actual =
+          await domains_methods.domainsList(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('domainsList answers 401 with its declared error body', () async {
       final example = MethodExample('domains_list', '401');
-      await example.expectError(401, () => domains_methods.domainsList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401, () => domains_methods.domainsList(config, perPage: 2, page: 1));
     });
   });
 }

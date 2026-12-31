@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/block_storage.dart' as block_storage_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/block_storage.dart'
+    as block_storage_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +15,8 @@ void main() {
       final example = MethodExample('volumes_create');
       final actual = await block_storage_methods.volumesCreate(
         config,
-        body: VolumesCreateBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: VolumesCreateBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -24,38 +27,45 @@ void main() {
         400,
         () => block_storage_methods.volumesCreate(
           config,
-          body: VolumesCreateBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: VolumesCreateBody.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
     test('volumesDelete', () async {
-      await block_storage_methods.volumesDelete(config, volumeId: '7724db7c-e098-11e5-b522-000f53304e51');
+      await block_storage_methods.volumesDelete(config,
+          volumeId: '7724db7c-e098-11e5-b522-000f53304e51');
     });
 
     test('volumesDelete answers 401 with its declared error body', () async {
       final example = MethodExample('volumes_delete', '401');
       await example.expectError(
         401,
-        () => block_storage_methods.volumesDelete(config, volumeId: '7724db7c-e098-11e5-b522-000f53304e51'),
+        () => block_storage_methods.volumesDelete(config,
+            volumeId: '7724db7c-e098-11e5-b522-000f53304e51'),
       );
     });
 
     test('volumesDeleteByName', () async {
-      await block_storage_methods.volumesDeleteByName(config, name: 'example', region: RegionSlug.fromJson('nyc3'));
+      await block_storage_methods.volumesDeleteByName(config,
+          name: 'example', region: RegionSlug.fromJson('nyc3'));
     });
 
-    test('volumesDeleteByName answers 401 with its declared error body', () async {
+    test('volumesDeleteByName answers 401 with its declared error body',
+        () async {
       final example = MethodExample('volumes_delete_byName', '401');
       await example.expectError(
         401,
-        () => block_storage_methods.volumesDeleteByName(config, name: 'example', region: RegionSlug.fromJson('nyc3')),
+        () => block_storage_methods.volumesDeleteByName(config,
+            name: 'example', region: RegionSlug.fromJson('nyc3')),
       );
     });
 
     test('volumesGet', () async {
       final example = MethodExample('volumes_get');
-      final actual = await block_storage_methods.volumesGet(config, volumeId: '7724db7c-e098-11e5-b522-000f53304e51');
+      final actual = await block_storage_methods.volumesGet(config,
+          volumeId: '7724db7c-e098-11e5-b522-000f53304e51');
       example.expectAnswer(actual);
     });
 
@@ -63,7 +73,8 @@ void main() {
       final example = MethodExample('volumes_get', '401');
       await example.expectError(
         401,
-        () => block_storage_methods.volumesGet(config, volumeId: '7724db7c-e098-11e5-b522-000f53304e51'),
+        () => block_storage_methods.volumesGet(config,
+            volumeId: '7724db7c-e098-11e5-b522-000f53304e51'),
       );
     });
 
@@ -104,7 +115,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('volumeSnapshotsCreate answers 400 with its declared error body', () async {
+    test('volumeSnapshotsCreate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('volumeSnapshots_create', '400');
       await example.expectError(
         400,
@@ -118,10 +130,12 @@ void main() {
     });
 
     test('volumeSnapshotsDeleteById', () async {
-      await block_storage_methods.volumeSnapshotsDeleteById(config, snapshotId: 'fbe805e8-866b-11e6-96bf-000f53315a41');
+      await block_storage_methods.volumeSnapshotsDeleteById(config,
+          snapshotId: 'fbe805e8-866b-11e6-96bf-000f53315a41');
     });
 
-    test('volumeSnapshotsDeleteById answers 401 with its declared error body', () async {
+    test('volumeSnapshotsDeleteById answers 401 with its declared error body',
+        () async {
       final example = MethodExample('volumeSnapshots_delete_byId', '401');
       await example.expectError(
         401,
@@ -141,11 +155,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('volumeSnapshotsGetById answers 401 with its declared error body', () async {
+    test('volumeSnapshotsGetById answers 401 with its declared error body',
+        () async {
       final example = MethodExample('volumeSnapshots_get_byId', '401');
       await example.expectError(
         401,
-        () => block_storage_methods.volumeSnapshotsGetById(config, snapshotId: 'fbe805e8-866b-11e6-96bf-000f53315a41'),
+        () => block_storage_methods.volumeSnapshotsGetById(config,
+            snapshotId: 'fbe805e8-866b-11e6-96bf-000f53315a41'),
       );
     });
 
@@ -160,7 +176,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('volumeSnapshotsList answers 401 with its declared error body', () async {
+    test('volumeSnapshotsList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('volumeSnapshots_list', '401');
       await example.expectError(
         401,

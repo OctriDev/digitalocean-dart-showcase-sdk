@@ -8,14 +8,21 @@ part of 'serverless_inference_messages.dart';
 class MessagesToolUseBlockParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final MessagesToolUseBlockParamType type;
+
   /// Required `string` value serialized in the `id` wire field.
   final String id;
+
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// JSON object matching the tool's `input_schema`.
   final Map<String, Object?> input;
 
-  const MessagesToolUseBlockParam({required this.type, required this.id, required this.name, required this.input});
+  const MessagesToolUseBlockParam(
+      {required this.type,
+      required this.id,
+      required this.name,
+      required this.input});
 
   MessagesToolUseBlockParam Function({
     MessagesToolUseBlockParamType type,
@@ -29,33 +36,45 @@ class MessagesToolUseBlockParam implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => MessagesToolUseBlockParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesToolUseBlockParamType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, Object?>,
-  );
+  }) =>
+      MessagesToolUseBlockParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesToolUseBlockParamType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, Object?>,
+      );
 
-  factory MessagesToolUseBlockParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesToolUseBlockParam(
-    type: sdkRequired<MessagesToolUseBlockParamType>(
-      json['type'] != null ? MessagesToolUseBlockParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    input: sdkRequired<Map<String, Object?>>(
-      json['input'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input'] as Map).map((key, value) => MapEntry(key, value)),
-      'input',
-    ),
-  ), json);
+  factory MessagesToolUseBlockParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesToolUseBlockParam(
+            type: sdkRequired<MessagesToolUseBlockParamType>(
+              json['type'] != null
+                  ? MessagesToolUseBlockParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            input: sdkRequired<Map<String, Object?>>(
+              json['input'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'name': name,
-    'input': input,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'name': name,
+        'input': input,
+      };
 }

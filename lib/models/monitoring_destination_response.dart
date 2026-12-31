@@ -11,23 +11,31 @@ class DestinationResponse implements SdkJsonModel {
 
   const DestinationResponse({this.destination});
 
-  DestinationResponse Function({DestinationOmitCredentials? destination}) get copyWith => _copyWith;
+  DestinationResponse Function({DestinationOmitCredentials? destination})
+      get copyWith => _copyWith;
 
-  DestinationResponse _copyWith({Object? destination = sdkOmittedValue}) => DestinationResponse(
-    destination: identical(
-      destination,
-      sdkOmittedValue,
-    ) ? this.destination : destination as DestinationOmitCredentials?,
-  );
+  DestinationResponse _copyWith({Object? destination = sdkOmittedValue}) =>
+      DestinationResponse(
+        destination: identical(
+          destination,
+          sdkOmittedValue,
+        )
+            ? this.destination
+            : destination as DestinationOmitCredentials?,
+      );
 
-  factory DestinationResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DestinationResponse(
-    destination: json['destination'] != null ? DestinationOmitCredentials.fromJson(
-      json['destination'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DestinationResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DestinationResponse(
+            destination: json['destination'] != null
+                ? DestinationOmitCredentials.fromJson(
+                    json['destination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (destination case final value?) 'destination': value.toJson(),
-  };
+        if (destination case final value?) 'destination': value.toJson(),
+      };
 }

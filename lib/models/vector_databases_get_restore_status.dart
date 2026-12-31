@@ -8,12 +8,15 @@ part of 'vector_databases.dart';
 class VectordbGetRestoreStatusResponse implements SdkJsonModel {
   /// The backup ID being restored.
   final String? backupId;
+
   /// Error message if the restore failed.
   final String? error;
+
   /// Current status: STARTED, TRANSFERRING, TRANSFERRED, FINALIZING, SUCCESS, FAILED, CANCELLING, CANCELED.
   final String? status;
 
-  const VectordbGetRestoreStatusResponse({this.backupId, this.error, this.status});
+  const VectordbGetRestoreStatusResponse(
+      {this.backupId, this.error, this.status});
 
   VectordbGetRestoreStatusResponse Function({
     String? backupId,
@@ -25,23 +28,32 @@ class VectordbGetRestoreStatusResponse implements SdkJsonModel {
     Object? backupId = sdkOmittedValue,
     Object? error = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => VectordbGetRestoreStatusResponse(
-    backupId: identical(backupId, sdkOmittedValue) ? this.backupId : backupId as String?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      VectordbGetRestoreStatusResponse(
+        backupId: identical(backupId, sdkOmittedValue)
+            ? this.backupId
+            : backupId as String?,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory VectordbGetRestoreStatusResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbGetRestoreStatusResponse(
-    backupId: json['backup_id'] as String?,
-    error: json['error'] as String?,
-    status: json['status'] as String?,
-  ), json);
+  factory VectordbGetRestoreStatusResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VectordbGetRestoreStatusResponse(
+            backupId: json['backup_id'] as String?,
+            error: json['error'] as String?,
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (backupId case final value?) 'backup_id': value,
-    if (error case final value?) 'error': value,
-    if (status case final value?) 'status': value,
-  };
+        if (backupId case final value?) 'backup_id': value,
+        if (error case final value?) 'error': value,
+        if (status case final value?) 'status': value,
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/monitoring.dart' as monitoring_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/monitoring.dart'
+    as monitoring_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +15,8 @@ void main() {
       final example = MethodExample('monitoring_create_alertPolicy');
       final actual = await monitoring_methods.monitoringCreateAlertPolicy(
         config,
-        alerts: Alerts.fromJson((example.argument('alerts') as Map).cast<String, dynamic>()),
+        alerts: Alerts.fromJson(
+            (example.argument('alerts') as Map).cast<String, dynamic>()),
         compare: AlertPolicyRequestCompare.fromJson('GreaterThan'),
         description: 'CPU Alert',
         enabled: true,
@@ -26,13 +29,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringCreateAlertPolicy answers 401 with its declared error body', () async {
+    test('monitoringCreateAlertPolicy answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_create_alertPolicy', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringCreateAlertPolicy(
           config,
-          alerts: Alerts.fromJson((example.argument('alerts') as Map).cast<String, dynamic>()),
+          alerts: Alerts.fromJson(
+              (example.argument('alerts') as Map).cast<String, dynamic>()),
           compare: AlertPolicyRequestCompare.fromJson('GreaterThan'),
           description: 'CPU Alert',
           enabled: true,
@@ -50,20 +55,23 @@ void main() {
       final actual = await monitoring_methods.monitoringCreateDestination(
         config,
         type: DestinationRequestType.fromJson('opensearch_dbaas'),
-        config_: OpensearchConfigRequest.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+        config_: OpensearchConfigRequest.fromJson(
+            (example.argument('config') as Map).cast<String, dynamic>()),
         name: 'managed_opensearch_cluster',
       );
       example.expectAnswer(actual);
     });
 
-    test('monitoringCreateDestination answers 401 with its declared error body', () async {
+    test('monitoringCreateDestination answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_create_destination', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringCreateDestination(
           config,
           type: DestinationRequestType.fromJson('opensearch_dbaas'),
-          config_: OpensearchConfigRequest.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+          config_: OpensearchConfigRequest.fromJson(
+              (example.argument('config') as Map).cast<String, dynamic>()),
           name: 'managed_opensearch_cluster',
         ),
       );
@@ -74,35 +82,41 @@ void main() {
       await monitoring_methods.monitoringCreateSink(
         config,
         destinationUuid: '9df2b7e9-3fb2-4577-b60a-e9c0d53f9a99',
-        resources: (example.argument('resources') as List).map(
-          (element) => SinkResource.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        resources: (example.argument('resources') as List)
+            .map((element) =>
+                SinkResource.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
-    test('monitoringCreateSink answers 401 with its declared error body', () async {
+    test('monitoringCreateSink answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_create_sink', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringCreateSink(
           config,
           destinationUuid: '9df2b7e9-3fb2-4577-b60a-e9c0d53f9a99',
-          resources: (example.argument('resources') as List).map(
-            (element) => SinkResource.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          resources: (example.argument('resources') as List)
+              .map((element) => SinkResource.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('monitoringDeleteAlertPolicy', () async {
-      await monitoring_methods.monitoringDeleteAlertPolicy(config, alertUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      await monitoring_methods.monitoringDeleteAlertPolicy(config,
+          alertUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
     });
 
-    test('monitoringDeleteAlertPolicy answers 401 with its declared error body', () async {
+    test('monitoringDeleteAlertPolicy answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_delete_alertPolicy', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringDeleteAlertPolicy(config, alertUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => monitoring_methods.monitoringDeleteAlertPolicy(config,
+            alertUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
@@ -113,7 +127,8 @@ void main() {
       );
     });
 
-    test('monitoringDeleteDestination answers 401 with its declared error body', () async {
+    test('monitoringDeleteDestination answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_delete_destination', '401');
       await example.expectError(
         401,
@@ -125,14 +140,17 @@ void main() {
     });
 
     test('monitoringDeleteSink', () async {
-      await monitoring_methods.monitoringDeleteSink(config, sinkUuid: '78b172b6-52c3-4a4b-96d5-78d3f1a0b18c');
+      await monitoring_methods.monitoringDeleteSink(config,
+          sinkUuid: '78b172b6-52c3-4a4b-96d5-78d3f1a0b18c');
     });
 
-    test('monitoringDeleteSink answers 401 with its declared error body', () async {
+    test('monitoringDeleteSink answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_delete_sink', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringDeleteSink(config, sinkUuid: '78b172b6-52c3-4a4b-96d5-78d3f1a0b18c'),
+        () => monitoring_methods.monitoringDeleteSink(config,
+            sinkUuid: '78b172b6-52c3-4a4b-96d5-78d3f1a0b18c'),
       );
     });
 
@@ -145,17 +163,20 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetAlertPolicy answers 401 with its declared error body', () async {
+    test('monitoringGetAlertPolicy answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_get_alertPolicy', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringGetAlertPolicy(config, alertUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => monitoring_methods.monitoringGetAlertPolicy(config,
+            alertUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
     test('monitoringGetAppCpuPercentageMetrics', () async {
       final example = MethodExample('monitoring_get_appCPUPercentageMetrics');
-      final actual = await monitoring_methods.monitoringGetAppCpuPercentageMetrics(
+      final actual =
+          await monitoring_methods.monitoringGetAppCpuPercentageMetrics(
         config,
         appId: '2db3c021-15ad-4088-bfe8-99dc972b9cf6',
         start: '1620683817',
@@ -165,8 +186,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetAppCpuPercentageMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_appCPUPercentageMetrics', '401');
+    test(
+        'monitoringGetAppCpuPercentageMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_appCPUPercentageMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetAppCpuPercentageMetrics(
@@ -180,8 +204,10 @@ void main() {
     });
 
     test('monitoringGetAppMemoryPercentageMetrics', () async {
-      final example = MethodExample('monitoring_get_appMemoryPercentageMetrics');
-      final actual = await monitoring_methods.monitoringGetAppMemoryPercentageMetrics(
+      final example =
+          MethodExample('monitoring_get_appMemoryPercentageMetrics');
+      final actual =
+          await monitoring_methods.monitoringGetAppMemoryPercentageMetrics(
         config,
         appId: '2db3c021-15ad-4088-bfe8-99dc972b9cf6',
         start: '1620683817',
@@ -191,8 +217,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetAppMemoryPercentageMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_appMemoryPercentageMetrics', '401');
+    test(
+        'monitoringGetAppMemoryPercentageMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_appMemoryPercentageMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetAppMemoryPercentageMetrics(
@@ -207,7 +236,8 @@ void main() {
 
     test('monitoringGetAppRestartCountMetricsYml', () async {
       final example = MethodExample('monitoringGetAppRestartCountMetricsYml');
-      final actual = await monitoring_methods.monitoringGetAppRestartCountMetricsYml(
+      final actual =
+          await monitoring_methods.monitoringGetAppRestartCountMetricsYml(
         config,
         appId: '2db3c021-15ad-4088-bfe8-99dc972b9cf6',
         start: '1620683817',
@@ -217,8 +247,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetAppRestartCountMetricsYml answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoringGetAppRestartCountMetricsYml', '401');
+    test(
+        'monitoringGetAppRestartCountMetricsYml answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoringGetAppRestartCountMetricsYml', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetAppRestartCountMetricsYml(
@@ -233,7 +266,8 @@ void main() {
 
     test('monitoringGetDatabaseMysqlCpuUsage', () async {
       final example = MethodExample('monitoring_get_database_mysql_cpu_usage');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlCpuUsage(
+      final actual =
+          await monitoring_methods.monitoringGetDatabaseMysqlCpuUsage(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
@@ -243,14 +277,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlCpuUsage answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_cpu_usage', '401');
+    test(
+        'monitoringGetDatabaseMysqlCpuUsage answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_database_mysql_cpu_usage', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlCpuUsage(
           config,
           dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
+          aggregate:
+              MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
           start: '1620683817',
           end: '1620705417',
         ),
@@ -259,7 +297,8 @@ void main() {
 
     test('monitoringGetDatabaseMysqlDiskUsage', () async {
       final example = MethodExample('monitoring_get_database_mysql_disk_usage');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlDiskUsage(
+      final actual =
+          await monitoring_methods.monitoringGetDatabaseMysqlDiskUsage(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
@@ -269,14 +308,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlDiskUsage answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_disk_usage', '401');
+    test(
+        'monitoringGetDatabaseMysqlDiskUsage answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_database_mysql_disk_usage', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlDiskUsage(
           config,
           dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
+          aggregate:
+              MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
           start: '1620683817',
           end: '1620705417',
         ),
@@ -284,8 +327,10 @@ void main() {
     });
 
     test('monitoringGetDatabaseMysqlIndexVsSequentialReads', () async {
-      final example = MethodExample('monitoring_get_database_mysql_index_vs_sequential_reads');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlIndexVsSequentialReads(
+      final example = MethodExample(
+          'monitoring_get_database_mysql_index_vs_sequential_reads');
+      final actual = await monitoring_methods
+          .monitoringGetDatabaseMysqlIndexVsSequentialReads(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         start: '1620683817',
@@ -294,11 +339,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlIndexVsSequentialReads answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_index_vs_sequential_reads', '401');
+    test(
+        'monitoringGetDatabaseMysqlIndexVsSequentialReads answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_database_mysql_index_vs_sequential_reads', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringGetDatabaseMysqlIndexVsSequentialReads(
+        () =>
+            monitoring_methods.monitoringGetDatabaseMysqlIndexVsSequentialReads(
           config,
           dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
           start: '1620683817',
@@ -320,8 +369,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlLoad answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_load', '401');
+    test(
+        'monitoringGetDatabaseMysqlLoad answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_database_mysql_load', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlLoad(
@@ -336,8 +388,10 @@ void main() {
     });
 
     test('monitoringGetDatabaseMysqlMemoryUsage', () async {
-      final example = MethodExample('monitoring_get_database_mysql_memory_usage');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlMemoryUsage(
+      final example =
+          MethodExample('monitoring_get_database_mysql_memory_usage');
+      final actual =
+          await monitoring_methods.monitoringGetDatabaseMysqlMemoryUsage(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
@@ -347,14 +401,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlMemoryUsage answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_memory_usage', '401');
+    test(
+        'monitoringGetDatabaseMysqlMemoryUsage answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_database_mysql_memory_usage', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlMemoryUsage(
           config,
           dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
+          aggregate:
+              MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson('avg'),
           start: '1620683817',
           end: '1620705417',
         ),
@@ -373,8 +431,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlOpRates answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_op_rates', '401');
+    test(
+        'monitoringGetDatabaseMysqlOpRates answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_database_mysql_op_rates', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlOpRates(
@@ -388,27 +449,34 @@ void main() {
     });
 
     test('monitoringGetDatabaseMysqlSchemaLatency', () async {
-      final example = MethodExample('monitoring_get_database_mysql_schema_latency');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlSchemaLatency(
+      final example =
+          MethodExample('monitoring_get_database_mysql_schema_latency');
+      final actual =
+          await monitoring_methods.monitoringGetDatabaseMysqlSchemaLatency(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         schema: 'defaultdb',
-        metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson('insert'),
+        metric:
+            MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson('insert'),
         start: '1620683817',
         end: '1620705417',
       );
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlSchemaLatency answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_schema_latency', '401');
+    test(
+        'monitoringGetDatabaseMysqlSchemaLatency answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_database_mysql_schema_latency', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlSchemaLatency(
           config,
           dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
           schema: 'defaultdb',
-          metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson('insert'),
+          metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson(
+              'insert'),
           start: '1620683817',
           end: '1620705417',
         ),
@@ -416,27 +484,34 @@ void main() {
     });
 
     test('monitoringGetDatabaseMysqlSchemaThroughput', () async {
-      final example = MethodExample('monitoring_get_database_mysql_schema_throughput');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlSchemaThroughput(
+      final example =
+          MethodExample('monitoring_get_database_mysql_schema_throughput');
+      final actual =
+          await monitoring_methods.monitoringGetDatabaseMysqlSchemaThroughput(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         schema: 'defaultdb',
-        metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson('insert'),
+        metric:
+            MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson('insert'),
         start: '1620683817',
         end: '1620705417',
       );
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlSchemaThroughput answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_schema_throughput', '401');
+    test(
+        'monitoringGetDatabaseMysqlSchemaThroughput answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_database_mysql_schema_throughput', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlSchemaThroughput(
           config,
           dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
           schema: 'defaultdb',
-          metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson('insert'),
+          metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson(
+              'insert'),
           start: '1620683817',
           end: '1620705417',
         ),
@@ -444,8 +519,10 @@ void main() {
     });
 
     test('monitoringGetDatabaseMysqlThreadsActive', () async {
-      final example = MethodExample('monitoring_get_database_mysql_threads_active');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlThreadsActive(
+      final example =
+          MethodExample('monitoring_get_database_mysql_threads_active');
+      final actual =
+          await monitoring_methods.monitoringGetDatabaseMysqlThreadsActive(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         start: '1620683817',
@@ -454,8 +531,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlThreadsActive answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_threads_active', '401');
+    test(
+        'monitoringGetDatabaseMysqlThreadsActive answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_database_mysql_threads_active', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlThreadsActive(
@@ -468,8 +548,10 @@ void main() {
     });
 
     test('monitoringGetDatabaseMysqlThreadsConnected', () async {
-      final example = MethodExample('monitoring_get_database_mysql_threads_connected');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlThreadsConnected(
+      final example =
+          MethodExample('monitoring_get_database_mysql_threads_connected');
+      final actual =
+          await monitoring_methods.monitoringGetDatabaseMysqlThreadsConnected(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         start: '1620683817',
@@ -478,8 +560,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlThreadsConnected answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_threads_connected', '401');
+    test(
+        'monitoringGetDatabaseMysqlThreadsConnected answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_database_mysql_threads_connected', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlThreadsConnected(
@@ -492,8 +577,10 @@ void main() {
     });
 
     test('monitoringGetDatabaseMysqlThreadsCreatedRate', () async {
-      final example = MethodExample('monitoring_get_database_mysql_threads_created_rate');
-      final actual = await monitoring_methods.monitoringGetDatabaseMysqlThreadsCreatedRate(
+      final example =
+          MethodExample('monitoring_get_database_mysql_threads_created_rate');
+      final actual =
+          await monitoring_methods.monitoringGetDatabaseMysqlThreadsCreatedRate(
         config,
         dbId: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         start: '1620683817',
@@ -502,8 +589,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDatabaseMysqlThreadsCreatedRate answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_database_mysql_threads_created_rate', '401');
+    test(
+        'monitoringGetDatabaseMysqlThreadsCreatedRate answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_database_mysql_threads_created_rate', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDatabaseMysqlThreadsCreatedRate(
@@ -524,7 +614,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDestination answers 401 with its declared error body', () async {
+    test('monitoringGetDestination answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_get_destination', '401');
       await example.expectError(
         401,
@@ -536,8 +627,10 @@ void main() {
     });
 
     test('monitoringGetDropletAutoscaleCurrentCpuUtilizationYml', () async {
-      final example = MethodExample('monitoringGetDropletAutoscaleCurrentCpuUtilizationYml');
-      final actual = await monitoring_methods.monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
+      final example = MethodExample(
+          'monitoringGetDropletAutoscaleCurrentCpuUtilizationYml');
+      final actual = await monitoring_methods
+          .monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         start: '1620683817',
@@ -546,11 +639,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletAutoscaleCurrentCpuUtilizationYml answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoringGetDropletAutoscaleCurrentCpuUtilizationYml', '401');
+    test(
+        'monitoringGetDropletAutoscaleCurrentCpuUtilizationYml answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoringGetDropletAutoscaleCurrentCpuUtilizationYml', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
+        () => monitoring_methods
+            .monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
           config,
           autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
           start: '1620683817',
@@ -560,8 +657,10 @@ void main() {
     });
 
     test('monitoringGetDropletAutoscaleCurrentInstances', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_current_instances');
-      final actual = await monitoring_methods.monitoringGetDropletAutoscaleCurrentInstances(
+      final example =
+          MethodExample('monitoring_get_droplet_autoscale_current_instances');
+      final actual = await monitoring_methods
+          .monitoringGetDropletAutoscaleCurrentInstances(
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         start: '1620683817',
@@ -570,8 +669,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletAutoscaleCurrentInstances answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_current_instances', '401');
+    test(
+        'monitoringGetDropletAutoscaleCurrentInstances answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_droplet_autoscale_current_instances', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletAutoscaleCurrentInstances(
@@ -584,8 +686,10 @@ void main() {
     });
 
     test('monitoringGetDropletAutoscaleCurrentMemoryUtilization', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_current_memory_utilization');
-      final actual = await monitoring_methods.monitoringGetDropletAutoscaleCurrentMemoryUtilization(
+      final example = MethodExample(
+          'monitoring_get_droplet_autoscale_current_memory_utilization');
+      final actual = await monitoring_methods
+          .monitoringGetDropletAutoscaleCurrentMemoryUtilization(
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         start: '1620683817',
@@ -594,11 +698,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletAutoscaleCurrentMemoryUtilization answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_current_memory_utilization', '401');
+    test(
+        'monitoringGetDropletAutoscaleCurrentMemoryUtilization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_droplet_autoscale_current_memory_utilization', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringGetDropletAutoscaleCurrentMemoryUtilization(
+        () => monitoring_methods
+            .monitoringGetDropletAutoscaleCurrentMemoryUtilization(
           config,
           autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
           start: '1620683817',
@@ -608,8 +716,10 @@ void main() {
     });
 
     test('monitoringGetDropletAutoscaleTargetCpuUtilization', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_target_cpu_utilization');
-      final actual = await monitoring_methods.monitoringGetDropletAutoscaleTargetCpuUtilization(
+      final example = MethodExample(
+          'monitoring_get_droplet_autoscale_target_cpu_utilization');
+      final actual = await monitoring_methods
+          .monitoringGetDropletAutoscaleTargetCpuUtilization(
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         start: '1620683817',
@@ -618,11 +728,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletAutoscaleTargetCpuUtilization answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_target_cpu_utilization', '401');
+    test(
+        'monitoringGetDropletAutoscaleTargetCpuUtilization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_droplet_autoscale_target_cpu_utilization', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringGetDropletAutoscaleTargetCpuUtilization(
+        () => monitoring_methods
+            .monitoringGetDropletAutoscaleTargetCpuUtilization(
           config,
           autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
           start: '1620683817',
@@ -632,8 +746,10 @@ void main() {
     });
 
     test('monitoringGetDropletAutoscaleTargetInstances', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_target_instances');
-      final actual = await monitoring_methods.monitoringGetDropletAutoscaleTargetInstances(
+      final example =
+          MethodExample('monitoring_get_droplet_autoscale_target_instances');
+      final actual =
+          await monitoring_methods.monitoringGetDropletAutoscaleTargetInstances(
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         start: '1620683817',
@@ -642,8 +758,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletAutoscaleTargetInstances answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_target_instances', '401');
+    test(
+        'monitoringGetDropletAutoscaleTargetInstances answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_droplet_autoscale_target_instances', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletAutoscaleTargetInstances(
@@ -656,8 +775,10 @@ void main() {
     });
 
     test('monitoringGetDropletAutoscaleTargetMemoryUtilization', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_target_memory_utilization');
-      final actual = await monitoring_methods.monitoringGetDropletAutoscaleTargetMemoryUtilization(
+      final example = MethodExample(
+          'monitoring_get_droplet_autoscale_target_memory_utilization');
+      final actual = await monitoring_methods
+          .monitoringGetDropletAutoscaleTargetMemoryUtilization(
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         start: '1620683817',
@@ -666,11 +787,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletAutoscaleTargetMemoryUtilization answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_droplet_autoscale_target_memory_utilization', '401');
+    test(
+        'monitoringGetDropletAutoscaleTargetMemoryUtilization answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_droplet_autoscale_target_memory_utilization', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringGetDropletAutoscaleTargetMemoryUtilization(
+        () => monitoring_methods
+            .monitoringGetDropletAutoscaleTargetMemoryUtilization(
           config,
           autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
           start: '1620683817',
@@ -681,26 +806,34 @@ void main() {
 
     test('monitoringGetDropletBandwidthMetrics', () async {
       final example = MethodExample('monitoring_get_dropletBandwidthMetrics');
-      final actual = await monitoring_methods.monitoringGetDropletBandwidthMetrics(
+      final actual =
+          await monitoring_methods.monitoringGetDropletBandwidthMetrics(
         config,
         hostId: '17209102',
-        interface: MonitoringGetDropletBandwidthMetricsInterface.fromJson('private'),
-        direction: MonitoringGetDropletBandwidthMetricsDirection.fromJson('inbound'),
+        interface:
+            MonitoringGetDropletBandwidthMetricsInterface.fromJson('private'),
+        direction:
+            MonitoringGetDropletBandwidthMetricsDirection.fromJson('inbound'),
         start: '1620683817',
         end: '1620705417',
       );
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletBandwidthMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletBandwidthMetrics', '401');
+    test(
+        'monitoringGetDropletBandwidthMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletBandwidthMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletBandwidthMetrics(
           config,
           hostId: '17209102',
-          interface: MonitoringGetDropletBandwidthMetricsInterface.fromJson('private'),
-          direction: MonitoringGetDropletBandwidthMetricsDirection.fromJson('inbound'),
+          interface:
+              MonitoringGetDropletBandwidthMetricsInterface.fromJson('private'),
+          direction:
+              MonitoringGetDropletBandwidthMetricsDirection.fromJson('inbound'),
           start: '1620683817',
           end: '1620705417',
         ),
@@ -718,7 +851,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletCpuMetrics answers 401 with its declared error body', () async {
+    test(
+        'monitoringGetDropletCpuMetrics answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_get_DropletCpuMetrics', '401');
       await example.expectError(
         401,
@@ -732,8 +867,10 @@ void main() {
     });
 
     test('monitoringGetDropletFilesystemFreeMetrics', () async {
-      final example = MethodExample('monitoring_get_dropletFilesystemFreeMetrics');
-      final actual = await monitoring_methods.monitoringGetDropletFilesystemFreeMetrics(
+      final example =
+          MethodExample('monitoring_get_dropletFilesystemFreeMetrics');
+      final actual =
+          await monitoring_methods.monitoringGetDropletFilesystemFreeMetrics(
         config,
         hostId: '17209102',
         start: '1620683817',
@@ -742,8 +879,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletFilesystemFreeMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletFilesystemFreeMetrics', '401');
+    test(
+        'monitoringGetDropletFilesystemFreeMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletFilesystemFreeMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletFilesystemFreeMetrics(
@@ -756,8 +896,10 @@ void main() {
     });
 
     test('monitoringGetDropletFilesystemSizeMetrics', () async {
-      final example = MethodExample('monitoring_get_dropletFilesystemSizeMetrics');
-      final actual = await monitoring_methods.monitoringGetDropletFilesystemSizeMetrics(
+      final example =
+          MethodExample('monitoring_get_dropletFilesystemSizeMetrics');
+      final actual =
+          await monitoring_methods.monitoringGetDropletFilesystemSizeMetrics(
         config,
         hostId: '17209102',
         start: '1620683817',
@@ -766,8 +908,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletFilesystemSizeMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletFilesystemSizeMetrics', '401');
+    test(
+        'monitoringGetDropletFilesystemSizeMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletFilesystemSizeMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletFilesystemSizeMetrics(
@@ -790,8 +935,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletLoad15Metrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletLoad15Metrics', '401');
+    test(
+        'monitoringGetDropletLoad15Metrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletLoad15Metrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletLoad15Metrics(
@@ -814,8 +962,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletLoad1Metrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletLoad1Metrics', '401');
+    test(
+        'monitoringGetDropletLoad1Metrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletLoad1Metrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletLoad1Metrics(
@@ -838,8 +989,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletLoad5Metrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletLoad5Metrics', '401');
+    test(
+        'monitoringGetDropletLoad5Metrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletLoad5Metrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletLoad5Metrics(
@@ -852,8 +1006,10 @@ void main() {
     });
 
     test('monitoringGetDropletMemoryAvailableMetrics', () async {
-      final example = MethodExample('monitoring_get_dropletMemoryAvailableMetrics');
-      final actual = await monitoring_methods.monitoringGetDropletMemoryAvailableMetrics(
+      final example =
+          MethodExample('monitoring_get_dropletMemoryAvailableMetrics');
+      final actual =
+          await monitoring_methods.monitoringGetDropletMemoryAvailableMetrics(
         config,
         hostId: '17209102',
         start: '1620683817',
@@ -862,8 +1018,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletMemoryAvailableMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletMemoryAvailableMetrics', '401');
+    test(
+        'monitoringGetDropletMemoryAvailableMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletMemoryAvailableMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletMemoryAvailableMetrics(
@@ -876,8 +1035,10 @@ void main() {
     });
 
     test('monitoringGetDropletMemoryCachedMetrics', () async {
-      final example = MethodExample('monitoring_get_dropletMemoryCachedMetrics');
-      final actual = await monitoring_methods.monitoringGetDropletMemoryCachedMetrics(
+      final example =
+          MethodExample('monitoring_get_dropletMemoryCachedMetrics');
+      final actual =
+          await monitoring_methods.monitoringGetDropletMemoryCachedMetrics(
         config,
         hostId: '17209102',
         start: '1620683817',
@@ -886,8 +1047,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletMemoryCachedMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletMemoryCachedMetrics', '401');
+    test(
+        'monitoringGetDropletMemoryCachedMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletMemoryCachedMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletMemoryCachedMetrics(
@@ -901,7 +1065,8 @@ void main() {
 
     test('monitoringGetDropletMemoryFreeMetrics', () async {
       final example = MethodExample('monitoring_get_dropletMemoryFreeMetrics');
-      final actual = await monitoring_methods.monitoringGetDropletMemoryFreeMetrics(
+      final actual =
+          await monitoring_methods.monitoringGetDropletMemoryFreeMetrics(
         config,
         hostId: '17209102',
         start: '1620683817',
@@ -910,8 +1075,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletMemoryFreeMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletMemoryFreeMetrics', '401');
+    test(
+        'monitoringGetDropletMemoryFreeMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletMemoryFreeMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletMemoryFreeMetrics(
@@ -925,7 +1093,8 @@ void main() {
 
     test('monitoringGetDropletMemoryTotalMetrics', () async {
       final example = MethodExample('monitoring_get_dropletMemoryTotalMetrics');
-      final actual = await monitoring_methods.monitoringGetDropletMemoryTotalMetrics(
+      final actual =
+          await monitoring_methods.monitoringGetDropletMemoryTotalMetrics(
         config,
         hostId: '17209102',
         start: '1620683817',
@@ -934,8 +1103,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetDropletMemoryTotalMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_dropletMemoryTotalMetrics', '401');
+    test(
+        'monitoringGetDropletMemoryTotalMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_dropletMemoryTotalMetrics', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetDropletMemoryTotalMetrics(
@@ -949,7 +1121,8 @@ void main() {
 
     test('monitoringGetLbDropletsConnections', () async {
       final example = MethodExample('monitoring_get_lb_droplets_connections');
-      final actual = await monitoring_methods.monitoringGetLbDropletsConnections(
+      final actual =
+          await monitoring_methods.monitoringGetLbDropletsConnections(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -958,8 +1131,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsConnections answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_connections', '401');
+    test(
+        'monitoringGetLbDropletsConnections answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_lb_droplets_connections', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsConnections(
@@ -982,8 +1158,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsDowntime answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_downtime', '401');
+    test(
+        'monitoringGetLbDropletsDowntime answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_lb_droplets_downtime', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsDowntime(
@@ -997,7 +1176,8 @@ void main() {
 
     test('monitoringGetLbDropletsHealthChecks', () async {
       final example = MethodExample('monitoring_get_lb_droplets_health_checks');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHealthChecks(
+      final actual =
+          await monitoring_methods.monitoringGetLbDropletsHealthChecks(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1006,8 +1186,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHealthChecks answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_health_checks', '401');
+    test(
+        'monitoringGetLbDropletsHealthChecks answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_lb_droplets_health_checks', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHealthChecks(
@@ -1020,8 +1203,10 @@ void main() {
     });
 
     test('monitoringGetLbDropletsHttpResponses', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_responses');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHttpResponses(
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_responses');
+      final actual =
+          await monitoring_methods.monitoringGetLbDropletsHttpResponses(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1030,8 +1215,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHttpResponses answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_responses', '401');
+    test(
+        'monitoringGetLbDropletsHttpResponses answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_responses', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHttpResponses(
@@ -1044,8 +1232,10 @@ void main() {
     });
 
     test('monitoringGetLbDropletsHttpResponseTime50p', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_response_time_50p');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHttpResponseTime50p(
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_response_time_50p');
+      final actual =
+          await monitoring_methods.monitoringGetLbDropletsHttpResponseTime50p(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1054,8 +1244,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHttpResponseTime50p answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_response_time_50p', '401');
+    test(
+        'monitoringGetLbDropletsHttpResponseTime50p answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_droplets_http_response_time_50p', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHttpResponseTime50p(
@@ -1068,8 +1261,10 @@ void main() {
     });
 
     test('monitoringGetLbDropletsHttpResponseTime95p', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_response_time_95p');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHttpResponseTime95p(
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_response_time_95p');
+      final actual =
+          await monitoring_methods.monitoringGetLbDropletsHttpResponseTime95p(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1078,8 +1273,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHttpResponseTime95p answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_response_time_95p', '401');
+    test(
+        'monitoringGetLbDropletsHttpResponseTime95p answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_droplets_http_response_time_95p', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHttpResponseTime95p(
@@ -1092,8 +1290,10 @@ void main() {
     });
 
     test('monitoringGetLbDropletsHttpResponseTime99p', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_response_time_99p');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHttpResponseTime99p(
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_response_time_99p');
+      final actual =
+          await monitoring_methods.monitoringGetLbDropletsHttpResponseTime99p(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1102,8 +1302,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHttpResponseTime99p answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_response_time_99p', '401');
+    test(
+        'monitoringGetLbDropletsHttpResponseTime99p answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_droplets_http_response_time_99p', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHttpResponseTime99p(
@@ -1116,8 +1319,10 @@ void main() {
     });
 
     test('monitoringGetLbDropletsHttpResponseTimeAvg', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_response_time_avg');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHttpResponseTimeAvg(
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_response_time_avg');
+      final actual =
+          await monitoring_methods.monitoringGetLbDropletsHttpResponseTimeAvg(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1126,8 +1331,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHttpResponseTimeAvg answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_response_time_avg', '401');
+    test(
+        'monitoringGetLbDropletsHttpResponseTimeAvg answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_droplets_http_response_time_avg', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHttpResponseTimeAvg(
@@ -1140,8 +1348,10 @@ void main() {
     });
 
     test('monitoringGetLbDropletsHttpSessionDuration50p', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_session_duration_50p');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHttpSessionDuration50p(
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_session_duration_50p');
+      final actual = await monitoring_methods
+          .monitoringGetLbDropletsHttpSessionDuration50p(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1150,8 +1360,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHttpSessionDuration50p answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_session_duration_50p', '401');
+    test(
+        'monitoringGetLbDropletsHttpSessionDuration50p answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_droplets_http_session_duration_50p', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHttpSessionDuration50p(
@@ -1164,8 +1377,10 @@ void main() {
     });
 
     test('monitoringGetLbDropletsHttpSessionDuration95p', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_session_duration_95p');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHttpSessionDuration95p(
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_session_duration_95p');
+      final actual = await monitoring_methods
+          .monitoringGetLbDropletsHttpSessionDuration95p(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1174,8 +1389,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHttpSessionDuration95p answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_session_duration_95p', '401');
+    test(
+        'monitoringGetLbDropletsHttpSessionDuration95p answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_droplets_http_session_duration_95p', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHttpSessionDuration95p(
@@ -1188,8 +1406,10 @@ void main() {
     });
 
     test('monitoringGetLbDropletsHttpSessionDurationAvg', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_session_duration_avg');
-      final actual = await monitoring_methods.monitoringGetLbDropletsHttpSessionDurationAvg(
+      final example =
+          MethodExample('monitoring_get_lb_droplets_http_session_duration_avg');
+      final actual = await monitoring_methods
+          .monitoringGetLbDropletsHttpSessionDurationAvg(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1198,8 +1418,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsHttpSessionDurationAvg answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_http_session_duration_avg', '401');
+    test(
+        'monitoringGetLbDropletsHttpSessionDurationAvg answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_droplets_http_session_duration_avg', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsHttpSessionDurationAvg(
@@ -1222,8 +1445,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbDropletsQueueSize answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_droplets_queue_size', '401');
+    test(
+        'monitoringGetLbDropletsQueueSize answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_lb_droplets_queue_size', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbDropletsQueueSize(
@@ -1236,8 +1462,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendConnectionsCurrent', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_connections_current');
-      final actual = await monitoring_methods.monitoringGetLbFrontendConnectionsCurrent(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_connections_current');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendConnectionsCurrent(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1246,8 +1474,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendConnectionsCurrent answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_connections_current', '401');
+    test(
+        'monitoringGetLbFrontendConnectionsCurrent answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_connections_current', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendConnectionsCurrent(
@@ -1260,8 +1491,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendConnectionsLimit', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_connections_limit');
-      final actual = await monitoring_methods.monitoringGetLbFrontendConnectionsLimit(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_connections_limit');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendConnectionsLimit(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1270,8 +1503,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendConnectionsLimit answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_connections_limit', '401');
+    test(
+        'monitoringGetLbFrontendConnectionsLimit answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_lb_frontend_connections_limit', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendConnectionsLimit(
@@ -1284,8 +1520,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendCpuUtilization', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_cpu_utilization');
-      final actual = await monitoring_methods.monitoringGetLbFrontendCpuUtilization(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_cpu_utilization');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendCpuUtilization(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1294,8 +1532,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendCpuUtilization answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_cpu_utilization', '401');
+    test(
+        'monitoringGetLbFrontendCpuUtilization answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_lb_frontend_cpu_utilization', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendCpuUtilization(
@@ -1308,8 +1549,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendFirewallDroppedBytes', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_firewall_dropped_bytes');
-      final actual = await monitoring_methods.monitoringGetLbFrontendFirewallDroppedBytes(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_firewall_dropped_bytes');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendFirewallDroppedBytes(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1318,8 +1561,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendFirewallDroppedBytes answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_firewall_dropped_bytes', '401');
+    test(
+        'monitoringGetLbFrontendFirewallDroppedBytes answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_firewall_dropped_bytes', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendFirewallDroppedBytes(
@@ -1332,8 +1578,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendFirewallDroppedPackets', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_firewall_dropped_packets');
-      final actual = await monitoring_methods.monitoringGetLbFrontendFirewallDroppedPackets(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_firewall_dropped_packets');
+      final actual = await monitoring_methods
+          .monitoringGetLbFrontendFirewallDroppedPackets(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1342,8 +1590,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendFirewallDroppedPackets answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_firewall_dropped_packets', '401');
+    test(
+        'monitoringGetLbFrontendFirewallDroppedPackets answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_firewall_dropped_packets', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendFirewallDroppedPackets(
@@ -1356,8 +1607,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendHttpRequestsPerSecond', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_http_requests_per_second');
-      final actual = await monitoring_methods.monitoringGetLbFrontendHttpRequestsPerSecond(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_http_requests_per_second');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendHttpRequestsPerSecond(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1366,8 +1619,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendHttpRequestsPerSecond answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_http_requests_per_second', '401');
+    test(
+        'monitoringGetLbFrontendHttpRequestsPerSecond answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_http_requests_per_second', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendHttpRequestsPerSecond(
@@ -1380,8 +1636,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendHttpResponses', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_http_responses');
-      final actual = await monitoring_methods.monitoringGetLbFrontendHttpResponses(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_http_responses');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendHttpResponses(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1390,8 +1648,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendHttpResponses answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_http_responses', '401');
+    test(
+        'monitoringGetLbFrontendHttpResponses answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('monitoring_get_lb_frontend_http_responses', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendHttpResponses(
@@ -1404,8 +1665,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendNetworkThroughputHttp', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_network_throughput_http');
-      final actual = await monitoring_methods.monitoringGetLbFrontendNetworkThroughputHttp(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_network_throughput_http');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendNetworkThroughputHttp(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1414,8 +1677,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendNetworkThroughputHttp answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_network_throughput_http', '401');
+    test(
+        'monitoringGetLbFrontendNetworkThroughputHttp answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_network_throughput_http', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendNetworkThroughputHttp(
@@ -1428,8 +1694,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendNetworkThroughputTcp', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_network_throughput_tcp');
-      final actual = await monitoring_methods.monitoringGetLbFrontendNetworkThroughputTcp(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_network_throughput_tcp');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendNetworkThroughputTcp(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1438,8 +1706,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendNetworkThroughputTcp answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_network_throughput_tcp', '401');
+    test(
+        'monitoringGetLbFrontendNetworkThroughputTcp answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_network_throughput_tcp', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendNetworkThroughputTcp(
@@ -1452,8 +1723,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendNetworkThroughputUdp', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_network_throughput_udp');
-      final actual = await monitoring_methods.monitoringGetLbFrontendNetworkThroughputUdp(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_network_throughput_udp');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendNetworkThroughputUdp(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1462,8 +1735,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendNetworkThroughputUdp answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_network_throughput_udp', '401');
+    test(
+        'monitoringGetLbFrontendNetworkThroughputUdp answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_network_throughput_udp', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendNetworkThroughputUdp(
@@ -1476,8 +1752,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendNlbTcpNetworkThroughput', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_nlb_tcp_network_throughput');
-      final actual = await monitoring_methods.monitoringGetLbFrontendNlbTcpNetworkThroughput(
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_nlb_tcp_network_throughput');
+      final actual = await monitoring_methods
+          .monitoringGetLbFrontendNlbTcpNetworkThroughput(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1486,8 +1764,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendNlbTcpNetworkThroughput answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_nlb_tcp_network_throughput', '401');
+    test(
+        'monitoringGetLbFrontendNlbTcpNetworkThroughput answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_nlb_tcp_network_throughput', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendNlbTcpNetworkThroughput(
@@ -1500,8 +1781,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendNlbUdpNetworkThroughput', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_nlb_udp_network_throughput');
-      final actual = await monitoring_methods.monitoringGetLbFrontendNlbUdpNetworkThroughput(
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_nlb_udp_network_throughput');
+      final actual = await monitoring_methods
+          .monitoringGetLbFrontendNlbUdpNetworkThroughput(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1510,8 +1793,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendNlbUdpNetworkThroughput answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_nlb_udp_network_throughput', '401');
+    test(
+        'monitoringGetLbFrontendNlbUdpNetworkThroughput answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_nlb_udp_network_throughput', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendNlbUdpNetworkThroughput(
@@ -1524,8 +1810,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendTlsConnectionsCurrent', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_tls_connections_current');
-      final actual = await monitoring_methods.monitoringGetLbFrontendTlsConnectionsCurrent(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_tls_connections_current');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendTlsConnectionsCurrent(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1534,8 +1822,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendTlsConnectionsCurrent answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_tls_connections_current', '401');
+    test(
+        'monitoringGetLbFrontendTlsConnectionsCurrent answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_tls_connections_current', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendTlsConnectionsCurrent(
@@ -1548,8 +1839,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendTlsConnectionsExceedingRateLimit', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_tls_connections_exceeding_rate_limit');
-      final actual = await monitoring_methods.monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_tls_connections_exceeding_rate_limit');
+      final actual = await monitoring_methods
+          .monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1558,11 +1851,16 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendTlsConnectionsExceedingRateLimit answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_tls_connections_exceeding_rate_limit', '401');
+    test(
+        'monitoringGetLbFrontendTlsConnectionsExceedingRateLimit answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_tls_connections_exceeding_rate_limit',
+          '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
+        () => monitoring_methods
+            .monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
           config,
           lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
           start: '1620683817',
@@ -1572,8 +1870,10 @@ void main() {
     });
 
     test('monitoringGetLbFrontendTlsConnectionsLimit', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_tls_connections_limit');
-      final actual = await monitoring_methods.monitoringGetLbFrontendTlsConnectionsLimit(
+      final example =
+          MethodExample('monitoring_get_lb_frontend_tls_connections_limit');
+      final actual =
+          await monitoring_methods.monitoringGetLbFrontendTlsConnectionsLimit(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         start: '1620683817',
@@ -1582,8 +1882,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetLbFrontendTlsConnectionsLimit answers 401 with its declared error body', () async {
-      final example = MethodExample('monitoring_get_lb_frontend_tls_connections_limit', '401');
+    test(
+        'monitoringGetLbFrontendTlsConnectionsLimit answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'monitoring_get_lb_frontend_tls_connections_limit', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringGetLbFrontendTlsConnectionsLimit(
@@ -1604,34 +1907,44 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringGetSink answers 401 with its declared error body', () async {
+    test('monitoringGetSink answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_get_sink', '401');
       await example.expectError(
         401,
-        () => monitoring_methods.monitoringGetSink(config, sinkUuid: '78b172b6-52c3-4a4b-96d5-78d3f1a0b18c'),
+        () => monitoring_methods.monitoringGetSink(config,
+            sinkUuid: '78b172b6-52c3-4a4b-96d5-78d3f1a0b18c'),
       );
     });
 
     test('monitoringListAlertPolicy', () async {
       final example = MethodExample('monitoring_list_alertPolicy');
-      final actual = await monitoring_methods.monitoringListAlertPolicy(config, perPage: 2, page: 1);
+      final actual = await monitoring_methods.monitoringListAlertPolicy(config,
+          perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('monitoringListAlertPolicy answers 401 with its declared error body', () async {
+    test('monitoringListAlertPolicy answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_list_alertPolicy', '401');
-      await example.expectError(401, () => monitoring_methods.monitoringListAlertPolicy(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () => monitoring_methods.monitoringListAlertPolicy(config,
+              perPage: 2, page: 1));
     });
 
     test('monitoringListDestinations', () async {
       final example = MethodExample('monitoring_list_destinations');
-      final actual = await monitoring_methods.monitoringListDestinations(config);
+      final actual =
+          await monitoring_methods.monitoringListDestinations(config);
       example.expectAnswer(actual);
     });
 
-    test('monitoringListDestinations answers 401 with its declared error body', () async {
+    test('monitoringListDestinations answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_list_destinations', '401');
-      await example.expectError(401, () => monitoring_methods.monitoringListDestinations(config));
+      await example.expectError(
+          401, () => monitoring_methods.monitoringListDestinations(config));
     });
 
     test('monitoringListSinks', () async {
@@ -1643,7 +1956,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringListSinks answers 401 with its declared error body', () async {
+    test('monitoringListSinks answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_list_sinks', '401');
       await example.expectError(
         401,
@@ -1659,7 +1973,8 @@ void main() {
       final actual = await monitoring_methods.monitoringUpdateAlertPolicy(
         config,
         alertUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-        alerts: Alerts.fromJson((example.argument('alerts') as Map).cast<String, dynamic>()),
+        alerts: Alerts.fromJson(
+            (example.argument('alerts') as Map).cast<String, dynamic>()),
         compare: AlertPolicyRequestCompare.fromJson('GreaterThan'),
         description: 'CPU Alert',
         enabled: true,
@@ -1672,14 +1987,16 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('monitoringUpdateAlertPolicy answers 401 with its declared error body', () async {
+    test('monitoringUpdateAlertPolicy answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_update_alertPolicy', '401');
       await example.expectError(
         401,
         () => monitoring_methods.monitoringUpdateAlertPolicy(
           config,
           alertUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-          alerts: Alerts.fromJson((example.argument('alerts') as Map).cast<String, dynamic>()),
+          alerts: Alerts.fromJson(
+              (example.argument('alerts') as Map).cast<String, dynamic>()),
           compare: AlertPolicyRequestCompare.fromJson('GreaterThan'),
           description: 'CPU Alert',
           enabled: true,
@@ -1698,12 +2015,14 @@ void main() {
         config,
         destinationUuid: '1a64809f-1708-48ee-a742-dec8d481b8d1',
         type: DestinationRequestType.fromJson('opensearch_dbaas'),
-        config_: OpensearchConfigRequest.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+        config_: OpensearchConfigRequest.fromJson(
+            (example.argument('config') as Map).cast<String, dynamic>()),
         name: 'managed_opensearch_cluster',
       );
     });
 
-    test('monitoringUpdateDestination answers 401 with its declared error body', () async {
+    test('monitoringUpdateDestination answers 401 with its declared error body',
+        () async {
       final example = MethodExample('monitoring_update_destination', '401');
       await example.expectError(
         401,
@@ -1711,7 +2030,8 @@ void main() {
           config,
           destinationUuid: '1a64809f-1708-48ee-a742-dec8d481b8d1',
           type: DestinationRequestType.fromJson('opensearch_dbaas'),
-          config_: OpensearchConfigRequest.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+          config_: OpensearchConfigRequest.fromJson(
+              (example.argument('config') as Map).cast<String, dynamic>()),
           name: 'managed_opensearch_cluster',
         ),
       );

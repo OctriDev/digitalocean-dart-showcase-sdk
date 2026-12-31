@@ -11,23 +11,31 @@ class ApiListModelEvaluationPresetsOutput implements SdkJsonModel {
 
   const ApiListModelEvaluationPresetsOutput({this.presets});
 
-  ApiListModelEvaluationPresetsOutput Function({List<ApiModelEvaluationPreset>? presets}) get copyWith => _copyWith;
+  ApiListModelEvaluationPresetsOutput Function(
+      {List<ApiModelEvaluationPreset>? presets}) get copyWith => _copyWith;
 
   ApiListModelEvaluationPresetsOutput _copyWith(
-    {Object? presets = sdkOmittedValue}
-  ) => ApiListModelEvaluationPresetsOutput(
-    presets: identical(presets, sdkOmittedValue) ? this.presets : presets as List<ApiModelEvaluationPreset>?,
-  );
+          {Object? presets = sdkOmittedValue}) =>
+      ApiListModelEvaluationPresetsOutput(
+        presets: identical(presets, sdkOmittedValue)
+            ? this.presets
+            : presets as List<ApiModelEvaluationPreset>?,
+      );
 
-  factory ApiListModelEvaluationPresetsOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListModelEvaluationPresetsOutput(
-    presets: (json['presets'] as List?)?.map(
-      (e) => ApiModelEvaluationPreset.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiListModelEvaluationPresetsOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListModelEvaluationPresetsOutput(
+            presets: (json['presets'] as List?)
+                ?.map((e) => ApiModelEvaluationPreset.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (presets case final value?) 'presets': value.map((item) => item.toJson()).toList(),
-  };
+        if (presets case final value?)
+          'presets': value.map((item) => item.toJson()).toList(),
+      };
 }

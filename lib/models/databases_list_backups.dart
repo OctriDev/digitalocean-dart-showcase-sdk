@@ -8,35 +8,50 @@ part of 'databases.dart';
 class Backup implements SdkJsonModel {
   /// A time value given in ISO8601 combined date and time format at which the backup was created.
   final String createdAt;
+
   /// The size of the database backup in GBs.
   final double sizeGigabytes;
+
   /// Indicates if this backup is a full or an incremental one (available only for MySQL).
   final bool? incremental;
 
-  const Backup({required this.createdAt, required this.sizeGigabytes, this.incremental});
+  const Backup(
+      {required this.createdAt, required this.sizeGigabytes, this.incremental});
 
-  Backup Function({String createdAt, double sizeGigabytes, bool? incremental}) get copyWith => _copyWith;
+  Backup Function({String createdAt, double sizeGigabytes, bool? incremental})
+      get copyWith => _copyWith;
 
   Backup _copyWith({
     Object? createdAt = sdkOmittedValue,
     Object? sizeGigabytes = sdkOmittedValue,
     Object? incremental = sdkOmittedValue,
-  }) => Backup(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue) ? this.sizeGigabytes : sizeGigabytes as double,
-    incremental: identical(incremental, sdkOmittedValue) ? this.incremental : incremental as bool?,
-  );
+  }) =>
+      Backup(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue)
+            ? this.sizeGigabytes
+            : sizeGigabytes as double,
+        incremental: identical(incremental, sdkOmittedValue)
+            ? this.incremental
+            : incremental as bool?,
+      );
 
-  factory Backup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Backup(
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    sizeGigabytes: sdkRequired<double>((json['size_gigabytes'] as num?)?.toDouble(), 'size_gigabytes'),
-    incremental: json['incremental'] as bool?,
-  ), json);
+  factory Backup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Backup(
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        sizeGigabytes: sdkRequired<double>(
+            (json['size_gigabytes'] as num?)?.toDouble(), 'size_gigabytes'),
+        incremental: json['incremental'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'created_at': createdAt,
-    'size_gigabytes': sizeGigabytes,
-    if (incremental case final value?) 'incremental': value,
-  };
+        'created_at': createdAt,
+        'size_gigabytes': sizeGigabytes,
+        if (incremental case final value?) 'incremental': value,
+      };
 }

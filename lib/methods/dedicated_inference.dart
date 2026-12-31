@@ -18,23 +18,24 @@ Future<DedicatedInferenceResponse> dedicatedInferencesGet(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('dedicated_inference_id', dedicatedInferenceId);
 
-  return (await sdkRequest<DedicatedInferenceResponse>('GET',
+  return (await sdkRequest<DedicatedInferenceResponse>(
+          'GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
           config: config,
           operationId: 'dedicatedInferencesGet',
-          fromJsonRaw: (value) => DedicatedInferenceResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DedicatedInferenceResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Update an existing Dedicated Inference. Send a PATCH request to `/v2/dedicated-inferences/{dedicated_inference_id}`
 /// with updated `spec` and/or `access_tokens`. Status will move to updating and return to active when done.
@@ -44,35 +45,37 @@ Future<DedicatedInferenceResponse> dedicatedInferencesGet(ClientConfig config,
 /// [spec] Structured configuration for a Dedicated Inference deployment.
 /// [accessTokens] Provider tokens for model access (e.g. gated Hugging Face
 ///   models).
-Future<DedicatedInferenceUpdateAccepted>
-    dedicatedInferencesPatch(ClientConfig config,
-        {required String dedicatedInferenceId,
-        DedicatedInferenceSpecRequest? spec,
-        DedicatedInferenceUpdateRequestRequestAccessTokens? accessTokens,
-        RequestOptions? requestOptions}) async {
+Future<DedicatedInferenceUpdateAccepted> dedicatedInferencesPatch(
+    ClientConfig config,
+    {required String dedicatedInferenceId,
+    DedicatedInferenceSpecRequest? spec,
+    DedicatedInferenceUpdateRequestRequestAccessTokens? accessTokens,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('dedicated_inference_id', dedicatedInferenceId);
 
-  return (await sdkRequest<DedicatedInferenceUpdateAccepted>('PATCH',
+  return (await sdkRequest<DedicatedInferenceUpdateAccepted>(
+          'PATCH',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
           config: config,
           body: {
             'spec': SdkUtils.optional(spec),
             'access_tokens': SdkUtils.optional(accessTokens)
           },
           operationId: 'dedicatedInferencesPatch',
-          fromJsonRaw: (value) => DedicatedInferenceUpdateAccepted.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DedicatedInferenceUpdateAccepted.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Delete an existing Dedicated Inference. Send a DELETE request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}`. The response 202 Accepted indicates the request was accepted
@@ -85,23 +88,23 @@ Future<void> dedicatedInferencesDelete(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('dedicated_inference_id', dedicatedInferenceId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dedicatedInferencesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List all Dedicated Inference instances for your team. Send a GET request to `/v2/dedicated-inferences`. You may
 /// filter by region and use page and per_page for pagination.
@@ -127,17 +130,18 @@ Future<AllDedicatedInferences> dedicatedInferencesList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page, 'region': region},
           operationId: 'dedicatedInferencesList',
-          fromJsonRaw: (value) => AllDedicatedInferences.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllDedicatedInferences.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a new Dedicated Inference for your team. Send a POST request to `/v2/dedicated-inferences` with a `spec`
 /// object (version, name, region, vpc, enable_public_endpoint, model_deployments) and optional `access_tokens` (e.g.
@@ -146,11 +150,11 @@ Future<AllDedicatedInferences> dedicatedInferencesList(ClientConfig config,
 ///
 /// [spec] Structured configuration for a Dedicated Inference deployment.
 /// [accessTokens] Key-value pairs for provider tokens (e.g. Hugging Face).
-Future<DedicatedInferenceProvisioning>
-    dedicatedInferencesCreate(ClientConfig config,
-        {required DedicatedInferenceSpecRequest spec,
-        Map<String, String>? accessTokens,
-        RequestOptions? requestOptions}) async {
+Future<DedicatedInferenceProvisioning> dedicatedInferencesCreate(
+    ClientConfig config,
+    {required DedicatedInferenceSpecRequest spec,
+    Map<String, String>? accessTokens,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<DedicatedInferenceProvisioning>(
           'POST', '/v2/dedicated-inferences',
           config: config,
@@ -159,17 +163,18 @@ Future<DedicatedInferenceProvisioning>
             'access_tokens': SdkUtils.optional(accessTokens)
           },
           operationId: 'dedicatedInferencesCreate',
-          fromJsonRaw: (value) => DedicatedInferenceProvisioning.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DedicatedInferenceProvisioning.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// List all accelerators (GPUs) in use by a Dedicated Inference instance. Send a GET request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators`. Optionally filter by slug and use page/per_page
@@ -180,13 +185,13 @@ Future<DedicatedInferenceProvisioning>
 /// [perPage] Number of items returned per page
 /// [page] Which 'page' of paginated results to return.
 /// [slug] Filter accelerators by GPU slug.
-Future<AcceleratorsList>
-    dedicatedInferencesListAccelerators(ClientConfig config,
-        {required String dedicatedInferenceId,
-        int? perPage,
-        int? page,
-        String? slug,
-        RequestOptions? requestOptions}) async {
+Future<AcceleratorsList> dedicatedInferencesListAccelerators(
+    ClientConfig config,
+    {required String dedicatedInferenceId,
+    int? perPage,
+    int? page,
+    String? slug,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('dedicated_inference_id', dedicatedInferenceId);
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 200);
@@ -195,25 +200,27 @@ Future<AcceleratorsList>
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AcceleratorsList>('GET',
+  return (await sdkRequest<AcceleratorsList>(
+          'GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/accelerators',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/accelerators',
           config: config,
           query: {'per_page': perPage, 'page': page, 'slug': slug},
           operationId: 'dedicatedInferencesListAccelerators',
-          fromJsonRaw: (value) => AcceleratorsList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AcceleratorsList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve a single accelerator by ID for a Dedicated Inference instance. Send a GET request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators/{accelerator_id}`.
@@ -221,33 +228,34 @@ Future<AcceleratorsList>
 /// [dedicatedInferenceId] A unique identifier for a Dedicated Inference
 ///   instance.
 /// [acceleratorId] A unique identifier for a Dedicated Inference accelerator.
-Future<DedicatedInferenceAccelerator>
-    dedicatedInferencesGetAccelerator(ClientConfig config,
-        {required String dedicatedInferenceId,
-        required String acceleratorId,
-        RequestOptions? requestOptions}) async {
+Future<DedicatedInferenceAccelerator> dedicatedInferencesGetAccelerator(
+    ClientConfig config,
+    {required String dedicatedInferenceId,
+    required String acceleratorId,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('dedicated_inference_id', dedicatedInferenceId);
   sdkValidateUuid('accelerator_id', acceleratorId);
 
-  return (await sdkRequest<DedicatedInferenceAccelerator>('GET',
+  return (await sdkRequest<DedicatedInferenceAccelerator>(
+          'GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/accelerators'
-'/${SdkUtils.pathSegment('accelerator_id', acceleratorId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/accelerators'
+              '/${SdkUtils.pathSegment('accelerator_id', acceleratorId)}',
           config: config,
           operationId: 'dedicatedInferencesGetAccelerator',
-          fromJsonRaw: (value) => DedicatedInferenceAccelerator.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DedicatedInferenceAccelerator.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Get the CA certificate for a Dedicated Inference instance (base64-encoded). Required for private endpoint
 /// connectivity. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/ca`.
@@ -259,24 +267,25 @@ Future<CaCertificate> dedicatedInferencesGetCa(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('dedicated_inference_id', dedicatedInferenceId);
 
-  return (await sdkRequest<CaCertificate>('GET',
+  return (await sdkRequest<CaCertificate>(
+          'GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/ca',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/ca',
           config: config,
           operationId: 'dedicatedInferencesGetCa',
-          fromJsonRaw: (value) => CaCertificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CaCertificate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// List all access tokens for a Dedicated Inference instance. Token values are not returned; only id, name, created_at,
 /// and is_managed. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/tokens`.
@@ -298,25 +307,27 @@ Future<TokensList> dedicatedInferencesListTokens(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<TokensList>('GET',
+  return (await sdkRequest<TokensList>(
+          'GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/tokens',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/tokens',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dedicatedInferencesListTokens',
-          fromJsonRaw: (value) => TokensList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TokensList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Create a new access token for a Dedicated Inference instance. Send a POST request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}/tokens` with a `name`. The token value is returned only once in
@@ -333,25 +344,27 @@ Future<TokenCreated> dedicatedInferencesCreateTokens(ClientConfig config,
   validateLength('name', name, max: 255);
   sdkValidatePattern('name', name, '^[a-zA-Z0-9_-]+\$');
 
-  return (await sdkRequest<TokenCreated>('POST',
+  return (await sdkRequest<TokenCreated>(
+          'POST',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/tokens',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/tokens',
           config: config,
           body: {'name': name},
           operationId: 'dedicatedInferencesCreateTokens',
-          fromJsonRaw: (value) => TokenCreated.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TokenCreated.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Revoke (delete) an access token for a Dedicated Inference instance. Send a DELETE request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}`.
@@ -366,60 +379,64 @@ Future<void> dedicatedInferencesDeleteTokens(ClientConfig config,
   sdkValidateUuid('dedicated_inference_id', dedicatedInferenceId);
   sdkValidateUuid('token_id', tokenId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/tokens/${SdkUtils.pathSegment('token_id', tokenId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/tokens/${SdkUtils.pathSegment('token_id', tokenId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dedicatedInferencesDeleteTokens',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
-
 /// Get available Dedicated Inference sizes and pricing for supported GPUs. Send a GET request to
 /// `/v2/dedicated-inferences/sizes`.
-Future<DedicatedInferenceSizesResponse> dedicatedInferencesListSizes(ClientConfig config,
+Future<DedicatedInferenceSizesResponse> dedicatedInferencesListSizes(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<DedicatedInferenceSizesResponse>(
           'GET', '/v2/dedicated-inferences/sizes',
           config: config,
           operationId: 'dedicatedInferencesListSizes',
-          fromJsonRaw: (value) => DedicatedInferenceSizesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DedicatedInferenceSizesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
-
 /// Get supported GPU and model configurations for Dedicated Inference. Use this to discover supported GPU slugs and
 /// model slugs (e.g. Hugging Face). Send a GET request to `/v2/dedicated-inferences/gpu-model-config`.
-Future<DedicatedInferenceGpuModelConfigsResponse> dedicatedInferencesGetGpuModelConfig(ClientConfig config,
-    {RequestOptions? requestOptions}) async {
+Future<DedicatedInferenceGpuModelConfigsResponse>
+    dedicatedInferencesGetGpuModelConfig(ClientConfig config,
+        {RequestOptions? requestOptions}) async {
   return (await sdkRequest<DedicatedInferenceGpuModelConfigsResponse>(
           'GET', '/v2/dedicated-inferences/gpu-model-config',
           config: config,
           operationId: 'dedicatedInferencesGetGpuModelConfig',
-          fromJsonRaw: (value) => DedicatedInferenceGpuModelConfigsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DedicatedInferenceGpuModelConfigsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -9,21 +9,34 @@ class DatabaseReplicaConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
   final String? uri;
+
   /// The name of the default database.
   final String? database;
+
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
-  const DatabaseReplicaConnection({this.uri, this.database, this.host, this.port, this.user, this.password, this.ssl});
+  const DatabaseReplicaConnection(
+      {this.uri,
+      this.database,
+      this.host,
+      this.port,
+      this.user,
+      this.password,
+      this.ssl});
 
   DatabaseReplicaConnection Function({
     String? uri,
@@ -43,36 +56,44 @@ class DatabaseReplicaConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseReplicaConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseReplicaConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseReplicaConnection.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseReplicaConnection(
-    uri: json['uri'] as String?,
-    database: json['database'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseReplicaConnection.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseReplicaConnection(
+            uri: json['uri'] as String?,
+            database: json['database'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (database case final value?) 'database': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (database case final value?) 'database': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 /// Optional API value serialized in the `private_connection` wire field.
@@ -80,17 +101,23 @@ class DatabaseReplicaPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
   final String? uri;
+
   /// The name of the default database.
   final String? database;
+
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
@@ -122,68 +149,87 @@ class DatabaseReplicaPrivateConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseReplicaPrivateConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseReplicaPrivateConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseReplicaPrivateConnection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseReplicaPrivateConnection(
-    uri: json['uri'] as String?,
-    database: json['database'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseReplicaPrivateConnection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseReplicaPrivateConnection(
+            uri: json['uri'] as String?,
+            database: json['database'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (database case final value?) 'database': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (database case final value?) 'database': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 /// Typed representation of the `DatabaseReplica` API schema.
 class DatabaseReplica implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a database replica.
   final String? id;
+
   /// The name to give the read-only replicating
   final String name;
+
   /// A slug identifier for the region where the read-only replica will be located. If excluded, the replica will be
   /// placed in the same region as the cluster.
   final String? region;
+
   /// A slug identifier representing the size of the node for the read-only replica. The size of the replica must be at
   /// least as large as the node size for the database cluster from which it is replicating.
   final String? size;
+
   /// A string representing the current status of the database cluster.
   final DatabaseReplicaStatus? status;
+
   /// A flat array of tag names as strings to apply to the read-only replica after it is created. Tag names can either
   /// be existing or new tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
   final List<String>? tags;
+
   /// A time value given in ISO8601 combined date and time format that represents when the database cluster was created.
   final String? createdAt;
+
   /// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica
   /// will be assigned to your account's default VPC for the region. &lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
   final String? privateNetworkUuid;
+
   /// Optional API value serialized in the `connection` wire field.
   final DatabaseConnection? connection;
+
   /// Optional API value serialized in the `private_connection` wire field.
   final DatabaseConnection? privateConnection;
+
   /// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond
   /// what is provided as a base amount from the 'size' and any previously added additional storage.
   final int? storageSizeMib;
+
   /// DigitalOcean-specific settings for the read-only replica, including custom service CNAMEs.
   final DoSettings? doSettings;
 
@@ -230,59 +276,87 @@ class DatabaseReplica implements SdkJsonModel {
     Object? privateConnection = sdkOmittedValue,
     Object? storageSizeMib = sdkOmittedValue,
     Object? doSettings = sdkOmittedValue,
-  }) => DatabaseReplica(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DatabaseReplicaStatus?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    privateNetworkUuid: identical(
-      privateNetworkUuid,
-      sdkOmittedValue,
-    ) ? this.privateNetworkUuid : privateNetworkUuid as String?,
-    connection: identical(connection, sdkOmittedValue) ? this.connection : connection as DatabaseConnection?,
-    privateConnection: identical(
-      privateConnection,
-      sdkOmittedValue,
-    ) ? this.privateConnection : privateConnection as DatabaseConnection?,
-    storageSizeMib: identical(storageSizeMib, sdkOmittedValue) ? this.storageSizeMib : storageSizeMib as int?,
-    doSettings: identical(doSettings, sdkOmittedValue) ? this.doSettings : doSettings as DoSettings?,
-  );
+  }) =>
+      DatabaseReplica(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DatabaseReplicaStatus?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        privateNetworkUuid: identical(
+          privateNetworkUuid,
+          sdkOmittedValue,
+        )
+            ? this.privateNetworkUuid
+            : privateNetworkUuid as String?,
+        connection: identical(connection, sdkOmittedValue)
+            ? this.connection
+            : connection as DatabaseConnection?,
+        privateConnection: identical(
+          privateConnection,
+          sdkOmittedValue,
+        )
+            ? this.privateConnection
+            : privateConnection as DatabaseConnection?,
+        storageSizeMib: identical(storageSizeMib, sdkOmittedValue)
+            ? this.storageSizeMib
+            : storageSizeMib as int?,
+        doSettings: identical(doSettings, sdkOmittedValue)
+            ? this.doSettings
+            : doSettings as DoSettings?,
+      );
 
-  factory DatabaseReplica.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseReplica(
-    id: json['id'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    region: json['region'] as String?,
-    size: json['size'] as String?,
-    status: json['status'] != null ? DatabaseReplicaStatus.fromJson(json['status'] as String) : null,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    createdAt: json['created_at'] as String?,
-    privateNetworkUuid: json['private_network_uuid'] as String?,
-    connection: json['connection'] != null ? DatabaseConnection.fromJson(
-      json['connection'] as Map<String, dynamic>
-    ) : null,
-    privateConnection: json['private_connection'] != null ? DatabaseConnection.fromJson(
-      json['private_connection'] as Map<String, dynamic>
-    ) : null,
-    storageSizeMib: (json['storage_size_mib'] as num?)?.toInt(),
-    doSettings: json['do_settings'] != null ? DoSettings.fromJson(json['do_settings'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DatabaseReplica.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DatabaseReplica(
+        id: json['id'] as String?,
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        region: json['region'] as String?,
+        size: json['size'] as String?,
+        status: json['status'] != null
+            ? DatabaseReplicaStatus.fromJson(json['status'] as String)
+            : null,
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+        createdAt: json['created_at'] as String?,
+        privateNetworkUuid: json['private_network_uuid'] as String?,
+        connection: json['connection'] != null
+            ? DatabaseConnection.fromJson(
+                json['connection'] as Map<String, dynamic>)
+            : null,
+        privateConnection: json['private_connection'] != null
+            ? DatabaseConnection.fromJson(
+                json['private_connection'] as Map<String, dynamic>)
+            : null,
+        storageSizeMib: (json['storage_size_mib'] as num?)?.toInt(),
+        doSettings: json['do_settings'] != null
+            ? DoSettings.fromJson(json['do_settings'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'name': name,
-    if (region case final value?) 'region': value,
-    if (size case final value?) 'size': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (tags case final value?) 'tags': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (privateNetworkUuid case final value?) 'private_network_uuid': value,
-    if (connection case final value?) 'connection': value.toJson(),
-    if (privateConnection case final value?) 'private_connection': value.toJson(),
-    if (storageSizeMib case final value?) 'storage_size_mib': value,
-    if (doSettings case final value?) 'do_settings': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        'name': name,
+        if (region case final value?) 'region': value,
+        if (size case final value?) 'size': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (tags case final value?) 'tags': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (privateNetworkUuid case final value?) 'private_network_uuid': value,
+        if (connection case final value?) 'connection': value.toJson(),
+        if (privateConnection case final value?)
+          'private_connection': value.toJson(),
+        if (storageSizeMib case final value?) 'storage_size_mib': value,
+        if (doSettings case final value?) 'do_settings': value.toJson(),
+      };
 }

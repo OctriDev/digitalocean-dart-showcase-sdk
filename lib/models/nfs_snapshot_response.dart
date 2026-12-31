@@ -8,16 +8,22 @@ part of 'nfs.dart';
 class NfsSnapshotResponse implements SdkJsonModel {
   /// The unique identifier of the snapshot.
   final String id;
+
   /// The human-readable name of the snapshot.
   final String name;
+
   /// The size of the snapshot in GiB.
   final BigInt sizeGib;
+
   /// The DigitalOcean region slug where the snapshot is located.
   final String region;
+
   /// The current status of the snapshot.
   final NfsSnapshotResponseStatus status;
+
   /// The timestamp when the snapshot was created.
   final String createdAt;
+
   /// The unique identifier of the share from which this snapshot was created.
   final String shareId;
 
@@ -49,40 +55,59 @@ class NfsSnapshotResponse implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? shareId = sdkOmittedValue,
-  }) => NfsSnapshotResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    sizeGib: identical(sizeGib, sdkOmittedValue) ? this.sizeGib : sizeGib as BigInt,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as NfsSnapshotResponseStatus,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    shareId: identical(shareId, sdkOmittedValue) ? this.shareId : shareId as String,
-  );
+  }) =>
+      NfsSnapshotResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        sizeGib: identical(sizeGib, sdkOmittedValue)
+            ? this.sizeGib
+            : sizeGib as BigInt,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as NfsSnapshotResponseStatus,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        shareId: identical(shareId, sdkOmittedValue)
+            ? this.shareId
+            : shareId as String,
+      );
 
-  factory NfsSnapshotResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsSnapshotResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    sizeGib: sdkRequired<BigInt>(
-      json['size_gib'] == null ? null : BigInt.parse(json['size_gib'].toString()),
-      'size_gib',
-    ),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    status: sdkRequired<NfsSnapshotResponseStatus>(
-      json['status'] != null ? NfsSnapshotResponseStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    shareId: sdkRequired<String>(json['share_id'] as String?, 'share_id'),
-  ), json);
+  factory NfsSnapshotResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NfsSnapshotResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            sizeGib: sdkRequired<BigInt>(
+              json['size_gib'] == null
+                  ? null
+                  : BigInt.parse(json['size_gib'].toString()),
+              'size_gib',
+            ),
+            region: sdkRequired<String>(json['region'] as String?, 'region'),
+            status: sdkRequired<NfsSnapshotResponseStatus>(
+              json['status'] != null
+                  ? NfsSnapshotResponseStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            shareId:
+                sdkRequired<String>(json['share_id'] as String?, 'share_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'size_gib': sizeGib,
-    'region': region,
-    'status': status.toJson(),
-    'created_at': createdAt,
-    'share_id': shareId,
-  };
+        'id': id,
+        'name': name,
+        'size_gib': sizeGib,
+        'region': region,
+        'status': status.toJson(),
+        'created_at': createdAt,
+        'share_id': shareId,
+      };
 }

@@ -11,18 +11,28 @@ class ApiGetChildrenOutput implements SdkJsonModel {
 
   const ApiGetChildrenOutput({this.children});
 
-  ApiGetChildrenOutput Function({List<ApiAgent>? children}) get copyWith => _copyWith;
+  ApiGetChildrenOutput Function({List<ApiAgent>? children}) get copyWith =>
+      _copyWith;
 
-  ApiGetChildrenOutput _copyWith({Object? children = sdkOmittedValue}) => ApiGetChildrenOutput(
-    children: identical(children, sdkOmittedValue) ? this.children : children as List<ApiAgent>?,
-  );
+  ApiGetChildrenOutput _copyWith({Object? children = sdkOmittedValue}) =>
+      ApiGetChildrenOutput(
+        children: identical(children, sdkOmittedValue)
+            ? this.children
+            : children as List<ApiAgent>?,
+      );
 
-  factory ApiGetChildrenOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetChildrenOutput(
-    children: (json['children'] as List?)?.map((e) => ApiAgent.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiGetChildrenOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetChildrenOutput(
+            children: (json['children'] as List?)
+                ?.map((e) => ApiAgent.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (children case final value?) 'children': value.map((item) => item.toJson()).toList(),
-  };
+        if (children case final value?)
+          'children': value.map((item) => item.toJson()).toList(),
+      };
 }

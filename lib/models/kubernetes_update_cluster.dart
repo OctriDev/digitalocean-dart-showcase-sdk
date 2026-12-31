@@ -11,23 +11,31 @@ class UpdatedCluster implements SdkJsonModel {
 
   const UpdatedCluster({this.kubernetesCluster});
 
-  UpdatedCluster Function({Cluster? kubernetesCluster}) get copyWith => _copyWith;
+  UpdatedCluster Function({Cluster? kubernetesCluster}) get copyWith =>
+      _copyWith;
 
-  UpdatedCluster _copyWith({Object? kubernetesCluster = sdkOmittedValue}) => UpdatedCluster(
-    kubernetesCluster: identical(
-      kubernetesCluster,
-      sdkOmittedValue,
-    ) ? this.kubernetesCluster : kubernetesCluster as Cluster?,
-  );
+  UpdatedCluster _copyWith({Object? kubernetesCluster = sdkOmittedValue}) =>
+      UpdatedCluster(
+        kubernetesCluster: identical(
+          kubernetesCluster,
+          sdkOmittedValue,
+        )
+            ? this.kubernetesCluster
+            : kubernetesCluster as Cluster?,
+      );
 
-  factory UpdatedCluster.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdatedCluster(
-    kubernetesCluster: json['kubernetes_cluster'] != null ? Cluster.fromJson(
-      json['kubernetes_cluster'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory UpdatedCluster.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UpdatedCluster(
+        kubernetesCluster: json['kubernetes_cluster'] != null
+            ? Cluster.fromJson(
+                json['kubernetes_cluster'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (kubernetesCluster case final value?) 'kubernetes_cluster': value.toJson(),
-  };
+        if (kubernetesCluster case final value?)
+          'kubernetes_cluster': value.toJson(),
+      };
 }

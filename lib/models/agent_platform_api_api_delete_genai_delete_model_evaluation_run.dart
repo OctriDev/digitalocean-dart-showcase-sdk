@@ -8,6 +8,7 @@ part of 'agent_platform_api_api_delete.dart';
 class ApiDeleteModelEvaluationRunOutputPublic implements SdkJsonModel {
   /// Error message if deletion failed
   final String? error;
+
   /// Status of delete operation
   final ApiDeleteModelEvaluationRunStatus? status;
 
@@ -21,49 +22,62 @@ class ApiDeleteModelEvaluationRunOutputPublic implements SdkJsonModel {
   ApiDeleteModelEvaluationRunOutputPublic _copyWith({
     Object? error = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => ApiDeleteModelEvaluationRunOutputPublic(
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiDeleteModelEvaluationRunStatus?,
-  );
+  }) =>
+      ApiDeleteModelEvaluationRunOutputPublic(
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiDeleteModelEvaluationRunStatus?,
+      );
 
-  factory ApiDeleteModelEvaluationRunOutputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiDeleteModelEvaluationRunOutputPublic(
-    error: json['error'] as String?,
-    status: json['status'] != null ? ApiDeleteModelEvaluationRunStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory ApiDeleteModelEvaluationRunOutputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDeleteModelEvaluationRunOutputPublic(
+            error: json['error'] as String?,
+            status: json['status'] != null
+                ? ApiDeleteModelEvaluationRunStatus.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (error case final value?) 'error': value,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (error case final value?) 'error': value,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 /// Status of delete operation
 final class ApiDeleteModelEvaluationRunStatus {
-
   final String value;
 
   const ApiDeleteModelEvaluationRunStatus._(this.value);
 
-  factory ApiDeleteModelEvaluationRunStatus.fromJson(String value) => ApiDeleteModelEvaluationRunStatus._(value);
+  factory ApiDeleteModelEvaluationRunStatus.fromJson(String value) =>
+      ApiDeleteModelEvaluationRunStatus._(value);
 
-  static const deleteModelEvaluationRunStatusUnspecified = ApiDeleteModelEvaluationRunStatus._(
-    'DELETE_MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED'
-  );
-  static const deleteModelEvaluationRunStatusSuccess = ApiDeleteModelEvaluationRunStatus._(
-    'DELETE_MODEL_EVALUATION_RUN_STATUS_SUCCESS'
-  );
-  static const deleteModelEvaluationRunStatusFail = ApiDeleteModelEvaluationRunStatus._(
-    'DELETE_MODEL_EVALUATION_RUN_STATUS_FAIL'
-  );
+  static const deleteModelEvaluationRunStatusUnspecified =
+      ApiDeleteModelEvaluationRunStatus._(
+          'DELETE_MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED');
+  static const deleteModelEvaluationRunStatusSuccess =
+      ApiDeleteModelEvaluationRunStatus._(
+          'DELETE_MODEL_EVALUATION_RUN_STATUS_SUCCESS');
+  static const deleteModelEvaluationRunStatusFail =
+      ApiDeleteModelEvaluationRunStatus._(
+          'DELETE_MODEL_EVALUATION_RUN_STATUS_FAIL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiDeleteModelEvaluationRunStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiDeleteModelEvaluationRunStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

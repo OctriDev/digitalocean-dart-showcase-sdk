@@ -10,42 +10,58 @@ sealed class MessagesResponseContentBlock extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = MessagesResponseTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesResponseContentBlockText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessagesResponseContentBlockText(value);
+        }
       } catch (_) {}
       try {
         final value = MessagesResponseToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesResponseContentBlockToolUse(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessagesResponseContentBlockToolUse(value);
+        }
       } catch (_) {}
     }
     try {
-      return MessagesResponseContentBlockText(MessagesResponseTextBlock.fromJson(json as Map<String, dynamic>));
+      return MessagesResponseContentBlockText(
+          MessagesResponseTextBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return MessagesResponseContentBlockToolUse(MessagesResponseToolUseBlock.fromJson(json as Map<String, dynamic>));
+      return MessagesResponseContentBlockToolUse(
+          MessagesResponseToolUseBlock.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"text", "tool_use"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text", "tool_use"}.contains(json["type"])) {
       return UnknownMessagesResponseContentBlock(json);
     }
-    throw FormatException("No variant matched for MessagesResponseContentBlock");
+    throw FormatException(
+        "No variant matched for MessagesResponseContentBlock");
   }
 }
 
-final class MessagesResponseContentBlockText extends MessagesResponseContentBlock {
+final class MessagesResponseContentBlockText
+    extends MessagesResponseContentBlock {
   final MessagesResponseTextBlock value;
   const MessagesResponseContentBlockText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessagesResponseContentBlockToolUse extends MessagesResponseContentBlock {
+final class MessagesResponseContentBlockToolUse
+    extends MessagesResponseContentBlock {
   final MessagesResponseToolUseBlock value;
   const MessagesResponseContentBlockToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessagesResponseContentBlock] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownMessagesResponseContentBlock extends MessagesResponseContentBlock {
+final class UnknownMessagesResponseContentBlock
+    extends MessagesResponseContentBlock {
   final Map<String, dynamic> raw;
   const UnknownMessagesResponseContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -8,14 +8,17 @@ part of 'misc.dart';
 class FirewallRuleBase implements SdkJsonModel {
   /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
   final FirewallRuleBaseProtocol protocol;
+
   /// The ports on which traffic will be allowed specified as a string containing a single port, a range (e.g.
   /// "8000-9000"), or "0" when all ports are open for a protocol. For ICMP rules this parameter will always return "0".
   final String ports;
+
   /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
   /// compatibility, this field is optional. When not set, it defaults to `allow`.
   final FirewallRuleBaseAction? action;
 
-  const FirewallRuleBase({required this.protocol, required this.ports, this.action});
+  const FirewallRuleBase(
+      {required this.protocol, required this.ports, this.action});
 
   FirewallRuleBase Function({
     FirewallRuleBaseProtocol protocol,
@@ -27,25 +30,38 @@ class FirewallRuleBase implements SdkJsonModel {
     Object? protocol = sdkOmittedValue,
     Object? ports = sdkOmittedValue,
     Object? action = sdkOmittedValue,
-  }) => FirewallRuleBase(
-    protocol: identical(protocol, sdkOmittedValue) ? this.protocol : protocol as FirewallRuleBaseProtocol,
-    ports: identical(ports, sdkOmittedValue) ? this.ports : ports as String,
-    action: identical(action, sdkOmittedValue) ? this.action : action as FirewallRuleBaseAction?,
-  );
+  }) =>
+      FirewallRuleBase(
+        protocol: identical(protocol, sdkOmittedValue)
+            ? this.protocol
+            : protocol as FirewallRuleBaseProtocol,
+        ports: identical(ports, sdkOmittedValue) ? this.ports : ports as String,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as FirewallRuleBaseAction?,
+      );
 
-  factory FirewallRuleBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallRuleBase(
-    protocol: sdkRequired<FirewallRuleBaseProtocol>(
-      json['protocol'] != null ? FirewallRuleBaseProtocol.fromJson(json['protocol'] as String) : null,
-      'protocol',
-    ),
-    ports: sdkRequired<String>(json['ports'] as String?, 'ports'),
-    action: json['action'] != null ? FirewallRuleBaseAction.fromJson(json['action'] as String) : null,
-  ), json);
+  factory FirewallRuleBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FirewallRuleBase(
+            protocol: sdkRequired<FirewallRuleBaseProtocol>(
+              json['protocol'] != null
+                  ? FirewallRuleBaseProtocol.fromJson(
+                      json['protocol'] as String)
+                  : null,
+              'protocol',
+            ),
+            ports: sdkRequired<String>(json['ports'] as String?, 'ports'),
+            action: json['action'] != null
+                ? FirewallRuleBaseAction.fromJson(json['action'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'protocol': protocol.toJson(),
-    'ports': ports,
-    if (action case final value?) 'action': value.toJson(),
-  };
+        'protocol': protocol.toJson(),
+        'ports': ports,
+        if (action case final value?) 'action': value.toJson(),
+      };
 }

@@ -6,136 +6,141 @@ part of 'inline.dart';
 // Inline operation models
 /// Required enumerated value serialized in the `compare` wire field.
 final class AlertPolicyCompare {
-
   final String value;
 
   const AlertPolicyCompare._(this.value);
 
-  factory AlertPolicyCompare.fromJson(String value) => AlertPolicyCompare._(value);
+  factory AlertPolicyCompare.fromJson(String value) =>
+      AlertPolicyCompare._(value);
 
   static const greaterthan = AlertPolicyCompare._('GreaterThan');
   static const lessthan = AlertPolicyCompare._('LessThan');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertPolicyCompare && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertPolicyCompare && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
 final class AlertPolicyType {
-
   final String value;
 
   const AlertPolicyType._(this.value);
 
   factory AlertPolicyType.fromJson(String value) => AlertPolicyType._(value);
 
-  static const v1InsightsDropletLoad1 = AlertPolicyType._('v1/insights/droplet/load_1');
-  static const v1InsightsDropletLoad5 = AlertPolicyType._('v1/insights/droplet/load_5');
-  static const v1InsightsDropletLoad15 = AlertPolicyType._('v1/insights/droplet/load_15');
-  static const v1InsightsDropletMemoryUtilizationPercent = AlertPolicyType._(
-    'v1/insights/droplet/memory_utilization_percent'
-  );
-  static const v1InsightsDropletDiskUtilizationPercent = AlertPolicyType._(
-    'v1/insights/droplet/disk_utilization_percent'
-  );
-  static const v1InsightsDropletCpu = AlertPolicyType._('v1/insights/droplet/cpu');
-  static const v1InsightsDropletDiskRead = AlertPolicyType._('v1/insights/droplet/disk_read');
-  static const v1InsightsDropletDiskWrite = AlertPolicyType._('v1/insights/droplet/disk_write');
-  static const v1InsightsDropletPublicOutboundBandwidth = AlertPolicyType._(
-    'v1/insights/droplet/public_outbound_bandwidth'
-  );
-  static const v1InsightsDropletPublicInboundBandwidth = AlertPolicyType._(
-    'v1/insights/droplet/public_inbound_bandwidth'
-  );
-  static const v1InsightsDropletPrivateOutboundBandwidth = AlertPolicyType._(
-    'v1/insights/droplet/private_outbound_bandwidth'
-  );
-  static const v1InsightsDropletPrivateInboundBandwidth = AlertPolicyType._(
-    'v1/insights/droplet/private_inbound_bandwidth'
-  );
-  static const v1InsightsLbaasAvgCpuUtilizationPercent = AlertPolicyType._(
-    'v1/insights/lbaas/avg_cpu_utilization_percent'
-  );
-  static const v1InsightsLbaasConnectionUtilizationPercent = AlertPolicyType._(
-    'v1/insights/lbaas/connection_utilization_percent'
-  );
-  static const v1InsightsLbaasDropletHealth = AlertPolicyType._('v1/insights/lbaas/droplet_health');
-  static const v1InsightsLbaasTlsConnectionsPerSecondUtilizationPercent = AlertPolicyType._(
-    'v1/insights/lbaas/tls_connections_per_second_utilization_percent'
-  );
-  static const v1InsightsLbaasIncreaseInHttpErrorRatePercentage5xx = AlertPolicyType._(
-    'v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx'
-  );
-  static const v1InsightsLbaasIncreaseInHttpErrorRatePercentage4xx = AlertPolicyType._(
-    'v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx'
-  );
-  static const v1InsightsLbaasIncreaseInHttpErrorRateCount5xx = AlertPolicyType._(
-    'v1/insights/lbaas/increase_in_http_error_rate_count_5xx'
-  );
-  static const v1InsightsLbaasIncreaseInHttpErrorRateCount4xx = AlertPolicyType._(
-    'v1/insights/lbaas/increase_in_http_error_rate_count_4xx'
-  );
-  static const v1InsightsLbaasHighHttpRequestResponseTime = AlertPolicyType._(
-    'v1/insights/lbaas/high_http_request_response_time'
-  );
-  static const v1InsightsLbaasHighHttpRequestResponseTime50p = AlertPolicyType._(
-    'v1/insights/lbaas/high_http_request_response_time_50p'
-  );
-  static const v1InsightsLbaasHighHttpRequestResponseTime95p = AlertPolicyType._(
-    'v1/insights/lbaas/high_http_request_response_time_95p'
-  );
-  static const v1InsightsLbaasHighHttpRequestResponseTime99p = AlertPolicyType._(
-    'v1/insights/lbaas/high_http_request_response_time_99p'
-  );
-  static const v1DbaasAlertsLoad15Alerts = AlertPolicyType._('v1/dbaas/alerts/load_15_alerts');
-  static const v1DbaasAlertsMemoryUtilizationAlerts = AlertPolicyType._('v1/dbaas/alerts/memory_utilization_alerts');
-  static const v1DbaasAlertsDiskUtilizationAlerts = AlertPolicyType._('v1/dbaas/alerts/disk_utilization_alerts');
-  static const v1DbaasAlertsCpuAlerts = AlertPolicyType._('v1/dbaas/alerts/cpu_alerts');
-  static const v1DropletAutoscaleAlertsCurrentInstances = AlertPolicyType._(
-    'v1/droplet/autoscale_alerts/current_instances'
-  );
-  static const v1DropletAutoscaleAlertsTargetInstances = AlertPolicyType._(
-    'v1/droplet/autoscale_alerts/target_instances'
-  );
-  static const v1DropletAutoscaleAlertsCurrentCpuUtilization = AlertPolicyType._(
-    'v1/droplet/autoscale_alerts/current_cpu_utilization'
-  );
-  static const v1DropletAutoscaleAlertsTargetCpuUtilization = AlertPolicyType._(
-    'v1/droplet/autoscale_alerts/target_cpu_utilization'
-  );
-  static const v1DropletAutoscaleAlertsCurrentMemoryUtilization = AlertPolicyType._(
-    'v1/droplet/autoscale_alerts/current_memory_utilization'
-  );
-  static const v1DropletAutoscaleAlertsTargetMemoryUtilization = AlertPolicyType._(
-    'v1/droplet/autoscale_alerts/target_memory_utilization'
-  );
-  static const v1DropletAutoscaleAlertsScaleUp = AlertPolicyType._('v1/droplet/autoscale_alerts/scale_up');
-  static const v1DropletAutoscaleAlertsScaleDown = AlertPolicyType._('v1/droplet/autoscale_alerts/scale_down');
+  static const v1InsightsDropletLoad1 =
+      AlertPolicyType._('v1/insights/droplet/load_1');
+  static const v1InsightsDropletLoad5 =
+      AlertPolicyType._('v1/insights/droplet/load_5');
+  static const v1InsightsDropletLoad15 =
+      AlertPolicyType._('v1/insights/droplet/load_15');
+  static const v1InsightsDropletMemoryUtilizationPercent =
+      AlertPolicyType._('v1/insights/droplet/memory_utilization_percent');
+  static const v1InsightsDropletDiskUtilizationPercent =
+      AlertPolicyType._('v1/insights/droplet/disk_utilization_percent');
+  static const v1InsightsDropletCpu =
+      AlertPolicyType._('v1/insights/droplet/cpu');
+  static const v1InsightsDropletDiskRead =
+      AlertPolicyType._('v1/insights/droplet/disk_read');
+  static const v1InsightsDropletDiskWrite =
+      AlertPolicyType._('v1/insights/droplet/disk_write');
+  static const v1InsightsDropletPublicOutboundBandwidth =
+      AlertPolicyType._('v1/insights/droplet/public_outbound_bandwidth');
+  static const v1InsightsDropletPublicInboundBandwidth =
+      AlertPolicyType._('v1/insights/droplet/public_inbound_bandwidth');
+  static const v1InsightsDropletPrivateOutboundBandwidth =
+      AlertPolicyType._('v1/insights/droplet/private_outbound_bandwidth');
+  static const v1InsightsDropletPrivateInboundBandwidth =
+      AlertPolicyType._('v1/insights/droplet/private_inbound_bandwidth');
+  static const v1InsightsLbaasAvgCpuUtilizationPercent =
+      AlertPolicyType._('v1/insights/lbaas/avg_cpu_utilization_percent');
+  static const v1InsightsLbaasConnectionUtilizationPercent =
+      AlertPolicyType._('v1/insights/lbaas/connection_utilization_percent');
+  static const v1InsightsLbaasDropletHealth =
+      AlertPolicyType._('v1/insights/lbaas/droplet_health');
+  static const v1InsightsLbaasTlsConnectionsPerSecondUtilizationPercent =
+      AlertPolicyType._(
+          'v1/insights/lbaas/tls_connections_per_second_utilization_percent');
+  static const v1InsightsLbaasIncreaseInHttpErrorRatePercentage5xx =
+      AlertPolicyType._(
+          'v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx');
+  static const v1InsightsLbaasIncreaseInHttpErrorRatePercentage4xx =
+      AlertPolicyType._(
+          'v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx');
+  static const v1InsightsLbaasIncreaseInHttpErrorRateCount5xx =
+      AlertPolicyType._(
+          'v1/insights/lbaas/increase_in_http_error_rate_count_5xx');
+  static const v1InsightsLbaasIncreaseInHttpErrorRateCount4xx =
+      AlertPolicyType._(
+          'v1/insights/lbaas/increase_in_http_error_rate_count_4xx');
+  static const v1InsightsLbaasHighHttpRequestResponseTime =
+      AlertPolicyType._('v1/insights/lbaas/high_http_request_response_time');
+  static const v1InsightsLbaasHighHttpRequestResponseTime50p =
+      AlertPolicyType._(
+          'v1/insights/lbaas/high_http_request_response_time_50p');
+  static const v1InsightsLbaasHighHttpRequestResponseTime95p =
+      AlertPolicyType._(
+          'v1/insights/lbaas/high_http_request_response_time_95p');
+  static const v1InsightsLbaasHighHttpRequestResponseTime99p =
+      AlertPolicyType._(
+          'v1/insights/lbaas/high_http_request_response_time_99p');
+  static const v1DbaasAlertsLoad15Alerts =
+      AlertPolicyType._('v1/dbaas/alerts/load_15_alerts');
+  static const v1DbaasAlertsMemoryUtilizationAlerts =
+      AlertPolicyType._('v1/dbaas/alerts/memory_utilization_alerts');
+  static const v1DbaasAlertsDiskUtilizationAlerts =
+      AlertPolicyType._('v1/dbaas/alerts/disk_utilization_alerts');
+  static const v1DbaasAlertsCpuAlerts =
+      AlertPolicyType._('v1/dbaas/alerts/cpu_alerts');
+  static const v1DropletAutoscaleAlertsCurrentInstances =
+      AlertPolicyType._('v1/droplet/autoscale_alerts/current_instances');
+  static const v1DropletAutoscaleAlertsTargetInstances =
+      AlertPolicyType._('v1/droplet/autoscale_alerts/target_instances');
+  static const v1DropletAutoscaleAlertsCurrentCpuUtilization =
+      AlertPolicyType._('v1/droplet/autoscale_alerts/current_cpu_utilization');
+  static const v1DropletAutoscaleAlertsTargetCpuUtilization =
+      AlertPolicyType._('v1/droplet/autoscale_alerts/target_cpu_utilization');
+  static const v1DropletAutoscaleAlertsCurrentMemoryUtilization =
+      AlertPolicyType._(
+          'v1/droplet/autoscale_alerts/current_memory_utilization');
+  static const v1DropletAutoscaleAlertsTargetMemoryUtilization =
+      AlertPolicyType._(
+          'v1/droplet/autoscale_alerts/target_memory_utilization');
+  static const v1DropletAutoscaleAlertsScaleUp =
+      AlertPolicyType._('v1/droplet/autoscale_alerts/scale_up');
+  static const v1DropletAutoscaleAlertsScaleDown =
+      AlertPolicyType._('v1/droplet/autoscale_alerts/scale_down');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertPolicyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertPolicyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `window` wire field.
 final class AlertPolicyWindow {
-
   final String value;
 
   const AlertPolicyWindow._(this.value);
 
-  factory AlertPolicyWindow.fromJson(String value) => AlertPolicyWindow._(value);
+  factory AlertPolicyWindow.fromJson(String value) =>
+      AlertPolicyWindow._(value);
 
   static const v5m = AlertPolicyWindow._('5m');
   static const v10m = AlertPolicyWindow._('10m');
@@ -144,148 +149,161 @@ final class AlertPolicyWindow {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertPolicyWindow && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertPolicyWindow && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `compare` wire field.
 final class AlertPolicyRequestCompare {
-
   final String value;
 
   const AlertPolicyRequestCompare._(this.value);
 
-  factory AlertPolicyRequestCompare.fromJson(String value) => AlertPolicyRequestCompare._(value);
+  factory AlertPolicyRequestCompare.fromJson(String value) =>
+      AlertPolicyRequestCompare._(value);
 
   static const greaterthan = AlertPolicyRequestCompare._('GreaterThan');
   static const lessthan = AlertPolicyRequestCompare._('LessThan');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertPolicyRequestCompare && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertPolicyRequestCompare && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
 final class AlertPolicyRequestType {
-
   final String value;
 
   const AlertPolicyRequestType._(this.value);
 
-  factory AlertPolicyRequestType.fromJson(String value) => AlertPolicyRequestType._(value);
+  factory AlertPolicyRequestType.fromJson(String value) =>
+      AlertPolicyRequestType._(value);
 
-  static const v1InsightsDropletLoad1 = AlertPolicyRequestType._('v1/insights/droplet/load_1');
-  static const v1InsightsDropletLoad5 = AlertPolicyRequestType._('v1/insights/droplet/load_5');
-  static const v1InsightsDropletLoad15 = AlertPolicyRequestType._('v1/insights/droplet/load_15');
-  static const v1InsightsDropletMemoryUtilizationPercent = AlertPolicyRequestType._(
-    'v1/insights/droplet/memory_utilization_percent'
-  );
-  static const v1InsightsDropletDiskUtilizationPercent = AlertPolicyRequestType._(
-    'v1/insights/droplet/disk_utilization_percent'
-  );
-  static const v1InsightsDropletCpu = AlertPolicyRequestType._('v1/insights/droplet/cpu');
-  static const v1InsightsDropletDiskRead = AlertPolicyRequestType._('v1/insights/droplet/disk_read');
-  static const v1InsightsDropletDiskWrite = AlertPolicyRequestType._('v1/insights/droplet/disk_write');
-  static const v1InsightsDropletPublicOutboundBandwidth = AlertPolicyRequestType._(
-    'v1/insights/droplet/public_outbound_bandwidth'
-  );
-  static const v1InsightsDropletPublicInboundBandwidth = AlertPolicyRequestType._(
-    'v1/insights/droplet/public_inbound_bandwidth'
-  );
-  static const v1InsightsDropletPrivateOutboundBandwidth = AlertPolicyRequestType._(
-    'v1/insights/droplet/private_outbound_bandwidth'
-  );
-  static const v1InsightsDropletPrivateInboundBandwidth = AlertPolicyRequestType._(
-    'v1/insights/droplet/private_inbound_bandwidth'
-  );
-  static const v1InsightsLbaasAvgCpuUtilizationPercent = AlertPolicyRequestType._(
-    'v1/insights/lbaas/avg_cpu_utilization_percent'
-  );
-  static const v1InsightsLbaasConnectionUtilizationPercent = AlertPolicyRequestType._(
-    'v1/insights/lbaas/connection_utilization_percent'
-  );
-  static const v1InsightsLbaasDropletHealth = AlertPolicyRequestType._('v1/insights/lbaas/droplet_health');
-  static const v1InsightsLbaasTlsConnectionsPerSecondUtilizationPercent = AlertPolicyRequestType._(
-    'v1/insights/lbaas/tls_connections_per_second_utilization_percent'
-  );
-  static const v1InsightsLbaasIncreaseInHttpErrorRatePercentage5xx = AlertPolicyRequestType._(
-    'v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx'
-  );
-  static const v1InsightsLbaasIncreaseInHttpErrorRatePercentage4xx = AlertPolicyRequestType._(
-    'v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx'
-  );
-  static const v1InsightsLbaasIncreaseInHttpErrorRateCount5xx = AlertPolicyRequestType._(
-    'v1/insights/lbaas/increase_in_http_error_rate_count_5xx'
-  );
-  static const v1InsightsLbaasIncreaseInHttpErrorRateCount4xx = AlertPolicyRequestType._(
-    'v1/insights/lbaas/increase_in_http_error_rate_count_4xx'
-  );
-  static const v1InsightsLbaasHighHttpRequestResponseTime = AlertPolicyRequestType._(
-    'v1/insights/lbaas/high_http_request_response_time'
-  );
-  static const v1InsightsLbaasHighHttpRequestResponseTime50p = AlertPolicyRequestType._(
-    'v1/insights/lbaas/high_http_request_response_time_50p'
-  );
-  static const v1InsightsLbaasHighHttpRequestResponseTime95p = AlertPolicyRequestType._(
-    'v1/insights/lbaas/high_http_request_response_time_95p'
-  );
-  static const v1InsightsLbaasHighHttpRequestResponseTime99p = AlertPolicyRequestType._(
-    'v1/insights/lbaas/high_http_request_response_time_99p'
-  );
-  static const v1DbaasAlertsLoad15Alerts = AlertPolicyRequestType._('v1/dbaas/alerts/load_15_alerts');
-  static const v1DbaasAlertsMemoryUtilizationAlerts = AlertPolicyRequestType._(
-    'v1/dbaas/alerts/memory_utilization_alerts'
-  );
-  static const v1DbaasAlertsDiskUtilizationAlerts = AlertPolicyRequestType._('v1/dbaas/alerts/disk_utilization_alerts');
-  static const v1DbaasAlertsCpuAlerts = AlertPolicyRequestType._('v1/dbaas/alerts/cpu_alerts');
-  static const v1DropletAutoscaleAlertsCurrentInstances = AlertPolicyRequestType._(
-    'v1/droplet/autoscale_alerts/current_instances'
-  );
-  static const v1DropletAutoscaleAlertsTargetInstances = AlertPolicyRequestType._(
-    'v1/droplet/autoscale_alerts/target_instances'
-  );
-  static const v1DropletAutoscaleAlertsCurrentCpuUtilization = AlertPolicyRequestType._(
-    'v1/droplet/autoscale_alerts/current_cpu_utilization'
-  );
-  static const v1DropletAutoscaleAlertsTargetCpuUtilization = AlertPolicyRequestType._(
-    'v1/droplet/autoscale_alerts/target_cpu_utilization'
-  );
-  static const v1DropletAutoscaleAlertsCurrentMemoryUtilization = AlertPolicyRequestType._(
-    'v1/droplet/autoscale_alerts/current_memory_utilization'
-  );
-  static const v1DropletAutoscaleAlertsTargetMemoryUtilization = AlertPolicyRequestType._(
-    'v1/droplet/autoscale_alerts/target_memory_utilization'
-  );
-  static const v1DropletAutoscaleAlertsScaleUp = AlertPolicyRequestType._('v1/droplet/autoscale_alerts/scale_up');
-  static const v1DropletAutoscaleAlertsScaleDown = AlertPolicyRequestType._('v1/droplet/autoscale_alerts/scale_down');
+  static const v1InsightsDropletLoad1 =
+      AlertPolicyRequestType._('v1/insights/droplet/load_1');
+  static const v1InsightsDropletLoad5 =
+      AlertPolicyRequestType._('v1/insights/droplet/load_5');
+  static const v1InsightsDropletLoad15 =
+      AlertPolicyRequestType._('v1/insights/droplet/load_15');
+  static const v1InsightsDropletMemoryUtilizationPercent =
+      AlertPolicyRequestType._(
+          'v1/insights/droplet/memory_utilization_percent');
+  static const v1InsightsDropletDiskUtilizationPercent =
+      AlertPolicyRequestType._('v1/insights/droplet/disk_utilization_percent');
+  static const v1InsightsDropletCpu =
+      AlertPolicyRequestType._('v1/insights/droplet/cpu');
+  static const v1InsightsDropletDiskRead =
+      AlertPolicyRequestType._('v1/insights/droplet/disk_read');
+  static const v1InsightsDropletDiskWrite =
+      AlertPolicyRequestType._('v1/insights/droplet/disk_write');
+  static const v1InsightsDropletPublicOutboundBandwidth =
+      AlertPolicyRequestType._('v1/insights/droplet/public_outbound_bandwidth');
+  static const v1InsightsDropletPublicInboundBandwidth =
+      AlertPolicyRequestType._('v1/insights/droplet/public_inbound_bandwidth');
+  static const v1InsightsDropletPrivateOutboundBandwidth =
+      AlertPolicyRequestType._(
+          'v1/insights/droplet/private_outbound_bandwidth');
+  static const v1InsightsDropletPrivateInboundBandwidth =
+      AlertPolicyRequestType._('v1/insights/droplet/private_inbound_bandwidth');
+  static const v1InsightsLbaasAvgCpuUtilizationPercent =
+      AlertPolicyRequestType._('v1/insights/lbaas/avg_cpu_utilization_percent');
+  static const v1InsightsLbaasConnectionUtilizationPercent =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/connection_utilization_percent');
+  static const v1InsightsLbaasDropletHealth =
+      AlertPolicyRequestType._('v1/insights/lbaas/droplet_health');
+  static const v1InsightsLbaasTlsConnectionsPerSecondUtilizationPercent =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/tls_connections_per_second_utilization_percent');
+  static const v1InsightsLbaasIncreaseInHttpErrorRatePercentage5xx =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/increase_in_http_error_rate_percentage_5xx');
+  static const v1InsightsLbaasIncreaseInHttpErrorRatePercentage4xx =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/increase_in_http_error_rate_percentage_4xx');
+  static const v1InsightsLbaasIncreaseInHttpErrorRateCount5xx =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/increase_in_http_error_rate_count_5xx');
+  static const v1InsightsLbaasIncreaseInHttpErrorRateCount4xx =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/increase_in_http_error_rate_count_4xx');
+  static const v1InsightsLbaasHighHttpRequestResponseTime =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/high_http_request_response_time');
+  static const v1InsightsLbaasHighHttpRequestResponseTime50p =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/high_http_request_response_time_50p');
+  static const v1InsightsLbaasHighHttpRequestResponseTime95p =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/high_http_request_response_time_95p');
+  static const v1InsightsLbaasHighHttpRequestResponseTime99p =
+      AlertPolicyRequestType._(
+          'v1/insights/lbaas/high_http_request_response_time_99p');
+  static const v1DbaasAlertsLoad15Alerts =
+      AlertPolicyRequestType._('v1/dbaas/alerts/load_15_alerts');
+  static const v1DbaasAlertsMemoryUtilizationAlerts =
+      AlertPolicyRequestType._('v1/dbaas/alerts/memory_utilization_alerts');
+  static const v1DbaasAlertsDiskUtilizationAlerts =
+      AlertPolicyRequestType._('v1/dbaas/alerts/disk_utilization_alerts');
+  static const v1DbaasAlertsCpuAlerts =
+      AlertPolicyRequestType._('v1/dbaas/alerts/cpu_alerts');
+  static const v1DropletAutoscaleAlertsCurrentInstances =
+      AlertPolicyRequestType._('v1/droplet/autoscale_alerts/current_instances');
+  static const v1DropletAutoscaleAlertsTargetInstances =
+      AlertPolicyRequestType._('v1/droplet/autoscale_alerts/target_instances');
+  static const v1DropletAutoscaleAlertsCurrentCpuUtilization =
+      AlertPolicyRequestType._(
+          'v1/droplet/autoscale_alerts/current_cpu_utilization');
+  static const v1DropletAutoscaleAlertsTargetCpuUtilization =
+      AlertPolicyRequestType._(
+          'v1/droplet/autoscale_alerts/target_cpu_utilization');
+  static const v1DropletAutoscaleAlertsCurrentMemoryUtilization =
+      AlertPolicyRequestType._(
+          'v1/droplet/autoscale_alerts/current_memory_utilization');
+  static const v1DropletAutoscaleAlertsTargetMemoryUtilization =
+      AlertPolicyRequestType._(
+          'v1/droplet/autoscale_alerts/target_memory_utilization');
+  static const v1DropletAutoscaleAlertsScaleUp =
+      AlertPolicyRequestType._('v1/droplet/autoscale_alerts/scale_up');
+  static const v1DropletAutoscaleAlertsScaleDown =
+      AlertPolicyRequestType._('v1/droplet/autoscale_alerts/scale_down');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertPolicyRequestType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertPolicyRequestType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `window` wire field.
 final class AlertPolicyRequestWindow {
-
   final String value;
 
   const AlertPolicyRequestWindow._(this.value);
 
-  factory AlertPolicyRequestWindow.fromJson(String value) => AlertPolicyRequestWindow._(value);
+  factory AlertPolicyRequestWindow.fromJson(String value) =>
+      AlertPolicyRequestWindow._(value);
 
   static const v5m = AlertPolicyRequestWindow._('5m');
   static const v10m = AlertPolicyRequestWindow._('10m');
@@ -294,60 +312,72 @@ final class AlertPolicyRequestWindow {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertPolicyRequestWindow && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertPolicyRequestWindow && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Current alert rule status. Allowed values:
 /// - `ALERT_RULE_STATUS_ACTIVE` = active
 /// - `ALERT_RULE_STATUS_PAUSED` = paused
 final class AlertRuleStatus {
-
   final String value;
 
   const AlertRuleStatus._(this.value);
 
   factory AlertRuleStatus.fromJson(String value) => AlertRuleStatus._(value);
 
-  static const alertRuleStatusActive = AlertRuleStatus._('ALERT_RULE_STATUS_ACTIVE');
-  static const alertRuleStatusPaused = AlertRuleStatus._('ALERT_RULE_STATUS_PAUSED');
+  static const alertRuleStatusActive =
+      AlertRuleStatus._('ALERT_RULE_STATUS_ACTIVE');
+  static const alertRuleStatusPaused =
+      AlertRuleStatus._('ALERT_RULE_STATUS_PAUSED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertRuleStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertRuleStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Desired alert rule status. Allowed values:
 /// - `ALERT_RULE_STATUS_ACTIVE` = active
 /// - `ALERT_RULE_STATUS_PAUSED` = paused
 final class AlertRuleRequestStatus {
-
   final String value;
 
   const AlertRuleRequestStatus._(this.value);
 
-  factory AlertRuleRequestStatus.fromJson(String value) => AlertRuleRequestStatus._(value);
+  factory AlertRuleRequestStatus.fromJson(String value) =>
+      AlertRuleRequestStatus._(value);
 
-  static const alertRuleStatusActive = AlertRuleRequestStatus._('ALERT_RULE_STATUS_ACTIVE');
-  static const alertRuleStatusPaused = AlertRuleRequestStatus._('ALERT_RULE_STATUS_PAUSED');
+  static const alertRuleStatusActive =
+      AlertRuleRequestStatus._('ALERT_RULE_STATUS_ACTIVE');
+  static const alertRuleStatusPaused =
+      AlertRuleRequestStatus._('ALERT_RULE_STATUS_PAUSED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertRuleRequestStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertRuleRequestStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Minimum wait before re-notifying a still-firing alert. Defaults to
@@ -357,24 +387,31 @@ final class AlertRuleRequestStatus {
 /// - `RE_ALERT_DURATION_4H` = `4h`
 /// - `RE_ALERT_DURATION_NEVER` = never
 final class AlertRuleSpecReAlertDuration {
-
   final String value;
 
   const AlertRuleSpecReAlertDuration._(this.value);
 
-  factory AlertRuleSpecReAlertDuration.fromJson(String value) => AlertRuleSpecReAlertDuration._(value);
+  factory AlertRuleSpecReAlertDuration.fromJson(String value) =>
+      AlertRuleSpecReAlertDuration._(value);
 
-  static const reAlertDuration30m = AlertRuleSpecReAlertDuration._('RE_ALERT_DURATION_30M');
-  static const reAlertDuration1h = AlertRuleSpecReAlertDuration._('RE_ALERT_DURATION_1H');
-  static const reAlertDuration4h = AlertRuleSpecReAlertDuration._('RE_ALERT_DURATION_4H');
-  static const reAlertDurationNever = AlertRuleSpecReAlertDuration._('RE_ALERT_DURATION_NEVER');
+  static const reAlertDuration30m =
+      AlertRuleSpecReAlertDuration._('RE_ALERT_DURATION_30M');
+  static const reAlertDuration1h =
+      AlertRuleSpecReAlertDuration._('RE_ALERT_DURATION_1H');
+  static const reAlertDuration4h =
+      AlertRuleSpecReAlertDuration._('RE_ALERT_DURATION_4H');
+  static const reAlertDurationNever =
+      AlertRuleSpecReAlertDuration._('RE_ALERT_DURATION_NEVER');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertRuleSpecReAlertDuration && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertRuleSpecReAlertDuration && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

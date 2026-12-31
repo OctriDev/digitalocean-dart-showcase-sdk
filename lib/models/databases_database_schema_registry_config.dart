@@ -11,31 +11,38 @@ class DatabaseSchemaRegistryConfig implements SdkJsonModel {
 
   const DatabaseSchemaRegistryConfig({required this.compatibilityLevel});
 
-  DatabaseSchemaRegistryConfig Function({
-    DatabaseSchemaRegistryConfigCompatibilityLevel compatibilityLevel
-  }) get copyWith => _copyWith;
+  DatabaseSchemaRegistryConfig Function(
+          {DatabaseSchemaRegistryConfigCompatibilityLevel compatibilityLevel})
+      get copyWith => _copyWith;
 
-  DatabaseSchemaRegistryConfig _copyWith({
-    Object? compatibilityLevel = sdkOmittedValue
-  }) => DatabaseSchemaRegistryConfig(
-    compatibilityLevel: identical(
-      compatibilityLevel,
-      sdkOmittedValue,
-    ) ? this.compatibilityLevel : compatibilityLevel as DatabaseSchemaRegistryConfigCompatibilityLevel,
-  );
+  DatabaseSchemaRegistryConfig _copyWith(
+          {Object? compatibilityLevel = sdkOmittedValue}) =>
+      DatabaseSchemaRegistryConfig(
+        compatibilityLevel: identical(
+          compatibilityLevel,
+          sdkOmittedValue,
+        )
+            ? this.compatibilityLevel
+            : compatibilityLevel
+                as DatabaseSchemaRegistryConfigCompatibilityLevel,
+      );
 
   factory DatabaseSchemaRegistryConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseSchemaRegistryConfig(
-    compatibilityLevel: sdkRequired<DatabaseSchemaRegistryConfigCompatibilityLevel>(
-      json['compatibility_level'] != null
-        ? DatabaseSchemaRegistryConfigCompatibilityLevel.fromJson(json['compatibility_level'] as String)
-        : null,
-      'compatibility_level',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          DatabaseSchemaRegistryConfig(
+            compatibilityLevel:
+                sdkRequired<DatabaseSchemaRegistryConfigCompatibilityLevel>(
+              json['compatibility_level'] != null
+                  ? DatabaseSchemaRegistryConfigCompatibilityLevel.fromJson(
+                      json['compatibility_level'] as String)
+                  : null,
+              'compatibility_level',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'compatibility_level': compatibilityLevel.toJson(),
-  };
+        'compatibility_level': compatibilityLevel.toJson(),
+      };
 }

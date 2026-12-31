@@ -11,19 +11,27 @@ class ApiGetCustomModelOutputPublic implements SdkJsonModel {
 
   const ApiGetCustomModelOutputPublic({this.model});
 
-  ApiGetCustomModelOutputPublic Function({ApiCustomModel? model}) get copyWith => _copyWith;
+  ApiGetCustomModelOutputPublic Function({ApiCustomModel? model})
+      get copyWith => _copyWith;
 
-  ApiGetCustomModelOutputPublic _copyWith({Object? model = sdkOmittedValue}) => ApiGetCustomModelOutputPublic(
-    model: identical(model, sdkOmittedValue) ? this.model : model as ApiCustomModel?,
-  );
+  ApiGetCustomModelOutputPublic _copyWith({Object? model = sdkOmittedValue}) =>
+      ApiGetCustomModelOutputPublic(
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as ApiCustomModel?,
+      );
 
   factory ApiGetCustomModelOutputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetCustomModelOutputPublic(
-    model: json['model'] != null ? ApiCustomModel.fromJson(json['model'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiGetCustomModelOutputPublic(
+            model: json['model'] != null
+                ? ApiCustomModel.fromJson(json['model'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (model case final value?) 'model': value.toJson(),
-  };
+        if (model case final value?) 'model': value.toJson(),
+      };
 }

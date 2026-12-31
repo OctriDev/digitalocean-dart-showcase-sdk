@@ -13,25 +13,36 @@ class ActiveVpcPeering implements SdkJsonModel {
 
   ActiveVpcPeering Function({VpcPeering? vpcPeering}) get copyWith => _copyWith;
 
-  ActiveVpcPeering _copyWith({Object? vpcPeering = sdkOmittedValue}) => ActiveVpcPeering(
-    vpcPeering: identical(vpcPeering, sdkOmittedValue) ? this.vpcPeering : vpcPeering as VpcPeering?,
-  );
+  ActiveVpcPeering _copyWith({Object? vpcPeering = sdkOmittedValue}) =>
+      ActiveVpcPeering(
+        vpcPeering: identical(vpcPeering, sdkOmittedValue)
+            ? this.vpcPeering
+            : vpcPeering as VpcPeering?,
+      );
 
-  factory ActiveVpcPeering.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ActiveVpcPeering(
-    vpcPeering: json['vpc_peering'] != null ? VpcPeering.fromJson(json['vpc_peering'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ActiveVpcPeering.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ActiveVpcPeering(
+            vpcPeering: json['vpc_peering'] != null
+                ? VpcPeering.fromJson(
+                    json['vpc_peering'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcPeering case final value?) 'vpc_peering': value.toJson(),
-  };
+        if (vpcPeering case final value?) 'vpc_peering': value.toJson(),
+      };
 }
 
 /// Typed representation of the `AllVpcPeerings` API schema.
 class AllVpcPeerings implements SdkJsonModel {
   final List<VpcPeering>? vpcPeerings;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
@@ -47,27 +58,43 @@ class AllVpcPeerings implements SdkJsonModel {
     Object? vpcPeerings = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllVpcPeerings(
-    vpcPeerings: identical(vpcPeerings, sdkOmittedValue) ? this.vpcPeerings : vpcPeerings as List<VpcPeering>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllVpcPeerings(
+        vpcPeerings: identical(vpcPeerings, sdkOmittedValue)
+            ? this.vpcPeerings
+            : vpcPeerings as List<VpcPeering>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllVpcPeerings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllVpcPeerings(
-    vpcPeerings: (json['vpc_peerings'] as List?)?.map((e) => VpcPeering.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllVpcPeerings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllVpcPeerings(
+        vpcPeerings: (json['vpc_peerings'] as List?)
+            ?.map((e) => VpcPeering.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcPeerings case final value?) 'vpc_peerings': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (vpcPeerings case final value?)
+          'vpc_peerings': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `DeletingVpcPeering` API schema.
@@ -77,20 +104,30 @@ class DeletingVpcPeering implements SdkJsonModel {
 
   const DeletingVpcPeering({this.vpcPeering});
 
-  DeletingVpcPeering Function({VpcPeering? vpcPeering}) get copyWith => _copyWith;
+  DeletingVpcPeering Function({VpcPeering? vpcPeering}) get copyWith =>
+      _copyWith;
 
-  DeletingVpcPeering _copyWith({Object? vpcPeering = sdkOmittedValue}) => DeletingVpcPeering(
-    vpcPeering: identical(vpcPeering, sdkOmittedValue) ? this.vpcPeering : vpcPeering as VpcPeering?,
-  );
+  DeletingVpcPeering _copyWith({Object? vpcPeering = sdkOmittedValue}) =>
+      DeletingVpcPeering(
+        vpcPeering: identical(vpcPeering, sdkOmittedValue)
+            ? this.vpcPeering
+            : vpcPeering as VpcPeering?,
+      );
 
-  factory DeletingVpcPeering.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletingVpcPeering(
-    vpcPeering: json['vpc_peering'] != null ? VpcPeering.fromJson(json['vpc_peering'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DeletingVpcPeering.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeletingVpcPeering(
+            vpcPeering: json['vpc_peering'] != null
+                ? VpcPeering.fromJson(
+                    json['vpc_peering'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcPeering case final value?) 'vpc_peering': value.toJson(),
-  };
+        if (vpcPeering case final value?) 'vpc_peering': value.toJson(),
+      };
 }
 
 /// Typed representation of the `ProvisioningVpcPeering` API schema.
@@ -100,18 +137,28 @@ class ProvisioningVpcPeering implements SdkJsonModel {
 
   const ProvisioningVpcPeering({this.vpcPeering});
 
-  ProvisioningVpcPeering Function({VpcPeering? vpcPeering}) get copyWith => _copyWith;
+  ProvisioningVpcPeering Function({VpcPeering? vpcPeering}) get copyWith =>
+      _copyWith;
 
-  ProvisioningVpcPeering _copyWith({Object? vpcPeering = sdkOmittedValue}) => ProvisioningVpcPeering(
-    vpcPeering: identical(vpcPeering, sdkOmittedValue) ? this.vpcPeering : vpcPeering as VpcPeering?,
-  );
+  ProvisioningVpcPeering _copyWith({Object? vpcPeering = sdkOmittedValue}) =>
+      ProvisioningVpcPeering(
+        vpcPeering: identical(vpcPeering, sdkOmittedValue)
+            ? this.vpcPeering
+            : vpcPeering as VpcPeering?,
+      );
 
-  factory ProvisioningVpcPeering.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProvisioningVpcPeering(
-    vpcPeering: json['vpc_peering'] != null ? VpcPeering.fromJson(json['vpc_peering'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ProvisioningVpcPeering.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProvisioningVpcPeering(
+            vpcPeering: json['vpc_peering'] != null
+                ? VpcPeering.fromJson(
+                    json['vpc_peering'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcPeering case final value?) 'vpc_peering': value.toJson(),
-  };
+        if (vpcPeering case final value?) 'vpc_peering': value.toJson(),
+      };
 }

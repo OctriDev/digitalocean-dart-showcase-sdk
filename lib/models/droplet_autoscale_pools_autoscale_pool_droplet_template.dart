@@ -8,33 +8,44 @@ part of 'droplet_autoscale_pools.dart';
 class AutoscalePoolDropletTemplate implements SdkJsonModel {
   /// The name(s) to be applied to all Droplets in the autoscale pool.
   final String? name;
+
   /// The datacenter in which all of the Droplets will be created.
   final AutoscalePoolDropletTemplateRegion region;
+
   /// The Droplet size to be used for all Droplets in the autoscale pool.
   final String size;
+
   /// The Droplet image to be used for all Droplets in the autoscale pool. You may specify the slug or the image ID.
   final String image;
+
   /// The SSH keys to be installed on the Droplets in the autoscale pool. You can either specify the key ID or the
   /// fingerprint.
   /// Requires `ssh_key:read` scope.
   final List<String> sshKeys;
+
   /// The tags to apply to each of the Droplets in the autoscale pool.
   /// Requires `tag:read` scope.
   final List<String>? tags;
+
   /// The VPC where the Droplets in the autoscale pool will be created. The VPC must be in the region where you want to
   /// create the Droplets.
   /// Requires `vpc:read` scope.
   final String? vpcUuid;
+
   /// Installs the Droplet agent. This must be set to true to monitor Droplets for resource utilization scaling.
   final bool? withDropletAgent;
+
   /// The project that the Droplets in the autoscale pool will belong to.
   /// Requires `project:read` scope.
   final String? projectId;
+
   /// Assigns a unique IPv6 address to each of the Droplets in the autoscale pool.
   final bool? ipv6;
+
   /// A string containing user data that cloud-init consumes to configure a Droplet on first boot. User data is often a
   /// cloud-config file or Bash script. It must be plain text and may not exceed 64 KiB in size.
   final String? userData;
+
   /// An optional boolean indicating whether the Droplets should be created with public networking or not. By default,
   /// all Droplets are created with public networking available. If explicitly set to `false`, only private networking
   /// will be enabled, and public networking will be disabled; currently this means that it will not have any public
@@ -85,53 +96,77 @@ class AutoscalePoolDropletTemplate implements SdkJsonModel {
     Object? ipv6 = sdkOmittedValue,
     Object? userData = sdkOmittedValue,
     Object? publicNetworking = sdkOmittedValue,
-  }) => AutoscalePoolDropletTemplate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as AutoscalePoolDropletTemplateRegion,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String,
-    image: identical(image, sdkOmittedValue) ? this.image : image as String,
-    sshKeys: identical(sshKeys, sdkOmittedValue) ? this.sshKeys : sshKeys as List<String>,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    withDropletAgent: identical(withDropletAgent, sdkOmittedValue) ? this.withDropletAgent : withDropletAgent as bool?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    ipv6: identical(ipv6, sdkOmittedValue) ? this.ipv6 : ipv6 as bool?,
-    userData: identical(userData, sdkOmittedValue) ? this.userData : userData as String?,
-    publicNetworking: identical(publicNetworking, sdkOmittedValue) ? this.publicNetworking : publicNetworking as bool?,
-  );
+  }) =>
+      AutoscalePoolDropletTemplate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as AutoscalePoolDropletTemplateRegion,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String,
+        image: identical(image, sdkOmittedValue) ? this.image : image as String,
+        sshKeys: identical(sshKeys, sdkOmittedValue)
+            ? this.sshKeys
+            : sshKeys as List<String>,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        withDropletAgent: identical(withDropletAgent, sdkOmittedValue)
+            ? this.withDropletAgent
+            : withDropletAgent as bool?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        ipv6: identical(ipv6, sdkOmittedValue) ? this.ipv6 : ipv6 as bool?,
+        userData: identical(userData, sdkOmittedValue)
+            ? this.userData
+            : userData as String?,
+        publicNetworking: identical(publicNetworking, sdkOmittedValue)
+            ? this.publicNetworking
+            : publicNetworking as bool?,
+      );
 
   factory AutoscalePoolDropletTemplate.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AutoscalePoolDropletTemplate(
-    name: json['name'] as String?,
-    region: sdkRequired<AutoscalePoolDropletTemplateRegion>(
-      json['region'] != null ? AutoscalePoolDropletTemplateRegion.fromJson(json['region'] as String) : null,
-      'region',
-    ),
-    size: sdkRequired<String>(json['size'] as String?, 'size'),
-    image: sdkRequired<String>(json['image'] as String?, 'image'),
-    sshKeys: sdkRequired<List<String>>((json['ssh_keys'] as List?)?.map((e) => e as String).toList(), 'ssh_keys'),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    vpcUuid: json['vpc_uuid'] as String?,
-    withDropletAgent: json['with_droplet_agent'] as bool?,
-    projectId: json['project_id'] as String?,
-    ipv6: json['ipv6'] as bool?,
-    userData: json['user_data'] as String?,
-    publicNetworking: json['public_networking'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          AutoscalePoolDropletTemplate(
+            name: json['name'] as String?,
+            region: sdkRequired<AutoscalePoolDropletTemplateRegion>(
+              json['region'] != null
+                  ? AutoscalePoolDropletTemplateRegion.fromJson(
+                      json['region'] as String)
+                  : null,
+              'region',
+            ),
+            size: sdkRequired<String>(json['size'] as String?, 'size'),
+            image: sdkRequired<String>(json['image'] as String?, 'image'),
+            sshKeys: sdkRequired<List<String>>(
+                (json['ssh_keys'] as List?)?.map((e) => e as String).toList(),
+                'ssh_keys'),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            vpcUuid: json['vpc_uuid'] as String?,
+            withDropletAgent: json['with_droplet_agent'] as bool?,
+            projectId: json['project_id'] as String?,
+            ipv6: json['ipv6'] as bool?,
+            userData: json['user_data'] as String?,
+            publicNetworking: json['public_networking'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    'region': region.toJson(),
-    'size': size,
-    'image': image,
-    'ssh_keys': sshKeys,
-    if (tags case final value?) 'tags': value,
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-    if (withDropletAgent case final value?) 'with_droplet_agent': value,
-    if (projectId case final value?) 'project_id': value,
-    if (ipv6 case final value?) 'ipv6': value,
-    if (userData case final value?) 'user_data': value,
-    if (publicNetworking case final value?) 'public_networking': value,
-  };
+        if (name case final value?) 'name': value,
+        'region': region.toJson(),
+        'size': size,
+        'image': image,
+        'ssh_keys': sshKeys,
+        if (tags case final value?) 'tags': value,
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+        if (withDropletAgent case final value?) 'with_droplet_agent': value,
+        if (projectId case final value?) 'project_id': value,
+        if (ipv6 case final value?) 'ipv6': value,
+        if (userData case final value?) 'user_data': value,
+        if (publicNetworking case final value?) 'public_networking': value,
+      };
 }

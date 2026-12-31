@@ -10,53 +10,68 @@ sealed class DropletActionsPostByTagBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = DropletAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostByTagBodyAction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostByTagBodyAction(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionSnapshot.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostByTagBodyActionSnapshot(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostByTagBodyActionSnapshot(value);
+        }
       } catch (_) {}
     }
-    try { return DropletActionsPostByTagBodyAction(DropletAction.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return DropletActionsPostByTagBodyActionSnapshot(DropletActionSnapshot.fromJson(json as Map<String, dynamic>));
+      return DropletActionsPostByTagBodyAction(
+          DropletAction.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "enable_backups",
-        "disable_backups",
-        "power_cycle",
-        "shutdown",
-        "power_off",
-        "power_on",
-        "enable_ipv6",
-        "snapshot",
-      }.contains(json["type"])
-    ) {
+    try {
+      return DropletActionsPostByTagBodyActionSnapshot(
+          DropletActionSnapshot.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "enable_backups",
+          "disable_backups",
+          "power_cycle",
+          "shutdown",
+          "power_off",
+          "power_on",
+          "enable_ipv6",
+          "snapshot",
+        }.contains(json["type"])) {
       return UnknownDropletActionsPostByTagBody(json);
     }
     throw FormatException("No variant matched for DropletActionsPostByTagBody");
   }
 }
 
-final class DropletActionsPostByTagBodyAction extends DropletActionsPostByTagBody {
+final class DropletActionsPostByTagBodyAction
+    extends DropletActionsPostByTagBody {
   final DropletAction value;
   const DropletActionsPostByTagBodyAction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostByTagBodyActionSnapshot extends DropletActionsPostByTagBody {
+final class DropletActionsPostByTagBodyActionSnapshot
+    extends DropletActionsPostByTagBody {
   final DropletActionSnapshot value;
   const DropletActionsPostByTagBodyActionSnapshot(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [DropletActionsPostByTagBody] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownDropletActionsPostByTagBody extends DropletActionsPostByTagBody {
+final class UnknownDropletActionsPostByTagBody
+    extends DropletActionsPostByTagBody {
   final Map<String, dynamic> raw;
   const UnknownDropletActionsPostByTagBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 /// Typed representation of the `DropletActionsResponse` API schema.
@@ -66,18 +81,28 @@ class DropletActionsResponse implements SdkJsonModel {
 
   const DropletActionsResponse({this.actions});
 
-  DropletActionsResponse Function({List<Action>? actions}) get copyWith => _copyWith;
+  DropletActionsResponse Function({List<Action>? actions}) get copyWith =>
+      _copyWith;
 
-  DropletActionsResponse _copyWith({Object? actions = sdkOmittedValue}) => DropletActionsResponse(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<Action>?,
-  );
+  DropletActionsResponse _copyWith({Object? actions = sdkOmittedValue}) =>
+      DropletActionsResponse(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<Action>?,
+      );
 
-  factory DropletActionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletActionsResponse(
-    actions: (json['actions'] as List?)?.map((e) => Action.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory DropletActionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletActionsResponse(
+            actions: (json['actions'] as List?)
+                ?.map((e) => Action.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-  };
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+      };
 }

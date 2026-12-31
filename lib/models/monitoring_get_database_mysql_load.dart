@@ -5,34 +5,36 @@ part of 'monitoring.dart';
 
 // monitoring domain models
 final class MonitoringGetDatabaseMysqlLoadAggregate {
-
   final String value;
 
   const MonitoringGetDatabaseMysqlLoadAggregate._(this.value);
 
   factory MonitoringGetDatabaseMysqlLoadAggregate.fromJson(String value) =>
-    MonitoringGetDatabaseMysqlLoadAggregate._(value);
+      MonitoringGetDatabaseMysqlLoadAggregate._(value);
 
   static const avg = MonitoringGetDatabaseMysqlLoadAggregate._('avg');
   static const max = MonitoringGetDatabaseMysqlLoadAggregate._('max');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MonitoringGetDatabaseMysqlLoadAggregate && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MonitoringGetDatabaseMysqlLoadAggregate && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class MonitoringGetDatabaseMysqlLoadMetric {
-
   final String value;
 
   const MonitoringGetDatabaseMysqlLoadMetric._(this.value);
 
-  factory MonitoringGetDatabaseMysqlLoadMetric.fromJson(String value) => MonitoringGetDatabaseMysqlLoadMetric._(value);
+  factory MonitoringGetDatabaseMysqlLoadMetric.fromJson(String value) =>
+      MonitoringGetDatabaseMysqlLoadMetric._(value);
 
   static const load1 = MonitoringGetDatabaseMysqlLoadMetric._('load1');
   static const load5 = MonitoringGetDatabaseMysqlLoadMetric._('load5');
@@ -40,10 +42,13 @@ final class MonitoringGetDatabaseMysqlLoadMetric {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MonitoringGetDatabaseMysqlLoadMetric && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MonitoringGetDatabaseMysqlLoadMetric && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

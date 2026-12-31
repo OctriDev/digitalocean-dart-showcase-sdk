@@ -6,13 +6,15 @@ part of '../digital_ocean.dart';
 class ContainerRegistryNamespace {
   final ClientConfig _config;
   ContainerRegistryNamespace(ClientConfig config) : _config = config;
+
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
   /// your container registry, send a GET request to `/v2/registry`. This operation is not compatible with multiple
   /// registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<RegistryInfo> registryGet({RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryGet(_config, requestOptions: requestOptions);
+    return container_registry_methods.registryGet(_config,
+        requestOptions: requestOptions);
   }
 
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To create your container
@@ -42,7 +44,8 @@ class ContainerRegistryNamespace {
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<void> registryDelete({RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryDelete(_config, requestOptions: requestOptions);
+    return container_registry_methods.registryDelete(_config,
+        requestOptions: requestOptions);
   }
 
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A subscription is
@@ -52,7 +55,8 @@ class ContainerRegistryNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<SubscriptionResponse> registryGetSubscription(
       {RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryGetSubscription(_config, requestOptions: requestOptions);
+    return container_registry_methods.registryGetSubscription(_config,
+        requestOptions: requestOptions);
   }
 
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** After creating your
@@ -104,7 +108,8 @@ class ContainerRegistryNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<void> registryValidateName(
       {required String name, RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryValidateName(_config, name: name, requestOptions: requestOptions);
+    return container_registry_methods.registryValidateName(_config,
+        name: name, requestOptions: requestOptions);
   }
 
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint has been
@@ -328,7 +333,7 @@ class ContainerRegistryNamespace {
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
   Future<RegistryOptionsResponse> registryGetOptions(
       {RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryGetOptions(_config, requestOptions: requestOptions);
+    return container_registry_methods.registryGetOptions(_config,
+        requestOptions: requestOptions);
   }
-
 }

@@ -12,28 +12,35 @@ class KubernetesNodePoolGpuPartition implements SdkJsonModel {
 
   const KubernetesNodePoolGpuPartition({this.gpuPartitionMode});
 
-  KubernetesNodePoolGpuPartition Function({
-    KubernetesNodePoolGpuPartitionGpuPartitionMode? gpuPartitionMode
-  }) get copyWith => _copyWith;
+  KubernetesNodePoolGpuPartition Function(
+          {KubernetesNodePoolGpuPartitionGpuPartitionMode? gpuPartitionMode})
+      get copyWith => _copyWith;
 
-  KubernetesNodePoolGpuPartition _copyWith({
-    Object? gpuPartitionMode = sdkOmittedValue
-  }) => KubernetesNodePoolGpuPartition(
-    gpuPartitionMode: identical(
-      gpuPartitionMode,
-      sdkOmittedValue,
-    ) ? this.gpuPartitionMode : gpuPartitionMode as KubernetesNodePoolGpuPartitionGpuPartitionMode?,
-  );
+  KubernetesNodePoolGpuPartition _copyWith(
+          {Object? gpuPartitionMode = sdkOmittedValue}) =>
+      KubernetesNodePoolGpuPartition(
+        gpuPartitionMode: identical(
+          gpuPartitionMode,
+          sdkOmittedValue,
+        )
+            ? this.gpuPartitionMode
+            : gpuPartitionMode
+                as KubernetesNodePoolGpuPartitionGpuPartitionMode?,
+      );
 
   factory KubernetesNodePoolGpuPartition.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(KubernetesNodePoolGpuPartition(
-    gpuPartitionMode: json['gpu_partition_mode'] != null
-      ? KubernetesNodePoolGpuPartitionGpuPartitionMode.fromJson(json['gpu_partition_mode'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          KubernetesNodePoolGpuPartition(
+            gpuPartitionMode: json['gpu_partition_mode'] != null
+                ? KubernetesNodePoolGpuPartitionGpuPartitionMode.fromJson(
+                    json['gpu_partition_mode'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (gpuPartitionMode case final value?) 'gpu_partition_mode': value.toJson(),
-  };
+        if (gpuPartitionMode case final value?)
+          'gpu_partition_mode': value.toJson(),
+      };
 }

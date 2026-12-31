@@ -7,8 +7,12 @@ part of 'insights_prom.dart';
 sealed class PromSampleItem extends SdkUnion {
   const PromSampleItem();
   factory PromSampleItem.fromJson(Object? json) {
-    if (json is String) { return PromSampleItemString(json); }
-    if (json is num) { return PromSampleItemDouble(json.toDouble()); }
+    if (json is String) {
+      return PromSampleItemString(json);
+    }
+    if (json is num) {
+      return PromSampleItemDouble(json.toDouble());
+    }
     throw FormatException("No variant matched for PromSampleItem");
   }
 }
@@ -16,11 +20,13 @@ sealed class PromSampleItem extends SdkUnion {
 final class PromSampleItemDouble extends PromSampleItem {
   final double value;
   const PromSampleItemDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class PromSampleItemString extends PromSampleItem {
   final String value;
   const PromSampleItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

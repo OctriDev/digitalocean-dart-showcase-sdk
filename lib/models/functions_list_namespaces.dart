@@ -10,18 +10,27 @@ class ListNamespaces implements SdkJsonModel {
 
   const ListNamespaces({this.namespaces});
 
-  ListNamespaces Function({List<NamespaceInfo>? namespaces}) get copyWith => _copyWith;
+  ListNamespaces Function({List<NamespaceInfo>? namespaces}) get copyWith =>
+      _copyWith;
 
-  ListNamespaces _copyWith({Object? namespaces = sdkOmittedValue}) => ListNamespaces(
-    namespaces: identical(namespaces, sdkOmittedValue) ? this.namespaces : namespaces as List<NamespaceInfo>?,
-  );
+  ListNamespaces _copyWith({Object? namespaces = sdkOmittedValue}) =>
+      ListNamespaces(
+        namespaces: identical(namespaces, sdkOmittedValue)
+            ? this.namespaces
+            : namespaces as List<NamespaceInfo>?,
+      );
 
-  factory ListNamespaces.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListNamespaces(
-    namespaces: (json['namespaces'] as List?)?.map((e) => NamespaceInfo.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListNamespaces.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ListNamespaces(
+        namespaces: (json['namespaces'] as List?)
+            ?.map((e) => NamespaceInfo.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (namespaces case final value?) 'namespaces': value.map((item) => item.toJson()).toList(),
-  };
+        if (namespaces case final value?)
+          'namespaces': value.map((item) => item.toJson()).toList(),
+      };
 }

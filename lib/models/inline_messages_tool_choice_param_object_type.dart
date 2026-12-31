@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// Tool selection mode.
 final class MessagesToolChoiceParamObjectType {
-
   final String value;
 
   const MessagesToolChoiceParamObjectType._(this.value);
 
-  factory MessagesToolChoiceParamObjectType.fromJson(String value) => MessagesToolChoiceParamObjectType._(value);
+  factory MessagesToolChoiceParamObjectType.fromJson(String value) =>
+      MessagesToolChoiceParamObjectType._(value);
 
   static const auto = MessagesToolChoiceParamObjectType._('auto');
   static const any = MessagesToolChoiceParamObjectType._('any');
@@ -19,12 +19,15 @@ final class MessagesToolChoiceParamObjectType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesToolChoiceParamObjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesToolChoiceParamObjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `type` wire field.
@@ -33,14 +36,17 @@ enum MessagesToolResultBlockParamType {
 
   static MessagesToolResultBlockParamType fromJson(String value) {
     switch (value) {
-      case 'tool_result': return MessagesToolResultBlockParamType.toolResult;
-      default: throw ArgumentError('Unknown MessagesToolResultBlockParamType: $value');
+      case 'tool_result':
+        return MessagesToolResultBlockParamType.toolResult;
+      default:
+        throw ArgumentError('Unknown MessagesToolResultBlockParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessagesToolResultBlockParamType.toolResult: return 'tool_result';
+      case MessagesToolResultBlockParamType.toolResult:
+        return 'tool_result';
     }
   }
 
@@ -54,14 +60,17 @@ enum MessagesToolUseBlockParamType {
 
   static MessagesToolUseBlockParamType fromJson(String value) {
     switch (value) {
-      case 'tool_use': return MessagesToolUseBlockParamType.toolUse;
-      default: throw ArgumentError('Unknown MessagesToolUseBlockParamType: $value');
+      case 'tool_use':
+        return MessagesToolUseBlockParamType.toolUse;
+      default:
+        throw ArgumentError('Unknown MessagesToolUseBlockParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessagesToolUseBlockParamType.toolUse: return 'tool_use';
+      case MessagesToolUseBlockParamType.toolUse:
+        return 'tool_use';
     }
   }
 
@@ -71,29 +80,31 @@ enum MessagesToolUseBlockParamType {
 
 /// Inference speed tier reflected in billing or routing.
 final class MessagesUsageSpeed {
-
   final String value;
 
   const MessagesUsageSpeed._(this.value);
 
-  factory MessagesUsageSpeed.fromJson(String value) => MessagesUsageSpeed._(value);
+  factory MessagesUsageSpeed.fromJson(String value) =>
+      MessagesUsageSpeed._(value);
 
   static const standard = MessagesUsageSpeed._('standard');
   static const fast = MessagesUsageSpeed._('fast');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesUsageSpeed && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesUsageSpeed && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `status` wire field.
 final class MetricsStatus {
-
   final String value;
 
   const MetricsStatus._(this.value);
@@ -105,83 +116,94 @@ final class MetricsStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MetricsStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MetricsStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `resultType` wire field.
 final class MetricsDataResultType {
-
   final String value;
 
   const MetricsDataResultType._(this.value);
 
-  factory MetricsDataResultType.fromJson(String value) => MetricsDataResultType._(value);
+  factory MetricsDataResultType.fromJson(String value) =>
+      MetricsDataResultType._(value);
 
   static const matrix = MetricsDataResultType._('matrix');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MetricsDataResultType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MetricsDataResultType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The protocol the MicroVM's HTTP port serves. `null` if the protocol was not set when the MicroVM was created.
 final class MicrovmHttpProtocol {
-
   final String value;
 
   const MicrovmHttpProtocol._(this.value);
 
-  factory MicrovmHttpProtocol.fromJson(String value) => MicrovmHttpProtocol._(value);
+  factory MicrovmHttpProtocol.fromJson(String value) =>
+      MicrovmHttpProtocol._(value);
 
   static const http = MicrovmHttpProtocol._('http');
   static const http2 = MicrovmHttpProtocol._('http2');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MicrovmHttpProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MicrovmHttpProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC network set by
 /// `vpc_uuid`.
 final class MicrovmNetworking {
-
   final String value;
 
   const MicrovmNetworking._(this.value);
 
-  factory MicrovmNetworking.fromJson(String value) => MicrovmNetworking._(value);
+  factory MicrovmNetworking.fromJson(String value) =>
+      MicrovmNetworking._(value);
 
   static const public = MicrovmNetworking._('public');
   static const vpc = MicrovmNetworking._('vpc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MicrovmNetworking && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MicrovmNetworking && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The MicroVM's current state.
 final class MicrovmState {
-
   final String value;
 
   const MicrovmState._(this.value);
@@ -200,77 +222,89 @@ final class MicrovmState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MicrovmState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MicrovmState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The protocol the HTTP port serves.
 final class MicrovmCreateHttpProtocol {
-
   final String value;
 
   const MicrovmCreateHttpProtocol._(this.value);
 
-  factory MicrovmCreateHttpProtocol.fromJson(String value) => MicrovmCreateHttpProtocol._(value);
+  factory MicrovmCreateHttpProtocol.fromJson(String value) =>
+      MicrovmCreateHttpProtocol._(value);
 
   static const http = MicrovmCreateHttpProtocol._('http');
   static const http2 = MicrovmCreateHttpProtocol._('http2');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MicrovmCreateHttpProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MicrovmCreateHttpProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC network set by
 /// `vpc_uuid`.
 final class MicrovmCreateNetworking {
-
   final String value;
 
   const MicrovmCreateNetworking._(this.value);
 
-  factory MicrovmCreateNetworking.fromJson(String value) => MicrovmCreateNetworking._(value);
+  factory MicrovmCreateNetworking.fromJson(String value) =>
+      MicrovmCreateNetworking._(value);
 
   static const public = MicrovmCreateNetworking._('public');
   static const vpc = MicrovmCreateNetworking._('vpc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MicrovmCreateNetworking && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MicrovmCreateNetworking && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The protocol the HTTP port serves.
 final class MicrovmCreateRequestHttpProtocol {
-
   final String value;
 
   const MicrovmCreateRequestHttpProtocol._(this.value);
 
-  factory MicrovmCreateRequestHttpProtocol.fromJson(String value) => MicrovmCreateRequestHttpProtocol._(value);
+  factory MicrovmCreateRequestHttpProtocol.fromJson(String value) =>
+      MicrovmCreateRequestHttpProtocol._(value);
 
   static const http = MicrovmCreateRequestHttpProtocol._('http');
   static const http2 = MicrovmCreateRequestHttpProtocol._('http2');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MicrovmCreateRequestHttpProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MicrovmCreateRequestHttpProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

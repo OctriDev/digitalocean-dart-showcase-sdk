@@ -10,49 +10,76 @@ sealed class NfsCreateActionBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = NfsActionResize.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodyResize(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return NfsCreateActionBodyResize(value);
+        }
       } catch (_) {}
       try {
         final value = NfsActionSnapshot.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodySnapshot(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return NfsCreateActionBodySnapshot(value);
+        }
       } catch (_) {}
       try {
         final value = NfsActionAttach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodyAttach(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return NfsCreateActionBodyAttach(value);
+        }
       } catch (_) {}
       try {
         final value = NfsActionDetach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodyDetach(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return NfsCreateActionBodyDetach(value);
+        }
       } catch (_) {}
       try {
         final value = NfsActionReassign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodyReassign(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return NfsCreateActionBodyReassign(value);
+        }
       } catch (_) {}
       try {
         final value = NfsActionSwitchPerformanceTier.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodySwitchPerformanceTier(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return NfsCreateActionBodySwitchPerformanceTier(value);
+        }
       } catch (_) {}
     }
-    try { return NfsCreateActionBodyResize(NfsActionResize.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return NfsCreateActionBodySnapshot(NfsActionSnapshot.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return NfsCreateActionBodyAttach(NfsActionAttach.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return NfsCreateActionBodyDetach(NfsActionDetach.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return NfsCreateActionBodyReassign(NfsActionReassign.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return NfsCreateActionBodyResize(
+          NfsActionResize.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return NfsCreateActionBodySnapshot(
+          NfsActionSnapshot.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return NfsCreateActionBodyAttach(
+          NfsActionAttach.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return NfsCreateActionBodyDetach(
+          NfsActionDetach.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return NfsCreateActionBodyReassign(
+          NfsActionReassign.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     try {
       return NfsCreateActionBodySwitchPerformanceTier(
-        NfsActionSwitchPerformanceTier.fromJson(json as Map<String, dynamic>)
-      );
+          NfsActionSwitchPerformanceTier.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "resize",
-        "snapshot",
-        "attach",
-        "detach",
-        "reassign",
-        "switch_performance_tier",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "resize",
+          "snapshot",
+          "attach",
+          "detach",
+          "reassign",
+          "switch_performance_tier",
+        }.contains(json["type"])) {
       return UnknownNfsCreateActionBody(json);
     }
     throw FormatException("No variant matched for NfsCreateActionBody");
@@ -62,43 +89,52 @@ sealed class NfsCreateActionBody extends SdkUnion {
 final class NfsCreateActionBodyResize extends NfsCreateActionBody {
   final NfsActionResize value;
   const NfsCreateActionBodyResize(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NfsCreateActionBodySnapshot extends NfsCreateActionBody {
   final NfsActionSnapshot value;
   const NfsCreateActionBodySnapshot(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NfsCreateActionBodyAttach extends NfsCreateActionBody {
   final NfsActionAttach value;
   const NfsCreateActionBodyAttach(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NfsCreateActionBodyDetach extends NfsCreateActionBody {
   final NfsActionDetach value;
   const NfsCreateActionBodyDetach(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class NfsCreateActionBodyReassign extends NfsCreateActionBody {
   final NfsActionReassign value;
   const NfsCreateActionBodyReassign(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class NfsCreateActionBodySwitchPerformanceTier extends NfsCreateActionBody {
+final class NfsCreateActionBodySwitchPerformanceTier
+    extends NfsCreateActionBody {
   final NfsActionSwitchPerformanceTier value;
   const NfsCreateActionBodySwitchPerformanceTier(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [NfsCreateActionBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownNfsCreateActionBody extends NfsCreateActionBody {
   final Map<String, dynamic> raw;
   const UnknownNfsCreateActionBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

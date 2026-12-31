@@ -37,19 +37,19 @@ Future<ListAgentConfigsResponse> harnessListConfigs(ClientConfig config,
             'search': search
           },
           operationId: 'harnessListConfigs',
-          fromJsonRaw: (value) => ListAgentConfigsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListAgentConfigsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Returns lightweight team-scoped config metadata without loading or returning environment-spec JSON. Soft-deleted
 /// configs are excluded.
@@ -60,28 +60,29 @@ Future<ListAgentConfigsResponse> harnessListConfigs(ClientConfig config,
 /// [search] Optional case-insensitive substring filter on config name
 ///   (contains). Empty or omitted returns the unfiltered page. At most 64
 ///   characters.
-Stream<AgentConfigSummary> harnessListConfigsPaginated(
-  ClientConfig config,
-  {int? pageSize, String? pageToken, String? search, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in harnessListConfigsPages(
-      config,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      search: search,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<AgentConfigSummary> harnessListConfigsPaginated(ClientConfig config,
+    {int? pageSize,
+    String? pageToken,
+    String? search,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in harnessListConfigsPages(
+    config,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    search: search,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListConfigsPaginated], each with the answer it came in.
-Stream<SdkPage<ListAgentConfigsResponse, AgentConfigSummary>> harnessListConfigsPages(
-  ClientConfig config,
-  {int? pageSize, String? pageToken, String? search, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListAgentConfigsResponse, AgentConfigSummary>>
+    harnessListConfigsPages(ClientConfig config,
+        {int? pageSize,
+        String? pageToken,
+        String? search,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListConfigs(
@@ -100,7 +101,6 @@ Stream<SdkPage<ListAgentConfigsResponse, AgentConfigSummary>> harnessListConfigs
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates an immutable Environment Config for the team from a name and environment-spec YAML. Supply `name` and
 /// `manifest_yaml`; optionally set per-signal Insights telemetry preferences with `insights`. Declare tenant secrets in
@@ -126,7 +126,8 @@ Future<AgentConfigResponse> harnessCreateConfig(ClientConfig config,
     InsightsOptIn? insights,
     RequestOptions? requestOptions}) async {
   validateLength('name', name, min: 1, max: 64);
-  sdkValidatePattern('name', name, '^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\$');
+  sdkValidatePattern(
+      'name', name, '^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\$');
   validateLength('manifest_yaml', manifestYaml, max: 524288);
 
   return (await sdkRequest<AgentConfigResponse>('POST', '/v2/agents/configs',
@@ -137,7 +138,8 @@ Future<AgentConfigResponse> harnessCreateConfig(ClientConfig config,
             'insights': SdkUtils.optional(insights)
           },
           operationId: 'harnessCreateConfig',
-          fromJsonRaw: (value) => AgentConfigResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentConfigResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -147,11 +149,11 @@ Future<AgentConfigResponse> harnessCreateConfig(ClientConfig config,
             '415': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns one team-scoped Environment Config including the sanitized environment spec and redacted credential slot
 /// metadata. Secret values are never returned.
@@ -165,19 +167,19 @@ Future<AgentConfigResponse> harnessGetConfig(ClientConfig config,
           '/v2/agents/configs/${SdkUtils.pathSegment('config_id', configId)}',
           config: config,
           operationId: 'harnessGetConfig',
-          fromJsonRaw: (value) => AgentConfigResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentConfigResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Releases the active team-scoped name; the config row is retained (soft delete), so sessions created from it keep a
 /// resolvable config_id.
@@ -194,17 +196,16 @@ Future<void> harnessDeleteConfig(ClientConfig config,
           operationId: 'harnessDeleteConfig',
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Copies the source config's sanitized manifest to a new UUID. Source and clone are independent (no lineage).
 /// Credential bindings are never copied: if the manifest declares secret slots, supply secrets/oauth_assignments again
@@ -225,11 +226,13 @@ Future<AgentConfigResponse> harnessCreateConfigClone(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('config_id', configId);
   validateLength('name', name, min: 1, max: 64);
-  sdkValidatePattern('name', name, '^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\$');
+  sdkValidatePattern(
+      'name', name, '^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\$');
 
-  return (await sdkRequest<AgentConfigResponse>('POST',
+  return (await sdkRequest<AgentConfigResponse>(
+          'POST',
           '/v2/agents/configs/${SdkUtils.pathSegment('config_id', configId)}'
-'/clone',
+              '/clone',
           config: config,
           body: {
             'name': name,
@@ -237,7 +240,8 @@ Future<AgentConfigResponse> harnessCreateConfigClone(ClientConfig config,
             'oauth_assignments': SdkUtils.optional(oauthAssignments)
           },
           operationId: 'harnessCreateConfigClone',
-          fromJsonRaw: (value) => AgentConfigResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentConfigResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -248,11 +252,11 @@ Future<AgentConfigResponse> harnessCreateConfigClone(ClientConfig config,
             '415': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Enumerates the caller's team sessions whose session was created from this durable Environment Config.
 /// Keyset-paginated on an opaque cursor, newest first, same shape and status semantics as GET /v2/agents/sessions.
@@ -266,21 +270,22 @@ Future<AgentConfigResponse> harnessCreateConfigClone(ClientConfig config,
 ///   SESSION_STATUS_UNSPECIFIED still hides destroyed and failed sessions by
 ///   default; SESSION_STATUS_ALL opts out and returns every session regardless of
 ///   status.
-Future<DefinitionsListSessionsResponse>
-    harnessListConfigSessions(ClientConfig config,
-        {required String configId,
-        int? pageSize,
-        String? pageToken,
-        HarnessListConfigSessionsStatus? status,
-        RequestOptions? requestOptions}) async {
+Future<DefinitionsListSessionsResponse> harnessListConfigSessions(
+    ClientConfig config,
+    {required String configId,
+    int? pageSize,
+    String? pageToken,
+    HarnessListConfigSessionsStatus? status,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('config_id', configId);
   if (pageSize != null) {
     validateRange('page_size', pageSize, min: 1, max: 200);
   }
 
-  return (await sdkRequest<DefinitionsListSessionsResponse>('GET',
+  return (await sdkRequest<DefinitionsListSessionsResponse>(
+          'GET',
           '/v2/agents/configs/${SdkUtils.pathSegment('config_id', configId)}'
-'/sessions',
+              '/sessions',
           config: config,
           query: {
             'page_size': pageSize,
@@ -288,7 +293,8 @@ Future<DefinitionsListSessionsResponse>
             'status': status
           },
           operationId: 'harnessListConfigSessions',
-          fromJsonRaw: (value) => DefinitionsListSessionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DefinitionsListSessionsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -296,12 +302,11 @@ Future<DefinitionsListSessionsResponse>
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Enumerates the caller's team sessions whose session was created from this durable Environment Config.
 /// Keyset-paginated on an opaque cursor, newest first, same shape and status semantics as GET /v2/agents/sessions.
@@ -316,40 +321,35 @@ Future<DefinitionsListSessionsResponse>
 ///   default; SESSION_STATUS_ALL opts out and returns every session regardless of
 ///   status.
 Stream<DefinitionsSession> harnessListConfigSessionsPaginated(
-  ClientConfig config,
-  {
-    required String configId,
-    int? pageSize,
-    String? pageToken,
-    HarnessListConfigSessionsStatus? status,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in harnessListConfigSessionsPages(
-      config,
-      configId: configId,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      status: status,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String configId,
+  int? pageSize,
+  String? pageToken,
+  HarnessListConfigSessionsStatus? status,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in harnessListConfigSessionsPages(
+    config,
+    configId: configId,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    status: status,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListConfigSessionsPaginated], each with the answer it came in.
-Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>> harnessListConfigSessionsPages(
-  ClientConfig config,
-  {
-    required String configId,
-    int? pageSize,
-    String? pageToken,
-    HarnessListConfigSessionsStatus? status,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>>
+    harnessListConfigSessionsPages(
+  ClientConfig config, {
+  required String configId,
+  int? pageSize,
+  String? pageToken,
+  HarnessListConfigSessionsStatus? status,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListConfigSessions(
@@ -369,7 +369,6 @@ Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>> harnessList
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Keyset-paginated on an opaque cursor. Results are scoped to the authenticated team. Destroyed and failed sessions
 /// are omitted by default (matching the Cloud Console); pass `status=SESSION_STATUS_ALL` to list every session
@@ -422,7 +421,8 @@ Future<DefinitionsListSessionsResponse> harnessListSessions(ClientConfig config,
             'search': search
           },
           operationId: 'harnessListSessions',
-          fromJsonRaw: (value) => DefinitionsListSessionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DefinitionsListSessionsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -430,12 +430,11 @@ Future<DefinitionsListSessionsResponse> harnessListSessions(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Keyset-paginated on an opaque cursor. Results are scoped to the authenticated team. Destroyed and failed sessions
 /// are omitted by default (matching the Cloud Console); pass `status=SESSION_STATUS_ALL` to list every session
@@ -464,43 +463,38 @@ Future<DefinitionsListSessionsResponse> harnessListSessions(ClientConfig config,
 ///   box). Unlike `name`, this may return zero, one, or many sessions, including
 ///   terminal ones. Independent of `name`; at most 64 characters.
 Stream<DefinitionsSession> harnessListSessionsPaginated(
-  ClientConfig config,
-  {
-    int? pageSize,
-    String? pageToken,
-    SessionStatus? status,
-    String? name,
-    String? search,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in harnessListSessionsPages(
-      config,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      status: status,
-      name: name,
-      search: search,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  int? pageSize,
+  String? pageToken,
+  SessionStatus? status,
+  String? name,
+  String? search,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in harnessListSessionsPages(
+    config,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    status: status,
+    name: name,
+    search: search,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListSessionsPaginated], each with the answer it came in.
-Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>> harnessListSessionsPages(
-  ClientConfig config,
-  {
-    int? pageSize,
-    String? pageToken,
-    SessionStatus? status,
-    String? name,
-    String? search,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>>
+    harnessListSessionsPages(
+  ClientConfig config, {
+  int? pageSize,
+  String? pageToken,
+  SessionStatus? status,
+  String? name,
+  String? search,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListSessions(
@@ -521,7 +515,6 @@ Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>> harnessList
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a Harness Runtime session from a JSON configuration reference or an environment spec supplied as YAML. For
 /// JSON, provide `name` and `config_id`; for YAML, send the environment spec with a supported YAML `Content-Type`.
@@ -562,15 +555,15 @@ Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>> harnessList
 ///   not config-scoped: the referenced config never confers this, so one shared
 ///   config cannot enrol every session created from it. Omit to leave the default
 ///   (or to let the ?resume_on_topoff= query parameter supply it).
-Future<DefinitionsCreateSessionResponse>
-    harnessCreateSession(ClientConfig config,
-        {required String name,
-        required String configId,
-        String? openaiSessionId,
-        bool? resumeOnTopoff,
-        String? xDeviceUuid,
-        bool? resumeOnTopoff_2,
-        RequestOptions? requestOptions}) async {
+Future<DefinitionsCreateSessionResponse> harnessCreateSession(
+    ClientConfig config,
+    {required String name,
+    required String configId,
+    String? openaiSessionId,
+    bool? resumeOnTopoff,
+    String? xDeviceUuid,
+    bool? resumeOnTopoff_2,
+    RequestOptions? requestOptions}) async {
   validateLength('name', name, min: 1, max: 64);
   sdkValidateUuid('config_id', configId);
 
@@ -586,9 +579,11 @@ Future<DefinitionsCreateSessionResponse>
             'config_id': configId,
             'resume_on_topoff': SdkUtils.optional(resumeOnTopoff_2)
           },
-          extraHeaders: SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
           operationId: 'harnessCreateSession',
-          fromJsonRaw: (value) => DefinitionsCreateSessionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DefinitionsCreateSessionResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -603,11 +598,11 @@ Future<DefinitionsCreateSessionResponse>
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '503': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Validates an environment spec's tool-permission policy against the capabilities of the agent selected by its
 /// template, without creating a session. Send the YAML environment spec and review the per-rule verdicts; `ok` is false
@@ -648,7 +643,8 @@ Future<ValidationResult> harnessValidateSessionPolicy(ClientConfig config,
           },
           contentType: 'application/x-yaml',
           operationId: 'harnessValidateSessionPolicy',
-          fromJsonRaw: (value) => ValidationResult.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ValidationResult.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -656,11 +652,11 @@ Future<ValidationResult> harnessValidateSessionPolicy(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Read-only catalog the UI (and other clients) render as the size picker, instead of hardcoding the list. The set is
 /// the single source of truth shared with create-time validation and the default-size fallback, so every `slug`
@@ -672,18 +668,18 @@ Future<SandboxSizesResponse> harnessListSessionSandboxSizes(ClientConfig config,
           'GET', '/v2/agents/sessions/sandbox/sizes',
           config: config,
           operationId: 'harnessListSessionSandboxSizes',
-          fromJsonRaw: (value) => SandboxSizesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SandboxSizesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Persistent workspace contents are retained per tenant policy. Returns 204 No Content on success.
 ///
@@ -698,21 +694,21 @@ Future<void> harnessDeleteSession(ClientConfig config,
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
           operationId: 'harnessDeleteSession',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// GetSession returns the current snapshot of a session.
 ///
@@ -723,20 +719,20 @@ Future<GetSessionResponse> harnessGetSession(ClientConfig config,
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}',
           config: config,
           operationId: 'harnessGetSession',
-          fromJsonRaw: (value) => GetSessionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetSessionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Partial update of session-scoped settings (not the agent manifest / config). The body must include at least one
 /// recognized patchable property; an empty object {} is 400. Only properties listed on PatchSessionRequest are accepted
@@ -758,7 +754,8 @@ Future<GetSessionResponse> harnessUpdateSession(ClientConfig config,
           config: config,
           body: {'resume_on_topoff': SdkUtils.optional(resumeOnTopoff)},
           operationId: 'harnessUpdateSession',
-          fromJsonRaw: (value) => GetSessionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetSessionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -769,11 +766,11 @@ Future<GetSessionResponse> harnessUpdateSession(ClientConfig config,
             '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Keyset-paginated on an opaque cursor, like ListSessions.
 ///
@@ -781,19 +778,21 @@ Future<GetSessionResponse> harnessUpdateSession(ClientConfig config,
 /// [pageSize] Page size. Defaults to 50 when omitted or non-positive.
 /// [pageToken] Opaque keyset cursor returned by the previous page. Empty starts
 ///   from the beginning.
-Future<ListCheckpointsResponse>
-    harnessListSessionCheckpoints(ClientConfig config,
-        {required String sessionId,
-        int? pageSize,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListCheckpointsResponse>('GET',
+Future<ListCheckpointsResponse> harnessListSessionCheckpoints(
+    ClientConfig config,
+    {required String sessionId,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ListCheckpointsResponse>(
+          'GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints',
+              '/checkpoints',
           config: config,
           query: {'page_size': pageSize, 'page_token': pageToken},
           operationId: 'harnessListSessionCheckpoints',
-          fromJsonRaw: (value) => ListCheckpointsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListCheckpointsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -803,12 +802,11 @@ Future<ListCheckpointsResponse>
             '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Keyset-paginated on an opaque cursor, like ListSessions.
 ///
@@ -816,28 +814,29 @@ Future<ListCheckpointsResponse>
 /// [pageSize] Page size. Defaults to 50 when omitted or non-positive.
 /// [pageToken] Opaque keyset cursor returned by the previous page. Empty starts
 ///   from the beginning.
-Stream<Checkpoint> harnessListSessionCheckpointsPaginated(
-  ClientConfig config,
-  {required String sessionId, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in harnessListSessionCheckpointsPages(
-      config,
-      sessionId: sessionId,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<Checkpoint> harnessListSessionCheckpointsPaginated(ClientConfig config,
+    {required String sessionId,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in harnessListSessionCheckpointsPages(
+    config,
+    sessionId: sessionId,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListSessionCheckpointsPaginated], each with the answer it came in.
-Stream<SdkPage<ListCheckpointsResponse, Checkpoint>> harnessListSessionCheckpointsPages(
-  ClientConfig config,
-  {required String sessionId, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListCheckpointsResponse, Checkpoint>>
+    harnessListSessionCheckpointsPages(ClientConfig config,
+        {required String sessionId,
+        int? pageSize,
+        String? pageToken,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListSessionCheckpoints(
@@ -857,7 +856,6 @@ Stream<SdkPage<ListCheckpointsResponse, Checkpoint>> harnessListSessionCheckpoin
   }
 }
 
-
 /// Synchronous: blocks until the capture reaches READY and returns the terminal Checkpoint — clients never see PENDING
 /// on this endpoint and need no poll loop. The checkpoint binds the machine-state capture to the event-log cursor at
 /// the cut, so it can later seed forks (POST .../fork) and rollback. Checkpoints are taken between turns; a session
@@ -866,18 +864,20 @@ Stream<SdkPage<ListCheckpointsResponse, Checkpoint>> harnessListSessionCheckpoin
 /// [sessionId] The session UUID.
 /// [label] Optional human-readable label stored on the checkpoint; "" if
 ///   omitted.
-Future<CreateCheckpointResponse>
-    harnessCreateSessionCheckpoint(ClientConfig config,
-        {required String sessionId,
-        String? label,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CreateCheckpointResponse>('POST',
+Future<CreateCheckpointResponse> harnessCreateSessionCheckpoint(
+    ClientConfig config,
+    {required String sessionId,
+    String? label,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<CreateCheckpointResponse>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints',
+              '/checkpoints',
           config: config,
           body: {'label': SdkUtils.optional(label)},
           operationId: 'harnessCreateSessionCheckpoint',
-          fromJsonRaw: (value) => CreateCheckpointResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateCheckpointResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -889,11 +889,11 @@ Future<CreateCheckpointResponse>
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// GetCheckpoint returns the current snapshot of a checkpoint.
 ///
@@ -903,88 +903,91 @@ Future<GetCheckpointResponse> harnessGetSessionCheckpoint(ClientConfig config,
     {required String sessionId,
     required String checkpointId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetCheckpointResponse>('GET',
+  return (await sdkRequest<GetCheckpointResponse>(
+          'GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
+              '/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
           config: config,
           operationId: 'harnessGetSessionCheckpoint',
-          fromJsonRaw: (value) => GetCheckpointResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetCheckpointResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Idempotent: deleting an already-gone checkpoint still returns 200. Removes the DB row and the substrate checkpoint.
 ///
 /// [sessionId] The session UUID.
 /// [checkpointId] The checkpoint id.
-Future<DeleteCheckpointResponse>
-    harnessDeleteSessionCheckpoint(ClientConfig config,
-        {required String sessionId,
-        required String checkpointId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeleteCheckpointResponse>('DELETE',
+Future<DeleteCheckpointResponse> harnessDeleteSessionCheckpoint(
+    ClientConfig config,
+    {required String sessionId,
+    required String checkpointId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<DeleteCheckpointResponse>(
+          'DELETE',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
+              '/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
           config: config,
           operationId: 'harnessDeleteSessionCheckpoint',
-          fromJsonRaw: (value) => DeleteCheckpointResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteCheckpointResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// In-place restore: boots a fresh sandbox from the checkpoint and atomically swaps the session's sandbox pointer to
 /// it, so the session keeps its same session_id; the old sandbox is then torn down.
 ///
 /// [sessionId] The session UUID.
 /// [checkpointId] The checkpoint id.
-Future<RollbackToCheckpointResponse>
-    harnessRevertSessionCheckpoint(ClientConfig config,
-        {required String sessionId,
-        required String checkpointId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<RollbackToCheckpointResponse>('POST',
+Future<RollbackToCheckpointResponse> harnessRevertSessionCheckpoint(
+    ClientConfig config,
+    {required String sessionId,
+    required String checkpointId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<RollbackToCheckpointResponse>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}'
-'/rollback',
+              '/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}'
+              '/rollback',
           config: config,
           operationId: 'harnessRevertSessionCheckpoint',
-          fromJsonRaw: (value) => RollbackToCheckpointResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => RollbackToCheckpointResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Each child boots a fresh sandbox from the checkpoint's machine-state capture and is drivable exactly like any other
 /// session (input, HITL), with parent_session_id and fork_id set for lineage. When from_checkpoint_id is omitted, an
@@ -1006,16 +1009,18 @@ Future<ForkSessionResponse> harnessCreateSessionFork(ClientConfig config,
     validateRange('count', count, min: 1, max: 4);
   }
 
-  return (await sdkRequest<ForkSessionResponse>('POST',
+  return (await sdkRequest<ForkSessionResponse>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/fork',
+              '/fork',
           config: config,
           body: {
             'from_checkpoint_id': SdkUtils.optional(fromCheckpointId),
             'count': SdkUtils.optional(count)
           },
           operationId: 'harnessCreateSessionFork',
-          fromJsonRaw: (value) => ForkSessionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ForkSessionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1027,11 +1032,11 @@ Future<ForkSessionResponse> harnessCreateSessionFork(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// harness-api forwards the decision into the owning microVM via the inbound runtime.v1.OHR.ResolveHITL RPC (dialed
 /// through the guest-fronting proxy), which unblocks the gated agent action. The resolution is also echoed to all
@@ -1055,9 +1060,10 @@ Future<void> harnessPostSessionHitl(ClientConfig config,
     String? reason,
     ResolutionSource? source,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/hitl/${SdkUtils.pathSegment('request_id', requestId)}',
+              '/hitl/${SdkUtils.pathSegment('request_id', requestId)}',
           config: config,
           body: {
             'outcome': outcome,
@@ -1065,7 +1071,8 @@ Future<void> harnessPostSessionHitl(ClientConfig config,
             'source': SdkUtils.optional(source)
           },
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
           operationId: 'harnessPostSessionHitl',
           options: requestOptions,
           errors: {
@@ -1077,11 +1084,11 @@ Future<void> harnessPostSessionHitl(ClientConfig config,
             '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// The agent observes it on its next turn and emits subsequent events via StreamSession. The input is forwarded to the
 /// owning microVM's OHR inbound surface, which attributes it to a run and returns the run id.
@@ -1092,13 +1099,15 @@ Future<SendInputResponse> harnessCreateSessionInput(ClientConfig config,
     {required String sessionId,
     required String text,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SendInputResponse>('POST',
+  return (await sdkRequest<SendInputResponse>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/input',
+              '/input',
           config: config,
           body: {'text': text},
           operationId: 'harnessCreateSessionInput',
-          fromJsonRaw: (value) => SendInputResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SendInputResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1110,11 +1119,11 @@ Future<SendInputResponse> harnessCreateSessionInput(ClientConfig config,
             '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Supported on microvm-substrate sessions only; dewdrop/docker sessions return 501 Not Implemented. Paused sessions
 /// count against quota. Clients learn state via GetSession/ListSessions; no live session.updated event is emitted.
@@ -1126,29 +1135,30 @@ Future<void> harnessPostSessionPause(ClientConfig config,
     {required String sessionId,
     String? xDeviceUuid,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/pause',
+              '/pause',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
           operationId: 'harnessPostSessionPause',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Only valid for microvm-substrate sessions; dewdrop/docker sessions return 501 Not Implemented. Implicit resume also
 /// occurs when SendInput or ResolveHITL is called on a paused session. Returns synchronously once the sandbox is ready.
@@ -1160,29 +1170,30 @@ Future<void> harnessPostSessionResume(ClientConfig config,
     {required String sessionId,
     String? xDeviceUuid,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/resume',
+              '/resume',
           config: config,
           decoder: SdkResponseDecoder.empty,
-          extraHeaders: SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
           operationId: 'harnessPostSessionResume',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Runs `argv` directly in the guest (no shell). Stdout/stderr are buffered and capped at 1 MiB each; truncation is
 /// indicated via response headers when present. A non-zero exit code is still HTTP 200.
@@ -1204,18 +1215,21 @@ Future<ExecInSandboxResponse> harnessPostSessionSandboxExec(ClientConfig config,
     List<int>? stdin,
     int? timeoutSeconds,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ExecInSandboxResponse>('POST',
+  return (await sdkRequest<ExecInSandboxResponse>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/sandbox/exec',
+              '/sandbox/exec',
           config: config,
           body: {
             'argv': argv,
             'workdir': SdkUtils.optional(workdir),
-            'stdin': SdkUtils.optional(stdin == null ? null : SdkUtils.encodeBytes(stdin)),
+            'stdin': SdkUtils.optional(
+                stdin == null ? null : SdkUtils.encodeBytes(stdin)),
             'timeout_seconds': SdkUtils.optional(timeoutSeconds)
           },
           operationId: 'harnessPostSessionSandboxExec',
-          fromJsonRaw: (value) => ExecInSandboxResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExecInSandboxResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1227,11 +1241,11 @@ Future<ExecInSandboxResponse> harnessPostSessionSandboxExec(ClientConfig config,
             '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Streams the workspace payload back as `application/octet-stream` using chunked transfer encoding, followed by a
 /// fixed integrity footer. Response body layout: `&lt;payload&gt;` + `&lt;footer&gt;`, where the footer is exactly 73
@@ -1254,9 +1268,10 @@ Future<List<int>> harnessGetSessionWorkspaceDownload(ClientConfig config,
     required String path,
     bool? asArchive,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<int>>('GET',
+  return (await sdkRequest<List<int>>(
+          'GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/download',
+              '/workspace/download',
           config: config,
           query: {'path': path, 'as_archive': asArchive},
           decoder: SdkResponseDecoder.bytes,
@@ -1274,11 +1289,11 @@ Future<List<int>> harnessGetSessionWorkspaceDownload(ClientConfig config,
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '502': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '503': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates an asynchronous, object-storage-backed transfer for payloads larger than the streaming path supports (&gt;
 /// ~50 MiB). Bulk bytes never traverse harness-api: the client PUTs/GETs presigned DO Spaces URLs directly. Set
@@ -1298,19 +1313,21 @@ Future<List<int>> harnessGetSessionWorkspaceDownload(ClientConfig config,
 ///   staged object size (50 GiB); a larger value returns 413.
 /// [sha256] Optional lowercase hex SHA-256 of the full payload. If set on an
 ///   upload, it must match on commit.
-Future<WorkspaceTransferCreated>
-    harnessCreateSessionWorkspaceTransfer(ClientConfig config,
-        {required String sessionId,
-        required HarnessCreateSessionWorkspaceTransferRequestBodyDirection direction,
-        required String path,
-        bool? isArchive,
-        bool? asArchive,
-        String? sizeBytes,
-        String? sha256,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkspaceTransferCreated>('POST',
+Future<WorkspaceTransferCreated> harnessCreateSessionWorkspaceTransfer(
+    ClientConfig config,
+    {required String sessionId,
+    required HarnessCreateSessionWorkspaceTransferRequestBodyDirection
+        direction,
+    required String path,
+    bool? isArchive,
+    bool? asArchive,
+    String? sizeBytes,
+    String? sha256,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WorkspaceTransferCreated>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers',
+              '/workspace/transfers',
           config: config,
           body: {
             'direction': direction,
@@ -1321,7 +1338,8 @@ Future<WorkspaceTransferCreated>
             'sha256': SdkUtils.optional(sha256)
           },
           operationId: 'harnessCreateSessionWorkspaceTransfer',
-          fromJsonRaw: (value) => WorkspaceTransferCreated.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkspaceTransferCreated.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1336,43 +1354,44 @@ Future<WorkspaceTransferCreated>
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '502': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns the current transfer state. For a completed download the response also carries a freshly minted presigned
 /// GET `download_url` (its TTL starts at poll time) and the payload `sha256` for client-side verification.
 ///
 /// [sessionId] The session UUID.
 /// [transferId] The workspace transfer identifier.
-Future<WorkspaceTransferStatus>
-    harnessGetSessionWorkspaceTransfer(ClientConfig config,
-        {required String sessionId,
-        required String transferId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkspaceTransferStatus>('GET',
+Future<WorkspaceTransferStatus> harnessGetSessionWorkspaceTransfer(
+    ClientConfig config,
+    {required String sessionId,
+    required String transferId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WorkspaceTransferStatus>(
+          'GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers'
-'/${SdkUtils.pathSegment('transfer_id', transferId)}',
+              '/workspace/transfers'
+              '/${SdkUtils.pathSegment('transfer_id', transferId)}',
           config: config,
           operationId: 'harnessGetSessionWorkspaceTransfer',
-          fromJsonRaw: (value) => WorkspaceTransferStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkspaceTransferStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Aborts an in-flight transfer. Idempotent: cancelling an already-terminal transfer returns `aborted: false` with the
 /// current status. The request body is optional.
@@ -1380,20 +1399,22 @@ Future<WorkspaceTransferStatus>
 /// [sessionId] The session UUID.
 /// [transferId] The workspace transfer identifier.
 /// [reason] Optional caller-visible audit/debug context.
-Future<WorkspaceTransferCancelled>
-    harnessCancelSessionWorkspaceTransfer(ClientConfig config,
-        {required String sessionId,
-        required String transferId,
-        String? reason,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkspaceTransferCancelled>('POST',
+Future<WorkspaceTransferCancelled> harnessCancelSessionWorkspaceTransfer(
+    ClientConfig config,
+    {required String sessionId,
+    required String transferId,
+    String? reason,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WorkspaceTransferCancelled>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers'
-'/${SdkUtils.pathSegment('transfer_id', transferId)}/cancel',
+              '/workspace/transfers'
+              '/${SdkUtils.pathSegment('transfer_id', transferId)}/cancel',
           config: config,
           body: {'reason': SdkUtils.optional(reason)},
           operationId: 'harnessCancelSessionWorkspaceTransfer',
-          fromJsonRaw: (value) => WorkspaceTransferCancelled.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => WorkspaceTransferCancelled.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1403,11 +1424,11 @@ Future<WorkspaceTransferCancelled>
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Upload only. Call once, after all parts have been uploaded. Completes the multipart upload and starts the
 /// asynchronous import into the workspace. Responds 202; poll the transfer until `completed` or `failed`.
@@ -1416,20 +1437,22 @@ Future<WorkspaceTransferCancelled>
 /// [transferId] The workspace transfer identifier.
 /// [sha256] Optional lowercase hex SHA-256. Must match the value supplied at
 ///   create when both are set.
-Future<WorkspaceUploadCommitted>
-    harnessCommitSessionWorkspaceTransfer(ClientConfig config,
-        {required String sessionId,
-        required String transferId,
-        String? sha256,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkspaceUploadCommitted>('POST',
+Future<WorkspaceUploadCommitted> harnessCommitSessionWorkspaceTransfer(
+    ClientConfig config,
+    {required String sessionId,
+    required String transferId,
+    String? sha256,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WorkspaceUploadCommitted>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers'
-'/${SdkUtils.pathSegment('transfer_id', transferId)}/commit',
+              '/workspace/transfers'
+              '/${SdkUtils.pathSegment('transfer_id', transferId)}/commit',
           config: config,
           body: {'sha256': SdkUtils.optional(sha256)},
           operationId: 'harnessCommitSessionWorkspaceTransfer',
-          fromJsonRaw: (value) => WorkspaceUploadCommitted.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkspaceUploadCommitted.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1441,11 +1464,11 @@ Future<WorkspaceUploadCommitted>
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Upload only. Pass one or more 1-based `part_numbers`; the response returns a presigned `upload_url` per part (all
 /// sharing one `expires_at`), so a client can drive parallel part uploads without a round trip per part. PUT each
@@ -1454,20 +1477,22 @@ Future<WorkspaceUploadCommitted>
 /// [sessionId] The session UUID.
 /// [transferId] The workspace transfer identifier.
 /// [partNumbers] 1-based part indices to presign (single or batched).
-Future<WorkspacePartUploadUrls>
-    harnessCreateSessionWorkspacePartUploadUrls(ClientConfig config,
-        {required String sessionId,
-        required String transferId,
-        required List<int> partNumbers,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkspacePartUploadUrls>('POST',
+Future<WorkspacePartUploadUrls> harnessCreateSessionWorkspacePartUploadUrls(
+    ClientConfig config,
+    {required String sessionId,
+    required String transferId,
+    required List<int> partNumbers,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WorkspacePartUploadUrls>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers'
-'/${SdkUtils.pathSegment('transfer_id', transferId)}/part-upload-urls',
+              '/workspace/transfers'
+              '/${SdkUtils.pathSegment('transfer_id', transferId)}/part-upload-urls',
           config: config,
           body: {'part_numbers': partNumbers},
           operationId: 'harnessCreateSessionWorkspacePartUploadUrls',
-          fromJsonRaw: (value) => WorkspacePartUploadUrls.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkspacePartUploadUrls.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1479,11 +1504,11 @@ Future<WorkspacePartUploadUrls>
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Upload a file or tar archive to a path in a session's sandbox workspace. Send the raw bytes in the request body and
 /// use `is_archive` to have the guest extract a tar stream under the destination path. Include `X-Content-Sha256` to
@@ -1501,24 +1526,27 @@ Future<WorkspacePartUploadUrls>
 ///   `path`. Defaults to false (single file).
 /// [xContentSha256] Optional hex SHA-256 of the full payload. The guest
 ///   verifies it after writing; a mismatch returns 400.
-Future<WorkspaceUploadResponse>
-    harnessCreateSessionWorkspaceUpload(ClientConfig config,
-        {required String sessionId,
-        required String path,
-        required List<int> body,
-        bool? isArchive,
-        String? xContentSha256,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WorkspaceUploadResponse>('POST',
+Future<WorkspaceUploadResponse> harnessCreateSessionWorkspaceUpload(
+    ClientConfig config,
+    {required String sessionId,
+    required String path,
+    required List<int> body,
+    bool? isArchive,
+    String? xContentSha256,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<WorkspaceUploadResponse>(
+          'POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/upload',
+              '/workspace/upload',
           config: config,
           query: {'path': path, 'is_archive': isArchive},
           body: body,
           contentType: 'application/octet-stream',
-          extraHeaders: SdkUtils.serializeHeaders({'X-Content-Sha256': xContentSha256}),
+          extraHeaders:
+              SdkUtils.serializeHeaders({'X-Content-Sha256': xContentSha256}),
           operationId: 'harnessCreateSessionWorkspaceUpload',
-          fromJsonRaw: (value) => WorkspaceUploadResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WorkspaceUploadResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1534,11 +1562,11 @@ Future<WorkspaceUploadResponse>
             '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '502': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '503': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Opens a `text/event-stream` of the session's canonical events, served by the MARS data plane (OHP). Each frame is
 /// `event: &lt;type&gt;` plus a `data:` line holding a JSON event envelope; comment lines (`: keepalive`) arrive about
@@ -1570,30 +1598,29 @@ Future<WorkspaceUploadResponse>
 ///   it with no last-N floor. Persist it only after rendering.
 /// [xDeviceUuid] A stable per-install device id. See `device_id`.
 Stream<StreamEvent> harnessGetSessionEvents(
-  ClientConfig config,
-  {
-    required String sessionId,
-    bool? replayOnly,
-    String? replayFrom,
-    String? cursor,
-    String? deviceId,
-    String? lastEventId,
-    String? xDeviceUuid,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String sessionId,
+  bool? replayOnly,
+  String? replayFrom,
+  String? cursor,
+  String? deviceId,
+  String? lastEventId,
+  String? xDeviceUuid,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'GET',
     '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/events',
+        '/events',
     query: {
-    'replay_only': replayOnly,
-    'replay_from': replayFrom,
-    'cursor': cursor,
-    'device_id': deviceId,
-  },
+      'replay_only': replayOnly,
+      'replay_from': replayFrom,
+      'cursor': cursor,
+      'device_id': deviceId,
+    },
     config: config,
-    extraHeaders: SdkUtils.serializeHeaders({'Last-Event-ID': lastEventId, 'X-Device-UUID': xDeviceUuid}),
+    extraHeaders: SdkUtils.serializeHeaders(
+        {'Last-Event-ID': lastEventId, 'X-Device-UUID': xDeviceUuid}),
     operationId: 'harnessGetSessionEvents',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
@@ -1608,9 +1635,13 @@ Stream<StreamEvent> harnessGetSessionEvents(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => StreamEvent.fromJson(event.data as Map<String, dynamic>)));
+    yield sdkEventValue(
+        event,
+        () => sdkDecode(
+            () => StreamEvent.fromJson(event.data as Map<String, dynamic>)));
   }
 }
+
 /// Upgrades the request to a WebSocket and bridges it to one TCP connection on the session sandbox's guest `port`.
 /// Binary frames carry the opaque byte stream in both directions; the server closes with a descriptive WebSocket close
 /// code when the tunnel ends. This is the raw TCP tunnel; browser clients reaching the in-guest OpenHands Agent Server
@@ -1628,28 +1659,29 @@ Future<ApiError> harnessGetSessionPortForward(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('port', port, min: 1024, max: 65535);
 
-  return (await sdkRequest<ApiError>('GET',
+  return (await sdkRequest<ApiError>(
+          'GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/port-forward/${SdkUtils.pathSegment('port', port)}',
+              '/port-forward/${SdkUtils.pathSegment('port', port)}',
           config: config,
           operationId: 'harnessGetSessionPortForward',
-          fromJsonRaw: (value) => ApiError.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiError.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '502': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '502': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Publishes the URL on first call and returns it. Idempotent while the session runs: the same URL is returned until
 /// the session is paused, locked or rolled back, after which the next call returns a new hostname (pause and lock
@@ -1662,27 +1694,28 @@ Future<ApiError> harnessGetSessionPortForward(ClientConfig config,
 /// [sessionId] The session UUID.
 Future<GetIngressUrlResponse> harnessGetSessionIngress(ClientConfig config,
     {required String sessionId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetIngressUrlResponse>('GET',
+  return (await sdkRequest<GetIngressUrlResponse>(
+          'GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/ingress',
+              '/ingress',
           config: config,
           operationId: 'harnessGetSessionIngress',
-          fromJsonRaw: (value) => GetIngressUrlResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetIngressUrlResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '423': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '501': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// team_id is stamped from the authenticated principal; never accepted from the client.
 ///
@@ -1695,45 +1728,42 @@ Future<ListTemplatesResponse> harnessListTemplates(ClientConfig config,
           config: config,
           query: {'page_size': pageSize, 'page_token': pageToken},
           operationId: 'harnessListTemplates',
-          fromJsonRaw: (value) => ListTemplatesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListTemplatesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// team_id is stamped from the authenticated principal; never accepted from the client.
 ///
 /// [pageSize] Page size. Defaults to 50 when omitted or non-positive.
 /// [pageToken] Optional pagination cursor (opaque). Empty starts from the
 ///   beginning.
-Stream<SandboxTemplate> harnessListTemplatesPaginated(
-  ClientConfig config,
-  {int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in harnessListTemplatesPages(
-      config,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<SandboxTemplate> harnessListTemplatesPaginated(ClientConfig config,
+    {int? pageSize, String? pageToken, RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in harnessListTemplatesPages(
+    config,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListTemplatesPaginated], each with the answer it came in.
-Stream<SdkPage<ListTemplatesResponse, SandboxTemplate>> harnessListTemplatesPages(
-  ClientConfig config,
-  {int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListTemplatesResponse, SandboxTemplate>>
+    harnessListTemplatesPages(ClientConfig config,
+        {int? pageSize,
+        String? pageToken,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListTemplates(
@@ -1751,7 +1781,6 @@ Stream<SdkPage<ListTemplatesResponse, SandboxTemplate>> harnessListTemplatesPage
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates a team-owned template by rebasing a customer OCI reference onto a base template, then kicks off a build.
 /// Supply `name`, `base_template`, and `source_oci_ref`; `base_template` must identify one of the supported base
@@ -1779,7 +1808,8 @@ Future<CreateTemplateResponse> harnessCreateTemplate(ClientConfig config,
             'source_oci_ref': sourceOciRef
           },
           operationId: 'harnessCreateTemplate',
-          fromJsonRaw: (value) => CreateTemplateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateTemplateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1787,11 +1817,11 @@ Future<CreateTemplateResponse> harnessCreateTemplate(ClientConfig config,
             '402': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// GetTemplate returns a team custom template by public id.
 ///
@@ -1800,23 +1830,24 @@ Future<GetTemplateResponse> harnessGetTemplate(ClientConfig config,
     {required String templateId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('template_id', templateId);
 
-  return (await sdkRequest<GetTemplateResponse>('GET',
+  return (await sdkRequest<GetTemplateResponse>(
+          'GET',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}',
+              '/${SdkUtils.pathSegment('template_id', templateId)}',
           config: config,
           operationId: 'harnessGetTemplate',
-          fromJsonRaw: (value) => GetTemplateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetTemplateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Replaces the source configuration of a team template and kicks off a new build. Supply `source_oci_ref`,
 /// `base_template`, or both to update the template; the body fields are optional.
@@ -1835,16 +1866,18 @@ Future<CreateTemplateResponse> harnessUpdateTemplate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('template_id', templateId);
 
-  return (await sdkRequest<CreateTemplateResponse>('PUT',
+  return (await sdkRequest<CreateTemplateResponse>(
+          'PUT',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}',
+              '/${SdkUtils.pathSegment('template_id', templateId)}',
           config: config,
           body: {
             'source_oci_ref': SdkUtils.optional(sourceOciRef),
             'base_template': SdkUtils.optional(baseTemplate)
           },
           operationId: 'harnessUpdateTemplate',
-          fromJsonRaw: (value) => CreateTemplateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateTemplateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1852,11 +1885,11 @@ Future<CreateTemplateResponse> harnessUpdateTemplate(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Deletes a team-owned custom template. Use the template ID to identify the template to remove; global templates
 /// cannot be deleted through this operation.
@@ -1868,23 +1901,24 @@ Future<DeleteTemplateResponse> harnessDeleteTemplate(ClientConfig config,
     {required String templateId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('template_id', templateId);
 
-  return (await sdkRequest<DeleteTemplateResponse>('DELETE',
+  return (await sdkRequest<DeleteTemplateResponse>(
+          'DELETE',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}',
+              '/${SdkUtils.pathSegment('template_id', templateId)}',
           config: config,
           operationId: 'harnessDeleteTemplate',
-          fromJsonRaw: (value) => DeleteTemplateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteTemplateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// ListTemplateBuilds returns build history for a template.
 ///
@@ -1892,33 +1926,34 @@ Future<DeleteTemplateResponse> harnessDeleteTemplate(ClientConfig config,
 /// [pageSize] Page size. Defaults to 50 when omitted or non-positive.
 /// [pageToken] Optional pagination cursor (opaque). Empty starts from the
 ///   beginning.
-Future<ListTemplateBuildsResponse>
-    harnessListTemplateBuilds(ClientConfig config,
-        {required String templateId,
-        int? pageSize,
-        String? pageToken,
-        RequestOptions? requestOptions}) async {
+Future<ListTemplateBuildsResponse> harnessListTemplateBuilds(
+    ClientConfig config,
+    {required String templateId,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('template_id', templateId);
 
-  return (await sdkRequest<ListTemplateBuildsResponse>('GET',
+  return (await sdkRequest<ListTemplateBuildsResponse>(
+          'GET',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}/builds',
+              '/${SdkUtils.pathSegment('template_id', templateId)}/builds',
           config: config,
           query: {'page_size': pageSize, 'page_token': pageToken},
           operationId: 'harnessListTemplateBuilds',
-          fromJsonRaw: (value) => ListTemplateBuildsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListTemplateBuildsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// ListTemplateBuilds returns build history for a template.
 ///
@@ -1927,27 +1962,29 @@ Future<ListTemplateBuildsResponse>
 /// [pageToken] Optional pagination cursor (opaque). Empty starts from the
 ///   beginning.
 Stream<SandboxTemplateBuild> harnessListTemplateBuildsPaginated(
-  ClientConfig config,
-  {required String templateId, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in harnessListTemplateBuildsPages(
-      config,
-      templateId: templateId,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {required String templateId,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in harnessListTemplateBuildsPages(
+    config,
+    templateId: templateId,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListTemplateBuildsPaginated], each with the answer it came in.
-Stream<SdkPage<ListTemplateBuildsResponse, SandboxTemplateBuild>> harnessListTemplateBuildsPages(
-  ClientConfig config,
-  {required String templateId, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListTemplateBuildsResponse, SandboxTemplateBuild>>
+    harnessListTemplateBuildsPages(ClientConfig config,
+        {required String templateId,
+        int? pageSize,
+        String? pageToken,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListTemplateBuilds(
@@ -1967,7 +2004,6 @@ Stream<SdkPage<ListTemplateBuildsResponse, SandboxTemplateBuild>> harnessListTem
   }
 }
 
-
 /// Retrieves a single build for a template. Use the template and build UUIDs to identify the build and inspect its
 /// status, timestamps, and any reported error.
 ///
@@ -1982,24 +2018,25 @@ Future<GetTemplateBuildResponse> harnessGetTemplateBuild(ClientConfig config,
   sdkValidateUuid('template_id', templateId);
   sdkValidateUuid('build_id', buildId);
 
-  return (await sdkRequest<GetTemplateBuildResponse>('GET',
+  return (await sdkRequest<GetTemplateBuildResponse>(
+          'GET',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}/builds'
-'/${SdkUtils.pathSegment('build_id', buildId)}',
+              '/${SdkUtils.pathSegment('template_id', templateId)}/builds'
+              '/${SdkUtils.pathSegment('build_id', buildId)}',
           config: config,
           operationId: 'harnessGetTemplateBuild',
-          fromJsonRaw: (value) => GetTemplateBuildResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetTemplateBuildResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
 ///
@@ -2028,19 +2065,19 @@ Future<ListTriggersResponse> harnessListTriggers(ClientConfig config,
             'status': status
           },
           operationId: 'harnessListTriggers',
-          fromJsonRaw: (value) => ListTriggersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListTriggersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
 ///
@@ -2050,29 +2087,32 @@ Future<ListTriggersResponse> harnessListTriggers(ClientConfig config,
 ///   from the beginning.
 /// [kind] Optional filter by trigger kind.
 /// [status] Optional filter by trigger status.
-Stream<Trigger> harnessListTriggersPaginated(
-  ClientConfig config,
-  {int? pageSize, String? pageToken, TriggerKind? kind, TriggerStatus? status, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in harnessListTriggersPages(
-      config,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      kind: kind,
-      status: status,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<Trigger> harnessListTriggersPaginated(ClientConfig config,
+    {int? pageSize,
+    String? pageToken,
+    TriggerKind? kind,
+    TriggerStatus? status,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in harnessListTriggersPages(
+    config,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    kind: kind,
+    status: status,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListTriggersPaginated], each with the answer it came in.
 Stream<SdkPage<ListTriggersResponse, Trigger>> harnessListTriggersPages(
-  ClientConfig config,
-  {int? pageSize, String? pageToken, TriggerKind? kind, TriggerStatus? status, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {int? pageSize,
+    String? pageToken,
+    TriggerKind? kind,
+    TriggerStatus? status,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListTriggers(
@@ -2092,7 +2132,6 @@ Stream<SdkPage<ListTriggersResponse, Trigger>> harnessListTriggersPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Validation is synchronous, so a mistake is a 400/409 at creation, not a silent miss at the first fire. Exactly one
 /// of `webhook` / `cron` must be present and match `kind`. kind=cron forbids a `webhook` block and requires a parseable
@@ -2134,7 +2173,8 @@ Future<CreateTriggerResponse> harnessCreateTrigger(ClientConfig config,
     CreateCronConfig? cron,
     RequestOptions? requestOptions}) async {
   validateLength('name', name, min: 1, max: 64);
-  sdkValidatePattern('name', name, '^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\$');
+  sdkValidatePattern(
+      'name', name, '^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\$');
   if (boundSessionId != null) {
     sdkValidateUuid('bound_session_id', boundSessionId);
   }
@@ -2153,7 +2193,8 @@ Future<CreateTriggerResponse> harnessCreateTrigger(ClientConfig config,
             'cron': SdkUtils.optional(cron)
           },
           operationId: 'harnessCreateTrigger',
-          fromJsonRaw: (value) => CreateTriggerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateTriggerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -2165,11 +2206,11 @@ Future<CreateTriggerResponse> harnessCreateTrigger(ClientConfig config,
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '502': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '503': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns the trigger that produced (fresh) or binds (reuse) the given session. Resolves to the row even after the
 /// trigger is soft-deleted.
@@ -2177,23 +2218,24 @@ Future<CreateTriggerResponse> harnessCreateTrigger(ClientConfig config,
 /// [sessionId] The session UUID.
 Future<GetTriggerResponse> harnessGetTriggerBySession(ClientConfig config,
     {required String sessionId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetTriggerResponse>('GET',
+  return (await sdkRequest<GetTriggerResponse>(
+          'GET',
           '/v2/agents/triggers/by-session'
-'/${SdkUtils.pathSegment('session_id', sessionId)}',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}',
           config: config,
           operationId: 'harnessGetTriggerBySession',
-          fromJsonRaw: (value) => GetTriggerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetTriggerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
 /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status` is
@@ -2203,8 +2245,11 @@ Future<GetTriggerResponse> harnessGetTriggerBySession(ClientConfig config,
 ///   server-clamped.
 /// [pageToken] Opaque keyset cursor returned by the previous page. Empty starts
 ///   from the beginning.
-Future<ListReusableSessionsResponse> harnessListReusableSessions(ClientConfig config,
-    {int? pageSize, String? pageToken, RequestOptions? requestOptions}) async {
+Future<ListReusableSessionsResponse> harnessListReusableSessions(
+    ClientConfig config,
+    {int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async {
   if (pageSize != null) {
     validateRange('page_size', pageSize, min: 1);
   }
@@ -2214,18 +2259,18 @@ Future<ListReusableSessionsResponse> harnessListReusableSessions(ClientConfig co
           config: config,
           query: {'page_size': pageSize, 'page_token': pageToken},
           operationId: 'harnessListReusableSessions',
-          fromJsonRaw: (value) => ListReusableSessionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListReusableSessionsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
 /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status` is
@@ -2236,26 +2281,26 @@ Future<ListReusableSessionsResponse> harnessListReusableSessions(ClientConfig co
 /// [pageToken] Opaque keyset cursor returned by the previous page. Empty starts
 ///   from the beginning.
 Stream<ReusableSession> harnessListReusableSessionsPaginated(
-  ClientConfig config,
-  {int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in harnessListReusableSessionsPages(
-      config,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+    ClientConfig config,
+    {int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in harnessListReusableSessionsPages(
+    config,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListReusableSessionsPaginated], each with the answer it came in.
-Stream<SdkPage<ListReusableSessionsResponse, ReusableSession>> harnessListReusableSessionsPages(
-  ClientConfig config,
-  {int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<ListReusableSessionsResponse, ReusableSession>>
+    harnessListReusableSessionsPages(ClientConfig config,
+        {int? pageSize,
+        String? pageToken,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListReusableSessions(
@@ -2274,7 +2319,6 @@ Stream<SdkPage<ListReusableSessionsResponse, ReusableSession>> harnessListReusab
   }
 }
 
-
 /// GetTrigger returns a single trigger by id. Write-only fields (webhook secret, output destination, session_template
 /// env values) are never included.
 ///
@@ -2285,18 +2329,18 @@ Future<GetTriggerResponse> harnessGetTrigger(ClientConfig config,
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}',
           config: config,
           operationId: 'harnessGetTrigger',
-          fromJsonRaw: (value) => GetTriggerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetTriggerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates a trigger's mutable settings, including its name, status, prompt template, output configuration, session
 /// configuration, and schedule. Supply only the fields you want to change; `kind` and `webhook.provider` cannot be
@@ -2336,7 +2380,8 @@ Future<GetTriggerResponse> harnessUpdateTrigger(ClientConfig config,
     RequestOptions? requestOptions}) async {
   if (name != null) {
     validateLength('name', name, min: 1, max: 64);
-    sdkValidatePattern('name', name, '^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\$');
+    sdkValidatePattern(
+        'name', name, '^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\$');
   }
   if (boundSessionId != null) {
     sdkValidateUuid('bound_session_id', boundSessionId);
@@ -2355,7 +2400,8 @@ Future<GetTriggerResponse> harnessUpdateTrigger(ClientConfig config,
             'cron': SdkUtils.optional(cron)
           },
           operationId: 'harnessUpdateTrigger',
-          fromJsonRaw: (value) => GetTriggerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetTriggerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -2368,11 +2414,11 @@ Future<GetTriggerResponse> harnessUpdateTrigger(ClientConfig config,
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '502': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '503': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Marks the trigger deleted, fails any pending executions, and purges the webhook secret / cron schedule. A fresh
 /// trigger owns no session; a reuse trigger only UNBINDS - it never destroys the customer's session. Execution history
@@ -2388,15 +2434,14 @@ Future<void> harnessDeleteTrigger(ClientConfig config,
           operationId: 'harnessDeleteTrigger',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
 ///
@@ -2406,20 +2451,21 @@ Future<void> harnessDeleteTrigger(ClientConfig config,
 /// [pageToken] Opaque keyset cursor returned by the previous page. Empty starts
 ///   from the beginning.
 /// [status] Optional filter by execution status.
-Future<ListTriggerExecutionsResponse>
-    harnessListTriggerExecutions(ClientConfig config,
-        {required String triggerId,
-        int? pageSize,
-        String? pageToken,
-        TriggerExecutionStatus? status,
-        RequestOptions? requestOptions}) async {
+Future<ListTriggerExecutionsResponse> harnessListTriggerExecutions(
+    ClientConfig config,
+    {required String triggerId,
+    int? pageSize,
+    String? pageToken,
+    TriggerExecutionStatus? status,
+    RequestOptions? requestOptions}) async {
   if (pageSize != null) {
     validateRange('page_size', pageSize, min: 1);
   }
 
-  return (await sdkRequest<ListTriggerExecutionsResponse>('GET',
+  return (await sdkRequest<ListTriggerExecutionsResponse>(
+          'GET',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/executions',
+              '/executions',
           config: config,
           query: {
             'page_size': pageSize,
@@ -2427,19 +2473,19 @@ Future<ListTriggerExecutionsResponse>
             'status': status
           },
           operationId: 'harnessListTriggerExecutions',
-          fromJsonRaw: (value) => ListTriggerExecutionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListTriggerExecutionsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
 ///
@@ -2450,40 +2496,35 @@ Future<ListTriggerExecutionsResponse>
 ///   from the beginning.
 /// [status] Optional filter by execution status.
 Stream<TriggerExecution> harnessListTriggerExecutionsPaginated(
-  ClientConfig config,
-  {
-    required String triggerId,
-    int? pageSize,
-    String? pageToken,
-    TriggerExecutionStatus? status,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in harnessListTriggerExecutionsPages(
-      config,
-      triggerId: triggerId,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      status: status,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String triggerId,
+  int? pageSize,
+  String? pageToken,
+  TriggerExecutionStatus? status,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in harnessListTriggerExecutionsPages(
+    config,
+    triggerId: triggerId,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    status: status,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [harnessListTriggerExecutionsPaginated], each with the answer it came in.
-Stream<SdkPage<ListTriggerExecutionsResponse, TriggerExecution>> harnessListTriggerExecutionsPages(
-  ClientConfig config,
-  {
-    required String triggerId,
-    int? pageSize,
-    String? pageToken,
-    TriggerExecutionStatus? status,
-    RequestOptions? requestOptions,
-  }
-) async* {
+Stream<SdkPage<ListTriggerExecutionsResponse, TriggerExecution>>
+    harnessListTriggerExecutionsPages(
+  ClientConfig config, {
+  required String triggerId,
+  int? pageSize,
+  String? pageToken,
+  TriggerExecutionStatus? status,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await harnessListTriggerExecutions(
@@ -2504,34 +2545,34 @@ Stream<SdkPage<ListTriggerExecutionsResponse, TriggerExecution>> harnessListTrig
   }
 }
 
-
 /// Returns the full execution row, including the `payload`, `output_text`, and `output_truncated` fields omitted from
 /// list items.
 ///
 /// [triggerId] The trigger UUID.
 /// [executionId] The execution UUID.
-Future<GetTriggerExecutionResponse>
-    harnessGetTriggerExecution(ClientConfig config,
-        {required String triggerId,
-        required String executionId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetTriggerExecutionResponse>('GET',
+Future<GetTriggerExecutionResponse> harnessGetTriggerExecution(
+    ClientConfig config,
+    {required String triggerId,
+    required String executionId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<GetTriggerExecutionResponse>(
+          'GET',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/executions/${SdkUtils.pathSegment('execution_id', executionId)}',
+              '/executions/${SdkUtils.pathSegment('execution_id', executionId)}',
           config: config,
           operationId: 'harnessGetTriggerExecution',
-          fromJsonRaw: (value) => GetTriggerExecutionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => GetTriggerExecutionResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Fails the execution and frees the trigger's in-flight slot. A fresh-mode session is destroyed outright. A reuse-mode
 /// session is only paused, not stopped - harness has no run-interrupt call, so the agent's turn may still be in flight
@@ -2543,20 +2584,22 @@ Future<GetTriggerExecutionResponse>
 /// [force] Cancel even if the execution has not started a run yet (the worker's
 ///   own dispatch may still be in flight). Without this, that case returns 409;
 ///   reclaim clears it automatically within 15m regardless.
-Future<GetTriggerExecutionResponse>
-    harnessCancelTriggerExecution(ClientConfig config,
-        {required String triggerId,
-        required String executionId,
-        bool? force,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetTriggerExecutionResponse>('POST',
+Future<GetTriggerExecutionResponse> harnessCancelTriggerExecution(
+    ClientConfig config,
+    {required String triggerId,
+    required String executionId,
+    bool? force,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<GetTriggerExecutionResponse>(
+          'POST',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/executions/${SdkUtils.pathSegment('execution_id', executionId)}'
-'/cancel',
+              '/executions/${SdkUtils.pathSegment('execution_id', executionId)}'
+              '/cancel',
           config: config,
           query: {'force': force},
           operationId: 'harnessCancelTriggerExecution',
-          fromJsonRaw: (value) => GetTriggerExecutionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => GetTriggerExecutionResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -2564,11 +2607,11 @@ Future<GetTriggerExecutionResponse>
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Webhook triggers only (409 for cron). Issues a new secret (shown once) and moves the old value to the previous slot,
 /// where it keeps verifying deliveries until previous_secret_expires_at. Default grace is 5 minutes when
@@ -2592,13 +2635,15 @@ Future<RotateSecretResponse> harnessPostTriggerRotateSecret(ClientConfig config,
     validateRange('grace_period_seconds', gracePeriodSeconds, min: 0);
   }
 
-  return (await sdkRequest<RotateSecretResponse>('POST',
+  return (await sdkRequest<RotateSecretResponse>(
+          'POST',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/rotate-secret',
+              '/rotate-secret',
           config: config,
           query: {'grace_period_seconds': gracePeriodSeconds},
           operationId: 'harnessPostTriggerRotateSecret',
-          fromJsonRaw: (value) => RotateSecretResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RotateSecretResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -2607,11 +2652,11 @@ Future<RotateSecretResponse> harnessPostTriggerRotateSecret(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Receives a signed webhook delivery from an external system for a trigger. The caller is the external system, and
 /// each delivery is authenticated with the trigger's provider-specific signature or token. Successful deliveries are
@@ -2633,42 +2678,45 @@ Future<WebhookAcceptedResponse> harnessPostTriggerWebhook(ClientConfig config,
     {required String triggerId,
     required List<int> body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<WebhookAcceptedResponse>('POST',
+  return (await sdkRequest<WebhookAcceptedResponse>(
+          'POST',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/webhook',
+              '/webhook',
           config: config,
           body: body,
           contentType: 'application/octet-stream',
           operationId: 'harnessPostTriggerWebhook',
-          fromJsonRaw: (value) => WebhookAcceptedResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              WebhookAcceptedResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
-
 /// A static, code-defined registry (not a database table), webhook-only. Cron triggers have no provider and never call
 /// this. Used to populate the provider dropdown with display name, docs link, paste hint, and the signature scheme.
-Future<ListWebhookProvidersResponse> harnessListWebhookProviders(ClientConfig config,
+Future<ListWebhookProvidersResponse> harnessListWebhookProviders(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<ListWebhookProvidersResponse>(
           'GET', '/v2/agents/webhook-providers',
           config: config,
           operationId: 'harnessListWebhookProviders',
-          fromJsonRaw: (value) => ListWebhookProvidersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListWebhookProvidersResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

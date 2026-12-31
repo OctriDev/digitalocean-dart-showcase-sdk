@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class BlockStorageActionsNamespace {
   final ClientConfig _config;
   BlockStorageActionsNamespace(ClientConfig config) : _config = config;
+
   /// Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or
   /// `detach` and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to paginate
   /// the results.
@@ -106,5 +107,4 @@ class BlockStorageActionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,35 +8,52 @@ part of 'action_gateway.dart';
 class CreateSessionResponse implements SdkJsonModel {
   /// The created session.
   final Session? session;
+
   /// URL of the session's MCP endpoint, for the agent to connect to.
   final String? mcpUrl;
+
   /// Canonical, version-pinned selected tool references. Empty when the session exposes every tool.
   final List<String>? tools;
 
   const CreateSessionResponse({this.session, this.mcpUrl, this.tools});
 
-  CreateSessionResponse Function({Session? session, String? mcpUrl, List<String>? tools}) get copyWith => _copyWith;
+  CreateSessionResponse Function(
+      {Session? session,
+      String? mcpUrl,
+      List<String>? tools}) get copyWith => _copyWith;
 
   CreateSessionResponse _copyWith({
     Object? session = sdkOmittedValue,
     Object? mcpUrl = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => CreateSessionResponse(
-    session: identical(session, sdkOmittedValue) ? this.session : session as Session?,
-    mcpUrl: identical(mcpUrl, sdkOmittedValue) ? this.mcpUrl : mcpUrl as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<String>?,
-  );
+  }) =>
+      CreateSessionResponse(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as Session?,
+        mcpUrl: identical(mcpUrl, sdkOmittedValue)
+            ? this.mcpUrl
+            : mcpUrl as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<String>?,
+      );
 
-  factory CreateSessionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSessionResponse(
-    session: json['session'] != null ? Session.fromJson(json['session'] as Map<String, dynamic>) : null,
-    mcpUrl: json['mcpUrl'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CreateSessionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSessionResponse(
+            session: json['session'] != null
+                ? Session.fromJson(json['session'] as Map<String, dynamic>)
+                : null,
+            mcpUrl: json['mcpUrl'] as String?,
+            tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (session case final value?) 'session': value.toJson(),
-    if (mcpUrl case final value?) 'mcpUrl': value,
-    if (tools case final value?) 'tools': value,
-  };
+        if (session case final value?) 'session': value.toJson(),
+        if (mcpUrl case final value?) 'mcpUrl': value,
+        if (tools case final value?) 'tools': value,
+      };
 }

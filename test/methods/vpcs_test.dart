@@ -3,7 +3,8 @@
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
 import 'package:octridev_digitalocean/methods/vpcs.dart' as vpcs_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -46,7 +47,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vpcsCreatePeerings answers 401 with its declared error body', () async {
+    test('vpcsCreatePeerings answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcs_create_peerings', '401');
       await example.expectError(
         401,
@@ -60,26 +62,32 @@ void main() {
     });
 
     test('vpcsDelete', () async {
-      await vpcs_methods.vpcsDelete(config, vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      await vpcs_methods.vpcsDelete(config,
+          vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
     });
 
     test('vpcsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('vpcs_delete', '401');
       await example.expectError(
         401,
-        () => vpcs_methods.vpcsDelete(config, vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => vpcs_methods.vpcsDelete(config,
+            vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
     test('vpcsGet', () async {
       final example = MethodExample('vpcs_get');
-      final actual = await vpcs_methods.vpcsGet(config, vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      final actual = await vpcs_methods.vpcsGet(config,
+          vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
       example.expectAnswer(actual);
     });
 
     test('vpcsGet answers 401 with its declared error body', () async {
       final example = MethodExample('vpcs_get', '401');
-      await example.expectError(401, () => vpcs_methods.vpcsGet(config, vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'));
+      await example.expectError(
+          401,
+          () => vpcs_methods.vpcsGet(config,
+              vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'));
     });
 
     test('vpcsList', () async {
@@ -90,7 +98,8 @@ void main() {
 
     test('vpcsList answers 401 with its declared error body', () async {
       final example = MethodExample('vpcs_list', '401');
-      await example.expectError(401, () => vpcs_methods.vpcsList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401, () => vpcs_methods.vpcsList(config, perPage: 2, page: 1));
     });
 
     test('vpcsListMembers', () async {
@@ -134,7 +143,8 @@ void main() {
       final example = MethodExample('vpcs_list_peerings', '401');
       await example.expectError(
         401,
-        () => vpcs_methods.vpcsListPeerings(config, vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6', perPage: 2, page: 1),
+        () => vpcs_methods.vpcsListPeerings(config,
+            vpcId: '4de7ac8b-495b-4884-9a69-1050c6793cd6', perPage: 2, page: 1),
       );
     });
 
@@ -175,7 +185,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vpcsPatchPeerings answers 401 with its declared error body', () async {
+    test('vpcsPatchPeerings answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcs_patch_peerings', '401');
       await example.expectError(
         401,

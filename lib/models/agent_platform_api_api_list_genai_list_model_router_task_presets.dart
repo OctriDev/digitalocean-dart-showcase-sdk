@@ -8,12 +8,15 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListModelRouterTaskPresetsOutput implements SdkJsonModel {
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// The task presets
   final List<ApiModelRouterTaskPreset>? tasks;
 
-  const ApiListModelRouterTaskPresetsOutput({this.links, this.meta, this.tasks});
+  const ApiListModelRouterTaskPresetsOutput(
+      {this.links, this.meta, this.tasks});
 
   ApiListModelRouterTaskPresetsOutput Function({
     ApiLinks? links,
@@ -25,23 +28,38 @@ class ApiListModelRouterTaskPresetsOutput implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? tasks = sdkOmittedValue,
-  }) => ApiListModelRouterTaskPresetsOutput(
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    tasks: identical(tasks, sdkOmittedValue) ? this.tasks : tasks as List<ApiModelRouterTaskPreset>?,
-  );
+  }) =>
+      ApiListModelRouterTaskPresetsOutput(
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        tasks: identical(tasks, sdkOmittedValue)
+            ? this.tasks
+            : tasks as List<ApiModelRouterTaskPreset>?,
+      );
 
-  factory ApiListModelRouterTaskPresetsOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListModelRouterTaskPresetsOutput(
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    tasks: (json['tasks'] as List?)?.map((e) => ApiModelRouterTaskPreset.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiListModelRouterTaskPresetsOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListModelRouterTaskPresetsOutput(
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            tasks: (json['tasks'] as List?)
+                ?.map((e) => ApiModelRouterTaskPreset.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (tasks case final value?) 'tasks': value.map((item) => item.toJson()).toList(),
-  };
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (tasks case final value?)
+          'tasks': value.map((item) => item.toJson()).toList(),
+      };
 }

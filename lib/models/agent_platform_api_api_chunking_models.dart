@@ -6,41 +6,56 @@ part of 'agent_platform_api_api_chunking.dart';
 // agent_platform_api_api_chunking domain models
 /// Typed representation of the `ApiChunkingAlgorithm` API schema.
 final class ApiChunkingAlgorithm {
-
   final String value;
 
   const ApiChunkingAlgorithm._(this.value);
 
-  factory ApiChunkingAlgorithm.fromJson(String value) => ApiChunkingAlgorithm._(value);
+  factory ApiChunkingAlgorithm.fromJson(String value) =>
+      ApiChunkingAlgorithm._(value);
 
-  static const chunkingAlgorithmUnknown = ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_UNKNOWN');
-  static const chunkingAlgorithmSectionBased = ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_SECTION_BASED');
-  static const chunkingAlgorithmHierarchical = ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_HIERARCHICAL');
-  static const chunkingAlgorithmSemantic = ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_SEMANTIC');
-  static const chunkingAlgorithmFixedLength = ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_FIXED_LENGTH');
+  static const chunkingAlgorithmUnknown =
+      ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_UNKNOWN');
+  static const chunkingAlgorithmSectionBased =
+      ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_SECTION_BASED');
+  static const chunkingAlgorithmHierarchical =
+      ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_HIERARCHICAL');
+  static const chunkingAlgorithmSemantic =
+      ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_SEMANTIC');
+  static const chunkingAlgorithmFixedLength =
+      ApiChunkingAlgorithm._('CHUNKING_ALGORITHM_FIXED_LENGTH');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiChunkingAlgorithm && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiChunkingAlgorithm && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `ApiChunkingOptions` API schema.
 class ApiChunkingOptions implements SdkJsonModel {
   /// Optional `int64`-formatted value serialized in the `child_chunk_size` wire field.
   final int? childChunkSize;
+
   /// Common options
   final int? maxChunkSize;
+
   /// Hierarchical options
   final int? parentChunkSize;
+
   /// Semantic options
   final double? semanticThreshold;
 
-  const ApiChunkingOptions({this.childChunkSize, this.maxChunkSize, this.parentChunkSize, this.semanticThreshold});
+  const ApiChunkingOptions(
+      {this.childChunkSize,
+      this.maxChunkSize,
+      this.parentChunkSize,
+      this.semanticThreshold});
 
   ApiChunkingOptions Function({
     int? childChunkSize,
@@ -54,28 +69,40 @@ class ApiChunkingOptions implements SdkJsonModel {
     Object? maxChunkSize = sdkOmittedValue,
     Object? parentChunkSize = sdkOmittedValue,
     Object? semanticThreshold = sdkOmittedValue,
-  }) => ApiChunkingOptions(
-    childChunkSize: identical(childChunkSize, sdkOmittedValue) ? this.childChunkSize : childChunkSize as int?,
-    maxChunkSize: identical(maxChunkSize, sdkOmittedValue) ? this.maxChunkSize : maxChunkSize as int?,
-    parentChunkSize: identical(parentChunkSize, sdkOmittedValue) ? this.parentChunkSize : parentChunkSize as int?,
-    semanticThreshold: identical(
-      semanticThreshold,
-      sdkOmittedValue,
-    ) ? this.semanticThreshold : semanticThreshold as double?,
-  );
+  }) =>
+      ApiChunkingOptions(
+        childChunkSize: identical(childChunkSize, sdkOmittedValue)
+            ? this.childChunkSize
+            : childChunkSize as int?,
+        maxChunkSize: identical(maxChunkSize, sdkOmittedValue)
+            ? this.maxChunkSize
+            : maxChunkSize as int?,
+        parentChunkSize: identical(parentChunkSize, sdkOmittedValue)
+            ? this.parentChunkSize
+            : parentChunkSize as int?,
+        semanticThreshold: identical(
+          semanticThreshold,
+          sdkOmittedValue,
+        )
+            ? this.semanticThreshold
+            : semanticThreshold as double?,
+      );
 
-  factory ApiChunkingOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiChunkingOptions(
-    childChunkSize: (json['child_chunk_size'] as num?)?.toInt(),
-    maxChunkSize: (json['max_chunk_size'] as num?)?.toInt(),
-    parentChunkSize: (json['parent_chunk_size'] as num?)?.toInt(),
-    semanticThreshold: (json['semantic_threshold'] as num?)?.toDouble(),
-  ), json);
+  factory ApiChunkingOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiChunkingOptions(
+            childChunkSize: (json['child_chunk_size'] as num?)?.toInt(),
+            maxChunkSize: (json['max_chunk_size'] as num?)?.toInt(),
+            parentChunkSize: (json['parent_chunk_size'] as num?)?.toInt(),
+            semanticThreshold: (json['semantic_threshold'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (childChunkSize case final value?) 'child_chunk_size': value,
-    if (maxChunkSize case final value?) 'max_chunk_size': value,
-    if (parentChunkSize case final value?) 'parent_chunk_size': value,
-    if (semanticThreshold case final value?) 'semantic_threshold': value,
-  };
+        if (childChunkSize case final value?) 'child_chunk_size': value,
+        if (maxChunkSize case final value?) 'max_chunk_size': value,
+        if (parentChunkSize case final value?) 'parent_chunk_size': value,
+        if (semanticThreshold case final value?) 'semantic_threshold': value,
+      };
 }

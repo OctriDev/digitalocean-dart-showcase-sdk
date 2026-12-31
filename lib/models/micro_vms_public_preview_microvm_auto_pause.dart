@@ -9,30 +9,40 @@ part of 'micro_vms_public_preview.dart';
 class MicrovmAutoPause implements SdkJsonModel {
   /// Whether auto-pause is on. Always `true`.
   final bool? enabled;
+
   /// How long the MicroVM is idle before it pauses, as a duration such as `30s`, `5m`, or `1h`. Defaults to `5m`. The
   /// maximum is `4h`. Responses show the duration in the form `5m0s`.
   final String? idleTimeout;
 
   const MicrovmAutoPause({this.enabled, this.idleTimeout});
 
-  MicrovmAutoPause Function({bool? enabled, String? idleTimeout}) get copyWith => _copyWith;
+  MicrovmAutoPause Function({bool? enabled, String? idleTimeout})
+      get copyWith => _copyWith;
 
   MicrovmAutoPause _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? idleTimeout = sdkOmittedValue,
-  }) => MicrovmAutoPause(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    idleTimeout: identical(idleTimeout, sdkOmittedValue) ? this.idleTimeout : idleTimeout as String?,
-  );
+  }) =>
+      MicrovmAutoPause(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        idleTimeout: identical(idleTimeout, sdkOmittedValue)
+            ? this.idleTimeout
+            : idleTimeout as String?,
+      );
 
-  factory MicrovmAutoPause.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MicrovmAutoPause(
-    enabled: json['enabled'] as bool?,
-    idleTimeout: json['idle_timeout'] as String?,
-  ), json);
+  factory MicrovmAutoPause.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MicrovmAutoPause(
+            enabled: json['enabled'] as bool?,
+            idleTimeout: json['idle_timeout'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    if (idleTimeout case final value?) 'idle_timeout': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+        if (idleTimeout case final value?) 'idle_timeout': value,
+      };
 }

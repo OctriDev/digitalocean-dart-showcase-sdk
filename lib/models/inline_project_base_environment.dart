@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The environment of the project's resources.
 final class ProjectBaseEnvironment {
-
   final String value;
 
   const ProjectBaseEnvironment._(this.value);
 
-  factory ProjectBaseEnvironment.fromJson(String value) => ProjectBaseEnvironment._(value);
+  factory ProjectBaseEnvironment.fromJson(String value) =>
+      ProjectBaseEnvironment._(value);
 
   static const development = ProjectBaseEnvironment._('Development');
   static const staging = ProjectBaseEnvironment._('Staging');
@@ -19,22 +19,25 @@ final class ProjectBaseEnvironment {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectBaseEnvironment && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectBaseEnvironment && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The environment of the project's resources.
 final class ProjectBaseRequestEnvironment {
-
   final String value;
 
   const ProjectBaseRequestEnvironment._(this.value);
 
-  factory ProjectBaseRequestEnvironment.fromJson(String value) => ProjectBaseRequestEnvironment._(value);
+  factory ProjectBaseRequestEnvironment.fromJson(String value) =>
+      ProjectBaseRequestEnvironment._(value);
 
   static const development = ProjectBaseRequestEnvironment._('Development');
   static const staging = ProjectBaseRequestEnvironment._('Staging');
@@ -42,22 +45,25 @@ final class ProjectBaseRequestEnvironment {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectBaseRequestEnvironment && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectBaseRequestEnvironment && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Prometheus error category.
 final class PromErrorErrorType {
-
   final String value;
 
   const PromErrorErrorType._(this.value);
 
-  factory PromErrorErrorType.fromJson(String value) => PromErrorErrorType._(value);
+  factory PromErrorErrorType.fromJson(String value) =>
+      PromErrorErrorType._(value);
 
   static const badData = PromErrorErrorType._('bad_data');
   static const internal = PromErrorErrorType._('internal');
@@ -68,17 +74,19 @@ final class PromErrorErrorType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromErrorErrorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromErrorErrorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `status` wire field.
 final class PromErrorStatus {
-
   final String value;
 
   const PromErrorStatus._(this.value);
@@ -89,43 +97,49 @@ final class PromErrorStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromErrorStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromErrorStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `resultType` wire field.
 final class PromMatrixDataResultType {
-
   final String value;
 
   const PromMatrixDataResultType._(this.value);
 
-  factory PromMatrixDataResultType.fromJson(String value) => PromMatrixDataResultType._(value);
+  factory PromMatrixDataResultType.fromJson(String value) =>
+      PromMatrixDataResultType._(value);
 
   static const matrix = PromMatrixDataResultType._('matrix');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromMatrixDataResultType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromMatrixDataResultType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `resultType` wire field.
 final class PromQueryDataResultType {
-
   final String value;
 
   const PromQueryDataResultType._(this.value);
 
-  factory PromQueryDataResultType.fromJson(String value) => PromQueryDataResultType._(value);
+  factory PromQueryDataResultType.fromJson(String value) =>
+      PromQueryDataResultType._(value);
 
   static const vector = PromQueryDataResultType._('vector');
   static const matrix = PromQueryDataResultType._('matrix');
@@ -134,96 +148,111 @@ final class PromQueryDataResultType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromQueryDataResultType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromQueryDataResultType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `status` wire field.
 final class PromQueryRangeResponseStatus {
-
   final String value;
 
   const PromQueryRangeResponseStatus._(this.value);
 
-  factory PromQueryRangeResponseStatus.fromJson(String value) => PromQueryRangeResponseStatus._(value);
+  factory PromQueryRangeResponseStatus.fromJson(String value) =>
+      PromQueryRangeResponseStatus._(value);
 
   static const success = PromQueryRangeResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromQueryRangeResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromQueryRangeResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `status` wire field.
 final class PromQueryResponseStatus {
-
   final String value;
 
   const PromQueryResponseStatus._(this.value);
 
-  factory PromQueryResponseStatus.fromJson(String value) => PromQueryResponseStatus._(value);
+  factory PromQueryResponseStatus.fromJson(String value) =>
+      PromQueryResponseStatus._(value);
 
   static const success = PromQueryResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromQueryResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromQueryResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `status` wire field.
 final class PromSeriesResponseStatus {
-
   final String value;
 
   const PromSeriesResponseStatus._(this.value);
 
-  factory PromSeriesResponseStatus.fromJson(String value) => PromSeriesResponseStatus._(value);
+  factory PromSeriesResponseStatus.fromJson(String value) =>
+      PromSeriesResponseStatus._(value);
 
   static const success = PromSeriesResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromSeriesResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromSeriesResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `status` wire field.
 final class PromStringListResponseStatus {
-
   final String value;
 
   const PromStringListResponseStatus._(this.value);
 
-  factory PromStringListResponseStatus.fromJson(String value) => PromStringListResponseStatus._(value);
+  factory PromStringListResponseStatus.fromJson(String value) =>
+      PromStringListResponseStatus._(value);
 
   static const success = PromStringListResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromStringListResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromStringListResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Comparison operator for the filter. Allowed values:
@@ -234,52 +263,65 @@ final class PromStringListResponseStatus {
 /// - `FILTER_OPERATOR_GREATER_THAN` = `greater_than`
 /// - `FILTER_OPERATOR_GREATER_THAN_OR_EQUAL` = `greater_than_or_equal`
 final class QueryFilterOperator {
-
   final String value;
 
   const QueryFilterOperator._(this.value);
 
-  factory QueryFilterOperator.fromJson(String value) => QueryFilterOperator._(value);
+  factory QueryFilterOperator.fromJson(String value) =>
+      QueryFilterOperator._(value);
 
-  static const filterOperatorEqual = QueryFilterOperator._('FILTER_OPERATOR_EQUAL');
-  static const filterOperatorNotEqual = QueryFilterOperator._('FILTER_OPERATOR_NOT_EQUAL');
-  static const filterOperatorLessThan = QueryFilterOperator._('FILTER_OPERATOR_LESS_THAN');
-  static const filterOperatorLessThanOrEqual = QueryFilterOperator._('FILTER_OPERATOR_LESS_THAN_OR_EQUAL');
-  static const filterOperatorGreaterThan = QueryFilterOperator._('FILTER_OPERATOR_GREATER_THAN');
-  static const filterOperatorGreaterThanOrEqual = QueryFilterOperator._('FILTER_OPERATOR_GREATER_THAN_OR_EQUAL');
+  static const filterOperatorEqual =
+      QueryFilterOperator._('FILTER_OPERATOR_EQUAL');
+  static const filterOperatorNotEqual =
+      QueryFilterOperator._('FILTER_OPERATOR_NOT_EQUAL');
+  static const filterOperatorLessThan =
+      QueryFilterOperator._('FILTER_OPERATOR_LESS_THAN');
+  static const filterOperatorLessThanOrEqual =
+      QueryFilterOperator._('FILTER_OPERATOR_LESS_THAN_OR_EQUAL');
+  static const filterOperatorGreaterThan =
+      QueryFilterOperator._('FILTER_OPERATOR_GREATER_THAN');
+  static const filterOperatorGreaterThanOrEqual =
+      QueryFilterOperator._('FILTER_OPERATOR_GREATER_THAN_OR_EQUAL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is QueryFilterOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is QueryFilterOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined,
 /// all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration
 /// acl-pubsub-default.
 final class RedisAdvancedConfigRedisAclChannelsDefault {
-
   final String value;
 
   const RedisAdvancedConfigRedisAclChannelsDefault._(this.value);
 
   factory RedisAdvancedConfigRedisAclChannelsDefault.fromJson(String value) =>
-    RedisAdvancedConfigRedisAclChannelsDefault._(value);
+      RedisAdvancedConfigRedisAclChannelsDefault._(value);
 
-  static const allchannels = RedisAdvancedConfigRedisAclChannelsDefault._('allchannels');
-  static const resetchannels = RedisAdvancedConfigRedisAclChannelsDefault._('resetchannels');
+  static const allchannels =
+      RedisAdvancedConfigRedisAclChannelsDefault._('allchannels');
+  static const resetchannels =
+      RedisAdvancedConfigRedisAclChannelsDefault._('resetchannels');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RedisAdvancedConfigRedisAclChannelsDefault && other.value == value;
+  bool operator ==(Object other) =>
+      other is RedisAdvancedConfigRedisAclChannelsDefault &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

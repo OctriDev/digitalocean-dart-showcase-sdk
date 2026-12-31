@@ -12,24 +12,29 @@ class NfsActionDetachParams implements SdkJsonModel {
 
   NfsActionDetachParams Function({String vpcId}) get copyWith => _copyWith;
 
-  NfsActionDetachParams _copyWith({Object? vpcId = sdkOmittedValue}) => NfsActionDetachParams(
-    vpcId: identical(vpcId, sdkOmittedValue) ? this.vpcId : vpcId as String,
-  );
+  NfsActionDetachParams _copyWith({Object? vpcId = sdkOmittedValue}) =>
+      NfsActionDetachParams(
+        vpcId: identical(vpcId, sdkOmittedValue) ? this.vpcId : vpcId as String,
+      );
 
-  factory NfsActionDetachParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsActionDetachParams(
-    vpcId: sdkRequired<String>(json['vpc_id'] as String?, 'vpc_id'),
-  ), json);
+  factory NfsActionDetachParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NfsActionDetachParams(
+            vpcId: sdkRequired<String>(json['vpc_id'] as String?, 'vpc_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'vpc_id': vpcId,
-  };
+        'vpc_id': vpcId,
+      };
 }
 
 /// Typed representation of the `NfsActionDetach` API schema.
 class NfsActionDetach implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;
+
   /// The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
   final String? region;
   final NfsActionDetachParams? params;
@@ -46,25 +51,39 @@ class NfsActionDetach implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? params = sdkOmittedValue,
-  }) => NfsActionDetach(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NfsActionType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    params: identical(params, sdkOmittedValue) ? this.params : params as NfsActionDetachParams?,
-  );
+  }) =>
+      NfsActionDetach(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NfsActionType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        params: identical(params, sdkOmittedValue)
+            ? this.params
+            : params as NfsActionDetachParams?,
+      );
 
-  factory NfsActionDetach.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsActionDetach(
-    type: sdkRequired<NfsActionType>(
-      json['type'] != null ? NfsActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: json['region'] as String?,
-    params: json['params'] != null ? NfsActionDetachParams.fromJson(json['params'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NfsActionDetach.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NfsActionDetach(
+        type: sdkRequired<NfsActionType>(
+          json['type'] != null
+              ? NfsActionType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        region: json['region'] as String?,
+        params: json['params'] != null
+            ? NfsActionDetachParams.fromJson(
+                json['params'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (region case final value?) 'region': value,
-    if (params case final value?) 'params': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (region case final value?) 'region': value,
+        if (params case final value?) 'params': value.toJson(),
+      };
 }

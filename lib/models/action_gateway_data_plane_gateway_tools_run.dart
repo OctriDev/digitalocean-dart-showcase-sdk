@@ -8,92 +8,124 @@ part of 'action_gateway_data_plane.dart';
 class InvokeToolsItem implements SdkJsonModel {
   /// The 0-based position of the call in the request.
   final int? index;
+
   /// The canonical tool name.
   final String? tool;
+
   /// The tool version that ran.
   final String? version;
+
   /// The result of one tool call. Check `status` before reading `output`. A call that needs approval, authorization, or
   /// connection setup fails with a `_meta.status` that names the step to complete.
   final ToolResult? result;
 
   const InvokeToolsItem({this.index, this.tool, this.version, this.result});
 
-  InvokeToolsItem Function({int? index, String? tool, String? version, ToolResult? result}) get copyWith => _copyWith;
+  InvokeToolsItem Function(
+      {int? index,
+      String? tool,
+      String? version,
+      ToolResult? result}) get copyWith => _copyWith;
 
   InvokeToolsItem _copyWith({
     Object? index = sdkOmittedValue,
     Object? tool = sdkOmittedValue,
     Object? version = sdkOmittedValue,
     Object? result = sdkOmittedValue,
-  }) => InvokeToolsItem(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int?,
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    result: identical(result, sdkOmittedValue) ? this.result : result as ToolResult?,
-  );
+  }) =>
+      InvokeToolsItem(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int?,
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as ToolResult?,
+      );
 
-  factory InvokeToolsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InvokeToolsItem(
-    index: (json['index'] as num?)?.toInt(),
-    tool: json['tool'] as String?,
-    version: json['version'] as String?,
-    result: json['result'] != null ? ToolResult.fromJson(json['result'] as Map<String, dynamic>) : null,
-  ), json);
+  factory InvokeToolsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InvokeToolsItem(
+        index: (json['index'] as num?)?.toInt(),
+        tool: json['tool'] as String?,
+        version: json['version'] as String?,
+        result: json['result'] != null
+            ? ToolResult.fromJson(json['result'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (index case final value?) 'index': value,
-    if (tool case final value?) 'tool': value,
-    if (version case final value?) 'version': value,
-    if (result case final value?) 'result': value.toJson(),
-  };
+        if (index case final value?) 'index': value,
+        if (tool case final value?) 'tool': value,
+        if (version case final value?) 'version': value,
+        if (result case final value?) 'result': value.toJson(),
+      };
 }
 
 /// Typed representation of the `InvokeToolsRequest` API schema.
 class InvokeToolsRequest implements SdkJsonModel {
   /// One sentence explaining why the tools are being called. Values longer than 512 characters are truncated.
   final String? rationale;
+
   /// The tool calls to run in parallel.
   final List<ToolCall> tools;
 
   const InvokeToolsRequest({this.rationale, required this.tools});
 
-  InvokeToolsRequest Function({String? rationale, List<ToolCall> tools}) get copyWith => _copyWith;
+  InvokeToolsRequest Function({String? rationale, List<ToolCall> tools})
+      get copyWith => _copyWith;
 
   InvokeToolsRequest _copyWith({
     Object? rationale = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => InvokeToolsRequest(
-    rationale: identical(rationale, sdkOmittedValue) ? this.rationale : rationale as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<ToolCall>,
-  );
+  }) =>
+      InvokeToolsRequest(
+        rationale: identical(rationale, sdkOmittedValue)
+            ? this.rationale
+            : rationale as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<ToolCall>,
+      );
 
-  factory InvokeToolsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InvokeToolsRequest(
-    rationale: json['rationale'] as String?,
-    tools: sdkRequired<List<ToolCall>>(
-      (json['tools'] as List?)?.map((e) => ToolCall.fromJson(e as Map<String, dynamic>)).toList(),
-      'tools',
-    ),
-  ), json);
+  factory InvokeToolsRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InvokeToolsRequest(
+            rationale: json['rationale'] as String?,
+            tools: sdkRequired<List<ToolCall>>(
+              (json['tools'] as List?)
+                  ?.map((e) => ToolCall.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'tools',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (rationale case final value?) 'rationale': value,
-    'tools': tools.map((item) => item.toJson()).toList(),
-  };
+        if (rationale case final value?) 'rationale': value,
+        'tools': tools.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `InvokeToolsResponse` API schema.
 class InvokeToolsResponse implements SdkJsonModel {
   /// Optional `integer` value serialized in the `total_count` wire field.
   final int? totalCount;
+
   /// Optional `integer` value serialized in the `success_count` wire field.
   final int? successCount;
+
   /// Optional `integer` value serialized in the `error_count` wire field.
   final int? errorCount;
+
   /// One result per call, in request order.
   final List<InvokeToolsItem>? results;
 
-  const InvokeToolsResponse({this.totalCount, this.successCount, this.errorCount, this.results});
+  const InvokeToolsResponse(
+      {this.totalCount, this.successCount, this.errorCount, this.results});
 
   InvokeToolsResponse Function({
     int? totalCount,
@@ -107,64 +139,93 @@ class InvokeToolsResponse implements SdkJsonModel {
     Object? successCount = sdkOmittedValue,
     Object? errorCount = sdkOmittedValue,
     Object? results = sdkOmittedValue,
-  }) => InvokeToolsResponse(
-    totalCount: identical(totalCount, sdkOmittedValue) ? this.totalCount : totalCount as int?,
-    successCount: identical(successCount, sdkOmittedValue) ? this.successCount : successCount as int?,
-    errorCount: identical(errorCount, sdkOmittedValue) ? this.errorCount : errorCount as int?,
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<InvokeToolsItem>?,
-  );
+  }) =>
+      InvokeToolsResponse(
+        totalCount: identical(totalCount, sdkOmittedValue)
+            ? this.totalCount
+            : totalCount as int?,
+        successCount: identical(successCount, sdkOmittedValue)
+            ? this.successCount
+            : successCount as int?,
+        errorCount: identical(errorCount, sdkOmittedValue)
+            ? this.errorCount
+            : errorCount as int?,
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<InvokeToolsItem>?,
+      );
 
-  factory InvokeToolsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InvokeToolsResponse(
-    totalCount: (json['total_count'] as num?)?.toInt(),
-    successCount: (json['success_count'] as num?)?.toInt(),
-    errorCount: (json['error_count'] as num?)?.toInt(),
-    results: (json['results'] as List?)?.map((e) => InvokeToolsItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory InvokeToolsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InvokeToolsResponse(
+            totalCount: (json['total_count'] as num?)?.toInt(),
+            successCount: (json['success_count'] as num?)?.toInt(),
+            errorCount: (json['error_count'] as num?)?.toInt(),
+            results: (json['results'] as List?)
+                ?.map(
+                    (e) => InvokeToolsItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalCount case final value?) 'total_count': value,
-    if (successCount case final value?) 'success_count': value,
-    if (errorCount case final value?) 'error_count': value,
-    if (results case final value?) 'results': value.map((item) => item.toJson()).toList(),
-  };
+        if (totalCount case final value?) 'total_count': value,
+        if (successCount case final value?) 'success_count': value,
+        if (errorCount case final value?) 'error_count': value,
+        if (results case final value?)
+          'results': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `ToolCall` API schema.
 class ToolCall implements SdkJsonModel {
   /// The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
   final String tool;
+
   /// An immutable tool version. Omit to use the released version.
   final String? version;
+
   /// The tool's arguments, matching its `inputSchema`.
   final Map<String, Object?>? arguments;
 
   const ToolCall({required this.tool, this.version, this.arguments});
 
-  ToolCall Function({String tool, String? version, Map<String, Object?>? arguments}) get copyWith => _copyWith;
+  ToolCall Function(
+      {String tool,
+      String? version,
+      Map<String, Object?>? arguments}) get copyWith => _copyWith;
 
   ToolCall _copyWith({
     Object? tool = sdkOmittedValue,
     Object? version = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => ToolCall(
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as Map<String, Object?>?,
-  );
+  }) =>
+      ToolCall(
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as Map<String, Object?>?,
+      );
 
-  factory ToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolCall(
-    tool: sdkRequired<String>(json['tool'] as String?, 'tool'),
-    version: json['version'] as String?,
-    arguments: json['arguments'] == null
-      ? null
-      : Map<String, dynamic>.from(json['arguments'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory ToolCall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolCall(
+        tool: sdkRequired<String>(json['tool'] as String?, 'tool'),
+        version: json['version'] as String?,
+        arguments: json['arguments'] == null
+            ? null
+            : Map<String, dynamic>.from(json['arguments'] as Map)
+                .map((key, value) => MapEntry(key, value)),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool': tool,
-    if (version case final value?) 'version': value,
-    if (arguments case final value?) 'arguments': value,
-  };
+        'tool': tool,
+        if (version case final value?) 'version': value,
+        if (arguments case final value?) 'arguments': value,
+      };
 }

@@ -9,19 +9,28 @@ class ToolbeltCreate implements SdkJsonModel {
   /// Toolbelt name, unique among your team's active toolbelts. Must match `^`[a-z]``[a-z0-9_-]`{0,63}$`; `search` is
   /// reserved.
   final String name;
+
   /// Optional initial version number, a positive integer such as `1`. Defaults to 1.
   final String? version;
+
   /// Optional human-readable label, separate from name. At most 128 bytes.
   final String? displayName;
+
   /// Optional description. At most 255 bytes.
   final String? description;
+
   /// Optional initial members, as catalog tool slugs (`&lt;provider&gt;_&lt;name&gt;`). Each may be pinned as
   /// `&lt;tool_slug&gt;@&lt;version&gt;`; a pin must equal the tool's current released version, and an unpinned tool is
   /// pinned to that version. Every tool must be an active catalog tool. Duplicates are merged; at most 500 tools. Empty
   /// creates a toolbelt with no tools.
   final List<String>? tools;
 
-  const ToolbeltCreate({required this.name, this.version, this.displayName, this.description, this.tools});
+  const ToolbeltCreate(
+      {required this.name,
+      this.version,
+      this.displayName,
+      this.description,
+      this.tools});
 
   ToolbeltCreate Function({
     String name,
@@ -37,30 +46,41 @@ class ToolbeltCreate implements SdkJsonModel {
     Object? displayName = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
-  }) => ToolbeltCreate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<String>?,
-  );
+  }) =>
+      ToolbeltCreate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<String>?,
+      );
 
-  factory ToolbeltCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolbeltCreate(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    version: json['version'] as String?,
-    displayName: json['display_name'] as String?,
-    description: json['description'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ToolbeltCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolbeltCreate(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        version: json['version'] as String?,
+        displayName: json['display_name'] as String?,
+        description: json['description'] as String?,
+        tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (version case final value?) 'version': value,
-    if (displayName case final value?) 'display_name': value,
-    if (description case final value?) 'description': value,
-    if (tools case final value?) 'tools': value,
-  };
+        'name': name,
+        if (version case final value?) 'version': value,
+        if (displayName case final value?) 'display_name': value,
+        if (description case final value?) 'description': value,
+        if (tools case final value?) 'tools': value,
+      };
 }
 
 /// Returns the created toolbelt.
@@ -72,16 +92,24 @@ class ToolbeltResponse implements SdkJsonModel {
 
   ToolbeltResponse Function({Toolbelt? toolbelt}) get copyWith => _copyWith;
 
-  ToolbeltResponse _copyWith({Object? toolbelt = sdkOmittedValue}) => ToolbeltResponse(
-    toolbelt: identical(toolbelt, sdkOmittedValue) ? this.toolbelt : toolbelt as Toolbelt?,
-  );
+  ToolbeltResponse _copyWith({Object? toolbelt = sdkOmittedValue}) =>
+      ToolbeltResponse(
+        toolbelt: identical(toolbelt, sdkOmittedValue)
+            ? this.toolbelt
+            : toolbelt as Toolbelt?,
+      );
 
-  factory ToolbeltResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolbeltResponse(
-    toolbelt: json['toolbelt'] != null ? Toolbelt.fromJson(json['toolbelt'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ToolbeltResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolbeltResponse(
+            toolbelt: json['toolbelt'] != null
+                ? Toolbelt.fromJson(json['toolbelt'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (toolbelt case final value?) 'toolbelt': value.toJson(),
-  };
+        if (toolbelt case final value?) 'toolbelt': value.toJson(),
+      };
 }

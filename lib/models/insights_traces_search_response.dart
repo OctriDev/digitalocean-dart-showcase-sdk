@@ -8,6 +8,7 @@ part of 'insights_traces.dart';
 class TracesSearchResponse implements SdkJsonModel {
   /// Matching traces. Empty when no traces match.
   final List<TracesTraceSummary> data;
+
   /// Pagination response.
   final TracesPaginationResponse pagination;
 
@@ -21,25 +22,39 @@ class TracesSearchResponse implements SdkJsonModel {
   TracesSearchResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => TracesSearchResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<TracesTraceSummary>,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as TracesPaginationResponse,
-  );
+  }) =>
+      TracesSearchResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<TracesTraceSummary>,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as TracesPaginationResponse,
+      );
 
-  factory TracesSearchResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesSearchResponse(
-    data: sdkRequired<List<TracesTraceSummary>>(
-      (json['data'] as List?)?.map((e) => TracesTraceSummary.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    pagination: sdkRequired<TracesPaginationResponse>(
-      json['pagination'] != null ? TracesPaginationResponse.fromJson(json['pagination'] as Map<String, dynamic>) : null,
-      'pagination',
-    ),
-  ), json);
+  factory TracesSearchResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesSearchResponse(
+            data: sdkRequired<List<TracesTraceSummary>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      TracesTraceSummary.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            pagination: sdkRequired<TracesPaginationResponse>(
+              json['pagination'] != null
+                  ? TracesPaginationResponse.fromJson(
+                      json['pagination'] as Map<String, dynamic>)
+                  : null,
+              'pagination',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data': data.map((item) => item.toJson()).toList(),
-    'pagination': pagination.toJson(),
-  };
+        'data': data.map((item) => item.toJson()).toList(),
+        'pagination': pagination.toJson(),
+      };
 }

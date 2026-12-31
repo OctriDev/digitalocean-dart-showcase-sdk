@@ -13,16 +13,23 @@ class DefaultProject implements SdkJsonModel {
 
   DefaultProject Function({Project? project}) get copyWith => _copyWith;
 
-  DefaultProject _copyWith({Object? project = sdkOmittedValue}) => DefaultProject(
-    project: identical(project, sdkOmittedValue) ? this.project : project as Project?,
-  );
+  DefaultProject _copyWith({Object? project = sdkOmittedValue}) =>
+      DefaultProject(
+        project: identical(project, sdkOmittedValue)
+            ? this.project
+            : project as Project?,
+      );
 
-  factory DefaultProject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DefaultProject(
-    project: json['project'] != null ? Project.fromJson(json['project'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DefaultProject.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DefaultProject(
+        project: json['project'] != null
+            ? Project.fromJson(json['project'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (project case final value?) 'project': value.toJson(),
-  };
+        if (project case final value?) 'project': value.toJson(),
+      };
 }

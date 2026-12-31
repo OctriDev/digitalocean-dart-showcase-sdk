@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/projects.dart' as projects_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/projects.dart'
+    as projects_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,7 +18,8 @@ void main() {
         name: 'my-web-api',
         purpose: 'Service or API',
         description: 'My website API',
-        environment: ProjectsCreateRequestBodyEnvironment.fromJson('Production'),
+        environment:
+            ProjectsCreateRequestBodyEnvironment.fromJson('Production'),
       );
       example.expectAnswer(actual);
     });
@@ -30,26 +33,30 @@ void main() {
           name: 'my-web-api',
           purpose: 'Service or API',
           description: 'My website API',
-          environment: ProjectsCreateRequestBodyEnvironment.fromJson('Production'),
+          environment:
+              ProjectsCreateRequestBodyEnvironment.fromJson('Production'),
         ),
       );
     });
 
     test('projectsDelete', () async {
-      await projects_methods.projectsDelete(config, projectId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      await projects_methods.projectsDelete(config,
+          projectId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
     });
 
     test('projectsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('projects_delete', '401');
       await example.expectError(
         401,
-        () => projects_methods.projectsDelete(config, projectId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => projects_methods.projectsDelete(config,
+            projectId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
     test('projectsGet', () async {
       final example = MethodExample('projects_get');
-      final actual = await projects_methods.projectsGet(config, projectId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      final actual = await projects_methods.projectsGet(config,
+          projectId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
       example.expectAnswer(actual);
     });
 
@@ -57,7 +64,8 @@ void main() {
       final example = MethodExample('projects_get', '401');
       await example.expectError(
         401,
-        () => projects_methods.projectsGet(config, projectId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => projects_methods.projectsGet(config,
+            projectId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
@@ -67,20 +75,24 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsGetDefault answers 401 with its declared error body', () async {
+    test('projectsGetDefault answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projects_get_default', '401');
-      await example.expectError(401, () => projects_methods.projectsGetDefault(config));
+      await example.expectError(
+          401, () => projects_methods.projectsGetDefault(config));
     });
 
     test('projectsList', () async {
       final example = MethodExample('projects_list');
-      final actual = await projects_methods.projectsList(config, perPage: 2, page: 1);
+      final actual =
+          await projects_methods.projectsList(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('projectsList answers 401 with its declared error body', () async {
       final example = MethodExample('projects_list', '401');
-      await example.expectError(401, () => projects_methods.projectsList(config, perPage: 2, page: 1));
+      await example.expectError(401,
+          () => projects_methods.projectsList(config, perPage: 2, page: 1));
     });
 
     test('projectsPatch', () async {
@@ -114,11 +126,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('projectsPatchDefault answers 401 with its declared error body', () async {
+    test('projectsPatchDefault answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projects_patch_default', '401');
       await example.expectError(
         401,
-        () => projects_methods.projectsPatchDefault(config, body: ProjectRequest.fromJson({'name': 'my-web-api'})),
+        () => projects_methods.projectsPatchDefault(config,
+            body: ProjectRequest.fromJson({'name': 'my-web-api'})),
       );
     });
 
@@ -130,7 +144,8 @@ void main() {
         name: 'my-web-api',
         description: 'My website API',
         purpose: 'Service or API',
-        environment: ProjectsUpdateRequestBodyEnvironment.fromJson('Production'),
+        environment:
+            ProjectsUpdateRequestBodyEnvironment.fromJson('Production'),
         isDefault: false,
       );
       example.expectAnswer(actual);
@@ -146,7 +161,8 @@ void main() {
           name: 'my-web-api',
           description: 'My website API',
           purpose: 'Service or API',
-          environment: ProjectsUpdateRequestBodyEnvironment.fromJson('Production'),
+          environment:
+              ProjectsUpdateRequestBodyEnvironment.fromJson('Production'),
           isDefault: false,
         ),
       );
@@ -159,13 +175,15 @@ void main() {
         name: 'my-web-api',
         description: 'My website API',
         purpose: 'Service or API',
-        environment: ProjectsUpdateDefaultRequestBodyEnvironment.fromJson('Production'),
+        environment:
+            ProjectsUpdateDefaultRequestBodyEnvironment.fromJson('Production'),
         isDefault: false,
       );
       example.expectAnswer(actual);
     });
 
-    test('projectsUpdateDefault answers 401 with its declared error body', () async {
+    test('projectsUpdateDefault answers 401 with its declared error body',
+        () async {
       final example = MethodExample('projects_update_default', '401');
       await example.expectError(
         401,
@@ -174,7 +192,8 @@ void main() {
           name: 'my-web-api',
           description: 'My website API',
           purpose: 'Service or API',
-          environment: ProjectsUpdateDefaultRequestBodyEnvironment.fromJson('Production'),
+          environment: ProjectsUpdateDefaultRequestBodyEnvironment.fromJson(
+              'Production'),
           isDefault: false,
         ),
       );

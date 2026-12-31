@@ -8,16 +8,25 @@ part of 'security.dart';
 class SuppressedResource implements SdkJsonModel {
   /// Unique identifier for the suppressed resource.
   final String? id;
+
   /// Unique identifier for the suppressed rule.
   final String? ruleUuid;
+
   /// Human-readable rule name for the suppressed rule.
   final String? ruleName;
+
   /// Unique identifier for the resource suppressed.
   final String? resourceId;
+
   /// Resource type for the resource suppressed.
   final String? resourceType;
 
-  const SuppressedResource({this.id, this.ruleUuid, this.ruleName, this.resourceId, this.resourceType});
+  const SuppressedResource(
+      {this.id,
+      this.ruleUuid,
+      this.ruleName,
+      this.resourceId,
+      this.resourceType});
 
   SuppressedResource Function({
     String? id,
@@ -33,28 +42,40 @@ class SuppressedResource implements SdkJsonModel {
     Object? ruleName = sdkOmittedValue,
     Object? resourceId = sdkOmittedValue,
     Object? resourceType = sdkOmittedValue,
-  }) => SuppressedResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    ruleUuid: identical(ruleUuid, sdkOmittedValue) ? this.ruleUuid : ruleUuid as String?,
-    ruleName: identical(ruleName, sdkOmittedValue) ? this.ruleName : ruleName as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-  );
+  }) =>
+      SuppressedResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        ruleUuid: identical(ruleUuid, sdkOmittedValue)
+            ? this.ruleUuid
+            : ruleUuid as String?,
+        ruleName: identical(ruleName, sdkOmittedValue)
+            ? this.ruleName
+            : ruleName as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+      );
 
-  factory SuppressedResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SuppressedResource(
-    id: json['id'] as String?,
-    ruleUuid: json['rule_uuid'] as String?,
-    ruleName: json['rule_name'] as String?,
-    resourceId: json['resource_id'] as String?,
-    resourceType: json['resource_type'] as String?,
-  ), json);
+  factory SuppressedResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SuppressedResource(
+            id: json['id'] as String?,
+            ruleUuid: json['rule_uuid'] as String?,
+            ruleName: json['rule_name'] as String?,
+            resourceId: json['resource_id'] as String?,
+            resourceType: json['resource_type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (ruleUuid case final value?) 'rule_uuid': value,
-    if (ruleName case final value?) 'rule_name': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value,
-  };
+        if (id case final value?) 'id': value,
+        if (ruleUuid case final value?) 'rule_uuid': value,
+        if (ruleName case final value?) 'rule_name': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value,
+      };
 }

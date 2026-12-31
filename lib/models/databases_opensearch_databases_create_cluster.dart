@@ -6,13 +6,11 @@ part of 'databases_opensearch.dart';
 // databases_opensearch domain models
 /// Typed representation of the `OpensearchConnectionRequest` API schema.
 class OpensearchConnectionRequest implements SdkJsonModel {
-
   const OpensearchConnectionRequest();
 
-  factory OpensearchConnectionRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OpensearchConnectionRequest(
-  ), json);
+  factory OpensearchConnectionRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(OpensearchConnectionRequest(), json);
 
   @override
-  Map<String, dynamic> toJson() => {
-  };
+  Map<String, dynamic> toJson() => {};
 }

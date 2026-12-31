@@ -10,18 +10,26 @@ class ListTriggers implements SdkJsonModel {
 
   const ListTriggers({this.triggers});
 
-  ListTriggers Function({List<TriggerInfo>? triggers}) get copyWith => _copyWith;
+  ListTriggers Function({List<TriggerInfo>? triggers}) get copyWith =>
+      _copyWith;
 
   ListTriggers _copyWith({Object? triggers = sdkOmittedValue}) => ListTriggers(
-    triggers: identical(triggers, sdkOmittedValue) ? this.triggers : triggers as List<TriggerInfo>?,
-  );
+        triggers: identical(triggers, sdkOmittedValue)
+            ? this.triggers
+            : triggers as List<TriggerInfo>?,
+      );
 
-  factory ListTriggers.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListTriggers(
-    triggers: (json['triggers'] as List?)?.map((e) => TriggerInfo.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListTriggers.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ListTriggers(
+        triggers: (json['triggers'] as List?)
+            ?.map((e) => TriggerInfo.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (triggers case final value?) 'triggers': value.map((item) => item.toJson()).toList(),
-  };
+        if (triggers case final value?)
+          'triggers': value.map((item) => item.toJson()).toList(),
+      };
 }

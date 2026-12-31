@@ -8,20 +8,28 @@ part of 'insights_logs.dart';
 class LogsLogRecord implements SdkJsonModel {
   /// The log record timestamp.
   final String timestamp;
+
   /// The numeric severity level.
   final int? severityNumber;
+
   /// The textual severity level.
   final String? severityText;
+
   /// The log message body. Omitted when empty.
   final String? body;
+
   /// The trace ID if present.
   final String? traceId;
+
   /// The span ID if present.
   final String? spanId;
+
   /// The service name that emitted the log.
   final String? serviceName;
+
   /// Resource attributes associated with the log.
   final Map<String, String>? resource;
+
   /// Log attributes.
   final Map<String, String>? attributes;
 
@@ -59,44 +67,66 @@ class LogsLogRecord implements SdkJsonModel {
     Object? serviceName = sdkOmittedValue,
     Object? resource = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
-  }) => LogsLogRecord(
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String,
-    severityNumber: identical(severityNumber, sdkOmittedValue) ? this.severityNumber : severityNumber as int?,
-    severityText: identical(severityText, sdkOmittedValue) ? this.severityText : severityText as String?,
-    body: identical(body, sdkOmittedValue) ? this.body : body as String?,
-    traceId: identical(traceId, sdkOmittedValue) ? this.traceId : traceId as String?,
-    spanId: identical(spanId, sdkOmittedValue) ? this.spanId : spanId as String?,
-    serviceName: identical(serviceName, sdkOmittedValue) ? this.serviceName : serviceName as String?,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as Map<String, String>?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, String>?,
-  );
+  }) =>
+      LogsLogRecord(
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String,
+        severityNumber: identical(severityNumber, sdkOmittedValue)
+            ? this.severityNumber
+            : severityNumber as int?,
+        severityText: identical(severityText, sdkOmittedValue)
+            ? this.severityText
+            : severityText as String?,
+        body: identical(body, sdkOmittedValue) ? this.body : body as String?,
+        traceId: identical(traceId, sdkOmittedValue)
+            ? this.traceId
+            : traceId as String?,
+        spanId: identical(spanId, sdkOmittedValue)
+            ? this.spanId
+            : spanId as String?,
+        serviceName: identical(serviceName, sdkOmittedValue)
+            ? this.serviceName
+            : serviceName as String?,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as Map<String, String>?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, String>?,
+      );
 
-  factory LogsLogRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsLogRecord(
-    timestamp: sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
-    severityNumber: (json['severity_number'] as num?)?.toInt(),
-    severityText: json['severity_text'] as String?,
-    body: json['body'] as String?,
-    traceId: json['trace_id'] as String?,
-    spanId: json['span_id'] as String?,
-    serviceName: json['service_name'] as String?,
-    resource: json['resource'] == null ? null : Map<String, dynamic>.from(json['resource'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    attributes: json['attributes'] == null ? null : Map<String, dynamic>.from(json['attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory LogsLogRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LogsLogRecord(
+        timestamp:
+            sdkRequired<String>(json['timestamp'] as String?, 'timestamp'),
+        severityNumber: (json['severity_number'] as num?)?.toInt(),
+        severityText: json['severity_text'] as String?,
+        body: json['body'] as String?,
+        traceId: json['trace_id'] as String?,
+        spanId: json['span_id'] as String?,
+        serviceName: json['service_name'] as String?,
+        resource: json['resource'] == null
+            ? null
+            : Map<String, dynamic>.from(json['resource'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        attributes: json['attributes'] == null
+            ? null
+            : Map<String, dynamic>.from(json['attributes'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'timestamp': timestamp,
-    if (severityNumber case final value?) 'severity_number': value,
-    if (severityText case final value?) 'severity_text': value,
-    if (body case final value?) 'body': value,
-    if (traceId case final value?) 'trace_id': value,
-    if (spanId case final value?) 'span_id': value,
-    if (serviceName case final value?) 'service_name': value,
-    if (resource case final value?) 'resource': value,
-    if (attributes case final value?) 'attributes': value,
-  };
+        'timestamp': timestamp,
+        if (severityNumber case final value?) 'severity_number': value,
+        if (severityText case final value?) 'severity_text': value,
+        if (body case final value?) 'body': value,
+        if (traceId case final value?) 'trace_id': value,
+        if (spanId case final value?) 'span_id': value,
+        if (serviceName case final value?) 'service_name': value,
+        if (resource case final value?) 'resource': value,
+        if (attributes case final value?) 'attributes': value,
+      };
 }

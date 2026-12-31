@@ -8,16 +8,22 @@ part of 'billing.dart';
 class BillingDataPoint implements SdkJsonModel {
   /// URN of the team that incurred the usage
   final String? usageTeamUrn;
+
   /// Start date of the billing data point in YYYY-MM-DD format
   final String? startDate;
+
   /// Total amount for this data point in USD
   final String? totalAmount;
+
   /// Region where the usage occurred
   final String? region;
+
   /// Unique SKU identifier for the billed resource
   final String? sku;
+
   /// Description of the billed resource or service as shown on an invoice item
   final String? description;
+
   /// Optional invoice item group name of the billed resource or service, blank when not part an invoice item group
   final String? groupDescription;
 
@@ -49,39 +55,55 @@ class BillingDataPoint implements SdkJsonModel {
     Object? sku = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? groupDescription = sdkOmittedValue,
-  }) => BillingDataPoint(
-    usageTeamUrn: identical(usageTeamUrn, sdkOmittedValue) ? this.usageTeamUrn : usageTeamUrn as String?,
-    startDate: identical(startDate, sdkOmittedValue) ? this.startDate : startDate as String?,
-    totalAmount: identical(totalAmount, sdkOmittedValue) ? this.totalAmount : totalAmount as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    sku: identical(sku, sdkOmittedValue) ? this.sku : sku as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    groupDescription: identical(
-      groupDescription,
-      sdkOmittedValue,
-    ) ? this.groupDescription : groupDescription as String?,
-  );
+  }) =>
+      BillingDataPoint(
+        usageTeamUrn: identical(usageTeamUrn, sdkOmittedValue)
+            ? this.usageTeamUrn
+            : usageTeamUrn as String?,
+        startDate: identical(startDate, sdkOmittedValue)
+            ? this.startDate
+            : startDate as String?,
+        totalAmount: identical(totalAmount, sdkOmittedValue)
+            ? this.totalAmount
+            : totalAmount as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        sku: identical(sku, sdkOmittedValue) ? this.sku : sku as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        groupDescription: identical(
+          groupDescription,
+          sdkOmittedValue,
+        )
+            ? this.groupDescription
+            : groupDescription as String?,
+      );
 
-  factory BillingDataPoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BillingDataPoint(
-    usageTeamUrn: json['usage_team_urn'] as String?,
-    startDate: json['start_date'] as String?,
-    totalAmount: json['total_amount'] as String?,
-    region: json['region'] as String?,
-    sku: json['sku'] as String?,
-    description: json['description'] as String?,
-    groupDescription: json['group_description'] as String?,
-  ), json);
+  factory BillingDataPoint.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BillingDataPoint(
+            usageTeamUrn: json['usage_team_urn'] as String?,
+            startDate: json['start_date'] as String?,
+            totalAmount: json['total_amount'] as String?,
+            region: json['region'] as String?,
+            sku: json['sku'] as String?,
+            description: json['description'] as String?,
+            groupDescription: json['group_description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (usageTeamUrn case final value?) 'usage_team_urn': value,
-    if (startDate case final value?) 'start_date': value,
-    if (totalAmount case final value?) 'total_amount': value,
-    if (region case final value?) 'region': value,
-    if (sku case final value?) 'sku': value,
-    if (description case final value?) 'description': value,
-    if (groupDescription case final value?) 'group_description': value,
-  };
+        if (usageTeamUrn case final value?) 'usage_team_urn': value,
+        if (startDate case final value?) 'start_date': value,
+        if (totalAmount case final value?) 'total_amount': value,
+        if (region case final value?) 'region': value,
+        if (sku case final value?) 'sku': value,
+        if (description case final value?) 'description': value,
+        if (groupDescription case final value?) 'group_description': value,
+      };
 }
 
 /// Typed representation of the `BillingInsights` API schema.
@@ -89,10 +111,13 @@ class BillingInsights implements SdkJsonModel {
   /// Array of billing data points, which are day-over-day changes in billing resource usage based on nightly invoice
   /// item estimates, for the requested period
   final List<BillingDataPoint> dataPoints;
+
   /// Total number of items available across all pages
   final int totalItems;
+
   /// Total number of pages available
   final int totalPages;
+
   /// Current page number
   final int currentPage;
 
@@ -115,28 +140,44 @@ class BillingInsights implements SdkJsonModel {
     Object? totalItems = sdkOmittedValue,
     Object? totalPages = sdkOmittedValue,
     Object? currentPage = sdkOmittedValue,
-  }) => BillingInsights(
-    dataPoints: identical(dataPoints, sdkOmittedValue) ? this.dataPoints : dataPoints as List<BillingDataPoint>,
-    totalItems: identical(totalItems, sdkOmittedValue) ? this.totalItems : totalItems as int,
-    totalPages: identical(totalPages, sdkOmittedValue) ? this.totalPages : totalPages as int,
-    currentPage: identical(currentPage, sdkOmittedValue) ? this.currentPage : currentPage as int,
-  );
+  }) =>
+      BillingInsights(
+        dataPoints: identical(dataPoints, sdkOmittedValue)
+            ? this.dataPoints
+            : dataPoints as List<BillingDataPoint>,
+        totalItems: identical(totalItems, sdkOmittedValue)
+            ? this.totalItems
+            : totalItems as int,
+        totalPages: identical(totalPages, sdkOmittedValue)
+            ? this.totalPages
+            : totalPages as int,
+        currentPage: identical(currentPage, sdkOmittedValue)
+            ? this.currentPage
+            : currentPage as int,
+      );
 
-  factory BillingInsights.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BillingInsights(
-    dataPoints: sdkRequired<List<BillingDataPoint>>(
-      (json['data_points'] as List?)?.map((e) => BillingDataPoint.fromJson(e as Map<String, dynamic>)).toList(),
-      'data_points',
-    ),
-    totalItems: sdkRequired<int>((json['total_items'] as num?)?.toInt(), 'total_items'),
-    totalPages: sdkRequired<int>((json['total_pages'] as num?)?.toInt(), 'total_pages'),
-    currentPage: sdkRequired<int>((json['current_page'] as num?)?.toInt(), 'current_page'),
-  ), json);
+  factory BillingInsights.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BillingInsights(
+        dataPoints: sdkRequired<List<BillingDataPoint>>(
+          (json['data_points'] as List?)
+              ?.map((e) => BillingDataPoint.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'data_points',
+        ),
+        totalItems: sdkRequired<int>(
+            (json['total_items'] as num?)?.toInt(), 'total_items'),
+        totalPages: sdkRequired<int>(
+            (json['total_pages'] as num?)?.toInt(), 'total_pages'),
+        currentPage: sdkRequired<int>(
+            (json['current_page'] as num?)?.toInt(), 'current_page'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'data_points': dataPoints.map((item) => item.toJson()).toList(),
-    'total_items': totalItems,
-    'total_pages': totalPages,
-    'current_page': currentPage,
-  };
+        'data_points': dataPoints.map((item) => item.toJson()).toList(),
+        'total_items': totalItems,
+        'total_pages': totalPages,
+        'current_page': currentPage,
+      };
 }

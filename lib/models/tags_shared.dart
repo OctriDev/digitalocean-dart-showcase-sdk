@@ -12,16 +12,22 @@ part of 'tags.dart';
 class TagsResources implements SdkJsonModel {
   /// The number of tagged objects for this type of resource.
   final int? count;
+
   /// The URI for the last tagged object for this type of resource.
   final String? lastTaggedUri;
+
   /// Droplets that are tagged with the specified tag.&lt;br&gt;Requires `droplet:read` scope.
   final TagsMetadata? droplets;
+
   /// Images that are tagged with the specified tag.&lt;br&gt;Requires `image:read` scope.
   final TagsMetadata? imgages;
+
   /// Volumes that are tagged with the specified tag.&lt;br&gt;Requires `block_storage:read` scope.
   final TagsMetadata? volumes;
+
   /// Volume Snapshots that are tagged with the specified tag.&lt;br&gt;Requires `block_storage_snapshot:read` scope.
   final TagsMetadata? volumeSnapshots;
+
   /// Databases that are tagged with the specified tag.&lt;br&gt;Requires `database:read` scope.
   final TagsMetadata? databases;
 
@@ -53,41 +59,66 @@ class TagsResources implements SdkJsonModel {
     Object? volumes = sdkOmittedValue,
     Object? volumeSnapshots = sdkOmittedValue,
     Object? databases = sdkOmittedValue,
-  }) => TagsResources(
-    count: identical(count, sdkOmittedValue) ? this.count : count as int?,
-    lastTaggedUri: identical(lastTaggedUri, sdkOmittedValue) ? this.lastTaggedUri : lastTaggedUri as String?,
-    droplets: identical(droplets, sdkOmittedValue) ? this.droplets : droplets as TagsMetadata?,
-    imgages: identical(imgages, sdkOmittedValue) ? this.imgages : imgages as TagsMetadata?,
-    volumes: identical(volumes, sdkOmittedValue) ? this.volumes : volumes as TagsMetadata?,
-    volumeSnapshots: identical(
-      volumeSnapshots,
-      sdkOmittedValue,
-    ) ? this.volumeSnapshots : volumeSnapshots as TagsMetadata?,
-    databases: identical(databases, sdkOmittedValue) ? this.databases : databases as TagsMetadata?,
-  );
+  }) =>
+      TagsResources(
+        count: identical(count, sdkOmittedValue) ? this.count : count as int?,
+        lastTaggedUri: identical(lastTaggedUri, sdkOmittedValue)
+            ? this.lastTaggedUri
+            : lastTaggedUri as String?,
+        droplets: identical(droplets, sdkOmittedValue)
+            ? this.droplets
+            : droplets as TagsMetadata?,
+        imgages: identical(imgages, sdkOmittedValue)
+            ? this.imgages
+            : imgages as TagsMetadata?,
+        volumes: identical(volumes, sdkOmittedValue)
+            ? this.volumes
+            : volumes as TagsMetadata?,
+        volumeSnapshots: identical(
+          volumeSnapshots,
+          sdkOmittedValue,
+        )
+            ? this.volumeSnapshots
+            : volumeSnapshots as TagsMetadata?,
+        databases: identical(databases, sdkOmittedValue)
+            ? this.databases
+            : databases as TagsMetadata?,
+      );
 
-  factory TagsResources.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagsResources(
-    count: (json['count'] as num?)?.toInt(),
-    lastTaggedUri: json['last_tagged_uri'] as String?,
-    droplets: json['droplets'] != null ? TagsMetadata.fromJson(json['droplets'] as Map<String, dynamic>) : null,
-    imgages: json['imgages'] != null ? TagsMetadata.fromJson(json['imgages'] as Map<String, dynamic>) : null,
-    volumes: json['volumes'] != null ? TagsMetadata.fromJson(json['volumes'] as Map<String, dynamic>) : null,
-    volumeSnapshots: json['volume_snapshots'] != null ? TagsMetadata.fromJson(
-      json['volume_snapshots'] as Map<String, dynamic>
-    ) : null,
-    databases: json['databases'] != null ? TagsMetadata.fromJson(json['databases'] as Map<String, dynamic>) : null,
-  ), json);
+  factory TagsResources.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagsResources(
+        count: (json['count'] as num?)?.toInt(),
+        lastTaggedUri: json['last_tagged_uri'] as String?,
+        droplets: json['droplets'] != null
+            ? TagsMetadata.fromJson(json['droplets'] as Map<String, dynamic>)
+            : null,
+        imgages: json['imgages'] != null
+            ? TagsMetadata.fromJson(json['imgages'] as Map<String, dynamic>)
+            : null,
+        volumes: json['volumes'] != null
+            ? TagsMetadata.fromJson(json['volumes'] as Map<String, dynamic>)
+            : null,
+        volumeSnapshots: json['volume_snapshots'] != null
+            ? TagsMetadata.fromJson(
+                json['volume_snapshots'] as Map<String, dynamic>)
+            : null,
+        databases: json['databases'] != null
+            ? TagsMetadata.fromJson(json['databases'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (count case final value?) 'count': value,
-    if (lastTaggedUri case final value?) 'last_tagged_uri': value,
-    if (droplets case final value?) 'droplets': value.toJson(),
-    if (imgages case final value?) 'imgages': value.toJson(),
-    if (volumes case final value?) 'volumes': value.toJson(),
-    if (volumeSnapshots case final value?) 'volume_snapshots': value.toJson(),
-    if (databases case final value?) 'databases': value.toJson(),
-  };
+        if (count case final value?) 'count': value,
+        if (lastTaggedUri case final value?) 'last_tagged_uri': value,
+        if (droplets case final value?) 'droplets': value.toJson(),
+        if (imgages case final value?) 'imgages': value.toJson(),
+        if (volumes case final value?) 'volumes': value.toJson(),
+        if (volumeSnapshots case final value?)
+          'volume_snapshots': value.toJson(),
+        if (databases case final value?) 'databases': value.toJson(),
+      };
 }
 
 /// A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and
@@ -106,6 +137,7 @@ class Tags implements SdkJsonModel {
   /// a tag named "PROD", you can tag resources in the control panel by entering "prod". The tag will still display with
   /// its canonical capitalization, "PROD".
   final String? name;
+
   /// An embedded object containing key value pairs of resource type and resource statistics.
   /// It also includes a count of the total number of resources tagged with the current tag as well as a
   /// `last_tagged_uri` attribute set to the last resource tagged with the current tag.
@@ -115,57 +147,77 @@ class Tags implements SdkJsonModel {
 
   const Tags({this.name, this.resources});
 
-  Tags Function({String? name, TagsResources? resources}) get copyWith => _copyWith;
+  Tags Function({String? name, TagsResources? resources}) get copyWith =>
+      _copyWith;
 
-  Tags _copyWith({Object? name = sdkOmittedValue, Object? resources = sdkOmittedValue}) => Tags(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as TagsResources?,
-  );
+  Tags _copyWith(
+          {Object? name = sdkOmittedValue,
+          Object? resources = sdkOmittedValue}) =>
+      Tags(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as TagsResources?,
+      );
 
-  factory Tags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Tags(
-    name: json['name'] as String?,
-    resources: json['resources'] != null ? TagsResources.fromJson(json['resources'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Tags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Tags(
+        name: json['name'] as String?,
+        resources: json['resources'] != null
+            ? TagsResources.fromJson(json['resources'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (resources case final value?) 'resources': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (resources case final value?) 'resources': value.toJson(),
+      };
 }
 
 /// Tagged Resource Statistics include metadata regarding the resource type that has been tagged.
 class TagsMetadata implements SdkJsonModel {
   /// The number of tagged objects for this type of resource.
   final int? count;
+
   /// The URI for the last tagged object for this type of resource.
   final String? lastTaggedUri;
 
   const TagsMetadata({this.count, this.lastTaggedUri});
 
-  TagsMetadata Function({int? count, String? lastTaggedUri}) get copyWith => _copyWith;
+  TagsMetadata Function({int? count, String? lastTaggedUri}) get copyWith =>
+      _copyWith;
 
-  TagsMetadata _copyWith({Object? count = sdkOmittedValue, Object? lastTaggedUri = sdkOmittedValue}) => TagsMetadata(
-    count: identical(count, sdkOmittedValue) ? this.count : count as int?,
-    lastTaggedUri: identical(lastTaggedUri, sdkOmittedValue) ? this.lastTaggedUri : lastTaggedUri as String?,
-  );
+  TagsMetadata _copyWith(
+          {Object? count = sdkOmittedValue,
+          Object? lastTaggedUri = sdkOmittedValue}) =>
+      TagsMetadata(
+        count: identical(count, sdkOmittedValue) ? this.count : count as int?,
+        lastTaggedUri: identical(lastTaggedUri, sdkOmittedValue)
+            ? this.lastTaggedUri
+            : lastTaggedUri as String?,
+      );
 
-  factory TagsMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagsMetadata(
-    count: (json['count'] as num?)?.toInt(),
-    lastTaggedUri: json['last_tagged_uri'] as String?,
-  ), json);
+  factory TagsMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagsMetadata(
+        count: (json['count'] as num?)?.toInt(),
+        lastTaggedUri: json['last_tagged_uri'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (count case final value?) 'count': value,
-    if (lastTaggedUri case final value?) 'last_tagged_uri': value,
-  };
+        if (count case final value?) 'count': value,
+        if (lastTaggedUri case final value?) 'last_tagged_uri': value,
+      };
 }
 
 /// Required object value serialized in the `resources[]` wire field.
 class TagsResourceResourcesItem implements SdkJsonModel {
   /// The identifier of a resource.
   final String? resourceId;
+
   /// The type of the resource.
   final TagsResourceResourcesItemResourceType? resourceType;
 
@@ -179,26 +231,35 @@ class TagsResourceResourcesItem implements SdkJsonModel {
   TagsResourceResourcesItem _copyWith({
     Object? resourceId = sdkOmittedValue,
     Object? resourceType = sdkOmittedValue,
-  }) => TagsResourceResourcesItem(
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    resourceType: identical(
-      resourceType,
-      sdkOmittedValue,
-    ) ? this.resourceType : resourceType as TagsResourceResourcesItemResourceType?,
-  );
+  }) =>
+      TagsResourceResourcesItem(
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        resourceType: identical(
+          resourceType,
+          sdkOmittedValue,
+        )
+            ? this.resourceType
+            : resourceType as TagsResourceResourcesItemResourceType?,
+      );
 
-  factory TagsResourceResourcesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagsResourceResourcesItem(
-    resourceId: json['resource_id'] as String?,
-    resourceType: json['resource_type'] != null
-      ? TagsResourceResourcesItemResourceType.fromJson(json['resource_type'] as String)
-      : null,
-  ), json);
+  factory TagsResourceResourcesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TagsResourceResourcesItem(
+            resourceId: json['resource_id'] as String?,
+            resourceType: json['resource_type'] != null
+                ? TagsResourceResourcesItemResourceType.fromJson(
+                    json['resource_type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value.toJson(),
-  };
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value.toJson(),
+      };
 }
 
 /// Typed representation of the `TagsResource` API schema.
@@ -211,21 +272,29 @@ class TagsResource implements SdkJsonModel {
 
   const TagsResource({required this.resources});
 
-  TagsResource Function({List<TagsResourceResourcesItem> resources}) get copyWith => _copyWith;
+  TagsResource Function({List<TagsResourceResourcesItem> resources})
+      get copyWith => _copyWith;
 
   TagsResource _copyWith({Object? resources = sdkOmittedValue}) => TagsResource(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<TagsResourceResourcesItem>,
-  );
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<TagsResourceResourcesItem>,
+      );
 
-  factory TagsResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagsResource(
-    resources: sdkRequired<List<TagsResourceResourcesItem>>(
-      (json['resources'] as List?)?.map((e) => TagsResourceResourcesItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'resources',
-    ),
-  ), json);
+  factory TagsResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagsResource(
+        resources: sdkRequired<List<TagsResourceResourcesItem>>(
+          (json['resources'] as List?)
+              ?.map((e) =>
+                  TagsResourceResourcesItem.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'resources',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'resources': resources.map((item) => item.toJson()).toList(),
-  };
+        'resources': resources.map((item) => item.toJson()).toList(),
+      };
 }

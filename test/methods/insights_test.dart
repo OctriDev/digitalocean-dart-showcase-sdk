@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/insights.dart' as insights_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/insights.dart'
+    as insights_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,18 +15,21 @@ void main() {
       final example = MethodExample('insights_create_alertRule');
       final actual = await insights_methods.insightsCreateAlertRule(
         config,
-        body: AlertRuleCreateRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: AlertRuleCreateRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('insightsCreateAlertRule answers 400 with its declared error body', () async {
+    test('insightsCreateAlertRule answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_create_alertRule', '400');
       await example.expectError(
         400,
         () => insights_methods.insightsCreateAlertRule(
           config,
-          body: AlertRuleCreateRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: AlertRuleCreateRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -35,47 +40,60 @@ void main() {
         config,
         name: 'Platform alerts',
         email: null,
-        slack: SlackNotificationConfigRequest.fromJson((example.argument('slack') as Map).cast<String, dynamic>()),
+        slack: SlackNotificationConfigRequest.fromJson(
+            (example.argument('slack') as Map).cast<String, dynamic>()),
         webhook: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('insightsCreateNotificationChannel answers 400 with its declared error body', () async {
-      final example = MethodExample('insights_create_notificationChannel', '400');
+    test(
+        'insightsCreateNotificationChannel answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('insights_create_notificationChannel', '400');
       await example.expectError(
         400,
         () => insights_methods.insightsCreateNotificationChannel(
           config,
           name: 'Platform alerts',
           email: null,
-          slack: SlackNotificationConfigRequest.fromJson((example.argument('slack') as Map).cast<String, dynamic>()),
+          slack: SlackNotificationConfigRequest.fromJson(
+              (example.argument('slack') as Map).cast<String, dynamic>()),
           webhook: null,
         ),
       );
     });
 
     test('insightsDeleteAlertRule', () async {
-      await insights_methods.insightsDeleteAlertRule(config, id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890');
+      await insights_methods.insightsDeleteAlertRule(config,
+          id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890');
     });
 
-    test('insightsDeleteAlertRule answers 401 with its declared error body', () async {
+    test('insightsDeleteAlertRule answers 401 with its declared error body',
+        () async {
       final example = MethodExample('insights_delete_alertRule', '401');
       await example.expectError(
         401,
-        () => insights_methods.insightsDeleteAlertRule(config, id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'),
+        () => insights_methods.insightsDeleteAlertRule(config,
+            id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'),
       );
     });
 
     test('insightsDeleteNotificationChannel', () async {
-      await insights_methods.insightsDeleteNotificationChannel(config, id: '550e8400-e29b-41d4-a716-446655440000');
+      await insights_methods.insightsDeleteNotificationChannel(config,
+          id: '550e8400-e29b-41d4-a716-446655440000');
     });
 
-    test('insightsDeleteNotificationChannel answers 401 with its declared error body', () async {
-      final example = MethodExample('insights_delete_notificationChannel', '401');
+    test(
+        'insightsDeleteNotificationChannel answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('insights_delete_notificationChannel', '401');
       await example.expectError(
         401,
-        () => insights_methods.insightsDeleteNotificationChannel(config, id: '550e8400-e29b-41d4-a716-446655440000'),
+        () => insights_methods.insightsDeleteNotificationChannel(config,
+            id: '550e8400-e29b-41d4-a716-446655440000'),
       );
     });
 
@@ -88,25 +106,30 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsGetAlertInstance answers 401 with its declared error body', () async {
+    test('insightsGetAlertInstance answers 401 with its declared error body',
+        () async {
       final example = MethodExample('insights_get_alertInstance', '401');
       await example.expectError(
         401,
-        () => insights_methods.insightsGetAlertInstance(config, id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'),
+        () => insights_methods.insightsGetAlertInstance(config,
+            id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'),
       );
     });
 
     test('insightsGetAlertRule', () async {
       final example = MethodExample('insights_get_alertRule');
-      final actual = await insights_methods.insightsGetAlertRule(config, id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890');
+      final actual = await insights_methods.insightsGetAlertRule(config,
+          id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890');
       example.expectAnswer(actual);
     });
 
-    test('insightsGetAlertRule answers 401 with its declared error body', () async {
+    test('insightsGetAlertRule answers 401 with its declared error body',
+        () async {
       final example = MethodExample('insights_get_alertRule', '401');
       await example.expectError(
         401,
-        () => insights_methods.insightsGetAlertRule(config, id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'),
+        () => insights_methods.insightsGetAlertRule(config,
+            id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'),
       );
     });
 
@@ -119,11 +142,14 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsGetNotificationChannel answers 401 with its declared error body', () async {
+    test(
+        'insightsGetNotificationChannel answers 401 with its declared error body',
+        () async {
       final example = MethodExample('insights_get_notificationChannel', '401');
       await example.expectError(
         401,
-        () => insights_methods.insightsGetNotificationChannel(config, id: '550e8400-e29b-41d4-a716-446655440000'),
+        () => insights_methods.insightsGetNotificationChannel(config,
+            id: '550e8400-e29b-41d4-a716-446655440000'),
       );
     });
 
@@ -139,7 +165,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsGetPromLabels answers 400 with its declared error body', () async {
+    test('insightsGetPromLabels answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_get_promLabels', '400');
       await example.expectError(
         400,
@@ -166,7 +193,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsGetPromLabelValues answers 400 with its declared error body', () async {
+    test('insightsGetPromLabelValues answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_get_promLabelValues', '400');
       await example.expectError(
         400,
@@ -193,7 +221,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsGetPromQuery answers 400 with its declared error body', () async {
+    test('insightsGetPromQuery answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_get_promQuery', '400');
       await example.expectError(
         400,
@@ -221,7 +250,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsGetPromQueryRange answers 400 with its declared error body', () async {
+    test('insightsGetPromQueryRange answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_get_promQueryRange', '400');
       await example.expectError(
         400,
@@ -249,7 +279,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsGetPromSeries answers 400 with its declared error body', () async {
+    test('insightsGetPromSeries answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_get_promSeries', '400');
       await example.expectError(
         400,
@@ -302,7 +333,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsListAlertInstances answers 400 with its declared error body', () async {
+    test('insightsListAlertInstances answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_list_alertInstances', '400');
       await example.expectError(
         400,
@@ -328,25 +360,32 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsListAlertRules answers 401 with its declared error body', () async {
+    test('insightsListAlertRules answers 401 with its declared error body',
+        () async {
       final example = MethodExample('insights_list_alertRules', '401');
       await example.expectError(
         401,
-        () => insights_methods.insightsListAlertRules(config, page: 1, perPage: 2, resourceUrn: 'do:droplet:12345'),
+        () => insights_methods.insightsListAlertRules(config,
+            page: 1, perPage: 2, resourceUrn: 'do:droplet:12345'),
       );
     });
 
     test('insightsListNotificationChannels', () async {
       final example = MethodExample('insights_list_notificationChannels');
-      final actual = await insights_methods.insightsListNotificationChannels(config, page: 1, perPage: 2);
+      final actual = await insights_methods
+          .insightsListNotificationChannels(config, page: 1, perPage: 2);
       example.expectAnswer(actual);
     });
 
-    test('insightsListNotificationChannels answers 401 with its declared error body', () async {
-      final example = MethodExample('insights_list_notificationChannels', '401');
+    test(
+        'insightsListNotificationChannels answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('insights_list_notificationChannels', '401');
       await example.expectError(
         401,
-        () => insights_methods.insightsListNotificationChannels(config, page: 1, perPage: 2),
+        () => insights_methods.insightsListNotificationChannels(config,
+            page: 1, perPage: 2),
       );
     });
 
@@ -355,29 +394,38 @@ void main() {
       final actual = await insights_methods.insightsPostLogsSearch(
         config,
         region: 'nyc3',
-        timeRange: LogsTimeRange.fromJson((example.argument('timeRange') as Map).cast<String, dynamic>()),
-        filter: LogsFilterExpression.fromJson((example.argument('filter') as Map).cast<String, dynamic>()),
-        orderBy: (example.argument('orderBy') as List).map(
-          (element) => LogsOrderBy.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        pagination: LogsPaginationRequest.fromJson({'limit': 100, 'cursor': 'eyJ0cyI6MTc1NjY4NDgwMDAwMDAwMDAwfQ'}),
+        timeRange: LogsTimeRange.fromJson(
+            (example.argument('timeRange') as Map).cast<String, dynamic>()),
+        filter: LogsFilterExpression.fromJson(
+            (example.argument('filter') as Map).cast<String, dynamic>()),
+        orderBy: (example.argument('orderBy') as List)
+            .map((element) =>
+                LogsOrderBy.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
+        pagination: LogsPaginationRequest.fromJson(
+            {'limit': 100, 'cursor': 'eyJ0cyI6MTc1NjY4NDgwMDAwMDAwMDAwfQ'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('insightsPostLogsSearch answers 400 with its declared error body', () async {
+    test('insightsPostLogsSearch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_post_logsSearch', '400');
       await example.expectError(
         400,
         () => insights_methods.insightsPostLogsSearch(
           config,
           region: 'nyc3',
-          timeRange: LogsTimeRange.fromJson((example.argument('timeRange') as Map).cast<String, dynamic>()),
-          filter: LogsFilterExpression.fromJson((example.argument('filter') as Map).cast<String, dynamic>()),
-          orderBy: (example.argument('orderBy') as List).map(
-            (element) => LogsOrderBy.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
-          pagination: LogsPaginationRequest.fromJson({'limit': 100, 'cursor': 'eyJ0cyI6MTc1NjY4NDgwMDAwMDAwMDAwfQ'}),
+          timeRange: LogsTimeRange.fromJson(
+              (example.argument('timeRange') as Map).cast<String, dynamic>()),
+          filter: LogsFilterExpression.fromJson(
+              (example.argument('filter') as Map).cast<String, dynamic>()),
+          orderBy: (example.argument('orderBy') as List)
+              .map((element) => LogsOrderBy.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
+          pagination: LogsPaginationRequest.fromJson(
+              {'limit': 100, 'cursor': 'eyJ0cyI6MTc1NjY4NDgwMDAwMDAwMDAwfQ'}),
         ),
       );
     });
@@ -394,7 +442,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsPostPromLabels answers 400 with its declared error body', () async {
+    test('insightsPostPromLabels answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_post_promLabels', '400');
       await example.expectError(
         400,
@@ -420,7 +469,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsPostPromQuery answers 400 with its declared error body', () async {
+    test('insightsPostPromQuery answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_post_promQuery', '400');
       await example.expectError(
         400,
@@ -448,7 +498,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsPostPromQueryRange answers 400 with its declared error body', () async {
+    test('insightsPostPromQueryRange answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_post_promQueryRange', '400');
       await example.expectError(
         400,
@@ -476,7 +527,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsPostPromSeries answers 400 with its declared error body', () async {
+    test('insightsPostPromSeries answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_post_promSeries', '400');
       await example.expectError(
         400,
@@ -495,27 +547,38 @@ void main() {
       final actual = await insights_methods.insightsPostSpansSearch(
         config,
         region: 'nyc3',
-        timeRange: SpansTimeRange.fromJson((example.argument('timeRange') as Map).cast<String, dynamic>()),
-        filter: SpansFilterExpression.fromJson((example.argument('filter') as Map).cast<String, dynamic>()),
+        timeRange: SpansTimeRange.fromJson(
+            (example.argument('timeRange') as Map).cast<String, dynamic>()),
+        filter: SpansFilterExpression.fromJson(
+            (example.argument('filter') as Map).cast<String, dynamic>()),
         orderBy: [
-          SpansOrderBy.fromJson({'field': {'name': 'service.name', 'scope': 'attributes'}, 'direction': 'desc'})
+          SpansOrderBy.fromJson({
+            'field': {'name': 'service.name', 'scope': 'attributes'},
+            'direction': 'desc'
+          })
         ],
         pagination: SpansPaginationRequest.fromJson({'limit': 100}),
       );
       example.expectAnswer(actual);
     });
 
-    test('insightsPostSpansSearch answers 400 with its declared error body', () async {
+    test('insightsPostSpansSearch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_post_spansSearch', '400');
       await example.expectError(
         400,
         () => insights_methods.insightsPostSpansSearch(
           config,
           region: 'nyc3',
-          timeRange: SpansTimeRange.fromJson((example.argument('timeRange') as Map).cast<String, dynamic>()),
-          filter: SpansFilterExpression.fromJson((example.argument('filter') as Map).cast<String, dynamic>()),
+          timeRange: SpansTimeRange.fromJson(
+              (example.argument('timeRange') as Map).cast<String, dynamic>()),
+          filter: SpansFilterExpression.fromJson(
+              (example.argument('filter') as Map).cast<String, dynamic>()),
           orderBy: [
-            SpansOrderBy.fromJson({'field': {'name': 'service.name', 'scope': 'attributes'}, 'direction': 'desc'})
+            SpansOrderBy.fromJson({
+              'field': {'name': 'service.name', 'scope': 'attributes'},
+              'direction': 'desc'
+            })
           ],
           pagination: SpansPaginationRequest.fromJson({'limit': 100}),
         ),
@@ -527,7 +590,10 @@ void main() {
       final actual = await insights_methods.insightsPostTracesSearch(
         config,
         region: 'nyc3',
-        timeRange: TracesTimeRange.fromJson({'from': {'relative': '15m'}, 'to': {'relative': 'now'}}),
+        timeRange: TracesTimeRange.fromJson({
+          'from': {'relative': '15m'},
+          'to': {'relative': 'now'}
+        }),
         filter: null,
         orderBy: null,
         pagination: TracesPaginationRequest.fromJson({'limit': 50}),
@@ -535,14 +601,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('insightsPostTracesSearch answers 401 with its declared error body', () async {
+    test('insightsPostTracesSearch answers 401 with its declared error body',
+        () async {
       final example = MethodExample('insights_post_tracesSearch', '401');
       await example.expectError(
         401,
         () => insights_methods.insightsPostTracesSearch(
           config,
           region: 'nyc3',
-          timeRange: TracesTimeRange.fromJson({'from': {'relative': '15m'}, 'to': {'relative': 'now'}}),
+          timeRange: TracesTimeRange.fromJson({
+            'from': {'relative': '15m'},
+            'to': {'relative': 'now'}
+          }),
           filter: null,
           orderBy: null,
           pagination: TracesPaginationRequest.fromJson({'limit': 50}),
@@ -555,20 +625,23 @@ void main() {
       final actual = await insights_methods.insightsUpdateAlertRule(
         config,
         id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-        spec: AlertRuleSpec.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+        spec: AlertRuleSpec.fromJson(
+            (example.argument('spec') as Map).cast<String, dynamic>()),
         status: AlertRuleRequestStatus.fromJson('ALERT_RULE_STATUS_PAUSED'),
       );
       example.expectAnswer(actual);
     });
 
-    test('insightsUpdateAlertRule answers 400 with its declared error body', () async {
+    test('insightsUpdateAlertRule answers 400 with its declared error body',
+        () async {
       final example = MethodExample('insights_update_alertRule', '400');
       await example.expectError(
         400,
         () => insights_methods.insightsUpdateAlertRule(
           config,
           id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-          spec: AlertRuleSpec.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+          spec: AlertRuleSpec.fromJson(
+              (example.argument('spec') as Map).cast<String, dynamic>()),
           status: AlertRuleRequestStatus.fromJson('ALERT_RULE_STATUS_PAUSED'),
         ),
       );
@@ -581,14 +654,18 @@ void main() {
         id: '550e8400-e29b-41d4-a716-446655440000',
         name: 'Platform alerts (updated)',
         email: null,
-        slack: SlackNotificationConfigRequest.fromJson({'channel': '#platform-alerts-prod'}),
+        slack: SlackNotificationConfigRequest.fromJson(
+            {'channel': '#platform-alerts-prod'}),
         webhook: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('insightsUpdateNotificationChannel answers 400 with its declared error body', () async {
-      final example = MethodExample('insights_update_notificationChannel', '400');
+    test(
+        'insightsUpdateNotificationChannel answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('insights_update_notificationChannel', '400');
       await example.expectError(
         400,
         () => insights_methods.insightsUpdateNotificationChannel(
@@ -596,7 +673,8 @@ void main() {
           id: '550e8400-e29b-41d4-a716-446655440000',
           name: 'Platform alerts (updated)',
           email: null,
-          slack: SlackNotificationConfigRequest.fromJson({'channel': '#platform-alerts-prod'}),
+          slack: SlackNotificationConfigRequest.fromJson(
+              {'channel': '#platform-alerts-prod'}),
           webhook: null,
         ),
       );

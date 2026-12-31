@@ -7,66 +7,95 @@ part of 'billing.dart';
 /// Typed representation of the `Invoice` API schema.
 class Invoice implements SdkJsonModel {
   final List<InvoiceItem>? invoiceItems;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const Invoice({this.invoiceItems, this.links, required this.meta});
 
-  Invoice Function({List<InvoiceItem>? invoiceItems, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  Invoice Function(
+      {List<InvoiceItem>? invoiceItems,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   Invoice _copyWith({
     Object? invoiceItems = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => Invoice(
-    invoiceItems: identical(invoiceItems, sdkOmittedValue) ? this.invoiceItems : invoiceItems as List<InvoiceItem>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      Invoice(
+        invoiceItems: identical(invoiceItems, sdkOmittedValue)
+            ? this.invoiceItems
+            : invoiceItems as List<InvoiceItem>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory Invoice.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Invoice(
-    invoiceItems: (json['invoice_items'] as List?)?.map(
-      (e) => InvoiceItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory Invoice.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Invoice(
+        invoiceItems: (json['invoice_items'] as List?)
+            ?.map((e) => InvoiceItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (invoiceItems case final value?) 'invoice_items': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (invoiceItems case final value?)
+          'invoice_items': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `InvoiceItem` API schema.
 class InvoiceItem implements SdkJsonModel {
   /// Name of the product being billed in the invoice item.
   final String? product;
+
   /// UUID of the resource billing in the invoice item if available.
   final String? resourceUuid;
+
   /// ID of the resource billing in the invoice item if available.
   final String? resourceId;
+
   /// Description of the invoice item when it is a grouped set of usage, such as DOKS or databases.
   final String? groupDescription;
+
   /// Description of the invoice item.
   final String? description;
+
   /// Billed amount of this invoice item. Billed in USD.
   final String? amount;
+
   /// Duration of time this invoice item was used and subsequently billed.
   final String? duration;
+
   /// Unit of time for duration.
   final String? durationUnit;
+
   /// Time the invoice item began to be billed for usage.
   final String? startTime;
+
   /// Time the invoice item stopped being billed for usage.
   final String? endTime;
+
   /// Name of the DigitalOcean Project this resource belongs to.
   final String? projectName;
 
@@ -110,49 +139,74 @@ class InvoiceItem implements SdkJsonModel {
     Object? startTime = sdkOmittedValue,
     Object? endTime = sdkOmittedValue,
     Object? projectName = sdkOmittedValue,
-  }) => InvoiceItem(
-    product: identical(product, sdkOmittedValue) ? this.product : product as String?,
-    resourceUuid: identical(resourceUuid, sdkOmittedValue) ? this.resourceUuid : resourceUuid as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String?,
-    groupDescription: identical(
-      groupDescription,
-      sdkOmittedValue,
-    ) ? this.groupDescription : groupDescription as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as String?,
-    durationUnit: identical(durationUnit, sdkOmittedValue) ? this.durationUnit : durationUnit as String?,
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as String?,
-    endTime: identical(endTime, sdkOmittedValue) ? this.endTime : endTime as String?,
-    projectName: identical(projectName, sdkOmittedValue) ? this.projectName : projectName as String?,
-  );
+  }) =>
+      InvoiceItem(
+        product: identical(product, sdkOmittedValue)
+            ? this.product
+            : product as String?,
+        resourceUuid: identical(resourceUuid, sdkOmittedValue)
+            ? this.resourceUuid
+            : resourceUuid as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String?,
+        groupDescription: identical(
+          groupDescription,
+          sdkOmittedValue,
+        )
+            ? this.groupDescription
+            : groupDescription as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as String?,
+        durationUnit: identical(durationUnit, sdkOmittedValue)
+            ? this.durationUnit
+            : durationUnit as String?,
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as String?,
+        endTime: identical(endTime, sdkOmittedValue)
+            ? this.endTime
+            : endTime as String?,
+        projectName: identical(projectName, sdkOmittedValue)
+            ? this.projectName
+            : projectName as String?,
+      );
 
-  factory InvoiceItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InvoiceItem(
-    product: json['product'] as String?,
-    resourceUuid: json['resource_uuid'] as String?,
-    resourceId: json['resource_id'] as String?,
-    groupDescription: json['group_description'] as String?,
-    description: json['description'] as String?,
-    amount: json['amount'] as String?,
-    duration: json['duration'] as String?,
-    durationUnit: json['duration_unit'] as String?,
-    startTime: json['start_time'] as String?,
-    endTime: json['end_time'] as String?,
-    projectName: json['project_name'] as String?,
-  ), json);
+  factory InvoiceItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InvoiceItem(
+        product: json['product'] as String?,
+        resourceUuid: json['resource_uuid'] as String?,
+        resourceId: json['resource_id'] as String?,
+        groupDescription: json['group_description'] as String?,
+        description: json['description'] as String?,
+        amount: json['amount'] as String?,
+        duration: json['duration'] as String?,
+        durationUnit: json['duration_unit'] as String?,
+        startTime: json['start_time'] as String?,
+        endTime: json['end_time'] as String?,
+        projectName: json['project_name'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (product case final value?) 'product': value,
-    if (resourceUuid case final value?) 'resource_uuid': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (groupDescription case final value?) 'group_description': value,
-    if (description case final value?) 'description': value,
-    if (amount case final value?) 'amount': value,
-    if (duration case final value?) 'duration': value,
-    if (durationUnit case final value?) 'duration_unit': value,
-    if (startTime case final value?) 'start_time': value,
-    if (endTime case final value?) 'end_time': value,
-    if (projectName case final value?) 'project_name': value,
-  };
+        if (product case final value?) 'product': value,
+        if (resourceUuid case final value?) 'resource_uuid': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (groupDescription case final value?) 'group_description': value,
+        if (description case final value?) 'description': value,
+        if (amount case final value?) 'amount': value,
+        if (duration case final value?) 'duration': value,
+        if (durationUnit case final value?) 'duration_unit': value,
+        if (startTime case final value?) 'start_time': value,
+        if (endTime case final value?) 'end_time': value,
+        if (projectName case final value?) 'project_name': value,
+      };
 }

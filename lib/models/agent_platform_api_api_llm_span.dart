@@ -8,18 +8,25 @@ part of 'agent_platform_api_api.dart';
 class ApiLLMSpan implements SdkJsonModel {
   /// Common optional fields shared by all span types
   final ApiSpanCommon? common;
+
   /// Optional `string` value serialized in the `model` wire field.
   final String? model;
+
   /// Optional `int32`-formatted value serialized in the `num_input_tokens` wire field.
   final int? numInputTokens;
+
   /// Optional `int32`-formatted value serialized in the `num_output_tokens` wire field.
   final int? numOutputTokens;
+
   /// Optional `float`-formatted value serialized in the `temperature` wire field.
   final double? temperature;
+
   /// Optional `int64`-formatted value serialized in the `time_to_first_token_ns` wire field.
   final String? timeToFirstTokenNs;
+
   /// Tool definitions passed to the model
   final List<Map<String, dynamic>>? tools;
+
   /// Optional `int32`-formatted value serialized in the `total_tokens` wire field.
   final int? totalTokens;
 
@@ -54,40 +61,63 @@ class ApiLLMSpan implements SdkJsonModel {
     Object? timeToFirstTokenNs = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
-  }) => ApiLLMSpan(
-    common: identical(common, sdkOmittedValue) ? this.common : common as ApiSpanCommon?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    numInputTokens: identical(numInputTokens, sdkOmittedValue) ? this.numInputTokens : numInputTokens as int?,
-    numOutputTokens: identical(numOutputTokens, sdkOmittedValue) ? this.numOutputTokens : numOutputTokens as int?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    timeToFirstTokenNs: identical(
-      timeToFirstTokenNs,
-      sdkOmittedValue,
-    ) ? this.timeToFirstTokenNs : timeToFirstTokenNs as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Map<String, dynamic>>?,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int?,
-  );
+  }) =>
+      ApiLLMSpan(
+        common: identical(common, sdkOmittedValue)
+            ? this.common
+            : common as ApiSpanCommon?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        numInputTokens: identical(numInputTokens, sdkOmittedValue)
+            ? this.numInputTokens
+            : numInputTokens as int?,
+        numOutputTokens: identical(numOutputTokens, sdkOmittedValue)
+            ? this.numOutputTokens
+            : numOutputTokens as int?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        timeToFirstTokenNs: identical(
+          timeToFirstTokenNs,
+          sdkOmittedValue,
+        )
+            ? this.timeToFirstTokenNs
+            : timeToFirstTokenNs as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Map<String, dynamic>>?,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int?,
+      );
 
-  factory ApiLLMSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiLLMSpan(
-    common: json['common'] != null ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>) : null,
-    model: json['model'] as String?,
-    numInputTokens: (json['num_input_tokens'] as num?)?.toInt(),
-    numOutputTokens: (json['num_output_tokens'] as num?)?.toInt(),
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    timeToFirstTokenNs: json['time_to_first_token_ns'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-    totalTokens: (json['total_tokens'] as num?)?.toInt(),
-  ), json);
+  factory ApiLLMSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiLLMSpan(
+        common: json['common'] != null
+            ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>)
+            : null,
+        model: json['model'] as String?,
+        numInputTokens: (json['num_input_tokens'] as num?)?.toInt(),
+        numOutputTokens: (json['num_output_tokens'] as num?)?.toInt(),
+        temperature: (json['temperature'] as num?)?.toDouble(),
+        timeToFirstTokenNs: json['time_to_first_token_ns'] as String?,
+        tools: (json['tools'] as List?)
+            ?.map((e) => e as Map<String, dynamic>)
+            .toList(),
+        totalTokens: (json['total_tokens'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (common case final value?) 'common': value.toJson(),
-    if (model case final value?) 'model': value,
-    if (numInputTokens case final value?) 'num_input_tokens': value,
-    if (numOutputTokens case final value?) 'num_output_tokens': value,
-    if (temperature case final value?) 'temperature': value,
-    if (timeToFirstTokenNs case final value?) 'time_to_first_token_ns': value,
-    if (tools case final value?) 'tools': value,
-    if (totalTokens case final value?) 'total_tokens': value,
-  };
+        if (common case final value?) 'common': value.toJson(),
+        if (model case final value?) 'model': value,
+        if (numInputTokens case final value?) 'num_input_tokens': value,
+        if (numOutputTokens case final value?) 'num_output_tokens': value,
+        if (temperature case final value?) 'temperature': value,
+        if (timeToFirstTokenNs case final value?)
+          'time_to_first_token_ns': value,
+        if (tools case final value?) 'tools': value,
+        if (totalTokens case final value?) 'total_tokens': value,
+      };
 }

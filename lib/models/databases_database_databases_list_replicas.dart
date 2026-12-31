@@ -11,18 +11,29 @@ class DatabaseReplicas implements SdkJsonModel {
 
   const DatabaseReplicas({this.replicas});
 
-  DatabaseReplicas Function({List<DatabaseReplicaRead>? replicas}) get copyWith => _copyWith;
+  DatabaseReplicas Function({List<DatabaseReplicaRead>? replicas})
+      get copyWith => _copyWith;
 
-  DatabaseReplicas _copyWith({Object? replicas = sdkOmittedValue}) => DatabaseReplicas(
-    replicas: identical(replicas, sdkOmittedValue) ? this.replicas : replicas as List<DatabaseReplicaRead>?,
-  );
+  DatabaseReplicas _copyWith({Object? replicas = sdkOmittedValue}) =>
+      DatabaseReplicas(
+        replicas: identical(replicas, sdkOmittedValue)
+            ? this.replicas
+            : replicas as List<DatabaseReplicaRead>?,
+      );
 
-  factory DatabaseReplicas.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseReplicas(
-    replicas: (json['replicas'] as List?)?.map((e) => DatabaseReplicaRead.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory DatabaseReplicas.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseReplicas(
+            replicas: (json['replicas'] as List?)
+                ?.map((e) =>
+                    DatabaseReplicaRead.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (replicas case final value?) 'replicas': value.map((item) => item.toJson()).toList(),
-  };
+        if (replicas case final value?)
+          'replicas': value.map((item) => item.toJson()).toList(),
+      };
 }

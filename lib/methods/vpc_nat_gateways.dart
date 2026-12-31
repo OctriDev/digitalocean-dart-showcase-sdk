@@ -43,17 +43,18 @@ Future<VpcNatGateways> vpcnatgatewaysList(ClientConfig config,
             'name': name
           },
           operationId: 'vpcnatgatewaysList',
-          fromJsonRaw: (value) => VpcNatGateways.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VpcNatGateways.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the required attributes. The
 /// response body will contain a JSON object with a key called `vpc_nat_gateway` containing the standard attributes for
@@ -96,17 +97,18 @@ Future<VpcNatGatewayCreateResponse> vpcnatgatewaysCreate(ClientConfig config,
             'egresses': SdkUtils.optional(egresses)
           },
           operationId: 'vpcnatgatewaysCreate',
-          fromJsonRaw: (value) => VpcNatGatewayCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VpcNatGatewayCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To show information about an individual VPC NAT gateway, send a GET request to
 /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`.
@@ -118,18 +120,18 @@ Future<VpcNatGateway> vpcnatgatewaysGet(ClientConfig config,
           'GET', '/v2/vpc_nat_gateways/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'vpcnatgatewaysGet',
-          fromJsonRaw: (value) => VpcNatGateway.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VpcNatGateway.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update the configuration of an existing VPC NAT Gateway, send a PUT request to
 /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of the VPC NAT Gateway
@@ -163,18 +165,19 @@ Future<VpcNatGatewayUpdateResponse> vpcnatgatewaysUpdate(ClientConfig config,
             'tcp_timeout_seconds': SdkUtils.optional(tcpTimeoutSeconds)
           },
           operationId: 'vpcnatgatewaysUpdate',
-          fromJsonRaw: (value) => VpcNatGatewayUpdateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VpcNatGatewayUpdateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To destroy a VPC NAT Gateway, send a DELETE request to the `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint. A
 /// successful response will include a 202 response code and no content.
@@ -189,11 +192,11 @@ Future<void> vpcnatgatewaysDelete(ClientConfig config,
           operationId: 'vpcnatgatewaysDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

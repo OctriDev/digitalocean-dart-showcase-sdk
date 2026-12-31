@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class ByoipPrefixesNamespace {
   final ClientConfig _config;
   ByoipPrefixesNamespace(ClientConfig config) : _config = config;
+
   /// To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request will initiate the
   /// process of bringing your BYOIP Prefix into your account. The response will include the details of the created
   /// prefix, including its UUID and status.
@@ -88,5 +89,4 @@ class ByoipPrefixesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,16 +8,21 @@ part of 'apps_apps.dart';
 class AppsCorsPolicy implements SdkJsonModel {
   /// The set of allowed CORS origins.
   final List<AppsStringMatch>? allowOrigins;
+
   /// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
   final List<String>? allowMethods;
+
   /// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
   final List<String>? allowHeaders;
+
   /// The set of HTTP response headers that browsers are allowed to access. This configures the
   /// `Access-Control-Expose-Headers` header.
   final List<String>? exposeHeaders;
+
   /// An optional duration specifying how long browsers can cache the results of a preflight request. This configures
   /// the `Access-Control-Max-Age` header.
   final String? maxAge;
+
   /// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode
   /// is include. This configures the `Access-Control-Allow-Credentials` header.
   final bool? allowCredentials;
@@ -47,33 +52,52 @@ class AppsCorsPolicy implements SdkJsonModel {
     Object? exposeHeaders = sdkOmittedValue,
     Object? maxAge = sdkOmittedValue,
     Object? allowCredentials = sdkOmittedValue,
-  }) => AppsCorsPolicy(
-    allowOrigins: identical(allowOrigins, sdkOmittedValue) ? this.allowOrigins : allowOrigins as List<AppsStringMatch>?,
-    allowMethods: identical(allowMethods, sdkOmittedValue) ? this.allowMethods : allowMethods as List<String>?,
-    allowHeaders: identical(allowHeaders, sdkOmittedValue) ? this.allowHeaders : allowHeaders as List<String>?,
-    exposeHeaders: identical(exposeHeaders, sdkOmittedValue) ? this.exposeHeaders : exposeHeaders as List<String>?,
-    maxAge: identical(maxAge, sdkOmittedValue) ? this.maxAge : maxAge as String?,
-    allowCredentials: identical(allowCredentials, sdkOmittedValue) ? this.allowCredentials : allowCredentials as bool?,
-  );
+  }) =>
+      AppsCorsPolicy(
+        allowOrigins: identical(allowOrigins, sdkOmittedValue)
+            ? this.allowOrigins
+            : allowOrigins as List<AppsStringMatch>?,
+        allowMethods: identical(allowMethods, sdkOmittedValue)
+            ? this.allowMethods
+            : allowMethods as List<String>?,
+        allowHeaders: identical(allowHeaders, sdkOmittedValue)
+            ? this.allowHeaders
+            : allowHeaders as List<String>?,
+        exposeHeaders: identical(exposeHeaders, sdkOmittedValue)
+            ? this.exposeHeaders
+            : exposeHeaders as List<String>?,
+        maxAge: identical(maxAge, sdkOmittedValue)
+            ? this.maxAge
+            : maxAge as String?,
+        allowCredentials: identical(allowCredentials, sdkOmittedValue)
+            ? this.allowCredentials
+            : allowCredentials as bool?,
+      );
 
-  factory AppsCorsPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsCorsPolicy(
-    allowOrigins: (json['allow_origins'] as List?)?.map(
-      (e) => AppsStringMatch.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    allowMethods: (json['allow_methods'] as List?)?.map((e) => e as String).toList(),
-    allowHeaders: (json['allow_headers'] as List?)?.map((e) => e as String).toList(),
-    exposeHeaders: (json['expose_headers'] as List?)?.map((e) => e as String).toList(),
-    maxAge: json['max_age'] as String?,
-    allowCredentials: json['allow_credentials'] as bool?,
-  ), json);
+  factory AppsCorsPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppsCorsPolicy(
+        allowOrigins: (json['allow_origins'] as List?)
+            ?.map((e) => AppsStringMatch.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        allowMethods:
+            (json['allow_methods'] as List?)?.map((e) => e as String).toList(),
+        allowHeaders:
+            (json['allow_headers'] as List?)?.map((e) => e as String).toList(),
+        exposeHeaders:
+            (json['expose_headers'] as List?)?.map((e) => e as String).toList(),
+        maxAge: json['max_age'] as String?,
+        allowCredentials: json['allow_credentials'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowOrigins case final value?) 'allow_origins': value.map((item) => item.toJson()).toList(),
-    if (allowMethods case final value?) 'allow_methods': value,
-    if (allowHeaders case final value?) 'allow_headers': value,
-    if (exposeHeaders case final value?) 'expose_headers': value,
-    if (maxAge case final value?) 'max_age': value,
-    if (allowCredentials case final value?) 'allow_credentials': value,
-  };
+        if (allowOrigins case final value?)
+          'allow_origins': value.map((item) => item.toJson()).toList(),
+        if (allowMethods case final value?) 'allow_methods': value,
+        if (allowHeaders case final value?) 'allow_headers': value,
+        if (exposeHeaders case final value?) 'expose_headers': value,
+        if (maxAge case final value?) 'max_age': value,
+        if (allowCredentials case final value?) 'allow_credentials': value,
+      };
 }

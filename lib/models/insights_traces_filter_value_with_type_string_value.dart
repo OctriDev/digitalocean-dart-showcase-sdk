@@ -7,27 +7,40 @@ part of 'insights_traces.dart';
 sealed class TracesFilterValueWithTypeStringValue extends SdkUnion {
   const TracesFilterValueWithTypeStringValue();
   factory TracesFilterValueWithTypeStringValue.fromJson(Object? json) {
-    if (json is String) { return TracesFilterValueWithTypeStringValueString(json); }
-    if (json is num) { return TracesFilterValueWithTypeStringValueDouble(json.toDouble()); }
-    if (json is bool) { return TracesFilterValueWithTypeStringValueBool(json); }
-    throw FormatException("No variant matched for TracesFilterValueWithTypeStringValue");
+    if (json is String) {
+      return TracesFilterValueWithTypeStringValueString(json);
+    }
+    if (json is num) {
+      return TracesFilterValueWithTypeStringValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return TracesFilterValueWithTypeStringValueBool(json);
+    }
+    throw FormatException(
+        "No variant matched for TracesFilterValueWithTypeStringValue");
   }
 }
 
-final class TracesFilterValueWithTypeStringValueString extends TracesFilterValueWithTypeStringValue {
+final class TracesFilterValueWithTypeStringValueString
+    extends TracesFilterValueWithTypeStringValue {
   final String value;
   const TracesFilterValueWithTypeStringValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TracesFilterValueWithTypeStringValueDouble extends TracesFilterValueWithTypeStringValue {
+final class TracesFilterValueWithTypeStringValueDouble
+    extends TracesFilterValueWithTypeStringValue {
   final double value;
   const TracesFilterValueWithTypeStringValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class TracesFilterValueWithTypeStringValueBool extends TracesFilterValueWithTypeStringValue {
+final class TracesFilterValueWithTypeStringValueBool
+    extends TracesFilterValueWithTypeStringValue {
   final bool value;
   const TracesFilterValueWithTypeStringValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

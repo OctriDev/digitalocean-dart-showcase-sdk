@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/ssh_keys.dart' as ssh_keys_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/ssh_keys.dart'
+    as ssh_keys_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -32,14 +34,16 @@ void main() {
     });
 
     test('sshKeysDelete', () async {
-      await ssh_keys_methods.sshKeysDelete(config, sshKeyIdentifier: SshKeysGetSshKeyIdentifier.fromJson(512189));
+      await ssh_keys_methods.sshKeysDelete(config,
+          sshKeyIdentifier: SshKeysGetSshKeyIdentifier.fromJson(512189));
     });
 
     test('sshKeysDelete answers 401 with its declared error body', () async {
       final example = MethodExample('sshKeys_delete', '401');
       await example.expectError(
         401,
-        () => ssh_keys_methods.sshKeysDelete(config, sshKeyIdentifier: SshKeysGetSshKeyIdentifier.fromJson(512189)),
+        () => ssh_keys_methods.sshKeysDelete(config,
+            sshKeyIdentifier: SshKeysGetSshKeyIdentifier.fromJson(512189)),
       );
     });
 
@@ -56,19 +60,22 @@ void main() {
       final example = MethodExample('sshKeys_get', '401');
       await example.expectError(
         401,
-        () => ssh_keys_methods.sshKeysGet(config, sshKeyIdentifier: SshKeysGetSshKeyIdentifier.fromJson(512189)),
+        () => ssh_keys_methods.sshKeysGet(config,
+            sshKeyIdentifier: SshKeysGetSshKeyIdentifier.fromJson(512189)),
       );
     });
 
     test('sshKeysList', () async {
       final example = MethodExample('sshKeys_list');
-      final actual = await ssh_keys_methods.sshKeysList(config, perPage: 2, page: 1);
+      final actual =
+          await ssh_keys_methods.sshKeysList(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('sshKeysList answers 401 with its declared error body', () async {
       final example = MethodExample('sshKeys_list', '401');
-      await example.expectError(401, () => ssh_keys_methods.sshKeysList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401, () => ssh_keys_methods.sshKeysList(config, perPage: 2, page: 1));
     });
 
     test('sshKeysUpdate', () async {

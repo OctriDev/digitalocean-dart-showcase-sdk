@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class SnapshotsNamespace {
   final ClientConfig _config;
   SnapshotsNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the snapshots available on your account, send a GET request to `/v2/snapshots`. The response will
   /// be a JSON object with a key called `snapshots`. This will be set to an array of `snapshot` objects, each of which
   /// will contain the standard snapshot attributes. ### Filtering Results by Resource Type It's possible to request
@@ -33,7 +34,8 @@ class SnapshotsNamespace {
   Future<SnapshotsExisting> get(
       {required SnapshotsGetSnapshotId snapshotId,
       RequestOptions? requestOptions}) async {
-    return snapshots_methods.snapshotsGet(_config, snapshotId: snapshotId, requestOptions: requestOptions);
+    return snapshots_methods.snapshotsGet(_config,
+        snapshotId: snapshotId, requestOptions: requestOptions);
   }
 
   /// Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To delete a snapshot, send a
@@ -42,7 +44,7 @@ class SnapshotsNamespace {
   Future<void> delete(
       {required SnapshotsGetSnapshotId snapshotId,
       RequestOptions? requestOptions}) async {
-    return snapshots_methods.snapshotsDelete(_config, snapshotId: snapshotId, requestOptions: requestOptions);
+    return snapshots_methods.snapshotsDelete(_config,
+        snapshotId: snapshotId, requestOptions: requestOptions);
   }
-
 }

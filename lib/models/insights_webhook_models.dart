@@ -10,6 +10,7 @@ part of 'insights_webhook.dart';
 class WebhookBasicAuthRequest implements SdkJsonModel {
   /// Basic auth username.
   final String username;
+
   /// Basic auth password. Write-only secret — send the full value on create
   /// or update. Omit on update to retain the existing value. Never returned
   /// in responses.
@@ -17,26 +18,36 @@ class WebhookBasicAuthRequest implements SdkJsonModel {
 
   const WebhookBasicAuthRequest({required this.username, this.password});
 
-  WebhookBasicAuthRequest Function({String username, String? password}) get copyWith => _copyWith;
+  WebhookBasicAuthRequest Function({String username, String? password})
+      get copyWith => _copyWith;
 
   WebhookBasicAuthRequest _copyWith({
     Object? username = sdkOmittedValue,
     Object? password = sdkOmittedValue,
-  }) => WebhookBasicAuthRequest(
-    username: identical(username, sdkOmittedValue) ? this.username : username as String,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-  );
+  }) =>
+      WebhookBasicAuthRequest(
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+      );
 
-  factory WebhookBasicAuthRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBasicAuthRequest(
-    username: sdkRequired<String>(json['username'] as String?, 'username'),
-    password: json['password'] as String?,
-  ), json);
+  factory WebhookBasicAuthRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBasicAuthRequest(
+            username:
+                sdkRequired<String>(json['username'] as String?, 'username'),
+            password: json['password'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'username': username,
-    if (password case final value?) 'password': value,
-  };
+        'username': username,
+        if (password case final value?) 'password': value,
+      };
 }
 
 /// HTTP basic authentication as returned in API responses. The password is
@@ -44,34 +55,47 @@ class WebhookBasicAuthRequest implements SdkJsonModel {
 class WebhookBasicAuthResponse implements SdkJsonModel {
   /// Basic auth username.
   final String username;
+
   /// Present when a basic auth password is configured. Omitted when not
   /// configured.
   final SecretStatus? passwordStatus;
 
   const WebhookBasicAuthResponse({required this.username, this.passwordStatus});
 
-  WebhookBasicAuthResponse Function({String username, SecretStatus? passwordStatus}) get copyWith => _copyWith;
+  WebhookBasicAuthResponse Function(
+      {String username,
+      SecretStatus? passwordStatus}) get copyWith => _copyWith;
 
   WebhookBasicAuthResponse _copyWith({
     Object? username = sdkOmittedValue,
     Object? passwordStatus = sdkOmittedValue,
-  }) => WebhookBasicAuthResponse(
-    username: identical(username, sdkOmittedValue) ? this.username : username as String,
-    passwordStatus: identical(passwordStatus, sdkOmittedValue) ? this.passwordStatus : passwordStatus as SecretStatus?,
-  );
+  }) =>
+      WebhookBasicAuthResponse(
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String,
+        passwordStatus: identical(passwordStatus, sdkOmittedValue)
+            ? this.passwordStatus
+            : passwordStatus as SecretStatus?,
+      );
 
-  factory WebhookBasicAuthResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBasicAuthResponse(
-    username: sdkRequired<String>(json['username'] as String?, 'username'),
-    passwordStatus: json['password_status'] != null ? SecretStatus.fromJson(
-      json['password_status'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookBasicAuthResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBasicAuthResponse(
+            username:
+                sdkRequired<String>(json['username'] as String?, 'username'),
+            passwordStatus: json['password_status'] != null
+                ? SecretStatus.fromJson(
+                    json['password_status'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'username': username,
-    if (passwordStatus case final value?) 'password_status': value.toJson(),
-  };
+        'username': username,
+        if (passwordStatus case final value?) 'password_status': value.toJson(),
+      };
 }
 
 /// Bearer token authentication for a webhook create or update request. `token`
@@ -87,18 +111,23 @@ class WebhookBearerTokenRequest implements SdkJsonModel {
 
   WebhookBearerTokenRequest Function({String? token}) get copyWith => _copyWith;
 
-  WebhookBearerTokenRequest _copyWith({Object? token = sdkOmittedValue}) => WebhookBearerTokenRequest(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String?,
-  );
+  WebhookBearerTokenRequest _copyWith({Object? token = sdkOmittedValue}) =>
+      WebhookBearerTokenRequest(
+        token:
+            identical(token, sdkOmittedValue) ? this.token : token as String?,
+      );
 
-  factory WebhookBearerTokenRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBearerTokenRequest(
-    token: json['token'] as String?,
-  ), json);
+  factory WebhookBearerTokenRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBearerTokenRequest(
+            token: json['token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (token case final value?) 'token': value,
-  };
+        if (token case final value?) 'token': value,
+      };
 }
 
 /// Bearer token authentication as returned in API responses. The token is never
@@ -109,22 +138,31 @@ class WebhookBearerTokenResponse implements SdkJsonModel {
 
   const WebhookBearerTokenResponse({this.tokenStatus});
 
-  WebhookBearerTokenResponse Function({SecretStatus? tokenStatus}) get copyWith => _copyWith;
+  WebhookBearerTokenResponse Function({SecretStatus? tokenStatus})
+      get copyWith => _copyWith;
 
-  WebhookBearerTokenResponse _copyWith({Object? tokenStatus = sdkOmittedValue}) => WebhookBearerTokenResponse(
-    tokenStatus: identical(tokenStatus, sdkOmittedValue) ? this.tokenStatus : tokenStatus as SecretStatus?,
-  );
+  WebhookBearerTokenResponse _copyWith(
+          {Object? tokenStatus = sdkOmittedValue}) =>
+      WebhookBearerTokenResponse(
+        tokenStatus: identical(tokenStatus, sdkOmittedValue)
+            ? this.tokenStatus
+            : tokenStatus as SecretStatus?,
+      );
 
-  factory WebhookBearerTokenResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBearerTokenResponse(
-    tokenStatus: json['token_status'] != null ? SecretStatus.fromJson(
-      json['token_status'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookBearerTokenResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBearerTokenResponse(
+            tokenStatus: json['token_status'] != null
+                ? SecretStatus.fromJson(
+                    json['token_status'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tokenStatus case final value?) 'token_status': value.toJson(),
-  };
+        if (tokenStatus case final value?) 'token_status': value.toJson(),
+      };
 }
 
 /// Generic HTTPS webhook notification channel configuration for create and
@@ -139,18 +177,22 @@ class WebhookBearerTokenResponse implements SdkJsonModel {
 class WebhookNotificationConfigRequest implements SdkJsonModel {
   /// HTTPS URL that receives webhook deliveries. Returned in full on read.
   final String url;
+
   /// HTTP basic authentication credentials for a webhook create or update
   /// request. `password` is write-only: send the full value to set or rotate.
   /// Omit `password` on update to keep the existing password.
   final WebhookBasicAuthRequest? basicAuth;
+
   /// Bearer token authentication for a webhook create or update request. `token`
   /// is write-only: send the full value to set or rotate. Omit `token` on update
   /// to keep the existing token.
   final WebhookBearerTokenRequest? bearerToken;
+
   /// Optional custom HTTP headers to include on webhook deliveries. At most
   /// 20 headers are allowed. Reserved header names such as `host`,
   /// `content-type`, and `proxy-*` are rejected.
   final Map<String, String>? headers;
+
   /// Optional HMAC signature configuration for a webhook create or update
   /// request. `secret` is write-only: send the full value to set or rotate. Omit
   /// `secret` on update to keep the existing secret.
@@ -178,39 +220,55 @@ class WebhookNotificationConfigRequest implements SdkJsonModel {
     Object? bearerToken = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
     Object? signature = sdkOmittedValue,
-  }) => WebhookNotificationConfigRequest(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    basicAuth: identical(basicAuth, sdkOmittedValue) ? this.basicAuth : basicAuth as WebhookBasicAuthRequest?,
-    bearerToken: identical(bearerToken, sdkOmittedValue) ? this.bearerToken : bearerToken as WebhookBearerTokenRequest?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>?,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as WebhookSignatureConfigRequest?,
-  );
+  }) =>
+      WebhookNotificationConfigRequest(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        basicAuth: identical(basicAuth, sdkOmittedValue)
+            ? this.basicAuth
+            : basicAuth as WebhookBasicAuthRequest?,
+        bearerToken: identical(bearerToken, sdkOmittedValue)
+            ? this.bearerToken
+            : bearerToken as WebhookBearerTokenRequest?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>?,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as WebhookSignatureConfigRequest?,
+      );
 
-  factory WebhookNotificationConfigRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookNotificationConfigRequest(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    basicAuth: json['basic_auth'] != null ? WebhookBasicAuthRequest.fromJson(
-      json['basic_auth'] as Map<String, dynamic>
-    ) : null,
-    bearerToken: json['bearer_token'] != null ? WebhookBearerTokenRequest.fromJson(
-      json['bearer_token'] as Map<String, dynamic>
-    ) : null,
-    headers: json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    signature: json['signature'] != null ? WebhookSignatureConfigRequest.fromJson(
-      json['signature'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookNotificationConfigRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookNotificationConfigRequest(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            basicAuth: json['basic_auth'] != null
+                ? WebhookBasicAuthRequest.fromJson(
+                    json['basic_auth'] as Map<String, dynamic>)
+                : null,
+            bearerToken: json['bearer_token'] != null
+                ? WebhookBearerTokenRequest.fromJson(
+                    json['bearer_token'] as Map<String, dynamic>)
+                : null,
+            headers: json['headers'] == null
+                ? null
+                : Map<String, dynamic>.from(json['headers'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            signature: json['signature'] != null
+                ? WebhookSignatureConfigRequest.fromJson(
+                    json['signature'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    if (basicAuth case final value?) 'basic_auth': value.toJson(),
-    if (bearerToken case final value?) 'bearer_token': value.toJson(),
-    if (headers case final value?) 'headers': value,
-    if (signature case final value?) 'signature': value.toJson(),
-  };
+        'url': url,
+        if (basicAuth case final value?) 'basic_auth': value.toJson(),
+        if (bearerToken case final value?) 'bearer_token': value.toJson(),
+        if (headers case final value?) 'headers': value,
+        if (signature case final value?) 'signature': value.toJson(),
+      };
 }
 
 /// Generic HTTPS webhook notification channel configuration as returned in API
@@ -220,15 +278,19 @@ class WebhookNotificationConfigRequest implements SdkJsonModel {
 class WebhookNotificationConfigResponse implements SdkJsonModel {
   /// HTTPS URL that receives webhook deliveries.
   final String url;
+
   /// HTTP basic authentication as returned in API responses. The password is
   /// never returned; `password_status` indicates whether it is configured.
   final WebhookBasicAuthResponse? basicAuth;
+
   /// Bearer token authentication as returned in API responses. The token is never
   /// returned; `token_status` indicates whether it is configured.
   final WebhookBearerTokenResponse? bearerToken;
+
   /// Optional custom HTTP headers included on webhook deliveries. At most 20
   /// headers are allowed.
   final Map<String, String>? headers;
+
   /// HMAC signature configuration as returned in API responses. The signing
   /// secret is never returned; `secret_status` indicates whether it is
   /// configured.
@@ -256,42 +318,58 @@ class WebhookNotificationConfigResponse implements SdkJsonModel {
     Object? bearerToken = sdkOmittedValue,
     Object? headers = sdkOmittedValue,
     Object? signature = sdkOmittedValue,
-  }) => WebhookNotificationConfigResponse(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    basicAuth: identical(basicAuth, sdkOmittedValue) ? this.basicAuth : basicAuth as WebhookBasicAuthResponse?,
-    bearerToken: identical(
-      bearerToken,
-      sdkOmittedValue,
-    ) ? this.bearerToken : bearerToken as WebhookBearerTokenResponse?,
-    headers: identical(headers, sdkOmittedValue) ? this.headers : headers as Map<String, String>?,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as WebhookSignatureConfigResponse?,
-  );
+  }) =>
+      WebhookNotificationConfigResponse(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        basicAuth: identical(basicAuth, sdkOmittedValue)
+            ? this.basicAuth
+            : basicAuth as WebhookBasicAuthResponse?,
+        bearerToken: identical(
+          bearerToken,
+          sdkOmittedValue,
+        )
+            ? this.bearerToken
+            : bearerToken as WebhookBearerTokenResponse?,
+        headers: identical(headers, sdkOmittedValue)
+            ? this.headers
+            : headers as Map<String, String>?,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as WebhookSignatureConfigResponse?,
+      );
 
-  factory WebhookNotificationConfigResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookNotificationConfigResponse(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    basicAuth: json['basic_auth'] != null ? WebhookBasicAuthResponse.fromJson(
-      json['basic_auth'] as Map<String, dynamic>
-    ) : null,
-    bearerToken: json['bearer_token'] != null ? WebhookBearerTokenResponse.fromJson(
-      json['bearer_token'] as Map<String, dynamic>
-    ) : null,
-    headers: json['headers'] == null ? null : Map<String, dynamic>.from(json['headers'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    signature: json['signature'] != null ? WebhookSignatureConfigResponse.fromJson(
-      json['signature'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookNotificationConfigResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookNotificationConfigResponse(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            basicAuth: json['basic_auth'] != null
+                ? WebhookBasicAuthResponse.fromJson(
+                    json['basic_auth'] as Map<String, dynamic>)
+                : null,
+            bearerToken: json['bearer_token'] != null
+                ? WebhookBearerTokenResponse.fromJson(
+                    json['bearer_token'] as Map<String, dynamic>)
+                : null,
+            headers: json['headers'] == null
+                ? null
+                : Map<String, dynamic>.from(json['headers'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            signature: json['signature'] != null
+                ? WebhookSignatureConfigResponse.fromJson(
+                    json['signature'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    if (basicAuth case final value?) 'basic_auth': value.toJson(),
-    if (bearerToken case final value?) 'bearer_token': value.toJson(),
-    if (headers case final value?) 'headers': value,
-    if (signature case final value?) 'signature': value.toJson(),
-  };
+        'url': url,
+        if (basicAuth case final value?) 'basic_auth': value.toJson(),
+        if (bearerToken case final value?) 'bearer_token': value.toJson(),
+        if (headers case final value?) 'headers': value,
+        if (signature case final value?) 'signature': value.toJson(),
+      };
 }
 
 /// Optional HMAC signature configuration for a webhook create or update
@@ -305,21 +383,27 @@ class WebhookSignatureConfigRequest implements SdkJsonModel {
 
   const WebhookSignatureConfigRequest({this.secret});
 
-  WebhookSignatureConfigRequest Function({String? secret}) get copyWith => _copyWith;
+  WebhookSignatureConfigRequest Function({String? secret}) get copyWith =>
+      _copyWith;
 
-  WebhookSignatureConfigRequest _copyWith({Object? secret = sdkOmittedValue}) => WebhookSignatureConfigRequest(
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-  );
+  WebhookSignatureConfigRequest _copyWith({Object? secret = sdkOmittedValue}) =>
+      WebhookSignatureConfigRequest(
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+      );
 
   factory WebhookSignatureConfigRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSignatureConfigRequest(
-    secret: json['secret'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          WebhookSignatureConfigRequest(
+            secret: json['secret'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (secret case final value?) 'secret': value,
-  };
+        if (secret case final value?) 'secret': value,
+      };
 }
 
 /// HMAC signature configuration as returned in API responses. The signing
@@ -332,21 +416,29 @@ class WebhookSignatureConfigResponse implements SdkJsonModel {
 
   const WebhookSignatureConfigResponse({this.secretStatus});
 
-  WebhookSignatureConfigResponse Function({SecretStatus? secretStatus}) get copyWith => _copyWith;
+  WebhookSignatureConfigResponse Function({SecretStatus? secretStatus})
+      get copyWith => _copyWith;
 
-  WebhookSignatureConfigResponse _copyWith({Object? secretStatus = sdkOmittedValue}) => WebhookSignatureConfigResponse(
-    secretStatus: identical(secretStatus, sdkOmittedValue) ? this.secretStatus : secretStatus as SecretStatus?,
-  );
+  WebhookSignatureConfigResponse _copyWith(
+          {Object? secretStatus = sdkOmittedValue}) =>
+      WebhookSignatureConfigResponse(
+        secretStatus: identical(secretStatus, sdkOmittedValue)
+            ? this.secretStatus
+            : secretStatus as SecretStatus?,
+      );
 
   factory WebhookSignatureConfigResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(WebhookSignatureConfigResponse(
-    secretStatus: json['secret_status'] != null ? SecretStatus.fromJson(
-      json['secret_status'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          WebhookSignatureConfigResponse(
+            secretStatus: json['secret_status'] != null
+                ? SecretStatus.fromJson(
+                    json['secret_status'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (secretStatus case final value?) 'secret_status': value.toJson(),
-  };
+        if (secretStatus case final value?) 'secret_status': value.toJson(),
+      };
 }

@@ -9,41 +9,49 @@ sealed class PromQueryDataResult extends SdkUnion {
   factory PromQueryDataResult.fromJson(Object? json) {
     if (json is List) {
       try {
-        return PromQueryDataResultListPromVectorSample(
-          json.map((item) => PromVectorSample.fromJson(item as Map<String, dynamic>)).toList()
-        );
+        return PromQueryDataResultListPromVectorSample(json
+            .map((item) =>
+                PromVectorSample.fromJson(item as Map<String, dynamic>))
+            .toList());
       } catch (_) {}
     }
     if (json is List) {
       try {
-        return PromQueryDataResultListPromMatrixSample(
-          json.map((item) => PromMatrixSample.fromJson(item as Map<String, dynamic>)).toList()
-        );
+        return PromQueryDataResultListPromMatrixSample(json
+            .map((item) =>
+                PromMatrixSample.fromJson(item as Map<String, dynamic>))
+            .toList());
       } catch (_) {}
     }
     if (json is List) {
       try {
-        return PromQueryDataResultListPromSampleItem(json.map((item) => PromSampleItem.fromJson(item)).toList());
+        return PromQueryDataResultListPromSampleItem(
+            json.map((item) => PromSampleItem.fromJson(item)).toList());
       } catch (_) {}
     }
     throw FormatException("No variant matched for PromQueryDataResult");
   }
 }
 
-final class PromQueryDataResultListPromVectorSample extends PromQueryDataResult {
+final class PromQueryDataResultListPromVectorSample
+    extends PromQueryDataResult {
   final List<PromVectorSample> value;
   const PromQueryDataResultListPromVectorSample(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
-final class PromQueryDataResultListPromMatrixSample extends PromQueryDataResult {
+final class PromQueryDataResultListPromMatrixSample
+    extends PromQueryDataResult {
   final List<PromMatrixSample> value;
   const PromQueryDataResultListPromMatrixSample(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 final class PromQueryDataResultListPromSampleItem extends PromQueryDataResult {
   final List<PromSampleItem> value;
   const PromQueryDataResultListPromSampleItem(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

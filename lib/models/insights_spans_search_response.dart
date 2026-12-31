@@ -8,31 +8,46 @@ part of 'insights_spans.dart';
 class SpansSearchResponse implements SdkJsonModel {
   /// Matching spans. Empty when no spans match.
   final List<SpanRecord>? data;
+
   /// Pagination metadata for a spans search response.
   final SpansPaginationResponse? pagination;
 
   const SpansSearchResponse({this.data, this.pagination});
 
-  SpansSearchResponse Function({List<SpanRecord>? data, SpansPaginationResponse? pagination}) get copyWith => _copyWith;
+  SpansSearchResponse Function(
+      {List<SpanRecord>? data,
+      SpansPaginationResponse? pagination}) get copyWith => _copyWith;
 
   SpansSearchResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => SpansSearchResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<SpanRecord>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as SpansPaginationResponse?,
-  );
+  }) =>
+      SpansSearchResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<SpanRecord>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as SpansPaginationResponse?,
+      );
 
-  factory SpansSearchResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpansSearchResponse(
-    data: (json['data'] as List?)?.map((e) => SpanRecord.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? SpansPaginationResponse.fromJson(
-      json['pagination'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory SpansSearchResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpansSearchResponse(
+            data: (json['data'] as List?)
+                ?.map((e) => SpanRecord.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? SpansPaginationResponse.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

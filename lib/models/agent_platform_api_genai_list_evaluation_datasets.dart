@@ -5,24 +5,28 @@ part of 'agent_platform_api_genai.dart';
 
 // agent_platform_api_genai domain models
 final class GenaiListEvaluationDatasetsDatasetType {
-
   final String value;
 
   const GenaiListEvaluationDatasetsDatasetType._(this.value);
 
   factory GenaiListEvaluationDatasetsDatasetType.fromJson(String value) =>
-    GenaiListEvaluationDatasetsDatasetType._(value);
+      GenaiListEvaluationDatasetsDatasetType._(value);
 
   static const evaluationDatasetTypeUnknown =
-    GenaiListEvaluationDatasetsDatasetType._('EVALUATION_DATASET_TYPE_UNKNOWN');
-  static const evaluationDatasetTypeModel = GenaiListEvaluationDatasetsDatasetType._('EVALUATION_DATASET_TYPE_MODEL');
+      GenaiListEvaluationDatasetsDatasetType._(
+          'EVALUATION_DATASET_TYPE_UNKNOWN');
+  static const evaluationDatasetTypeModel =
+      GenaiListEvaluationDatasetsDatasetType._('EVALUATION_DATASET_TYPE_MODEL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListEvaluationDatasetsDatasetType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListEvaluationDatasetsDatasetType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

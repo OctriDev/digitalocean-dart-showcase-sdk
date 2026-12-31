@@ -10,12 +10,15 @@ part of 'agent_platform_api_api_simulation.dart';
 class ApiSimulationEpisodeCounts implements SdkJsonModel {
   /// Number of episodes with a FAILURE verdict.
   final int? failureCount;
+
   /// Number of episodes with an INCONCLUSIVE verdict.
   final int? inconclusiveCount;
+
   /// Number of episodes with a SUCCESS verdict.
   final int? successCount;
 
-  const ApiSimulationEpisodeCounts({this.failureCount, this.inconclusiveCount, this.successCount});
+  const ApiSimulationEpisodeCounts(
+      {this.failureCount, this.inconclusiveCount, this.successCount});
 
   ApiSimulationEpisodeCounts Function({
     int? failureCount,
@@ -27,25 +30,35 @@ class ApiSimulationEpisodeCounts implements SdkJsonModel {
     Object? failureCount = sdkOmittedValue,
     Object? inconclusiveCount = sdkOmittedValue,
     Object? successCount = sdkOmittedValue,
-  }) => ApiSimulationEpisodeCounts(
-    failureCount: identical(failureCount, sdkOmittedValue) ? this.failureCount : failureCount as int?,
-    inconclusiveCount: identical(
-      inconclusiveCount,
-      sdkOmittedValue,
-    ) ? this.inconclusiveCount : inconclusiveCount as int?,
-    successCount: identical(successCount, sdkOmittedValue) ? this.successCount : successCount as int?,
-  );
+  }) =>
+      ApiSimulationEpisodeCounts(
+        failureCount: identical(failureCount, sdkOmittedValue)
+            ? this.failureCount
+            : failureCount as int?,
+        inconclusiveCount: identical(
+          inconclusiveCount,
+          sdkOmittedValue,
+        )
+            ? this.inconclusiveCount
+            : inconclusiveCount as int?,
+        successCount: identical(successCount, sdkOmittedValue)
+            ? this.successCount
+            : successCount as int?,
+      );
 
-  factory ApiSimulationEpisodeCounts.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiSimulationEpisodeCounts(
-    failureCount: (json['failure_count'] as num?)?.toInt(),
-    inconclusiveCount: (json['inconclusive_count'] as num?)?.toInt(),
-    successCount: (json['success_count'] as num?)?.toInt(),
-  ), json);
+  factory ApiSimulationEpisodeCounts.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiSimulationEpisodeCounts(
+            failureCount: (json['failure_count'] as num?)?.toInt(),
+            inconclusiveCount: (json['inconclusive_count'] as num?)?.toInt(),
+            successCount: (json['success_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (failureCount case final value?) 'failure_count': value,
-    if (inconclusiveCount case final value?) 'inconclusive_count': value,
-    if (successCount case final value?) 'success_count': value,
-  };
+        if (failureCount case final value?) 'failure_count': value,
+        if (inconclusiveCount case final value?) 'inconclusive_count': value,
+        if (successCount case final value?) 'success_count': value,
+      };
 }

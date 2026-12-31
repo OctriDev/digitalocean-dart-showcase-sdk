@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/vector_databases.dart' as vector_databases_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/vector_databases.dart'
+    as vector_databases_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -22,7 +24,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesCreate answers 401 with its declared error body', () async {
+    test('vectorDatabasesCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_create', '401');
       await example.expectError(
         401,
@@ -38,45 +41,58 @@ void main() {
     });
 
     test('vectorDatabasesDelete', () async {
-      await vector_databases_methods.vectorDatabasesDelete(config, id: '"example string"');
+      await vector_databases_methods.vectorDatabasesDelete(config,
+          id: '"example string"');
     });
 
-    test('vectorDatabasesDelete answers 401 with its declared error body', () async {
+    test('vectorDatabasesDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_delete', '401');
       await example.expectError(
         401,
-        () => vector_databases_methods.vectorDatabasesDelete(config, id: '"example string"'),
+        () => vector_databases_methods.vectorDatabasesDelete(config,
+            id: '"example string"'),
       );
     });
 
     test('vectorDatabasesGet', () async {
       final example = MethodExample('vectorDatabases_get');
-      final actual = await vector_databases_methods.vectorDatabasesGet(config, id: '"example string"');
+      final actual = await vector_databases_methods.vectorDatabasesGet(config,
+          id: '"example string"');
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesGet answers 401 with its declared error body', () async {
+    test('vectorDatabasesGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_get', '401');
-      await example.expectError(401, () => vector_databases_methods.vectorDatabasesGet(config, id: '"example string"'));
+      await example.expectError(
+          401,
+          () => vector_databases_methods.vectorDatabasesGet(config,
+              id: '"example string"'));
     });
 
     test('vectorDatabasesGetCredentials', () async {
       final example = MethodExample('vectorDatabases_get_credentials');
-      final actual = await vector_databases_methods.vectorDatabasesGetCredentials(config, id: '"example string"');
+      final actual = await vector_databases_methods
+          .vectorDatabasesGetCredentials(config, id: '"example string"');
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesGetCredentials answers 401 with its declared error body', () async {
+    test(
+        'vectorDatabasesGetCredentials answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_get_credentials', '401');
       await example.expectError(
         401,
-        () => vector_databases_methods.vectorDatabasesGetCredentials(config, id: '"example string"'),
+        () => vector_databases_methods.vectorDatabasesGetCredentials(config,
+            id: '"example string"'),
       );
     });
 
     test('vectorDatabasesGetRestoreStatus', () async {
       final example = MethodExample('vectorDatabases_get_restore_status');
-      final actual = await vector_databases_methods.vectorDatabasesGetRestoreStatus(
+      final actual =
+          await vector_databases_methods.vectorDatabasesGetRestoreStatus(
         config,
         id: '"example string"',
         backupId: '"example string"',
@@ -84,8 +100,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesGetRestoreStatus answers 401 with its declared error body', () async {
-      final example = MethodExample('vectorDatabases_get_restore_status', '401');
+    test(
+        'vectorDatabasesGetRestoreStatus answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('vectorDatabases_get_restore_status', '401');
       await example.expectError(
         401,
         () => vector_databases_methods.vectorDatabasesGetRestoreStatus(
@@ -98,26 +117,34 @@ void main() {
 
     test('vectorDatabasesList', () async {
       final example = MethodExample('vectorDatabases_list');
-      final actual = await vector_databases_methods.vectorDatabasesList(config, page: 1, perPage: 1);
+      final actual = await vector_databases_methods.vectorDatabasesList(config,
+          page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesList answers 401 with its declared error body', () async {
+    test('vectorDatabasesList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_list', '401');
-      await example.expectError(401, () => vector_databases_methods.vectorDatabasesList(config, page: 1, perPage: 1));
+      await example.expectError(
+          401,
+          () => vector_databases_methods.vectorDatabasesList(config,
+              page: 1, perPage: 1));
     });
 
     test('vectorDatabasesListBackups', () async {
       final example = MethodExample('vectorDatabases_list_backups');
-      final actual = await vector_databases_methods.vectorDatabasesListBackups(config, id: '"example string"');
+      final actual = await vector_databases_methods
+          .vectorDatabasesListBackups(config, id: '"example string"');
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesListBackups answers 401 with its declared error body', () async {
+    test('vectorDatabasesListBackups answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_list_backups', '401');
       await example.expectError(
         401,
-        () => vector_databases_methods.vectorDatabasesListBackups(config, id: '"example string"'),
+        () => vector_databases_methods.vectorDatabasesListBackups(config,
+            id: '"example string"'),
       );
     });
 
@@ -132,7 +159,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesPostResize answers 401 with its declared error body', () async {
+    test('vectorDatabasesPostResize answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_post_resize', '401');
       await example.expectError(
         401,
@@ -147,7 +175,8 @@ void main() {
 
     test('vectorDatabasesPostRestoreBackup', () async {
       final example = MethodExample('vectorDatabases_post_restore_backup');
-      final actual = await vector_databases_methods.vectorDatabasesPostRestoreBackup(
+      final actual =
+          await vector_databases_methods.vectorDatabasesPostRestoreBackup(
         config,
         id: '"example string"',
         backupId: '"example string"',
@@ -157,8 +186,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesPostRestoreBackup answers 401 with its declared error body', () async {
-      final example = MethodExample('vectorDatabases_post_restore_backup', '401');
+    test(
+        'vectorDatabasesPostRestoreBackup answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('vectorDatabases_post_restore_backup', '401');
       await example.expectError(
         401,
         () => vector_databases_methods.vectorDatabasesPostRestoreBackup(
@@ -176,21 +208,24 @@ void main() {
       final actual = await vector_databases_methods.vectorDatabasesUpdate(
         config,
         id: '"example string"',
-        config_: VectordbVectorDBConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+        config_: VectordbVectorDBConfig.fromJson(
+            (example.argument('config') as Map).cast<String, dynamic>()),
         id_2: 'example string',
         projectId: '123e4567-e89b-12d3-a456-426614174000',
       );
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesUpdate answers 401 with its declared error body', () async {
+    test('vectorDatabasesUpdate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_update', '401');
       await example.expectError(
         401,
         () => vector_databases_methods.vectorDatabasesUpdate(
           config,
           id: '"example string"',
-          config_: VectordbVectorDBConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+          config_: VectordbVectorDBConfig.fromJson(
+              (example.argument('config') as Map).cast<String, dynamic>()),
           id_2: 'example string',
           projectId: '123e4567-e89b-12d3-a456-426614174000',
         ),
@@ -208,7 +243,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vectorDatabasesUpdateTags answers 401 with its declared error body', () async {
+    test('vectorDatabasesUpdateTags answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vectorDatabases_update_tags', '401');
       await example.expectError(
         401,

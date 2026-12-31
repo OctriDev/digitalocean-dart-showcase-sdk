@@ -8,16 +8,22 @@ part of 'droplet_autoscale_pools.dart';
 class History implements SdkJsonModel {
   /// The unique identifier of the history event.
   final String historyEventId;
+
   /// The current number of Droplets in the autoscale pool.
   final int currentInstanceCount;
+
   /// The target number of Droplets for the autoscale pool after the scaling event.
   final int desiredInstanceCount;
+
   /// The reason for the scaling event.
   final HistoryReason reason;
+
   /// The status of the scaling event.
   final HistoryStatus status;
+
   /// The creation time of the history event in ISO8601 combined date and time format.
   final String createdAt;
+
   /// The last updated time of the history event in ISO8601 combined date and time format.
   final String updatedAt;
 
@@ -49,85 +55,134 @@ class History implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => History(
-    historyEventId: identical(historyEventId, sdkOmittedValue) ? this.historyEventId : historyEventId as String,
-    currentInstanceCount: identical(
-      currentInstanceCount,
-      sdkOmittedValue,
-    ) ? this.currentInstanceCount : currentInstanceCount as int,
-    desiredInstanceCount: identical(
-      desiredInstanceCount,
-      sdkOmittedValue,
-    ) ? this.desiredInstanceCount : desiredInstanceCount as int,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as HistoryReason,
-    status: identical(status, sdkOmittedValue) ? this.status : status as HistoryStatus,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      History(
+        historyEventId: identical(historyEventId, sdkOmittedValue)
+            ? this.historyEventId
+            : historyEventId as String,
+        currentInstanceCount: identical(
+          currentInstanceCount,
+          sdkOmittedValue,
+        )
+            ? this.currentInstanceCount
+            : currentInstanceCount as int,
+        desiredInstanceCount: identical(
+          desiredInstanceCount,
+          sdkOmittedValue,
+        )
+            ? this.desiredInstanceCount
+            : desiredInstanceCount as int,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as HistoryReason,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as HistoryStatus,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory History.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(History(
-    historyEventId: sdkRequired<String>(json['history_event_id'] as String?, 'history_event_id'),
-    currentInstanceCount: sdkRequired<int>((json['current_instance_count'] as num?)?.toInt(), 'current_instance_count'),
-    desiredInstanceCount: sdkRequired<int>((json['desired_instance_count'] as num?)?.toInt(), 'desired_instance_count'),
-    reason: sdkRequired<HistoryReason>(
-      json['reason'] != null ? HistoryReason.fromJson(json['reason'] as String) : null,
-      'reason',
-    ),
-    status: sdkRequired<HistoryStatus>(
-      json['status'] != null ? HistoryStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory History.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      History(
+        historyEventId: sdkRequired<String>(
+            json['history_event_id'] as String?, 'history_event_id'),
+        currentInstanceCount: sdkRequired<int>(
+            (json['current_instance_count'] as num?)?.toInt(),
+            'current_instance_count'),
+        desiredInstanceCount: sdkRequired<int>(
+            (json['desired_instance_count'] as num?)?.toInt(),
+            'desired_instance_count'),
+        reason: sdkRequired<HistoryReason>(
+          json['reason'] != null
+              ? HistoryReason.fromJson(json['reason'] as String)
+              : null,
+          'reason',
+        ),
+        status: sdkRequired<HistoryStatus>(
+          json['status'] != null
+              ? HistoryStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'history_event_id': historyEventId,
-    'current_instance_count': currentInstanceCount,
-    'desired_instance_count': desiredInstanceCount,
-    'reason': reason.toJson(),
-    'status': status.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'history_event_id': historyEventId,
+        'current_instance_count': currentInstanceCount,
+        'desired_instance_count': desiredInstanceCount,
+        'reason': reason.toJson(),
+        'status': status.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }
 
 /// Typed representation of the `HistoryEvents` API schema.
 class HistoryEvents implements SdkJsonModel {
   final List<History>? history;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const HistoryEvents({this.history, this.links, required this.meta});
 
-  HistoryEvents Function({List<History>? history, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  HistoryEvents Function(
+      {List<History>? history,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   HistoryEvents _copyWith({
     Object? history = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => HistoryEvents(
-    history: identical(history, sdkOmittedValue) ? this.history : history as List<History>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      HistoryEvents(
+        history: identical(history, sdkOmittedValue)
+            ? this.history
+            : history as List<History>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory HistoryEvents.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HistoryEvents(
-    history: (json['history'] as List?)?.map((e) => History.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory HistoryEvents.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HistoryEvents(
+        history: (json['history'] as List?)
+            ?.map((e) => History.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (history case final value?) 'history': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (history case final value?)
+          'history': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

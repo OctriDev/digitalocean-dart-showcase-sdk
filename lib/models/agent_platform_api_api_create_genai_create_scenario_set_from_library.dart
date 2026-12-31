@@ -8,11 +8,13 @@ part of 'agent_platform_api_api_create.dart';
 class ApiCreateScenarioSetFromLibraryInputPublic implements SdkJsonModel {
   /// UUID of the library entry to copy.
   final String? libraryScenarioUuid;
+
   /// Optional name for the new scenario set. Defaults to the library entry's
   /// name when unset.
   final String? name;
 
-  const ApiCreateScenarioSetFromLibraryInputPublic({this.libraryScenarioUuid, this.name});
+  const ApiCreateScenarioSetFromLibraryInputPublic(
+      {this.libraryScenarioUuid, this.name});
 
   ApiCreateScenarioSetFromLibraryInputPublic Function({
     String? libraryScenarioUuid,
@@ -22,22 +24,29 @@ class ApiCreateScenarioSetFromLibraryInputPublic implements SdkJsonModel {
   ApiCreateScenarioSetFromLibraryInputPublic _copyWith({
     Object? libraryScenarioUuid = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiCreateScenarioSetFromLibraryInputPublic(
-    libraryScenarioUuid: identical(libraryScenarioUuid, sdkOmittedValue) ? this.libraryScenarioUuid : libraryScenarioUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiCreateScenarioSetFromLibraryInputPublic(
+        libraryScenarioUuid: identical(libraryScenarioUuid, sdkOmittedValue)
+            ? this.libraryScenarioUuid
+            : libraryScenarioUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ApiCreateScenarioSetFromLibraryInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateScenarioSetFromLibraryInputPublic(
-    libraryScenarioUuid: json['library_scenario_uuid'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory ApiCreateScenarioSetFromLibraryInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateScenarioSetFromLibraryInputPublic(
+            libraryScenarioUuid: json['library_scenario_uuid'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (libraryScenarioUuid case final value?) 'library_scenario_uuid': value,
-    if (name case final value?) 'name': value,
-  };
+        if (libraryScenarioUuid case final value?)
+          'library_scenario_uuid': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Output for creating a scenario set from a Common Scenario & Goal Library entry.
@@ -47,23 +56,30 @@ class ApiCreateScenarioSetFromLibraryOutput implements SdkJsonModel {
 
   const ApiCreateScenarioSetFromLibraryOutput({this.scenarioSet});
 
-  ApiCreateScenarioSetFromLibraryOutput Function({ApiScenarioSet? scenarioSet}) get copyWith => _copyWith;
+  ApiCreateScenarioSetFromLibraryOutput Function({ApiScenarioSet? scenarioSet})
+      get copyWith => _copyWith;
 
   ApiCreateScenarioSetFromLibraryOutput _copyWith(
-    {Object? scenarioSet = sdkOmittedValue}
-  ) => ApiCreateScenarioSetFromLibraryOutput(
-    scenarioSet: identical(scenarioSet, sdkOmittedValue) ? this.scenarioSet : scenarioSet as ApiScenarioSet?,
-  );
+          {Object? scenarioSet = sdkOmittedValue}) =>
+      ApiCreateScenarioSetFromLibraryOutput(
+        scenarioSet: identical(scenarioSet, sdkOmittedValue)
+            ? this.scenarioSet
+            : scenarioSet as ApiScenarioSet?,
+      );
 
-  factory ApiCreateScenarioSetFromLibraryOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateScenarioSetFromLibraryOutput(
-    scenarioSet: json['scenario_set'] != null ? ApiScenarioSet.fromJson(
-      json['scenario_set'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiCreateScenarioSetFromLibraryOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateScenarioSetFromLibraryOutput(
+            scenarioSet: json['scenario_set'] != null
+                ? ApiScenarioSet.fromJson(
+                    json['scenario_set'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioSet case final value?) 'scenario_set': value.toJson(),
-  };
+        if (scenarioSet case final value?) 'scenario_set': value.toJson(),
+      };
 }

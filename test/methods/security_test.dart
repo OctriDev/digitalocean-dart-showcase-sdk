@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/security.dart' as security_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/security.dart'
+    as security_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -15,9 +17,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('securityCreateScan answers 400 with its declared error body', () async {
+    test('securityCreateScan answers 400 with its declared error body',
+        () async {
       final example = MethodExample('security_create_scan', '400');
-      await example.expectError(400, () => security_methods.securityCreateScan(config));
+      await example.expectError(
+          400, () => security_methods.securityCreateScan(config));
     });
 
     test('securityCreateScanRule', () async {
@@ -27,7 +31,8 @@ void main() {
       );
     });
 
-    test('securityCreateScanRule answers 400 with its declared error body', () async {
+    test('securityCreateScanRule answers 400 with its declared error body',
+        () async {
       final example = MethodExample('security_create_scan_rule', '400');
       await example.expectError(
         400,
@@ -48,7 +53,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('securityCreateSuppression answers 400 with its declared error body', () async {
+    test('securityCreateSuppression answers 400 with its declared error body',
+        () async {
       final example = MethodExample('security_create_suppression', '400');
       await example.expectError(
         400,
@@ -61,10 +67,12 @@ void main() {
     });
 
     test('securityDeleteSuppression', () async {
-      await security_methods.securityDeleteSuppression(config, suppressionUuid: '5b3b2b2d-5c9c-4a61-9e2f-4d8f80f30a12');
+      await security_methods.securityDeleteSuppression(config,
+          suppressionUuid: '5b3b2b2d-5c9c-4a61-9e2f-4d8f80f30a12');
     });
 
-    test('securityDeleteSuppression answers 401 with its declared error body', () async {
+    test('securityDeleteSuppression answers 401 with its declared error body',
+        () async {
       final example = MethodExample('security_delete_suppression', '401');
       await example.expectError(
         401,
@@ -87,7 +95,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('securityGetLatestScan answers 401 with its declared error body', () async {
+    test('securityGetLatestScan answers 401 with its declared error body',
+        () async {
       final example = MethodExample('security_get_latest_scan', '401');
       await example.expectError(
         401,
@@ -130,8 +139,10 @@ void main() {
     });
 
     test('securityListScanFindingAffectedResources', () async {
-      final example = MethodExample('security_list_scan_finding_affected_resources');
-      final actual = await security_methods.securityListScanFindingAffectedResources(
+      final example =
+          MethodExample('security_list_scan_finding_affected_resources');
+      final actual =
+          await security_methods.securityListScanFindingAffectedResources(
         config,
         scanId: '497dcba3-ecbf-4587-a2dd-5eb0665e6880',
         findingUuid: '50e14f43-dd4e-412f-864d-78943ea28d91',
@@ -141,8 +152,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('securityListScanFindingAffectedResources answers 401 with its declared error body', () async {
-      final example = MethodExample('security_list_scan_finding_affected_resources', '401');
+    test(
+        'securityListScanFindingAffectedResources answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('security_list_scan_finding_affected_resources', '401');
       await example.expectError(
         401,
         () => security_methods.securityListScanFindingAffectedResources(
@@ -157,52 +171,63 @@ void main() {
 
     test('securityListScans', () async {
       final example = MethodExample('security_list_scans');
-      final actual = await security_methods.securityListScans(config, perPage: 2, page: 1);
+      final actual =
+          await security_methods.securityListScans(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('securityListScans answers 401 with its declared error body', () async {
+    test('securityListScans answers 401 with its declared error body',
+        () async {
       final example = MethodExample('security_list_scans', '401');
-      await example.expectError(401, () => security_methods.securityListScans(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () =>
+              security_methods.securityListScans(config, perPage: 2, page: 1));
     });
 
     test('securityListSettings', () async {
       final example = MethodExample('security_list_settings');
-      final actual = await security_methods.securityListSettings(config, perPage: 2, page: 1);
+      final actual = await security_methods.securityListSettings(config,
+          perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('securityListSettings answers 401 with its declared error body', () async {
+    test('securityListSettings answers 401 with its declared error body',
+        () async {
       final example = MethodExample('security_list_settings', '401');
-      await example.expectError(401, () => security_methods.securityListSettings(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () => security_methods.securityListSettings(config,
+              perPage: 2, page: 1));
     });
 
     test('securityUpdateSettingsPlan', () async {
       final example = MethodExample('security_update_settings_plan');
       final actual = await security_methods.securityUpdateSettingsPlan(
         config,
-        tierCoverage: (example.argument('tierCoverage') as Map).map(
-          (key, value) => MapEntry(
-            (key as String),
-            SecurityUpdateSettingsPlanRequestBodyTierCoverageValue.fromJson((value as Map).cast<String, dynamic>()),
-          )
-        ),
+        tierCoverage: (example.argument('tierCoverage') as Map)
+            .map((key, value) => MapEntry(
+                  (key as String),
+                  SecurityUpdateSettingsPlanRequestBodyTierCoverageValue
+                      .fromJson((value as Map).cast<String, dynamic>()),
+                )),
       );
       example.expectAnswer(actual);
     });
 
-    test('securityUpdateSettingsPlan answers 400 with its declared error body', () async {
+    test('securityUpdateSettingsPlan answers 400 with its declared error body',
+        () async {
       final example = MethodExample('security_update_settings_plan', '400');
       await example.expectError(
         400,
         () => security_methods.securityUpdateSettingsPlan(
           config,
-          tierCoverage: (example.argument('tierCoverage') as Map).map(
-            (key, value) => MapEntry(
-              (key as String),
-              SecurityUpdateSettingsPlanRequestBodyTierCoverageValue.fromJson((value as Map).cast<String, dynamic>()),
-            )
-          ),
+          tierCoverage: (example.argument('tierCoverage') as Map)
+              .map((key, value) => MapEntry(
+                    (key as String),
+                    SecurityUpdateSettingsPlanRequestBodyTierCoverageValue
+                        .fromJson((value as Map).cast<String, dynamic>()),
+                  )),
         ),
       );
     });

@@ -11,23 +11,34 @@ class MonitoringListDestinations implements SdkJsonModel {
 
   const MonitoringListDestinations({this.destinations});
 
-  MonitoringListDestinations Function({List<DestinationOmitCredentials>? destinations}) get copyWith => _copyWith;
+  MonitoringListDestinations Function(
+          {List<DestinationOmitCredentials>? destinations})
+      get copyWith => _copyWith;
 
-  MonitoringListDestinations _copyWith({Object? destinations = sdkOmittedValue}) => MonitoringListDestinations(
-    destinations: identical(
-      destinations,
-      sdkOmittedValue,
-    ) ? this.destinations : destinations as List<DestinationOmitCredentials>?,
-  );
+  MonitoringListDestinations _copyWith(
+          {Object? destinations = sdkOmittedValue}) =>
+      MonitoringListDestinations(
+        destinations: identical(
+          destinations,
+          sdkOmittedValue,
+        )
+            ? this.destinations
+            : destinations as List<DestinationOmitCredentials>?,
+      );
 
-  factory MonitoringListDestinations.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MonitoringListDestinations(
-    destinations: (json['destinations'] as List?)?.map(
-      (e) => DestinationOmitCredentials.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory MonitoringListDestinations.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MonitoringListDestinations(
+            destinations: (json['destinations'] as List?)
+                ?.map((e) => DestinationOmitCredentials.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (destinations case final value?) 'destinations': value.map((item) => item.toJson()).toList(),
-  };
+        if (destinations case final value?)
+          'destinations': value.map((item) => item.toJson()).toList(),
+      };
 }

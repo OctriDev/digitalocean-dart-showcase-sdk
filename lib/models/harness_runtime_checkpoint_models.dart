@@ -10,22 +10,30 @@ part of 'harness_runtime_checkpoint.dart';
 class Checkpoint implements SdkJsonModel {
   /// Public checkpoint id, stable for the checkpoint's lifetime (e.g. cp_9f2c1a4b).
   final String? checkpointId;
+
   /// Owning session.
   final String? sessionId;
+
   /// Capture lifecycle: PENDING -&gt; READY | FAILED. Only READY checkpoints are forkable/restorable. CreateCheckpoint
   /// blocks until terminal, so PENDING is only ever observable via list/get while a capture is in flight.
   final CheckpointStatus? status;
+
   /// How the checkpoint came to exist: explicit - requested via CreateCheckpoint; implicit - minted automatically by
   /// the platform (on run completion, or when ForkSession is called without from_checkpoint_id).
   final CheckpointKind? kind;
+
   /// Optional user-supplied label from CreateCheckpoint; empty when omitted.
   final String? label;
+
   /// Event-log cursor (ULID) of the last event included in the cut; forks resume event replay from here.
   final String? eventId;
+
   /// Size of the captured machine state. 0 until the checkpoint reaches READY.
   final int? sizeBytes;
+
   /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// Client-safe failure detail; set only when status is FAILED.
   final String? errorMessage;
 
@@ -63,48 +71,71 @@ class Checkpoint implements SdkJsonModel {
     Object? sizeBytes = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? errorMessage = sdkOmittedValue,
-  }) => Checkpoint(
-    checkpointId: identical(checkpointId, sdkOmittedValue) ? this.checkpointId : checkpointId as String?,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as CheckpointStatus?,
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as CheckpointKind?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    eventId: identical(eventId, sdkOmittedValue) ? this.eventId : eventId as String?,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-  );
+  }) =>
+      Checkpoint(
+        checkpointId: identical(checkpointId, sdkOmittedValue)
+            ? this.checkpointId
+            : checkpointId as String?,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as CheckpointStatus?,
+        kind: identical(kind, sdkOmittedValue)
+            ? this.kind
+            : kind as CheckpointKind?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        eventId: identical(eventId, sdkOmittedValue)
+            ? this.eventId
+            : eventId as String?,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+      );
 
-  factory Checkpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Checkpoint(
-    checkpointId: json['checkpoint_id'] as String?,
-    sessionId: json['session_id'] as String?,
-    status: json['status'] != null ? CheckpointStatus.fromJson(json['status'] as String) : null,
-    kind: json['kind'] != null ? CheckpointKind.fromJson(json['kind'] as String) : null,
-    label: json['label'] as String?,
-    eventId: json['event_id'] as String?,
-    sizeBytes: (json['size_bytes'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    errorMessage: json['error_message'] as String?,
-  ), json);
+  factory Checkpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Checkpoint(
+        checkpointId: json['checkpoint_id'] as String?,
+        sessionId: json['session_id'] as String?,
+        status: json['status'] != null
+            ? CheckpointStatus.fromJson(json['status'] as String)
+            : null,
+        kind: json['kind'] != null
+            ? CheckpointKind.fromJson(json['kind'] as String)
+            : null,
+        label: json['label'] as String?,
+        eventId: json['event_id'] as String?,
+        sizeBytes: (json['size_bytes'] as num?)?.toInt(),
+        createdAt: json['created_at'] as String?,
+        errorMessage: json['error_message'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (checkpointId case final value?) 'checkpoint_id': value,
-    if (sessionId case final value?) 'session_id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (kind case final value?) 'kind': value.toJson(),
-    if (label case final value?) 'label': value,
-    if (eventId case final value?) 'event_id': value,
-    if (sizeBytes case final value?) 'size_bytes': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (errorMessage case final value?) 'error_message': value,
-  };
+        if (checkpointId case final value?) 'checkpoint_id': value,
+        if (sessionId case final value?) 'session_id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (kind case final value?) 'kind': value.toJson(),
+        if (label case final value?) 'label': value,
+        if (eventId case final value?) 'event_id': value,
+        if (sizeBytes case final value?) 'size_bytes': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (errorMessage case final value?) 'error_message': value,
+      };
 }
 
 /// How the checkpoint came to exist: explicit - requested via CreateCheckpoint; implicit - minted automatically by the
 /// platform (on run completion, or when ForkSession is called without from_checkpoint_id).
 final class CheckpointKind {
-
   final String value;
 
   const CheckpointKind._(this.value);
@@ -116,18 +147,20 @@ final class CheckpointKind {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckpointKind && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckpointKind && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Capture lifecycle: PENDING -&gt; READY | FAILED. Only READY checkpoints are forkable/restorable. CreateCheckpoint
 /// blocks until terminal, so PENDING is only ever observable via list/get while a capture is in flight.
 final class CheckpointStatus {
-
   final String value;
 
   const CheckpointStatus._(this.value);
@@ -140,10 +173,13 @@ final class CheckpointStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckpointStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckpointStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

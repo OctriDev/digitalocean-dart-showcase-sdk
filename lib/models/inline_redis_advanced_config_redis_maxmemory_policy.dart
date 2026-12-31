@@ -12,29 +12,37 @@ part of 'inline.dart';
 /// - `volatile-random`: Evict keys with expiration only in a random order.
 /// - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
 final class RedisAdvancedConfigRedisMaxmemoryPolicy {
-
   final String value;
 
   const RedisAdvancedConfigRedisMaxmemoryPolicy._(this.value);
 
   factory RedisAdvancedConfigRedisMaxmemoryPolicy.fromJson(String value) =>
-    RedisAdvancedConfigRedisMaxmemoryPolicy._(value);
+      RedisAdvancedConfigRedisMaxmemoryPolicy._(value);
 
-  static const noeviction = RedisAdvancedConfigRedisMaxmemoryPolicy._('noeviction');
-  static const allkeysLru = RedisAdvancedConfigRedisMaxmemoryPolicy._('allkeys-lru');
-  static const allkeysRandom = RedisAdvancedConfigRedisMaxmemoryPolicy._('allkeys-random');
-  static const volatileLru = RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-lru');
-  static const volatileRandom = RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-random');
-  static const volatileTtl = RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-ttl');
+  static const noeviction =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('noeviction');
+  static const allkeysLru =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('allkeys-lru');
+  static const allkeysRandom =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('allkeys-random');
+  static const volatileLru =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-lru');
+  static const volatileRandom =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-random');
+  static const volatileTtl =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-ttl');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RedisAdvancedConfigRedisMaxmemoryPolicy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RedisAdvancedConfigRedisMaxmemoryPolicy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Creates an RDB dump of the database every 10 minutes that can be used to recover data after a node crash. The
@@ -42,34 +50,37 @@ final class RedisAdvancedConfigRedisMaxmemoryPolicy {
 /// cannot fork services, and data can be lost if a service is restarted or powered off. DigitalOcean Managed Caching
 /// databases do not support the Append Only File (AOF) persistence method.
 final class RedisAdvancedConfigRedisPersistence {
-
   final String value;
 
   const RedisAdvancedConfigRedisPersistence._(this.value);
 
-  factory RedisAdvancedConfigRedisPersistence.fromJson(String value) => RedisAdvancedConfigRedisPersistence._(value);
+  factory RedisAdvancedConfigRedisPersistence.fromJson(String value) =>
+      RedisAdvancedConfigRedisPersistence._(value);
 
   static const off = RedisAdvancedConfigRedisPersistence._('off');
   static const rdb = RedisAdvancedConfigRedisPersistence._('rdb');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RedisAdvancedConfigRedisPersistence && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RedisAdvancedConfigRedisPersistence && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `status` wire field.
 final class RegionStateStatus {
-
   final String value;
 
   const RegionStateStatus._(this.value);
 
-  factory RegionStateStatus.fromJson(String value) => RegionStateStatus._(value);
+  factory RegionStateStatus.fromJson(String value) =>
+      RegionStateStatus._(value);
 
   static const down = RegionStateStatus._('DOWN');
   static const up = RegionStateStatus._('UP');
@@ -77,22 +88,25 @@ final class RegionStateStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RegionStateStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RegionStateStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Slug of the region where registry data is stored. When not provided, a region will be selected.
 final class RegistryCreateRegion {
-
   final String value;
 
   const RegistryCreateRegion._(this.value);
 
-  factory RegistryCreateRegion.fromJson(String value) => RegistryCreateRegion._(value);
+  factory RegistryCreateRegion.fromJson(String value) =>
+      RegistryCreateRegion._(value);
 
   static const nyc3 = RegistryCreateRegion._('nyc3');
   static const sfo3 = RegistryCreateRegion._('sfo3');
@@ -102,94 +116,115 @@ final class RegistryCreateRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RegistryCreateRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RegistryCreateRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
 final class RegistryCreateSubscriptionTierSlug {
-
   final String value;
 
   const RegistryCreateSubscriptionTierSlug._(this.value);
 
-  factory RegistryCreateSubscriptionTierSlug.fromJson(String value) => RegistryCreateSubscriptionTierSlug._(value);
+  factory RegistryCreateSubscriptionTierSlug.fromJson(String value) =>
+      RegistryCreateSubscriptionTierSlug._(value);
 
   static const starter = RegistryCreateSubscriptionTierSlug._('starter');
   static const basic = RegistryCreateSubscriptionTierSlug._('basic');
-  static const professional = RegistryCreateSubscriptionTierSlug._('professional');
+  static const professional =
+      RegistryCreateSubscriptionTierSlug._('professional');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RegistryCreateSubscriptionTierSlug && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RegistryCreateSubscriptionTierSlug && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `eligibility_reasons[]` wire field.
 final class RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem {
-
   final String value;
 
-  const RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem._(this.value);
+  const RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem._(
+      this.value);
 
-  factory RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem.fromJson(String value) =>
-    RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem._(value);
+  factory RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem.fromJson(
+          String value) =>
+      RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem
+          ._(value);
 
   static const overrepositorylimit =
-    RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem._('OverRepositoryLimit');
-  static const overstoragelimit = RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem._('OverStorageLimit');
+      RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem
+          ._('OverRepositoryLimit');
+  static const overstoragelimit =
+      RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem
+          ._('OverStorageLimit');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem && other.value == value;
+      other
+          is RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of the garbage collection to run against this registry
 final class RegistryRunGcType {
-
   final String value;
 
   const RegistryRunGcType._(this.value);
 
-  factory RegistryRunGcType.fromJson(String value) => RegistryRunGcType._(value);
+  factory RegistryRunGcType.fromJson(String value) =>
+      RegistryRunGcType._(value);
 
-  static const untaggedManifestsOnly = RegistryRunGcType._('untagged manifests only');
-  static const unreferencedBlobsOnly = RegistryRunGcType._('unreferenced blobs only');
-  static const untaggedManifestsAndUnreferencedBlobs = RegistryRunGcType._('untagged manifests and unreferenced blobs');
+  static const untaggedManifestsOnly =
+      RegistryRunGcType._('untagged manifests only');
+  static const unreferencedBlobsOnly =
+      RegistryRunGcType._('unreferenced blobs only');
+  static const untaggedManifestsAndUnreferencedBlobs =
+      RegistryRunGcType._('untagged manifests and unreferenced blobs');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RegistryRunGcType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RegistryRunGcType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the action. This can be "in-progress", "completed", or "errored".
 final class ReservedIpActionActionStatus {
-
   final String value;
 
   const ReservedIpActionActionStatus._(this.value);
 
-  factory ReservedIpActionActionStatus.fromJson(String value) => ReservedIpActionActionStatus._(value);
+  factory ReservedIpActionActionStatus.fromJson(String value) =>
+      ReservedIpActionActionStatus._(value);
 
   static const inProgress = ReservedIpActionActionStatus._('in-progress');
   static const completed = ReservedIpActionActionStatus._('completed');
@@ -197,12 +232,15 @@ final class ReservedIpActionActionStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReservedIpActionActionStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReservedIpActionActionStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of action to initiate for the reserved IP.
@@ -212,16 +250,21 @@ enum ReservedIpActionTypeType {
 
   static ReservedIpActionTypeType fromJson(String value) {
     switch (value) {
-      case 'assign': return ReservedIpActionTypeType.assign;
-      case 'unassign': return ReservedIpActionTypeType.unassign;
-      default: throw ArgumentError('Unknown ReservedIpActionTypeType: $value');
+      case 'assign':
+        return ReservedIpActionTypeType.assign;
+      case 'unassign':
+        return ReservedIpActionTypeType.unassign;
+      default:
+        throw ArgumentError('Unknown ReservedIpActionTypeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ReservedIpActionTypeType.assign: return 'assign';
-      case ReservedIpActionTypeType.unassign: return 'unassign';
+      case ReservedIpActionTypeType.assign:
+        return 'assign';
+      case ReservedIpActionTypeType.unassign:
+        return 'unassign';
     }
   }
 
@@ -231,12 +274,12 @@ enum ReservedIpActionTypeType {
 
 /// The current status of the action. This can be "in-progress", "completed", or "errored".
 final class ReservedIpv6ActionActionStatus {
-
   final String value;
 
   const ReservedIpv6ActionActionStatus._(this.value);
 
-  factory ReservedIpv6ActionActionStatus.fromJson(String value) => ReservedIpv6ActionActionStatus._(value);
+  factory ReservedIpv6ActionActionStatus.fromJson(String value) =>
+      ReservedIpv6ActionActionStatus._(value);
 
   static const inProgress = ReservedIpv6ActionActionStatus._('in-progress');
   static const completed = ReservedIpv6ActionActionStatus._('completed');
@@ -244,12 +287,15 @@ final class ReservedIpv6ActionActionStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ReservedIpv6ActionActionStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ReservedIpv6ActionActionStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of action to initiate for the reserved IPv6.
@@ -259,16 +305,21 @@ enum ReservedIpv6ActionTypeType {
 
   static ReservedIpv6ActionTypeType fromJson(String value) {
     switch (value) {
-      case 'assign': return ReservedIpv6ActionTypeType.assign;
-      case 'unassign': return ReservedIpv6ActionTypeType.unassign;
-      default: throw ArgumentError('Unknown ReservedIpv6ActionTypeType: $value');
+      case 'assign':
+        return ReservedIpv6ActionTypeType.assign;
+      case 'unassign':
+        return ReservedIpv6ActionTypeType.unassign;
+      default:
+        throw ArgumentError('Unknown ReservedIpv6ActionTypeType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ReservedIpv6ActionTypeType.assign: return 'assign';
-      case ReservedIpv6ActionTypeType.unassign: return 'unassign';
+      case ReservedIpv6ActionTypeType.assign:
+        return 'assign';
+      case ReservedIpv6ActionTypeType.unassign:
+        return 'unassign';
     }
   }
 
@@ -278,12 +329,12 @@ enum ReservedIpv6ActionTypeType {
 
 /// Optional enumerated value serialized in the `action` wire field.
 final class ResolvedRuleAction {
-
   final String value;
 
   const ResolvedRuleAction._(this.value);
 
-  factory ResolvedRuleAction.fromJson(String value) => ResolvedRuleAction._(value);
+  factory ResolvedRuleAction.fromJson(String value) =>
+      ResolvedRuleAction._(value);
 
   static const allow = ResolvedRuleAction._('allow');
   static const ask = ResolvedRuleAction._('ask');
@@ -291,10 +342,13 @@ final class ResolvedRuleAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResolvedRuleAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResolvedRuleAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

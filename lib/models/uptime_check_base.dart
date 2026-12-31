@@ -14,15 +14,17 @@ class CheckBase implements SdkJsonModel {
   CheckBase Function({String? id}) get copyWith => _copyWith;
 
   CheckBase _copyWith({Object? id = sdkOmittedValue}) => CheckBase(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory CheckBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CheckBase(
-    id: json['id'] as String?,
-  ), json);
+  factory CheckBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CheckBase(
+        id: json['id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

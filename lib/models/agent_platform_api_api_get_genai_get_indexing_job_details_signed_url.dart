@@ -11,21 +11,27 @@ class ApiGetIndexingJobDetailsSignedURLOutput implements SdkJsonModel {
 
   const ApiGetIndexingJobDetailsSignedURLOutput({this.signedUrl});
 
-  ApiGetIndexingJobDetailsSignedURLOutput Function({String? signedUrl}) get copyWith => _copyWith;
+  ApiGetIndexingJobDetailsSignedURLOutput Function({String? signedUrl})
+      get copyWith => _copyWith;
 
   ApiGetIndexingJobDetailsSignedURLOutput _copyWith(
-    {Object? signedUrl = sdkOmittedValue}
-  ) => ApiGetIndexingJobDetailsSignedURLOutput(
-    signedUrl: identical(signedUrl, sdkOmittedValue) ? this.signedUrl : signedUrl as String?,
-  );
+          {Object? signedUrl = sdkOmittedValue}) =>
+      ApiGetIndexingJobDetailsSignedURLOutput(
+        signedUrl: identical(signedUrl, sdkOmittedValue)
+            ? this.signedUrl
+            : signedUrl as String?,
+      );
 
-  factory ApiGetIndexingJobDetailsSignedURLOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetIndexingJobDetailsSignedURLOutput(
-    signedUrl: json['signed_url'] as String?,
-  ), json);
+  factory ApiGetIndexingJobDetailsSignedURLOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetIndexingJobDetailsSignedURLOutput(
+            signedUrl: json['signed_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (signedUrl case final value?) 'signed_url': value,
-  };
+        if (signedUrl case final value?) 'signed_url': value,
+      };
 }

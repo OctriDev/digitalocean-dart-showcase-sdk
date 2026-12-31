@@ -25,17 +25,18 @@ Future<TagsAll> tagsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'tagsList',
-          fromJsonRaw: (value) => TagsAll.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TagsAll.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
 ///
@@ -62,18 +63,20 @@ Future<TagsNew> tagsCreate(ClientConfig config,
           config: config,
           body: {'name': SdkUtils.optional(name)},
           operationId: 'tagsCreate',
-          fromJsonRaw: (value) => TagsNew.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TagsNew.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ErrorWithRootCauses.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ErrorWithRootCauses.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only return
 /// tagged resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read`
@@ -90,18 +93,18 @@ Future<TagsExisting> tagsGet(ClientConfig config,
           'GET', '/v2/tags/${SdkUtils.pathSegment('tag_id', tagId)}',
           config: config,
           operationId: 'tagsGet',
-          fromJsonRaw: (value) => TagsExisting.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TagsExisting.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
 /// resources that have previously been tagged by the Tag
@@ -120,15 +123,14 @@ Future<void> tagsDelete(ClientConfig config,
           operationId: 'tagsDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json objects
 /// containing `resource_id` and `resource_type` attributes. Currently only tagging of Droplets, Databases, Images,
@@ -162,11 +164,11 @@ Future<void> tagsAssignResources(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with an array of json
 /// objects containing `resource_id` and `resource_type` attributes. Currently only untagging of Droplets, Databases,
@@ -200,7 +202,8 @@ Future<void> tagsUnassignResources(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

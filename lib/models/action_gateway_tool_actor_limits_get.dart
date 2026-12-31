@@ -8,10 +8,13 @@ part of 'action_gateway_tool.dart';
 class ToolQuotas implements SdkJsonModel {
   /// Calls per minute to the `exa_web_search` tool.
   final String? webSearchRequestsPerMinute;
+
   /// Calls per minute to the `exa_web_fetch` tool.
   final String? webFetchRequestsPerMinute;
+
   /// Calls per minute to DigitalOcean tools.
   final String? nativeToolCallsRequestsPerMinute;
+
   /// Calls per minute to all other tools.
   final String? nonNativeToolCallsRequestsPerMinute;
 
@@ -34,37 +37,56 @@ class ToolQuotas implements SdkJsonModel {
     Object? webFetchRequestsPerMinute = sdkOmittedValue,
     Object? nativeToolCallsRequestsPerMinute = sdkOmittedValue,
     Object? nonNativeToolCallsRequestsPerMinute = sdkOmittedValue,
-  }) => ToolQuotas(
-    webSearchRequestsPerMinute: identical(
-      webSearchRequestsPerMinute,
-      sdkOmittedValue,
-    ) ? this.webSearchRequestsPerMinute : webSearchRequestsPerMinute as String?,
-    webFetchRequestsPerMinute: identical(
-      webFetchRequestsPerMinute,
-      sdkOmittedValue,
-    ) ? this.webFetchRequestsPerMinute : webFetchRequestsPerMinute as String?,
-    nativeToolCallsRequestsPerMinute: identical(
-      nativeToolCallsRequestsPerMinute,
-      sdkOmittedValue,
-    ) ? this.nativeToolCallsRequestsPerMinute : nativeToolCallsRequestsPerMinute as String?,
-    nonNativeToolCallsRequestsPerMinute: identical(
-      nonNativeToolCallsRequestsPerMinute,
-      sdkOmittedValue,
-    ) ? this.nonNativeToolCallsRequestsPerMinute : nonNativeToolCallsRequestsPerMinute as String?,
-  );
+  }) =>
+      ToolQuotas(
+        webSearchRequestsPerMinute: identical(
+          webSearchRequestsPerMinute,
+          sdkOmittedValue,
+        )
+            ? this.webSearchRequestsPerMinute
+            : webSearchRequestsPerMinute as String?,
+        webFetchRequestsPerMinute: identical(
+          webFetchRequestsPerMinute,
+          sdkOmittedValue,
+        )
+            ? this.webFetchRequestsPerMinute
+            : webFetchRequestsPerMinute as String?,
+        nativeToolCallsRequestsPerMinute: identical(
+          nativeToolCallsRequestsPerMinute,
+          sdkOmittedValue,
+        )
+            ? this.nativeToolCallsRequestsPerMinute
+            : nativeToolCallsRequestsPerMinute as String?,
+        nonNativeToolCallsRequestsPerMinute: identical(
+          nonNativeToolCallsRequestsPerMinute,
+          sdkOmittedValue,
+        )
+            ? this.nonNativeToolCallsRequestsPerMinute
+            : nonNativeToolCallsRequestsPerMinute as String?,
+      );
 
-  factory ToolQuotas.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolQuotas(
-    webSearchRequestsPerMinute: json['web_search_requests_per_minute'] as String?,
-    webFetchRequestsPerMinute: json['web_fetch_requests_per_minute'] as String?,
-    nativeToolCallsRequestsPerMinute: json['native_tool_calls_requests_per_minute'] as String?,
-    nonNativeToolCallsRequestsPerMinute: json['non_native_tool_calls_requests_per_minute'] as String?,
-  ), json);
+  factory ToolQuotas.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolQuotas(
+        webSearchRequestsPerMinute:
+            json['web_search_requests_per_minute'] as String?,
+        webFetchRequestsPerMinute:
+            json['web_fetch_requests_per_minute'] as String?,
+        nativeToolCallsRequestsPerMinute:
+            json['native_tool_calls_requests_per_minute'] as String?,
+        nonNativeToolCallsRequestsPerMinute:
+            json['non_native_tool_calls_requests_per_minute'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (webSearchRequestsPerMinute case final value?) 'web_search_requests_per_minute': value,
-    if (webFetchRequestsPerMinute case final value?) 'web_fetch_requests_per_minute': value,
-    if (nativeToolCallsRequestsPerMinute case final value?) 'native_tool_calls_requests_per_minute': value,
-    if (nonNativeToolCallsRequestsPerMinute case final value?) 'non_native_tool_calls_requests_per_minute': value,
-  };
+        if (webSearchRequestsPerMinute case final value?)
+          'web_search_requests_per_minute': value,
+        if (webFetchRequestsPerMinute case final value?)
+          'web_fetch_requests_per_minute': value,
+        if (nativeToolCallsRequestsPerMinute case final value?)
+          'native_tool_calls_requests_per_minute': value,
+        if (nonNativeToolCallsRequestsPerMinute case final value?)
+          'non_native_tool_calls_requests_per_minute': value,
+      };
 }

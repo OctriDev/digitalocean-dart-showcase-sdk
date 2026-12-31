@@ -11,27 +11,37 @@ class LogsFieldRef implements SdkJsonModel {
   /// supported. Arbitrary resource or log attributes can be accessed with `ResourceAttributes['key']` or
   /// `LogAttributes['key']`.
   final String name;
+
   /// The attribute scope to resolve the field against. Omit to let the server apply its default mapping for the field
   /// name.
   final LogsFieldRefScope? scope;
 
   const LogsFieldRef({required this.name, this.scope});
 
-  LogsFieldRef Function({String name, LogsFieldRefScope? scope}) get copyWith => _copyWith;
+  LogsFieldRef Function({String name, LogsFieldRefScope? scope}) get copyWith =>
+      _copyWith;
 
-  LogsFieldRef _copyWith({Object? name = sdkOmittedValue, Object? scope = sdkOmittedValue}) => LogsFieldRef(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as LogsFieldRefScope?,
-  );
+  LogsFieldRef _copyWith(
+          {Object? name = sdkOmittedValue, Object? scope = sdkOmittedValue}) =>
+      LogsFieldRef(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as LogsFieldRefScope?,
+      );
 
-  factory LogsFieldRef.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsFieldRef(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    scope: json['scope'] != null ? LogsFieldRefScope.fromJson(json['scope'] as String) : null,
-  ), json);
+  factory LogsFieldRef.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LogsFieldRef(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        scope: json['scope'] != null
+            ? LogsFieldRefScope.fromJson(json['scope'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (scope case final value?) 'scope': value.toJson(),
-  };
+        'name': name,
+        if (scope case final value?) 'scope': value.toJson(),
+      };
 }

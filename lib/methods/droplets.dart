@@ -48,17 +48,18 @@ Future<AllDroplets> dropletsList(ClientConfig config,
             'type': type
           },
           operationId: 'dropletsList',
-          fromJsonRaw: (value) => AllDroplets.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllDroplets.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates one or more Droplets using the supplied configuration. Include `size` and `image`, and provide either `name`
 /// for one Droplet or `names` for multiple Droplets; `names` supports up to ten Droplets per request. The 202 response
@@ -87,14 +88,13 @@ Future<DropletsCreateResponse> dropletsCreate(ClientConfig config,
           fromJsonRaw: (value) => DropletsCreateResponse.fromJson(value),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name of the
 /// tag in your DELETE request. For example, `/v2/droplets?tag_name=$TAG_NAME`. This endpoint requires `tag:read` scope.
@@ -115,11 +115,11 @@ Future<void> dropletsDestroyByTag(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To show information about an individual Droplet, send a GET request to `/v2/droplets/$DROPLET_ID`.
 ///
@@ -132,18 +132,18 @@ Future<ExistingDroplet> dropletsGet(ClientConfig config,
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}',
           config: config,
           operationId: 'dropletsGet',
-          fromJsonRaw: (value) => ExistingDroplet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingDroplet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`. A successful request will receive a 204
 /// status code with no body in response. This indicates that the request was processed successfully.
@@ -160,15 +160,14 @@ Future<void> dropletsDestroy(ClientConfig config,
           operationId: 'dropletsDestroy',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve any backups associated with a Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/backups`. You
 /// will get back a JSON object that has a `backups` key. This will be set to an array of backup objects, each of which
@@ -190,24 +189,26 @@ Future<AllDropletBackups> dropletsListBackups(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllDropletBackups>('GET',
+  return (await sdkRequest<AllDropletBackups>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/backups',
+              '/backups',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletsListBackups',
-          fromJsonRaw: (value) => AllDropletBackups.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllDropletBackups.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To show information about an individual Droplet's backup policy, send a GET request to
 /// `/v2/droplets/$DROPLET_ID/backups/policy`.
@@ -217,23 +218,24 @@ Future<DropletBackupPolicyResponse> dropletsGetBackupPolicy(ClientConfig config,
     {required int dropletId, RequestOptions? requestOptions}) async {
   validateRange('droplet_id', dropletId, min: 1);
 
-  return (await sdkRequest<DropletBackupPolicyResponse>('GET',
+  return (await sdkRequest<DropletBackupPolicyResponse>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/backups/policy',
+              '/backups/policy',
           config: config,
           operationId: 'dropletsGetBackupPolicy',
-          fromJsonRaw: (value) => DropletBackupPolicyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DropletBackupPolicyResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To list information about the backup policies for all Droplets in the account, send a GET request to
 /// `/v2/droplets/backups/policies`.
@@ -254,39 +256,41 @@ Future<AllDropletBackupPolicies> listAllBackupPolicies(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'listAllBackupPolicies',
-          fromJsonRaw: (value) => AllDropletBackupPolicies.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllDropletBackupPolicies.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
 
-
 /// To retrieve a list of all supported Droplet backup policies, send a GET request to
 /// `/v2/droplets/backups/supported_policies`.
-Future<DropletsSupportedBackupPolicies> dropletsListSupportedBackupPolicies(ClientConfig config,
+Future<DropletsSupportedBackupPolicies> dropletsListSupportedBackupPolicies(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<DropletsSupportedBackupPolicies>(
           'GET', '/v2/droplets/backups/supported_policies',
           config: config,
           operationId: 'dropletsListSupportedBackupPolicies',
-          fromJsonRaw: (value) => DropletsSupportedBackupPolicies.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DropletsSupportedBackupPolicies.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve the snapshots that have been created from a Droplet, send a GET request to
 /// `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots` key. This will be set
@@ -308,24 +312,26 @@ Future<AllDropletSnapshots> dropletsListSnapshots(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllDropletSnapshots>('GET',
+  return (await sdkRequest<AllDropletSnapshots>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/snapshots',
+              '/snapshots',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletsListSnapshots',
-          fromJsonRaw: (value) => AllDropletSnapshots.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllDropletSnapshots.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve a list of all kernels available to a Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/kernels`
 /// The response will be a JSON object that has a key called `kernels`. This will be set to an array of `kernel`
@@ -347,24 +353,26 @@ Future<AllKernels> dropletsListKernels(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllKernels>('GET',
+  return (await sdkRequest<AllKernels>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/kernels',
+              '/kernels',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletsListKernels',
-          fromJsonRaw: (value) => AllKernels.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllKernels.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve a list of all firewalls available to a Droplet, send a GET request to
 /// `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called `firewalls`. This will
@@ -386,24 +394,26 @@ Future<AllFirewalls> dropletsListFirewalls(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllFirewalls>('GET',
+  return (await sdkRequest<AllFirewalls>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/firewalls',
+              '/firewalls',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletsListFirewalls',
-          fromJsonRaw: (value) => AllFirewalls.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllFirewalls.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on the same physical hardware) for a
 /// specific Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/neighbors`. The results will be returned as a JSON
@@ -416,23 +426,24 @@ Future<NeighborDroplets> dropletsListNeighbors(ClientConfig config,
     {required int dropletId, RequestOptions? requestOptions}) async {
   validateRange('droplet_id', dropletId, min: 1);
 
-  return (await sdkRequest<NeighborDroplets>('GET',
+  return (await sdkRequest<NeighborDroplets>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/neighbors',
+              '/neighbors',
           config: config,
           operationId: 'dropletsListNeighbors',
-          fromJsonRaw: (value) => NeighborDroplets.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NeighborDroplets.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To list the associated billable resources that can be destroyed along with a Droplet, send a GET request to the
 /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint. This endpoint will only return resources that
@@ -441,27 +452,30 @@ Future<NeighborDroplets> dropletsListNeighbors(ClientConfig config,
 /// an array of objects containing information about the associated resources.
 ///
 /// [dropletId] A unique identifier for a Droplet instance.
-Future<AssociatedResourcesList> dropletsListAssociatedResources(ClientConfig config,
-    {required int dropletId, RequestOptions? requestOptions}) async {
+Future<AssociatedResourcesList> dropletsListAssociatedResources(
+    ClientConfig config,
+    {required int dropletId,
+    RequestOptions? requestOptions}) async {
   validateRange('droplet_id', dropletId, min: 1);
 
-  return (await sdkRequest<AssociatedResourcesList>('GET',
+  return (await sdkRequest<AssociatedResourcesList>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources',
+              '/destroy_with_associated_resources',
           config: config,
           operationId: 'dropletsListAssociatedResources',
-          fromJsonRaw: (value) => AssociatedResourcesList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AssociatedResourcesList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To destroy a Droplet along with a sub-set of its associated resources, send a DELETE request to the
 /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective` endpoint. The JSON body of the request should
@@ -482,20 +496,21 @@ Future<AssociatedResourcesList> dropletsListAssociatedResources(ClientConfig con
 ///   deletion.
 /// [volumeSnapshots] An array of unique identifiers for the volume snapshots to
 ///   be scheduled for deletion.
-Future<void>
-    dropletsDestroyWithAssociatedResourcesSelective(ClientConfig config,
-        {required int dropletId,
-        List<String>? floatingIps,
-        List<String>? reservedIps,
-        List<String>? snapshots,
-        List<String>? volumes,
-        List<String>? volumeSnapshots,
-        RequestOptions? requestOptions}) async {
+Future<void> dropletsDestroyWithAssociatedResourcesSelective(
+    ClientConfig config,
+    {required int dropletId,
+    List<String>? floatingIps,
+    List<String>? reservedIps,
+    List<String>? snapshots,
+    List<String>? volumes,
+    List<String>? volumeSnapshots,
+    RequestOptions? requestOptions}) async {
   validateRange('droplet_id', dropletId, min: 1);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources/selective',
+              '/destroy_with_associated_resources/selective',
           config: config,
           body: {
             'floating_ips': SdkUtils.optional(floatingIps),
@@ -512,11 +527,11 @@ Future<void>
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To destroy a Droplet along with all of its associated resources, send a DELETE request to the
 /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous` endpoint. The headers of this request must
@@ -528,57 +543,60 @@ Future<void>
 /// [dropletId] A unique identifier for a Droplet instance.
 /// [xDangerous] Acknowledge this action will destroy the Droplet and all
 ///   associated resources and _can not_ be reversed.
-Future<void>
-    dropletsDestroyWithAssociatedResourcesDangerous(ClientConfig config,
-        {required int dropletId,
-        required bool xDangerous,
-        RequestOptions? requestOptions}) async {
+Future<void> dropletsDestroyWithAssociatedResourcesDangerous(
+    ClientConfig config,
+    {required int dropletId,
+    required bool xDangerous,
+    RequestOptions? requestOptions}) async {
   validateRange('droplet_id', dropletId, min: 1);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources/dangerous',
+              '/destroy_with_associated_resources/dangerous',
           config: config,
           decoder: SdkResponseDecoder.empty,
           extraHeaders: SdkUtils.serializeHeaders({'X-Dangerous': xDangerous}),
           operationId: 'dropletsDestroyWithAssociatedResourcesDangerous',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To check on the status of a request to destroy a Droplet with its associated resources, send a GET request to the
 /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status` endpoint.
 ///
 /// [dropletId] A unique identifier for a Droplet instance.
-Future<AssociatedResourceStatus> dropletsGetDestroyAssociatedResourcesStatus(ClientConfig config,
-    {required int dropletId, RequestOptions? requestOptions}) async {
+Future<AssociatedResourceStatus> dropletsGetDestroyAssociatedResourcesStatus(
+    ClientConfig config,
+    {required int dropletId,
+    RequestOptions? requestOptions}) async {
   validateRange('droplet_id', dropletId, min: 1);
 
-  return (await sdkRequest<AssociatedResourceStatus>('GET',
+  return (await sdkRequest<AssociatedResourceStatus>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources/status',
+              '/destroy_with_associated_resources/status',
           config: config,
           operationId: 'dropletsGetDestroyAssociatedResourcesStatus',
-          fromJsonRaw: (value) => AssociatedResourceStatus.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AssociatedResourceStatus.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// If the status of a request to destroy a Droplet with its associated resources reported any errors, it can be retried
 /// by sending a POST request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry` endpoint. Only
@@ -590,24 +608,24 @@ Future<void> dropletsDestroyRetryWithAssociatedResources(ClientConfig config,
     {required int dropletId, RequestOptions? requestOptions}) async {
   validateRange('droplet_id', dropletId, min: 1);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources/retry',
+              '/destroy_with_associated_resources/retry',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dropletsDestroyRetryWithAssociatedResources',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve a list of all Droplets that are co-located on the same physical hardware, send a GET request to
 /// `/v2/reports/droplet_neighbors_ids`. The results will be returned as a JSON object with a key of `neighbor_ids`.
@@ -620,14 +638,15 @@ Future<NeighborIds> dropletsListNeighborsIds(ClientConfig config,
           'GET', '/v2/reports/droplet_neighbors_ids',
           config: config,
           operationId: 'dropletsListNeighborsIds',
-          fromJsonRaw: (value) => NeighborIds.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NeighborIds.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

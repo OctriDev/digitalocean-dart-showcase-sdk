@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class VectorDatabasesNamespace {
   final ClientConfig _config;
   VectorDatabasesNamespace(ClientConfig config) : _config = config;
+
   /// Lists vector databases provisioned on your account. Use `page` and `per_page` to paginate the results. The
   /// response includes the `vector_dbs` array and the overall count in `total`.
   ///
@@ -48,7 +49,8 @@ class VectorDatabasesNamespace {
   /// including an embedded `endpoints` object with the connection information needed to access the database.
   Future<VectordbGetVectorDBResponse> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return vector_databases_methods.vectorDatabasesGet(_config, id: id, requestOptions: requestOptions);
+    return vector_databases_methods.vectorDatabasesGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To update an existing vector database, send a PUT request to `/v2/vector-databases/{id}`. The response body
@@ -73,14 +75,16 @@ class VectorDatabasesNamespace {
   /// irreversible and destroys the underlying instance along with its data.
   Future<void> delete(
       {required String id, RequestOptions? requestOptions}) async {
-    return vector_databases_methods.vectorDatabasesDelete(_config, id: id, requestOptions: requestOptions);
+    return vector_databases_methods.vectorDatabasesDelete(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To list the available backups for a vector database, send a GET request to `/v2/vector-databases/{id}/backups`.
   /// Only backups with a status of `SUCCESS` are returned.
   Future<VectordbListBackupsResponse> listBackups(
       {required String id, RequestOptions? requestOptions}) async {
-    return vector_databases_methods.vectorDatabasesListBackups(_config, id: id, requestOptions: requestOptions);
+    return vector_databases_methods.vectorDatabasesListBackups(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To check the status of a restore operation, send a GET request to
@@ -122,7 +126,8 @@ class VectorDatabasesNamespace {
   /// user provisioned on the cluster.
   Future<VectordbGetVectorDBAdminCredentialsResponse> getCredentials(
       {required String id, RequestOptions? requestOptions}) async {
-    return vector_databases_methods.vectorDatabasesGetCredentials(_config, id: id, requestOptions: requestOptions);
+    return vector_databases_methods.vectorDatabasesGetCredentials(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To resize a vector database, send a POST request to `/v2/vector-databases/{id}/resize`. This changes the
@@ -156,5 +161,4 @@ class VectorDatabasesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

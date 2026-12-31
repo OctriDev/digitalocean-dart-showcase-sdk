@@ -8,8 +8,10 @@ part of 'action_gateway_session.dart';
 class SessionToolsReferencesItem implements SdkJsonModel {
   /// Whether name is a tool or a toolbelt.
   final SessionToolsReferencesItemKind? kind;
+
   /// Tool slug or toolbelt name.
   final String? name;
+
   /// Pinned version.
   final String? version;
 
@@ -25,24 +27,35 @@ class SessionToolsReferencesItem implements SdkJsonModel {
     Object? kind = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => SessionToolsReferencesItem(
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as SessionToolsReferencesItemKind?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+  }) =>
+      SessionToolsReferencesItem(
+        kind: identical(kind, sdkOmittedValue)
+            ? this.kind
+            : kind as SessionToolsReferencesItemKind?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory SessionToolsReferencesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionToolsReferencesItem(
-    kind: json['kind'] != null ? SessionToolsReferencesItemKind.fromJson(json['kind'] as String) : null,
-    name: json['name'] as String?,
-    version: json['version'] as String?,
-  ), json);
+  factory SessionToolsReferencesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionToolsReferencesItem(
+            kind: json['kind'] != null
+                ? SessionToolsReferencesItemKind.fromJson(
+                    json['kind'] as String)
+                : null,
+            name: json['name'] as String?,
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (kind case final value?) 'kind': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (version case final value?) 'version': value,
-  };
+        if (kind case final value?) 'kind': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (version case final value?) 'version': value,
+      };
 }
 
 /// Omitted when the request omitted tools (all tools). A present selection with no references represents tools: [].
@@ -52,53 +65,73 @@ class SessionTools implements SdkJsonModel {
 
   const SessionTools({this.references});
 
-  SessionTools Function({List<SessionToolsReferencesItem>? references}) get copyWith => _copyWith;
+  SessionTools Function({List<SessionToolsReferencesItem>? references})
+      get copyWith => _copyWith;
 
-  SessionTools _copyWith({Object? references = sdkOmittedValue}) => SessionTools(
-    references: identical(
-      references,
-      sdkOmittedValue,
-    ) ? this.references : references as List<SessionToolsReferencesItem>?,
-  );
+  SessionTools _copyWith({Object? references = sdkOmittedValue}) =>
+      SessionTools(
+        references: identical(
+          references,
+          sdkOmittedValue,
+        )
+            ? this.references
+            : references as List<SessionToolsReferencesItem>?,
+      );
 
-  factory SessionTools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionTools(
-    references: (json['references'] as List?)?.map(
-      (e) => SessionToolsReferencesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory SessionTools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SessionTools(
+        references: (json['references'] as List?)
+            ?.map((e) =>
+                SessionToolsReferencesItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (references case final value?) 'references': value.map((item) => item.toJson()).toList(),
-  };
+        if (references case final value?)
+          'references': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A session and the tool-permission policy bound to it.
 class Session implements SdkJsonModel {
   /// Session URN, for example `do:managed_agent_session:&lt;uuid&gt;`.
   final String? sessionUrn;
+
   /// The required human-readable session name.
   final String? name;
+
   /// Empty when the session is not bound to an actor.
   final String? actorId;
+
   /// The session's tool-permission policy.
   final SessionPolicy? policy;
+
   /// Omitted when the request omitted tools (all tools). A present selection with no references represents tools: [].
   final SessionTools? tools;
+
   /// Session options as supplied at creation. Omitted when none were supplied.
   final Map<String, dynamic>? config;
+
   /// Omitted when the request omitted network. A present binding currently supports only VPC attachment by UUID.
   final SessionNetwork? network;
+
   /// Omitted when no explicit customer Insights choice was stored.
   final SessionInsights? insights;
+
   /// URN of the agent that started the session. Empty for sessions created through this API.
   final String? agentUrn;
+
   /// Name of the agent that started the session. Empty for sessions created through this API.
   final String? agentName;
+
   /// When the session was created.
   final String? createdAt;
+
   /// When the session was last modified.
   final String? updatedAt;
+
   /// DigitalOcean user ID of the user who created the session, when recorded.
   final String? owningUserId;
 
@@ -148,95 +181,143 @@ class Session implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? owningUserId = sdkOmittedValue,
-  }) => Session(
-    sessionUrn: identical(sessionUrn, sdkOmittedValue) ? this.sessionUrn : sessionUrn as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    actorId: identical(actorId, sdkOmittedValue) ? this.actorId : actorId as String?,
-    policy: identical(policy, sdkOmittedValue) ? this.policy : policy as SessionPolicy?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as SessionTools?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as Map<String, dynamic>?,
-    network: identical(network, sdkOmittedValue) ? this.network : network as SessionNetwork?,
-    insights: identical(insights, sdkOmittedValue) ? this.insights : insights as SessionInsights?,
-    agentUrn: identical(agentUrn, sdkOmittedValue) ? this.agentUrn : agentUrn as String?,
-    agentName: identical(agentName, sdkOmittedValue) ? this.agentName : agentName as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    owningUserId: identical(owningUserId, sdkOmittedValue) ? this.owningUserId : owningUserId as String?,
-  );
+  }) =>
+      Session(
+        sessionUrn: identical(sessionUrn, sdkOmittedValue)
+            ? this.sessionUrn
+            : sessionUrn as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        actorId: identical(actorId, sdkOmittedValue)
+            ? this.actorId
+            : actorId as String?,
+        policy: identical(policy, sdkOmittedValue)
+            ? this.policy
+            : policy as SessionPolicy?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as SessionTools?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as Map<String, dynamic>?,
+        network: identical(network, sdkOmittedValue)
+            ? this.network
+            : network as SessionNetwork?,
+        insights: identical(insights, sdkOmittedValue)
+            ? this.insights
+            : insights as SessionInsights?,
+        agentUrn: identical(agentUrn, sdkOmittedValue)
+            ? this.agentUrn
+            : agentUrn as String?,
+        agentName: identical(agentName, sdkOmittedValue)
+            ? this.agentName
+            : agentName as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        owningUserId: identical(owningUserId, sdkOmittedValue)
+            ? this.owningUserId
+            : owningUserId as String?,
+      );
 
-  factory Session.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Session(
-    sessionUrn: json['sessionUrn'] as String?,
-    name: json['name'] as String?,
-    actorId: json['actorId'] as String?,
-    policy: json['policy'] != null ? SessionPolicy.fromJson(json['policy'] as Map<String, dynamic>) : null,
-    tools: json['tools'] != null ? SessionTools.fromJson(json['tools'] as Map<String, dynamic>) : null,
-    config: json['config'] == null ? null : json['config'] as Map<String, dynamic>,
-    network: json['network'] != null ? SessionNetwork.fromJson(json['network'] as Map<String, dynamic>) : null,
-    insights: json['insights'] != null ? SessionInsights.fromJson(json['insights'] as Map<String, dynamic>) : null,
-    agentUrn: json['agentUrn'] as String?,
-    agentName: json['agentName'] as String?,
-    createdAt: json['createdAt'] as String?,
-    updatedAt: json['updatedAt'] as String?,
-    owningUserId: json['owning_user_id'] as String?,
-  ), json);
+  factory Session.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Session(
+        sessionUrn: json['sessionUrn'] as String?,
+        name: json['name'] as String?,
+        actorId: json['actorId'] as String?,
+        policy: json['policy'] != null
+            ? SessionPolicy.fromJson(json['policy'] as Map<String, dynamic>)
+            : null,
+        tools: json['tools'] != null
+            ? SessionTools.fromJson(json['tools'] as Map<String, dynamic>)
+            : null,
+        config: json['config'] == null
+            ? null
+            : json['config'] as Map<String, dynamic>,
+        network: json['network'] != null
+            ? SessionNetwork.fromJson(json['network'] as Map<String, dynamic>)
+            : null,
+        insights: json['insights'] != null
+            ? SessionInsights.fromJson(json['insights'] as Map<String, dynamic>)
+            : null,
+        agentUrn: json['agentUrn'] as String?,
+        agentName: json['agentName'] as String?,
+        createdAt: json['createdAt'] as String?,
+        updatedAt: json['updatedAt'] as String?,
+        owningUserId: json['owning_user_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sessionUrn case final value?) 'sessionUrn': value,
-    if (name case final value?) 'name': value,
-    if (actorId case final value?) 'actorId': value,
-    if (policy case final value?) 'policy': value.toJson(),
-    if (tools case final value?) 'tools': value.toJson(),
-    if (config case final value?) 'config': value,
-    if (network case final value?) 'network': value.toJson(),
-    if (insights case final value?) 'insights': value.toJson(),
-    if (agentUrn case final value?) 'agentUrn': value,
-    if (agentName case final value?) 'agentName': value,
-    if (createdAt case final value?) 'createdAt': value,
-    if (updatedAt case final value?) 'updatedAt': value,
-    if (owningUserId case final value?) 'owning_user_id': value,
-  };
+        if (sessionUrn case final value?) 'sessionUrn': value,
+        if (name case final value?) 'name': value,
+        if (actorId case final value?) 'actorId': value,
+        if (policy case final value?) 'policy': value.toJson(),
+        if (tools case final value?) 'tools': value.toJson(),
+        if (config case final value?) 'config': value,
+        if (network case final value?) 'network': value.toJson(),
+        if (insights case final value?) 'insights': value.toJson(),
+        if (agentUrn case final value?) 'agentUrn': value,
+        if (agentName case final value?) 'agentName': value,
+        if (createdAt case final value?) 'createdAt': value,
+        if (updatedAt case final value?) 'updatedAt': value,
+        if (owningUserId case final value?) 'owning_user_id': value,
+      };
 }
 
 /// Records which of a session's telemetry is sent to Insights.
 class SessionInsights implements SdkJsonModel {
   /// Accepted and stored for parity with the Insights schema.
   final bool? metrics;
+
   /// Whether the session's customer logs are sent to Insights.
   final bool? logs;
+
   /// Whether the session's customer traces are sent to Insights.
   final bool? traces;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const SessionInsights({this.metrics, this.logs, this.traces, this.clear = const {}});
+  const SessionInsights(
+      {this.metrics, this.logs, this.traces, this.clear = const {}});
 
-  SessionInsights Function({bool? metrics, bool? logs, bool? traces}) get copyWith => _copyWith;
+  SessionInsights Function({bool? metrics, bool? logs, bool? traces})
+      get copyWith => _copyWith;
 
   SessionInsights _copyWith({
     Object? metrics = sdkOmittedValue,
     Object? logs = sdkOmittedValue,
     Object? traces = sdkOmittedValue,
-  }) => SessionInsights(
-    metrics: identical(metrics, sdkOmittedValue) ? this.metrics : metrics as bool?,
-    logs: identical(logs, sdkOmittedValue) ? this.logs : logs as bool?,
-    traces: identical(traces, sdkOmittedValue) ? this.traces : traces as bool?,
-    clear: clear,
-  );
+  }) =>
+      SessionInsights(
+        metrics: identical(metrics, sdkOmittedValue)
+            ? this.metrics
+            : metrics as bool?,
+        logs: identical(logs, sdkOmittedValue) ? this.logs : logs as bool?,
+        traces:
+            identical(traces, sdkOmittedValue) ? this.traces : traces as bool?,
+        clear: clear,
+      );
 
-  factory SessionInsights.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionInsights(
-    metrics: json['metrics'] as bool?,
-    logs: json['logs'] as bool?,
-    traces: json['traces'] as bool?,
-  ), json);
+  factory SessionInsights.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SessionInsights(
+        metrics: json['metrics'] as bool?,
+        logs: json['logs'] as bool?,
+        traces: json['traces'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'metrics', 'logs', 'traces'}),
-    if (metrics case final value?) 'metrics': value,
-    if (logs case final value?) 'logs': value,
-    if (traces case final value?) 'traces': value,
-  };
+        ...sdkClearedFields(clear, const {'metrics', 'logs', 'traces'}),
+        if (metrics case final value?) 'metrics': value,
+        if (logs case final value?) 'logs': value,
+        if (traces case final value?) 'traces': value,
+      };
 }
 
 /// Attaches a session to a VPC.
@@ -248,18 +329,23 @@ class SessionNetwork implements SdkJsonModel {
 
   SessionNetwork Function({String? vpcUuid}) get copyWith => _copyWith;
 
-  SessionNetwork _copyWith({Object? vpcUuid = sdkOmittedValue}) => SessionNetwork(
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-  );
+  SessionNetwork _copyWith({Object? vpcUuid = sdkOmittedValue}) =>
+      SessionNetwork(
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+      );
 
-  factory SessionNetwork.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionNetwork(
-    vpcUuid: json['vpcUuid'] as String?,
-  ), json);
+  factory SessionNetwork.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SessionNetwork(
+        vpcUuid: json['vpcUuid'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcUuid case final value?) 'vpcUuid': value,
-  };
+        if (vpcUuid case final value?) 'vpcUuid': value,
+      };
 }
 
 /// Required object value serialized in the `rules[]` wire field.
@@ -267,8 +353,10 @@ class SessionPolicyRulesItem implements SdkJsonModel {
   /// Required. A tool slug, optionally `&lt;tool_slug&gt;@&lt;version&gt;`, or a toolbelt as
   /// `toolbelt:&lt;name&gt;@&lt;version&gt;`. When the session selects tools, the rule must name one of them.
   final String? tool;
+
   /// Optional argument conditions, keyed by argument name; the rule applies only to calls whose arguments match.
   final Map<String, String>? match;
+
   /// Required: allow, ask, or deny.
   final SessionPolicyRulesItemAction? action;
 
@@ -284,32 +372,45 @@ class SessionPolicyRulesItem implements SdkJsonModel {
     Object? tool = sdkOmittedValue,
     Object? match = sdkOmittedValue,
     Object? action = sdkOmittedValue,
-  }) => SessionPolicyRulesItem(
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
-    match: identical(match, sdkOmittedValue) ? this.match : match as Map<String, String>?,
-    action: identical(action, sdkOmittedValue) ? this.action : action as SessionPolicyRulesItemAction?,
-  );
+  }) =>
+      SessionPolicyRulesItem(
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as Map<String, String>?,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as SessionPolicyRulesItemAction?,
+      );
 
-  factory SessionPolicyRulesItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionPolicyRulesItem(
-    tool: json['tool'] as String?,
-    match: json['match'] == null ? null : Map<String, dynamic>.from(json['match'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    action: json['action'] != null ? SessionPolicyRulesItemAction.fromJson(json['action'] as String) : null,
-  ), json);
+  factory SessionPolicyRulesItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionPolicyRulesItem(
+            tool: json['tool'] as String?,
+            match: json['match'] == null
+                ? null
+                : Map<String, dynamic>.from(json['match'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            action: json['action'] != null
+                ? SessionPolicyRulesItemAction.fromJson(
+                    json['action'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tool case final value?) 'tool': value,
-    if (match case final value?) 'match': value,
-    if (action case final value?) 'action': value.toJson(),
-  };
+        if (tool case final value?) 'tool': value,
+        if (match case final value?) 'match': value,
+        if (action case final value?) 'action': value.toJson(),
+      };
 }
 
 /// Tool-permission policy of a session.
 class SessionPolicy implements SdkJsonModel {
   /// Action for calls no rule matches. Empty means ask; otherwise this must be allow, ask, or deny.
   final SessionPolicyDefaultAction? defaultAction;
+
   /// Rules for specific tools or toolbelts.
   final List<SessionPolicyRulesItem>? rules;
 
@@ -320,24 +421,38 @@ class SessionPolicy implements SdkJsonModel {
     List<SessionPolicyRulesItem>? rules,
   }) get copyWith => _copyWith;
 
-  SessionPolicy _copyWith({Object? defaultAction = sdkOmittedValue, Object? rules = sdkOmittedValue}) => SessionPolicy(
-    defaultAction: identical(
-      defaultAction,
-      sdkOmittedValue,
-    ) ? this.defaultAction : defaultAction as SessionPolicyDefaultAction?,
-    rules: identical(rules, sdkOmittedValue) ? this.rules : rules as List<SessionPolicyRulesItem>?,
-  );
+  SessionPolicy _copyWith(
+          {Object? defaultAction = sdkOmittedValue,
+          Object? rules = sdkOmittedValue}) =>
+      SessionPolicy(
+        defaultAction: identical(
+          defaultAction,
+          sdkOmittedValue,
+        )
+            ? this.defaultAction
+            : defaultAction as SessionPolicyDefaultAction?,
+        rules: identical(rules, sdkOmittedValue)
+            ? this.rules
+            : rules as List<SessionPolicyRulesItem>?,
+      );
 
-  factory SessionPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionPolicy(
-    defaultAction: json['defaultAction'] != null
-      ? SessionPolicyDefaultAction.fromJson(json['defaultAction'] as String)
-      : null,
-    rules: (json['rules'] as List?)?.map((e) => SessionPolicyRulesItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory SessionPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SessionPolicy(
+        defaultAction: json['defaultAction'] != null
+            ? SessionPolicyDefaultAction.fromJson(
+                json['defaultAction'] as String)
+            : null,
+        rules: (json['rules'] as List?)
+            ?.map((e) =>
+                SessionPolicyRulesItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (defaultAction case final value?) 'defaultAction': value.toJson(),
-    if (rules case final value?) 'rules': value.map((item) => item.toJson()).toList(),
-  };
+        if (defaultAction case final value?) 'defaultAction': value.toJson(),
+        if (rules case final value?)
+          'rules': value.map((item) => item.toJson()).toList(),
+      };
 }

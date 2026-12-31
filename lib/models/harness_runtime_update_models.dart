@@ -8,31 +8,41 @@ part of 'harness_runtime_update.dart';
 class UpdateTemplateRequest implements SdkJsonModel {
   /// Optional `string` value serialized in the `source_oci_ref` wire field.
   final String? sourceOciRef;
+
   /// Optional `string` value serialized in the `base_template` wire field.
   final String? baseTemplate;
 
   const UpdateTemplateRequest({this.sourceOciRef, this.baseTemplate});
 
-  UpdateTemplateRequest Function({String? sourceOciRef, String? baseTemplate}) get copyWith => _copyWith;
+  UpdateTemplateRequest Function({String? sourceOciRef, String? baseTemplate})
+      get copyWith => _copyWith;
 
   UpdateTemplateRequest _copyWith({
     Object? sourceOciRef = sdkOmittedValue,
     Object? baseTemplate = sdkOmittedValue,
-  }) => UpdateTemplateRequest(
-    sourceOciRef: identical(sourceOciRef, sdkOmittedValue) ? this.sourceOciRef : sourceOciRef as String?,
-    baseTemplate: identical(baseTemplate, sdkOmittedValue) ? this.baseTemplate : baseTemplate as String?,
-  );
+  }) =>
+      UpdateTemplateRequest(
+        sourceOciRef: identical(sourceOciRef, sdkOmittedValue)
+            ? this.sourceOciRef
+            : sourceOciRef as String?,
+        baseTemplate: identical(baseTemplate, sdkOmittedValue)
+            ? this.baseTemplate
+            : baseTemplate as String?,
+      );
 
-  factory UpdateTemplateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateTemplateRequest(
-    sourceOciRef: json['source_oci_ref'] as String?,
-    baseTemplate: json['base_template'] as String?,
-  ), json);
+  factory UpdateTemplateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateTemplateRequest(
+            sourceOciRef: json['source_oci_ref'] as String?,
+            baseTemplate: json['base_template'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sourceOciRef case final value?) 'source_oci_ref': value,
-    if (baseTemplate case final value?) 'base_template': value,
-  };
+        if (sourceOciRef case final value?) 'source_oci_ref': value,
+        if (baseTemplate case final value?) 'base_template': value,
+      };
 }
 
 /// Partial update. Only the supplied fields change. kind and webhook.provider are immutable. Sending status alone is
@@ -40,18 +50,24 @@ class UpdateTemplateRequest implements SdkJsonModel {
 class UpdateTriggerRequest implements SdkJsonModel {
   /// New team-unique trigger name. Same charset/length rules as create.
   final String? name;
+
   /// Trigger lifecycle state. Soft-deleted triggers are never returned (404).
   final TriggerStatus? status;
+
   /// Optional `string` value serialized in the `prompt_template` wire field.
   final String? promptTemplate;
+
   /// Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode and
   /// forbidden otherwise; destinations are stored encrypted and never returned.
   final TriggerOutputWrite? output;
+
   /// fresh triggers only. A session_template PATCH is a full replacement of the stored template; you must resupply
   /// every spec.secrets slot value the new manifest declares, or the request is a 400.
   final String? sessionTemplate;
+
   /// reuse triggers only. UUID of an existing session owned by the team.
   final String? boundSessionId;
+
   /// cron block on create.
   final CreateCronConfig? cron;
 
@@ -83,34 +99,58 @@ class UpdateTriggerRequest implements SdkJsonModel {
     Object? sessionTemplate = sdkOmittedValue,
     Object? boundSessionId = sdkOmittedValue,
     Object? cron = sdkOmittedValue,
-  }) => UpdateTriggerRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as TriggerStatus?,
-    promptTemplate: identical(promptTemplate, sdkOmittedValue) ? this.promptTemplate : promptTemplate as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as TriggerOutputWrite?,
-    sessionTemplate: identical(sessionTemplate, sdkOmittedValue) ? this.sessionTemplate : sessionTemplate as String?,
-    boundSessionId: identical(boundSessionId, sdkOmittedValue) ? this.boundSessionId : boundSessionId as String?,
-    cron: identical(cron, sdkOmittedValue) ? this.cron : cron as CreateCronConfig?,
-  );
+  }) =>
+      UpdateTriggerRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as TriggerStatus?,
+        promptTemplate: identical(promptTemplate, sdkOmittedValue)
+            ? this.promptTemplate
+            : promptTemplate as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as TriggerOutputWrite?,
+        sessionTemplate: identical(sessionTemplate, sdkOmittedValue)
+            ? this.sessionTemplate
+            : sessionTemplate as String?,
+        boundSessionId: identical(boundSessionId, sdkOmittedValue)
+            ? this.boundSessionId
+            : boundSessionId as String?,
+        cron: identical(cron, sdkOmittedValue)
+            ? this.cron
+            : cron as CreateCronConfig?,
+      );
 
-  factory UpdateTriggerRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateTriggerRequest(
-    name: json['name'] as String?,
-    status: json['status'] != null ? TriggerStatus.fromJson(json['status'] as String) : null,
-    promptTemplate: json['prompt_template'] as String?,
-    output: json['output'] != null ? TriggerOutputWrite.fromJson(json['output'] as Map<String, dynamic>) : null,
-    sessionTemplate: json['session_template'] as String?,
-    boundSessionId: json['bound_session_id'] as String?,
-    cron: json['cron'] != null ? CreateCronConfig.fromJson(json['cron'] as Map<String, dynamic>) : null,
-  ), json);
+  factory UpdateTriggerRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateTriggerRequest(
+            name: json['name'] as String?,
+            status: json['status'] != null
+                ? TriggerStatus.fromJson(json['status'] as String)
+                : null,
+            promptTemplate: json['prompt_template'] as String?,
+            output: json['output'] != null
+                ? TriggerOutputWrite.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+            sessionTemplate: json['session_template'] as String?,
+            boundSessionId: json['bound_session_id'] as String?,
+            cron: json['cron'] != null
+                ? CreateCronConfig.fromJson(
+                    json['cron'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (promptTemplate case final value?) 'prompt_template': value,
-    if (output case final value?) 'output': value.toJson(),
-    if (sessionTemplate case final value?) 'session_template': value,
-    if (boundSessionId case final value?) 'bound_session_id': value,
-    if (cron case final value?) 'cron': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (promptTemplate case final value?) 'prompt_template': value,
+        if (output case final value?) 'output': value.toJson(),
+        if (sessionTemplate case final value?) 'session_template': value,
+        if (boundSessionId case final value?) 'bound_session_id': value,
+        if (cron case final value?) 'cron': value.toJson(),
+      };
 }

@@ -8,16 +8,20 @@ part of 'insights_spans.dart';
 class SpansSearchRequest implements SdkJsonModel {
   /// An inclusive query time window. The window must not exceed 7 days.
   final SpansTimeRange timeRange;
+
   /// A boolean filter tree for spans search. Set `type` to select the node kind: `condition` compares a single field,
   /// `and`/`or`/`not` combine child expressions, and `text_search` matches a substring across the span name, service
   /// name, and status message.
   final SpansFilterExpression? filter;
+
   /// Sort clauses applied to the result set. Defaults to `startTime` descending when omitted.
   final List<SpansOrderBy>? orderBy;
+
   /// Limits the number of spans returned.
   final SpansPaginationRequest? pagination;
 
-  const SpansSearchRequest({required this.timeRange, this.filter, this.orderBy, this.pagination});
+  const SpansSearchRequest(
+      {required this.timeRange, this.filter, this.orderBy, this.pagination});
 
   SpansSearchRequest Function({
     SpansTimeRange timeRange,
@@ -31,30 +35,52 @@ class SpansSearchRequest implements SdkJsonModel {
     Object? filter = sdkOmittedValue,
     Object? orderBy = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => SpansSearchRequest(
-    timeRange: identical(timeRange, sdkOmittedValue) ? this.timeRange : timeRange as SpansTimeRange,
-    filter: identical(filter, sdkOmittedValue) ? this.filter : filter as SpansFilterExpression?,
-    orderBy: identical(orderBy, sdkOmittedValue) ? this.orderBy : orderBy as List<SpansOrderBy>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as SpansPaginationRequest?,
-  );
+  }) =>
+      SpansSearchRequest(
+        timeRange: identical(timeRange, sdkOmittedValue)
+            ? this.timeRange
+            : timeRange as SpansTimeRange,
+        filter: identical(filter, sdkOmittedValue)
+            ? this.filter
+            : filter as SpansFilterExpression?,
+        orderBy: identical(orderBy, sdkOmittedValue)
+            ? this.orderBy
+            : orderBy as List<SpansOrderBy>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as SpansPaginationRequest?,
+      );
 
-  factory SpansSearchRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpansSearchRequest(
-    timeRange: sdkRequired<SpansTimeRange>(
-      json['timeRange'] != null ? SpansTimeRange.fromJson(json['timeRange'] as Map<String, dynamic>) : null,
-      'timeRange',
-    ),
-    filter: json['filter'] != null ? SpansFilterExpression.fromJson(json['filter'] as Map<String, dynamic>) : null,
-    orderBy: (json['orderBy'] as List?)?.map((e) => SpansOrderBy.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? SpansPaginationRequest.fromJson(
-      json['pagination'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory SpansSearchRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpansSearchRequest(
+            timeRange: sdkRequired<SpansTimeRange>(
+              json['timeRange'] != null
+                  ? SpansTimeRange.fromJson(
+                      json['timeRange'] as Map<String, dynamic>)
+                  : null,
+              'timeRange',
+            ),
+            filter: json['filter'] != null
+                ? SpansFilterExpression.fromJson(
+                    json['filter'] as Map<String, dynamic>)
+                : null,
+            orderBy: (json['orderBy'] as List?)
+                ?.map((e) => SpansOrderBy.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? SpansPaginationRequest.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'timeRange': timeRange.toJson(),
-    if (filter case final value?) 'filter': value.toJson(),
-    if (orderBy case final value?) 'orderBy': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        'timeRange': timeRange.toJson(),
+        if (filter case final value?) 'filter': value.toJson(),
+        if (orderBy case final value?)
+          'orderBy': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

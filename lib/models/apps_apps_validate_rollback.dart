@@ -8,8 +8,10 @@ part of 'apps_apps.dart';
 class AppsValidateRollback implements SdkJsonModel {
   /// Indicates whether the app can be rolled back to the specified deployment.
   final bool? valid;
+
   /// Contains the failing condition that is causing the rollback to be invalid.
   final AppRollbackValidationCondition? error;
+
   /// Contains a list of warnings that may cause the rollback to run under unideal circumstances.
   final List<AppRollbackValidationCondition>? warnings;
 
@@ -25,26 +27,37 @@ class AppsValidateRollback implements SdkJsonModel {
     Object? valid = sdkOmittedValue,
     Object? error = sdkOmittedValue,
     Object? warnings = sdkOmittedValue,
-  }) => AppsValidateRollback(
-    valid: identical(valid, sdkOmittedValue) ? this.valid : valid as bool?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as AppRollbackValidationCondition?,
-    warnings: identical(warnings, sdkOmittedValue) ? this.warnings : warnings as List<AppRollbackValidationCondition>?,
-  );
+  }) =>
+      AppsValidateRollback(
+        valid: identical(valid, sdkOmittedValue) ? this.valid : valid as bool?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as AppRollbackValidationCondition?,
+        warnings: identical(warnings, sdkOmittedValue)
+            ? this.warnings
+            : warnings as List<AppRollbackValidationCondition>?,
+      );
 
-  factory AppsValidateRollback.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsValidateRollback(
-    valid: json['valid'] as bool?,
-    error: json['error'] != null
-      ? AppRollbackValidationCondition.fromJson(json['error'] as Map<String, dynamic>)
-      : null,
-    warnings: (json['warnings'] as List?)?.map(
-      (e) => AppRollbackValidationCondition.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AppsValidateRollback.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsValidateRollback(
+            valid: json['valid'] as bool?,
+            error: json['error'] != null
+                ? AppRollbackValidationCondition.fromJson(
+                    json['error'] as Map<String, dynamic>)
+                : null,
+            warnings: (json['warnings'] as List?)
+                ?.map((e) => AppRollbackValidationCondition.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (valid case final value?) 'valid': value,
-    if (error case final value?) 'error': value.toJson(),
-    if (warnings case final value?) 'warnings': value.map((item) => item.toJson()).toList(),
-  };
+        if (valid case final value?) 'valid': value,
+        if (error case final value?) 'error': value.toJson(),
+        if (warnings case final value?)
+          'warnings': value.map((item) => item.toJson()).toList(),
+      };
 }

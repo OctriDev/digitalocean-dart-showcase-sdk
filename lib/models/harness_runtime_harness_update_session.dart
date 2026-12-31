@@ -15,18 +15,25 @@ class PatchSessionRequest implements SdkJsonModel {
 
   const PatchSessionRequest({this.resumeOnTopoff});
 
-  PatchSessionRequest Function({bool? resumeOnTopoff}) get copyWith => _copyWith;
+  PatchSessionRequest Function({bool? resumeOnTopoff}) get copyWith =>
+      _copyWith;
 
-  PatchSessionRequest _copyWith({Object? resumeOnTopoff = sdkOmittedValue}) => PatchSessionRequest(
-    resumeOnTopoff: identical(resumeOnTopoff, sdkOmittedValue) ? this.resumeOnTopoff : resumeOnTopoff as bool?,
-  );
+  PatchSessionRequest _copyWith({Object? resumeOnTopoff = sdkOmittedValue}) =>
+      PatchSessionRequest(
+        resumeOnTopoff: identical(resumeOnTopoff, sdkOmittedValue)
+            ? this.resumeOnTopoff
+            : resumeOnTopoff as bool?,
+      );
 
-  factory PatchSessionRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PatchSessionRequest(
-    resumeOnTopoff: json['resume_on_topoff'] as bool?,
-  ), json);
+  factory PatchSessionRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PatchSessionRequest(
+            resumeOnTopoff: json['resume_on_topoff'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resumeOnTopoff case final value?) 'resume_on_topoff': value,
-  };
+        if (resumeOnTopoff case final value?) 'resume_on_topoff': value,
+      };
 }

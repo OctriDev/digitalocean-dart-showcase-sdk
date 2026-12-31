@@ -8,6 +8,7 @@ part of 'action_gateway_get.dart';
 class GetActorLimitsResponse implements SdkJsonModel {
   /// Overrides set for the actor; categories without one are omitted.
   final List<LimitOverride>? configuredLimits;
+
   /// Limits in effect for the actor in every category: the lower of your team's limit and the actor's override.
   final ToolQuotas? effectiveLimits;
 
@@ -21,37 +22,49 @@ class GetActorLimitsResponse implements SdkJsonModel {
   GetActorLimitsResponse _copyWith({
     Object? configuredLimits = sdkOmittedValue,
     Object? effectiveLimits = sdkOmittedValue,
-  }) => GetActorLimitsResponse(
-    configuredLimits: identical(
-      configuredLimits,
-      sdkOmittedValue,
-    ) ? this.configuredLimits : configuredLimits as List<LimitOverride>?,
-    effectiveLimits: identical(
-      effectiveLimits,
-      sdkOmittedValue,
-    ) ? this.effectiveLimits : effectiveLimits as ToolQuotas?,
-  );
+  }) =>
+      GetActorLimitsResponse(
+        configuredLimits: identical(
+          configuredLimits,
+          sdkOmittedValue,
+        )
+            ? this.configuredLimits
+            : configuredLimits as List<LimitOverride>?,
+        effectiveLimits: identical(
+          effectiveLimits,
+          sdkOmittedValue,
+        )
+            ? this.effectiveLimits
+            : effectiveLimits as ToolQuotas?,
+      );
 
-  factory GetActorLimitsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetActorLimitsResponse(
-    configuredLimits: (json['configured_limits'] as List?)?.map(
-      (e) => LimitOverride.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    effectiveLimits: json['effective_limits'] != null ? ToolQuotas.fromJson(
-      json['effective_limits'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory GetActorLimitsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetActorLimitsResponse(
+            configuredLimits: (json['configured_limits'] as List?)
+                ?.map((e) => LimitOverride.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            effectiveLimits: json['effective_limits'] != null
+                ? ToolQuotas.fromJson(
+                    json['effective_limits'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (configuredLimits case final value?) 'configured_limits': value.map((item) => item.toJson()).toList(),
-    if (effectiveLimits case final value?) 'effective_limits': value.toJson(),
-  };
+        if (configuredLimits case final value?)
+          'configured_limits': value.map((item) => item.toJson()).toList(),
+        if (effectiveLimits case final value?)
+          'effective_limits': value.toJson(),
+      };
 }
 
 /// Returns the connection and any authorization still needed.
 class GetConnectionResponse implements SdkJsonModel {
   /// The connection.
   final Connection? connection;
+
   /// Present only while the connection is pending and you created it.
   final ConnectionAuthorization? authorization;
 
@@ -65,40 +78,55 @@ class GetConnectionResponse implements SdkJsonModel {
   GetConnectionResponse _copyWith({
     Object? connection = sdkOmittedValue,
     Object? authorization = sdkOmittedValue,
-  }) => GetConnectionResponse(
-    connection: identical(connection, sdkOmittedValue) ? this.connection : connection as Connection?,
-    authorization: identical(
-      authorization,
-      sdkOmittedValue,
-    ) ? this.authorization : authorization as ConnectionAuthorization?,
-  );
+  }) =>
+      GetConnectionResponse(
+        connection: identical(connection, sdkOmittedValue)
+            ? this.connection
+            : connection as Connection?,
+        authorization: identical(
+          authorization,
+          sdkOmittedValue,
+        )
+            ? this.authorization
+            : authorization as ConnectionAuthorization?,
+      );
 
-  factory GetConnectionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetConnectionResponse(
-    connection: json['connection'] != null ? Connection.fromJson(json['connection'] as Map<String, dynamic>) : null,
-    authorization: json['authorization'] != null ? ConnectionAuthorization.fromJson(
-      json['authorization'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory GetConnectionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetConnectionResponse(
+            connection: json['connection'] != null
+                ? Connection.fromJson(
+                    json['connection'] as Map<String, dynamic>)
+                : null,
+            authorization: json['authorization'] != null
+                ? ConnectionAuthorization.fromJson(
+                    json['authorization'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (connection case final value?) 'connection': value.toJson(),
-    if (authorization case final value?) 'authorization': value.toJson(),
-  };
+        if (connection case final value?) 'connection': value.toJson(),
+        if (authorization case final value?) 'authorization': value.toJson(),
+      };
 }
 
 /// Returns one toolbelt version and a page of member details.
 class GetToolbeltResponse implements SdkJsonModel {
   /// The requested toolbelt version.
   final Toolbelt? toolbelt;
+
   /// The requested page of resolved catalog metadata for the members named in toolbelt.tools. It is a page, so it is
   /// not the membership of the toolbelt: read toolbelt.tools for that, and toolbelt.tool_count for the total. Ordering
   /// matches toolbelt.tools.
   final List<ToolbeltToolDetail>? toolDetails;
+
   /// Token for the next page of `tool_details`; empty on the last page.
   final String? nextPageToken;
 
-  const GetToolbeltResponse({this.toolbelt, this.toolDetails, this.nextPageToken});
+  const GetToolbeltResponse(
+      {this.toolbelt, this.toolDetails, this.nextPageToken});
 
   GetToolbeltResponse Function({
     Toolbelt? toolbelt,
@@ -110,32 +138,47 @@ class GetToolbeltResponse implements SdkJsonModel {
     Object? toolbelt = sdkOmittedValue,
     Object? toolDetails = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => GetToolbeltResponse(
-    toolbelt: identical(toolbelt, sdkOmittedValue) ? this.toolbelt : toolbelt as Toolbelt?,
-    toolDetails: identical(toolDetails, sdkOmittedValue) ? this.toolDetails : toolDetails as List<ToolbeltToolDetail>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      GetToolbeltResponse(
+        toolbelt: identical(toolbelt, sdkOmittedValue)
+            ? this.toolbelt
+            : toolbelt as Toolbelt?,
+        toolDetails: identical(toolDetails, sdkOmittedValue)
+            ? this.toolDetails
+            : toolDetails as List<ToolbeltToolDetail>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
-  factory GetToolbeltResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetToolbeltResponse(
-    toolbelt: json['toolbelt'] != null ? Toolbelt.fromJson(json['toolbelt'] as Map<String, dynamic>) : null,
-    toolDetails: (json['tool_details'] as List?)?.map(
-      (e) => ToolbeltToolDetail.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+  factory GetToolbeltResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetToolbeltResponse(
+            toolbelt: json['toolbelt'] != null
+                ? Toolbelt.fromJson(json['toolbelt'] as Map<String, dynamic>)
+                : null,
+            toolDetails: (json['tool_details'] as List?)
+                ?.map((e) =>
+                    ToolbeltToolDetail.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (toolbelt case final value?) 'toolbelt': value.toJson(),
-    if (toolDetails case final value?) 'tool_details': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (toolbelt case final value?) 'toolbelt': value.toJson(),
+        if (toolDetails case final value?)
+          'tool_details': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 /// Required object value serialized in the `points[]` wire field.
 class GetToolHealthResponseHistoryPointsItem implements SdkJsonModel {
   /// Start of the slot.
   final String? bucketStart;
+
   /// Metrics over the slot.
   final HealthMetrics? health;
 
@@ -149,35 +192,48 @@ class GetToolHealthResponseHistoryPointsItem implements SdkJsonModel {
   GetToolHealthResponseHistoryPointsItem _copyWith({
     Object? bucketStart = sdkOmittedValue,
     Object? health = sdkOmittedValue,
-  }) => GetToolHealthResponseHistoryPointsItem(
-    bucketStart: identical(bucketStart, sdkOmittedValue) ? this.bucketStart : bucketStart as String?,
-    health: identical(health, sdkOmittedValue) ? this.health : health as HealthMetrics?,
-  );
+  }) =>
+      GetToolHealthResponseHistoryPointsItem(
+        bucketStart: identical(bucketStart, sdkOmittedValue)
+            ? this.bucketStart
+            : bucketStart as String?,
+        health: identical(health, sdkOmittedValue)
+            ? this.health
+            : health as HealthMetrics?,
+      );
 
-  factory GetToolHealthResponseHistoryPointsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetToolHealthResponseHistoryPointsItem(
-    bucketStart: json['bucket_start'] as String?,
-    health: json['health'] != null ? HealthMetrics.fromJson(json['health'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetToolHealthResponseHistoryPointsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetToolHealthResponseHistoryPointsItem(
+            bucketStart: json['bucket_start'] as String?,
+            health: json['health'] != null
+                ? HealthMetrics.fromJson(json['health'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bucketStart case final value?) 'bucket_start': value,
-    if (health case final value?) 'health': value.toJson(),
-  };
+        if (bucketStart case final value?) 'bucket_start': value,
+        if (health case final value?) 'health': value.toJson(),
+      };
 }
 
 /// Present only when the request set `include_history`.
 class GetToolHealthResponseHistory implements SdkJsonModel {
   /// Length of each point.
   final String? resolution;
+
   /// Means the same as HealthSnapshot.stale, for the history series. The series is refreshed independently, so a fresh
   /// snapshot can accompany an older history and vice versa.
   final bool? stale;
+
   /// Points oldest first, ending with the slot in progress.
   final List<GetToolHealthResponseHistoryPointsItem>? points;
 
-  const GetToolHealthResponseHistory({this.resolution, this.stale, this.points});
+  const GetToolHealthResponseHistory(
+      {this.resolution, this.stale, this.points});
 
   GetToolHealthResponseHistory Function({
     String? resolution,
@@ -189,35 +245,46 @@ class GetToolHealthResponseHistory implements SdkJsonModel {
     Object? resolution = sdkOmittedValue,
     Object? stale = sdkOmittedValue,
     Object? points = sdkOmittedValue,
-  }) => GetToolHealthResponseHistory(
-    resolution: identical(resolution, sdkOmittedValue) ? this.resolution : resolution as String?,
-    stale: identical(stale, sdkOmittedValue) ? this.stale : stale as bool?,
-    points: identical(points, sdkOmittedValue) ? this.points : points as List<GetToolHealthResponseHistoryPointsItem>?,
-  );
+  }) =>
+      GetToolHealthResponseHistory(
+        resolution: identical(resolution, sdkOmittedValue)
+            ? this.resolution
+            : resolution as String?,
+        stale: identical(stale, sdkOmittedValue) ? this.stale : stale as bool?,
+        points: identical(points, sdkOmittedValue)
+            ? this.points
+            : points as List<GetToolHealthResponseHistoryPointsItem>?,
+      );
 
   factory GetToolHealthResponseHistory.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(GetToolHealthResponseHistory(
-    resolution: json['resolution'] as String?,
-    stale: json['stale'] as bool?,
-    points: (json['points'] as List?)?.map(
-      (e) => GetToolHealthResponseHistoryPointsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          GetToolHealthResponseHistory(
+            resolution: json['resolution'] as String?,
+            stale: json['stale'] as bool?,
+            points: (json['points'] as List?)
+                ?.map((e) => GetToolHealthResponseHistoryPointsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resolution case final value?) 'resolution': value,
-    if (stale case final value?) 'stale': value,
-    if (points case final value?) 'points': value.map((item) => item.toJson()).toList(),
-  };
+        if (resolution case final value?) 'resolution': value,
+        if (stale case final value?) 'stale': value,
+        if (points case final value?)
+          'points': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Health of one tool.
 class GetToolHealthResponse implements SdkJsonModel {
   /// When the metrics were computed and the window they cover.
   final HealthSnapshot? snapshot;
+
   /// The tool's metrics over the window.
   final ToolHealth? tool;
+
   /// Present only when the request set `include_history`.
   final GetToolHealthResponseHistory? history;
 
@@ -233,26 +300,41 @@ class GetToolHealthResponse implements SdkJsonModel {
     Object? snapshot = sdkOmittedValue,
     Object? tool = sdkOmittedValue,
     Object? history = sdkOmittedValue,
-  }) => GetToolHealthResponse(
-    snapshot: identical(snapshot, sdkOmittedValue) ? this.snapshot : snapshot as HealthSnapshot?,
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as ToolHealth?,
-    history: identical(history, sdkOmittedValue) ? this.history : history as GetToolHealthResponseHistory?,
-  );
+  }) =>
+      GetToolHealthResponse(
+        snapshot: identical(snapshot, sdkOmittedValue)
+            ? this.snapshot
+            : snapshot as HealthSnapshot?,
+        tool:
+            identical(tool, sdkOmittedValue) ? this.tool : tool as ToolHealth?,
+        history: identical(history, sdkOmittedValue)
+            ? this.history
+            : history as GetToolHealthResponseHistory?,
+      );
 
-  factory GetToolHealthResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetToolHealthResponse(
-    snapshot: json['snapshot'] != null ? HealthSnapshot.fromJson(json['snapshot'] as Map<String, dynamic>) : null,
-    tool: json['tool'] != null ? ToolHealth.fromJson(json['tool'] as Map<String, dynamic>) : null,
-    history: json['history'] != null
-      ? GetToolHealthResponseHistory.fromJson(json['history'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory GetToolHealthResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetToolHealthResponse(
+            snapshot: json['snapshot'] != null
+                ? HealthSnapshot.fromJson(
+                    json['snapshot'] as Map<String, dynamic>)
+                : null,
+            tool: json['tool'] != null
+                ? ToolHealth.fromJson(json['tool'] as Map<String, dynamic>)
+                : null,
+            history: json['history'] != null
+                ? GetToolHealthResponseHistory.fromJson(
+                    json['history'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshot case final value?) 'snapshot': value.toJson(),
-    if (tool case final value?) 'tool': value.toJson(),
-    if (history case final value?) 'history': value.toJson(),
-  };
+        if (snapshot case final value?) 'snapshot': value.toJson(),
+        if (tool case final value?) 'tool': value.toJson(),
+        if (history case final value?) 'history': value.toJson(),
+      };
 }
 
 /// Returns one user.
@@ -264,16 +346,21 @@ class GetUserResponse implements SdkJsonModel {
 
   GetUserResponse Function({User? user}) get copyWith => _copyWith;
 
-  GetUserResponse _copyWith({Object? user = sdkOmittedValue}) => GetUserResponse(
-    user: identical(user, sdkOmittedValue) ? this.user : user as User?,
-  );
+  GetUserResponse _copyWith({Object? user = sdkOmittedValue}) =>
+      GetUserResponse(
+        user: identical(user, sdkOmittedValue) ? this.user : user as User?,
+      );
 
-  factory GetUserResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetUserResponse(
-    user: json['user'] != null ? User.fromJson(json['user'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetUserResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GetUserResponse(
+        user: json['user'] != null
+            ? User.fromJson(json['user'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (user case final value?) 'user': value.toJson(),
-  };
+        if (user case final value?) 'user': value.toJson(),
+      };
 }

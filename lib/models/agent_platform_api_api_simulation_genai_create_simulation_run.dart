@@ -14,6 +14,7 @@ class ApiSimulationEvaluationConfig implements SdkJsonModel {
   /// simulation-eligible (multi-turn) metrics; the create request is rejected
   /// if any UUID is unknown or ineligible.
   final List<String>? metricUuids;
+
   /// Optional object value serialized in the `star_metric` wire field.
   final ApiStarMetric? starMetric;
 
@@ -27,22 +28,32 @@ class ApiSimulationEvaluationConfig implements SdkJsonModel {
   ApiSimulationEvaluationConfig _copyWith({
     Object? metricUuids = sdkOmittedValue,
     Object? starMetric = sdkOmittedValue,
-  }) => ApiSimulationEvaluationConfig(
-    metricUuids: identical(metricUuids, sdkOmittedValue) ? this.metricUuids : metricUuids as List<String>?,
-    starMetric: identical(starMetric, sdkOmittedValue) ? this.starMetric : starMetric as ApiStarMetric?,
-  );
+  }) =>
+      ApiSimulationEvaluationConfig(
+        metricUuids: identical(metricUuids, sdkOmittedValue)
+            ? this.metricUuids
+            : metricUuids as List<String>?,
+        starMetric: identical(starMetric, sdkOmittedValue)
+            ? this.starMetric
+            : starMetric as ApiStarMetric?,
+      );
 
   factory ApiSimulationEvaluationConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiSimulationEvaluationConfig(
-    metricUuids: (json['metric_uuids'] as List?)?.map((e) => e as String).toList(),
-    starMetric: json['star_metric'] != null ? ApiStarMetric.fromJson(
-      json['star_metric'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiSimulationEvaluationConfig(
+            metricUuids: (json['metric_uuids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            starMetric: json['star_metric'] != null
+                ? ApiStarMetric.fromJson(
+                    json['star_metric'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metricUuids case final value?) 'metric_uuids': value,
-    if (starMetric case final value?) 'star_metric': value.toJson(),
-  };
+        if (metricUuids case final value?) 'metric_uuids': value,
+        if (starMetric case final value?) 'star_metric': value.toJson(),
+      };
 }

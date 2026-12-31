@@ -8,19 +8,25 @@ part of 'database_cluster.dart';
 class DatabaseClusterUiConnection implements SdkJsonModel {
   /// This is provided as a convenience and should be able to be constructed by the other attributes.
   final String? uri;
+
   /// The FQDN pointing to the opensearch cluster's current primary node.
   final String? host;
+
   /// The port on which the opensearch dashboard is listening.
   final int? port;
+
   /// The default user for the opensearch dashboard.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
-  const DatabaseClusterUiConnection({this.uri, this.host, this.port, this.user, this.password, this.ssl});
+  const DatabaseClusterUiConnection(
+      {this.uri, this.host, this.port, this.user, this.password, this.ssl});
 
   DatabaseClusterUiConnection Function({
     String? uri,
@@ -38,52 +44,64 @@ class DatabaseClusterUiConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseClusterUiConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseClusterUiConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseClusterUiConnection.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseClusterUiConnection(
-    uri: json['uri'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseClusterUiConnection.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterUiConnection(
+            uri: json['uri'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 /// The connection details for Schema Registry.
 class DatabaseClusterSchemaRegistryConnection implements SdkJsonModel {
   /// This is provided as a convenience and should be able to be constructed by the other attributes.
   final String? uri;
+
   /// The FQDN pointing to the schema registry connection uri.
   final String? host;
+
   /// The port on which the schema registry is listening.
   final int? port;
+
   /// The default user for the schema registry.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the schema registry.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
-  const DatabaseClusterSchemaRegistryConnection({this.uri, this.host, this.port, this.user, this.password, this.ssl});
+  const DatabaseClusterSchemaRegistryConnection(
+      {this.uri, this.host, this.port, this.user, this.password, this.ssl});
 
   DatabaseClusterSchemaRegistryConnection Function({
     String? uri,
@@ -101,34 +119,40 @@ class DatabaseClusterSchemaRegistryConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseClusterSchemaRegistryConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseClusterSchemaRegistryConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseClusterSchemaRegistryConnection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseClusterSchemaRegistryConnection(
-    uri: json['uri'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseClusterSchemaRegistryConnection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterSchemaRegistryConnection(
+            uri: json['uri'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 /// Optional API value serialized in the `connection` wire field.
@@ -136,21 +160,34 @@ class DatabaseClusterConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
   final String? uri;
+
   /// The name of the default database.
   final String? database;
+
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
-  const DatabaseClusterConnection({this.uri, this.database, this.host, this.port, this.user, this.password, this.ssl});
+  const DatabaseClusterConnection(
+      {this.uri,
+      this.database,
+      this.host,
+      this.port,
+      this.user,
+      this.password,
+      this.ssl});
 
   DatabaseClusterConnection Function({
     String? uri,
@@ -170,36 +207,44 @@ class DatabaseClusterConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseClusterConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseClusterConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseClusterConnection.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseClusterConnection(
-    uri: json['uri'] as String?,
-    database: json['database'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseClusterConnection.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterConnection(
+            uri: json['uri'] as String?,
+            database: json['database'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (database case final value?) 'database': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (database case final value?) 'database': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 /// Optional API value serialized in the `private_connection` wire field.
@@ -207,17 +252,23 @@ class DatabaseClusterPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
   final String? uri;
+
   /// The name of the default database.
   final String? database;
+
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
@@ -249,37 +300,45 @@ class DatabaseClusterPrivateConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseClusterPrivateConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseClusterPrivateConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseClusterPrivateConnection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseClusterPrivateConnection(
-    uri: json['uri'] as String?,
-    database: json['database'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseClusterPrivateConnection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterPrivateConnection(
+            uri: json['uri'] as String?,
+            database: json['database'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (database case final value?) 'database': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (database case final value?) 'database': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 /// Optional API value serialized in the `standby_connection` wire field.
@@ -287,17 +346,23 @@ class DatabaseClusterStandbyConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
   final String? uri;
+
   /// The name of the default database.
   final String? database;
+
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
@@ -329,35 +394,43 @@ class DatabaseClusterStandbyConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseClusterStandbyConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseClusterStandbyConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseClusterStandbyConnection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseClusterStandbyConnection(
-    uri: json['uri'] as String?,
-    database: json['database'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseClusterStandbyConnection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterStandbyConnection(
+            uri: json['uri'] as String?,
+            database: json['database'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (database case final value?) 'database': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (database case final value?) 'database': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }

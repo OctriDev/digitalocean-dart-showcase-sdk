@@ -8,54 +8,67 @@ part of 'shared_vpc.dart';
 class VpcMember implements SdkJsonModel {
   /// The name of the resource.
   final String? name;
+
   /// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
   final String? urn;
+
   /// A time value given in ISO8601 combined date and time format that represents when the resource was created.
   final String? createdAt;
 
   const VpcMember({this.name, this.urn, this.createdAt});
 
-  VpcMember Function({String? name, String? urn, String? createdAt}) get copyWith => _copyWith;
+  VpcMember Function({String? name, String? urn, String? createdAt})
+      get copyWith => _copyWith;
 
   VpcMember _copyWith({
     Object? name = sdkOmittedValue,
     Object? urn = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => VpcMember(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      VpcMember(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory VpcMember.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcMember(
-    name: json['name'] as String?,
-    urn: json['urn'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory VpcMember.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcMember(
+        name: json['name'] as String?,
+        urn: json['urn'] as String?,
+        createdAt: json['created_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (urn case final value?) 'urn': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (name case final value?) 'name': value,
+        if (urn case final value?) 'urn': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 /// Typed representation of the `VpcPeering` API schema.
 class VpcPeering implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the VPC peering.
   final String? id;
+
   /// A time value given in ISO8601 combined date and time format.
   final String? createdAt;
+
   /// The current status of the VPC peering.
   final VpcPeeringBaseStatus? status;
+
   /// An array of the two peered VPCs IDs.
   final List<String>? vpcIds;
+
   /// The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and
   /// dashes.
   final String? name;
 
-  const VpcPeering({this.id, this.createdAt, this.status, this.vpcIds, this.name});
+  const VpcPeering(
+      {this.id, this.createdAt, this.status, this.vpcIds, this.name});
 
   VpcPeering Function({
     String? id,
@@ -71,67 +84,92 @@ class VpcPeering implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? vpcIds = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => VpcPeering(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as VpcPeeringBaseStatus?,
-    vpcIds: identical(vpcIds, sdkOmittedValue) ? this.vpcIds : vpcIds as List<String>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      VpcPeering(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as VpcPeeringBaseStatus?,
+        vpcIds: identical(vpcIds, sdkOmittedValue)
+            ? this.vpcIds
+            : vpcIds as List<String>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory VpcPeering.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcPeering(
-    id: json['id'] as String?,
-    createdAt: json['created_at'] as String?,
-    status: json['status'] != null ? VpcPeeringBaseStatus.fromJson(json['status'] as String) : null,
-    vpcIds: (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
-    name: json['name'] as String?,
-  ), json);
+  factory VpcPeering.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcPeering(
+        id: json['id'] as String?,
+        createdAt: json['created_at'] as String?,
+        status: json['status'] != null
+            ? VpcPeeringBaseStatus.fromJson(json['status'] as String)
+            : null,
+        vpcIds: (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
+        name: json['name'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (vpcIds case final value?) 'vpc_ids': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (vpcIds case final value?) 'vpc_ids': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Typed representation of the `VpcPeeringBase` API schema.
 class VpcPeeringBase implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the VPC peering.
   final String? id;
+
   /// A time value given in ISO8601 combined date and time format.
   final String? createdAt;
+
   /// The current status of the VPC peering.
   final VpcPeeringBaseStatus? status;
 
   const VpcPeeringBase({this.id, this.createdAt, this.status});
 
-  VpcPeeringBase Function({String? id, String? createdAt, VpcPeeringBaseStatus? status}) get copyWith => _copyWith;
+  VpcPeeringBase Function(
+      {String? id,
+      String? createdAt,
+      VpcPeeringBaseStatus? status}) get copyWith => _copyWith;
 
   VpcPeeringBase _copyWith({
     Object? id = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => VpcPeeringBase(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as VpcPeeringBaseStatus?,
-  );
+  }) =>
+      VpcPeeringBase(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as VpcPeeringBaseStatus?,
+      );
 
-  factory VpcPeeringBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcPeeringBase(
-    id: json['id'] as String?,
-    createdAt: json['created_at'] as String?,
-    status: json['status'] != null ? VpcPeeringBaseStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory VpcPeeringBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcPeeringBase(
+        id: json['id'] as String?,
+        createdAt: json['created_at'] as String?,
+        status: json['status'] != null
+            ? VpcPeeringBaseStatus.fromJson(json['status'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 /// Typed representation of the `VpcPeeringCreate` API schema.
@@ -143,18 +181,25 @@ class VpcPeeringCreate implements SdkJsonModel {
 
   VpcPeeringCreate Function({List<String>? vpcIds}) get copyWith => _copyWith;
 
-  VpcPeeringCreate _copyWith({Object? vpcIds = sdkOmittedValue}) => VpcPeeringCreate(
-    vpcIds: identical(vpcIds, sdkOmittedValue) ? this.vpcIds : vpcIds as List<String>?,
-  );
+  VpcPeeringCreate _copyWith({Object? vpcIds = sdkOmittedValue}) =>
+      VpcPeeringCreate(
+        vpcIds: identical(vpcIds, sdkOmittedValue)
+            ? this.vpcIds
+            : vpcIds as List<String>?,
+      );
 
-  factory VpcPeeringCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcPeeringCreate(
-    vpcIds: (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory VpcPeeringCreate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcPeeringCreate(
+            vpcIds:
+                (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcIds case final value?) 'vpc_ids': value,
-  };
+        if (vpcIds case final value?) 'vpc_ids': value,
+      };
 }
 
 /// Typed representation of the `VpcPeeringUpdatable` API schema.
@@ -167,16 +212,20 @@ class VpcPeeringUpdatable implements SdkJsonModel {
 
   VpcPeeringUpdatable Function({String? name}) get copyWith => _copyWith;
 
-  VpcPeeringUpdatable _copyWith({Object? name = sdkOmittedValue}) => VpcPeeringUpdatable(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  VpcPeeringUpdatable _copyWith({Object? name = sdkOmittedValue}) =>
+      VpcPeeringUpdatable(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory VpcPeeringUpdatable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcPeeringUpdatable(
-    name: json['name'] as String?,
-  ), json);
+  factory VpcPeeringUpdatable.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcPeeringUpdatable(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }

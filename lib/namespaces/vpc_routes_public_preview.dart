@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class VpcRoutesPublicPreviewNamespace {
   final ClientConfig _config;
   VpcRoutesPublicPreviewNamespace(ClientConfig config) : _config = config;
+
   /// To list the read-only VPC-scoped routes for a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/routes`. VPC-scoped
   /// routes cannot be created, updated, or deleted through the public API.
   Future<AllVpcRoutes> vpcRoutesList(
@@ -95,5 +96,4 @@ class VpcRoutesPublicPreviewNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/databases.dart' as databases_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/databases.dart'
+    as databases_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -49,7 +51,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesAddConnectionPool answers 401 with its declared error body', () async {
+    test('databasesAddConnectionPool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_add_connectionPool', '401');
       await example.expectError(
         401,
@@ -126,7 +129,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesCreateCluster answers 401 with its declared error body', () async {
+    test('databasesCreateCluster answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_create_cluster', '401');
       await example.expectError(
         401,
@@ -163,13 +167,15 @@ void main() {
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         subjectName: 'customer-schema',
-        schemaType: DatabasesCreateKafkaSchemaRequestBodySchemaType.fromJson('AVRO'),
+        schemaType:
+            DatabasesCreateKafkaSchemaRequestBodySchemaType.fromJson('AVRO'),
         schema: example.argument('schema') as String,
       );
       example.expectAnswer(actual);
     });
 
-    test('databasesCreateKafkaSchema answers 401 with its declared error body', () async {
+    test('databasesCreateKafkaSchema answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_create_kafka_schema', '401');
       await example.expectError(
         401,
@@ -177,7 +183,8 @@ void main() {
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
           subjectName: 'customer-schema',
-          schemaType: DatabasesCreateKafkaSchemaRequestBodySchemaType.fromJson('AVRO'),
+          schemaType:
+              DatabasesCreateKafkaSchemaRequestBodySchemaType.fromJson('AVRO'),
           schema: example.argument('schema') as String,
         ),
       );
@@ -191,12 +198,14 @@ void main() {
         name: 'customer-events',
         replicationFactor: null,
         partitionCount: null,
-        config_: KafkaTopicConfig.fromJson({'retention_bytes': -1, 'retention_ms': 100000}),
+        config_: KafkaTopicConfig.fromJson(
+            {'retention_bytes': -1, 'retention_ms': 100000}),
       );
       example.expectAnswer(actual);
     });
 
-    test('databasesCreateKafkaTopic answers 401 with its declared error body', () async {
+    test('databasesCreateKafkaTopic answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_create_kafka_topic', '401');
       await example.expectError(
         401,
@@ -206,7 +215,8 @@ void main() {
           name: 'customer-events',
           replicationFactor: null,
           partitionCount: null,
-          config_: KafkaTopicConfig.fromJson({'retention_bytes': -1, 'retention_ms': 100000}),
+          config_: KafkaTopicConfig.fromJson(
+              {'retention_bytes': -1, 'retention_ms': 100000}),
         ),
       );
     });
@@ -217,13 +227,16 @@ void main() {
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         sinkName: 'logs-sink',
-        sinkType: DatabasesCreateLogsinkRequestBodySinkType.fromJson('opensearch'),
-        config_: LogsinkCreateConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+        sinkType:
+            DatabasesCreateLogsinkRequestBodySinkType.fromJson('opensearch'),
+        config_: LogsinkCreateConfig.fromJson(
+            (example.argument('config') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('databasesCreateLogsink answers 401 with its declared error body', () async {
+    test('databasesCreateLogsink answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_create_logsink', '401');
       await example.expectError(
         401,
@@ -231,8 +244,10 @@ void main() {
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
           sinkName: 'logs-sink',
-          sinkType: DatabasesCreateLogsinkRequestBodySinkType.fromJson('opensearch'),
-          config_: LogsinkCreateConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+          sinkType:
+              DatabasesCreateLogsinkRequestBodySinkType.fromJson('opensearch'),
+          config_: LogsinkCreateConfig.fromJson(
+              (example.argument('config') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -255,7 +270,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesCreateReplica answers 401 with its declared error body', () async {
+    test('databasesCreateReplica answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_create_replica', '401');
       await example.expectError(
         401,
@@ -303,7 +319,9 @@ void main() {
       );
     });
 
-    test('databasesDeleteConnectionPool answers 401 with its declared error body', () async {
+    test(
+        'databasesDeleteConnectionPool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_delete_connectionPool', '401');
       await example.expectError(
         401,
@@ -323,7 +341,8 @@ void main() {
       );
     });
 
-    test('databasesDeleteKafkaSchema answers 401 with its declared error body', () async {
+    test('databasesDeleteKafkaSchema answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_delete_kafka_schema', '401');
       await example.expectError(
         401,
@@ -343,7 +362,8 @@ void main() {
       );
     });
 
-    test('databasesDeleteKafkaTopic answers 401 with its declared error body', () async {
+    test('databasesDeleteKafkaTopic answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_delete_kafka_topic', '401');
       await example.expectError(
         401,
@@ -363,7 +383,8 @@ void main() {
       );
     });
 
-    test('databasesDeleteLogsink answers 401 with its declared error body', () async {
+    test('databasesDeleteLogsink answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_delete_logsink', '401');
       await example.expectError(
         401,
@@ -383,7 +404,9 @@ void main() {
       );
     });
 
-    test('databasesDeleteOnlineMigration answers 401 with its declared error body', () async {
+    test(
+        'databasesDeleteOnlineMigration answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_delete_onlineMigration', '401');
       await example.expectError(
         401,
@@ -403,7 +426,9 @@ void main() {
       );
     });
 
-    test('databasesDeleteOpensearchIndex answers 401 with its declared error body', () async {
+    test(
+        'databasesDeleteOpensearchIndex answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_delete_opensearch_index', '401');
       await example.expectError(
         401,
@@ -423,7 +448,8 @@ void main() {
       );
     });
 
-    test('databasesDeleteUser answers 401 with its declared error body', () async {
+    test('databasesDeleteUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_delete_user', '401');
       await example.expectError(
         401,
@@ -442,7 +468,8 @@ void main() {
       );
     });
 
-    test('databasesDestroyCluster answers 401 with its declared error body', () async {
+    test('databasesDestroyCluster answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_destroy_cluster', '401');
       await example.expectError(
         401,
@@ -461,7 +488,8 @@ void main() {
       );
     });
 
-    test('databasesDestroyReplica answers 401 with its declared error body', () async {
+    test('databasesDestroyReplica answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_destroy_replica', '401');
       await example.expectError(
         401,
@@ -504,7 +532,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetAutoscale answers 401 with its declared error body', () async {
+    test('databasesGetAutoscale answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_autoscale', '401');
       await example.expectError(
         401,
@@ -528,7 +557,8 @@ void main() {
       final example = MethodExample('databases_get_ca', '401');
       await example.expectError(
         401,
-        () => databases_methods.databasesGetCa(config, databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30'),
+        () => databases_methods.databasesGetCa(config,
+            databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30'),
       );
     });
 
@@ -541,7 +571,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetCluster answers 401 with its declared error body', () async {
+    test('databasesGetCluster answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_cluster', '401');
       await example.expectError(
         401,
@@ -553,14 +584,22 @@ void main() {
     });
 
     test('databasesGetClusterMetricsCredentials', () async {
-      final example = MethodExample('databases_get_cluster_metrics_credentials');
-      final actual = await databases_methods.databasesGetClusterMetricsCredentials(config);
+      final example =
+          MethodExample('databases_get_cluster_metrics_credentials');
+      final actual =
+          await databases_methods.databasesGetClusterMetricsCredentials(config);
       example.expectAnswer(actual);
     });
 
-    test('databasesGetClusterMetricsCredentials answers 401 with its declared error body', () async {
-      final example = MethodExample('databases_get_cluster_metrics_credentials', '401');
-      await example.expectError(401, () => databases_methods.databasesGetClusterMetricsCredentials(config));
+    test(
+        'databasesGetClusterMetricsCredentials answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('databases_get_cluster_metrics_credentials', '401');
+      await example.expectError(
+          401,
+          () =>
+              databases_methods.databasesGetClusterMetricsCredentials(config));
     });
 
     test('databasesGetConfig', () async {
@@ -572,11 +611,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetConfig answers 401 with its declared error body', () async {
+    test('databasesGetConfig answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_config', '401');
       await example.expectError(
         401,
-        () => databases_methods.databasesGetConfig(config, databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30'),
+        () => databases_methods.databasesGetConfig(config,
+            databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30'),
       );
     });
 
@@ -590,7 +631,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetConnectionPool answers 401 with its declared error body', () async {
+    test('databasesGetConnectionPool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_connectionPool', '401');
       await example.expectError(
         401,
@@ -611,7 +653,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetDoSettings answers 401 with its declared error body', () async {
+    test('databasesGetDoSettings answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_do_settings', '401');
       await example.expectError(
         401,
@@ -631,7 +674,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetEvictionPolicy answers 401 with its declared error body', () async {
+    test('databasesGetEvictionPolicy answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_evictionPolicy', '401');
       await example.expectError(
         401,
@@ -652,7 +696,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetKafkaSchema answers 401 with its declared error body', () async {
+    test('databasesGetKafkaSchema answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_kafka_schema', '401');
       await example.expectError(
         401,
@@ -673,7 +718,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetKafkaSchemaConfig answers 401 with its declared error body', () async {
+    test(
+        'databasesGetKafkaSchemaConfig answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_kafka_schema_config', '401');
       await example.expectError(
         401,
@@ -685,8 +732,10 @@ void main() {
     });
 
     test('databasesGetKafkaSchemaSubjectConfig', () async {
-      final example = MethodExample('databases_get_kafka_schema_subject_config');
-      final actual = await databases_methods.databasesGetKafkaSchemaSubjectConfig(
+      final example =
+          MethodExample('databases_get_kafka_schema_subject_config');
+      final actual =
+          await databases_methods.databasesGetKafkaSchemaSubjectConfig(
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         subjectName: 'customer-schema',
@@ -694,8 +743,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetKafkaSchemaSubjectConfig answers 401 with its declared error body', () async {
-      final example = MethodExample('databases_get_kafka_schema_subject_config', '401');
+    test(
+        'databasesGetKafkaSchemaSubjectConfig answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('databases_get_kafka_schema_subject_config', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesGetKafkaSchemaSubjectConfig(
@@ -717,8 +769,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetKafkaSchemaVersion answers 401 with its declared error body', () async {
-      final example = MethodExample('databases_get_kafka_schema_version', '401');
+    test(
+        'databasesGetKafkaSchemaVersion answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('databases_get_kafka_schema_version', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesGetKafkaSchemaVersion(
@@ -740,7 +795,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetKafkaTopic answers 401 with its declared error body', () async {
+    test('databasesGetKafkaTopic answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_kafka_topic', '401');
       await example.expectError(
         401,
@@ -762,7 +818,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetLogsink answers 401 with its declared error body', () async {
+    test('databasesGetLogsink answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_logsink', '401');
       await example.expectError(
         401,
@@ -783,7 +840,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetMigrationStatus answers 401 with its declared error body', () async {
+    test('databasesGetMigrationStatus answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_migrationStatus', '401');
       await example.expectError(
         401,
@@ -804,7 +862,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetReplica answers 401 with its declared error body', () async {
+    test('databasesGetReplica answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_replica', '401');
       await example.expectError(
         401,
@@ -825,7 +884,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesGetSqlMode answers 401 with its declared error body', () async {
+    test('databasesGetSqlMode answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_get_sql_mode', '401');
       await example.expectError(
         401,
@@ -865,7 +925,8 @@ void main() {
       );
     });
 
-    test('databasesInstallUpdate answers 401 with its declared error body', () async {
+    test('databasesInstallUpdate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_install_update', '401');
       await example.expectError(
         401,
@@ -889,7 +950,8 @@ void main() {
       final example = MethodExample('databases_list', '401');
       await example.expectError(
         401,
-        () => databases_methods.databasesList(config, databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30'),
+        () => databases_methods.databasesList(config,
+            databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30'),
       );
     });
 
@@ -902,7 +964,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListBackups answers 401 with its declared error body', () async {
+    test('databasesListBackups answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_backups', '401');
       await example.expectError(
         401,
@@ -915,13 +978,18 @@ void main() {
 
     test('databasesListClusters', () async {
       final example = MethodExample('databases_list_clusters');
-      final actual = await databases_methods.databasesListClusters(config, tagName: 'production');
+      final actual = await databases_methods.databasesListClusters(config,
+          tagName: 'production');
       example.expectAnswer(actual);
     });
 
-    test('databasesListClusters answers 401 with its declared error body', () async {
+    test('databasesListClusters answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_clusters', '401');
-      await example.expectError(401, () => databases_methods.databasesListClusters(config, tagName: 'production'));
+      await example.expectError(
+          401,
+          () => databases_methods.databasesListClusters(config,
+              tagName: 'production'));
     });
 
     test('databasesListConnectionPools', () async {
@@ -933,7 +1001,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListConnectionPools answers 401 with its declared error body', () async {
+    test(
+        'databasesListConnectionPools answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_connectionPools', '401');
       await example.expectError(
         401,
@@ -953,7 +1023,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListEventsLogs answers 401 with its declared error body', () async {
+    test('databasesListEventsLogs answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_events_logs', '401');
       await example.expectError(
         401,
@@ -973,7 +1044,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListFirewallRules answers 401 with its declared error body', () async {
+    test('databasesListFirewallRules answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_firewall_rules', '401');
       await example.expectError(
         401,
@@ -993,7 +1065,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListKafkaSchemas answers 401 with its declared error body', () async {
+    test('databasesListKafkaSchemas answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_kafka_schemas', '401');
       await example.expectError(
         401,
@@ -1013,7 +1086,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListKafkaTopics answers 401 with its declared error body', () async {
+    test('databasesListKafkaTopics answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_kafka_topics', '401');
       await example.expectError(
         401,
@@ -1033,7 +1107,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListLogsink answers 401 with its declared error body', () async {
+    test('databasesListLogsink answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_logsink', '401');
       await example.expectError(
         401,
@@ -1053,7 +1128,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListOpeasearchIndexes answers 401 with its declared error body', () async {
+    test(
+        'databasesListOpeasearchIndexes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_opeasearch_indexes', '401');
       await example.expectError(
         401,
@@ -1070,9 +1147,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListOptions answers 401 with its declared error body', () async {
+    test('databasesListOptions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_options', '401');
-      await example.expectError(401, () => databases_methods.databasesListOptions(config));
+      await example.expectError(
+          401, () => databases_methods.databasesListOptions(config));
     });
 
     test('databasesListReplicas', () async {
@@ -1084,7 +1163,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListReplicas answers 401 with its declared error body', () async {
+    test('databasesListReplicas answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_replicas', '401');
       await example.expectError(
         401,
@@ -1104,11 +1184,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesListUsers answers 401 with its declared error body', () async {
+    test('databasesListUsers answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_list_users', '401');
       await example.expectError(
         401,
-        () => databases_methods.databasesListUsers(config, databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30'),
+        () => databases_methods.databasesListUsers(config,
+            databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30'),
       );
     });
 
@@ -1117,18 +1199,21 @@ void main() {
       await databases_methods.databasesPatchConfig(
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-        config_: DatabaseConfigConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+        config_: DatabaseConfigConfig.fromJson(
+            (example.argument('config') as Map).cast<String, dynamic>()),
       );
     });
 
-    test('databasesPatchConfig answers 401 with its declared error body', () async {
+    test('databasesPatchConfig answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_patch_config', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesPatchConfig(
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          config_: DatabaseConfigConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+          config_: DatabaseConfigConfig.fromJson(
+              (example.argument('config') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -1141,7 +1226,8 @@ void main() {
       );
     });
 
-    test('databasesPromoteReplica answers 401 with its declared error body', () async {
+    test('databasesPromoteReplica answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_promote_replica', '401');
       await example.expectError(
         401,
@@ -1159,12 +1245,14 @@ void main() {
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         username: 'app-01',
-        mysqlSettings: MysqlSettings.fromJson({'auth_plugin': 'caching_sha2_password'}),
+        mysqlSettings:
+            MysqlSettings.fromJson({'auth_plugin': 'caching_sha2_password'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('databasesResetAuth answers 401 with its declared error body', () async {
+    test('databasesResetAuth answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_reset_auth', '401');
       await example.expectError(
         401,
@@ -1172,7 +1260,8 @@ void main() {
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
           username: 'app-01',
-          mysqlSettings: MysqlSettings.fromJson({'auth_plugin': 'caching_sha2_password'}),
+          mysqlSettings:
+              MysqlSettings.fromJson({'auth_plugin': 'caching_sha2_password'}),
         ),
       );
     });
@@ -1189,7 +1278,8 @@ void main() {
       );
     });
 
-    test('databasesUpdateAutoscale answers 401 with its declared error body', () async {
+    test('databasesUpdateAutoscale answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_autoscale', '401');
       await example.expectError(
         401,
@@ -1215,8 +1305,11 @@ void main() {
       );
     });
 
-    test('databasesUpdateClusterMetricsCredentials answers 401 with its declared error body', () async {
-      final example = MethodExample('databases_update_cluster_metrics_credentials', '401');
+    test(
+        'databasesUpdateClusterMetricsCredentials answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('databases_update_cluster_metrics_credentials', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesUpdateClusterMetricsCredentials(
@@ -1239,7 +1332,8 @@ void main() {
       );
     });
 
-    test('databasesUpdateClusterSize answers 401 with its declared error body', () async {
+    test('databasesUpdateClusterSize answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_clusterSize', '401');
       await example.expectError(
         401,
@@ -1265,7 +1359,9 @@ void main() {
       );
     });
 
-    test('databasesUpdateConnectionPool answers 401 with its declared error body', () async {
+    test(
+        'databasesUpdateConnectionPool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_connectionPool', '401');
       await example.expectError(
         401,
@@ -1285,18 +1381,23 @@ void main() {
       await databases_methods.databasesUpdateDoSettings(
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-        doSettings: DoSettings.fromJson({'service_cnames': ['db.example.com', 'db-replica.example.com']}),
+        doSettings: DoSettings.fromJson({
+          'service_cnames': ['db.example.com', 'db-replica.example.com']
+        }),
       );
     });
 
-    test('databasesUpdateDoSettings answers 400 with its declared error body', () async {
+    test('databasesUpdateDoSettings answers 400 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_do_settings', '400');
       await example.expectError(
         400,
         () => databases_methods.databasesUpdateDoSettings(
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          doSettings: DoSettings.fromJson({'service_cnames': ['db.example.com', 'db-replica.example.com']}),
+          doSettings: DoSettings.fromJson({
+            'service_cnames': ['db.example.com', 'db-replica.example.com']
+          }),
         ),
       );
     });
@@ -1309,7 +1410,9 @@ void main() {
       );
     });
 
-    test('databasesUpdateEvictionPolicy answers 401 with its declared error body', () async {
+    test(
+        'databasesUpdateEvictionPolicy answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_evictionPolicy', '401');
       await example.expectError(
         401,
@@ -1326,22 +1429,26 @@ void main() {
       await databases_methods.databasesUpdateFirewallRules(
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-        rules: (example.argument('rules') as List).map(
-          (element) => FirewallRuleRequest.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        rules: (example.argument('rules') as List)
+            .map((element) => FirewallRuleRequest.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
-    test('databasesUpdateFirewallRules answers 401 with its declared error body', () async {
+    test(
+        'databasesUpdateFirewallRules answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_firewall_rules', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesUpdateFirewallRules(
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          rules: (example.argument('rules') as List).map(
-            (element) => FirewallRuleRequest.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          rules: (example.argument('rules') as List)
+              .map((element) => FirewallRuleRequest.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -1351,43 +1458,59 @@ void main() {
       final actual = await databases_methods.databasesUpdateKafkaSchemaConfig(
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-        compatibilityLevel: DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel.fromJson('BACKWARD'),
+        compatibilityLevel:
+            DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel
+                .fromJson('BACKWARD'),
       );
       example.expectAnswer(actual);
     });
 
-    test('databasesUpdateKafkaSchemaConfig answers 401 with its declared error body', () async {
-      final example = MethodExample('databases_update_kafka_schema_config', '401');
+    test(
+        'databasesUpdateKafkaSchemaConfig answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('databases_update_kafka_schema_config', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesUpdateKafkaSchemaConfig(
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          compatibilityLevel: DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel.fromJson('BACKWARD'),
+          compatibilityLevel:
+              DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel
+                  .fromJson('BACKWARD'),
         ),
       );
     });
 
     test('databasesUpdateKafkaSchemaSubjectConfig', () async {
-      final example = MethodExample('databases_update_kafka_schema_subject_config');
-      final actual = await databases_methods.databasesUpdateKafkaSchemaSubjectConfig(
+      final example =
+          MethodExample('databases_update_kafka_schema_subject_config');
+      final actual =
+          await databases_methods.databasesUpdateKafkaSchemaSubjectConfig(
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
         subjectName: 'customer-schema',
-        compatibilityLevel: DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel.fromJson('BACKWARD'),
+        compatibilityLevel:
+            DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel
+                .fromJson('BACKWARD'),
       );
       example.expectAnswer(actual);
     });
 
-    test('databasesUpdateKafkaSchemaSubjectConfig answers 401 with its declared error body', () async {
-      final example = MethodExample('databases_update_kafka_schema_subject_config', '401');
+    test(
+        'databasesUpdateKafkaSchemaSubjectConfig answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('databases_update_kafka_schema_subject_config', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesUpdateKafkaSchemaSubjectConfig(
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
           subjectName: 'customer-schema',
-          compatibilityLevel: DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel.fromJson('BACKWARD'),
+          compatibilityLevel:
+              DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel
+                  .fromJson('BACKWARD'),
         ),
       );
     });
@@ -1400,12 +1523,14 @@ void main() {
         topicName: 'customer-events',
         replicationFactor: null,
         partitionCount: null,
-        config_: KafkaTopicConfig.fromJson({'retention_bytes': -1, 'retention_ms': 100000}),
+        config_: KafkaTopicConfig.fromJson(
+            {'retention_bytes': -1, 'retention_ms': 100000}),
       );
       example.expectAnswer(actual);
     });
 
-    test('databasesUpdateKafkaTopic answers 401 with its declared error body', () async {
+    test('databasesUpdateKafkaTopic answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_kafka_topic', '401');
       await example.expectError(
         401,
@@ -1415,7 +1540,8 @@ void main() {
           topicName: 'customer-events',
           replicationFactor: null,
           partitionCount: null,
-          config_: KafkaTopicConfig.fromJson({'retention_bytes': -1, 'retention_ms': 100000}),
+          config_: KafkaTopicConfig.fromJson(
+              {'retention_bytes': -1, 'retention_ms': 100000}),
         ),
       );
     });
@@ -1434,7 +1560,8 @@ void main() {
       );
     });
 
-    test('databasesUpdateLogsink answers 401 with its declared error body', () async {
+    test('databasesUpdateLogsink answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_logsink', '401');
       await example.expectError(
         401,
@@ -1461,8 +1588,11 @@ void main() {
       );
     });
 
-    test('databasesUpdateMaintenanceWindow answers 401 with its declared error body', () async {
-      final example = MethodExample('databases_update_maintenanceWindow', '401');
+    test(
+        'databasesUpdateMaintenanceWindow answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('databases_update_maintenanceWindow', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesUpdateMaintenanceWindow(
@@ -1482,7 +1612,8 @@ void main() {
       );
     });
 
-    test('databasesUpdateMajorVersion answers 401 with its declared error body', () async {
+    test('databasesUpdateMajorVersion answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_major_version', '401');
       await example.expectError(
         401,
@@ -1499,21 +1630,25 @@ void main() {
       final actual = await databases_methods.databasesUpdateOnlineMigration(
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-        source: SourceDatabaseSource.fromJson((example.argument('source') as Map).cast<String, dynamic>()),
+        source: SourceDatabaseSource.fromJson(
+            (example.argument('source') as Map).cast<String, dynamic>()),
         disableSsl: false,
         ignoreDbs: ['db0', 'db1'],
       );
       example.expectAnswer(actual);
     });
 
-    test('databasesUpdateOnlineMigration answers 401 with its declared error body', () async {
+    test(
+        'databasesUpdateOnlineMigration answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_onlineMigration', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesUpdateOnlineMigration(
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          source: SourceDatabaseSource.fromJson((example.argument('source') as Map).cast<String, dynamic>()),
+          source: SourceDatabaseSource.fromJson(
+              (example.argument('source') as Map).cast<String, dynamic>()),
           disableSsl: false,
           ignoreDbs: ['db0', 'db1'],
         ),
@@ -1528,7 +1663,8 @@ void main() {
       );
     });
 
-    test('databasesUpdateRegion answers 401 with its declared error body', () async {
+    test('databasesUpdateRegion answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_region', '401');
       await example.expectError(
         401,
@@ -1544,18 +1680,21 @@ void main() {
       await databases_methods.databasesUpdateSqlMode(
         config,
         databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-        sqlMode: 'ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE',
+        sqlMode:
+            'ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE',
       );
     });
 
-    test('databasesUpdateSqlMode answers 401 with its declared error body', () async {
+    test('databasesUpdateSqlMode answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_sql_mode', '401');
       await example.expectError(
         401,
         () => databases_methods.databasesUpdateSqlMode(
           config,
           databaseClusterUuid: '9cc10173-e9ea-4176-9dbc-a4cee4c4ff30',
-          sqlMode: 'ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE',
+          sqlMode:
+              'ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE',
         ),
       );
     });
@@ -1571,7 +1710,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('databasesUpdateUser answers 401 with its declared error body', () async {
+    test('databasesUpdateUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('databases_update_user', '401');
       await example.expectError(
         401,

@@ -10,18 +10,24 @@ sealed class AutoscalePoolCreateConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AutoscalePoolStaticConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AutoscalePoolCreateConfigStatic(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AutoscalePoolCreateConfigStatic(value);
+        }
       } catch (_) {}
       try {
         final value = AutoscalePoolDynamicConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AutoscalePoolCreateConfigDynamic(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AutoscalePoolCreateConfigDynamic(value);
+        }
       } catch (_) {}
     }
     try {
-      return AutoscalePoolCreateConfigStatic(AutoscalePoolStaticConfig.fromJson(json as Map<String, dynamic>));
+      return AutoscalePoolCreateConfigStatic(
+          AutoscalePoolStaticConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return AutoscalePoolCreateConfigDynamic(AutoscalePoolDynamicConfig.fromJson(json as Map<String, dynamic>));
+      return AutoscalePoolCreateConfigDynamic(
+          AutoscalePoolDynamicConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for AutoscalePoolCreateConfig");
   }
@@ -30,11 +36,13 @@ sealed class AutoscalePoolCreateConfig extends SdkUnion {
 final class AutoscalePoolCreateConfigStatic extends AutoscalePoolCreateConfig {
   final AutoscalePoolStaticConfig value;
   const AutoscalePoolCreateConfigStatic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AutoscalePoolCreateConfigDynamic extends AutoscalePoolCreateConfig {
   final AutoscalePoolDynamicConfig value;
   const AutoscalePoolCreateConfigDynamic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -10,90 +10,117 @@ sealed class DropletActionsPostBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = DropletAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyAction(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyAction(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionEnableBackupsRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionEnableBackupsRequest(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyActionEnableBackupsRequest(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionChangeBackupPolicy.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionChangeBackupPolicy(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyActionChangeBackupPolicy(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionRestore.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionRestore(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyActionRestore(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionResize.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionResize(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyActionResize(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionRebuild.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionRebuild(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyActionRebuild(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionRename.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionRename(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyActionRename(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionChangeKernel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionChangeKernel(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyActionChangeKernel(value);
+        }
       } catch (_) {}
       try {
         final value = DropletActionSnapshot.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionSnapshot(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletActionsPostBodyActionSnapshot(value);
+        }
       } catch (_) {}
     }
-    try { return DropletActionsPostBodyAction(DropletAction.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return DropletActionsPostBodyAction(
+          DropletAction.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     try {
       return DropletActionsPostBodyActionEnableBackupsRequest(
-        DropletActionEnableBackupsRequest.fromJson(json as Map<String, dynamic>)
-      );
+          DropletActionEnableBackupsRequest.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return DropletActionsPostBodyActionChangeBackupPolicy(
-        DropletActionChangeBackupPolicy.fromJson(json as Map<String, dynamic>)
-      );
+          DropletActionChangeBackupPolicy.fromJson(
+              json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DropletActionsPostBodyActionRestore(DropletActionRestore.fromJson(json as Map<String, dynamic>));
+      return DropletActionsPostBodyActionRestore(
+          DropletActionRestore.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DropletActionsPostBodyActionResize(DropletActionResize.fromJson(json as Map<String, dynamic>));
+      return DropletActionsPostBodyActionResize(
+          DropletActionResize.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DropletActionsPostBodyActionRebuild(DropletActionRebuild.fromJson(json as Map<String, dynamic>));
+      return DropletActionsPostBodyActionRebuild(
+          DropletActionRebuild.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DropletActionsPostBodyActionRename(DropletActionRename.fromJson(json as Map<String, dynamic>));
+      return DropletActionsPostBodyActionRename(
+          DropletActionRename.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DropletActionsPostBodyActionChangeKernel(DropletActionChangeKernel.fromJson(json as Map<String, dynamic>));
+      return DropletActionsPostBodyActionChangeKernel(
+          DropletActionChangeKernel.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DropletActionsPostBodyActionSnapshot(DropletActionSnapshot.fromJson(json as Map<String, dynamic>));
+      return DropletActionsPostBodyActionSnapshot(
+          DropletActionSnapshot.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "enable_backups",
-        "disable_backups",
-        "change_backup_policy",
-        "reboot",
-        "power_cycle",
-        "shutdown",
-        "power_off",
-        "power_on",
-        "password_reset",
-        "restore",
-        "resize",
-        "rebuild",
-        "rename",
-        "change_kernel",
-        "enable_ipv6",
-        "snapshot",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "enable_backups",
+          "disable_backups",
+          "change_backup_policy",
+          "reboot",
+          "power_cycle",
+          "shutdown",
+          "power_off",
+          "power_on",
+          "password_reset",
+          "restore",
+          "resize",
+          "rebuild",
+          "rename",
+          "change_kernel",
+          "enable_ipv6",
+          "snapshot",
+        }.contains(json["type"])) {
       return UnknownDropletActionsPostBody(json);
     }
     throw FormatException("No variant matched for DropletActionsPostBody");
@@ -103,61 +130,76 @@ sealed class DropletActionsPostBody extends SdkUnion {
 final class DropletActionsPostBodyAction extends DropletActionsPostBody {
   final DropletAction value;
   const DropletActionsPostBodyAction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostBodyActionEnableBackupsRequest extends DropletActionsPostBody {
+final class DropletActionsPostBodyActionEnableBackupsRequest
+    extends DropletActionsPostBody {
   final DropletActionEnableBackupsRequest value;
   const DropletActionsPostBodyActionEnableBackupsRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostBodyActionChangeBackupPolicy extends DropletActionsPostBody {
+final class DropletActionsPostBodyActionChangeBackupPolicy
+    extends DropletActionsPostBody {
   final DropletActionChangeBackupPolicy value;
   const DropletActionsPostBodyActionChangeBackupPolicy(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletActionsPostBodyActionRestore extends DropletActionsPostBody {
   final DropletActionRestore value;
   const DropletActionsPostBodyActionRestore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletActionsPostBodyActionResize extends DropletActionsPostBody {
   final DropletActionResize value;
   const DropletActionsPostBodyActionResize(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletActionsPostBodyActionRebuild extends DropletActionsPostBody {
   final DropletActionRebuild value;
   const DropletActionsPostBodyActionRebuild(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletActionsPostBodyActionRename extends DropletActionsPostBody {
   final DropletActionRename value;
   const DropletActionsPostBodyActionRename(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostBodyActionChangeKernel extends DropletActionsPostBody {
+final class DropletActionsPostBodyActionChangeKernel
+    extends DropletActionsPostBody {
   final DropletActionChangeKernel value;
   const DropletActionsPostBodyActionChangeKernel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostBodyActionSnapshot extends DropletActionsPostBody {
+final class DropletActionsPostBodyActionSnapshot
+    extends DropletActionsPostBody {
   final DropletActionSnapshot value;
   const DropletActionsPostBodyActionSnapshot(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [DropletActionsPostBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownDropletActionsPostBody extends DropletActionsPostBody {
   final Map<String, dynamic> raw;
   const UnknownDropletActionsPostBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

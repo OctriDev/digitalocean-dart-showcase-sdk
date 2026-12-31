@@ -10,27 +10,36 @@ class TierCoverageTierCoverageValue implements SdkJsonModel {
 
   const TierCoverageTierCoverageValue({this.resources, this.tags});
 
-  TierCoverageTierCoverageValue Function({List<String>? resources, List<String>? tags}) get copyWith => _copyWith;
+  TierCoverageTierCoverageValue Function(
+      {List<String>? resources, List<String>? tags}) get copyWith => _copyWith;
 
   TierCoverageTierCoverageValue _copyWith({
     Object? resources = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => TierCoverageTierCoverageValue(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<String>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  }) =>
+      TierCoverageTierCoverageValue(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<String>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
   factory TierCoverageTierCoverageValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TierCoverageTierCoverageValue(
-    resources: (json['resources'] as List?)?.map((e) => e as String).toList(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          TierCoverageTierCoverageValue(
+            resources:
+                (json['resources'] as List?)?.map((e) => e as String).toList(),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resources case final value?) 'resources': value,
-    if (tags case final value?) 'tags': value,
-  };
+        if (resources case final value?) 'resources': value,
+        if (tags case final value?) 'tags': value,
+      };
 }
 
 /// Typed representation of the `TierCoverage` API schema.
@@ -40,23 +49,36 @@ class TierCoverage implements SdkJsonModel {
 
   const TierCoverage({this.tierCoverage});
 
-  TierCoverage Function({Map<String, TierCoverageTierCoverageValue>? tierCoverage}) get copyWith => _copyWith;
+  TierCoverage Function(
+          {Map<String, TierCoverageTierCoverageValue>? tierCoverage})
+      get copyWith => _copyWith;
 
-  TierCoverage _copyWith({Object? tierCoverage = sdkOmittedValue}) => TierCoverage(
-    tierCoverage: identical(
-      tierCoverage,
-      sdkOmittedValue,
-    ) ? this.tierCoverage : tierCoverage as Map<String, TierCoverageTierCoverageValue>?,
-  );
+  TierCoverage _copyWith({Object? tierCoverage = sdkOmittedValue}) =>
+      TierCoverage(
+        tierCoverage: identical(
+          tierCoverage,
+          sdkOmittedValue,
+        )
+            ? this.tierCoverage
+            : tierCoverage as Map<String, TierCoverageTierCoverageValue>?,
+      );
 
-  factory TierCoverage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TierCoverage(
-    tierCoverage: json['tier_coverage'] == null ? null : Map<String, dynamic>.from(json['tier_coverage'] as Map).map(
-      (key, value) => MapEntry(key, TierCoverageTierCoverageValue.fromJson(value as Map<String, dynamic>))
-    ),
-  ), json);
+  factory TierCoverage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TierCoverage(
+        tierCoverage: json['tier_coverage'] == null
+            ? null
+            : Map<String, dynamic>.from(json['tier_coverage'] as Map).map(
+                (key, value) => MapEntry(
+                    key,
+                    TierCoverageTierCoverageValue.fromJson(
+                        value as Map<String, dynamic>))),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tierCoverage case final value?) 'tier_coverage': value.map((key, value) => MapEntry(key, value.toJson())),
-  };
+        if (tierCoverage case final value?)
+          'tier_coverage':
+              value.map((key, value) => MapEntry(key, value.toJson())),
+      };
 }

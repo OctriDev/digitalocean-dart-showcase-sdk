@@ -17,18 +17,18 @@ Future<GetImageActionsResponse> imageActionsList(ClientConfig config,
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}/actions',
           config: config,
           operationId: 'imageActionsList',
-          fromJsonRaw: (value) => GetImageActionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetImageActionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Triggers an action on an image to convert it to a snapshot or transfer it to another region. Set `type` to `convert`
 /// or `transfer`, and provide `region` when transferring. The 201 response includes an action object you can use to
@@ -51,18 +51,18 @@ Future<Action> imageActionsPost(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'imageActionsPost',
-          fromJsonRaw: (value) => Action.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Action.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve the status of an image action, send a GET request to `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
 ///
@@ -76,19 +76,21 @@ Future<Action> imageActionsGet(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('action_id', actionId, min: 1);
 
-  return (await sdkRequest<Action>('GET',
+  return (await sdkRequest<Action>(
+          'GET',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}/actions'
-'/${SdkUtils.pathSegment('action_id', actionId)}',
+              '/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           operationId: 'imageActionsGet',
-          fromJsonRaw: (value) => Action.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Action.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

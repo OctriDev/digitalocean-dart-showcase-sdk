@@ -11,21 +11,31 @@ class ApiListModelEvaluationMetricsOutput implements SdkJsonModel {
 
   const ApiListModelEvaluationMetricsOutput({this.metrics});
 
-  ApiListModelEvaluationMetricsOutput Function({List<ApiEvaluationMetric>? metrics}) get copyWith => _copyWith;
+  ApiListModelEvaluationMetricsOutput Function(
+      {List<ApiEvaluationMetric>? metrics}) get copyWith => _copyWith;
 
   ApiListModelEvaluationMetricsOutput _copyWith(
-    {Object? metrics = sdkOmittedValue}
-  ) => ApiListModelEvaluationMetricsOutput(
-    metrics: identical(metrics, sdkOmittedValue) ? this.metrics : metrics as List<ApiEvaluationMetric>?,
-  );
+          {Object? metrics = sdkOmittedValue}) =>
+      ApiListModelEvaluationMetricsOutput(
+        metrics: identical(metrics, sdkOmittedValue)
+            ? this.metrics
+            : metrics as List<ApiEvaluationMetric>?,
+      );
 
-  factory ApiListModelEvaluationMetricsOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListModelEvaluationMetricsOutput(
-    metrics: (json['metrics'] as List?)?.map((e) => ApiEvaluationMetric.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiListModelEvaluationMetricsOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListModelEvaluationMetricsOutput(
+            metrics: (json['metrics'] as List?)
+                ?.map((e) =>
+                    ApiEvaluationMetric.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metrics case final value?) 'metrics': value.map((item) => item.toJson()).toList(),
-  };
+        if (metrics case final value?)
+          'metrics': value.map((item) => item.toJson()).toList(),
+      };
 }

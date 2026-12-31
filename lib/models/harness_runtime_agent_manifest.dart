@@ -11,8 +11,10 @@ class AgentManifestMetadata implements SdkJsonModel {
   /// ("session-&lt;agent-type&gt;-&lt;date-time&gt;"). Unique among the team's ACTIVE (non-terminal) sessions;
   /// destroying a session frees its name for reuse.
   final String? name;
+
   /// Free-form description (max 1024 chars), stored and echoed back for Console / catalog surfaces.
   final String? description;
+
   /// Optional object value serialized in the `labels` wire field.
   final Map<String, String>? labels;
 
@@ -28,58 +30,75 @@ class AgentManifestMetadata implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? labels = sdkOmittedValue,
-  }) => AgentManifestMetadata(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as Map<String, String>?,
-  );
+  }) =>
+      AgentManifestMetadata(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as Map<String, String>?,
+      );
 
-  factory AgentManifestMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestMetadata(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    labels: json['labels'] == null ? null : Map<String, dynamic>.from(json['labels'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory AgentManifestMetadata.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestMetadata(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            labels: json['labels'] == null
+                ? null
+                : Map<String, dynamic>.from(json['labels'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (labels case final value?) 'labels': value,
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (labels case final value?) 'labels': value,
+      };
 }
 
 /// BYO container; requires adapter: custom. image is required and should be digest-pinned.
 class AgentManifestSpecRuntimeCustom implements SdkJsonModel {
   /// Required `string` value serialized in the `image` wire field.
   final String image;
+
   /// Optional array value serialized in the `entrypoint` wire field.
   final List<String>? entrypoint;
 
   const AgentManifestSpecRuntimeCustom({required this.image, this.entrypoint});
 
-  AgentManifestSpecRuntimeCustom Function({String image, List<String>? entrypoint}) get copyWith => _copyWith;
+  AgentManifestSpecRuntimeCustom Function(
+      {String image, List<String>? entrypoint}) get copyWith => _copyWith;
 
   AgentManifestSpecRuntimeCustom _copyWith({
     Object? image = sdkOmittedValue,
     Object? entrypoint = sdkOmittedValue,
-  }) => AgentManifestSpecRuntimeCustom(
-    image: identical(image, sdkOmittedValue) ? this.image : image as String,
-    entrypoint: identical(entrypoint, sdkOmittedValue) ? this.entrypoint : entrypoint as List<String>?,
-  );
+  }) =>
+      AgentManifestSpecRuntimeCustom(
+        image: identical(image, sdkOmittedValue) ? this.image : image as String,
+        entrypoint: identical(entrypoint, sdkOmittedValue)
+            ? this.entrypoint
+            : entrypoint as List<String>?,
+      );
 
   factory AgentManifestSpecRuntimeCustom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecRuntimeCustom(
-    image: sdkRequired<String>(json['image'] as String?, 'image'),
-    entrypoint: (json['entrypoint'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          AgentManifestSpecRuntimeCustom(
+            image: sdkRequired<String>(json['image'] as String?, 'image'),
+            entrypoint:
+                (json['entrypoint'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'image': image,
-    if (entrypoint case final value?) 'entrypoint': value,
-  };
+        'image': image,
+        if (entrypoint case final value?) 'entrypoint': value,
+      };
 }
 
 /// Canonical adapter ids: claude-code | opencode | codex | cursor | hermes | codex-agentapi | custom. codex-agentapi is
@@ -90,8 +109,10 @@ class AgentManifestSpecRuntimeCustom implements SdkJsonModel {
 class AgentManifestSpecRuntime implements SdkJsonModel {
   /// Required enumerated value serialized in the `adapter` wire field.
   final AgentManifestSpecRuntimeAdapter adapter;
+
   /// BYO container; requires adapter: custom. image is required and should be digest-pinned.
   final AgentManifestSpecRuntimeCustom? custom;
+
   /// OPAQUE, provider-specific runtime config. Only for adapter: codex-agentapi today, where it is the OpenAI Agents
   /// API create-session body (agent/environment/input) that doctl forwards verbatim to OpenAI's POST
   /// /v1/agents/sessions; harness-api stores and echoes it but never parses or validates its contents (so DO stays
@@ -99,7 +120,8 @@ class AgentManifestSpecRuntime implements SdkJsonModel {
   /// openai_session_id query parameter), not in this block.
   final Map<String, Object?>? config;
 
-  const AgentManifestSpecRuntime({required this.adapter, this.custom, this.config});
+  const AgentManifestSpecRuntime(
+      {required this.adapter, this.custom, this.config});
 
   AgentManifestSpecRuntime Function({
     AgentManifestSpecRuntimeAdapter adapter,
@@ -111,31 +133,46 @@ class AgentManifestSpecRuntime implements SdkJsonModel {
     Object? adapter = sdkOmittedValue,
     Object? custom = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => AgentManifestSpecRuntime(
-    adapter: identical(adapter, sdkOmittedValue) ? this.adapter : adapter as AgentManifestSpecRuntimeAdapter,
-    custom: identical(custom, sdkOmittedValue) ? this.custom : custom as AgentManifestSpecRuntimeCustom?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as Map<String, Object?>?,
-  );
+  }) =>
+      AgentManifestSpecRuntime(
+        adapter: identical(adapter, sdkOmittedValue)
+            ? this.adapter
+            : adapter as AgentManifestSpecRuntimeAdapter,
+        custom: identical(custom, sdkOmittedValue)
+            ? this.custom
+            : custom as AgentManifestSpecRuntimeCustom?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as Map<String, Object?>?,
+      );
 
-  factory AgentManifestSpecRuntime.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecRuntime(
-    adapter: sdkRequired<AgentManifestSpecRuntimeAdapter>(
-      json['adapter'] != null ? AgentManifestSpecRuntimeAdapter.fromJson(json['adapter'] as String) : null,
-      'adapter',
-    ),
-    custom: json['custom'] != null
-      ? AgentManifestSpecRuntimeCustom.fromJson(json['custom'] as Map<String, dynamic>)
-      : null,
-    config: json['config'] == null
-      ? null
-      : Map<String, dynamic>.from(json['config'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory AgentManifestSpecRuntime.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecRuntime(
+            adapter: sdkRequired<AgentManifestSpecRuntimeAdapter>(
+              json['adapter'] != null
+                  ? AgentManifestSpecRuntimeAdapter.fromJson(
+                      json['adapter'] as String)
+                  : null,
+              'adapter',
+            ),
+            custom: json['custom'] != null
+                ? AgentManifestSpecRuntimeCustom.fromJson(
+                    json['custom'] as Map<String, dynamic>)
+                : null,
+            config: json['config'] == null
+                ? null
+                : Map<String, dynamic>.from(json['config'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'adapter': adapter.toJson(),
-    if (custom case final value?) 'custom': value.toJson(),
-    if (config case final value?) 'config': value,
-  };
+        'adapter': adapter.toJson(),
+        if (custom case final value?) 'custom': value.toJson(),
+        if (config case final value?) 'config': value,
+      };
 }
 
 /// Repositories the session works against.
@@ -146,20 +183,27 @@ class AgentManifestSpecWorkspace implements SdkJsonModel {
 
   const AgentManifestSpecWorkspace({this.repos});
 
-  AgentManifestSpecWorkspace Function({List<String>? repos}) get copyWith => _copyWith;
+  AgentManifestSpecWorkspace Function({List<String>? repos}) get copyWith =>
+      _copyWith;
 
-  AgentManifestSpecWorkspace _copyWith({Object? repos = sdkOmittedValue}) => AgentManifestSpecWorkspace(
-    repos: identical(repos, sdkOmittedValue) ? this.repos : repos as List<String>?,
-  );
+  AgentManifestSpecWorkspace _copyWith({Object? repos = sdkOmittedValue}) =>
+      AgentManifestSpecWorkspace(
+        repos: identical(repos, sdkOmittedValue)
+            ? this.repos
+            : repos as List<String>?,
+      );
 
-  factory AgentManifestSpecWorkspace.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecWorkspace(
-    repos: (json['repos'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AgentManifestSpecWorkspace.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecWorkspace(
+            repos: (json['repos'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (repos case final value?) 'repos': value,
-  };
+        if (repos case final value?) 'repos': value,
+      };
 }
 
 /// Required object value serialized in the `allow[]` wire field.
@@ -169,23 +213,27 @@ class AgentManifestSpecSandboxEgressAllowItem implements SdkJsonModel {
 
   const AgentManifestSpecSandboxEgressAllowItem({required this.host});
 
-  AgentManifestSpecSandboxEgressAllowItem Function({String host}) get copyWith => _copyWith;
+  AgentManifestSpecSandboxEgressAllowItem Function({String host})
+      get copyWith => _copyWith;
 
   AgentManifestSpecSandboxEgressAllowItem _copyWith(
-    {Object? host = sdkOmittedValue}
-  ) => AgentManifestSpecSandboxEgressAllowItem(
-    host: identical(host, sdkOmittedValue) ? this.host : host as String,
-  );
+          {Object? host = sdkOmittedValue}) =>
+      AgentManifestSpecSandboxEgressAllowItem(
+        host: identical(host, sdkOmittedValue) ? this.host : host as String,
+      );
 
-  factory AgentManifestSpecSandboxEgressAllowItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecSandboxEgressAllowItem(
-    host: sdkRequired<String>(json['host'] as String?, 'host'),
-  ), json);
+  factory AgentManifestSpecSandboxEgressAllowItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecSandboxEgressAllowItem(
+            host: sdkRequired<String>(json['host'] as String?, 'host'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'host': host,
-  };
+        'host': host,
+      };
 }
 
 /// Requested egress policy (legacy envelope). unrestricted opts out of platform-default host allowlists and cannot
@@ -198,17 +246,26 @@ class AgentManifestSpecSandboxEgressAllowItem implements SdkJsonModel {
 class AgentManifestSpecSandboxEgress implements SdkJsonModel {
   /// Optional array value serialized in the `allow` wire field.
   final List<AgentManifestSpecSandboxEgressAllowItem>? allow;
+
   /// Exact IPv4/IPv6 literals (not CIDRs).
   final List<String>? allowIps;
+
   /// Customer VPC UUID. Create-time immutable.
   final String? vpcUuid;
+
   /// Optional subnet within vpcUuid.
   final String? subnetUuid;
+
   /// When true, opts out of the platform-default host allowlist union. Mutually exclusive with allow / allowIps /
   /// vpcUuid / subnetUuid.
   final bool? unrestricted;
 
-  const AgentManifestSpecSandboxEgress({this.allow, this.allowIps, this.vpcUuid, this.subnetUuid, this.unrestricted});
+  const AgentManifestSpecSandboxEgress(
+      {this.allow,
+      this.allowIps,
+      this.vpcUuid,
+      this.subnetUuid,
+      this.unrestricted});
 
   AgentManifestSpecSandboxEgress Function({
     List<AgentManifestSpecSandboxEgressAllowItem>? allow,
@@ -224,49 +281,71 @@ class AgentManifestSpecSandboxEgress implements SdkJsonModel {
     Object? vpcUuid = sdkOmittedValue,
     Object? subnetUuid = sdkOmittedValue,
     Object? unrestricted = sdkOmittedValue,
-  }) => AgentManifestSpecSandboxEgress(
-    allow: identical(allow, sdkOmittedValue) ? this.allow : allow as List<AgentManifestSpecSandboxEgressAllowItem>?,
-    allowIps: identical(allowIps, sdkOmittedValue) ? this.allowIps : allowIps as List<String>?,
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    subnetUuid: identical(subnetUuid, sdkOmittedValue) ? this.subnetUuid : subnetUuid as String?,
-    unrestricted: identical(unrestricted, sdkOmittedValue) ? this.unrestricted : unrestricted as bool?,
-  );
+  }) =>
+      AgentManifestSpecSandboxEgress(
+        allow: identical(allow, sdkOmittedValue)
+            ? this.allow
+            : allow as List<AgentManifestSpecSandboxEgressAllowItem>?,
+        allowIps: identical(allowIps, sdkOmittedValue)
+            ? this.allowIps
+            : allowIps as List<String>?,
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        subnetUuid: identical(subnetUuid, sdkOmittedValue)
+            ? this.subnetUuid
+            : subnetUuid as String?,
+        unrestricted: identical(unrestricted, sdkOmittedValue)
+            ? this.unrestricted
+            : unrestricted as bool?,
+      );
 
   factory AgentManifestSpecSandboxEgress.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecSandboxEgress(
-    allow: (json['allow'] as List?)?.map(
-      (e) => AgentManifestSpecSandboxEgressAllowItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    allowIps: (json['allowIps'] as List?)?.map((e) => e as String).toList(),
-    vpcUuid: json['vpcUuid'] as String?,
-    subnetUuid: json['subnetUuid'] as String?,
-    unrestricted: json['unrestricted'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          AgentManifestSpecSandboxEgress(
+            allow: (json['allow'] as List?)
+                ?.map((e) => AgentManifestSpecSandboxEgressAllowItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            allowIps:
+                (json['allowIps'] as List?)?.map((e) => e as String).toList(),
+            vpcUuid: json['vpcUuid'] as String?,
+            subnetUuid: json['subnetUuid'] as String?,
+            unrestricted: json['unrestricted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allow case final value?) 'allow': value.map((item) => item.toJson()).toList(),
-    if (allowIps case final value?) 'allowIps': value,
-    if (vpcUuid case final value?) 'vpcUuid': value,
-    if (subnetUuid case final value?) 'subnetUuid': value,
-    if (unrestricted case final value?) 'unrestricted': value,
-  };
+        if (allow case final value?)
+          'allow': value.map((item) => item.toJson()).toList(),
+        if (allowIps case final value?) 'allowIps': value,
+        if (vpcUuid case final value?) 'vpcUuid': value,
+        if (subnetUuid case final value?) 'subnetUuid': value,
+        if (unrestricted case final value?) 'unrestricted': value,
+      };
 }
 
 /// Required object value serialized in the `mounts[]` wire field.
 class AgentManifestSpecSandboxMountsItem implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final AgentManifestSpecSandboxMountsItemType type;
+
   /// Absolute guest path the mount appears at.
   final String path;
+
   /// Required `string` value serialized in the `bucket` wire field.
   final String bucket;
+
   /// Optional storage endpoint override; https:// only.
   final String? endpoint;
+
   /// Optional `boolean` value serialized in the `readOnly` wire field.
   final bool? readOnly;
+
   /// Names a declared tenantSecret slot in spec.secrets.
   final String accessKeyRef;
+
   /// Names a declared tenantSecret slot in spec.secrets.
   final String secretKeyRef;
 
@@ -298,40 +377,60 @@ class AgentManifestSpecSandboxMountsItem implements SdkJsonModel {
     Object? readOnly = sdkOmittedValue,
     Object? accessKeyRef = sdkOmittedValue,
     Object? secretKeyRef = sdkOmittedValue,
-  }) => AgentManifestSpecSandboxMountsItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AgentManifestSpecSandboxMountsItemType,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    bucket: identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    readOnly: identical(readOnly, sdkOmittedValue) ? this.readOnly : readOnly as bool?,
-    accessKeyRef: identical(accessKeyRef, sdkOmittedValue) ? this.accessKeyRef : accessKeyRef as String,
-    secretKeyRef: identical(secretKeyRef, sdkOmittedValue) ? this.secretKeyRef : secretKeyRef as String,
-  );
+  }) =>
+      AgentManifestSpecSandboxMountsItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AgentManifestSpecSandboxMountsItemType,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        bucket:
+            identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        readOnly: identical(readOnly, sdkOmittedValue)
+            ? this.readOnly
+            : readOnly as bool?,
+        accessKeyRef: identical(accessKeyRef, sdkOmittedValue)
+            ? this.accessKeyRef
+            : accessKeyRef as String,
+        secretKeyRef: identical(secretKeyRef, sdkOmittedValue)
+            ? this.secretKeyRef
+            : secretKeyRef as String,
+      );
 
-  factory AgentManifestSpecSandboxMountsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecSandboxMountsItem(
-    type: sdkRequired<AgentManifestSpecSandboxMountsItemType>(
-      json['type'] != null ? AgentManifestSpecSandboxMountsItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
-    endpoint: json['endpoint'] as String?,
-    readOnly: json['readOnly'] as bool?,
-    accessKeyRef: sdkRequired<String>(json['accessKeyRef'] as String?, 'accessKeyRef'),
-    secretKeyRef: sdkRequired<String>(json['secretKeyRef'] as String?, 'secretKeyRef'),
-  ), json);
+  factory AgentManifestSpecSandboxMountsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecSandboxMountsItem(
+            type: sdkRequired<AgentManifestSpecSandboxMountsItemType>(
+              json['type'] != null
+                  ? AgentManifestSpecSandboxMountsItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
+            endpoint: json['endpoint'] as String?,
+            readOnly: json['readOnly'] as bool?,
+            accessKeyRef: sdkRequired<String>(
+                json['accessKeyRef'] as String?, 'accessKeyRef'),
+            secretKeyRef: sdkRequired<String>(
+                json['secretKeyRef'] as String?, 'secretKeyRef'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'path': path,
-    'bucket': bucket,
-    if (endpoint case final value?) 'endpoint': value,
-    if (readOnly case final value?) 'readOnly': value,
-    'accessKeyRef': accessKeyRef,
-    'secretKeyRef': secretKeyRef,
-  };
+        'type': type.toJson(),
+        'path': path,
+        'bucket': bucket,
+        if (endpoint case final value?) 'endpoint': value,
+        if (readOnly case final value?) 'readOnly': value,
+        'accessKeyRef': accessKeyRef,
+        'secretKeyRef': secretKeyRef,
+      };
 }
 
 /// Optional object value serialized in the `sandbox` wire field.
@@ -339,19 +438,25 @@ class AgentManifestSpecSandbox implements SdkJsonModel {
   /// Optional sandbox template. Empty (or the legacy placeholder "coding") means "no preference": the template derives
   /// from the adapter.
   final String? template;
+
   /// Optional `boolean` value serialized in the `persistentWorkspace` wire field.
   final bool? persistentWorkspace;
+
   /// Inactivity suspend timeout. 0 means tenant policy default.
   final int? idleTimeoutSeconds;
+
   /// Hard wall-clock ceiling for the whole session, independent of activity. Accepted, not yet enforced (returns a
   /// warning).
   final int? maxLifetimeSeconds;
+
   /// Requested sandbox size (catalog: GET /v2/agents/sessions/sandbox/sizes). Empty means the service default.
   final String? sizeSlug;
+
   /// Requested data mounts. Accepted, not yet enforced (returns a warning). accessKeyRef/secretKeyRef name declared
   /// tenantSecret slots in spec.secrets, validated at create; declare those slots with env: false so the keys stay
   /// mount-scoped and out of the guest env.
   final List<AgentManifestSpecSandboxMountsItem>? mounts;
+
   /// Requested egress policy (legacy envelope). unrestricted opts out of platform-default host allowlists and cannot
   /// combine with allow / allowIps / vpcUuid / subnetUuid. Absent or empty means no destination ACL (same as
   /// unrestricted). Flat authors prefer egress: unrestricted (scalar), a bare host list, or an object with allow_hosts
@@ -389,47 +494,68 @@ class AgentManifestSpecSandbox implements SdkJsonModel {
     Object? sizeSlug = sdkOmittedValue,
     Object? mounts = sdkOmittedValue,
     Object? egress = sdkOmittedValue,
-  }) => AgentManifestSpecSandbox(
-    template: identical(template, sdkOmittedValue) ? this.template : template as String?,
-    persistentWorkspace: identical(
-      persistentWorkspace,
-      sdkOmittedValue,
-    ) ? this.persistentWorkspace : persistentWorkspace as bool?,
-    idleTimeoutSeconds: identical(
-      idleTimeoutSeconds,
-      sdkOmittedValue,
-    ) ? this.idleTimeoutSeconds : idleTimeoutSeconds as int?,
-    maxLifetimeSeconds: identical(
-      maxLifetimeSeconds,
-      sdkOmittedValue,
-    ) ? this.maxLifetimeSeconds : maxLifetimeSeconds as int?,
-    sizeSlug: identical(sizeSlug, sdkOmittedValue) ? this.sizeSlug : sizeSlug as String?,
-    mounts: identical(mounts, sdkOmittedValue) ? this.mounts : mounts as List<AgentManifestSpecSandboxMountsItem>?,
-    egress: identical(egress, sdkOmittedValue) ? this.egress : egress as AgentManifestSpecSandboxEgress?,
-  );
+  }) =>
+      AgentManifestSpecSandbox(
+        template: identical(template, sdkOmittedValue)
+            ? this.template
+            : template as String?,
+        persistentWorkspace: identical(
+          persistentWorkspace,
+          sdkOmittedValue,
+        )
+            ? this.persistentWorkspace
+            : persistentWorkspace as bool?,
+        idleTimeoutSeconds: identical(
+          idleTimeoutSeconds,
+          sdkOmittedValue,
+        )
+            ? this.idleTimeoutSeconds
+            : idleTimeoutSeconds as int?,
+        maxLifetimeSeconds: identical(
+          maxLifetimeSeconds,
+          sdkOmittedValue,
+        )
+            ? this.maxLifetimeSeconds
+            : maxLifetimeSeconds as int?,
+        sizeSlug: identical(sizeSlug, sdkOmittedValue)
+            ? this.sizeSlug
+            : sizeSlug as String?,
+        mounts: identical(mounts, sdkOmittedValue)
+            ? this.mounts
+            : mounts as List<AgentManifestSpecSandboxMountsItem>?,
+        egress: identical(egress, sdkOmittedValue)
+            ? this.egress
+            : egress as AgentManifestSpecSandboxEgress?,
+      );
 
-  factory AgentManifestSpecSandbox.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecSandbox(
-    template: json['template'] as String?,
-    persistentWorkspace: json['persistentWorkspace'] as bool?,
-    idleTimeoutSeconds: (json['idleTimeoutSeconds'] as num?)?.toInt(),
-    maxLifetimeSeconds: (json['maxLifetimeSeconds'] as num?)?.toInt(),
-    sizeSlug: json['sizeSlug'] as String?,
-    mounts: (json['mounts'] as List?)?.map(
-      (e) => AgentManifestSpecSandboxMountsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    egress: json['egress'] != null
-      ? AgentManifestSpecSandboxEgress.fromJson(json['egress'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AgentManifestSpecSandbox.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecSandbox(
+            template: json['template'] as String?,
+            persistentWorkspace: json['persistentWorkspace'] as bool?,
+            idleTimeoutSeconds: (json['idleTimeoutSeconds'] as num?)?.toInt(),
+            maxLifetimeSeconds: (json['maxLifetimeSeconds'] as num?)?.toInt(),
+            sizeSlug: json['sizeSlug'] as String?,
+            mounts: (json['mounts'] as List?)
+                ?.map((e) => AgentManifestSpecSandboxMountsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            egress: json['egress'] != null
+                ? AgentManifestSpecSandboxEgress.fromJson(
+                    json['egress'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (template case final value?) 'template': value,
-    if (persistentWorkspace case final value?) 'persistentWorkspace': value,
-    if (idleTimeoutSeconds case final value?) 'idleTimeoutSeconds': value,
-    if (maxLifetimeSeconds case final value?) 'maxLifetimeSeconds': value,
-    if (sizeSlug case final value?) 'sizeSlug': value,
-    if (mounts case final value?) 'mounts': value.map((item) => item.toJson()).toList(),
-    if (egress case final value?) 'egress': value.toJson(),
-  };
+        if (template case final value?) 'template': value,
+        if (persistentWorkspace case final value?) 'persistentWorkspace': value,
+        if (idleTimeoutSeconds case final value?) 'idleTimeoutSeconds': value,
+        if (maxLifetimeSeconds case final value?) 'maxLifetimeSeconds': value,
+        if (sizeSlug case final value?) 'sizeSlug': value,
+        if (mounts case final value?)
+          'mounts': value.map((item) => item.toJson()).toList(),
+        if (egress case final value?) 'egress': value.toJson(),
+      };
 }

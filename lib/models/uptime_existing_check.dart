@@ -14,15 +14,19 @@ class ExistingCheck implements SdkJsonModel {
   ExistingCheck Function({Check? check}) get copyWith => _copyWith;
 
   ExistingCheck _copyWith({Object? check = sdkOmittedValue}) => ExistingCheck(
-    check: identical(check, sdkOmittedValue) ? this.check : check as Check?,
-  );
+        check: identical(check, sdkOmittedValue) ? this.check : check as Check?,
+      );
 
-  factory ExistingCheck.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingCheck(
-    check: json['check'] != null ? Check.fromJson(json['check'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingCheck.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExistingCheck(
+        check: json['check'] != null
+            ? Check.fromJson(json['check'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (check case final value?) 'check': value.toJson(),
-  };
+        if (check case final value?) 'check': value.toJson(),
+      };
 }

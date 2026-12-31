@@ -7,55 +7,61 @@ part of 'inline.dart';
 /// The inference provider whose JSONL schema the input file conforms to. `openai` follows the OpenAI Batch API input
 /// schema (`custom_id`, `method`, `url`, `body`); `anthropic` follows the Anthropic Message Batches JSONL conventions.
 final class BatchCreateRequestProvider {
-
   final String value;
 
   const BatchCreateRequestProvider._(this.value);
 
-  factory BatchCreateRequestProvider.fromJson(String value) => BatchCreateRequestProvider._(value);
+  factory BatchCreateRequestProvider.fromJson(String value) =>
+      BatchCreateRequestProvider._(value);
 
   static const openai = BatchCreateRequestProvider._('openai');
   static const anthropic = BatchCreateRequestProvider._('anthropic');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BatchCreateRequestProvider && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BatchCreateRequestProvider && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, always `list`.
 final class BatchListResponseObject {
-
   final String value;
 
   const BatchListResponseObject._(this.value);
 
-  factory BatchListResponseObject.fromJson(String value) => BatchListResponseObject._(value);
+  factory BatchListResponseObject.fromJson(String value) =>
+      BatchListResponseObject._(value);
 
   static const list = BatchListResponseObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BatchListResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BatchListResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of billing history entry.
 final class BillingHistoryType {
-
   final String value;
 
   const BillingHistoryType._(this.value);
 
-  factory BillingHistoryType.fromJson(String value) => BillingHistoryType._(value);
+  factory BillingHistoryType.fromJson(String value) =>
+      BillingHistoryType._(value);
 
   static const achfailure = BillingHistoryType._('ACHFailure');
   static const adjustment = BillingHistoryType._('Adjustment');
@@ -70,18 +76,20 @@ final class BillingHistoryType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BillingHistoryType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BillingHistoryType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
 /// 86400, or 604800. Defaults to 3600 (one hour) when excluded.
 final class CdnEndpointTtl {
-
   final int value;
 
   const CdnEndpointTtl._(this.value);
@@ -96,23 +104,26 @@ final class CdnEndpointTtl {
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CdnEndpointTtl && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CdnEndpointTtl && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
 /// 86400, or 604800. Defaults to 3600 (one hour) when excluded.
 final class CdnEndpointRequestTtl {
-
   final int value;
 
   const CdnEndpointRequestTtl._(this.value);
 
-  factory CdnEndpointRequestTtl.fromJson(int value) => CdnEndpointRequestTtl._(value);
+  factory CdnEndpointRequestTtl.fromJson(int value) =>
+      CdnEndpointRequestTtl._(value);
 
   static const v60 = CdnEndpointRequestTtl._(60);
   static const v600 = CdnEndpointRequestTtl._(600);
@@ -122,17 +133,19 @@ final class CdnEndpointRequestTtl {
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CdnEndpointRequestTtl && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CdnEndpointRequestTtl && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string representing the current state of the certificate. It may be `pending`, `verified`, or `error`.
 final class CertificateState {
-
   final String value;
 
   const CertificateState._(this.value);
@@ -145,18 +158,20 @@ final class CertificateState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CertificateState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CertificateState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
 /// `lets_encrypt` for one automatically generated with Let's Encrypt.
 final class CertificateType {
-
   final String value;
 
   const CertificateType._(this.value);
@@ -168,95 +183,109 @@ final class CertificateType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CertificateType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CertificateType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
 /// `lets_encrypt` for one automatically generated with Let's Encrypt.
 final class CertificateCreateBaseType {
-
   final String value;
 
   const CertificateCreateBaseType._(this.value);
 
-  factory CertificateCreateBaseType.fromJson(String value) => CertificateCreateBaseType._(value);
+  factory CertificateCreateBaseType.fromJson(String value) =>
+      CertificateCreateBaseType._(value);
 
   static const custom = CertificateCreateBaseType._('custom');
   static const letsEncrypt = CertificateCreateBaseType._('lets_encrypt');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CertificateCreateBaseType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CertificateCreateBaseType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reason the model stopped generating tokens. stop if the model hit a natural stop point or a provided stop
 /// sequence, length if the maximum number of tokens specified in the request was reached, tool_calls if the model
 /// called a tool.
 final class ChatCompletionChunkChoicesItemFinishReason {
-
   final String value;
 
   const ChatCompletionChunkChoicesItemFinishReason._(this.value);
 
   factory ChatCompletionChunkChoicesItemFinishReason.fromJson(String value) =>
-    ChatCompletionChunkChoicesItemFinishReason._(value);
+      ChatCompletionChunkChoicesItemFinishReason._(value);
 
   static const stop = ChatCompletionChunkChoicesItemFinishReason._('stop');
   static const length = ChatCompletionChunkChoicesItemFinishReason._('length');
-  static const toolCalls = ChatCompletionChunkChoicesItemFinishReason._('tool_calls');
-  static const contentFilter = ChatCompletionChunkChoicesItemFinishReason._('content_filter');
+  static const toolCalls =
+      ChatCompletionChunkChoicesItemFinishReason._('tool_calls');
+  static const contentFilter =
+      ChatCompletionChunkChoicesItemFinishReason._('content_filter');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ChatCompletionChunkChoicesItemFinishReason && other.value == value;
+  bool operator ==(Object other) =>
+      other is ChatCompletionChunkChoicesItemFinishReason &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always chat.completion.chunk.
 final class ChatCompletionChunkObject {
-
   final String value;
 
   const ChatCompletionChunkObject._(this.value);
 
-  factory ChatCompletionChunkObject.fromJson(String value) => ChatCompletionChunkObject._(value);
+  factory ChatCompletionChunkObject.fromJson(String value) =>
+      ChatCompletionChunkObject._(value);
 
-  static const chatCompletionChunk = ChatCompletionChunkObject._('chat.completion.chunk');
+  static const chatCompletionChunk =
+      ChatCompletionChunkObject._('chat.completion.chunk');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatCompletionChunkObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatCompletionChunkObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result in faster responses and
 /// fewer tokens used on reasoning in a response.
 final class ChatCompletionRequestReasoningEffort {
-
   final String value;
 
   const ChatCompletionRequestReasoningEffort._(this.value);
 
-  factory ChatCompletionRequestReasoningEffort.fromJson(String value) => ChatCompletionRequestReasoningEffort._(value);
+  factory ChatCompletionRequestReasoningEffort.fromJson(String value) =>
+      ChatCompletionRequestReasoningEffort._(value);
 
   static const none = ChatCompletionRequestReasoningEffort._('none');
   static const minimal = ChatCompletionRequestReasoningEffort._('minimal');
@@ -267,23 +296,25 @@ final class ChatCompletionRequestReasoningEffort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatCompletionRequestReasoningEffort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatCompletionRequestReasoningEffort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional enumerated value serialized in the `tool_choice` wire field.
 final class ChatCompletionRequestToolChoicePreset {
-
   final String value;
 
   const ChatCompletionRequestToolChoicePreset._(this.value);
 
   factory ChatCompletionRequestToolChoicePreset.fromJson(String value) =>
-    ChatCompletionRequestToolChoicePreset._(value);
+      ChatCompletionRequestToolChoicePreset._(value);
 
   static const none = ChatCompletionRequestToolChoicePreset._('none');
   static const auto = ChatCompletionRequestToolChoicePreset._('auto');
@@ -291,10 +322,13 @@ final class ChatCompletionRequestToolChoicePreset {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatCompletionRequestToolChoicePreset && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatCompletionRequestToolChoicePreset && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

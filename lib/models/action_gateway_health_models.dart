@@ -10,15 +10,22 @@ class HealthMetrics implements SdkJsonModel {
   /// `HEALTH_DATA_STATUS_AVAILABLE` when the window has calls to measure; `HEALTH_DATA_STATUS_NO_DATA` when it has
   /// none, in which case the metrics are null. Do not treat no data as healthy.
   final HealthMetricsDataStatus? dataStatus;
+
   /// Percentage of calls that did not fail because of the provider (an upstream error, timeout, rate limit, or
   /// unavailability). Calls that failed for other reasons are not counted.
   final double? uptimePercentage;
+
   /// Median duration of successful calls, in milliseconds. Durations above 40960 ms are reported as 40960.
   final double? latencyP50Ms;
+
   /// 95th-percentile duration of successful calls, in milliseconds. Durations above 40960 ms are reported as 40960.
   final double? latencyP95Ms;
 
-  const HealthMetrics({this.dataStatus, this.uptimePercentage, this.latencyP50Ms, this.latencyP95Ms});
+  const HealthMetrics(
+      {this.dataStatus,
+      this.uptimePercentage,
+      this.latencyP50Ms,
+      this.latencyP95Ms});
 
   HealthMetrics Function({
     HealthMetricsDataStatus? dataStatus,
@@ -32,65 +39,88 @@ class HealthMetrics implements SdkJsonModel {
     Object? uptimePercentage = sdkOmittedValue,
     Object? latencyP50Ms = sdkOmittedValue,
     Object? latencyP95Ms = sdkOmittedValue,
-  }) => HealthMetrics(
-    dataStatus: identical(dataStatus, sdkOmittedValue) ? this.dataStatus : dataStatus as HealthMetricsDataStatus?,
-    uptimePercentage: identical(
-      uptimePercentage,
-      sdkOmittedValue,
-    ) ? this.uptimePercentage : uptimePercentage as double?,
-    latencyP50Ms: identical(latencyP50Ms, sdkOmittedValue) ? this.latencyP50Ms : latencyP50Ms as double?,
-    latencyP95Ms: identical(latencyP95Ms, sdkOmittedValue) ? this.latencyP95Ms : latencyP95Ms as double?,
-  );
+  }) =>
+      HealthMetrics(
+        dataStatus: identical(dataStatus, sdkOmittedValue)
+            ? this.dataStatus
+            : dataStatus as HealthMetricsDataStatus?,
+        uptimePercentage: identical(
+          uptimePercentage,
+          sdkOmittedValue,
+        )
+            ? this.uptimePercentage
+            : uptimePercentage as double?,
+        latencyP50Ms: identical(latencyP50Ms, sdkOmittedValue)
+            ? this.latencyP50Ms
+            : latencyP50Ms as double?,
+        latencyP95Ms: identical(latencyP95Ms, sdkOmittedValue)
+            ? this.latencyP95Ms
+            : latencyP95Ms as double?,
+      );
 
-  factory HealthMetrics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HealthMetrics(
-    dataStatus: json['data_status'] != null ? HealthMetricsDataStatus.fromJson(json['data_status'] as String) : null,
-    uptimePercentage: (json['uptime_percentage'] as num?)?.toDouble(),
-    latencyP50Ms: (json['latency_p50_ms'] as num?)?.toDouble(),
-    latencyP95Ms: (json['latency_p95_ms'] as num?)?.toDouble(),
-  ), json);
+  factory HealthMetrics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HealthMetrics(
+        dataStatus: json['data_status'] != null
+            ? HealthMetricsDataStatus.fromJson(json['data_status'] as String)
+            : null,
+        uptimePercentage: (json['uptime_percentage'] as num?)?.toDouble(),
+        latencyP50Ms: (json['latency_p50_ms'] as num?)?.toDouble(),
+        latencyP95Ms: (json['latency_p95_ms'] as num?)?.toDouble(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dataStatus case final value?) 'data_status': value.toJson(),
-    if (uptimePercentage case final value?) 'uptime_percentage': value,
-    if (latencyP50Ms case final value?) 'latency_p50_ms': value,
-    if (latencyP95Ms case final value?) 'latency_p95_ms': value,
-  };
+        if (dataStatus case final value?) 'data_status': value.toJson(),
+        if (uptimePercentage case final value?) 'uptime_percentage': value,
+        if (latencyP50Ms case final value?) 'latency_p50_ms': value,
+        if (latencyP95Ms case final value?) 'latency_p95_ms': value,
+      };
 }
 
 /// Describes when health metrics were computed.
 class HealthSnapshot implements SdkJsonModel {
   /// When the metrics were computed. They are recomputed at most every five minutes.
   final String? measuredAt;
+
   /// Length of the window the metrics cover, ending at `measured_at`.
   final String? window;
+
   /// True when the latest recomputation failed and earlier metrics, up to 30 minutes old, are returned instead.
   final bool? stale;
 
   const HealthSnapshot({this.measuredAt, this.window, this.stale});
 
-  HealthSnapshot Function({String? measuredAt, String? window, bool? stale}) get copyWith => _copyWith;
+  HealthSnapshot Function({String? measuredAt, String? window, bool? stale})
+      get copyWith => _copyWith;
 
   HealthSnapshot _copyWith({
     Object? measuredAt = sdkOmittedValue,
     Object? window = sdkOmittedValue,
     Object? stale = sdkOmittedValue,
-  }) => HealthSnapshot(
-    measuredAt: identical(measuredAt, sdkOmittedValue) ? this.measuredAt : measuredAt as String?,
-    window: identical(window, sdkOmittedValue) ? this.window : window as String?,
-    stale: identical(stale, sdkOmittedValue) ? this.stale : stale as bool?,
-  );
+  }) =>
+      HealthSnapshot(
+        measuredAt: identical(measuredAt, sdkOmittedValue)
+            ? this.measuredAt
+            : measuredAt as String?,
+        window: identical(window, sdkOmittedValue)
+            ? this.window
+            : window as String?,
+        stale: identical(stale, sdkOmittedValue) ? this.stale : stale as bool?,
+      );
 
-  factory HealthSnapshot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HealthSnapshot(
-    measuredAt: json['measured_at'] as String?,
-    window: json['window'] as String?,
-    stale: json['stale'] as bool?,
-  ), json);
+  factory HealthSnapshot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HealthSnapshot(
+        measuredAt: json['measured_at'] as String?,
+        window: json['window'] as String?,
+        stale: json['stale'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (measuredAt case final value?) 'measured_at': value,
-    if (window case final value?) 'window': value,
-    if (stale case final value?) 'stale': value,
-  };
+        if (measuredAt case final value?) 'measured_at': value,
+        if (window case final value?) 'window': value,
+        if (stale case final value?) 'stale': value,
+      };
 }

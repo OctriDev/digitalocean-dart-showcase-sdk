@@ -8,26 +8,36 @@ part of 'load_balancers.dart';
 class LbFirewall implements SdkJsonModel {
   /// the rules for denying traffic to the load balancer (in the form 'ip:1.2.3.4' or 'cidr:1.2.0.0/16')
   final List<String>? deny;
+
   /// the rules for allowing traffic to the load balancer (in the form 'ip:1.2.3.4' or 'cidr:1.2.0.0/16')
   final List<String>? allow;
 
   const LbFirewall({this.deny, this.allow});
 
-  LbFirewall Function({List<String>? deny, List<String>? allow}) get copyWith => _copyWith;
+  LbFirewall Function({List<String>? deny, List<String>? allow}) get copyWith =>
+      _copyWith;
 
-  LbFirewall _copyWith({Object? deny = sdkOmittedValue, Object? allow = sdkOmittedValue}) => LbFirewall(
-    deny: identical(deny, sdkOmittedValue) ? this.deny : deny as List<String>?,
-    allow: identical(allow, sdkOmittedValue) ? this.allow : allow as List<String>?,
-  );
+  LbFirewall _copyWith(
+          {Object? deny = sdkOmittedValue, Object? allow = sdkOmittedValue}) =>
+      LbFirewall(
+        deny: identical(deny, sdkOmittedValue)
+            ? this.deny
+            : deny as List<String>?,
+        allow: identical(allow, sdkOmittedValue)
+            ? this.allow
+            : allow as List<String>?,
+      );
 
-  factory LbFirewall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LbFirewall(
-    deny: (json['deny'] as List?)?.map((e) => e as String).toList(),
-    allow: (json['allow'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory LbFirewall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LbFirewall(
+        deny: (json['deny'] as List?)?.map((e) => e as String).toList(),
+        allow: (json['allow'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deny case final value?) 'deny': value,
-    if (allow case final value?) 'allow': value,
-  };
+        if (deny case final value?) 'deny': value,
+        if (allow case final value?) 'allow': value,
+      };
 }

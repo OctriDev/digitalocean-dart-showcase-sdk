@@ -8,36 +8,48 @@ part of 'dedicated_inference.dart';
 class AcceleratorConfigSpecRequest implements SdkJsonModel {
   /// Number of accelerator instances.
   final int scale;
+
   /// Accelerator type (e.g. prefill_decode).
   final String type;
+
   /// DigitalOcean GPU slug.
   final String acceleratorSlug;
 
-  const AcceleratorConfigSpecRequest({required this.scale, required this.type, required this.acceleratorSlug});
+  const AcceleratorConfigSpecRequest(
+      {required this.scale, required this.type, required this.acceleratorSlug});
 
-  AcceleratorConfigSpecRequest Function({int scale, String type, String acceleratorSlug}) get copyWith => _copyWith;
+  AcceleratorConfigSpecRequest Function(
+      {int scale,
+      String type,
+      String acceleratorSlug}) get copyWith => _copyWith;
 
   AcceleratorConfigSpecRequest _copyWith({
     Object? scale = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? acceleratorSlug = sdkOmittedValue,
-  }) => AcceleratorConfigSpecRequest(
-    scale: identical(scale, sdkOmittedValue) ? this.scale : scale as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    acceleratorSlug: identical(acceleratorSlug, sdkOmittedValue) ? this.acceleratorSlug : acceleratorSlug as String,
-  );
+  }) =>
+      AcceleratorConfigSpecRequest(
+        scale: identical(scale, sdkOmittedValue) ? this.scale : scale as int,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        acceleratorSlug: identical(acceleratorSlug, sdkOmittedValue)
+            ? this.acceleratorSlug
+            : acceleratorSlug as String,
+      );
 
   factory AcceleratorConfigSpecRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AcceleratorConfigSpecRequest(
-    scale: sdkRequired<int>((json['scale'] as num?)?.toInt(), 'scale'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    acceleratorSlug: sdkRequired<String>(json['accelerator_slug'] as String?, 'accelerator_slug'),
-  ), json);
+      sdkKeepRawJson(
+          AcceleratorConfigSpecRequest(
+            scale: sdkRequired<int>((json['scale'] as num?)?.toInt(), 'scale'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            acceleratorSlug: sdkRequired<String>(
+                json['accelerator_slug'] as String?, 'accelerator_slug'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'scale': scale,
-    'type': type,
-    'accelerator_slug': acceleratorSlug,
-  };
+        'scale': scale,
+        'type': type,
+        'accelerator_slug': acceleratorSlug,
+      };
 }

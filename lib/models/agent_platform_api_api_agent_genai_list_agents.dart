@@ -8,79 +8,112 @@ part of 'agent_platform_api_api_agent.dart';
 class ApiAgentPublic implements SdkJsonModel {
   /// A Chatbot
   final ApiChatbot? chatbot;
+
   /// Chatbot identifiers
   final List<ApiAgentChatbotIdentifier>? chatbotIdentifiers;
+
   /// Creation date / time
   final String? createdAt;
+
   /// Description of deployment
   final ApiDeployment? deployment;
+
   /// Description of agent
   final String? description;
+
   /// Instructions to the agent on how to use the route
   final String? ifCase;
+
   /// Agent instruction. Instructions help your agent to perform its job effectively. See [Write Effective Agent
   /// Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
   /// for best practices.
   final String? instruction;
+
   /// How many results should be considered from an attached knowledge base
   final int? k;
+
   /// Specifies the maximum number of tokens the model can process in a single input or output, set as a number between
   /// 1 and 512. This determines the length of each response.
   final int? maxTokens;
+
   /// MCP (Model Context Protocol) servers attached to this agent
   final List<ApiMcpServer>? mcpServers;
+
   /// Description of a Model
   final ApiModel? model;
+
   /// Model router
   final ApiModelRouter? modelRouter;
+
   /// Agent name
   final String? name;
+
   /// The DigitalOcean project ID associated with the agent
   final String? projectId;
+
   /// Whether the agent should provide in-response citations
   final bool? provideCitations;
+
   /// The reasoning effort for the agent
   final String? reasoningEffort;
+
   /// Region code
   final String? region;
+
   /// - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown
   ///  - RETRIEVAL_METHOD_REWRITE: The retrieval method is rewrite
   ///  - RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step back
   ///  - RETRIEVAL_METHOD_SUB_QUERIES: The retrieval method is sub queries
   ///  - RETRIEVAL_METHOD_NONE: The retrieval method is none
   final ApiRetrievalMethod? retrievalMethod;
+
   /// Creation of route date / time
   final String? routeCreatedAt;
+
   /// Id of user that created the route
   final String? routeCreatedBy;
+
   /// Route name
   final String? routeName;
+
   /// Route uuid
   final String? routeUuid;
+
   /// A set of abitrary tags to organize your agent
   final List<String>? tags;
+
   /// Controls the model’s creativity, specified as a number between 0 and 1. Lower values produce more predictable and
   /// conservative responses, while higher values encourage creativity and variation.
   final double? temperature;
+
   /// Represents an AgentTemplate entity
   final ApiAgentTemplate? template;
+
   /// The thinking token budget for Anthropic extended thinking (0 = disabled)
   final int? thinkingTokenBudget;
+
   /// Defines the cumulative probability threshold for word selection, specified as a number between 0 and 1. Higher
   /// values allow for more diverse outputs, while lower values ensure focused and coherent responses.
   final double? topP;
+
   /// Last modified
   final String? updatedAt;
+
   /// Access your agent under this url
   final String? url;
+
   /// Id of user that created the agent
   final String? userId;
+
   /// Unique agent id
   final String? uuid;
+
   /// The latest version of the agent
   final String? versionHash;
+
   /// Whether this agent can use the built-in web_fetch tool to retrieve content from public web pages.
   final bool? webFetchEnabled;
+
   /// Whether this agent can use the built-in web_search tool to search the public web for current information.
   final bool? webSearchEnabled;
 
@@ -193,130 +226,207 @@ class ApiAgentPublic implements SdkJsonModel {
     Object? versionHash = sdkOmittedValue,
     Object? webFetchEnabled = sdkOmittedValue,
     Object? webSearchEnabled = sdkOmittedValue,
-  }) => ApiAgentPublic(
-    chatbot: identical(chatbot, sdkOmittedValue) ? this.chatbot : chatbot as ApiChatbot?,
-    chatbotIdentifiers: identical(
-      chatbotIdentifiers,
-      sdkOmittedValue,
-    ) ? this.chatbotIdentifiers : chatbotIdentifiers as List<ApiAgentChatbotIdentifier>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    deployment: identical(deployment, sdkOmittedValue) ? this.deployment : deployment as ApiDeployment?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    ifCase: identical(ifCase, sdkOmittedValue) ? this.ifCase : ifCase as String?,
-    instruction: identical(instruction, sdkOmittedValue) ? this.instruction : instruction as String?,
-    k: identical(k, sdkOmittedValue) ? this.k : k as int?,
-    maxTokens: identical(maxTokens, sdkOmittedValue) ? this.maxTokens : maxTokens as int?,
-    mcpServers: identical(mcpServers, sdkOmittedValue) ? this.mcpServers : mcpServers as List<ApiMcpServer>?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as ApiModel?,
-    modelRouter: identical(modelRouter, sdkOmittedValue) ? this.modelRouter : modelRouter as ApiModelRouter?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    provideCitations: identical(provideCitations, sdkOmittedValue) ? this.provideCitations : provideCitations as bool?,
-    reasoningEffort: identical(reasoningEffort, sdkOmittedValue) ? this.reasoningEffort : reasoningEffort as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    retrievalMethod: identical(
-      retrievalMethod,
-      sdkOmittedValue,
-    ) ? this.retrievalMethod : retrievalMethod as ApiRetrievalMethod?,
-    routeCreatedAt: identical(routeCreatedAt, sdkOmittedValue) ? this.routeCreatedAt : routeCreatedAt as String?,
-    routeCreatedBy: identical(routeCreatedBy, sdkOmittedValue) ? this.routeCreatedBy : routeCreatedBy as String?,
-    routeName: identical(routeName, sdkOmittedValue) ? this.routeName : routeName as String?,
-    routeUuid: identical(routeUuid, sdkOmittedValue) ? this.routeUuid : routeUuid as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    template: identical(template, sdkOmittedValue) ? this.template : template as ApiAgentTemplate?,
-    thinkingTokenBudget: identical(
-      thinkingTokenBudget,
-      sdkOmittedValue,
-    ) ? this.thinkingTokenBudget : thinkingTokenBudget as int?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    versionHash: identical(versionHash, sdkOmittedValue) ? this.versionHash : versionHash as String?,
-    webFetchEnabled: identical(webFetchEnabled, sdkOmittedValue) ? this.webFetchEnabled : webFetchEnabled as bool?,
-    webSearchEnabled: identical(webSearchEnabled, sdkOmittedValue) ? this.webSearchEnabled : webSearchEnabled as bool?,
-  );
+  }) =>
+      ApiAgentPublic(
+        chatbot: identical(chatbot, sdkOmittedValue)
+            ? this.chatbot
+            : chatbot as ApiChatbot?,
+        chatbotIdentifiers: identical(
+          chatbotIdentifiers,
+          sdkOmittedValue,
+        )
+            ? this.chatbotIdentifiers
+            : chatbotIdentifiers as List<ApiAgentChatbotIdentifier>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        deployment: identical(deployment, sdkOmittedValue)
+            ? this.deployment
+            : deployment as ApiDeployment?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        ifCase: identical(ifCase, sdkOmittedValue)
+            ? this.ifCase
+            : ifCase as String?,
+        instruction: identical(instruction, sdkOmittedValue)
+            ? this.instruction
+            : instruction as String?,
+        k: identical(k, sdkOmittedValue) ? this.k : k as int?,
+        maxTokens: identical(maxTokens, sdkOmittedValue)
+            ? this.maxTokens
+            : maxTokens as int?,
+        mcpServers: identical(mcpServers, sdkOmittedValue)
+            ? this.mcpServers
+            : mcpServers as List<ApiMcpServer>?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as ApiModel?,
+        modelRouter: identical(modelRouter, sdkOmittedValue)
+            ? this.modelRouter
+            : modelRouter as ApiModelRouter?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        provideCitations: identical(provideCitations, sdkOmittedValue)
+            ? this.provideCitations
+            : provideCitations as bool?,
+        reasoningEffort: identical(reasoningEffort, sdkOmittedValue)
+            ? this.reasoningEffort
+            : reasoningEffort as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        retrievalMethod: identical(
+          retrievalMethod,
+          sdkOmittedValue,
+        )
+            ? this.retrievalMethod
+            : retrievalMethod as ApiRetrievalMethod?,
+        routeCreatedAt: identical(routeCreatedAt, sdkOmittedValue)
+            ? this.routeCreatedAt
+            : routeCreatedAt as String?,
+        routeCreatedBy: identical(routeCreatedBy, sdkOmittedValue)
+            ? this.routeCreatedBy
+            : routeCreatedBy as String?,
+        routeName: identical(routeName, sdkOmittedValue)
+            ? this.routeName
+            : routeName as String?,
+        routeUuid: identical(routeUuid, sdkOmittedValue)
+            ? this.routeUuid
+            : routeUuid as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        template: identical(template, sdkOmittedValue)
+            ? this.template
+            : template as ApiAgentTemplate?,
+        thinkingTokenBudget: identical(
+          thinkingTokenBudget,
+          sdkOmittedValue,
+        )
+            ? this.thinkingTokenBudget
+            : thinkingTokenBudget as int?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        versionHash: identical(versionHash, sdkOmittedValue)
+            ? this.versionHash
+            : versionHash as String?,
+        webFetchEnabled: identical(webFetchEnabled, sdkOmittedValue)
+            ? this.webFetchEnabled
+            : webFetchEnabled as bool?,
+        webSearchEnabled: identical(webSearchEnabled, sdkOmittedValue)
+            ? this.webSearchEnabled
+            : webSearchEnabled as bool?,
+      );
 
-  factory ApiAgentPublic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentPublic(
-    chatbot: json['chatbot'] != null ? ApiChatbot.fromJson(json['chatbot'] as Map<String, dynamic>) : null,
-    chatbotIdentifiers: (json['chatbot_identifiers'] as List?)?.map(
-      (e) => ApiAgentChatbotIdentifier.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    createdAt: json['created_at'] as String?,
-    deployment: json['deployment'] != null ? ApiDeployment.fromJson(json['deployment'] as Map<String, dynamic>) : null,
-    description: json['description'] as String?,
-    ifCase: json['if_case'] as String?,
-    instruction: json['instruction'] as String?,
-    k: (json['k'] as num?)?.toInt(),
-    maxTokens: (json['max_tokens'] as num?)?.toInt(),
-    mcpServers: (json['mcp_servers'] as List?)?.map((e) => ApiMcpServer.fromJson(e as Map<String, dynamic>)).toList(),
-    model: json['model'] != null ? ApiModel.fromJson(json['model'] as Map<String, dynamic>) : null,
-    modelRouter: json['model_router'] != null ? ApiModelRouter.fromJson(
-      json['model_router'] as Map<String, dynamic>
-    ) : null,
-    name: json['name'] as String?,
-    projectId: json['project_id'] as String?,
-    provideCitations: json['provide_citations'] as bool?,
-    reasoningEffort: json['reasoning_effort'] as String?,
-    region: json['region'] as String?,
-    retrievalMethod: json['retrieval_method'] != null
-      ? ApiRetrievalMethod.fromJson(json['retrieval_method'] as String)
-      : null,
-    routeCreatedAt: json['route_created_at'] as String?,
-    routeCreatedBy: json['route_created_by'] as String?,
-    routeName: json['route_name'] as String?,
-    routeUuid: json['route_uuid'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    template: json['template'] != null ? ApiAgentTemplate.fromJson(json['template'] as Map<String, dynamic>) : null,
-    thinkingTokenBudget: (json['thinking_token_budget'] as num?)?.toInt(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    updatedAt: json['updated_at'] as String?,
-    url: json['url'] as String?,
-    userId: json['user_id'] as String?,
-    uuid: json['uuid'] as String?,
-    versionHash: json['version_hash'] as String?,
-    webFetchEnabled: json['web_fetch_enabled'] as bool?,
-    webSearchEnabled: json['web_search_enabled'] as bool?,
-  ), json);
+  factory ApiAgentPublic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiAgentPublic(
+        chatbot: json['chatbot'] != null
+            ? ApiChatbot.fromJson(json['chatbot'] as Map<String, dynamic>)
+            : null,
+        chatbotIdentifiers: (json['chatbot_identifiers'] as List?)
+            ?.map((e) =>
+                ApiAgentChatbotIdentifier.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        createdAt: json['created_at'] as String?,
+        deployment: json['deployment'] != null
+            ? ApiDeployment.fromJson(json['deployment'] as Map<String, dynamic>)
+            : null,
+        description: json['description'] as String?,
+        ifCase: json['if_case'] as String?,
+        instruction: json['instruction'] as String?,
+        k: (json['k'] as num?)?.toInt(),
+        maxTokens: (json['max_tokens'] as num?)?.toInt(),
+        mcpServers: (json['mcp_servers'] as List?)
+            ?.map((e) => ApiMcpServer.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        model: json['model'] != null
+            ? ApiModel.fromJson(json['model'] as Map<String, dynamic>)
+            : null,
+        modelRouter: json['model_router'] != null
+            ? ApiModelRouter.fromJson(
+                json['model_router'] as Map<String, dynamic>)
+            : null,
+        name: json['name'] as String?,
+        projectId: json['project_id'] as String?,
+        provideCitations: json['provide_citations'] as bool?,
+        reasoningEffort: json['reasoning_effort'] as String?,
+        region: json['region'] as String?,
+        retrievalMethod: json['retrieval_method'] != null
+            ? ApiRetrievalMethod.fromJson(json['retrieval_method'] as String)
+            : null,
+        routeCreatedAt: json['route_created_at'] as String?,
+        routeCreatedBy: json['route_created_by'] as String?,
+        routeName: json['route_name'] as String?,
+        routeUuid: json['route_uuid'] as String?,
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+        temperature: (json['temperature'] as num?)?.toDouble(),
+        template: json['template'] != null
+            ? ApiAgentTemplate.fromJson(
+                json['template'] as Map<String, dynamic>)
+            : null,
+        thinkingTokenBudget: (json['thinking_token_budget'] as num?)?.toInt(),
+        topP: (json['top_p'] as num?)?.toDouble(),
+        updatedAt: json['updated_at'] as String?,
+        url: json['url'] as String?,
+        userId: json['user_id'] as String?,
+        uuid: json['uuid'] as String?,
+        versionHash: json['version_hash'] as String?,
+        webFetchEnabled: json['web_fetch_enabled'] as bool?,
+        webSearchEnabled: json['web_search_enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (chatbot case final value?) 'chatbot': value.toJson(),
-    if (chatbotIdentifiers case final value?) 'chatbot_identifiers': value.map((item) => item.toJson()).toList(),
-    if (createdAt case final value?) 'created_at': value,
-    if (deployment case final value?) 'deployment': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (ifCase case final value?) 'if_case': value,
-    if (instruction case final value?) 'instruction': value,
-    if (k case final value?) 'k': value,
-    if (maxTokens case final value?) 'max_tokens': value,
-    if (mcpServers case final value?) 'mcp_servers': value.map((item) => item.toJson()).toList(),
-    if (model case final value?) 'model': value.toJson(),
-    if (modelRouter case final value?) 'model_router': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (projectId case final value?) 'project_id': value,
-    if (provideCitations case final value?) 'provide_citations': value,
-    if (reasoningEffort case final value?) 'reasoning_effort': value,
-    if (region case final value?) 'region': value,
-    if (retrievalMethod case final value?) 'retrieval_method': value.toJson(),
-    if (routeCreatedAt case final value?) 'route_created_at': value,
-    if (routeCreatedBy case final value?) 'route_created_by': value,
-    if (routeName case final value?) 'route_name': value,
-    if (routeUuid case final value?) 'route_uuid': value,
-    if (tags case final value?) 'tags': value,
-    if (temperature case final value?) 'temperature': value,
-    if (template case final value?) 'template': value.toJson(),
-    if (thinkingTokenBudget case final value?) 'thinking_token_budget': value,
-    if (topP case final value?) 'top_p': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (url case final value?) 'url': value,
-    if (userId case final value?) 'user_id': value,
-    if (uuid case final value?) 'uuid': value,
-    if (versionHash case final value?) 'version_hash': value,
-    if (webFetchEnabled case final value?) 'web_fetch_enabled': value,
-    if (webSearchEnabled case final value?) 'web_search_enabled': value,
-  };
+        if (chatbot case final value?) 'chatbot': value.toJson(),
+        if (chatbotIdentifiers case final value?)
+          'chatbot_identifiers': value.map((item) => item.toJson()).toList(),
+        if (createdAt case final value?) 'created_at': value,
+        if (deployment case final value?) 'deployment': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (ifCase case final value?) 'if_case': value,
+        if (instruction case final value?) 'instruction': value,
+        if (k case final value?) 'k': value,
+        if (maxTokens case final value?) 'max_tokens': value,
+        if (mcpServers case final value?)
+          'mcp_servers': value.map((item) => item.toJson()).toList(),
+        if (model case final value?) 'model': value.toJson(),
+        if (modelRouter case final value?) 'model_router': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (projectId case final value?) 'project_id': value,
+        if (provideCitations case final value?) 'provide_citations': value,
+        if (reasoningEffort case final value?) 'reasoning_effort': value,
+        if (region case final value?) 'region': value,
+        if (retrievalMethod case final value?)
+          'retrieval_method': value.toJson(),
+        if (routeCreatedAt case final value?) 'route_created_at': value,
+        if (routeCreatedBy case final value?) 'route_created_by': value,
+        if (routeName case final value?) 'route_name': value,
+        if (routeUuid case final value?) 'route_uuid': value,
+        if (tags case final value?) 'tags': value,
+        if (temperature case final value?) 'temperature': value,
+        if (template case final value?) 'template': value.toJson(),
+        if (thinkingTokenBudget case final value?)
+          'thinking_token_budget': value,
+        if (topP case final value?) 'top_p': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (url case final value?) 'url': value,
+        if (userId case final value?) 'user_id': value,
+        if (uuid case final value?) 'uuid': value,
+        if (versionHash case final value?) 'version_hash': value,
+        if (webFetchEnabled case final value?) 'web_fetch_enabled': value,
+        if (webSearchEnabled case final value?) 'web_search_enabled': value,
+      };
 }

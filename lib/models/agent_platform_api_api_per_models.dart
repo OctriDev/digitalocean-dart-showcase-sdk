@@ -9,12 +9,15 @@ part of 'agent_platform_api_api_per.dart';
 class ApiPerEpochResultSummary implements SdkJsonModel {
   /// 1-indexed epoch number (1 = first pass).
   final int? epoch;
+
   /// Optional `double`-formatted value serialized in the `overall_score_percent` wire field.
   final double? overallScorePercent;
+
   /// Optional `int64`-formatted value serialized in the `rows_scored` wire field.
   final int? rowsScored;
 
-  const ApiPerEpochResultSummary({this.epoch, this.overallScorePercent, this.rowsScored});
+  const ApiPerEpochResultSummary(
+      {this.epoch, this.overallScorePercent, this.rowsScored});
 
   ApiPerEpochResultSummary Function({
     int? epoch,
@@ -26,27 +29,37 @@ class ApiPerEpochResultSummary implements SdkJsonModel {
     Object? epoch = sdkOmittedValue,
     Object? overallScorePercent = sdkOmittedValue,
     Object? rowsScored = sdkOmittedValue,
-  }) => ApiPerEpochResultSummary(
-    epoch: identical(epoch, sdkOmittedValue) ? this.epoch : epoch as int?,
-    overallScorePercent: identical(
-      overallScorePercent,
-      sdkOmittedValue,
-    ) ? this.overallScorePercent : overallScorePercent as double?,
-    rowsScored: identical(rowsScored, sdkOmittedValue) ? this.rowsScored : rowsScored as int?,
-  );
+  }) =>
+      ApiPerEpochResultSummary(
+        epoch: identical(epoch, sdkOmittedValue) ? this.epoch : epoch as int?,
+        overallScorePercent: identical(
+          overallScorePercent,
+          sdkOmittedValue,
+        )
+            ? this.overallScorePercent
+            : overallScorePercent as double?,
+        rowsScored: identical(rowsScored, sdkOmittedValue)
+            ? this.rowsScored
+            : rowsScored as int?,
+      );
 
-  factory ApiPerEpochResultSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPerEpochResultSummary(
-    epoch: (json['epoch'] as num?)?.toInt(),
-    overallScorePercent: (json['overall_score_percent'] as num?)?.toDouble(),
-    rowsScored: (json['rows_scored'] as num?)?.toInt(),
-  ), json);
+  factory ApiPerEpochResultSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiPerEpochResultSummary(
+            epoch: (json['epoch'] as num?)?.toInt(),
+            overallScorePercent:
+                (json['overall_score_percent'] as num?)?.toDouble(),
+            rowsScored: (json['rows_scored'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (epoch case final value?) 'epoch': value,
-    if (overallScorePercent case final value?) 'overall_score_percent': value,
-    if (rowsScored case final value?) 'rows_scored': value,
-  };
+        if (epoch case final value?) 'epoch': value,
+        if (overallScorePercent case final value?)
+          'overall_score_percent': value,
+        if (rowsScored case final value?) 'rows_scored': value,
+      };
 }
 
 /// Per-model breakdown of an evaluation run. Set on router evaluations to
@@ -59,22 +72,31 @@ class ApiPerModelResultSummaries implements SdkJsonModel {
 
   const ApiPerModelResultSummaries({this.summaries});
 
-  ApiPerModelResultSummaries Function({List<ApiPerModelResultSummary>? summaries}) get copyWith => _copyWith;
+  ApiPerModelResultSummaries Function(
+      {List<ApiPerModelResultSummary>? summaries}) get copyWith => _copyWith;
 
-  ApiPerModelResultSummaries _copyWith({Object? summaries = sdkOmittedValue}) => ApiPerModelResultSummaries(
-    summaries: identical(summaries, sdkOmittedValue) ? this.summaries : summaries as List<ApiPerModelResultSummary>?,
-  );
+  ApiPerModelResultSummaries _copyWith({Object? summaries = sdkOmittedValue}) =>
+      ApiPerModelResultSummaries(
+        summaries: identical(summaries, sdkOmittedValue)
+            ? this.summaries
+            : summaries as List<ApiPerModelResultSummary>?,
+      );
 
-  factory ApiPerModelResultSummaries.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPerModelResultSummaries(
-    summaries: (json['summaries'] as List?)?.map(
-      (e) => ApiPerModelResultSummary.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiPerModelResultSummaries.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiPerModelResultSummaries(
+            summaries: (json['summaries'] as List?)
+                ?.map((e) => ApiPerModelResultSummary.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (summaries case final value?) 'summaries': value.map((item) => item.toJson()).toList(),
-  };
+        if (summaries case final value?)
+          'summaries': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Aggregated evaluation results for a single underlying model in a router
@@ -83,15 +105,22 @@ class ApiPerModelResultSummary implements SdkJsonModel {
   /// Pass/fail rate for each metric, computed over only the prompts
   /// routed to this model.
   final List<ApiMetricResultSummary>? metricSummaries;
+
   /// The underlying model these results are for, such as
   /// `Llama 3.3 Instruct (70B)`.
   final String? modelName;
+
   /// All performance metrics are for the candidate model unless noted otherwise.
   final ApiPerformanceMetrics? performanceMetrics;
+
   /// Number of prompts in the run that were routed to this model.
   final int? promptCount;
 
-  const ApiPerModelResultSummary({this.metricSummaries, this.modelName, this.performanceMetrics, this.promptCount});
+  const ApiPerModelResultSummary(
+      {this.metricSummaries,
+      this.modelName,
+      this.performanceMetrics,
+      this.promptCount});
 
   ApiPerModelResultSummary Function({
     List<ApiMetricResultSummary>? metricSummaries,
@@ -105,37 +134,53 @@ class ApiPerModelResultSummary implements SdkJsonModel {
     Object? modelName = sdkOmittedValue,
     Object? performanceMetrics = sdkOmittedValue,
     Object? promptCount = sdkOmittedValue,
-  }) => ApiPerModelResultSummary(
-    metricSummaries: identical(
-      metricSummaries,
-      sdkOmittedValue,
-    ) ? this.metricSummaries : metricSummaries as List<ApiMetricResultSummary>?,
-    modelName: identical(modelName, sdkOmittedValue) ? this.modelName : modelName as String?,
-    performanceMetrics: identical(
-      performanceMetrics,
-      sdkOmittedValue,
-    ) ? this.performanceMetrics : performanceMetrics as ApiPerformanceMetrics?,
-    promptCount: identical(promptCount, sdkOmittedValue) ? this.promptCount : promptCount as int?,
-  );
+  }) =>
+      ApiPerModelResultSummary(
+        metricSummaries: identical(
+          metricSummaries,
+          sdkOmittedValue,
+        )
+            ? this.metricSummaries
+            : metricSummaries as List<ApiMetricResultSummary>?,
+        modelName: identical(modelName, sdkOmittedValue)
+            ? this.modelName
+            : modelName as String?,
+        performanceMetrics: identical(
+          performanceMetrics,
+          sdkOmittedValue,
+        )
+            ? this.performanceMetrics
+            : performanceMetrics as ApiPerformanceMetrics?,
+        promptCount: identical(promptCount, sdkOmittedValue)
+            ? this.promptCount
+            : promptCount as int?,
+      );
 
-  factory ApiPerModelResultSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPerModelResultSummary(
-    metricSummaries: (json['metric_summaries'] as List?)?.map(
-      (e) => ApiMetricResultSummary.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    modelName: json['model_name'] as String?,
-    performanceMetrics: json['performance_metrics'] != null ? ApiPerformanceMetrics.fromJson(
-      json['performance_metrics'] as Map<String, dynamic>
-    ) : null,
-    promptCount: (json['prompt_count'] as num?)?.toInt(),
-  ), json);
+  factory ApiPerModelResultSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiPerModelResultSummary(
+            metricSummaries: (json['metric_summaries'] as List?)
+                ?.map((e) =>
+                    ApiMetricResultSummary.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            modelName: json['model_name'] as String?,
+            performanceMetrics: json['performance_metrics'] != null
+                ? ApiPerformanceMetrics.fromJson(
+                    json['performance_metrics'] as Map<String, dynamic>)
+                : null,
+            promptCount: (json['prompt_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metricSummaries case final value?) 'metric_summaries': value.map((item) => item.toJson()).toList(),
-    if (modelName case final value?) 'model_name': value,
-    if (performanceMetrics case final value?) 'performance_metrics': value.toJson(),
-    if (promptCount case final value?) 'prompt_count': value,
-  };
+        if (metricSummaries case final value?)
+          'metric_summaries': value.map((item) => item.toJson()).toList(),
+        if (modelName case final value?) 'model_name': value,
+        if (performanceMetrics case final value?)
+          'performance_metrics': value.toJson(),
+        if (promptCount case final value?) 'prompt_count': value,
+      };
 }
 
 /// Per-task breakdown of an evaluation run. Set on router evaluations to
@@ -148,22 +193,31 @@ class ApiPerTaskResultSummaries implements SdkJsonModel {
 
   const ApiPerTaskResultSummaries({this.summaries});
 
-  ApiPerTaskResultSummaries Function({List<ApiPerTaskResultSummary>? summaries}) get copyWith => _copyWith;
+  ApiPerTaskResultSummaries Function({List<ApiPerTaskResultSummary>? summaries})
+      get copyWith => _copyWith;
 
-  ApiPerTaskResultSummaries _copyWith({Object? summaries = sdkOmittedValue}) => ApiPerTaskResultSummaries(
-    summaries: identical(summaries, sdkOmittedValue) ? this.summaries : summaries as List<ApiPerTaskResultSummary>?,
-  );
+  ApiPerTaskResultSummaries _copyWith({Object? summaries = sdkOmittedValue}) =>
+      ApiPerTaskResultSummaries(
+        summaries: identical(summaries, sdkOmittedValue)
+            ? this.summaries
+            : summaries as List<ApiPerTaskResultSummary>?,
+      );
 
-  factory ApiPerTaskResultSummaries.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPerTaskResultSummaries(
-    summaries: (json['summaries'] as List?)?.map(
-      (e) => ApiPerTaskResultSummary.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiPerTaskResultSummaries.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiPerTaskResultSummaries(
+            summaries: (json['summaries'] as List?)
+                ?.map((e) =>
+                    ApiPerTaskResultSummary.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (summaries case final value?) 'summaries': value.map((item) => item.toJson()).toList(),
-  };
+        if (summaries case final value?)
+          'summaries': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Aggregated evaluation results for a single routing task category in a
@@ -172,16 +226,23 @@ class ApiPerTaskResultSummary implements SdkJsonModel {
   /// Pass/fail rate for each metric, computed over only the prompts in
   /// this task category.
   final List<ApiMetricResultSummary>? metricSummaries;
+
   /// All performance metrics are for the candidate model unless noted otherwise.
   final ApiPerformanceMetrics? performanceMetrics;
+
   /// Number of prompts in the run that were classified into this task
   /// category.
   final int? promptCount;
+
   /// The routing task category these results are for, such as
   /// `Coding & brainstorming` or `Summarization`.
   final String? taskName;
 
-  const ApiPerTaskResultSummary({this.metricSummaries, this.performanceMetrics, this.promptCount, this.taskName});
+  const ApiPerTaskResultSummary(
+      {this.metricSummaries,
+      this.performanceMetrics,
+      this.promptCount,
+      this.taskName});
 
   ApiPerTaskResultSummary Function({
     List<ApiMetricResultSummary>? metricSummaries,
@@ -195,35 +256,51 @@ class ApiPerTaskResultSummary implements SdkJsonModel {
     Object? performanceMetrics = sdkOmittedValue,
     Object? promptCount = sdkOmittedValue,
     Object? taskName = sdkOmittedValue,
-  }) => ApiPerTaskResultSummary(
-    metricSummaries: identical(
-      metricSummaries,
-      sdkOmittedValue,
-    ) ? this.metricSummaries : metricSummaries as List<ApiMetricResultSummary>?,
-    performanceMetrics: identical(
-      performanceMetrics,
-      sdkOmittedValue,
-    ) ? this.performanceMetrics : performanceMetrics as ApiPerformanceMetrics?,
-    promptCount: identical(promptCount, sdkOmittedValue) ? this.promptCount : promptCount as int?,
-    taskName: identical(taskName, sdkOmittedValue) ? this.taskName : taskName as String?,
-  );
+  }) =>
+      ApiPerTaskResultSummary(
+        metricSummaries: identical(
+          metricSummaries,
+          sdkOmittedValue,
+        )
+            ? this.metricSummaries
+            : metricSummaries as List<ApiMetricResultSummary>?,
+        performanceMetrics: identical(
+          performanceMetrics,
+          sdkOmittedValue,
+        )
+            ? this.performanceMetrics
+            : performanceMetrics as ApiPerformanceMetrics?,
+        promptCount: identical(promptCount, sdkOmittedValue)
+            ? this.promptCount
+            : promptCount as int?,
+        taskName: identical(taskName, sdkOmittedValue)
+            ? this.taskName
+            : taskName as String?,
+      );
 
-  factory ApiPerTaskResultSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPerTaskResultSummary(
-    metricSummaries: (json['metric_summaries'] as List?)?.map(
-      (e) => ApiMetricResultSummary.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    performanceMetrics: json['performance_metrics'] != null ? ApiPerformanceMetrics.fromJson(
-      json['performance_metrics'] as Map<String, dynamic>
-    ) : null,
-    promptCount: (json['prompt_count'] as num?)?.toInt(),
-    taskName: json['task_name'] as String?,
-  ), json);
+  factory ApiPerTaskResultSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiPerTaskResultSummary(
+            metricSummaries: (json['metric_summaries'] as List?)
+                ?.map((e) =>
+                    ApiMetricResultSummary.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            performanceMetrics: json['performance_metrics'] != null
+                ? ApiPerformanceMetrics.fromJson(
+                    json['performance_metrics'] as Map<String, dynamic>)
+                : null,
+            promptCount: (json['prompt_count'] as num?)?.toInt(),
+            taskName: json['task_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metricSummaries case final value?) 'metric_summaries': value.map((item) => item.toJson()).toList(),
-    if (performanceMetrics case final value?) 'performance_metrics': value.toJson(),
-    if (promptCount case final value?) 'prompt_count': value,
-    if (taskName case final value?) 'task_name': value,
-  };
+        if (metricSummaries case final value?)
+          'metric_summaries': value.map((item) => item.toJson()).toList(),
+        if (performanceMetrics case final value?)
+          'performance_metrics': value.toJson(),
+        if (promptCount case final value?) 'prompt_count': value,
+        if (taskName case final value?) 'task_name': value,
+      };
 }

@@ -13,18 +13,22 @@ class LinkToFirstPage implements SdkJsonModel {
 
   LinkToFirstPage Function({String? first}) get copyWith => _copyWith;
 
-  LinkToFirstPage _copyWith({Object? first = sdkOmittedValue}) => LinkToFirstPage(
-    first: identical(first, sdkOmittedValue) ? this.first : first as String?,
-  );
+  LinkToFirstPage _copyWith({Object? first = sdkOmittedValue}) =>
+      LinkToFirstPage(
+        first:
+            identical(first, sdkOmittedValue) ? this.first : first as String?,
+      );
 
-  factory LinkToFirstPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LinkToFirstPage(
-    first: json['first'] as String?,
-  ), json);
+  factory LinkToFirstPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LinkToFirstPage(
+        first: json['first'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (first case final value?) 'first': value,
-  };
+        if (first case final value?) 'first': value,
+      };
 }
 
 /// Typed representation of the `LinkToLastPage` API schema.
@@ -37,17 +41,19 @@ class LinkToLastPage implements SdkJsonModel {
   LinkToLastPage Function({String? last}) get copyWith => _copyWith;
 
   LinkToLastPage _copyWith({Object? last = sdkOmittedValue}) => LinkToLastPage(
-    last: identical(last, sdkOmittedValue) ? this.last : last as String?,
-  );
+        last: identical(last, sdkOmittedValue) ? this.last : last as String?,
+      );
 
-  factory LinkToLastPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LinkToLastPage(
-    last: json['last'] as String?,
-  ), json);
+  factory LinkToLastPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LinkToLastPage(
+        last: json['last'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (last case final value?) 'last': value,
-  };
+        if (last case final value?) 'last': value,
+      };
 }
 
 /// Typed representation of the `LinkToNextPage` API schema.
@@ -60,17 +66,19 @@ class LinkToNextPage implements SdkJsonModel {
   LinkToNextPage Function({String? next}) get copyWith => _copyWith;
 
   LinkToNextPage _copyWith({Object? next = sdkOmittedValue}) => LinkToNextPage(
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-  );
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+      );
 
-  factory LinkToNextPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LinkToNextPage(
-    next: json['next'] as String?,
-  ), json);
+  factory LinkToNextPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LinkToNextPage(
+        next: json['next'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (next case final value?) 'next': value,
-  };
+        if (next case final value?) 'next': value,
+      };
 }
 
 /// Typed representation of the `LinkToPrevPage` API schema.
@@ -83,15 +91,17 @@ class LinkToPrevPage implements SdkJsonModel {
   LinkToPrevPage Function({String? prev}) get copyWith => _copyWith;
 
   LinkToPrevPage _copyWith({Object? prev = sdkOmittedValue}) => LinkToPrevPage(
-    prev: identical(prev, sdkOmittedValue) ? this.prev : prev as String?,
-  );
+        prev: identical(prev, sdkOmittedValue) ? this.prev : prev as String?,
+      );
 
-  factory LinkToPrevPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LinkToPrevPage(
-    prev: json['prev'] as String?,
-  ), json);
+  factory LinkToPrevPage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LinkToPrevPage(
+        prev: json['prev'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (prev case final value?) 'prev': value,
-  };
+        if (prev case final value?) 'prev': value,
+      };
 }

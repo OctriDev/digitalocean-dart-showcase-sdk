@@ -10,23 +10,33 @@ class DataPlaneSearchToolsResponseOutput implements SdkJsonModel {
 
   const DataPlaneSearchToolsResponseOutput({this.results});
 
-  DataPlaneSearchToolsResponseOutput Function({List<SearchToolsGroup>? results}) get copyWith => _copyWith;
+  DataPlaneSearchToolsResponseOutput Function({List<SearchToolsGroup>? results})
+      get copyWith => _copyWith;
 
   DataPlaneSearchToolsResponseOutput _copyWith(
-    {Object? results = sdkOmittedValue}
-  ) => DataPlaneSearchToolsResponseOutput(
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<SearchToolsGroup>?,
-  );
+          {Object? results = sdkOmittedValue}) =>
+      DataPlaneSearchToolsResponseOutput(
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<SearchToolsGroup>?,
+      );
 
-  factory DataPlaneSearchToolsResponseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataPlaneSearchToolsResponseOutput(
-    results: (json['results'] as List?)?.map((e) => SearchToolsGroup.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory DataPlaneSearchToolsResponseOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DataPlaneSearchToolsResponseOutput(
+            results: (json['results'] as List?)
+                ?.map(
+                    (e) => SearchToolsGroup.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (results case final value?) 'results': value.map((item) => item.toJson()).toList(),
-  };
+        if (results case final value?)
+          'results': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `DataPlaneSearchToolsResponse` API schema.
@@ -34,10 +44,13 @@ class DataPlaneSearchToolsResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `status` wire field.
   final ToolResultStatus status;
   final DataPlaneSearchToolsResponseOutput? output;
+
   /// Describes why a request or tool call failed and whether retrying can help.
   final ErrorEnvelope? error;
+
   /// A unique identifier for this call. Include it when contacting support.
   final String callId;
+
   /// Additional result metadata. Keys include:
   /// - `status`: `requires_approval`, `requires_authorization`, or
   ///   `requires_connection_configuration` when the call stopped before
@@ -51,7 +64,12 @@ class DataPlaneSearchToolsResponse implements SdkJsonModel {
   /// - `output_view`: the output view applied to the result.
   final Map<String, Object?>? meta;
 
-  const DataPlaneSearchToolsResponse({required this.status, this.output, this.error, required this.callId, this.meta});
+  const DataPlaneSearchToolsResponse(
+      {required this.status,
+      this.output,
+      this.error,
+      required this.callId,
+      this.meta});
 
   DataPlaneSearchToolsResponse Function({
     ToolResultStatus status,
@@ -67,38 +85,56 @@ class DataPlaneSearchToolsResponse implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? callId = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => DataPlaneSearchToolsResponse(
-    status: identical(status, sdkOmittedValue) ? this.status : status as ToolResultStatus,
-    output: identical(output, sdkOmittedValue) ? this.output : output as DataPlaneSearchToolsResponseOutput?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as ErrorEnvelope?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as Map<String, Object?>?,
-  );
+  }) =>
+      DataPlaneSearchToolsResponse(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ToolResultStatus,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as DataPlaneSearchToolsResponseOutput?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ErrorEnvelope?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as Map<String, Object?>?,
+      );
 
   factory DataPlaneSearchToolsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DataPlaneSearchToolsResponse(
-    status: sdkRequired<ToolResultStatus>(
-      json['status'] != null ? ToolResultStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    output: json['output'] != null
-      ? DataPlaneSearchToolsResponseOutput.fromJson(json['output'] as Map<String, dynamic>)
-      : null,
-    error: json['error'] != null ? ErrorEnvelope.fromJson(json['error'] as Map<String, dynamic>) : null,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    meta: json['_meta'] == null
-      ? null
-      : Map<String, dynamic>.from(json['_meta'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+      sdkKeepRawJson(
+          DataPlaneSearchToolsResponse(
+            status: sdkRequired<ToolResultStatus>(
+              json['status'] != null
+                  ? ToolResultStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            output: json['output'] != null
+                ? DataPlaneSearchToolsResponseOutput.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+            error: json['error'] != null
+                ? ErrorEnvelope.fromJson(json['error'] as Map<String, dynamic>)
+                : null,
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            meta: json['_meta'] == null
+                ? null
+                : Map<String, dynamic>.from(json['_meta'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-    if (output case final value?) 'output': value.toJson(),
-    if (error case final value?) 'error': value.toJson(),
-    'call_id': callId,
-    if (meta case final value?) '_meta': value,
-  };
+        'status': status.toJson(),
+        if (output case final value?) 'output': value.toJson(),
+        if (error case final value?) 'error': value.toJson(),
+        'call_id': callId,
+        if (meta case final value?) '_meta': value,
+      };
 }
 
 /// Typed representation of the `SearchQuery` API schema.
@@ -107,43 +143,58 @@ class SearchQuery implements SdkJsonModel {
   /// the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search terms, with at
   /// least one letter or digit.
   final String useCase;
+
   /// Known workflow inputs as one string of comma-separated `key:value` pairs, such as identifiers or settings. Used as
   /// context, not for keyword matching.
   final String? knownFields;
 
   const SearchQuery({required this.useCase, this.knownFields});
 
-  SearchQuery Function({String useCase, String? knownFields}) get copyWith => _copyWith;
+  SearchQuery Function({String useCase, String? knownFields}) get copyWith =>
+      _copyWith;
 
-  SearchQuery _copyWith({Object? useCase = sdkOmittedValue, Object? knownFields = sdkOmittedValue}) => SearchQuery(
-    useCase: identical(useCase, sdkOmittedValue) ? this.useCase : useCase as String,
-    knownFields: identical(knownFields, sdkOmittedValue) ? this.knownFields : knownFields as String?,
-  );
+  SearchQuery _copyWith(
+          {Object? useCase = sdkOmittedValue,
+          Object? knownFields = sdkOmittedValue}) =>
+      SearchQuery(
+        useCase: identical(useCase, sdkOmittedValue)
+            ? this.useCase
+            : useCase as String,
+        knownFields: identical(knownFields, sdkOmittedValue)
+            ? this.knownFields
+            : knownFields as String?,
+      );
 
-  factory SearchQuery.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SearchQuery(
-    useCase: sdkRequired<String>(json['use_case'] as String?, 'use_case'),
-    knownFields: json['known_fields'] as String?,
-  ), json);
+  factory SearchQuery.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SearchQuery(
+        useCase: sdkRequired<String>(json['use_case'] as String?, 'use_case'),
+        knownFields: json['known_fields'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'use_case': useCase,
-    if (knownFields case final value?) 'known_fields': value,
-  };
+        'use_case': useCase,
+        if (knownFields case final value?) 'known_fields': value,
+      };
 }
 
 /// The results for one query, in request order.
 class SearchToolsGroup implements SdkJsonModel {
   /// The 1-based position of the query in the request.
   final int? index;
+
   /// The query's `use_case`.
   final String? useCase;
+
   /// Optional array value serialized in the `results` wire field.
   final List<SearchToolsResult>? results;
+
   /// A suggested next step. Present only when no tools matched.
   final String? guidance;
 
-  const SearchToolsGroup({this.index, this.useCase, this.results, this.guidance});
+  const SearchToolsGroup(
+      {this.index, this.useCase, this.results, this.guidance});
 
   SearchToolsGroup Function({
     int? index,
@@ -157,27 +208,41 @@ class SearchToolsGroup implements SdkJsonModel {
     Object? useCase = sdkOmittedValue,
     Object? results = sdkOmittedValue,
     Object? guidance = sdkOmittedValue,
-  }) => SearchToolsGroup(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int?,
-    useCase: identical(useCase, sdkOmittedValue) ? this.useCase : useCase as String?,
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<SearchToolsResult>?,
-    guidance: identical(guidance, sdkOmittedValue) ? this.guidance : guidance as String?,
-  );
+  }) =>
+      SearchToolsGroup(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int?,
+        useCase: identical(useCase, sdkOmittedValue)
+            ? this.useCase
+            : useCase as String?,
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<SearchToolsResult>?,
+        guidance: identical(guidance, sdkOmittedValue)
+            ? this.guidance
+            : guidance as String?,
+      );
 
-  factory SearchToolsGroup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SearchToolsGroup(
-    index: (json['index'] as num?)?.toInt(),
-    useCase: json['use_case'] as String?,
-    results: (json['results'] as List?)?.map((e) => SearchToolsResult.fromJson(e as Map<String, dynamic>)).toList(),
-    guidance: json['guidance'] as String?,
-  ), json);
+  factory SearchToolsGroup.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SearchToolsGroup(
+            index: (json['index'] as num?)?.toInt(),
+            useCase: json['use_case'] as String?,
+            results: (json['results'] as List?)
+                ?.map((e) =>
+                    SearchToolsResult.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            guidance: json['guidance'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (index case final value?) 'index': value,
-    if (useCase case final value?) 'use_case': value,
-    if (results case final value?) 'results': value.map((item) => item.toJson()).toList(),
-    if (guidance case final value?) 'guidance': value,
-  };
+        if (index case final value?) 'index': value,
+        if (useCase case final value?) 'use_case': value,
+        if (results case final value?)
+          'results': value.map((item) => item.toJson()).toList(),
+        if (guidance case final value?) 'guidance': value,
+      };
 }
 
 /// Typed representation of the `SearchToolsRequest` API schema.
@@ -185,14 +250,18 @@ class SearchToolsRequest implements SdkJsonModel {
   /// Independent search queries. Split separate actions into separate queries. Each query is searched on its own and
   /// gets its own result group.
   final List<SearchQuery> queries;
+
   /// Restricts every query to these providers.
   final List<String>? providers;
+
   /// Restricts every query to tools with these tags.
   final List<String>? tags;
+
   /// The maximum number of tools returned per query. Values above 50 are capped at 50.
   final int? limit;
 
-  const SearchToolsRequest({required this.queries, this.providers, this.tags, this.limit});
+  const SearchToolsRequest(
+      {required this.queries, this.providers, this.tags, this.limit});
 
   SearchToolsRequest Function({
     List<SearchQuery> queries,
@@ -206,48 +275,72 @@ class SearchToolsRequest implements SdkJsonModel {
     Object? providers = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? limit = sdkOmittedValue,
-  }) => SearchToolsRequest(
-    queries: identical(queries, sdkOmittedValue) ? this.queries : queries as List<SearchQuery>,
-    providers: identical(providers, sdkOmittedValue) ? this.providers : providers as List<String>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-  );
+  }) =>
+      SearchToolsRequest(
+        queries: identical(queries, sdkOmittedValue)
+            ? this.queries
+            : queries as List<SearchQuery>,
+        providers: identical(providers, sdkOmittedValue)
+            ? this.providers
+            : providers as List<String>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+      );
 
-  factory SearchToolsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SearchToolsRequest(
-    queries: sdkRequired<List<SearchQuery>>(
-      (json['queries'] as List?)?.map((e) => SearchQuery.fromJson(e as Map<String, dynamic>)).toList(),
-      'queries',
-    ),
-    providers: (json['providers'] as List?)?.map((e) => e as String).toList(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    limit: (json['limit'] as num?)?.toInt(),
-  ), json);
+  factory SearchToolsRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SearchToolsRequest(
+            queries: sdkRequired<List<SearchQuery>>(
+              (json['queries'] as List?)
+                  ?.map((e) => SearchQuery.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'queries',
+            ),
+            providers:
+                (json['providers'] as List?)?.map((e) => e as String).toList(),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            limit: (json['limit'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'queries': queries.map((item) => item.toJson()).toList(),
-    if (providers case final value?) 'providers': value,
-    if (tags case final value?) 'tags': value,
-    if (limit case final value?) 'limit': value,
-  };
+        'queries': queries.map((item) => item.toJson()).toList(),
+        if (providers case final value?) 'providers': value,
+        if (tags case final value?) 'tags': value,
+        if (limit case final value?) 'limit': value,
+      };
 }
 
 /// A tool that matched a query.
 class SearchToolsResult implements SdkJsonModel {
   /// The provider-qualified tool name. Pass it as `tool` to invoke the tool.
   final String? name;
+
   /// Optional `string` value serialized in the `version` wire field.
   final String? version;
+
   /// Optional `string` value serialized in the `title` wire field.
   final String? title;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// The JSON Schema for the tool's `arguments`.
   final Map<String, Object?>? inputSchema;
+
   /// The relevance score. Higher is more relevant.
   final double? score;
 
-  const SearchToolsResult({this.name, this.version, this.title, this.description, this.inputSchema, this.score});
+  const SearchToolsResult(
+      {this.name,
+      this.version,
+      this.title,
+      this.description,
+      this.inputSchema,
+      this.score});
 
   SearchToolsResult Function({
     String? name,
@@ -265,33 +358,46 @@ class SearchToolsResult implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? inputSchema = sdkOmittedValue,
     Object? score = sdkOmittedValue,
-  }) => SearchToolsResult(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, Object?>?,
-    score: identical(score, sdkOmittedValue) ? this.score : score as double?,
-  );
+  }) =>
+      SearchToolsResult(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, Object?>?,
+        score:
+            identical(score, sdkOmittedValue) ? this.score : score as double?,
+      );
 
-  factory SearchToolsResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SearchToolsResult(
-    name: json['name'] as String?,
-    version: json['version'] as String?,
-    title: json['title'] as String?,
-    description: json['description'] as String?,
-    inputSchema: json['inputSchema'] == null
-      ? null
-      : Map<String, dynamic>.from(json['inputSchema'] as Map).map((key, value) => MapEntry(key, value)),
-    score: (json['score'] as num?)?.toDouble(),
-  ), json);
+  factory SearchToolsResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SearchToolsResult(
+            name: json['name'] as String?,
+            version: json['version'] as String?,
+            title: json['title'] as String?,
+            description: json['description'] as String?,
+            inputSchema: json['inputSchema'] == null
+                ? null
+                : Map<String, dynamic>.from(json['inputSchema'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            score: (json['score'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (version case final value?) 'version': value,
-    if (title case final value?) 'title': value,
-    if (description case final value?) 'description': value,
-    if (inputSchema case final value?) 'inputSchema': value,
-    if (score case final value?) 'score': value,
-  };
+        if (name case final value?) 'name': value,
+        if (version case final value?) 'version': value,
+        if (title case final value?) 'title': value,
+        if (description case final value?) 'description': value,
+        if (inputSchema case final value?) 'inputSchema': value,
+        if (score case final value?) 'score': value,
+      };
 }

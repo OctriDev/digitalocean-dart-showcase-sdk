@@ -8,10 +8,13 @@ part of 'databases_kafka.dart';
 class KafkaSchema implements SdkJsonModel {
   /// The id for schema.
   final int schemaId;
+
   /// The name of the schema subject.
   final String subjectName;
+
   /// The type of the schema.
   final KafkaSchemaSchemaType schemaType;
+
   /// The schema definition in the specified format.
   final String schema;
 
@@ -34,28 +37,42 @@ class KafkaSchema implements SdkJsonModel {
     Object? subjectName = sdkOmittedValue,
     Object? schemaType = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => KafkaSchema(
-    schemaId: identical(schemaId, sdkOmittedValue) ? this.schemaId : schemaId as int,
-    subjectName: identical(subjectName, sdkOmittedValue) ? this.subjectName : subjectName as String,
-    schemaType: identical(schemaType, sdkOmittedValue) ? this.schemaType : schemaType as KafkaSchemaSchemaType,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as String,
-  );
+  }) =>
+      KafkaSchema(
+        schemaId: identical(schemaId, sdkOmittedValue)
+            ? this.schemaId
+            : schemaId as int,
+        subjectName: identical(subjectName, sdkOmittedValue)
+            ? this.subjectName
+            : subjectName as String,
+        schemaType: identical(schemaType, sdkOmittedValue)
+            ? this.schemaType
+            : schemaType as KafkaSchemaSchemaType,
+        schema:
+            identical(schema, sdkOmittedValue) ? this.schema : schema as String,
+      );
 
-  factory KafkaSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaSchema(
-    schemaId: sdkRequired<int>((json['schema_id'] as num?)?.toInt(), 'schema_id'),
-    subjectName: sdkRequired<String>(json['subject_name'] as String?, 'subject_name'),
-    schemaType: sdkRequired<KafkaSchemaSchemaType>(
-      json['schema_type'] != null ? KafkaSchemaSchemaType.fromJson(json['schema_type'] as String) : null,
-      'schema_type',
-    ),
-    schema: sdkRequired<String>(json['schema'] as String?, 'schema'),
-  ), json);
+  factory KafkaSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KafkaSchema(
+        schemaId:
+            sdkRequired<int>((json['schema_id'] as num?)?.toInt(), 'schema_id'),
+        subjectName: sdkRequired<String>(
+            json['subject_name'] as String?, 'subject_name'),
+        schemaType: sdkRequired<KafkaSchemaSchemaType>(
+          json['schema_type'] != null
+              ? KafkaSchemaSchemaType.fromJson(json['schema_type'] as String)
+              : null,
+          'schema_type',
+        ),
+        schema: sdkRequired<String>(json['schema'] as String?, 'schema'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'schema_id': schemaId,
-    'subject_name': subjectName,
-    'schema_type': schemaType.toJson(),
-    'schema': schema,
-  };
+        'schema_id': schemaId,
+        'subject_name': subjectName,
+        'schema_type': schemaType.toJson(),
+        'schema': schema,
+      };
 }

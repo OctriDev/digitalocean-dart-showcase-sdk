@@ -8,32 +8,46 @@ part of 'agent_platform_api_api.dart';
 class ApiIndexingJob implements SdkJsonModel {
   /// Number of datasources indexed completed
   final int? completedDatasources;
+
   /// Creation date / time
   final String? createdAt;
+
   /// Details on Data Sources included in the Indexing Job
   final List<ApiIndexedDataSource>? dataSourceJobs;
+
   /// Optional array value serialized in the `data_source_uuids` wire field.
   final List<String>? dataSourceUuids;
+
   /// Optional `date-time`-formatted value serialized in the `finished_at` wire field.
   final String? finishedAt;
+
   /// Boolean value to determine if the indexing job details are available
   final bool? isReportAvailable;
+
   /// Knowledge base id
   final String? knowledgeBaseUuid;
+
   /// Optional enumerated value serialized in the `phase` wire field.
   final ApiBatchJobPhase? phase;
+
   /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
+
   /// Optional enumerated value serialized in the `status` wire field.
   final ApiIndexJobStatus? status;
+
   /// Number of tokens [This field is deprecated]
   final int? tokens;
+
   /// Number of datasources being indexed
   final int? totalDatasources;
+
   /// Total Tokens Consumed By the Indexing Job
   final String? totalTokens;
+
   /// Last modified
   final String? updatedAt;
+
   /// Unique id
   final String? uuid;
 
@@ -89,75 +103,114 @@ class ApiIndexingJob implements SdkJsonModel {
     Object? totalTokens = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiIndexingJob(
-    completedDatasources: identical(
-      completedDatasources,
-      sdkOmittedValue,
-    ) ? this.completedDatasources : completedDatasources as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    dataSourceJobs: identical(
-      dataSourceJobs,
-      sdkOmittedValue,
-    ) ? this.dataSourceJobs : dataSourceJobs as List<ApiIndexedDataSource>?,
-    dataSourceUuids: identical(
-      dataSourceUuids,
-      sdkOmittedValue,
-    ) ? this.dataSourceUuids : dataSourceUuids as List<String>?,
-    finishedAt: identical(finishedAt, sdkOmittedValue) ? this.finishedAt : finishedAt as String?,
-    isReportAvailable: identical(
-      isReportAvailable,
-      sdkOmittedValue,
-    ) ? this.isReportAvailable : isReportAvailable as bool?,
-    knowledgeBaseUuid: identical(
-      knowledgeBaseUuid,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseUuid : knowledgeBaseUuid as String?,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as ApiBatchJobPhase?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiIndexJobStatus?,
-    tokens: identical(tokens, sdkOmittedValue) ? this.tokens : tokens as int?,
-    totalDatasources: identical(totalDatasources, sdkOmittedValue) ? this.totalDatasources : totalDatasources as int?,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiIndexingJob(
+        completedDatasources: identical(
+          completedDatasources,
+          sdkOmittedValue,
+        )
+            ? this.completedDatasources
+            : completedDatasources as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        dataSourceJobs: identical(
+          dataSourceJobs,
+          sdkOmittedValue,
+        )
+            ? this.dataSourceJobs
+            : dataSourceJobs as List<ApiIndexedDataSource>?,
+        dataSourceUuids: identical(
+          dataSourceUuids,
+          sdkOmittedValue,
+        )
+            ? this.dataSourceUuids
+            : dataSourceUuids as List<String>?,
+        finishedAt: identical(finishedAt, sdkOmittedValue)
+            ? this.finishedAt
+            : finishedAt as String?,
+        isReportAvailable: identical(
+          isReportAvailable,
+          sdkOmittedValue,
+        )
+            ? this.isReportAvailable
+            : isReportAvailable as bool?,
+        knowledgeBaseUuid: identical(
+          knowledgeBaseUuid,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseUuid
+            : knowledgeBaseUuid as String?,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as ApiBatchJobPhase?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiIndexJobStatus?,
+        tokens:
+            identical(tokens, sdkOmittedValue) ? this.tokens : tokens as int?,
+        totalDatasources: identical(totalDatasources, sdkOmittedValue)
+            ? this.totalDatasources
+            : totalDatasources as int?,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiIndexingJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiIndexingJob(
-    completedDatasources: (json['completed_datasources'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    dataSourceJobs: (json['data_source_jobs'] as List?)?.map(
-      (e) => ApiIndexedDataSource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    dataSourceUuids: (json['data_source_uuids'] as List?)?.map((e) => e as String).toList(),
-    finishedAt: json['finished_at'] as String?,
-    isReportAvailable: json['is_report_available'] as bool?,
-    knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
-    phase: json['phase'] != null ? ApiBatchJobPhase.fromJson(json['phase'] as String) : null,
-    startedAt: json['started_at'] as String?,
-    status: json['status'] != null ? ApiIndexJobStatus.fromJson(json['status'] as String) : null,
-    tokens: (json['tokens'] as num?)?.toInt(),
-    totalDatasources: (json['total_datasources'] as num?)?.toInt(),
-    totalTokens: json['total_tokens'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiIndexingJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiIndexingJob(
+        completedDatasources: (json['completed_datasources'] as num?)?.toInt(),
+        createdAt: json['created_at'] as String?,
+        dataSourceJobs: (json['data_source_jobs'] as List?)
+            ?.map(
+                (e) => ApiIndexedDataSource.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        dataSourceUuids: (json['data_source_uuids'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        finishedAt: json['finished_at'] as String?,
+        isReportAvailable: json['is_report_available'] as bool?,
+        knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
+        phase: json['phase'] != null
+            ? ApiBatchJobPhase.fromJson(json['phase'] as String)
+            : null,
+        startedAt: json['started_at'] as String?,
+        status: json['status'] != null
+            ? ApiIndexJobStatus.fromJson(json['status'] as String)
+            : null,
+        tokens: (json['tokens'] as num?)?.toInt(),
+        totalDatasources: (json['total_datasources'] as num?)?.toInt(),
+        totalTokens: json['total_tokens'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        uuid: json['uuid'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (completedDatasources case final value?) 'completed_datasources': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (dataSourceJobs case final value?) 'data_source_jobs': value.map((item) => item.toJson()).toList(),
-    if (dataSourceUuids case final value?) 'data_source_uuids': value,
-    if (finishedAt case final value?) 'finished_at': value,
-    if (isReportAvailable case final value?) 'is_report_available': value,
-    if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
-    if (phase case final value?) 'phase': value.toJson(),
-    if (startedAt case final value?) 'started_at': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (tokens case final value?) 'tokens': value,
-    if (totalDatasources case final value?) 'total_datasources': value,
-    if (totalTokens case final value?) 'total_tokens': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (completedDatasources case final value?)
+          'completed_datasources': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (dataSourceJobs case final value?)
+          'data_source_jobs': value.map((item) => item.toJson()).toList(),
+        if (dataSourceUuids case final value?) 'data_source_uuids': value,
+        if (finishedAt case final value?) 'finished_at': value,
+        if (isReportAvailable case final value?) 'is_report_available': value,
+        if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
+        if (phase case final value?) 'phase': value.toJson(),
+        if (startedAt case final value?) 'started_at': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (tokens case final value?) 'tokens': value,
+        if (totalDatasources case final value?) 'total_datasources': value,
+        if (totalTokens case final value?) 'total_tokens': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

@@ -7,49 +7,57 @@ part of 'harness_runtime.dart';
 /// HITLOutcome is the user's decision on a HITL request. DEFER backs off this attempt without treating it as a
 /// rejection.
 final class HitlOutcome {
-
   final String value;
 
   const HitlOutcome._(this.value);
 
   factory HitlOutcome.fromJson(String value) => HitlOutcome._(value);
 
-  static const hitlOutcomeUnspecified = HitlOutcome._('HITL_OUTCOME_UNSPECIFIED');
+  static const hitlOutcomeUnspecified =
+      HitlOutcome._('HITL_OUTCOME_UNSPECIFIED');
   static const hitlOutcomeApprove = HitlOutcome._('HITL_OUTCOME_APPROVE');
   static const hitlOutcomeReject = HitlOutcome._('HITL_OUTCOME_REJECT');
   static const hitlOutcomeDefer = HitlOutcome._('HITL_OUTCOME_DEFER');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is HitlOutcome && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is HitlOutcome && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How a HITL resolution was triggered. Defaults to RESOLUTION_SOURCE_OUT_OF_BAND when omitted.
 final class ResolutionSource {
-
   final String value;
 
   const ResolutionSource._(this.value);
 
   factory ResolutionSource.fromJson(String value) => ResolutionSource._(value);
 
-  static const resolutionSourceUnspecified = ResolutionSource._('RESOLUTION_SOURCE_UNSPECIFIED');
-  static const resolutionSourceInlineKeystroke = ResolutionSource._('RESOLUTION_SOURCE_INLINE_KEYSTROKE');
-  static const resolutionSourceOutOfBand = ResolutionSource._('RESOLUTION_SOURCE_OUT_OF_BAND');
+  static const resolutionSourceUnspecified =
+      ResolutionSource._('RESOLUTION_SOURCE_UNSPECIFIED');
+  static const resolutionSourceInlineKeystroke =
+      ResolutionSource._('RESOLUTION_SOURCE_INLINE_KEYSTROKE');
+  static const resolutionSourceOutOfBand =
+      ResolutionSource._('RESOLUTION_SOURCE_OUT_OF_BAND');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ResolutionSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ResolutionSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `ResolveHitlRequest` API schema.
@@ -57,8 +65,10 @@ class ResolveHitlRequest implements SdkJsonModel {
   /// HITLOutcome is the user's decision on a HITL request. DEFER backs off this attempt without treating it as a
   /// rejection.
   final HitlOutcome outcome;
+
   /// Optional free-text reason. Captured in the audit trail; not interpreted.
   final String? reason;
+
   /// How a HITL resolution was triggered. Defaults to RESOLUTION_SOURCE_OUT_OF_BAND when omitted.
   final ResolutionSource? source;
 
@@ -74,25 +84,39 @@ class ResolveHitlRequest implements SdkJsonModel {
     Object? outcome = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => ResolveHitlRequest(
-    outcome: identical(outcome, sdkOmittedValue) ? this.outcome : outcome as HitlOutcome,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    source: identical(source, sdkOmittedValue) ? this.source : source as ResolutionSource?,
-  );
+  }) =>
+      ResolveHitlRequest(
+        outcome: identical(outcome, sdkOmittedValue)
+            ? this.outcome
+            : outcome as HitlOutcome,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as ResolutionSource?,
+      );
 
-  factory ResolveHitlRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResolveHitlRequest(
-    outcome: sdkRequired<HitlOutcome>(
-      json['outcome'] != null ? HitlOutcome.fromJson(json['outcome'] as String) : null,
-      'outcome',
-    ),
-    reason: json['reason'] as String?,
-    source: json['source'] != null ? ResolutionSource.fromJson(json['source'] as String) : null,
-  ), json);
+  factory ResolveHitlRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResolveHitlRequest(
+            outcome: sdkRequired<HitlOutcome>(
+              json['outcome'] != null
+                  ? HitlOutcome.fromJson(json['outcome'] as String)
+                  : null,
+              'outcome',
+            ),
+            reason: json['reason'] as String?,
+            source: json['source'] != null
+                ? ResolutionSource.fromJson(json['source'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'outcome': outcome.toJson(),
-    if (reason case final value?) 'reason': value,
-    if (source case final value?) 'source': value.toJson(),
-  };
+        'outcome': outcome.toJson(),
+        if (reason case final value?) 'reason': value,
+        if (source case final value?) 'source': value.toJson(),
+      };
 }

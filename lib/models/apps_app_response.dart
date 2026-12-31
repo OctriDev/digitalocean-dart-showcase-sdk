@@ -14,15 +14,19 @@ class AppResponse implements SdkJsonModel {
   AppResponse Function({App? app}) get copyWith => _copyWith;
 
   AppResponse _copyWith({Object? app = sdkOmittedValue}) => AppResponse(
-    app: identical(app, sdkOmittedValue) ? this.app : app as App?,
-  );
+        app: identical(app, sdkOmittedValue) ? this.app : app as App?,
+      );
 
-  factory AppResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppResponse(
-    app: json['app'] != null ? App.fromJson(json['app'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AppResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppResponse(
+        app: json['app'] != null
+            ? App.fromJson(json['app'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (app case final value?) 'app': value.toJson(),
-  };
+        if (app case final value?) 'app': value.toJson(),
+      };
 }

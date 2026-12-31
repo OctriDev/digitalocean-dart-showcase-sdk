@@ -8,24 +8,34 @@ part of 'agent_platform_api_api.dart';
 class ApiKBDataSource implements SdkJsonModel {
   /// AWS S3 Data Source
   final ApiAWSDataSource? awsDataSource;
+
   /// Deprecated, moved to data_source_details
   final String? bucketName;
+
   /// Deprecated, moved to data_source_details
   final String? bucketRegion;
+
   /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
   final ApiChunkingAlgorithm? chunkingAlgorithm;
+
   /// Optional object value serialized in the `chunking_options` wire field.
   final ApiChunkingOptions? chunkingOptions;
+
   /// Dropbox Data Source
   final ApiDropboxDataSource? dropboxDataSource;
+
   /// File to upload as data source for knowledge base.
   final ApiFileUploadDataSource? fileUploadDataSource;
+
   /// Google Drive Data Source
   final ApiGoogleDriveDataSource? googleDriveDataSource;
+
   /// Optional `string` value serialized in the `item_path` wire field.
   final String? itemPath;
+
   /// Spaces Bucket Data Source
   final ApiSpacesDataSource? spacesDataSource;
+
   /// WebCrawlerDataSource
   final ApiWebCrawlerDataSource? webCrawlerDataSource;
 
@@ -69,83 +79,123 @@ class ApiKBDataSource implements SdkJsonModel {
     Object? itemPath = sdkOmittedValue,
     Object? spacesDataSource = sdkOmittedValue,
     Object? webCrawlerDataSource = sdkOmittedValue,
-  }) => ApiKBDataSource(
-    awsDataSource: identical(awsDataSource, sdkOmittedValue) ? this.awsDataSource : awsDataSource as ApiAWSDataSource?,
-    bucketName: identical(bucketName, sdkOmittedValue) ? this.bucketName : bucketName as String?,
-    bucketRegion: identical(bucketRegion, sdkOmittedValue) ? this.bucketRegion : bucketRegion as String?,
-    chunkingAlgorithm: identical(
-      chunkingAlgorithm,
-      sdkOmittedValue,
-    ) ? this.chunkingAlgorithm : chunkingAlgorithm as ApiChunkingAlgorithm?,
-    chunkingOptions: identical(
-      chunkingOptions,
-      sdkOmittedValue,
-    ) ? this.chunkingOptions : chunkingOptions as ApiChunkingOptions?,
-    dropboxDataSource: identical(
-      dropboxDataSource,
-      sdkOmittedValue,
-    ) ? this.dropboxDataSource : dropboxDataSource as ApiDropboxDataSource?,
-    fileUploadDataSource: identical(
-      fileUploadDataSource,
-      sdkOmittedValue,
-    ) ? this.fileUploadDataSource : fileUploadDataSource as ApiFileUploadDataSource?,
-    googleDriveDataSource: identical(
-      googleDriveDataSource,
-      sdkOmittedValue,
-    ) ? this.googleDriveDataSource : googleDriveDataSource as ApiGoogleDriveDataSource?,
-    itemPath: identical(itemPath, sdkOmittedValue) ? this.itemPath : itemPath as String?,
-    spacesDataSource: identical(
-      spacesDataSource,
-      sdkOmittedValue,
-    ) ? this.spacesDataSource : spacesDataSource as ApiSpacesDataSource?,
-    webCrawlerDataSource: identical(
-      webCrawlerDataSource,
-      sdkOmittedValue,
-    ) ? this.webCrawlerDataSource : webCrawlerDataSource as ApiWebCrawlerDataSource?,
-  );
+  }) =>
+      ApiKBDataSource(
+        awsDataSource: identical(awsDataSource, sdkOmittedValue)
+            ? this.awsDataSource
+            : awsDataSource as ApiAWSDataSource?,
+        bucketName: identical(bucketName, sdkOmittedValue)
+            ? this.bucketName
+            : bucketName as String?,
+        bucketRegion: identical(bucketRegion, sdkOmittedValue)
+            ? this.bucketRegion
+            : bucketRegion as String?,
+        chunkingAlgorithm: identical(
+          chunkingAlgorithm,
+          sdkOmittedValue,
+        )
+            ? this.chunkingAlgorithm
+            : chunkingAlgorithm as ApiChunkingAlgorithm?,
+        chunkingOptions: identical(
+          chunkingOptions,
+          sdkOmittedValue,
+        )
+            ? this.chunkingOptions
+            : chunkingOptions as ApiChunkingOptions?,
+        dropboxDataSource: identical(
+          dropboxDataSource,
+          sdkOmittedValue,
+        )
+            ? this.dropboxDataSource
+            : dropboxDataSource as ApiDropboxDataSource?,
+        fileUploadDataSource: identical(
+          fileUploadDataSource,
+          sdkOmittedValue,
+        )
+            ? this.fileUploadDataSource
+            : fileUploadDataSource as ApiFileUploadDataSource?,
+        googleDriveDataSource: identical(
+          googleDriveDataSource,
+          sdkOmittedValue,
+        )
+            ? this.googleDriveDataSource
+            : googleDriveDataSource as ApiGoogleDriveDataSource?,
+        itemPath: identical(itemPath, sdkOmittedValue)
+            ? this.itemPath
+            : itemPath as String?,
+        spacesDataSource: identical(
+          spacesDataSource,
+          sdkOmittedValue,
+        )
+            ? this.spacesDataSource
+            : spacesDataSource as ApiSpacesDataSource?,
+        webCrawlerDataSource: identical(
+          webCrawlerDataSource,
+          sdkOmittedValue,
+        )
+            ? this.webCrawlerDataSource
+            : webCrawlerDataSource as ApiWebCrawlerDataSource?,
+      );
 
-  factory ApiKBDataSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiKBDataSource(
-    awsDataSource: json['aws_data_source'] != null ? ApiAWSDataSource.fromJson(
-      json['aws_data_source'] as Map<String, dynamic>
-    ) : null,
-    bucketName: json['bucket_name'] as String?,
-    bucketRegion: json['bucket_region'] as String?,
-    chunkingAlgorithm: json['chunking_algorithm'] != null
-      ? ApiChunkingAlgorithm.fromJson(json['chunking_algorithm'] as String)
-      : null,
-    chunkingOptions: json['chunking_options'] != null ? ApiChunkingOptions.fromJson(
-      json['chunking_options'] as Map<String, dynamic>
-    ) : null,
-    dropboxDataSource: json['dropbox_data_source'] != null ? ApiDropboxDataSource.fromJson(
-      json['dropbox_data_source'] as Map<String, dynamic>
-    ) : null,
-    fileUploadDataSource: json['file_upload_data_source'] != null ? ApiFileUploadDataSource.fromJson(
-      json['file_upload_data_source'] as Map<String, dynamic>
-    ) : null,
-    googleDriveDataSource: json['google_drive_data_source'] != null ? ApiGoogleDriveDataSource.fromJson(
-      json['google_drive_data_source'] as Map<String, dynamic>
-    ) : null,
-    itemPath: json['item_path'] as String?,
-    spacesDataSource: json['spaces_data_source'] != null ? ApiSpacesDataSource.fromJson(
-      json['spaces_data_source'] as Map<String, dynamic>
-    ) : null,
-    webCrawlerDataSource: json['web_crawler_data_source'] != null ? ApiWebCrawlerDataSource.fromJson(
-      json['web_crawler_data_source'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiKBDataSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiKBDataSource(
+        awsDataSource: json['aws_data_source'] != null
+            ? ApiAWSDataSource.fromJson(
+                json['aws_data_source'] as Map<String, dynamic>)
+            : null,
+        bucketName: json['bucket_name'] as String?,
+        bucketRegion: json['bucket_region'] as String?,
+        chunkingAlgorithm: json['chunking_algorithm'] != null
+            ? ApiChunkingAlgorithm.fromJson(
+                json['chunking_algorithm'] as String)
+            : null,
+        chunkingOptions: json['chunking_options'] != null
+            ? ApiChunkingOptions.fromJson(
+                json['chunking_options'] as Map<String, dynamic>)
+            : null,
+        dropboxDataSource: json['dropbox_data_source'] != null
+            ? ApiDropboxDataSource.fromJson(
+                json['dropbox_data_source'] as Map<String, dynamic>)
+            : null,
+        fileUploadDataSource: json['file_upload_data_source'] != null
+            ? ApiFileUploadDataSource.fromJson(
+                json['file_upload_data_source'] as Map<String, dynamic>)
+            : null,
+        googleDriveDataSource: json['google_drive_data_source'] != null
+            ? ApiGoogleDriveDataSource.fromJson(
+                json['google_drive_data_source'] as Map<String, dynamic>)
+            : null,
+        itemPath: json['item_path'] as String?,
+        spacesDataSource: json['spaces_data_source'] != null
+            ? ApiSpacesDataSource.fromJson(
+                json['spaces_data_source'] as Map<String, dynamic>)
+            : null,
+        webCrawlerDataSource: json['web_crawler_data_source'] != null
+            ? ApiWebCrawlerDataSource.fromJson(
+                json['web_crawler_data_source'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (awsDataSource case final value?) 'aws_data_source': value.toJson(),
-    if (bucketName case final value?) 'bucket_name': value,
-    if (bucketRegion case final value?) 'bucket_region': value,
-    if (chunkingAlgorithm case final value?) 'chunking_algorithm': value.toJson(),
-    if (chunkingOptions case final value?) 'chunking_options': value.toJson(),
-    if (dropboxDataSource case final value?) 'dropbox_data_source': value.toJson(),
-    if (fileUploadDataSource case final value?) 'file_upload_data_source': value.toJson(),
-    if (googleDriveDataSource case final value?) 'google_drive_data_source': value.toJson(),
-    if (itemPath case final value?) 'item_path': value,
-    if (spacesDataSource case final value?) 'spaces_data_source': value.toJson(),
-    if (webCrawlerDataSource case final value?) 'web_crawler_data_source': value.toJson(),
-  };
+        if (awsDataSource case final value?) 'aws_data_source': value.toJson(),
+        if (bucketName case final value?) 'bucket_name': value,
+        if (bucketRegion case final value?) 'bucket_region': value,
+        if (chunkingAlgorithm case final value?)
+          'chunking_algorithm': value.toJson(),
+        if (chunkingOptions case final value?)
+          'chunking_options': value.toJson(),
+        if (dropboxDataSource case final value?)
+          'dropbox_data_source': value.toJson(),
+        if (fileUploadDataSource case final value?)
+          'file_upload_data_source': value.toJson(),
+        if (googleDriveDataSource case final value?)
+          'google_drive_data_source': value.toJson(),
+        if (itemPath case final value?) 'item_path': value,
+        if (spacesDataSource case final value?)
+          'spaces_data_source': value.toJson(),
+        if (webCrawlerDataSource case final value?)
+          'web_crawler_data_source': value.toJson(),
+      };
 }

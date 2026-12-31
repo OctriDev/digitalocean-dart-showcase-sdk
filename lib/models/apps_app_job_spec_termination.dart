@@ -12,21 +12,29 @@ class AppJobSpecTermination implements SdkJsonModel {
 
   const AppJobSpecTermination({this.gracePeriodSeconds});
 
-  AppJobSpecTermination Function({int? gracePeriodSeconds}) get copyWith => _copyWith;
+  AppJobSpecTermination Function({int? gracePeriodSeconds}) get copyWith =>
+      _copyWith;
 
-  AppJobSpecTermination _copyWith({Object? gracePeriodSeconds = sdkOmittedValue}) => AppJobSpecTermination(
-    gracePeriodSeconds: identical(
-      gracePeriodSeconds,
-      sdkOmittedValue,
-    ) ? this.gracePeriodSeconds : gracePeriodSeconds as int?,
-  );
+  AppJobSpecTermination _copyWith(
+          {Object? gracePeriodSeconds = sdkOmittedValue}) =>
+      AppJobSpecTermination(
+        gracePeriodSeconds: identical(
+          gracePeriodSeconds,
+          sdkOmittedValue,
+        )
+            ? this.gracePeriodSeconds
+            : gracePeriodSeconds as int?,
+      );
 
-  factory AppJobSpecTermination.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppJobSpecTermination(
-    gracePeriodSeconds: (json['grace_period_seconds'] as num?)?.toInt(),
-  ), json);
+  factory AppJobSpecTermination.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppJobSpecTermination(
+            gracePeriodSeconds: (json['grace_period_seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (gracePeriodSeconds case final value?) 'grace_period_seconds': value,
-  };
+        if (gracePeriodSeconds case final value?) 'grace_period_seconds': value,
+      };
 }

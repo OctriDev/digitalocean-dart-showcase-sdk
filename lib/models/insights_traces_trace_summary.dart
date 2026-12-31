@@ -9,18 +9,25 @@ part of 'insights_traces.dart';
 class TracesTraceSummary implements SdkJsonModel {
   /// The trace identifier.
   final String traceId;
+
   /// The start time of the earliest span in the trace, in RFC 3339 format.
   final String? started;
+
   /// The service that emitted the root span. Omitted when the root span has no service.name resource attribute.
   final String? serviceName;
+
   /// Wall-clock duration of the trace in nanoseconds.
   final int? durationNs;
+
   /// The number of spans in the trace.
   final int? spanCount;
+
   /// The number of spans in the trace with an `Error` status code. Omitted when zero.
   final int? errorCount;
+
   /// The rolled-up status of the trace. `Error` if any span has an `Error` status code, otherwise `Ok`.
   final TracesTraceSummaryStatus? status;
+
   /// The distinct span names present in the trace.
   final List<String>? spanNames;
 
@@ -55,37 +62,60 @@ class TracesTraceSummary implements SdkJsonModel {
     Object? errorCount = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? spanNames = sdkOmittedValue,
-  }) => TracesTraceSummary(
-    traceId: identical(traceId, sdkOmittedValue) ? this.traceId : traceId as String,
-    started: identical(started, sdkOmittedValue) ? this.started : started as String?,
-    serviceName: identical(serviceName, sdkOmittedValue) ? this.serviceName : serviceName as String?,
-    durationNs: identical(durationNs, sdkOmittedValue) ? this.durationNs : durationNs as int?,
-    spanCount: identical(spanCount, sdkOmittedValue) ? this.spanCount : spanCount as int?,
-    errorCount: identical(errorCount, sdkOmittedValue) ? this.errorCount : errorCount as int?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as TracesTraceSummaryStatus?,
-    spanNames: identical(spanNames, sdkOmittedValue) ? this.spanNames : spanNames as List<String>?,
-  );
+  }) =>
+      TracesTraceSummary(
+        traceId: identical(traceId, sdkOmittedValue)
+            ? this.traceId
+            : traceId as String,
+        started: identical(started, sdkOmittedValue)
+            ? this.started
+            : started as String?,
+        serviceName: identical(serviceName, sdkOmittedValue)
+            ? this.serviceName
+            : serviceName as String?,
+        durationNs: identical(durationNs, sdkOmittedValue)
+            ? this.durationNs
+            : durationNs as int?,
+        spanCount: identical(spanCount, sdkOmittedValue)
+            ? this.spanCount
+            : spanCount as int?,
+        errorCount: identical(errorCount, sdkOmittedValue)
+            ? this.errorCount
+            : errorCount as int?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as TracesTraceSummaryStatus?,
+        spanNames: identical(spanNames, sdkOmittedValue)
+            ? this.spanNames
+            : spanNames as List<String>?,
+      );
 
-  factory TracesTraceSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesTraceSummary(
-    traceId: sdkRequired<String>(json['traceId'] as String?, 'traceId'),
-    started: json['started'] as String?,
-    serviceName: json['serviceName'] as String?,
-    durationNs: (json['durationNs'] as num?)?.toInt(),
-    spanCount: (json['spanCount'] as num?)?.toInt(),
-    errorCount: (json['errorCount'] as num?)?.toInt(),
-    status: json['status'] != null ? TracesTraceSummaryStatus.fromJson(json['status'] as String) : null,
-    spanNames: (json['spanNames'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory TracesTraceSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesTraceSummary(
+            traceId: sdkRequired<String>(json['traceId'] as String?, 'traceId'),
+            started: json['started'] as String?,
+            serviceName: json['serviceName'] as String?,
+            durationNs: (json['durationNs'] as num?)?.toInt(),
+            spanCount: (json['spanCount'] as num?)?.toInt(),
+            errorCount: (json['errorCount'] as num?)?.toInt(),
+            status: json['status'] != null
+                ? TracesTraceSummaryStatus.fromJson(json['status'] as String)
+                : null,
+            spanNames:
+                (json['spanNames'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'traceId': traceId,
-    if (started case final value?) 'started': value,
-    if (serviceName case final value?) 'serviceName': value,
-    if (durationNs case final value?) 'durationNs': value,
-    if (spanCount case final value?) 'spanCount': value,
-    if (errorCount case final value?) 'errorCount': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (spanNames case final value?) 'spanNames': value,
-  };
+        'traceId': traceId,
+        if (started case final value?) 'started': value,
+        if (serviceName case final value?) 'serviceName': value,
+        if (durationNs case final value?) 'durationNs': value,
+        if (spanCount case final value?) 'spanCount': value,
+        if (errorCount case final value?) 'errorCount': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (spanNames case final value?) 'spanNames': value,
+      };
 }

@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class AgentInferenceNamespace {
   final ClientConfig _config;
   AgentInferenceNamespace(ClientConfig config) : _config = config;
+
   /// Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
   Future<ChatCompletionResponse> createChatCompletion(
       {required bool agent,
@@ -110,5 +111,4 @@ class AgentInferenceNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

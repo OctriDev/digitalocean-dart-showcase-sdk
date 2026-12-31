@@ -14,35 +14,52 @@ class NodeStatus implements SdkJsonModel {
   NodeStatus Function({NodeStatusState? state}) get copyWith => _copyWith;
 
   NodeStatus _copyWith({Object? state = sdkOmittedValue}) => NodeStatus(
-    state: identical(state, sdkOmittedValue) ? this.state : state as NodeStatusState?,
-  );
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as NodeStatusState?,
+      );
 
-  factory NodeStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NodeStatus(
-    state: json['state'] != null ? NodeStatusState.fromJson(json['state'] as String) : null,
-  ), json);
+  factory NodeStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NodeStatus(
+        state: json['state'] != null
+            ? NodeStatusState.fromJson(json['state'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (state case final value?) 'state': value.toJson(),
-  };
+        if (state case final value?) 'state': value.toJson(),
+      };
 }
 
 /// Typed representation of the `Node` API schema.
 class Node implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the node.
   final String? id;
+
   /// An automatically generated, human-readable name for the node.
   final String? name;
+
   /// An object containing a `state` attribute whose value is set to a string indicating the current status of the node.
   final NodeStatus? status;
+
   /// The ID of the Droplet used for the worker node.
   final String? dropletId;
+
   /// A time value given in ISO8601 combined date and time format that represents when the node was created.
   final String? createdAt;
+
   /// A time value given in ISO8601 combined date and time format that represents when the node was last updated.
   final String? updatedAt;
 
-  const Node({this.id, this.name, this.status, this.dropletId, this.createdAt, this.updatedAt});
+  const Node(
+      {this.id,
+      this.name,
+      this.status,
+      this.dropletId,
+      this.createdAt,
+      this.updatedAt});
 
   Node Function({
     String? id,
@@ -60,33 +77,46 @@ class Node implements SdkJsonModel {
     Object? dropletId = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => Node(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as NodeStatus?,
-    dropletId: identical(dropletId, sdkOmittedValue) ? this.dropletId : dropletId as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      Node(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as NodeStatus?,
+        dropletId: identical(dropletId, sdkOmittedValue)
+            ? this.dropletId
+            : dropletId as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory Node.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Node(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    status: json['status'] != null ? NodeStatus.fromJson(json['status'] as Map<String, dynamic>) : null,
-    dropletId: json['droplet_id'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory Node.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Node(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        status: json['status'] != null
+            ? NodeStatus.fromJson(json['status'] as Map<String, dynamic>)
+            : null,
+        dropletId: json['droplet_id'] as String?,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (dropletId case final value?) 'droplet_id': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (dropletId case final value?) 'droplet_id': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Typed representation of the `NodePoolCreate` API schema.
@@ -96,20 +126,29 @@ class NodePoolCreate implements SdkJsonModel {
 
   const NodePoolCreate({this.nodePool});
 
-  NodePoolCreate Function({KubernetesNodePool? nodePool}) get copyWith => _copyWith;
+  NodePoolCreate Function({KubernetesNodePool? nodePool}) get copyWith =>
+      _copyWith;
 
-  NodePoolCreate _copyWith({Object? nodePool = sdkOmittedValue}) => NodePoolCreate(
-    nodePool: identical(nodePool, sdkOmittedValue) ? this.nodePool : nodePool as KubernetesNodePool?,
-  );
+  NodePoolCreate _copyWith({Object? nodePool = sdkOmittedValue}) =>
+      NodePoolCreate(
+        nodePool: identical(nodePool, sdkOmittedValue)
+            ? this.nodePool
+            : nodePool as KubernetesNodePool?,
+      );
 
-  factory NodePoolCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NodePoolCreate(
-    nodePool: json['node_pool'] != null ? KubernetesNodePool.fromJson(json['node_pool'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NodePoolCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NodePoolCreate(
+        nodePool: json['node_pool'] != null
+            ? KubernetesNodePool.fromJson(
+                json['node_pool'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (nodePool case final value?) 'node_pool': value.toJson(),
-  };
+        if (nodePool case final value?) 'node_pool': value.toJson(),
+      };
 }
 
 /// Typed representation of the `NodePoolUpdate` API schema.
@@ -119,18 +158,27 @@ class NodePoolUpdate implements SdkJsonModel {
 
   const NodePoolUpdate({this.nodePool});
 
-  NodePoolUpdate Function({KubernetesNodePool? nodePool}) get copyWith => _copyWith;
+  NodePoolUpdate Function({KubernetesNodePool? nodePool}) get copyWith =>
+      _copyWith;
 
-  NodePoolUpdate _copyWith({Object? nodePool = sdkOmittedValue}) => NodePoolUpdate(
-    nodePool: identical(nodePool, sdkOmittedValue) ? this.nodePool : nodePool as KubernetesNodePool?,
-  );
+  NodePoolUpdate _copyWith({Object? nodePool = sdkOmittedValue}) =>
+      NodePoolUpdate(
+        nodePool: identical(nodePool, sdkOmittedValue)
+            ? this.nodePool
+            : nodePool as KubernetesNodePool?,
+      );
 
-  factory NodePoolUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NodePoolUpdate(
-    nodePool: json['node_pool'] != null ? KubernetesNodePool.fromJson(json['node_pool'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NodePoolUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NodePoolUpdate(
+        nodePool: json['node_pool'] != null
+            ? KubernetesNodePool.fromJson(
+                json['node_pool'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (nodePool case final value?) 'node_pool': value.toJson(),
-  };
+        if (nodePool case final value?) 'node_pool': value.toJson(),
+      };
 }

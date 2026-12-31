@@ -12,8 +12,11 @@ import '../types.dart';
 ///
 /// [perPage] Number of items returned per page
 /// [page] Which 'page' of paginated results to return.
-Future<MonitoringListAlertPolicyResponse> monitoringListAlertPolicy(ClientConfig config,
-    {int? perPage, int? page, RequestOptions? requestOptions}) async {
+Future<MonitoringListAlertPolicyResponse> monitoringListAlertPolicy(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 200);
   }
@@ -26,17 +29,18 @@ Future<MonitoringListAlertPolicyResponse> monitoringListAlertPolicy(ClientConfig
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'monitoringListAlertPolicy',
-          fromJsonRaw: (value) => MonitoringListAlertPolicyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => MonitoringListAlertPolicyResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale pools.
 /// Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags` are empty, it
@@ -81,40 +85,42 @@ Future<AlertPolicyResponse> monitoringCreateAlertPolicy(ClientConfig config,
             'window': window
           },
           operationId: 'monitoringCreateAlertPolicy',
-          fromJsonRaw: (value) => AlertPolicyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AlertPolicyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
 ///
 /// [alertUuid] A unique identifier for an alert policy.
 Future<AlertPolicyResponse> monitoringGetAlertPolicy(ClientConfig config,
     {required String alertUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AlertPolicyResponse>('GET',
+  return (await sdkRequest<AlertPolicyResponse>(
+          'GET',
           '/v2/monitoring/alerts'
-'/${SdkUtils.pathSegment('alert_uuid', alertUuid)}',
+              '/${SdkUtils.pathSegment('alert_uuid', alertUuid)}',
           config: config,
           operationId: 'monitoringGetAlertPolicy',
-          fromJsonRaw: (value) => AlertPolicyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AlertPolicyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
 /// configuration, including its metric type, threshold, evaluation window, monitored entities, tags, notifications, and
@@ -146,9 +152,10 @@ Future<AlertPolicyResponse> monitoringUpdateAlertPolicy(ClientConfig config,
     required double value_,
     required AlertPolicyRequestWindow window,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AlertPolicyResponse>('PUT',
+  return (await sdkRequest<AlertPolicyResponse>(
+          'PUT',
           '/v2/monitoring/alerts'
-'/${SdkUtils.pathSegment('alert_uuid', alertUuid)}',
+              '/${SdkUtils.pathSegment('alert_uuid', alertUuid)}',
           config: config,
           body: {
             'alerts': alerts,
@@ -162,41 +169,42 @@ Future<AlertPolicyResponse> monitoringUpdateAlertPolicy(ClientConfig config,
             'window': window
           },
           operationId: 'monitoringUpdateAlertPolicy',
-          fromJsonRaw: (value) => AlertPolicyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AlertPolicyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
 ///
 /// [alertUuid] A unique identifier for an alert policy.
 Future<void> monitoringDeleteAlertPolicy(ClientConfig config,
     {required String alertUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/monitoring/alerts'
-'/${SdkUtils.pathSegment('alert_uuid', alertUuid)}',
+              '/${SdkUtils.pathSegment('alert_uuid', alertUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'monitoringDeleteAlertPolicy',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve bandwidth metrics for a given Droplet, send a GET request to `/v2/monitoring/metrics/droplet/bandwidth`.
 /// Use the `interface` query parameter to specify if the results should be for the `private` or `public` interface. Use
@@ -226,17 +234,18 @@ Future<Metrics> monitoringGetDropletBandwidthMetrics(ClientConfig config,
             'end': end
           },
           operationId: 'monitoringGetDropletBandwidthMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve CPU metrics for a given droplet, send a GET request to `/v2/monitoring/metrics/droplet/cpu`.
 ///
@@ -252,17 +261,18 @@ Future<Metrics> monitoringGetDropletCpuMetrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletCpuMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve filesystem free metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/filesystem_free`.
@@ -280,17 +290,18 @@ Future<Metrics> monitoringGetDropletFilesystemFreeMetrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletFilesystemFreeMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve filesystem size metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/filesystem_size`.
@@ -308,17 +319,18 @@ Future<Metrics> monitoringGetDropletFilesystemSizeMetrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletFilesystemSizeMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve 1 minute load average metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/load_1`.
@@ -336,17 +348,18 @@ Future<Metrics> monitoringGetDropletLoad1Metrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletLoad1Metrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve 5 minute load average metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/load_5`.
@@ -364,17 +377,18 @@ Future<Metrics> monitoringGetDropletLoad5Metrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletLoad5Metrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve 15 minute load average metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/load_15`.
@@ -392,17 +406,18 @@ Future<Metrics> monitoringGetDropletLoad15Metrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletLoad15Metrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve cached memory metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/memory_cached`.
@@ -420,17 +435,18 @@ Future<Metrics> monitoringGetDropletMemoryCachedMetrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletMemoryCachedMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve free memory metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/memory_free`.
@@ -448,17 +464,18 @@ Future<Metrics> monitoringGetDropletMemoryFreeMetrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletMemoryFreeMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve total memory metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/memory_total`.
@@ -476,17 +493,18 @@ Future<Metrics> monitoringGetDropletMemoryTotalMetrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletMemoryTotalMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve available memory metrics for a given droplet, send a GET request to
 /// `/v2/monitoring/metrics/droplet/memory_available`.
@@ -504,17 +522,18 @@ Future<Metrics> monitoringGetDropletMemoryAvailableMetrics(ClientConfig config,
           config: config,
           query: {'host_id': hostId, 'start': start, 'end': end},
           operationId: 'monitoringGetDropletMemoryAvailableMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve memory percentage metrics for a given app, send a GET request to
 /// `/v2/monitoring/metrics/apps/memory_percentage`.
@@ -539,17 +558,18 @@ Future<Metrics> monitoringGetAppMemoryPercentageMetrics(ClientConfig config,
             'app_component': appComponent
           },
           operationId: 'monitoringGetAppMemoryPercentageMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve cpu percentage metrics for a given app, send a GET request to
 /// `/v2/monitoring/metrics/apps/cpu_percentage`.
@@ -574,17 +594,18 @@ Future<Metrics> monitoringGetAppCpuPercentageMetrics(ClientConfig config,
             'app_component': appComponent
           },
           operationId: 'monitoringGetAppCpuPercentageMetrics',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve restart count metrics for a given app, send a GET request to
 /// `/v2/monitoring/metrics/apps/restart_count`.
@@ -609,17 +630,18 @@ Future<Metrics> monitoringGetAppRestartCountMetricsYml(ClientConfig config,
             'app_component': appComponent
           },
           operationId: 'monitoringGetAppRestartCountMetricsYml',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend total current active connections for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
@@ -637,17 +659,18 @@ Future<Metrics> monitoringGetLbFrontendConnectionsCurrent(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendConnectionsCurrent',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend max connections limit for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_connections_limit`.
@@ -665,17 +688,18 @@ Future<Metrics> monitoringGetLbFrontendConnectionsLimit(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendConnectionsLimit',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
@@ -693,17 +717,18 @@ Future<Metrics> monitoringGetLbFrontendCpuUtilization(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendCpuUtilization',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve firewall dropped bytes for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently only supported for network
@@ -722,17 +747,18 @@ Future<Metrics> monitoringGetLbFrontendFirewallDroppedBytes(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendFirewallDroppedBytes',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve firewall dropped packets per second for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is currently only supported for
@@ -741,29 +767,31 @@ Future<Metrics> monitoringGetLbFrontendFirewallDroppedBytes(ClientConfig config,
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbFrontendFirewallDroppedPackets(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbFrontendFirewallDroppedPackets(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/frontend_firewall_dropped_packets',
+              '/frontend_firewall_dropped_packets',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendFirewallDroppedPackets',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
@@ -781,17 +809,18 @@ Future<Metrics> monitoringGetLbFrontendHttpResponses(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendHttpResponses',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend HTTP requests per second for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
@@ -799,29 +828,31 @@ Future<Metrics> monitoringGetLbFrontendHttpResponses(ClientConfig config,
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbFrontendHttpRequestsPerSecond(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbFrontendHttpRequestsPerSecond(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/frontend_http_requests_per_second',
+              '/frontend_http_requests_per_second',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendHttpRequestsPerSecond',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
@@ -829,29 +860,31 @@ Future<Metrics>
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbFrontendNetworkThroughputHttp(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbFrontendNetworkThroughputHttp(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/frontend_network_throughput_http',
+              '/frontend_network_throughput_http',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendNetworkThroughputHttp',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
@@ -869,17 +902,18 @@ Future<Metrics> monitoringGetLbFrontendNetworkThroughputUdp(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendNetworkThroughputUdp',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
@@ -897,17 +931,18 @@ Future<Metrics> monitoringGetLbFrontendNetworkThroughputTcp(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendNetworkThroughputTcp',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
@@ -915,29 +950,31 @@ Future<Metrics> monitoringGetLbFrontendNetworkThroughputTcp(ClientConfig config,
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbFrontendNlbTcpNetworkThroughput(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbFrontendNlbTcpNetworkThroughput(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/frontend_nlb_tcp_network_throughput',
+              '/frontend_nlb_tcp_network_throughput',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendNlbTcpNetworkThroughput',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
@@ -945,29 +982,31 @@ Future<Metrics>
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbFrontendNlbUdpNetworkThroughput(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbFrontendNlbUdpNetworkThroughput(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/frontend_nlb_udp_network_throughput',
+              '/frontend_nlb_udp_network_throughput',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendNlbUdpNetworkThroughput',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend current TLS connections rate for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
@@ -975,29 +1014,31 @@ Future<Metrics>
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbFrontendTlsConnectionsCurrent(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbFrontendTlsConnectionsCurrent(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/frontend_tls_connections_current',
+              '/frontend_tls_connections_current',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendTlsConnectionsCurrent',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend max TLS connections limit for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
@@ -1015,17 +1056,18 @@ Future<Metrics> monitoringGetLbFrontendTlsConnectionsLimit(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbFrontendTlsConnectionsLimit',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve frontend closed TLS connections for exceeded rate limit for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
@@ -1033,29 +1075,32 @@ Future<Metrics> monitoringGetLbFrontendTlsConnectionsLimit(ClientConfig config,
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/frontend_tls_connections_exceeding_rate_limit',
+              '/frontend_tls_connections_exceeding_rate_limit',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
-          operationId: 'monitoringGetLbFrontendTlsConnectionsExceedingRateLimit',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          operationId:
+              'monitoringGetLbFrontendTlsConnectionsExceedingRateLimit',
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
@@ -1063,29 +1108,31 @@ Future<Metrics>
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbDropletsHttpSessionDurationAvg(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbDropletsHttpSessionDurationAvg(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/droplets_http_session_duration_avg',
+              '/droplets_http_session_duration_avg',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHttpSessionDurationAvg',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load balancer, send a GET request
 /// to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
@@ -1093,29 +1140,31 @@ Future<Metrics>
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbDropletsHttpSessionDuration50p(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbDropletsHttpSessionDuration50p(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/droplets_http_session_duration_50p',
+              '/droplets_http_session_duration_50p',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHttpSessionDuration50p',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load balancer, send a GET request
 /// to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
@@ -1123,29 +1172,31 @@ Future<Metrics>
 /// [lbId] A unique identifier for a load balancer.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetLbDropletsHttpSessionDuration95p(ClientConfig config,
-        {required String lbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
+Future<Metrics> monitoringGetLbDropletsHttpSessionDuration95p(
+    ClientConfig config,
+    {required String lbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET',
           '/v2/monitoring/metrics/load_balancer'
-'/droplets_http_session_duration_95p',
+              '/droplets_http_session_duration_95p',
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHttpSessionDuration95p',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
@@ -1163,17 +1214,18 @@ Future<Metrics> monitoringGetLbDropletsHttpResponseTimeAvg(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHttpResponseTimeAvg',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
@@ -1191,17 +1243,18 @@ Future<Metrics> monitoringGetLbDropletsHttpResponseTime50p(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHttpResponseTime50p',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
@@ -1219,17 +1272,18 @@ Future<Metrics> monitoringGetLbDropletsHttpResponseTime95p(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHttpResponseTime95p',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
@@ -1247,17 +1301,18 @@ Future<Metrics> monitoringGetLbDropletsHttpResponseTime99p(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHttpResponseTime99p',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets queue size for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_queue_size`.
@@ -1275,17 +1330,18 @@ Future<Metrics> monitoringGetLbDropletsQueueSize(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsQueueSize',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
@@ -1303,17 +1359,18 @@ Future<Metrics> monitoringGetLbDropletsHttpResponses(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHttpResponses',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets active connections for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_connections`.
@@ -1331,17 +1388,18 @@ Future<Metrics> monitoringGetLbDropletsConnections(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsConnections',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets health check status for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_health_checks`.
@@ -1359,17 +1417,18 @@ Future<Metrics> monitoringGetLbDropletsHealthChecks(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsHealthChecks',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve Droplets downtime status for a given load balancer, send a GET request to
 /// `/v2/monitoring/metrics/load_balancer/droplets_downtime`.
@@ -1387,17 +1446,18 @@ Future<Metrics> monitoringGetLbDropletsDowntime(ClientConfig config,
           config: config,
           query: {'lb_id': lbId, 'start': start, 'end': end},
           operationId: 'monitoringGetLbDropletsDowntime',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the current size for a given Droplet Autoscale Pool, send a GET request to
 /// `/v2/monitoring/metrics/droplet_autoscale/current_instances`.
@@ -1405,12 +1465,12 @@ Future<Metrics> monitoringGetLbDropletsDowntime(ClientConfig config,
 /// [autoscalePoolId] A unique identifier for an autoscale pool.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetDropletAutoscaleCurrentInstances(ClientConfig config,
-        {required String autoscalePoolId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
+Future<Metrics> monitoringGetDropletAutoscaleCurrentInstances(
+    ClientConfig config,
+    {required String autoscalePoolId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<Metrics>(
           'GET', '/v2/monitoring/metrics/droplet_autoscale/current_instances',
           config: config,
@@ -1420,17 +1480,18 @@ Future<Metrics>
             'end': end
           },
           operationId: 'monitoringGetDropletAutoscaleCurrentInstances',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the target size for a given Droplet Autoscale Pool, send a GET request to
 /// `/v2/monitoring/metrics/droplet_autoscale/target_instances`.
@@ -1438,12 +1499,12 @@ Future<Metrics>
 /// [autoscalePoolId] A unique identifier for an autoscale pool.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetDropletAutoscaleTargetInstances(ClientConfig config,
-        {required String autoscalePoolId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
+Future<Metrics> monitoringGetDropletAutoscaleTargetInstances(
+    ClientConfig config,
+    {required String autoscalePoolId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<Metrics>(
           'GET', '/v2/monitoring/metrics/droplet_autoscale/target_instances',
           config: config,
@@ -1453,17 +1514,18 @@ Future<Metrics>
             'end': end
           },
           operationId: 'monitoringGetDropletAutoscaleTargetInstances',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
 /// `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
@@ -1471,14 +1533,14 @@ Future<Metrics>
 /// [autoscalePoolId] A unique identifier for an autoscale pool.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(ClientConfig config,
-        {required String autoscalePoolId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Metrics>('GET',
-          '/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization',
+Future<Metrics> monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
+    ClientConfig config,
+    {required String autoscalePoolId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Metrics>(
+          'GET', '/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization',
           config: config,
           query: {
             'autoscale_pool_id': autoscalePoolId,
@@ -1486,17 +1548,18 @@ Future<Metrics>
             'end': end
           },
           operationId: 'monitoringGetDropletAutoscaleCurrentCpuUtilizationYml',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
 /// `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
@@ -1504,12 +1567,12 @@ Future<Metrics>
 /// [autoscalePoolId] A unique identifier for an autoscale pool.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetDropletAutoscaleTargetCpuUtilization(ClientConfig config,
-        {required String autoscalePoolId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
+Future<Metrics> monitoringGetDropletAutoscaleTargetCpuUtilization(
+    ClientConfig config,
+    {required String autoscalePoolId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<Metrics>('GET',
           '/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization',
           config: config,
@@ -1519,17 +1582,18 @@ Future<Metrics>
             'end': end
           },
           operationId: 'monitoringGetDropletAutoscaleTargetCpuUtilization',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a GET request to
 /// `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
@@ -1537,12 +1601,12 @@ Future<Metrics>
 /// [autoscalePoolId] A unique identifier for an autoscale pool.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetDropletAutoscaleCurrentMemoryUtilization(ClientConfig config,
-        {required String autoscalePoolId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
+Future<Metrics> monitoringGetDropletAutoscaleCurrentMemoryUtilization(
+    ClientConfig config,
+    {required String autoscalePoolId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<Metrics>('GET',
           '/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization',
           config: config,
@@ -1552,17 +1616,18 @@ Future<Metrics>
             'end': end
           },
           operationId: 'monitoringGetDropletAutoscaleCurrentMemoryUtilization',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a GET request to
 /// `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
@@ -1570,12 +1635,12 @@ Future<Metrics>
 /// [autoscalePoolId] A unique identifier for an autoscale pool.
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetDropletAutoscaleTargetMemoryUtilization(ClientConfig config,
-        {required String autoscalePoolId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
+Future<Metrics> monitoringGetDropletAutoscaleTargetMemoryUtilization(
+    ClientConfig config,
+    {required String autoscalePoolId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<Metrics>('GET',
           '/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization',
           config: config,
@@ -1585,17 +1650,18 @@ Future<Metrics>
             'end': end
           },
           operationId: 'monitoringGetDropletAutoscaleTargetMemoryUtilization',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level CPU usage. Use
 /// **aggregate** to get avg, max, or min over the range.
@@ -1622,18 +1688,19 @@ Future<Metrics> monitoringGetDatabaseMysqlCpuUsage(ClientConfig config,
             'end': end
           },
           operationId: 'monitoringGetDatabaseMysqlCpuUsage',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1** (1-minute), **load5**
 /// (5-minute), or **load15** (15-minute). Use **aggregate** to get either the average (avg) or maximum (max) over that
@@ -1666,18 +1733,19 @@ Future<Metrics> monitoringGetDatabaseMysqlLoad(ClientConfig config,
             'end': end
           },
           operationId: 'monitoringGetDatabaseMysqlLoad',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
 ///
@@ -1703,18 +1771,19 @@ Future<Metrics> monitoringGetDatabaseMysqlMemoryUsage(ClientConfig config,
             'end': end
           },
           operationId: 'monitoringGetDatabaseMysqlMemoryUsage',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
 ///
@@ -1740,18 +1809,19 @@ Future<Metrics> monitoringGetDatabaseMysqlDiskUsage(ClientConfig config,
             'end': end
           },
           operationId: 'monitoringGetDatabaseMysqlDiskUsage',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve current threads connected for a MySQL service (gauge).
 ///
@@ -1770,30 +1840,31 @@ Future<Metrics> monitoringGetDatabaseMysqlThreadsConnected(ClientConfig config,
           config: config,
           query: {'db_id': dbId, 'start': start, 'end': end},
           operationId: 'monitoringGetDatabaseMysqlThreadsConnected',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve threads created rate for a MySQL service (per second).
 ///
 /// [dbId] The DBaaS cluster UUID (database ID).
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetDatabaseMysqlThreadsCreatedRate(ClientConfig config,
-        {required String dbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
+Future<Metrics> monitoringGetDatabaseMysqlThreadsCreatedRate(
+    ClientConfig config,
+    {required String dbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('db_id', dbId);
 
   return (await sdkRequest<Metrics>(
@@ -1801,18 +1872,19 @@ Future<Metrics>
           config: config,
           query: {'db_id': dbId, 'start': start, 'end': end},
           operationId: 'monitoringGetDatabaseMysqlThreadsCreatedRate',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve active (running) threads for a MySQL service.
 ///
@@ -1831,30 +1903,31 @@ Future<Metrics> monitoringGetDatabaseMysqlThreadsActive(ClientConfig config,
           config: config,
           query: {'db_id': dbId, 'start': start, 'end': end},
           operationId: 'monitoringGetDatabaseMysqlThreadsActive',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of reads using an index.
 ///
 /// [dbId] The DBaaS cluster UUID (database ID).
 /// [start] UNIX timestamp to start metric window.
 /// [end] UNIX timestamp to end metric window.
-Future<Metrics>
-    monitoringGetDatabaseMysqlIndexVsSequentialReads(ClientConfig config,
-        {required String dbId,
-        required String start,
-        required String end,
-        RequestOptions? requestOptions}) async {
+Future<Metrics> monitoringGetDatabaseMysqlIndexVsSequentialReads(
+    ClientConfig config,
+    {required String dbId,
+    required String start,
+    required String end,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('db_id', dbId);
 
   return (await sdkRequest<Metrics>('GET',
@@ -1862,18 +1935,19 @@ Future<Metrics>
           config: config,
           query: {'db_id': dbId, 'start': start, 'end': end},
           operationId: 'monitoringGetDatabaseMysqlIndexVsSequentialReads',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select, insert, update, or
 /// delete.
@@ -1895,18 +1969,19 @@ Future<Metrics> monitoringGetDatabaseMysqlOpRates(ClientConfig config,
           config: config,
           query: {'db_id': dbId, 'metric': metric, 'start': start, 'end': end},
           operationId: 'monitoringGetDatabaseMysqlOpRates',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and **metric** (insert, fetch,
 /// update, delete).
@@ -1936,18 +2011,19 @@ Future<Metrics> monitoringGetDatabaseMysqlSchemaThroughput(ClientConfig config,
             'end': end
           },
           operationId: 'monitoringGetDatabaseMysqlSchemaThroughput',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric** (insert, fetch, update,
 /// delete).
@@ -1977,18 +2053,19 @@ Future<Metrics> monitoringGetDatabaseMysqlSchemaLatency(ClientConfig config,
             'end': end
           },
           operationId: 'monitoringGetDatabaseMysqlSchemaLatency',
-          fromJsonRaw: (value) => Metrics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Metrics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a logging destination for sending logs to a managed or externally managed OpenSearch cluster. Supply `type`
 /// and `config`, including the cluster `endpoint`; include credentials unless you provide a managed cluster's
@@ -2014,61 +2091,64 @@ Future<DestinationResponse> monitoringCreateDestination(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'monitoringCreateDestination',
-          fromJsonRaw: (value) => DestinationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DestinationResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
 
-
 /// To list all logging destinations, send a GET request to `/v2/monitoring/sinks/destinations`.
-Future<MonitoringListDestinations> monitoringListDestinations(ClientConfig config,
+Future<MonitoringListDestinations> monitoringListDestinations(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<MonitoringListDestinations>(
           'GET', '/v2/monitoring/sinks/destinations',
           config: config,
           operationId: 'monitoringListDestinations',
-          fromJsonRaw: (value) => MonitoringListDestinations.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => MonitoringListDestinations.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To get the details of a destination, send a GET request to `/v2/monitoring/sinks/destinations/${destination_uuid}`.
 ///
 /// [destinationUuid] A unique identifier for a destination.
 Future<DestinationResponse> monitoringGetDestination(ClientConfig config,
     {required String destinationUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DestinationResponse>('GET',
+  return (await sdkRequest<DestinationResponse>(
+          'GET',
           '/v2/monitoring/sinks/destinations'
-'/${SdkUtils.pathSegment('destination_uuid', destinationUuid)}',
+              '/${SdkUtils.pathSegment('destination_uuid', destinationUuid)}',
           config: config,
           operationId: 'monitoringGetDestination',
-          fromJsonRaw: (value) => DestinationResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DestinationResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Updates the configuration of an existing logging destination. Identify it with `destination_uuid` and supply the
 /// required `type` and `config` fields, including the cluster `endpoint`; credentials are optional if you provide a
@@ -2088,9 +2168,10 @@ Future<void> monitoringUpdateDestination(ClientConfig config,
     required OpensearchConfigRequest config_,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/monitoring/sinks/destinations'
-'/${SdkUtils.pathSegment('destination_uuid', destinationUuid)}',
+              '/${SdkUtils.pathSegment('destination_uuid', destinationUuid)}',
           config: config,
           body: {
             'type': type,
@@ -2105,11 +2186,11 @@ Future<void> monitoringUpdateDestination(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To delete a destination and all associated sinks, send a DELETE request to
 /// `/v2/monitoring/sinks/destinations/${destination_uuid}`.
@@ -2117,23 +2198,23 @@ Future<void> monitoringUpdateDestination(ClientConfig config,
 /// [destinationUuid] A unique identifier for a destination.
 Future<void> monitoringDeleteDestination(ClientConfig config,
     {required String destinationUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/monitoring/sinks/destinations'
-'/${SdkUtils.pathSegment('destination_uuid', destinationUuid)}',
+              '/${SdkUtils.pathSegment('destination_uuid', destinationUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'monitoringDeleteDestination',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To create a new sink, send a POST request to `/v2/monitoring/sinks`. Forwards logs from the resources identified in
 /// `resources` to the specified pre-existing destination.
@@ -2158,11 +2239,11 @@ Future<void> monitoringCreateSink(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list all sinks, send a GET request to `/v2/monitoring/sinks`.
 ///
@@ -2181,18 +2262,19 @@ Future<ListSinks> monitoringListSinks(ClientConfig config,
           config: config,
           query: {'resource_id': resourceId},
           operationId: 'monitoringListSinks',
-          fromJsonRaw: (value) => ListSinks.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSinks.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To get the details of a sink (resources and destination), send a GET request to `/v2/monitoring/sinks/${sink_uuid}`.
 ///
@@ -2206,15 +2288,14 @@ Future<Sinks> monitoringGetSink(ClientConfig config,
           fromJsonRaw: (value) => Sinks.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`.
 ///
@@ -2228,11 +2309,11 @@ Future<void> monitoringDeleteSink(ClientConfig config,
           operationId: 'monitoringDeleteSink',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

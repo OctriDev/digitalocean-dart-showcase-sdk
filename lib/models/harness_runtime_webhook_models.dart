@@ -11,66 +11,97 @@ class WebhookAcceptedResponse implements SdkJsonModel {
 
   const WebhookAcceptedResponse({this.executionId});
 
-  WebhookAcceptedResponse Function({String? executionId}) get copyWith => _copyWith;
+  WebhookAcceptedResponse Function({String? executionId}) get copyWith =>
+      _copyWith;
 
-  WebhookAcceptedResponse _copyWith({Object? executionId = sdkOmittedValue}) => WebhookAcceptedResponse(
-    executionId: identical(executionId, sdkOmittedValue) ? this.executionId : executionId as String?,
-  );
+  WebhookAcceptedResponse _copyWith({Object? executionId = sdkOmittedValue}) =>
+      WebhookAcceptedResponse(
+        executionId: identical(executionId, sdkOmittedValue)
+            ? this.executionId
+            : executionId as String?,
+      );
 
-  factory WebhookAcceptedResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookAcceptedResponse(
-    executionId: json['execution_id'] as String?,
-  ), json);
+  factory WebhookAcceptedResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookAcceptedResponse(
+            executionId: json['execution_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (executionId case final value?) 'execution_id': value,
-  };
+        if (executionId case final value?) 'execution_id': value,
+      };
 }
 
 /// Present iff kind=webhook. The secret is never in this object (see create_trigger_response / rotate_secret_response).
 class WebhookConfig implements SdkJsonModel {
   /// Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
   final WebhookProviderKey? provider;
+
   /// The Payload URL to configure in the external system.
   final String? webhookUrl;
 
   const WebhookConfig({this.provider, this.webhookUrl});
 
-  WebhookConfig Function({WebhookProviderKey? provider, String? webhookUrl}) get copyWith => _copyWith;
+  WebhookConfig Function({WebhookProviderKey? provider, String? webhookUrl})
+      get copyWith => _copyWith;
 
-  WebhookConfig _copyWith({Object? provider = sdkOmittedValue, Object? webhookUrl = sdkOmittedValue}) => WebhookConfig(
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as WebhookProviderKey?,
-    webhookUrl: identical(webhookUrl, sdkOmittedValue) ? this.webhookUrl : webhookUrl as String?,
-  );
+  WebhookConfig _copyWith(
+          {Object? provider = sdkOmittedValue,
+          Object? webhookUrl = sdkOmittedValue}) =>
+      WebhookConfig(
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as WebhookProviderKey?,
+        webhookUrl: identical(webhookUrl, sdkOmittedValue)
+            ? this.webhookUrl
+            : webhookUrl as String?,
+      );
 
-  factory WebhookConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookConfig(
-    provider: json['provider'] != null ? WebhookProviderKey.fromJson(json['provider'] as String) : null,
-    webhookUrl: json['webhook_url'] as String?,
-  ), json);
+  factory WebhookConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhookConfig(
+        provider: json['provider'] != null
+            ? WebhookProviderKey.fromJson(json['provider'] as String)
+            : null,
+        webhookUrl: json['webhook_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (provider case final value?) 'provider': value.toJson(),
-    if (webhookUrl case final value?) 'webhook_url': value,
-  };
+        if (provider case final value?) 'provider': value.toJson(),
+        if (webhookUrl case final value?) 'webhook_url': value,
+      };
 }
 
 /// Typed representation of the `WebhookProvider` API schema.
 class WebhookProvider implements SdkJsonModel {
   /// Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
   final WebhookProviderKey? key;
+
   /// Optional `string` value serialized in the `display_name` wire field.
   final String? displayName;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Optional `string` value serialized in the `docs_url` wire field.
   final String? docsUrl;
+
   /// Per-provider instruction for where the generated secret goes in the external system.
   final String? pasteHint;
+
   /// Optional object value serialized in the `signature` wire field.
   final WebhookProviderSignature? signature;
 
-  const WebhookProvider({this.key, this.displayName, this.description, this.docsUrl, this.pasteHint, this.signature});
+  const WebhookProvider(
+      {this.key,
+      this.displayName,
+      this.description,
+      this.docsUrl,
+      this.pasteHint,
+      this.signature});
 
   WebhookProvider Function({
     WebhookProviderKey? key,
@@ -88,45 +119,63 @@ class WebhookProvider implements SdkJsonModel {
     Object? docsUrl = sdkOmittedValue,
     Object? pasteHint = sdkOmittedValue,
     Object? signature = sdkOmittedValue,
-  }) => WebhookProvider(
-    key: identical(key, sdkOmittedValue) ? this.key : key as WebhookProviderKey?,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    docsUrl: identical(docsUrl, sdkOmittedValue) ? this.docsUrl : docsUrl as String?,
-    pasteHint: identical(pasteHint, sdkOmittedValue) ? this.pasteHint : pasteHint as String?,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as WebhookProviderSignature?,
-  );
+  }) =>
+      WebhookProvider(
+        key: identical(key, sdkOmittedValue)
+            ? this.key
+            : key as WebhookProviderKey?,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        docsUrl: identical(docsUrl, sdkOmittedValue)
+            ? this.docsUrl
+            : docsUrl as String?,
+        pasteHint: identical(pasteHint, sdkOmittedValue)
+            ? this.pasteHint
+            : pasteHint as String?,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as WebhookProviderSignature?,
+      );
 
-  factory WebhookProvider.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookProvider(
-    key: json['key'] != null ? WebhookProviderKey.fromJson(json['key'] as String) : null,
-    displayName: json['display_name'] as String?,
-    description: json['description'] as String?,
-    docsUrl: json['docs_url'] as String?,
-    pasteHint: json['paste_hint'] as String?,
-    signature: json['signature'] != null ? WebhookProviderSignature.fromJson(
-      json['signature'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory WebhookProvider.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      WebhookProvider(
+        key: json['key'] != null
+            ? WebhookProviderKey.fromJson(json['key'] as String)
+            : null,
+        displayName: json['display_name'] as String?,
+        description: json['description'] as String?,
+        docsUrl: json['docs_url'] as String?,
+        pasteHint: json['paste_hint'] as String?,
+        signature: json['signature'] != null
+            ? WebhookProviderSignature.fromJson(
+                json['signature'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (key case final value?) 'key': value.toJson(),
-    if (displayName case final value?) 'display_name': value,
-    if (description case final value?) 'description': value,
-    if (docsUrl case final value?) 'docs_url': value,
-    if (pasteHint case final value?) 'paste_hint': value,
-    if (signature case final value?) 'signature': value.toJson(),
-  };
+        if (key case final value?) 'key': value.toJson(),
+        if (displayName case final value?) 'display_name': value,
+        if (description case final value?) 'description': value,
+        if (docsUrl case final value?) 'docs_url': value,
+        if (pasteHint case final value?) 'paste_hint': value,
+        if (signature case final value?) 'signature': value.toJson(),
+      };
 }
 
 /// Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
 final class WebhookProviderKey {
-
   final String value;
 
   const WebhookProviderKey._(this.value);
 
-  factory WebhookProviderKey.fromJson(String value) => WebhookProviderKey._(value);
+  factory WebhookProviderKey.fromJson(String value) =>
+      WebhookProviderKey._(value);
 
   static const github = WebhookProviderKey._('github');
   static const gitlab = WebhookProviderKey._('gitlab');
@@ -134,55 +183,71 @@ final class WebhookProviderKey {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookProviderKey && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookProviderKey && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `WebhookProviderSignature` API schema.
 class WebhookProviderSignature implements SdkJsonModel {
   /// HTTP header the external system sends the signature/token in.
   final String? header;
+
   /// How the external system authenticates a delivery: hmac-sha256 over the raw body (github), a plaintext token
   /// replayed verbatim (gitlab), or do-signature-v1 (`t=&lt;unix&gt;,v1=&lt;hex&gt;` over `{unix}.{body}`, custom).
   final WebhookSignatureScheme? scheme;
 
   const WebhookProviderSignature({this.header, this.scheme});
 
-  WebhookProviderSignature Function({String? header, WebhookSignatureScheme? scheme}) get copyWith => _copyWith;
+  WebhookProviderSignature Function(
+      {String? header,
+      WebhookSignatureScheme? scheme}) get copyWith => _copyWith;
 
   WebhookProviderSignature _copyWith({
     Object? header = sdkOmittedValue,
     Object? scheme = sdkOmittedValue,
-  }) => WebhookProviderSignature(
-    header: identical(header, sdkOmittedValue) ? this.header : header as String?,
-    scheme: identical(scheme, sdkOmittedValue) ? this.scheme : scheme as WebhookSignatureScheme?,
-  );
+  }) =>
+      WebhookProviderSignature(
+        header: identical(header, sdkOmittedValue)
+            ? this.header
+            : header as String?,
+        scheme: identical(scheme, sdkOmittedValue)
+            ? this.scheme
+            : scheme as WebhookSignatureScheme?,
+      );
 
-  factory WebhookProviderSignature.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookProviderSignature(
-    header: json['header'] as String?,
-    scheme: json['scheme'] != null ? WebhookSignatureScheme.fromJson(json['scheme'] as String) : null,
-  ), json);
+  factory WebhookProviderSignature.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookProviderSignature(
+            header: json['header'] as String?,
+            scheme: json['scheme'] != null
+                ? WebhookSignatureScheme.fromJson(json['scheme'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (header case final value?) 'header': value,
-    if (scheme case final value?) 'scheme': value.toJson(),
-  };
+        if (header case final value?) 'header': value,
+        if (scheme case final value?) 'scheme': value.toJson(),
+      };
 }
 
 /// How the external system authenticates a delivery: hmac-sha256 over the raw body (github), a plaintext token replayed
 /// verbatim (gitlab), or do-signature-v1 (`t=&lt;unix&gt;,v1=&lt;hex&gt;` over `{unix}.{body}`, custom).
 final class WebhookSignatureScheme {
-
   final String value;
 
   const WebhookSignatureScheme._(this.value);
 
-  factory WebhookSignatureScheme.fromJson(String value) => WebhookSignatureScheme._(value);
+  factory WebhookSignatureScheme.fromJson(String value) =>
+      WebhookSignatureScheme._(value);
 
   static const hmacSha256 = WebhookSignatureScheme._('hmac-sha256');
   static const plaintext = WebhookSignatureScheme._('plaintext');
@@ -190,10 +255,13 @@ final class WebhookSignatureScheme {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WebhookSignatureScheme && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WebhookSignatureScheme && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

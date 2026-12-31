@@ -14,15 +14,20 @@ class ApiLinks implements SdkJsonModel {
   ApiLinks Function({ApiPages? pages}) get copyWith => _copyWith;
 
   ApiLinks _copyWith({Object? pages = sdkOmittedValue}) => ApiLinks(
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as ApiPages?,
-  );
+        pages:
+            identical(pages, sdkOmittedValue) ? this.pages : pages as ApiPages?,
+      );
 
-  factory ApiLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiLinks(
-    pages: json['pages'] != null ? ApiPages.fromJson(json['pages'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiLinks(
+        pages: json['pages'] != null
+            ? ApiPages.fromJson(json['pages'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }

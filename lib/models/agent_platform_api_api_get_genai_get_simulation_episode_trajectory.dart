@@ -11,23 +11,30 @@ class ApiGetSimulationEpisodeTrajectoryOutput implements SdkJsonModel {
 
   const ApiGetSimulationEpisodeTrajectoryOutput({this.trajectory});
 
-  ApiGetSimulationEpisodeTrajectoryOutput Function({ApiSimulationTrajectory? trajectory}) get copyWith => _copyWith;
+  ApiGetSimulationEpisodeTrajectoryOutput Function(
+      {ApiSimulationTrajectory? trajectory}) get copyWith => _copyWith;
 
   ApiGetSimulationEpisodeTrajectoryOutput _copyWith(
-    {Object? trajectory = sdkOmittedValue}
-  ) => ApiGetSimulationEpisodeTrajectoryOutput(
-    trajectory: identical(trajectory, sdkOmittedValue) ? this.trajectory : trajectory as ApiSimulationTrajectory?,
-  );
+          {Object? trajectory = sdkOmittedValue}) =>
+      ApiGetSimulationEpisodeTrajectoryOutput(
+        trajectory: identical(trajectory, sdkOmittedValue)
+            ? this.trajectory
+            : trajectory as ApiSimulationTrajectory?,
+      );
 
-  factory ApiGetSimulationEpisodeTrajectoryOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetSimulationEpisodeTrajectoryOutput(
-    trajectory: json['trajectory'] != null ? ApiSimulationTrajectory.fromJson(
-      json['trajectory'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiGetSimulationEpisodeTrajectoryOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetSimulationEpisodeTrajectoryOutput(
+            trajectory: json['trajectory'] != null
+                ? ApiSimulationTrajectory.fromJson(
+                    json['trajectory'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (trajectory case final value?) 'trajectory': value.toJson(),
-  };
+        if (trajectory case final value?) 'trajectory': value.toJson(),
+      };
 }

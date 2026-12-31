@@ -15,16 +15,23 @@ class WebhookBasicAuth implements SdkJsonModel {
 
   WebhookBasicAuth Function({String username}) get copyWith => _copyWith;
 
-  WebhookBasicAuth _copyWith({Object? username = sdkOmittedValue}) => WebhookBasicAuth(
-    username: identical(username, sdkOmittedValue) ? this.username : username as String,
-  );
+  WebhookBasicAuth _copyWith({Object? username = sdkOmittedValue}) =>
+      WebhookBasicAuth(
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String,
+      );
 
-  factory WebhookBasicAuth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookBasicAuth(
-    username: sdkRequired<String>(json['username'] as String?, 'username'),
-  ), json);
+  factory WebhookBasicAuth.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WebhookBasicAuth(
+            username:
+                sdkRequired<String>(json['username'] as String?, 'username'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'username': username,
-  };
+        'username': username,
+      };
 }

@@ -14,15 +14,17 @@ class AlertBase implements SdkJsonModel {
   AlertBase Function({String? id}) get copyWith => _copyWith;
 
   AlertBase _copyWith({Object? id = sdkOmittedValue}) => AlertBase(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AlertBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AlertBase(
-    id: json['id'] as String?,
-  ), json);
+  factory AlertBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AlertBase(
+        id: json['id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

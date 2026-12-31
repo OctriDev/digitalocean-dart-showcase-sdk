@@ -8,38 +8,53 @@ part of 'agent_platform_api_api_simulation.dart';
 class ApiSimulationEpisode implements SdkJsonModel {
   /// Time created at.
   final String? createdAt;
+
   /// Wall-clock time taken for the episode to complete, in seconds.
   final String? durationSec;
+
   /// Human-readable explanation of a terminal FAILED status. Empty otherwise.
   final String? failureReason;
+
   /// Zero-based index of this episode within its scenario's exploration budget.
   final int? episodeIndex;
+
   /// UUID of the episode.
   final String? episodeUuid;
+
   /// Optional judge reasoning for the verdict.
   final String? judgeReasoning;
+
   /// UUID of the run this episode belongs to.
   final String? runUuid;
+
   /// UUID of the scenario this episode executed.
   final String? scenarioUuid;
+
   /// Session identifier for this episode.
   final String? sessionId;
+
   /// Lifecycle status of a single episode.
   ///  - SIMULATION_EPISODE_STATUS_RUNNING: The episode is executing and a trajectory is available to retrieve.
   ///  - SIMULATION_EPISODE_STATUS_FINISHED: The episode reached a stop condition and produced a verdict.
   ///  - SIMULATION_EPISODE_STATUS_FAILED: The episode failed because of a cancel, timeout, or error.
   ///  - SIMULATION_EPISODE_STATUS_PREPARING: The episode is allocated but its trajectory is not available yet.
   final ApiSimulationEpisodeStatus? status;
+
   /// Per-actor token accounting for a run or episode.
   final ApiSimulationTokenUsage? tokenUsage;
+
   /// Object storage bucket holding the trajectory JSON. Set when the episode finishes.
   final String? trajectoryBucketName;
+
   /// Object storage bucket region for the trajectory JSON. Set when the episode finishes.
   final String? trajectoryBucketRegion;
+
   /// Object storage key for the trajectory JSON. Set when the episode finishes.
   final String? trajectorySpacesKey;
+
   /// Time last updated at.
   final String? updatedAt;
+
   /// The judge's verdict for an episode.
   ///  - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the scenario's stopping criteria.
   ///  - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not satisfy the stopping criteria.
@@ -102,72 +117,117 @@ class ApiSimulationEpisode implements SdkJsonModel {
     Object? trajectorySpacesKey = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? verdict = sdkOmittedValue,
-  }) => ApiSimulationEpisode(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    durationSec: identical(durationSec, sdkOmittedValue) ? this.durationSec : durationSec as String?,
-    failureReason: identical(failureReason, sdkOmittedValue) ? this.failureReason : failureReason as String?,
-    episodeIndex: identical(episodeIndex, sdkOmittedValue) ? this.episodeIndex : episodeIndex as int?,
-    episodeUuid: identical(episodeUuid, sdkOmittedValue) ? this.episodeUuid : episodeUuid as String?,
-    judgeReasoning: identical(judgeReasoning, sdkOmittedValue) ? this.judgeReasoning : judgeReasoning as String?,
-    runUuid: identical(runUuid, sdkOmittedValue) ? this.runUuid : runUuid as String?,
-    scenarioUuid: identical(scenarioUuid, sdkOmittedValue) ? this.scenarioUuid : scenarioUuid as String?,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiSimulationEpisodeStatus?,
-    tokenUsage: identical(tokenUsage, sdkOmittedValue) ? this.tokenUsage : tokenUsage as ApiSimulationTokenUsage?,
-    trajectoryBucketName: identical(
-      trajectoryBucketName,
-      sdkOmittedValue,
-    ) ? this.trajectoryBucketName : trajectoryBucketName as String?,
-    trajectoryBucketRegion: identical(
-      trajectoryBucketRegion,
-      sdkOmittedValue,
-    ) ? this.trajectoryBucketRegion : trajectoryBucketRegion as String?,
-    trajectorySpacesKey: identical(
-      trajectorySpacesKey,
-      sdkOmittedValue,
-    ) ? this.trajectorySpacesKey : trajectorySpacesKey as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    verdict: identical(verdict, sdkOmittedValue) ? this.verdict : verdict as ApiSimulationEpisodeVerdict?,
-  );
+  }) =>
+      ApiSimulationEpisode(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        durationSec: identical(durationSec, sdkOmittedValue)
+            ? this.durationSec
+            : durationSec as String?,
+        failureReason: identical(failureReason, sdkOmittedValue)
+            ? this.failureReason
+            : failureReason as String?,
+        episodeIndex: identical(episodeIndex, sdkOmittedValue)
+            ? this.episodeIndex
+            : episodeIndex as int?,
+        episodeUuid: identical(episodeUuid, sdkOmittedValue)
+            ? this.episodeUuid
+            : episodeUuid as String?,
+        judgeReasoning: identical(judgeReasoning, sdkOmittedValue)
+            ? this.judgeReasoning
+            : judgeReasoning as String?,
+        runUuid: identical(runUuid, sdkOmittedValue)
+            ? this.runUuid
+            : runUuid as String?,
+        scenarioUuid: identical(scenarioUuid, sdkOmittedValue)
+            ? this.scenarioUuid
+            : scenarioUuid as String?,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiSimulationEpisodeStatus?,
+        tokenUsage: identical(tokenUsage, sdkOmittedValue)
+            ? this.tokenUsage
+            : tokenUsage as ApiSimulationTokenUsage?,
+        trajectoryBucketName: identical(
+          trajectoryBucketName,
+          sdkOmittedValue,
+        )
+            ? this.trajectoryBucketName
+            : trajectoryBucketName as String?,
+        trajectoryBucketRegion: identical(
+          trajectoryBucketRegion,
+          sdkOmittedValue,
+        )
+            ? this.trajectoryBucketRegion
+            : trajectoryBucketRegion as String?,
+        trajectorySpacesKey: identical(
+          trajectorySpacesKey,
+          sdkOmittedValue,
+        )
+            ? this.trajectorySpacesKey
+            : trajectorySpacesKey as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        verdict: identical(verdict, sdkOmittedValue)
+            ? this.verdict
+            : verdict as ApiSimulationEpisodeVerdict?,
+      );
 
-  factory ApiSimulationEpisode.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiSimulationEpisode(
-    createdAt: json['created_at'] as String?,
-    durationSec: json['duration_sec'] as String?,
-    failureReason: json['failure_reason'] as String?,
-    episodeIndex: (json['episode_index'] as num?)?.toInt(),
-    episodeUuid: json['episode_uuid'] as String?,
-    judgeReasoning: json['judge_reasoning'] as String?,
-    runUuid: json['run_uuid'] as String?,
-    scenarioUuid: json['scenario_uuid'] as String?,
-    sessionId: json['session_id'] as String?,
-    status: json['status'] != null ? ApiSimulationEpisodeStatus.fromJson(json['status'] as String) : null,
-    tokenUsage: json['token_usage'] != null ? ApiSimulationTokenUsage.fromJson(
-      json['token_usage'] as Map<String, dynamic>
-    ) : null,
-    trajectoryBucketName: json['trajectory_bucket_name'] as String?,
-    trajectoryBucketRegion: json['trajectory_bucket_region'] as String?,
-    trajectorySpacesKey: json['trajectory_spaces_key'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    verdict: json['verdict'] != null ? ApiSimulationEpisodeVerdict.fromJson(json['verdict'] as String) : null,
-  ), json);
+  factory ApiSimulationEpisode.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiSimulationEpisode(
+            createdAt: json['created_at'] as String?,
+            durationSec: json['duration_sec'] as String?,
+            failureReason: json['failure_reason'] as String?,
+            episodeIndex: (json['episode_index'] as num?)?.toInt(),
+            episodeUuid: json['episode_uuid'] as String?,
+            judgeReasoning: json['judge_reasoning'] as String?,
+            runUuid: json['run_uuid'] as String?,
+            scenarioUuid: json['scenario_uuid'] as String?,
+            sessionId: json['session_id'] as String?,
+            status: json['status'] != null
+                ? ApiSimulationEpisodeStatus.fromJson(json['status'] as String)
+                : null,
+            tokenUsage: json['token_usage'] != null
+                ? ApiSimulationTokenUsage.fromJson(
+                    json['token_usage'] as Map<String, dynamic>)
+                : null,
+            trajectoryBucketName: json['trajectory_bucket_name'] as String?,
+            trajectoryBucketRegion: json['trajectory_bucket_region'] as String?,
+            trajectorySpacesKey: json['trajectory_spaces_key'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            verdict: json['verdict'] != null
+                ? ApiSimulationEpisodeVerdict.fromJson(
+                    json['verdict'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (durationSec case final value?) 'duration_sec': value,
-    if (failureReason case final value?) 'failure_reason': value,
-    if (episodeIndex case final value?) 'episode_index': value,
-    if (episodeUuid case final value?) 'episode_uuid': value,
-    if (judgeReasoning case final value?) 'judge_reasoning': value,
-    if (runUuid case final value?) 'run_uuid': value,
-    if (scenarioUuid case final value?) 'scenario_uuid': value,
-    if (sessionId case final value?) 'session_id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (tokenUsage case final value?) 'token_usage': value.toJson(),
-    if (trajectoryBucketName case final value?) 'trajectory_bucket_name': value,
-    if (trajectoryBucketRegion case final value?) 'trajectory_bucket_region': value,
-    if (trajectorySpacesKey case final value?) 'trajectory_spaces_key': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (verdict case final value?) 'verdict': value.toJson(),
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (durationSec case final value?) 'duration_sec': value,
+        if (failureReason case final value?) 'failure_reason': value,
+        if (episodeIndex case final value?) 'episode_index': value,
+        if (episodeUuid case final value?) 'episode_uuid': value,
+        if (judgeReasoning case final value?) 'judge_reasoning': value,
+        if (runUuid case final value?) 'run_uuid': value,
+        if (scenarioUuid case final value?) 'scenario_uuid': value,
+        if (sessionId case final value?) 'session_id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (tokenUsage case final value?) 'token_usage': value.toJson(),
+        if (trajectoryBucketName case final value?)
+          'trajectory_bucket_name': value,
+        if (trajectoryBucketRegion case final value?)
+          'trajectory_bucket_region': value,
+        if (trajectorySpacesKey case final value?)
+          'trajectory_spaces_key': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (verdict case final value?) 'verdict': value.toJson(),
+      };
 }

@@ -5,26 +5,33 @@ part of 'monitoring.dart';
 
 // monitoring domain models
 final class MonitoringGetDatabaseMysqlSchemaThroughputMetric {
-
   final String value;
 
   const MonitoringGetDatabaseMysqlSchemaThroughputMetric._(this.value);
 
-  factory MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson(String value) =>
-    MonitoringGetDatabaseMysqlSchemaThroughputMetric._(value);
+  factory MonitoringGetDatabaseMysqlSchemaThroughputMetric.fromJson(
+          String value) =>
+      MonitoringGetDatabaseMysqlSchemaThroughputMetric._(value);
 
-  static const insert = MonitoringGetDatabaseMysqlSchemaThroughputMetric._('insert');
-  static const fetch = MonitoringGetDatabaseMysqlSchemaThroughputMetric._('fetch');
-  static const update = MonitoringGetDatabaseMysqlSchemaThroughputMetric._('update');
-  static const delete = MonitoringGetDatabaseMysqlSchemaThroughputMetric._('delete');
+  static const insert =
+      MonitoringGetDatabaseMysqlSchemaThroughputMetric._('insert');
+  static const fetch =
+      MonitoringGetDatabaseMysqlSchemaThroughputMetric._('fetch');
+  static const update =
+      MonitoringGetDatabaseMysqlSchemaThroughputMetric._('update');
+  static const delete =
+      MonitoringGetDatabaseMysqlSchemaThroughputMetric._('delete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is MonitoringGetDatabaseMysqlSchemaThroughputMetric && other.value == value;
+  bool operator ==(Object other) =>
+      other is MonitoringGetDatabaseMysqlSchemaThroughputMetric &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

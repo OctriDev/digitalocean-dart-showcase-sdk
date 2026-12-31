@@ -17,18 +17,26 @@ class AlertCondition implements SdkJsonModel {
 
   const AlertCondition({this.window});
 
-  AlertCondition Function({AlertConditionWindow? window}) get copyWith => _copyWith;
+  AlertCondition Function({AlertConditionWindow? window}) get copyWith =>
+      _copyWith;
 
-  AlertCondition _copyWith({Object? window = sdkOmittedValue}) => AlertCondition(
-    window: identical(window, sdkOmittedValue) ? this.window : window as AlertConditionWindow?,
-  );
+  AlertCondition _copyWith({Object? window = sdkOmittedValue}) =>
+      AlertCondition(
+        window: identical(window, sdkOmittedValue)
+            ? this.window
+            : window as AlertConditionWindow?,
+      );
 
-  factory AlertCondition.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AlertCondition(
-    window: json['window'] != null ? AlertConditionWindow.fromJson(json['window'] as String) : null,
-  ), json);
+  factory AlertCondition.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AlertCondition(
+        window: json['window'] != null
+            ? AlertConditionWindow.fromJson(json['window'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (window case final value?) 'window': value.toJson(),
-  };
+        if (window case final value?) 'window': value.toJson(),
+      };
 }

@@ -24,18 +24,19 @@ Future<ByoipPrefixCreateResponse> byoipPrefixesCreate(ClientConfig config,
           config: config,
           body: {'prefix': prefix, 'region': region, 'signature': signature},
           operationId: 'byoipPrefixesCreate',
-          fromJsonRaw: (value) => ByoipPrefixCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ByoipPrefixCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list of
 /// all BYOIP prefixes associated with the account.
@@ -55,17 +56,18 @@ Future<ByoipPrefixList> byoipPrefixesList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'byoipPrefixesList',
-          fromJsonRaw: (value) => ByoipPrefixList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ByoipPrefixList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response will
 /// return the details of the specified BYOIP prefix.
@@ -75,24 +77,25 @@ Future<ByoipPrefixGet> byoipPrefixesGet(ClientConfig config,
     {required String byoipPrefixUuid, RequestOptions? requestOptions}) async {
   sdkValidateUuid('byoip_prefix_uuid', byoipPrefixUuid);
 
-  return (await sdkRequest<ByoipPrefixGet>('GET',
+  return (await sdkRequest<ByoipPrefixGet>(
+          'GET',
           '/v2/byoip_prefixes'
-'/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
+              '/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
           config: config,
           operationId: 'byoipPrefixesGet',
-          fromJsonRaw: (value) => ByoipPrefixGet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ByoipPrefixGet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a BYOIP prefix and remove it from your account, send a DELETE request to
 /// `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code with no body in
@@ -103,24 +106,24 @@ Future<void> byoipPrefixesDelete(ClientConfig config,
     {required String byoipPrefixUuid, RequestOptions? requestOptions}) async {
   sdkValidateUuid('byoip_prefix_uuid', byoipPrefixUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/byoip_prefixes'
-'/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
+              '/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'byoipPrefixesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. Currently, you can update
 /// the advertisement status of the prefix. The response will include the updated details of the prefix.
@@ -133,13 +136,15 @@ Future<ByoipPrefixUpdateResponse> byoipPrefixesPatch(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('byoip_prefix_uuid', byoipPrefixUuid);
 
-  return (await sdkRequest<ByoipPrefixUpdateResponse>('PATCH',
+  return (await sdkRequest<ByoipPrefixUpdateResponse>(
+          'PATCH',
           '/v2/byoip_prefixes'
-'/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
+              '/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
           config: config,
           body: {'advertise': SdkUtils.optional(advertise)},
           operationId: 'byoipPrefixesPatch',
-          fromJsonRaw: (value) => ByoipPrefixUpdateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ByoipPrefixUpdateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -147,11 +152,11 @@ Future<ByoipPrefixUpdateResponse> byoipPrefixesPatch(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list resources associated with BYOIP prefixes, send a GET request to
 /// `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated with
@@ -173,20 +178,23 @@ Future<ByoipPrefixListResources> byoipPrefixesListResources(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<ByoipPrefixListResources>('GET',
+  return (await sdkRequest<ByoipPrefixListResources>(
+          'GET',
           '/v2/byoip_prefixes'
-'/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}/ips',
+              '/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}/ips',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'byoipPrefixesListResources',
-          fromJsonRaw: (value) => ByoipPrefixListResources.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ByoipPrefixListResources.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

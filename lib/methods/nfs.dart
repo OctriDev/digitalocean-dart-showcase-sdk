@@ -33,18 +33,19 @@ Future<NfsCreateResponse> nfsCreate(ClientConfig config,
             'performance_tier': SdkUtils.optional(performanceTier)
           },
           operationId: 'nfsCreate',
-          fromJsonRaw: (value) => NfsCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NfsCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request will return all NFS
 /// shares belonging to the authenticated user.
@@ -57,18 +58,19 @@ Future<NfsListResponse> nfsList(ClientConfig config,
           config: config,
           query: {'region': region},
           operationId: 'nfsList',
-          fromJsonRaw: (value) => NfsListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NfsListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will return the
 /// NFS share.
@@ -85,18 +87,19 @@ Future<NfsGetResponse> nfsGet(ClientConfig config,
           config: config,
           query: {'region': region},
           operationId: 'nfsGet',
-          fromJsonRaw: (value) => NfsGetResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NfsGetResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will
 /// return a `204 No Content` status code.
@@ -120,11 +123,11 @@ Future<void> nfsDelete(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A
 /// successful request will return all NFS snapshots belonging to the authenticated user in the specified region.
@@ -140,18 +143,19 @@ Future<NfsSnapshotListResponse> nfsListSnapshot(ClientConfig config,
           config: config,
           query: {'region': region, 'share_id': shareId},
           operationId: 'nfsListSnapshot',
-          fromJsonRaw: (value) => NfsSnapshotListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NfsSnapshotListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To get an NFS snapshot, send a GET request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful
 /// request will return the NFS snapshot.
@@ -163,24 +167,26 @@ Future<NfsSnapshotGetResponse> nfsGetSnapshot(ClientConfig config,
     {required String nfsSnapshotId,
     String? region,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<NfsSnapshotGetResponse>('GET',
+  return (await sdkRequest<NfsSnapshotGetResponse>(
+          'GET',
           '/v2/nfs/snapshots'
-'/${SdkUtils.pathSegment('nfs_snapshot_id', nfsSnapshotId)}',
+              '/${SdkUtils.pathSegment('nfs_snapshot_id', nfsSnapshotId)}',
           config: config,
           query: {'region': region},
           operationId: 'nfsGetSnapshot',
-          fromJsonRaw: (value) => NfsSnapshotGetResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NfsSnapshotGetResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To delete an NFS snapshot, send a DELETE request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
 /// successful request will return a `204 No Content` status code.
@@ -192,9 +198,10 @@ Future<void> nfsDeleteSnapshot(ClientConfig config,
     {required String nfsSnapshotId,
     String? region,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/nfs/snapshots'
-'/${SdkUtils.pathSegment('nfs_snapshot_id', nfsSnapshotId)}',
+              '/${SdkUtils.pathSegment('nfs_snapshot_id', nfsSnapshotId)}',
           config: config,
           query: {'region': region},
           decoder: SdkResponseDecoder.empty,
@@ -205,11 +212,11 @@ Future<void> nfsDeleteSnapshot(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a new access point on an NFS share, send a POST request to `/v2/nfs/shares/{share_id}/access_points`. A
 /// successful request will return the newly created access point and an action object. The parent share must be in
@@ -241,9 +248,10 @@ Future<AccessPointActionResponse> nfsCreateAccessPoint(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('share_id', shareId);
 
-  return (await sdkRequest<AccessPointActionResponse>('POST',
+  return (await sdkRequest<AccessPointActionResponse>(
+          'POST',
           '/v2/nfs/shares/${SdkUtils.pathSegment('share_id', shareId)}'
-'/access_points',
+              '/access_points',
           config: config,
           body: {
             'name': name,
@@ -252,20 +260,23 @@ Future<AccessPointActionResponse> nfsCreateAccessPoint(ClientConfig config,
             'vpc_id': vpcId
           },
           operationId: 'nfsCreateAccessPoint',
-          fromJsonRaw: (value) => AccessPointActionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AccessPointActionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => NfsApiError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                NfsApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => NfsApiError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                NfsApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list access points for an NFS share, send a GET request to `/v2/nfs/shares/{share_id}/access_points`. You may use
 /// query parameters to filter by status. A successful request will return a list of NFS access points ordered with the
@@ -279,25 +290,28 @@ Future<AccessPointListResponse> nfsListAccessPoints(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('share_id', shareId);
 
-  return (await sdkRequest<AccessPointListResponse>('GET',
+  return (await sdkRequest<AccessPointListResponse>(
+          'GET',
           '/v2/nfs/shares/${SdkUtils.pathSegment('share_id', shareId)}'
-'/access_points',
+              '/access_points',
           config: config,
           query: {'status': status},
           operationId: 'nfsListAccessPoints',
-          fromJsonRaw: (value) => AccessPointListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AccessPointListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => NfsApiError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                NfsApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful request
 /// will return the NFS access point.
@@ -307,23 +321,24 @@ Future<AccessPointGetResponse> nfsGetAccessPoint(ClientConfig config,
     {required String accessPointId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('access_point_id', accessPointId);
 
-  return (await sdkRequest<AccessPointGetResponse>('GET',
+  return (await sdkRequest<AccessPointGetResponse>(
+          'GET',
           '/v2/nfs/access_points'
-'/${SdkUtils.pathSegment('access_point_id', accessPointId)}',
+              '/${SdkUtils.pathSegment('access_point_id', accessPointId)}',
           config: config,
           operationId: 'nfsGetAccessPoint',
-          fromJsonRaw: (value) => AccessPointGetResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AccessPointGetResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete an NFS access point, send a DELETE request to `/v2/nfs/access_points/{access_point_id}`. A successful
 /// request will soft-delete the access point and return the deleted access point with status `ACCESS_POINT_DELETED` and
@@ -335,20 +350,22 @@ Future<AccessPointActionResponse> nfsDeleteAccessPoint(ClientConfig config,
     {required String accessPointId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('access_point_id', accessPointId);
 
-  return (await sdkRequest<AccessPointActionResponse>('DELETE',
+  return (await sdkRequest<AccessPointActionResponse>(
+          'DELETE',
           '/v2/nfs/access_points'
-'/${SdkUtils.pathSegment('access_point_id', accessPointId)}',
+              '/${SdkUtils.pathSegment('access_point_id', accessPointId)}',
           config: config,
           operationId: 'nfsDeleteAccessPoint',
-          fromJsonRaw: (value) => AccessPointActionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AccessPointActionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => NfsApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => NfsApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

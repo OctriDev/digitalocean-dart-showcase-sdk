@@ -8,20 +8,33 @@ part of 'apps_app_alert.dart';
 class AppAlert implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Optional `string` value serialized in the `component_name` wire field.
   final String? componentName;
+
   /// Optional object value serialized in the `spec` wire field.
   final AppAlertSpec? spec;
+
   /// Optional array value serialized in the `emails` wire field.
   final List<String>? emails;
+
   /// Optional array value serialized in the `slack_webhooks` wire field.
   final List<AppAlertSlackWebhook>? slackWebhooks;
+
   /// Optional enumerated value serialized in the `phase` wire field.
   final AppAlertPhase? phase;
+
   /// Optional object value serialized in the `progress` wire field.
   final AppAlertProgress? progress;
 
-  const AppAlert({this.id, this.componentName, this.spec, this.emails, this.slackWebhooks, this.phase, this.progress});
+  const AppAlert(
+      {this.id,
+      this.componentName,
+      this.spec,
+      this.emails,
+      this.slackWebhooks,
+      this.phase,
+      this.progress});
 
   AppAlert Function({
     String? id,
@@ -41,39 +54,63 @@ class AppAlert implements SdkJsonModel {
     Object? slackWebhooks = sdkOmittedValue,
     Object? phase = sdkOmittedValue,
     Object? progress = sdkOmittedValue,
-  }) => AppAlert(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    componentName: identical(componentName, sdkOmittedValue) ? this.componentName : componentName as String?,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppAlertSpec?,
-    emails: identical(emails, sdkOmittedValue) ? this.emails : emails as List<String>?,
-    slackWebhooks: identical(
-      slackWebhooks,
-      sdkOmittedValue,
-    ) ? this.slackWebhooks : slackWebhooks as List<AppAlertSlackWebhook>?,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as AppAlertPhase?,
-    progress: identical(progress, sdkOmittedValue) ? this.progress : progress as AppAlertProgress?,
-  );
+  }) =>
+      AppAlert(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        componentName: identical(componentName, sdkOmittedValue)
+            ? this.componentName
+            : componentName as String?,
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as AppAlertSpec?,
+        emails: identical(emails, sdkOmittedValue)
+            ? this.emails
+            : emails as List<String>?,
+        slackWebhooks: identical(
+          slackWebhooks,
+          sdkOmittedValue,
+        )
+            ? this.slackWebhooks
+            : slackWebhooks as List<AppAlertSlackWebhook>?,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as AppAlertPhase?,
+        progress: identical(progress, sdkOmittedValue)
+            ? this.progress
+            : progress as AppAlertProgress?,
+      );
 
-  factory AppAlert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppAlert(
-    id: json['id'] as String?,
-    componentName: json['component_name'] as String?,
-    spec: json['spec'] != null ? AppAlertSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-    emails: (json['emails'] as List?)?.map((e) => e as String).toList(),
-    slackWebhooks: (json['slack_webhooks'] as List?)?.map(
-      (e) => AppAlertSlackWebhook.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    phase: json['phase'] != null ? AppAlertPhase.fromJson(json['phase'] as String) : null,
-    progress: json['progress'] != null ? AppAlertProgress.fromJson(json['progress'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AppAlert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppAlert(
+        id: json['id'] as String?,
+        componentName: json['component_name'] as String?,
+        spec: json['spec'] != null
+            ? AppAlertSpec.fromJson(json['spec'] as Map<String, dynamic>)
+            : null,
+        emails: (json['emails'] as List?)?.map((e) => e as String).toList(),
+        slackWebhooks: (json['slack_webhooks'] as List?)
+            ?.map(
+                (e) => AppAlertSlackWebhook.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        phase: json['phase'] != null
+            ? AppAlertPhase.fromJson(json['phase'] as String)
+            : null,
+        progress: json['progress'] != null
+            ? AppAlertProgress.fromJson(
+                json['progress'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (componentName case final value?) 'component_name': value,
-    if (spec case final value?) 'spec': value.toJson(),
-    if (emails case final value?) 'emails': value,
-    if (slackWebhooks case final value?) 'slack_webhooks': value.map((item) => item.toJson()).toList(),
-    if (phase case final value?) 'phase': value.toJson(),
-    if (progress case final value?) 'progress': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (componentName case final value?) 'component_name': value,
+        if (spec case final value?) 'spec': value.toJson(),
+        if (emails case final value?) 'emails': value,
+        if (slackWebhooks case final value?)
+          'slack_webhooks': value.map((item) => item.toJson()).toList(),
+        if (phase case final value?) 'phase': value.toJson(),
+        if (progress case final value?) 'progress': value.toJson(),
+      };
 }

@@ -10,18 +10,24 @@ sealed class DropletsCreateBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = DropletSingleCreateRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletsCreateBodyDropletSingleRequest(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletsCreateBodyDropletSingleRequest(value);
+        }
       } catch (_) {}
       try {
         final value = DropletMultiCreate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletsCreateBodyDropletMulti(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DropletsCreateBodyDropletMulti(value);
+        }
       } catch (_) {}
     }
     try {
-      return DropletsCreateBodyDropletSingleRequest(DropletSingleCreateRequest.fromJson(json as Map<String, dynamic>));
+      return DropletsCreateBodyDropletSingleRequest(
+          DropletSingleCreateRequest.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DropletsCreateBodyDropletMulti(DropletMultiCreate.fromJson(json as Map<String, dynamic>));
+      return DropletsCreateBodyDropletMulti(
+          DropletMultiCreate.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for DropletsCreateBody");
   }
@@ -30,11 +36,13 @@ sealed class DropletsCreateBody extends SdkUnion {
 final class DropletsCreateBodyDropletSingleRequest extends DropletsCreateBody {
   final DropletSingleCreateRequest value;
   const DropletsCreateBodyDropletSingleRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletsCreateBodyDropletMulti extends DropletsCreateBody {
   final DropletMultiCreate value;
   const DropletsCreateBodyDropletMulti(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

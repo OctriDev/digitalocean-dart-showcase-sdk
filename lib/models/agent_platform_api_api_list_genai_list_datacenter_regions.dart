@@ -11,18 +11,28 @@ class ApiListRegionsOutput implements SdkJsonModel {
 
   const ApiListRegionsOutput({this.regions});
 
-  ApiListRegionsOutput Function({List<GenaiapiRegion>? regions}) get copyWith => _copyWith;
+  ApiListRegionsOutput Function({List<GenaiapiRegion>? regions}) get copyWith =>
+      _copyWith;
 
-  ApiListRegionsOutput _copyWith({Object? regions = sdkOmittedValue}) => ApiListRegionsOutput(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<GenaiapiRegion>?,
-  );
+  ApiListRegionsOutput _copyWith({Object? regions = sdkOmittedValue}) =>
+      ApiListRegionsOutput(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<GenaiapiRegion>?,
+      );
 
-  factory ApiListRegionsOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiListRegionsOutput(
-    regions: (json['regions'] as List?)?.map((e) => GenaiapiRegion.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiListRegionsOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListRegionsOutput(
+            regions: (json['regions'] as List?)
+                ?.map((e) => GenaiapiRegion.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?)
+          'regions': value.map((item) => item.toJson()).toList(),
+      };
 }

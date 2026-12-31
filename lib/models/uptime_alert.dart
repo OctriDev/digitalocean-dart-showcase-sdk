@@ -8,21 +8,34 @@ part of 'uptime.dart';
 class Alert implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the alert.
   final String? id;
+
   /// A human-friendly display name.
   final String? name;
+
   /// The type of alert.
   final AlertUpdatableType? type;
+
   /// The threshold at which the alert will enter a trigger state. The specific threshold is dependent on the alert
   /// type.
   final int? threshold;
+
   /// The comparison operator used against the alert's threshold.
   final AlertUpdatableComparison? comparison;
+
   /// The notification settings for a trigger alert.
   final Notification? notifications;
+
   /// Period of time the threshold must be exceeded to trigger the alert.
   final AlertUpdatablePeriod? period;
 
-  const Alert({this.id, this.name, this.type, this.threshold, this.comparison, this.notifications, this.period});
+  const Alert(
+      {this.id,
+      this.name,
+      this.type,
+      this.threshold,
+      this.comparison,
+      this.notifications,
+      this.period});
 
   Alert Function({
     String? id,
@@ -42,36 +55,56 @@ class Alert implements SdkJsonModel {
     Object? comparison = sdkOmittedValue,
     Object? notifications = sdkOmittedValue,
     Object? period = sdkOmittedValue,
-  }) => Alert(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AlertUpdatableType?,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as int?,
-    comparison: identical(comparison, sdkOmittedValue) ? this.comparison : comparison as AlertUpdatableComparison?,
-    notifications: identical(notifications, sdkOmittedValue) ? this.notifications : notifications as Notification?,
-    period: identical(period, sdkOmittedValue) ? this.period : period as AlertUpdatablePeriod?,
-  );
+  }) =>
+      Alert(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AlertUpdatableType?,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as int?,
+        comparison: identical(comparison, sdkOmittedValue)
+            ? this.comparison
+            : comparison as AlertUpdatableComparison?,
+        notifications: identical(notifications, sdkOmittedValue)
+            ? this.notifications
+            : notifications as Notification?,
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as AlertUpdatablePeriod?,
+      );
 
-  factory Alert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Alert(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    type: json['type'] != null ? AlertUpdatableType.fromJson(json['type'] as String) : null,
-    threshold: (json['threshold'] as num?)?.toInt(),
-    comparison: json['comparison'] != null ? AlertUpdatableComparison.fromJson(json['comparison'] as String) : null,
-    notifications: json['notifications'] != null ? Notification.fromJson(
-      json['notifications'] as Map<String, dynamic>
-    ) : null,
-    period: json['period'] != null ? AlertUpdatablePeriod.fromJson(json['period'] as String) : null,
-  ), json);
+  factory Alert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Alert(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        type: json['type'] != null
+            ? AlertUpdatableType.fromJson(json['type'] as String)
+            : null,
+        threshold: (json['threshold'] as num?)?.toInt(),
+        comparison: json['comparison'] != null
+            ? AlertUpdatableComparison.fromJson(json['comparison'] as String)
+            : null,
+        notifications: json['notifications'] != null
+            ? Notification.fromJson(
+                json['notifications'] as Map<String, dynamic>)
+            : null,
+        period: json['period'] != null
+            ? AlertUpdatablePeriod.fromJson(json['period'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (threshold case final value?) 'threshold': value,
-    if (comparison case final value?) 'comparison': value.toJson(),
-    if (notifications case final value?) 'notifications': value.toJson(),
-    if (period case final value?) 'period': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (threshold case final value?) 'threshold': value,
+        if (comparison case final value?) 'comparison': value.toJson(),
+        if (notifications case final value?) 'notifications': value.toJson(),
+        if (period case final value?) 'period': value.toJson(),
+      };
 }

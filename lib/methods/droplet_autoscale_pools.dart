@@ -30,17 +30,18 @@ Future<AllAutoscalePools> autoscalepoolsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page, 'name': name},
           operationId: 'autoscalepoolsList',
-          fromJsonRaw: (value) => AllAutoscalePools.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllAutoscalePools.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a new autoscale pool with a scaling configuration and a template for the Droplets it manages. Supply `name`,
 /// `config`, and `droplet_template`; the template must specify `region`, `image`, `size`, and `ssh_keys`. A 202
@@ -71,17 +72,18 @@ Future<AutoscalePoolCreateResponse> autoscalepoolsCreate(ClientConfig config,
             'droplet_template': dropletTemplate
           },
           operationId: 'autoscalepoolsCreate',
-          fromJsonRaw: (value) => AutoscalePoolCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AutoscalePoolCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To show information about an individual autoscale pool, send a GET request to
 /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`.
@@ -89,23 +91,24 @@ Future<AutoscalePoolCreateResponse> autoscalepoolsCreate(ClientConfig config,
 /// [autoscalePoolId] A unique identifier for an autoscale pool.
 Future<ExistingAutoscalePool> autoscalepoolsGet(ClientConfig config,
     {required String autoscalePoolId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ExistingAutoscalePool>('GET',
+  return (await sdkRequest<ExistingAutoscalePool>(
+          'GET',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
           config: config,
           operationId: 'autoscalepoolsGet',
-          fromJsonRaw: (value) => ExistingAutoscalePool.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingAutoscalePool.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Replaces the configuration of an existing autoscale pool with the full representation supplied in the request.
 /// Include `name`, `config`, and `droplet_template`, and provide the required region, image, size, and SSH keys in the
@@ -129,9 +132,10 @@ Future<AutoscalePoolCreateResponse> autoscalepoolsUpdate(ClientConfig config,
     required AutoscalePoolCreateConfig config_,
     required AutoscalePoolDropletTemplate dropletTemplate,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AutoscalePoolCreateResponse>('PUT',
+  return (await sdkRequest<AutoscalePoolCreateResponse>(
+          'PUT',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
           config: config,
           body: {
             'name': name,
@@ -139,18 +143,19 @@ Future<AutoscalePoolCreateResponse> autoscalepoolsUpdate(ClientConfig config,
             'droplet_template': dropletTemplate
           },
           operationId: 'autoscalepoolsUpdate',
-          fromJsonRaw: (value) => AutoscalePoolCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AutoscalePoolCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To destroy an autoscale pool, send a DELETE request to the `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID` endpoint. A
 /// successful response will include a 202 response code and no content.
@@ -158,23 +163,23 @@ Future<AutoscalePoolCreateResponse> autoscalepoolsUpdate(ClientConfig config,
 /// [autoscalePoolId] A unique identifier for an autoscale pool.
 Future<void> autoscalepoolsDelete(ClientConfig config,
     {required String autoscalePoolId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'autoscalepoolsDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To destroy an autoscale pool and its associated resources (Droplets), send a DELETE request to the
 /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/dangerous` endpoint.
@@ -186,25 +191,25 @@ Future<void> autoscalepoolsDeleteDangerous(ClientConfig config,
     {required String autoscalePoolId,
     required bool xDangerous,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
-'/dangerous',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
+              '/dangerous',
           config: config,
           decoder: SdkResponseDecoder.empty,
           extraHeaders: SdkUtils.serializeHeaders({'X-Dangerous': xDangerous}),
           operationId: 'autoscalepoolsDeleteDangerous',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To list the Droplets in an autoscale pool, send a GET request to
 /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object with a key of
@@ -225,25 +230,27 @@ Future<AllMembers> autoscalepoolsListMembers(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllMembers>('GET',
+  return (await sdkRequest<AllMembers>(
+          'GET',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
-'/members',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
+              '/members',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'autoscalepoolsListMembers',
-          fromJsonRaw: (value) => AllMembers.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllMembers.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list all of the scaling history events of an autoscale pool, send a GET request to
 /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`. The response body will be a JSON object with a key of
@@ -264,21 +271,24 @@ Future<HistoryEvents> autoscalepoolsListHistory(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<HistoryEvents>('GET',
+  return (await sdkRequest<HistoryEvents>(
+          'GET',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
-'/history',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
+              '/history',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'autoscalepoolsListHistory',
-          fromJsonRaw: (value) => HistoryEvents.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              HistoryEvents.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

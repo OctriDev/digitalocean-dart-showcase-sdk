@@ -11,18 +11,27 @@ class ConnectionPools implements SdkJsonModel {
 
   const ConnectionPools({this.pools});
 
-  ConnectionPools Function({List<ConnectionPool>? pools}) get copyWith => _copyWith;
+  ConnectionPools Function({List<ConnectionPool>? pools}) get copyWith =>
+      _copyWith;
 
-  ConnectionPools _copyWith({Object? pools = sdkOmittedValue}) => ConnectionPools(
-    pools: identical(pools, sdkOmittedValue) ? this.pools : pools as List<ConnectionPool>?,
-  );
+  ConnectionPools _copyWith({Object? pools = sdkOmittedValue}) =>
+      ConnectionPools(
+        pools: identical(pools, sdkOmittedValue)
+            ? this.pools
+            : pools as List<ConnectionPool>?,
+      );
 
-  factory ConnectionPools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionPools(
-    pools: (json['pools'] as List?)?.map((e) => ConnectionPool.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ConnectionPools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ConnectionPools(
+        pools: (json['pools'] as List?)
+            ?.map((e) => ConnectionPool.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pools case final value?) 'pools': value.map((item) => item.toJson()).toList(),
-  };
+        if (pools case final value?)
+          'pools': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -8,18 +8,22 @@ part of 'apps_app.dart';
 class AppVariableDefinition implements SdkJsonModel {
   /// The variable name
   final String key;
+
   /// - RUN_TIME: Made available only at run-time
   /// - BUILD_TIME: Made available only at build-time
   /// - RUN_AND_BUILD_TIME: Made available at both build and run-time
   final AppVariableDefinitionScope? scope;
+
   /// - GENERAL: A plain-text environment variable
   /// - SECRET: A secret encrypted environment variable
   final AppVariableDefinitionType? type;
+
   /// The value. If the type is `SECRET`, the value will be encrypted on first submission. On following submissions, the
   /// encrypted value should be used.
   final String? value;
 
-  const AppVariableDefinition({required this.key, this.scope, this.type, this.value});
+  const AppVariableDefinition(
+      {required this.key, this.scope, this.type, this.value});
 
   AppVariableDefinition Function({
     String key,
@@ -33,25 +37,38 @@ class AppVariableDefinition implements SdkJsonModel {
     Object? scope = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => AppVariableDefinition(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as AppVariableDefinitionScope?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AppVariableDefinitionType?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-  );
+  }) =>
+      AppVariableDefinition(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as AppVariableDefinitionScope?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AppVariableDefinitionType?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+      );
 
-  factory AppVariableDefinition.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppVariableDefinition(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    scope: json['scope'] != null ? AppVariableDefinitionScope.fromJson(json['scope'] as String) : null,
-    type: json['type'] != null ? AppVariableDefinitionType.fromJson(json['type'] as String) : null,
-    value: json['value'] as String?,
-  ), json);
+  factory AppVariableDefinition.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppVariableDefinition(
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            scope: json['scope'] != null
+                ? AppVariableDefinitionScope.fromJson(json['scope'] as String)
+                : null,
+            type: json['type'] != null
+                ? AppVariableDefinitionType.fromJson(json['type'] as String)
+                : null,
+            value: json['value'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    if (scope case final value?) 'scope': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-    if (value case final value?) 'value': value,
-  };
+        'key': key,
+        if (scope case final value?) 'scope': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+        if (value case final value?) 'value': value,
+      };
 }

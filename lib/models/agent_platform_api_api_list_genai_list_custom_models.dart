@@ -8,14 +8,18 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListCustomModelsOutputPublic implements SdkJsonModel {
   /// Links to other pages
   final ApiLinks? links;
+
   /// Maximum number of custom models allowed for this team's tier
   final int? maxThreshold;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// List of custom models
   final List<ApiCustomModel>? models;
 
-  const ApiListCustomModelsOutputPublic({this.links, this.maxThreshold, this.meta, this.models});
+  const ApiListCustomModelsOutputPublic(
+      {this.links, this.maxThreshold, this.meta, this.models});
 
   ApiListCustomModelsOutputPublic Function({
     ApiLinks? links,
@@ -29,26 +33,41 @@ class ApiListCustomModelsOutputPublic implements SdkJsonModel {
     Object? maxThreshold = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? models = sdkOmittedValue,
-  }) => ApiListCustomModelsOutputPublic(
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    maxThreshold: identical(maxThreshold, sdkOmittedValue) ? this.maxThreshold : maxThreshold as int?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    models: identical(models, sdkOmittedValue) ? this.models : models as List<ApiCustomModel>?,
-  );
+  }) =>
+      ApiListCustomModelsOutputPublic(
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        maxThreshold: identical(maxThreshold, sdkOmittedValue)
+            ? this.maxThreshold
+            : maxThreshold as int?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        models: identical(models, sdkOmittedValue)
+            ? this.models
+            : models as List<ApiCustomModel>?,
+      );
 
   factory ApiListCustomModelsOutputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListCustomModelsOutputPublic(
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    maxThreshold: (json['max_threshold'] as num?)?.toInt(),
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    models: (json['models'] as List?)?.map((e) => ApiCustomModel.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ApiListCustomModelsOutputPublic(
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            maxThreshold: (json['max_threshold'] as num?)?.toInt(),
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            models: (json['models'] as List?)
+                ?.map((e) => ApiCustomModel.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (links case final value?) 'links': value.toJson(),
-    if (maxThreshold case final value?) 'max_threshold': value,
-    if (meta case final value?) 'meta': value.toJson(),
-    if (models case final value?) 'models': value.map((item) => item.toJson()).toList(),
-  };
+        if (links case final value?) 'links': value.toJson(),
+        if (maxThreshold case final value?) 'max_threshold': value,
+        if (meta case final value?) 'meta': value.toJson(),
+        if (models case final value?)
+          'models': value.map((item) => item.toJson()).toList(),
+      };
 }

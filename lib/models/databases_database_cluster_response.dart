@@ -11,21 +11,31 @@ class DatabaseClusterResponse implements SdkJsonModel {
 
   const DatabaseClusterResponse({required this.database});
 
-  DatabaseClusterResponse Function({DatabaseClusterRead database}) get copyWith => _copyWith;
+  DatabaseClusterResponse Function({DatabaseClusterRead database})
+      get copyWith => _copyWith;
 
-  DatabaseClusterResponse _copyWith({Object? database = sdkOmittedValue}) => DatabaseClusterResponse(
-    database: identical(database, sdkOmittedValue) ? this.database : database as DatabaseClusterRead,
-  );
+  DatabaseClusterResponse _copyWith({Object? database = sdkOmittedValue}) =>
+      DatabaseClusterResponse(
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as DatabaseClusterRead,
+      );
 
-  factory DatabaseClusterResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseClusterResponse(
-    database: sdkRequired<DatabaseClusterRead>(
-      json['database'] != null ? DatabaseClusterRead.fromJson(json['database'] as Map<String, dynamic>) : null,
-      'database',
-    ),
-  ), json);
+  factory DatabaseClusterResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterResponse(
+            database: sdkRequired<DatabaseClusterRead>(
+              json['database'] != null
+                  ? DatabaseClusterRead.fromJson(
+                      json['database'] as Map<String, dynamic>)
+                  : null,
+              'database',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'database': database.toJson(),
-  };
+        'database': database.toJson(),
+      };
 }

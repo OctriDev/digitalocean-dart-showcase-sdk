@@ -7,20 +7,29 @@ part of 'droplets.dart';
 sealed class DropletCreateRequestSshKeysItem extends SdkUnion {
   const DropletCreateRequestSshKeysItem();
   factory DropletCreateRequestSshKeysItem.fromJson(Object? json) {
-    if (json is String) { return DropletCreateRequestSshKeysItemString(json); }
-    if (json is num) { return DropletCreateRequestSshKeysItemInt(json.toInt()); }
-    throw FormatException("No variant matched for DropletCreateRequestSshKeysItem");
+    if (json is String) {
+      return DropletCreateRequestSshKeysItemString(json);
+    }
+    if (json is num) {
+      return DropletCreateRequestSshKeysItemInt(json.toInt());
+    }
+    throw FormatException(
+        "No variant matched for DropletCreateRequestSshKeysItem");
   }
 }
 
-final class DropletCreateRequestSshKeysItemString extends DropletCreateRequestSshKeysItem {
+final class DropletCreateRequestSshKeysItemString
+    extends DropletCreateRequestSshKeysItem {
   final String value;
   const DropletCreateRequestSshKeysItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class DropletCreateRequestSshKeysItemInt extends DropletCreateRequestSshKeysItem {
+final class DropletCreateRequestSshKeysItemInt
+    extends DropletCreateRequestSshKeysItem {
   final int value;
   const DropletCreateRequestSshKeysItemInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

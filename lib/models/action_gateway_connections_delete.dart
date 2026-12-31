@@ -11,18 +11,28 @@ class DeleteConnectionResponse implements SdkJsonModel {
 
   const DeleteConnectionResponse({this.connection});
 
-  DeleteConnectionResponse Function({Connection? connection}) get copyWith => _copyWith;
+  DeleteConnectionResponse Function({Connection? connection}) get copyWith =>
+      _copyWith;
 
-  DeleteConnectionResponse _copyWith({Object? connection = sdkOmittedValue}) => DeleteConnectionResponse(
-    connection: identical(connection, sdkOmittedValue) ? this.connection : connection as Connection?,
-  );
+  DeleteConnectionResponse _copyWith({Object? connection = sdkOmittedValue}) =>
+      DeleteConnectionResponse(
+        connection: identical(connection, sdkOmittedValue)
+            ? this.connection
+            : connection as Connection?,
+      );
 
-  factory DeleteConnectionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteConnectionResponse(
-    connection: json['connection'] != null ? Connection.fromJson(json['connection'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DeleteConnectionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteConnectionResponse(
+            connection: json['connection'] != null
+                ? Connection.fromJson(
+                    json['connection'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (connection case final value?) 'connection': value.toJson(),
-  };
+        if (connection case final value?) 'connection': value.toJson(),
+      };
 }

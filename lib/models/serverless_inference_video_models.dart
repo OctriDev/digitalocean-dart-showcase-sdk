@@ -8,18 +8,25 @@ part of 'serverless_inference_video.dart';
 class VideoGeneration implements SdkJsonModel {
   /// The video generation job identifier.
   final String id;
+
   /// Object type returned by the API.
   final String? object;
+
   /// Unix timestamp (in seconds) of when the job was created.
   final int? createdAt;
+
   /// The model used for generation.
   final String? model;
+
   /// Job status. Poll until the value is a terminal state such as `completed` or `failed`.
   final String status;
+
   /// Download location for a completed video when a presigned URL is available.
   final VideoGenerationOutput? output;
+
   /// Error details when status is `failed`.
   final Map<String, Object?>? error;
+
   /// Request correlation identifier when provided by the API.
   final String? xRequestId;
 
@@ -54,41 +61,60 @@ class VideoGeneration implements SdkJsonModel {
     Object? output = sdkOmittedValue,
     Object? error = sdkOmittedValue,
     Object? xRequestId = sdkOmittedValue,
-  }) => VideoGeneration(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String,
-    output: identical(output, sdkOmittedValue) ? this.output : output as VideoGenerationOutput?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as Map<String, Object?>?,
-    xRequestId: identical(xRequestId, sdkOmittedValue) ? this.xRequestId : xRequestId as String?,
-  );
+  }) =>
+      VideoGeneration(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        status:
+            identical(status, sdkOmittedValue) ? this.status : status as String,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as VideoGenerationOutput?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as Map<String, Object?>?,
+        xRequestId: identical(xRequestId, sdkOmittedValue)
+            ? this.xRequestId
+            : xRequestId as String?,
+      );
 
-  factory VideoGeneration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VideoGeneration(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    object: json['object'] as String?,
-    createdAt: (json['created_at'] as num?)?.toInt(),
-    model: json['model'] as String?,
-    status: sdkRequired<String>(json['status'] as String?, 'status'),
-    output: json['output'] != null ? VideoGenerationOutput.fromJson(json['output'] as Map<String, dynamic>) : null,
-    error: json['error'] == null
-      ? null
-      : Map<String, dynamic>.from(json['error'] as Map).map((key, value) => MapEntry(key, value)),
-    xRequestId: json['x_request_id'] as String?,
-  ), json);
+  factory VideoGeneration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VideoGeneration(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        object: json['object'] as String?,
+        createdAt: (json['created_at'] as num?)?.toInt(),
+        model: json['model'] as String?,
+        status: sdkRequired<String>(json['status'] as String?, 'status'),
+        output: json['output'] != null
+            ? VideoGenerationOutput.fromJson(
+                json['output'] as Map<String, dynamic>)
+            : null,
+        error: json['error'] == null
+            ? null
+            : Map<String, dynamic>.from(json['error'] as Map)
+                .map((key, value) => MapEntry(key, value)),
+        xRequestId: json['x_request_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (object case final value?) 'object': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (model case final value?) 'model': value,
-    'status': status,
-    if (output case final value?) 'output': value.toJson(),
-    if (error case final value?) 'error': value,
-    if (xRequestId case final value?) 'x_request_id': value,
-  };
+        'id': id,
+        if (object case final value?) 'object': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (model case final value?) 'model': value,
+        'status': status,
+        if (output case final value?) 'output': value.toJson(),
+        if (error case final value?) 'error': value,
+        if (xRequestId case final value?) 'x_request_id': value,
+      };
 }
 
 /// Download location for a completed video when a presigned URL is available.
@@ -100,16 +126,20 @@ class VideoGenerationOutput implements SdkJsonModel {
 
   VideoGenerationOutput Function({String? url}) get copyWith => _copyWith;
 
-  VideoGenerationOutput _copyWith({Object? url = sdkOmittedValue}) => VideoGenerationOutput(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  VideoGenerationOutput _copyWith({Object? url = sdkOmittedValue}) =>
+      VideoGenerationOutput(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory VideoGenerationOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VideoGenerationOutput(
-    url: json['url'] as String?,
-  ), json);
+  factory VideoGenerationOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VideoGenerationOutput(
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-  };
+        if (url case final value?) 'url': value,
+      };
 }

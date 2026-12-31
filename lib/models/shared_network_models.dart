@@ -8,12 +8,15 @@ part of 'shared_network.dart';
 class NetworkV4 implements SdkJsonModel {
   /// The IP address of the IPv4 network interface.
   final String? ipAddress;
+
   /// The netmask of the IPv4 network interface.
   final String? netmask;
+
   /// The gateway of the specified IPv4 network interface.
   /// For private interfaces, a gateway is not provided. This is denoted by
   /// returning `nil` as its value.
   final String? gateway;
+
   /// The type of the IPv4 network interface.
   final NetworkV4Type? type;
 
@@ -31,69 +34,102 @@ class NetworkV4 implements SdkJsonModel {
     Object? netmask = sdkOmittedValue,
     Object? gateway = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => NetworkV4(
-    ipAddress: identical(ipAddress, sdkOmittedValue) ? this.ipAddress : ipAddress as String?,
-    netmask: identical(netmask, sdkOmittedValue) ? this.netmask : netmask as String?,
-    gateway: identical(gateway, sdkOmittedValue) ? this.gateway : gateway as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as NetworkV4Type?,
-  );
+  }) =>
+      NetworkV4(
+        ipAddress: identical(ipAddress, sdkOmittedValue)
+            ? this.ipAddress
+            : ipAddress as String?,
+        netmask: identical(netmask, sdkOmittedValue)
+            ? this.netmask
+            : netmask as String?,
+        gateway: identical(gateway, sdkOmittedValue)
+            ? this.gateway
+            : gateway as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NetworkV4Type?,
+      );
 
-  factory NetworkV4.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NetworkV4(
-    ipAddress: json['ip_address'] as String?,
-    netmask: json['netmask'] as String?,
-    gateway: json['gateway'] as String?,
-    type: json['type'] != null ? NetworkV4Type.fromJson(json['type'] as String) : null,
-  ), json);
+  factory NetworkV4.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NetworkV4(
+        ipAddress: json['ip_address'] as String?,
+        netmask: json['netmask'] as String?,
+        gateway: json['gateway'] as String?,
+        type: json['type'] != null
+            ? NetworkV4Type.fromJson(json['type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ipAddress case final value?) 'ip_address': value,
-    if (netmask case final value?) 'netmask': value,
-    if (gateway case final value?) 'gateway': value,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (ipAddress case final value?) 'ip_address': value,
+        if (netmask case final value?) 'netmask': value,
+        if (gateway case final value?) 'gateway': value,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 /// Typed representation of the `NetworkV6` API schema.
 class NetworkV6 implements SdkJsonModel {
   /// The IP address of the IPv6 network interface.
   final String? ipAddress;
+
   /// The netmask of the IPv6 network interface.
   final int? netmask;
+
   /// The gateway of the specified IPv6 network interface.
   final String? gateway;
+
   /// The type of the IPv6 network interface.
   /// **Note**: IPv6 private networking is not currently supported.
   final NetworkV6Type? type;
 
   const NetworkV6({this.ipAddress, this.netmask, this.gateway, this.type});
 
-  NetworkV6 Function({String? ipAddress, int? netmask, String? gateway, NetworkV6Type? type}) get copyWith => _copyWith;
+  NetworkV6 Function(
+      {String? ipAddress,
+      int? netmask,
+      String? gateway,
+      NetworkV6Type? type}) get copyWith => _copyWith;
 
   NetworkV6 _copyWith({
     Object? ipAddress = sdkOmittedValue,
     Object? netmask = sdkOmittedValue,
     Object? gateway = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => NetworkV6(
-    ipAddress: identical(ipAddress, sdkOmittedValue) ? this.ipAddress : ipAddress as String?,
-    netmask: identical(netmask, sdkOmittedValue) ? this.netmask : netmask as int?,
-    gateway: identical(gateway, sdkOmittedValue) ? this.gateway : gateway as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as NetworkV6Type?,
-  );
+  }) =>
+      NetworkV6(
+        ipAddress: identical(ipAddress, sdkOmittedValue)
+            ? this.ipAddress
+            : ipAddress as String?,
+        netmask: identical(netmask, sdkOmittedValue)
+            ? this.netmask
+            : netmask as int?,
+        gateway: identical(gateway, sdkOmittedValue)
+            ? this.gateway
+            : gateway as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NetworkV6Type?,
+      );
 
-  factory NetworkV6.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NetworkV6(
-    ipAddress: json['ip_address'] as String?,
-    netmask: (json['netmask'] as num?)?.toInt(),
-    gateway: json['gateway'] as String?,
-    type: json['type'] != null ? NetworkV6Type.fromJson(json['type'] as String) : null,
-  ), json);
+  factory NetworkV6.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NetworkV6(
+        ipAddress: json['ip_address'] as String?,
+        netmask: (json['netmask'] as num?)?.toInt(),
+        gateway: json['gateway'] as String?,
+        type: json['type'] != null
+            ? NetworkV6Type.fromJson(json['type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ipAddress case final value?) 'ip_address': value,
-    if (netmask case final value?) 'netmask': value,
-    if (gateway case final value?) 'gateway': value,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (ipAddress case final value?) 'ip_address': value,
+        if (netmask case final value?) 'netmask': value,
+        if (gateway case final value?) 'gateway': value,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }

@@ -8,12 +8,15 @@ part of 'serverless_inference_embedding.dart';
 class EmbeddingDataItem implements SdkJsonModel {
   /// Zero-based index of the corresponding `input` item (0 when `input` is a string).
   final int index;
+
   /// The object type, which is always `embedding`.
   final EmbeddingDataItemObject object;
+
   /// The embedding vector, or a base64-encoded string when the request set encoding_format to base64.
   final EmbeddingDataItemEmbedding embedding;
 
-  const EmbeddingDataItem({required this.index, required this.object, required this.embedding});
+  const EmbeddingDataItem(
+      {required this.index, required this.object, required this.embedding});
 
   EmbeddingDataItem Function({
     int index,
@@ -25,37 +28,54 @@ class EmbeddingDataItem implements SdkJsonModel {
     Object? index = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? embedding = sdkOmittedValue,
-  }) => EmbeddingDataItem(
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    object: identical(object, sdkOmittedValue) ? this.object : object as EmbeddingDataItemObject,
-    embedding: identical(embedding, sdkOmittedValue) ? this.embedding : embedding as EmbeddingDataItemEmbedding,
-  );
+  }) =>
+      EmbeddingDataItem(
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as EmbeddingDataItemObject,
+        embedding: identical(embedding, sdkOmittedValue)
+            ? this.embedding
+            : embedding as EmbeddingDataItemEmbedding,
+      );
 
-  factory EmbeddingDataItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmbeddingDataItem(
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    object: sdkRequired<EmbeddingDataItemObject>(
-      json['object'] != null ? EmbeddingDataItemObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    embedding: sdkRequired<EmbeddingDataItemEmbedding>(
-      json['embedding'] != null ? EmbeddingDataItemEmbedding.fromJson(json['embedding']) : null,
-      'embedding',
-    ),
-  ), json);
+  factory EmbeddingDataItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmbeddingDataItem(
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            object: sdkRequired<EmbeddingDataItemObject>(
+              json['object'] != null
+                  ? EmbeddingDataItemObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            embedding: sdkRequired<EmbeddingDataItemEmbedding>(
+              json['embedding'] != null
+                  ? EmbeddingDataItemEmbedding.fromJson(json['embedding'])
+                  : null,
+              'embedding',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'index': index,
-    'object': object.toJson(),
-    'embedding': embedding.toJson(),
-  };
+        'index': index,
+        'object': object.toJson(),
+        'embedding': embedding.toJson(),
+      };
 }
 
 sealed class EmbeddingDataItemEmbedding extends SdkUnion {
   const EmbeddingDataItemEmbedding();
   factory EmbeddingDataItemEmbedding.fromJson(Object? json) {
-    if (json is String) { return EmbeddingDataItemEmbeddingString(json); }
-    if (json is List) { return EmbeddingDataItemEmbeddingList(json.map((item) => (item as num).toDouble()).toList()); }
+    if (json is String) {
+      return EmbeddingDataItemEmbeddingString(json);
+    }
+    if (json is List) {
+      return EmbeddingDataItemEmbeddingList(
+          json.map((item) => (item as num).toDouble()).toList());
+    }
     throw FormatException("No variant matched for EmbeddingDataItemEmbedding");
   }
 }
@@ -63,11 +83,14 @@ sealed class EmbeddingDataItemEmbedding extends SdkUnion {
 final class EmbeddingDataItemEmbeddingList extends EmbeddingDataItemEmbedding {
   final List<double> value;
   const EmbeddingDataItemEmbeddingList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class EmbeddingDataItemEmbeddingString extends EmbeddingDataItemEmbedding {
+final class EmbeddingDataItemEmbeddingString
+    extends EmbeddingDataItemEmbedding {
   final String value;
   const EmbeddingDataItemEmbeddingString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

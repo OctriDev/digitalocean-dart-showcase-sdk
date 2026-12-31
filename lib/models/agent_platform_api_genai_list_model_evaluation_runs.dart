@@ -5,115 +5,137 @@ part of 'agent_platform_api_genai.dart';
 
 // agent_platform_api_genai domain models
 final class GenaiListModelEvaluationRunsCandidateType {
-
   final String value;
 
   const GenaiListModelEvaluationRunsCandidateType._(this.value);
 
   factory GenaiListModelEvaluationRunsCandidateType.fromJson(String value) =>
-    GenaiListModelEvaluationRunsCandidateType._(value);
+      GenaiListModelEvaluationRunsCandidateType._(value);
 
   static const candidateModelSourceServerless =
-    GenaiListModelEvaluationRunsCandidateType._('CANDIDATE_MODEL_SOURCE_SERVERLESS');
+      GenaiListModelEvaluationRunsCandidateType._(
+          'CANDIDATE_MODEL_SOURCE_SERVERLESS');
   static const candidateModelSourceDedicated =
-    GenaiListModelEvaluationRunsCandidateType._('CANDIDATE_MODEL_SOURCE_DEDICATED');
+      GenaiListModelEvaluationRunsCandidateType._(
+          'CANDIDATE_MODEL_SOURCE_DEDICATED');
   static const candidateModelSourceRouter =
-    GenaiListModelEvaluationRunsCandidateType._('CANDIDATE_MODEL_SOURCE_ROUTER');
+      GenaiListModelEvaluationRunsCandidateType._(
+          'CANDIDATE_MODEL_SOURCE_ROUTER');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is GenaiListModelEvaluationRunsCandidateType && other.value == value;
+  bool operator ==(Object other) =>
+      other is GenaiListModelEvaluationRunsCandidateType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListModelEvaluationRunsSortBy {
-
   final String value;
 
   const GenaiListModelEvaluationRunsSortBy._(this.value);
 
-  factory GenaiListModelEvaluationRunsSortBy.fromJson(String value) => GenaiListModelEvaluationRunsSortBy._(value);
+  factory GenaiListModelEvaluationRunsSortBy.fromJson(String value) =>
+      GenaiListModelEvaluationRunsSortBy._(value);
 
-  static const modelEvaluationRunSortFieldUnspecified = GenaiListModelEvaluationRunsSortBy._(
-    'MODEL_EVALUATION_RUN_SORT_FIELD_UNSPECIFIED'
-  );
-  static const modelEvaluationRunSortFieldCreatedAt = GenaiListModelEvaluationRunsSortBy._(
-    'MODEL_EVALUATION_RUN_SORT_FIELD_CREATED_AT'
-  );
-  static const modelEvaluationRunSortFieldStatus = GenaiListModelEvaluationRunsSortBy._(
-    'MODEL_EVALUATION_RUN_SORT_FIELD_STATUS'
-  );
+  static const modelEvaluationRunSortFieldUnspecified =
+      GenaiListModelEvaluationRunsSortBy._(
+          'MODEL_EVALUATION_RUN_SORT_FIELD_UNSPECIFIED');
+  static const modelEvaluationRunSortFieldCreatedAt =
+      GenaiListModelEvaluationRunsSortBy._(
+          'MODEL_EVALUATION_RUN_SORT_FIELD_CREATED_AT');
+  static const modelEvaluationRunSortFieldStatus =
+      GenaiListModelEvaluationRunsSortBy._(
+          'MODEL_EVALUATION_RUN_SORT_FIELD_STATUS');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListModelEvaluationRunsSortBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListModelEvaluationRunsSortBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListModelEvaluationRunsSortDirection {
-
   final String value;
 
   const GenaiListModelEvaluationRunsSortDirection._(this.value);
 
   factory GenaiListModelEvaluationRunsSortDirection.fromJson(String value) =>
-    GenaiListModelEvaluationRunsSortDirection._(value);
+      GenaiListModelEvaluationRunsSortDirection._(value);
 
-  static const sortDirectionUnspecified = GenaiListModelEvaluationRunsSortDirection._('SORT_DIRECTION_UNSPECIFIED');
-  static const sortDirectionAsc = GenaiListModelEvaluationRunsSortDirection._('SORT_DIRECTION_ASC');
-  static const sortDirectionDesc = GenaiListModelEvaluationRunsSortDirection._('SORT_DIRECTION_DESC');
+  static const sortDirectionUnspecified =
+      GenaiListModelEvaluationRunsSortDirection._('SORT_DIRECTION_UNSPECIFIED');
+  static const sortDirectionAsc =
+      GenaiListModelEvaluationRunsSortDirection._('SORT_DIRECTION_ASC');
+  static const sortDirectionDesc =
+      GenaiListModelEvaluationRunsSortDirection._('SORT_DIRECTION_DESC');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is GenaiListModelEvaluationRunsSortDirection && other.value == value;
+  bool operator ==(Object other) =>
+      other is GenaiListModelEvaluationRunsSortDirection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListModelEvaluationRunsStatus {
-
   final String value;
 
   const GenaiListModelEvaluationRunsStatus._(this.value);
 
-  factory GenaiListModelEvaluationRunsStatus.fromJson(String value) => GenaiListModelEvaluationRunsStatus._(value);
+  factory GenaiListModelEvaluationRunsStatus.fromJson(String value) =>
+      GenaiListModelEvaluationRunsStatus._(value);
 
-  static const modelEvaluationRunStatusUnspecified = GenaiListModelEvaluationRunsStatus._(
-    'MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED'
-  );
-  static const modelEvaluationRunQueued = GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_QUEUED');
+  static const modelEvaluationRunStatusUnspecified =
+      GenaiListModelEvaluationRunsStatus._(
+          'MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED');
+  static const modelEvaluationRunQueued =
+      GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_QUEUED');
   static const modelEvaluationRunRunningDataset =
-    GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_RUNNING_DATASET');
-  static const modelEvaluationRunEvaluatingResults = GenaiListModelEvaluationRunsStatus._(
-    'MODEL_EVALUATION_RUN_EVALUATING_RESULTS'
-  );
-  static const modelEvaluationRunCancelling = GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_CANCELLING');
-  static const modelEvaluationRunCancelled = GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_CANCELLED');
-  static const modelEvaluationRunSuccessful = GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_SUCCESSFUL');
-  static const modelEvaluationRunPartiallySuccessful = GenaiListModelEvaluationRunsStatus._(
-    'MODEL_EVALUATION_RUN_PARTIALLY_SUCCESSFUL'
-  );
-  static const modelEvaluationRunFailed = GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_FAILED');
+      GenaiListModelEvaluationRunsStatus._(
+          'MODEL_EVALUATION_RUN_RUNNING_DATASET');
+  static const modelEvaluationRunEvaluatingResults =
+      GenaiListModelEvaluationRunsStatus._(
+          'MODEL_EVALUATION_RUN_EVALUATING_RESULTS');
+  static const modelEvaluationRunCancelling =
+      GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_CANCELLING');
+  static const modelEvaluationRunCancelled =
+      GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_CANCELLED');
+  static const modelEvaluationRunSuccessful =
+      GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_SUCCESSFUL');
+  static const modelEvaluationRunPartiallySuccessful =
+      GenaiListModelEvaluationRunsStatus._(
+          'MODEL_EVALUATION_RUN_PARTIALLY_SUCCESSFUL');
+  static const modelEvaluationRunFailed =
+      GenaiListModelEvaluationRunsStatus._('MODEL_EVALUATION_RUN_FAILED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListModelEvaluationRunsStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListModelEvaluationRunsStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

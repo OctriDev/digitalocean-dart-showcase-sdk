@@ -8,29 +8,42 @@ part of 'action_gateway_list.dart';
 class ListToolkitsResponse implements SdkJsonModel {
   /// Catalog version identifier, for example `v1`.
   final String? version;
+
   /// Toolkits available to your team.
   final List<Toolkit>? toolkits;
 
   const ListToolkitsResponse({this.version, this.toolkits});
 
-  ListToolkitsResponse Function({String? version, List<Toolkit>? toolkits}) get copyWith => _copyWith;
+  ListToolkitsResponse Function({String? version, List<Toolkit>? toolkits})
+      get copyWith => _copyWith;
 
   ListToolkitsResponse _copyWith({
     Object? version = sdkOmittedValue,
     Object? toolkits = sdkOmittedValue,
-  }) => ListToolkitsResponse(
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    toolkits: identical(toolkits, sdkOmittedValue) ? this.toolkits : toolkits as List<Toolkit>?,
-  );
+  }) =>
+      ListToolkitsResponse(
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        toolkits: identical(toolkits, sdkOmittedValue)
+            ? this.toolkits
+            : toolkits as List<Toolkit>?,
+      );
 
-  factory ListToolkitsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListToolkitsResponse(
-    version: json['version'] as String?,
-    toolkits: (json['toolkits'] as List?)?.map((e) => Toolkit.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListToolkitsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListToolkitsResponse(
+            version: json['version'] as String?,
+            toolkits: (json['toolkits'] as List?)
+                ?.map((e) => Toolkit.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (version case final value?) 'version': value,
-    if (toolkits case final value?) 'toolkits': value.map((item) => item.toJson()).toList(),
-  };
+        if (version case final value?) 'version': value,
+        if (toolkits case final value?)
+          'toolkits': value.map((item) => item.toJson()).toList(),
+      };
 }

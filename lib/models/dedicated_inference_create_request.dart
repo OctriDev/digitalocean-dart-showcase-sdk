@@ -8,10 +8,12 @@ part of 'dedicated_inference.dart';
 class DedicatedInferenceCreateRequest implements SdkJsonModel {
   /// Structured configuration for a Dedicated Inference deployment.
   final DedicatedInferenceSpec spec;
+
   /// Key-value pairs for provider tokens (e.g. Hugging Face).
   final Map<String, String>? accessTokens;
 
-  const DedicatedInferenceCreateRequest({required this.spec, this.accessTokens});
+  const DedicatedInferenceCreateRequest(
+      {required this.spec, this.accessTokens});
 
   DedicatedInferenceCreateRequest Function({
     DedicatedInferenceSpec spec,
@@ -21,25 +23,36 @@ class DedicatedInferenceCreateRequest implements SdkJsonModel {
   DedicatedInferenceCreateRequest _copyWith({
     Object? spec = sdkOmittedValue,
     Object? accessTokens = sdkOmittedValue,
-  }) => DedicatedInferenceCreateRequest(
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as DedicatedInferenceSpec,
-    accessTokens: identical(accessTokens, sdkOmittedValue) ? this.accessTokens : accessTokens as Map<String, String>?,
-  );
+  }) =>
+      DedicatedInferenceCreateRequest(
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as DedicatedInferenceSpec,
+        accessTokens: identical(accessTokens, sdkOmittedValue)
+            ? this.accessTokens
+            : accessTokens as Map<String, String>?,
+      );
 
   factory DedicatedInferenceCreateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceCreateRequest(
-    spec: sdkRequired<DedicatedInferenceSpec>(
-      json['spec'] != null ? DedicatedInferenceSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-      'spec',
-    ),
-    accessTokens: json['access_tokens'] == null ? null : Map<String, dynamic>.from(json['access_tokens'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+      sdkKeepRawJson(
+          DedicatedInferenceCreateRequest(
+            spec: sdkRequired<DedicatedInferenceSpec>(
+              json['spec'] != null
+                  ? DedicatedInferenceSpec.fromJson(
+                      json['spec'] as Map<String, dynamic>)
+                  : null,
+              'spec',
+            ),
+            accessTokens: json['access_tokens'] == null
+                ? null
+                : Map<String, dynamic>.from(json['access_tokens'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'spec': spec.toJson(),
-    if (accessTokens case final value?) 'access_tokens': value,
-  };
+        'spec': spec.toJson(),
+        if (accessTokens case final value?) 'access_tokens': value,
+      };
 }

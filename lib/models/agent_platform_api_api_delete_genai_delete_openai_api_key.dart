@@ -11,20 +11,29 @@ class ApiDeleteOpenAIAPIKeyOutput implements SdkJsonModel {
 
   const ApiDeleteOpenAIAPIKeyOutput({this.apiKeyInfo});
 
-  ApiDeleteOpenAIAPIKeyOutput Function({ApiOpenAIAPIKeyInfo? apiKeyInfo}) get copyWith => _copyWith;
+  ApiDeleteOpenAIAPIKeyOutput Function({ApiOpenAIAPIKeyInfo? apiKeyInfo})
+      get copyWith => _copyWith;
 
-  ApiDeleteOpenAIAPIKeyOutput _copyWith({Object? apiKeyInfo = sdkOmittedValue}) => ApiDeleteOpenAIAPIKeyOutput(
-    apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue) ? this.apiKeyInfo : apiKeyInfo as ApiOpenAIAPIKeyInfo?,
-  );
+  ApiDeleteOpenAIAPIKeyOutput _copyWith(
+          {Object? apiKeyInfo = sdkOmittedValue}) =>
+      ApiDeleteOpenAIAPIKeyOutput(
+        apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue)
+            ? this.apiKeyInfo
+            : apiKeyInfo as ApiOpenAIAPIKeyInfo?,
+      );
 
-  factory ApiDeleteOpenAIAPIKeyOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiDeleteOpenAIAPIKeyOutput(
-    apiKeyInfo: json['api_key_info'] != null ? ApiOpenAIAPIKeyInfo.fromJson(
-      json['api_key_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiDeleteOpenAIAPIKeyOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDeleteOpenAIAPIKeyOutput(
+            apiKeyInfo: json['api_key_info'] != null
+                ? ApiOpenAIAPIKeyInfo.fromJson(
+                    json['api_key_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
-  };
+        if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
+      };
 }

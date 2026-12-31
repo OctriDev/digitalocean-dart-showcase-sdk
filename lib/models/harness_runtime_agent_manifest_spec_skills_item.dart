@@ -9,15 +9,20 @@ class AgentManifestSpecSkillsItem implements SdkJsonModel {
   /// Unique across the list; 1-64 chars of lowercase letters, digits, and single hyphen separators - no consecutive
   /// hyphens, per the Agent Skills spec (safe as a directory name at materialization).
   final String name;
+
   /// Load-bearing: the agent reads it to decide WHEN to load the skill (progressive disclosure); write it as "Use when
   /// ...". Max 1024 chars.
   final String description;
+
   /// The markdown body (the content below the SKILL.md frontmatter). Max 32 KiB.
   final String instructions;
+
   /// Optional standard passthrough (e.g. Apache-2.0).
   final String? license;
+
   /// Optional string-map passthrough (e.g. author), rendered into the frontmatter verbatim.
   final Map<String, String>? metadata;
+
   /// Advisory scoping of which tools the skill expects to use (experimental in the skills standard). NOT a security
   /// boundary - spec.permissions remains the only enforcement surface.
   final List<String>? allowedTools;
@@ -47,49 +52,73 @@ class AgentManifestSpecSkillsItem implements SdkJsonModel {
     Object? license = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? allowedTools = sdkOmittedValue,
-  }) => AgentManifestSpecSkillsItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String,
-    license: identical(license, sdkOmittedValue) ? this.license : license as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    allowedTools: identical(allowedTools, sdkOmittedValue) ? this.allowedTools : allowedTools as List<String>?,
-  );
+  }) =>
+      AgentManifestSpecSkillsItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String,
+        license: identical(license, sdkOmittedValue)
+            ? this.license
+            : license as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        allowedTools: identical(allowedTools, sdkOmittedValue)
+            ? this.allowedTools
+            : allowedTools as List<String>?,
+      );
 
-  factory AgentManifestSpecSkillsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecSkillsItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    instructions: sdkRequired<String>(json['instructions'] as String?, 'instructions'),
-    license: json['license'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    allowedTools: (json['allowedTools'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AgentManifestSpecSkillsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecSkillsItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: sdkRequired<String>(
+                json['description'] as String?, 'description'),
+            instructions: sdkRequired<String>(
+                json['instructions'] as String?, 'instructions'),
+            license: json['license'] as String?,
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            allowedTools: (json['allowedTools'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'description': description,
-    'instructions': instructions,
-    if (license case final value?) 'license': value,
-    if (metadata case final value?) 'metadata': value,
-    if (allowedTools case final value?) 'allowedTools': value,
-  };
+        'name': name,
+        'description': description,
+        'instructions': instructions,
+        if (license case final value?) 'license': value,
+        if (metadata case final value?) 'metadata': value,
+        if (allowedTools case final value?) 'allowedTools': value,
+      };
 }
 
 /// Required object value serialized in the `secrets[]` wire field.
 class AgentManifestSpecSecretsItem implements SdkJsonModel {
   /// Required `string` value serialized in the `name` wire field.
   final String name;
+
   /// Required enumerated value serialized in the `source` wire field.
   final AgentManifestSpecSecretsItemSource source;
+
   /// Optional `string` value serialized in the `provider` wire field.
   final String? provider;
+
   /// Optional `string` value serialized in the `ref` wire field.
   final String? ref;
+
   /// Write-only tenantSecret plaintext; never persisted or returned.
   final String? value;
+
   /// Whether the resolved credential is injected into the guest env. Omitted means true; false is for mount-only slots
   /// (tenantSecret only).
   final bool? env;
@@ -119,37 +148,48 @@ class AgentManifestSpecSecretsItem implements SdkJsonModel {
     Object? ref = sdkOmittedValue,
     Object? value = sdkOmittedValue,
     Object? env = sdkOmittedValue,
-  }) => AgentManifestSpecSecretsItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as AgentManifestSpecSecretsItemSource,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String?,
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    env: identical(env, sdkOmittedValue) ? this.env : env as bool?,
-  );
+  }) =>
+      AgentManifestSpecSecretsItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as AgentManifestSpecSecretsItemSource,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String?,
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        env: identical(env, sdkOmittedValue) ? this.env : env as bool?,
+      );
 
   factory AgentManifestSpecSecretsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecSecretsItem(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    source: sdkRequired<AgentManifestSpecSecretsItemSource>(
-      json['source'] != null ? AgentManifestSpecSecretsItemSource.fromJson(json['source'] as String) : null,
-      'source',
-    ),
-    provider: json['provider'] as String?,
-    ref: json['ref'] as String?,
-    value: json['value'] as String?,
-    env: json['env'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          AgentManifestSpecSecretsItem(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            source: sdkRequired<AgentManifestSpecSecretsItemSource>(
+              json['source'] != null
+                  ? AgentManifestSpecSecretsItemSource.fromJson(
+                      json['source'] as String)
+                  : null,
+              'source',
+            ),
+            provider: json['provider'] as String?,
+            ref: json['ref'] as String?,
+            value: json['value'] as String?,
+            env: json['env'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'source': source.toJson(),
-    if (provider case final value?) 'provider': value,
-    if (ref case final value?) 'ref': value,
-    if (value case final value?) 'value': value,
-    if (env case final value?) 'env': value,
-  };
+        'name': name,
+        'source': source.toJson(),
+        if (provider case final value?) 'provider': value,
+        if (ref case final value?) 'ref': value,
+        if (value case final value?) 'value': value,
+        if (env case final value?) 'env': value,
+      };
 }
 
 /// Optional object value serialized in the `spec` wire field.
@@ -159,42 +199,54 @@ class AgentManifestSpec implements SdkJsonModel {
   /// descriptor. Absent or empty means the agent keeps its built-in default gating — no policy is shipped to the
   /// sandbox.
   final Permissions? permissions;
+
   /// Explicit lifecycle discriminator. Defaults to "interactive" (spec.serving forbidden); "served" requires
   /// spec.serving.
   final AgentManifestSpecMode? mode;
+
   /// Canonical adapter ids: claude-code | opencode | codex | cursor | hermes | codex-agentapi | custom. codex-agentapi
   /// is the OpenAI sandbox-provider runtime (DO runs codex exec-server; the agent loop lives at OpenAI) and pairs with
   /// the opaque spec.runtime.config block. codex-cli and cursor-cli are deprecated aliases (accepted with a create-time
   /// warning). The framework adapters (openai-agents, claude-agent-sdk, crewai, langgraph) are declared but not yet
   /// supported; CreateSession rejects them. adapter: custom requires the custom block.
   final AgentManifestSpecRuntime runtime;
+
   /// Repositories the session works against.
   final AgentManifestSpecWorkspace? workspace;
+
   /// Optional object value serialized in the `sandbox` wire field.
   final AgentManifestSpecSandbox? sandbox;
+
   /// Accepted, not yet enforced (returns a warning). Model routing (Plano); catalog-validated when enforcement lands.
   final AgentManifestSpecModel? model;
+
   /// Accepted, not yet enforced (returns a warning). Exactly one of mcpServers or bundle.
   final AgentManifestSpecTools? tools;
+
   /// Inline agent skills (SKILL.md shape): reusable markdown instructions the agent loads on demand, selected by
   /// description. Accepted, not yet enforced (returns a warning). Max 32 entries; instructions additionally capped at
   /// 256 KiB summed across the list so a valid manifest always fits the request-body limits. v0 is inline-only - remote
   /// skill sources come later as an additive field.
   final List<AgentManifestSpecSkillsItem>? skills;
+
   /// Non-secret guest env (debug-readable - never put secrets here; use spec.secrets). Reserved platform keys (TEAM_ID,
   /// SESSION_ID, SANDBOX_ID, CONTROL_PLANE_CALLBACK_URL, SANDBOX_TEMPLATE, SANDBOX_AGENT_WORKDIR, SIZE_SLUG,
   /// SANDBOX_IMAGE_ID, SANDBOX_OCI_REF, PLANO_PERMISSION_*) are rejected. Credential-looking values (dop_v1_...,
   /// sk-..., ghp_...) trigger a create-time warning.
   final Map<String, String>? env;
+
   /// Accepted, not yet enforced (returns a warning).
   final AgentManifestSpecMemory? memory;
+
   /// Declared credential requirements. source tenantSecret is enforced today: value is write-only plaintext, extracted
   /// into Secrets Manager at create and never persisted or returned. source oauth requires provider, carries no value,
   /// and is accepted but not yet enforced. ref is legacy and ignored. env false keeps the resolved value out of the
   /// guest environment (mount-only slots).
   final List<AgentManifestSpecSecretsItem>? secrets;
+
   /// Optional object value serialized in the `defaults` wire field.
   final AgentManifestSpecDefaults? defaults;
+
   /// Present only when spec.mode is "served" (autoscaled fleet).
   final AgentManifestSpecServing? serving;
 
@@ -244,71 +296,127 @@ class AgentManifestSpec implements SdkJsonModel {
     Object? secrets = sdkOmittedValue,
     Object? defaults = sdkOmittedValue,
     Object? serving = sdkOmittedValue,
-  }) => AgentManifestSpec(
-    permissions: identical(permissions, sdkOmittedValue) ? this.permissions : permissions as Permissions?,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as AgentManifestSpecMode?,
-    runtime: identical(runtime, sdkOmittedValue) ? this.runtime : runtime as AgentManifestSpecRuntime,
-    workspace: identical(workspace, sdkOmittedValue) ? this.workspace : workspace as AgentManifestSpecWorkspace?,
-    sandbox: identical(sandbox, sdkOmittedValue) ? this.sandbox : sandbox as AgentManifestSpecSandbox?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as AgentManifestSpecModel?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as AgentManifestSpecTools?,
-    skills: identical(skills, sdkOmittedValue) ? this.skills : skills as List<AgentManifestSpecSkillsItem>?,
-    env: identical(env, sdkOmittedValue) ? this.env : env as Map<String, String>?,
-    memory: identical(memory, sdkOmittedValue) ? this.memory : memory as AgentManifestSpecMemory?,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as List<AgentManifestSpecSecretsItem>?,
-    defaults: identical(defaults, sdkOmittedValue) ? this.defaults : defaults as AgentManifestSpecDefaults?,
-    serving: identical(serving, sdkOmittedValue) ? this.serving : serving as AgentManifestSpecServing?,
-  );
+  }) =>
+      AgentManifestSpec(
+        permissions: identical(permissions, sdkOmittedValue)
+            ? this.permissions
+            : permissions as Permissions?,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as AgentManifestSpecMode?,
+        runtime: identical(runtime, sdkOmittedValue)
+            ? this.runtime
+            : runtime as AgentManifestSpecRuntime,
+        workspace: identical(workspace, sdkOmittedValue)
+            ? this.workspace
+            : workspace as AgentManifestSpecWorkspace?,
+        sandbox: identical(sandbox, sdkOmittedValue)
+            ? this.sandbox
+            : sandbox as AgentManifestSpecSandbox?,
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as AgentManifestSpecModel?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as AgentManifestSpecTools?,
+        skills: identical(skills, sdkOmittedValue)
+            ? this.skills
+            : skills as List<AgentManifestSpecSkillsItem>?,
+        env: identical(env, sdkOmittedValue)
+            ? this.env
+            : env as Map<String, String>?,
+        memory: identical(memory, sdkOmittedValue)
+            ? this.memory
+            : memory as AgentManifestSpecMemory?,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as List<AgentManifestSpecSecretsItem>?,
+        defaults: identical(defaults, sdkOmittedValue)
+            ? this.defaults
+            : defaults as AgentManifestSpecDefaults?,
+        serving: identical(serving, sdkOmittedValue)
+            ? this.serving
+            : serving as AgentManifestSpecServing?,
+      );
 
-  factory AgentManifestSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpec(
-    permissions: json['permissions'] != null ? Permissions.fromJson(json['permissions'] as Map<String, dynamic>) : null,
-    mode: json['mode'] != null ? AgentManifestSpecMode.fromJson(json['mode'] as String) : null,
-    runtime: sdkRequired<AgentManifestSpecRuntime>(
-      json['runtime'] != null ? AgentManifestSpecRuntime.fromJson(json['runtime'] as Map<String, dynamic>) : null,
-      'runtime',
-    ),
-    workspace: json['workspace'] != null ? AgentManifestSpecWorkspace.fromJson(
-      json['workspace'] as Map<String, dynamic>
-    ) : null,
-    sandbox: json['sandbox'] != null
-      ? AgentManifestSpecSandbox.fromJson(json['sandbox'] as Map<String, dynamic>)
-      : null,
-    model: json['model'] != null ? AgentManifestSpecModel.fromJson(json['model'] as Map<String, dynamic>) : null,
-    tools: json['tools'] != null ? AgentManifestSpecTools.fromJson(json['tools'] as Map<String, dynamic>) : null,
-    skills: (json['skills'] as List?)?.map(
-      (e) => AgentManifestSpecSkillsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    env: json['env'] == null ? null : Map<String, dynamic>.from(json['env'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    memory: json['memory'] != null ? AgentManifestSpecMemory.fromJson(json['memory'] as Map<String, dynamic>) : null,
-    secrets: (json['secrets'] as List?)?.map(
-      (e) => AgentManifestSpecSecretsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    defaults: json['defaults'] != null ? AgentManifestSpecDefaults.fromJson(
-      json['defaults'] as Map<String, dynamic>
-    ) : null,
-    serving: json['serving'] != null
-      ? AgentManifestSpecServing.fromJson(json['serving'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AgentManifestSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpec(
+            permissions: json['permissions'] != null
+                ? Permissions.fromJson(
+                    json['permissions'] as Map<String, dynamic>)
+                : null,
+            mode: json['mode'] != null
+                ? AgentManifestSpecMode.fromJson(json['mode'] as String)
+                : null,
+            runtime: sdkRequired<AgentManifestSpecRuntime>(
+              json['runtime'] != null
+                  ? AgentManifestSpecRuntime.fromJson(
+                      json['runtime'] as Map<String, dynamic>)
+                  : null,
+              'runtime',
+            ),
+            workspace: json['workspace'] != null
+                ? AgentManifestSpecWorkspace.fromJson(
+                    json['workspace'] as Map<String, dynamic>)
+                : null,
+            sandbox: json['sandbox'] != null
+                ? AgentManifestSpecSandbox.fromJson(
+                    json['sandbox'] as Map<String, dynamic>)
+                : null,
+            model: json['model'] != null
+                ? AgentManifestSpecModel.fromJson(
+                    json['model'] as Map<String, dynamic>)
+                : null,
+            tools: json['tools'] != null
+                ? AgentManifestSpecTools.fromJson(
+                    json['tools'] as Map<String, dynamic>)
+                : null,
+            skills: (json['skills'] as List?)
+                ?.map((e) => AgentManifestSpecSkillsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            env: json['env'] == null
+                ? null
+                : Map<String, dynamic>.from(json['env'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            memory: json['memory'] != null
+                ? AgentManifestSpecMemory.fromJson(
+                    json['memory'] as Map<String, dynamic>)
+                : null,
+            secrets: (json['secrets'] as List?)
+                ?.map((e) => AgentManifestSpecSecretsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            defaults: json['defaults'] != null
+                ? AgentManifestSpecDefaults.fromJson(
+                    json['defaults'] as Map<String, dynamic>)
+                : null,
+            serving: json['serving'] != null
+                ? AgentManifestSpecServing.fromJson(
+                    json['serving'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (permissions case final value?) 'permissions': value.toJson(),
-    if (mode case final value?) 'mode': value.toJson(),
-    'runtime': runtime.toJson(),
-    if (workspace case final value?) 'workspace': value.toJson(),
-    if (sandbox case final value?) 'sandbox': value.toJson(),
-    if (model case final value?) 'model': value.toJson(),
-    if (tools case final value?) 'tools': value.toJson(),
-    if (skills case final value?) 'skills': value.map((item) => item.toJson()).toList(),
-    if (env case final value?) 'env': value,
-    if (memory case final value?) 'memory': value.toJson(),
-    if (secrets case final value?) 'secrets': value.map((item) => item.toJson()).toList(),
-    if (defaults case final value?) 'defaults': value.toJson(),
-    if (serving case final value?) 'serving': value.toJson(),
-  };
+        if (permissions case final value?) 'permissions': value.toJson(),
+        if (mode case final value?) 'mode': value.toJson(),
+        'runtime': runtime.toJson(),
+        if (workspace case final value?) 'workspace': value.toJson(),
+        if (sandbox case final value?) 'sandbox': value.toJson(),
+        if (model case final value?) 'model': value.toJson(),
+        if (tools case final value?) 'tools': value.toJson(),
+        if (skills case final value?)
+          'skills': value.map((item) => item.toJson()).toList(),
+        if (env case final value?) 'env': value,
+        if (memory case final value?) 'memory': value.toJson(),
+        if (secrets case final value?)
+          'secrets': value.map((item) => item.toJson()).toList(),
+        if (defaults case final value?) 'defaults': value.toJson(),
+        if (serving case final value?) 'serving': value.toJson(),
+      };
 }
 
 /// Customer-authored agents.yaml Agent manifest, sent as the CreateSession request body with a YAML Content-Type. Two
@@ -324,10 +432,13 @@ class AgentManifest implements SdkJsonModel {
   /// the deprecated legacy parser. Flat-format manifests carry no version key (the endpoint owns the contract);
   /// required, with kind and spec, when authoring the legacy format.
   final AgentManifestApiVersion? apiVersion;
+
   /// Must be "Agent".
   final AgentManifestKind? kind;
+
   /// Optional object value serialized in the `metadata` wire field.
   final AgentManifestMetadata? metadata;
+
   /// Optional object value serialized in the `spec` wire field.
   final AgentManifestSpec? spec;
 
@@ -345,27 +456,45 @@ class AgentManifest implements SdkJsonModel {
     Object? kind = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? spec = sdkOmittedValue,
-  }) => AgentManifest(
-    apiVersion: identical(apiVersion, sdkOmittedValue) ? this.apiVersion : apiVersion as AgentManifestApiVersion?,
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as AgentManifestKind?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as AgentManifestMetadata?,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AgentManifestSpec?,
-  );
+  }) =>
+      AgentManifest(
+        apiVersion: identical(apiVersion, sdkOmittedValue)
+            ? this.apiVersion
+            : apiVersion as AgentManifestApiVersion?,
+        kind: identical(kind, sdkOmittedValue)
+            ? this.kind
+            : kind as AgentManifestKind?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as AgentManifestMetadata?,
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as AgentManifestSpec?,
+      );
 
-  factory AgentManifest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifest(
-    apiVersion: json['apiVersion'] != null ? AgentManifestApiVersion.fromJson(json['apiVersion'] as String) : null,
-    kind: json['kind'] != null ? AgentManifestKind.fromJson(json['kind'] as String) : null,
-    metadata: json['metadata'] != null ? AgentManifestMetadata.fromJson(
-      json['metadata'] as Map<String, dynamic>
-    ) : null,
-    spec: json['spec'] != null ? AgentManifestSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AgentManifest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AgentManifest(
+        apiVersion: json['apiVersion'] != null
+            ? AgentManifestApiVersion.fromJson(json['apiVersion'] as String)
+            : null,
+        kind: json['kind'] != null
+            ? AgentManifestKind.fromJson(json['kind'] as String)
+            : null,
+        metadata: json['metadata'] != null
+            ? AgentManifestMetadata.fromJson(
+                json['metadata'] as Map<String, dynamic>)
+            : null,
+        spec: json['spec'] != null
+            ? AgentManifestSpec.fromJson(json['spec'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiVersion case final value?) 'apiVersion': value.toJson(),
-    if (kind case final value?) 'kind': value.toJson(),
-    if (metadata case final value?) 'metadata': value.toJson(),
-    if (spec case final value?) 'spec': value.toJson(),
-  };
+        if (apiVersion case final value?) 'apiVersion': value.toJson(),
+        if (kind case final value?) 'kind': value.toJson(),
+        if (metadata case final value?) 'metadata': value.toJson(),
+        if (spec case final value?) 'spec': value.toJson(),
+      };
 }

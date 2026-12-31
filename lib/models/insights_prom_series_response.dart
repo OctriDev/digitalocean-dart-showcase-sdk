@@ -8,6 +8,7 @@ part of 'insights_prom.dart';
 class PromSeriesResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `status` wire field.
   final PromSeriesResponseStatus status;
+
   /// Required array value serialized in the `data` wire field.
   final List<Map<String, dynamic>> data;
 
@@ -21,25 +22,37 @@ class PromSeriesResponse implements SdkJsonModel {
   PromSeriesResponse _copyWith({
     Object? status = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => PromSeriesResponse(
-    status: identical(status, sdkOmittedValue) ? this.status : status as PromSeriesResponseStatus,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Map<String, dynamic>>,
-  );
+  }) =>
+      PromSeriesResponse(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as PromSeriesResponseStatus,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<Map<String, dynamic>>,
+      );
 
-  factory PromSeriesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PromSeriesResponse(
-    status: sdkRequired<PromSeriesResponseStatus>(
-      json['status'] != null ? PromSeriesResponseStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    data: sdkRequired<List<Map<String, dynamic>>>(
-      (json['data'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-      'data',
-    ),
-  ), json);
+  factory PromSeriesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PromSeriesResponse(
+            status: sdkRequired<PromSeriesResponseStatus>(
+              json['status'] != null
+                  ? PromSeriesResponseStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            data: sdkRequired<List<Map<String, dynamic>>>(
+              (json['data'] as List?)
+                  ?.map((e) => e as Map<String, dynamic>)
+                  .toList(),
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-    'data': data,
-  };
+        'status': status.toJson(),
+        'data': data,
+      };
 }

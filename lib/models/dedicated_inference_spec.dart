@@ -13,32 +13,41 @@ class DedicatedInferenceSpecVpc implements SdkJsonModel {
 
   DedicatedInferenceSpecVpc Function({String uuid}) get copyWith => _copyWith;
 
-  DedicatedInferenceSpecVpc _copyWith({Object? uuid = sdkOmittedValue}) => DedicatedInferenceSpecVpc(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-  );
+  DedicatedInferenceSpecVpc _copyWith({Object? uuid = sdkOmittedValue}) =>
+      DedicatedInferenceSpecVpc(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+      );
 
-  factory DedicatedInferenceSpecVpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DedicatedInferenceSpecVpc(
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-  ), json);
+  factory DedicatedInferenceSpecVpc.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceSpecVpc(
+            uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'uuid': uuid,
-  };
+        'uuid': uuid,
+      };
 }
 
 /// Structured configuration for a Dedicated Inference deployment.
 class DedicatedInferenceSpec implements SdkJsonModel {
   /// Spec version.
   final int version;
+
   /// Name of the Dedicated Inference. Must be unique within the team.
   final String name;
+
   /// DigitalOcean region where the Dedicated Inference is hosted.
   final DedicatedInferenceSpecRegion region;
+
   /// Required object value serialized in the `vpc` wire field.
   final DedicatedInferenceSpecVpc vpc;
+
   /// Whether to expose a public LLM endpoint.
   final bool enablePublicEndpoint;
+
   /// At least one model deployment is required.
   final List<ModelDeploymentSpec> modelDeployments;
 
@@ -67,48 +76,72 @@ class DedicatedInferenceSpec implements SdkJsonModel {
     Object? vpc = sdkOmittedValue,
     Object? enablePublicEndpoint = sdkOmittedValue,
     Object? modelDeployments = sdkOmittedValue,
-  }) => DedicatedInferenceSpec(
-    version: identical(version, sdkOmittedValue) ? this.version : version as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as DedicatedInferenceSpecRegion,
-    vpc: identical(vpc, sdkOmittedValue) ? this.vpc : vpc as DedicatedInferenceSpecVpc,
-    enablePublicEndpoint: identical(
-      enablePublicEndpoint,
-      sdkOmittedValue,
-    ) ? this.enablePublicEndpoint : enablePublicEndpoint as bool,
-    modelDeployments: identical(
-      modelDeployments,
-      sdkOmittedValue,
-    ) ? this.modelDeployments : modelDeployments as List<ModelDeploymentSpec>,
-  );
+  }) =>
+      DedicatedInferenceSpec(
+        version:
+            identical(version, sdkOmittedValue) ? this.version : version as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as DedicatedInferenceSpecRegion,
+        vpc: identical(vpc, sdkOmittedValue)
+            ? this.vpc
+            : vpc as DedicatedInferenceSpecVpc,
+        enablePublicEndpoint: identical(
+          enablePublicEndpoint,
+          sdkOmittedValue,
+        )
+            ? this.enablePublicEndpoint
+            : enablePublicEndpoint as bool,
+        modelDeployments: identical(
+          modelDeployments,
+          sdkOmittedValue,
+        )
+            ? this.modelDeployments
+            : modelDeployments as List<ModelDeploymentSpec>,
+      );
 
-  factory DedicatedInferenceSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DedicatedInferenceSpec(
-    version: sdkRequired<int>((json['version'] as num?)?.toInt(), 'version'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    region: sdkRequired<DedicatedInferenceSpecRegion>(
-      json['region'] != null ? DedicatedInferenceSpecRegion.fromJson(json['region'] as String) : null,
-      'region',
-    ),
-    vpc: sdkRequired<DedicatedInferenceSpecVpc>(
-      json['vpc'] != null ? DedicatedInferenceSpecVpc.fromJson(json['vpc'] as Map<String, dynamic>) : null,
-      'vpc',
-    ),
-    enablePublicEndpoint: sdkRequired<bool>(json['enable_public_endpoint'] as bool?, 'enable_public_endpoint'),
-    modelDeployments: sdkRequired<List<ModelDeploymentSpec>>(
-      (json['model_deployments'] as List?)?.map(
-        (e) => ModelDeploymentSpec.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'model_deployments',
-    ),
-  ), json);
+  factory DedicatedInferenceSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceSpec(
+            version:
+                sdkRequired<int>((json['version'] as num?)?.toInt(), 'version'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            region: sdkRequired<DedicatedInferenceSpecRegion>(
+              json['region'] != null
+                  ? DedicatedInferenceSpecRegion.fromJson(
+                      json['region'] as String)
+                  : null,
+              'region',
+            ),
+            vpc: sdkRequired<DedicatedInferenceSpecVpc>(
+              json['vpc'] != null
+                  ? DedicatedInferenceSpecVpc.fromJson(
+                      json['vpc'] as Map<String, dynamic>)
+                  : null,
+              'vpc',
+            ),
+            enablePublicEndpoint: sdkRequired<bool>(
+                json['enable_public_endpoint'] as bool?,
+                'enable_public_endpoint'),
+            modelDeployments: sdkRequired<List<ModelDeploymentSpec>>(
+              (json['model_deployments'] as List?)
+                  ?.map((e) =>
+                      ModelDeploymentSpec.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'model_deployments',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'version': version,
-    'name': name,
-    'region': region.toJson(),
-    'vpc': vpc.toJson(),
-    'enable_public_endpoint': enablePublicEndpoint,
-    'model_deployments': modelDeployments.map((item) => item.toJson()).toList(),
-  };
+        'version': version,
+        'name': name,
+        'region': region.toJson(),
+        'vpc': vpc.toJson(),
+        'enable_public_endpoint': enablePublicEndpoint,
+        'model_deployments':
+            modelDeployments.map((item) => item.toJson()).toList(),
+      };
 }

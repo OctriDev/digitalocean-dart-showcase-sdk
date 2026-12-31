@@ -8,62 +8,81 @@ part of 'agent_platform_api_api_google.dart';
 class ApiGoogleDriveDataSource implements SdkJsonModel {
   /// Optional `string` value serialized in the `folder_id` wire field.
   final String? folderId;
+
   /// Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/google/tokens
   /// for reference.
   final String? refreshToken;
 
   const ApiGoogleDriveDataSource({this.folderId, this.refreshToken});
 
-  ApiGoogleDriveDataSource Function({String? folderId, String? refreshToken}) get copyWith => _copyWith;
+  ApiGoogleDriveDataSource Function({String? folderId, String? refreshToken})
+      get copyWith => _copyWith;
 
   ApiGoogleDriveDataSource _copyWith({
     Object? folderId = sdkOmittedValue,
     Object? refreshToken = sdkOmittedValue,
-  }) => ApiGoogleDriveDataSource(
-    folderId: identical(folderId, sdkOmittedValue) ? this.folderId : folderId as String?,
-    refreshToken: identical(refreshToken, sdkOmittedValue) ? this.refreshToken : refreshToken as String?,
-  );
+  }) =>
+      ApiGoogleDriveDataSource(
+        folderId: identical(folderId, sdkOmittedValue)
+            ? this.folderId
+            : folderId as String?,
+        refreshToken: identical(refreshToken, sdkOmittedValue)
+            ? this.refreshToken
+            : refreshToken as String?,
+      );
 
-  factory ApiGoogleDriveDataSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGoogleDriveDataSource(
-    folderId: json['folder_id'] as String?,
-    refreshToken: json['refresh_token'] as String?,
-  ), json);
+  factory ApiGoogleDriveDataSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGoogleDriveDataSource(
+            folderId: json['folder_id'] as String?,
+            refreshToken: json['refresh_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (folderId case final value?) 'folder_id': value,
-    if (refreshToken case final value?) 'refresh_token': value,
-  };
+        if (folderId case final value?) 'folder_id': value,
+        if (refreshToken case final value?) 'refresh_token': value,
+      };
 }
 
 /// Google Drive Data Source for Display
 class ApiGoogleDriveDataSourceDisplay implements SdkJsonModel {
   /// Optional `string` value serialized in the `folder_id` wire field.
   final String? folderId;
+
   /// Name of the selected folder if available
   final String? folderName;
 
   const ApiGoogleDriveDataSourceDisplay({this.folderId, this.folderName});
 
-  ApiGoogleDriveDataSourceDisplay Function({String? folderId, String? folderName}) get copyWith => _copyWith;
+  ApiGoogleDriveDataSourceDisplay Function(
+      {String? folderId, String? folderName}) get copyWith => _copyWith;
 
   ApiGoogleDriveDataSourceDisplay _copyWith({
     Object? folderId = sdkOmittedValue,
     Object? folderName = sdkOmittedValue,
-  }) => ApiGoogleDriveDataSourceDisplay(
-    folderId: identical(folderId, sdkOmittedValue) ? this.folderId : folderId as String?,
-    folderName: identical(folderName, sdkOmittedValue) ? this.folderName : folderName as String?,
-  );
+  }) =>
+      ApiGoogleDriveDataSourceDisplay(
+        folderId: identical(folderId, sdkOmittedValue)
+            ? this.folderId
+            : folderId as String?,
+        folderName: identical(folderName, sdkOmittedValue)
+            ? this.folderName
+            : folderName as String?,
+      );
 
   factory ApiGoogleDriveDataSourceDisplay.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGoogleDriveDataSourceDisplay(
-    folderId: json['folder_id'] as String?,
-    folderName: json['folder_name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiGoogleDriveDataSourceDisplay(
+            folderId: json['folder_id'] as String?,
+            folderName: json['folder_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (folderId case final value?) 'folder_id': value,
-    if (folderName case final value?) 'folder_name': value,
-  };
+        if (folderId case final value?) 'folder_id': value,
+        if (folderName case final value?) 'folder_name': value,
+      };
 }

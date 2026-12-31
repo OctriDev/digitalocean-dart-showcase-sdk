@@ -8,12 +8,15 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListKnowledgeBaseDataSourcesOutput implements SdkJsonModel {
   /// The data sources
   final List<ApiKnowledgeBaseDataSource>? knowledgeBaseDataSources;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
 
-  const ApiListKnowledgeBaseDataSourcesOutput({this.knowledgeBaseDataSources, this.links, this.meta});
+  const ApiListKnowledgeBaseDataSourcesOutput(
+      {this.knowledgeBaseDataSources, this.links, this.meta});
 
   ApiListKnowledgeBaseDataSourcesOutput Function({
     List<ApiKnowledgeBaseDataSource>? knowledgeBaseDataSources,
@@ -25,30 +28,43 @@ class ApiListKnowledgeBaseDataSourcesOutput implements SdkJsonModel {
     Object? knowledgeBaseDataSources = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ApiListKnowledgeBaseDataSourcesOutput(
-    knowledgeBaseDataSources: identical(
-      knowledgeBaseDataSources,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseDataSources : knowledgeBaseDataSources as List<ApiKnowledgeBaseDataSource>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-  );
+  }) =>
+      ApiListKnowledgeBaseDataSourcesOutput(
+        knowledgeBaseDataSources: identical(
+          knowledgeBaseDataSources,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseDataSources
+            : knowledgeBaseDataSources as List<ApiKnowledgeBaseDataSource>?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+      );
 
-  factory ApiListKnowledgeBaseDataSourcesOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListKnowledgeBaseDataSourcesOutput(
-    knowledgeBaseDataSources: (json['knowledge_base_data_sources'] as List?)?.map(
-      (e) => ApiKnowledgeBaseDataSource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiListKnowledgeBaseDataSourcesOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListKnowledgeBaseDataSourcesOutput(
+            knowledgeBaseDataSources:
+                (json['knowledge_base_data_sources'] as List?)
+                    ?.map((e) => ApiKnowledgeBaseDataSource.fromJson(
+                        e as Map<String, dynamic>))
+                    .toList(),
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (
-      knowledgeBaseDataSources case final value?
-    ) 'knowledge_base_data_sources': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-  };
+        if (knowledgeBaseDataSources case final value?)
+          'knowledge_base_data_sources':
+              value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+      };
 }

@@ -11,19 +11,28 @@ class ApiEvaluationTestCaseMetricList implements SdkJsonModel {
 
   const ApiEvaluationTestCaseMetricList({this.metricUuids});
 
-  ApiEvaluationTestCaseMetricList Function({List<String>? metricUuids}) get copyWith => _copyWith;
+  ApiEvaluationTestCaseMetricList Function({List<String>? metricUuids})
+      get copyWith => _copyWith;
 
-  ApiEvaluationTestCaseMetricList _copyWith({Object? metricUuids = sdkOmittedValue}) => ApiEvaluationTestCaseMetricList(
-    metricUuids: identical(metricUuids, sdkOmittedValue) ? this.metricUuids : metricUuids as List<String>?,
-  );
+  ApiEvaluationTestCaseMetricList _copyWith(
+          {Object? metricUuids = sdkOmittedValue}) =>
+      ApiEvaluationTestCaseMetricList(
+        metricUuids: identical(metricUuids, sdkOmittedValue)
+            ? this.metricUuids
+            : metricUuids as List<String>?,
+      );
 
   factory ApiEvaluationTestCaseMetricList.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiEvaluationTestCaseMetricList(
-    metricUuids: (json['metric_uuids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ApiEvaluationTestCaseMetricList(
+            metricUuids: (json['metric_uuids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metricUuids case final value?) 'metric_uuids': value,
-  };
+        if (metricUuids case final value?) 'metric_uuids': value,
+      };
 }

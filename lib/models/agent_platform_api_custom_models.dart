@@ -8,16 +8,22 @@ part of 'agent_platform_api_custom.dart';
 class CustomModelActiveDeployment implements SdkJsonModel {
   /// RFC 3339 timestamp indicating when the dedicated inference deployment was created
   final String? createdAt;
+
   /// Endpoint URLs for a dedicated inference deployment associated with a custom model.
   final CustomModelActiveDeploymentEndpoints? endpoints;
+
   /// Unique identifier (UUID) of the dedicated inference deployment
   final String? id;
+
   /// Human-readable name of the dedicated inference deployment
   final String? name;
+
   /// Slug of the region where the dedicated inference deployment is running (e.g. "atl1")
   final String? regionSlug;
+
   /// Current lifecycle state of the dedicated inference deployment (e.g. "ACTIVE", "PROVISIONING")
   final String? state;
+
   /// RFC 3339 timestamp indicating when the dedicated inference deployment was last updated
   final String? updatedAt;
 
@@ -49,51 +55,67 @@ class CustomModelActiveDeployment implements SdkJsonModel {
     Object? regionSlug = sdkOmittedValue,
     Object? state = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => CustomModelActiveDeployment(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    endpoints: identical(
-      endpoints,
-      sdkOmittedValue,
-    ) ? this.endpoints : endpoints as CustomModelActiveDeploymentEndpoints?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      CustomModelActiveDeployment(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        endpoints: identical(
+          endpoints,
+          sdkOmittedValue,
+        )
+            ? this.endpoints
+            : endpoints as CustomModelActiveDeploymentEndpoints?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String?,
+        state:
+            identical(state, sdkOmittedValue) ? this.state : state as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory CustomModelActiveDeployment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomModelActiveDeployment(
-    createdAt: json['created_at'] as String?,
-    endpoints: json['endpoints'] != null ? CustomModelActiveDeploymentEndpoints.fromJson(
-      json['endpoints'] as Map<String, dynamic>
-    ) : null,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    regionSlug: json['region_slug'] as String?,
-    state: json['state'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory CustomModelActiveDeployment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomModelActiveDeployment(
+            createdAt: json['created_at'] as String?,
+            endpoints: json['endpoints'] != null
+                ? CustomModelActiveDeploymentEndpoints.fromJson(
+                    json['endpoints'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            regionSlug: json['region_slug'] as String?,
+            state: json['state'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (endpoints case final value?) 'endpoints': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (regionSlug case final value?) 'region_slug': value,
-    if (state case final value?) 'state': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (endpoints case final value?) 'endpoints': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (regionSlug case final value?) 'region_slug': value,
+        if (state case final value?) 'state': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Endpoint URLs for a dedicated inference deployment associated with a custom model.
 class CustomModelActiveDeploymentEndpoints implements SdkJsonModel {
   /// Private FQDN for the deployment
   final String? privateEndpointFqdn;
+
   /// Public FQDN for the deployment
   final String? publicEndpointFqdn;
 
-  const CustomModelActiveDeploymentEndpoints({this.privateEndpointFqdn, this.publicEndpointFqdn});
+  const CustomModelActiveDeploymentEndpoints(
+      {this.privateEndpointFqdn, this.publicEndpointFqdn});
 
   CustomModelActiveDeploymentEndpoints Function({
     String? privateEndpointFqdn,
@@ -103,44 +125,59 @@ class CustomModelActiveDeploymentEndpoints implements SdkJsonModel {
   CustomModelActiveDeploymentEndpoints _copyWith({
     Object? privateEndpointFqdn = sdkOmittedValue,
     Object? publicEndpointFqdn = sdkOmittedValue,
-  }) => CustomModelActiveDeploymentEndpoints(
-    privateEndpointFqdn: identical(
-      privateEndpointFqdn,
-      sdkOmittedValue,
-    ) ? this.privateEndpointFqdn : privateEndpointFqdn as String?,
-    publicEndpointFqdn: identical(
-      publicEndpointFqdn,
-      sdkOmittedValue,
-    ) ? this.publicEndpointFqdn : publicEndpointFqdn as String?,
-  );
+  }) =>
+      CustomModelActiveDeploymentEndpoints(
+        privateEndpointFqdn: identical(
+          privateEndpointFqdn,
+          sdkOmittedValue,
+        )
+            ? this.privateEndpointFqdn
+            : privateEndpointFqdn as String?,
+        publicEndpointFqdn: identical(
+          publicEndpointFqdn,
+          sdkOmittedValue,
+        )
+            ? this.publicEndpointFqdn
+            : publicEndpointFqdn as String?,
+      );
 
-  factory CustomModelActiveDeploymentEndpoints.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CustomModelActiveDeploymentEndpoints(
-    privateEndpointFqdn: json['private_endpoint_fqdn'] as String?,
-    publicEndpointFqdn: json['public_endpoint_fqdn'] as String?,
-  ), json);
+  factory CustomModelActiveDeploymentEndpoints.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomModelActiveDeploymentEndpoints(
+            privateEndpointFqdn: json['private_endpoint_fqdn'] as String?,
+            publicEndpointFqdn: json['public_endpoint_fqdn'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (privateEndpointFqdn case final value?) 'private_endpoint_fqdn': value,
-    if (publicEndpointFqdn case final value?) 'public_endpoint_fqdn': value,
-  };
+        if (privateEndpointFqdn case final value?)
+          'private_endpoint_fqdn': value,
+        if (publicEndpointFqdn case final value?) 'public_endpoint_fqdn': value,
+      };
 }
 
 /// Reference to the original source of the model
 class CustomModelSourceRef implements SdkJsonModel {
   /// Access level required for the model repository
   final SourceRefAccessType? accessType;
+
   /// Spaces bucket name
   final String? bucket;
+
   /// Git commit SHA of the model version
   final String? commitSha;
+
   /// User-provided HuggingFace token for gated/private models (not persisted in source_ref)
   final String? hfToken;
+
   /// Object prefix path in the bucket
   final String? prefix;
+
   /// Spaces bucket region
   final String? region;
+
   /// Huggingface repository identifier
   final String? repoId;
 
@@ -172,61 +209,89 @@ class CustomModelSourceRef implements SdkJsonModel {
     Object? prefix = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? repoId = sdkOmittedValue,
-  }) => CustomModelSourceRef(
-    accessType: identical(accessType, sdkOmittedValue) ? this.accessType : accessType as SourceRefAccessType?,
-    bucket: identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String?,
-    commitSha: identical(commitSha, sdkOmittedValue) ? this.commitSha : commitSha as String?,
-    hfToken: identical(hfToken, sdkOmittedValue) ? this.hfToken : hfToken as String?,
-    prefix: identical(prefix, sdkOmittedValue) ? this.prefix : prefix as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    repoId: identical(repoId, sdkOmittedValue) ? this.repoId : repoId as String?,
-  );
+  }) =>
+      CustomModelSourceRef(
+        accessType: identical(accessType, sdkOmittedValue)
+            ? this.accessType
+            : accessType as SourceRefAccessType?,
+        bucket: identical(bucket, sdkOmittedValue)
+            ? this.bucket
+            : bucket as String?,
+        commitSha: identical(commitSha, sdkOmittedValue)
+            ? this.commitSha
+            : commitSha as String?,
+        hfToken: identical(hfToken, sdkOmittedValue)
+            ? this.hfToken
+            : hfToken as String?,
+        prefix: identical(prefix, sdkOmittedValue)
+            ? this.prefix
+            : prefix as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        repoId: identical(repoId, sdkOmittedValue)
+            ? this.repoId
+            : repoId as String?,
+      );
 
-  factory CustomModelSourceRef.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomModelSourceRef(
-    accessType: json['access_type'] != null ? SourceRefAccessType.fromJson(json['access_type'] as String) : null,
-    bucket: json['bucket'] as String?,
-    commitSha: json['commit_sha'] as String?,
-    hfToken: json['hf_token'] as String?,
-    prefix: json['prefix'] as String?,
-    region: json['region'] as String?,
-    repoId: json['repo_id'] as String?,
-  ), json);
+  factory CustomModelSourceRef.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CustomModelSourceRef(
+            accessType: json['access_type'] != null
+                ? SourceRefAccessType.fromJson(json['access_type'] as String)
+                : null,
+            bucket: json['bucket'] as String?,
+            commitSha: json['commit_sha'] as String?,
+            hfToken: json['hf_token'] as String?,
+            prefix: json['prefix'] as String?,
+            region: json['region'] as String?,
+            repoId: json['repo_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accessType case final value?) 'access_type': value.toJson(),
-    if (bucket case final value?) 'bucket': value,
-    if (commitSha case final value?) 'commit_sha': value,
-    if (hfToken case final value?) 'hf_token': value,
-    if (prefix case final value?) 'prefix': value,
-    if (region case final value?) 'region': value,
-    if (repoId case final value?) 'repo_id': value,
-  };
+        if (accessType case final value?) 'access_type': value.toJson(),
+        if (bucket case final value?) 'bucket': value,
+        if (commitSha case final value?) 'commit_sha': value,
+        if (hfToken case final value?) 'hf_token': value,
+        if (prefix case final value?) 'prefix': value,
+        if (region case final value?) 'region': value,
+        if (repoId case final value?) 'repo_id': value,
+      };
 }
 
 /// Source from which the model was imported
 final class CustomModelSourceType {
-
   final String value;
 
   const CustomModelSourceType._(this.value);
 
-  factory CustomModelSourceType.fromJson(String value) => CustomModelSourceType._(value);
+  factory CustomModelSourceType.fromJson(String value) =>
+      CustomModelSourceType._(value);
 
-  static const sourceTypeUnspecified = CustomModelSourceType._('SOURCE_TYPE_UNSPECIFIED');
-  static const sourceTypeHuggingface = CustomModelSourceType._('SOURCE_TYPE_HUGGINGFACE');
-  static const sourceTypeSpacesBucket = CustomModelSourceType._('SOURCE_TYPE_SPACES_BUCKET');
-  static const sourceTypeSdkUpload = CustomModelSourceType._('SOURCE_TYPE_SDK_UPLOAD');
-  static const sourceTypeFineTuning = CustomModelSourceType._('SOURCE_TYPE_FINE_TUNING');
+  static const sourceTypeUnspecified =
+      CustomModelSourceType._('SOURCE_TYPE_UNSPECIFIED');
+  static const sourceTypeHuggingface =
+      CustomModelSourceType._('SOURCE_TYPE_HUGGINGFACE');
+  static const sourceTypeSpacesBucket =
+      CustomModelSourceType._('SOURCE_TYPE_SPACES_BUCKET');
+  static const sourceTypeSdkUpload =
+      CustomModelSourceType._('SOURCE_TYPE_SDK_UPLOAD');
+  static const sourceTypeFineTuning =
+      CustomModelSourceType._('SOURCE_TYPE_FINE_TUNING');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CustomModelSourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CustomModelSourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// User-defined tags for organizing models
@@ -238,16 +303,21 @@ class CustomModelTags implements SdkJsonModel {
 
   CustomModelTags Function({List<String>? tags}) get copyWith => _copyWith;
 
-  CustomModelTags _copyWith({Object? tags = sdkOmittedValue}) => CustomModelTags(
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  CustomModelTags _copyWith({Object? tags = sdkOmittedValue}) =>
+      CustomModelTags(
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
-  factory CustomModelTags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CustomModelTags(
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory CustomModelTags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CustomModelTags(
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tags case final value?) 'tags': value,
-  };
+        if (tags case final value?) 'tags': value,
+      };
 }

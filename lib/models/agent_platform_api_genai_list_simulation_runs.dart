@@ -5,79 +5,100 @@ part of 'agent_platform_api_genai.dart';
 
 // agent_platform_api_genai domain models
 final class GenaiListSimulationRunsSortBy {
-
   final String value;
 
   const GenaiListSimulationRunsSortBy._(this.value);
 
-  factory GenaiListSimulationRunsSortBy.fromJson(String value) => GenaiListSimulationRunsSortBy._(value);
+  factory GenaiListSimulationRunsSortBy.fromJson(String value) =>
+      GenaiListSimulationRunsSortBy._(value);
 
   static const simulationRunSortFieldUnspecified =
-    GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_UNSPECIFIED');
+      GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_UNSPECIFIED');
   static const simulationRunSortFieldCreatedAt =
-    GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_CREATED_AT');
-  static const simulationRunSortFieldName = GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_NAME');
-  static const simulationRunSortFieldStatus = GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_STATUS');
+      GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_CREATED_AT');
+  static const simulationRunSortFieldName =
+      GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_NAME');
+  static const simulationRunSortFieldStatus =
+      GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_STATUS');
   static const simulationRunSortFieldUpdatedAt =
-    GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_UPDATED_AT');
+      GenaiListSimulationRunsSortBy._('SIMULATION_RUN_SORT_FIELD_UPDATED_AT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListSimulationRunsSortBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListSimulationRunsSortBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListSimulationRunsSortDirection {
-
   final String value;
 
   const GenaiListSimulationRunsSortDirection._(this.value);
 
-  factory GenaiListSimulationRunsSortDirection.fromJson(String value) => GenaiListSimulationRunsSortDirection._(value);
+  factory GenaiListSimulationRunsSortDirection.fromJson(String value) =>
+      GenaiListSimulationRunsSortDirection._(value);
 
-  static const sortDirectionUnspecified = GenaiListSimulationRunsSortDirection._('SORT_DIRECTION_UNSPECIFIED');
-  static const sortDirectionAsc = GenaiListSimulationRunsSortDirection._('SORT_DIRECTION_ASC');
-  static const sortDirectionDesc = GenaiListSimulationRunsSortDirection._('SORT_DIRECTION_DESC');
+  static const sortDirectionUnspecified =
+      GenaiListSimulationRunsSortDirection._('SORT_DIRECTION_UNSPECIFIED');
+  static const sortDirectionAsc =
+      GenaiListSimulationRunsSortDirection._('SORT_DIRECTION_ASC');
+  static const sortDirectionDesc =
+      GenaiListSimulationRunsSortDirection._('SORT_DIRECTION_DESC');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListSimulationRunsSortDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListSimulationRunsSortDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListSimulationRunsStatus {
-
   final String value;
 
   const GenaiListSimulationRunsStatus._(this.value);
 
-  factory GenaiListSimulationRunsStatus.fromJson(String value) => GenaiListSimulationRunsStatus._(value);
+  factory GenaiListSimulationRunsStatus.fromJson(String value) =>
+      GenaiListSimulationRunsStatus._(value);
 
-  static const simulationRunStatusUnspecified = GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_UNSPECIFIED');
-  static const simulationRunStatusPending = GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_PENDING');
-  static const simulationRunStatusRunning = GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_RUNNING');
-  static const simulationRunStatusSucceeded = GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_SUCCEEDED');
-  static const simulationRunStatusFailed = GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_FAILED');
-  static const simulationRunStatusCancelled = GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_CANCELLED');
-  static const simulationRunStatusEvaluating = GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_EVALUATING');
-  static const simulationRunStatusPartiallySuccessful = GenaiListSimulationRunsStatus._(
-    'SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL'
-  );
+  static const simulationRunStatusUnspecified =
+      GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_UNSPECIFIED');
+  static const simulationRunStatusPending =
+      GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_PENDING');
+  static const simulationRunStatusRunning =
+      GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_RUNNING');
+  static const simulationRunStatusSucceeded =
+      GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_SUCCEEDED');
+  static const simulationRunStatusFailed =
+      GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_FAILED');
+  static const simulationRunStatusCancelled =
+      GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_CANCELLED');
+  static const simulationRunStatusEvaluating =
+      GenaiListSimulationRunsStatus._('SIMULATION_RUN_STATUS_EVALUATING');
+  static const simulationRunStatusPartiallySuccessful =
+      GenaiListSimulationRunsStatus._(
+          'SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListSimulationRunsStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListSimulationRunsStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -11,20 +11,29 @@ class ApiModelPricingDetail implements SdkJsonModel {
 
   const ApiModelPricingDetail({this.variants});
 
-  ApiModelPricingDetail Function({List<ApiModelPricingVariant>? variants}) get copyWith => _copyWith;
+  ApiModelPricingDetail Function({List<ApiModelPricingVariant>? variants})
+      get copyWith => _copyWith;
 
-  ApiModelPricingDetail _copyWith({Object? variants = sdkOmittedValue}) => ApiModelPricingDetail(
-    variants: identical(variants, sdkOmittedValue) ? this.variants : variants as List<ApiModelPricingVariant>?,
-  );
+  ApiModelPricingDetail _copyWith({Object? variants = sdkOmittedValue}) =>
+      ApiModelPricingDetail(
+        variants: identical(variants, sdkOmittedValue)
+            ? this.variants
+            : variants as List<ApiModelPricingVariant>?,
+      );
 
-  factory ApiModelPricingDetail.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelPricingDetail(
-    variants: (json['variants'] as List?)?.map(
-      (e) => ApiModelPricingVariant.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiModelPricingDetail.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelPricingDetail(
+            variants: (json['variants'] as List?)
+                ?.map((e) =>
+                    ApiModelPricingVariant.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (variants case final value?) 'variants': value.map((item) => item.toJson()).toList(),
-  };
+        if (variants case final value?)
+          'variants': value.map((item) => item.toJson()).toList(),
+      };
 }

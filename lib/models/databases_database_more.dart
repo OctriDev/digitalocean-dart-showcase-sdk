@@ -14,15 +14,17 @@ class Database implements SdkJsonModel {
   Database Function({String name}) get copyWith => _copyWith;
 
   Database _copyWith({Object? name = sdkOmittedValue}) => Database(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory Database.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Database(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory Database.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Database(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }

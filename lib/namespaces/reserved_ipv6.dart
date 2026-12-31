@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class ReservedIPv6Namespace {
   final ClientConfig _config;
   ReservedIPv6Namespace(ClientConfig config) : _config = config;
+
   /// To list all of the reserved IPv6s available on your account, send a GET request to `/v2/reserved_ipv6`.
   Future<ReservedIPv6ListResponse> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
@@ -21,13 +22,15 @@ class ReservedIPv6Namespace {
   /// send a POST request to `/v2/reserved_ipv6` with the `region_slug` attribute.
   Future<ReservedIpv6CreateResponse> create(
       {required String regionSlug, RequestOptions? requestOptions}) async {
-    return reserved_ipv6_methods.reservedIPv6Create(_config, regionSlug: regionSlug, requestOptions: requestOptions);
+    return reserved_ipv6_methods.reservedIPv6Create(_config,
+        regionSlug: regionSlug, requestOptions: requestOptions);
   }
 
   /// To show information about a reserved IPv6, send a GET request to `/v2/reserved_ipv6/$RESERVED_IPV6`.
   Future<ReservedIpv6Response> get(
       {required String reservedIpv6, RequestOptions? requestOptions}) async {
-    return reserved_ipv6_methods.reservedIPv6Get(_config, reservedIpv6: reservedIpv6, requestOptions: requestOptions);
+    return reserved_ipv6_methods.reservedIPv6Get(_config,
+        reservedIpv6: reservedIpv6, requestOptions: requestOptions);
   }
 
   /// To delete a reserved IP and remove it from your account, send a DELETE request to
@@ -41,5 +44,4 @@ class ReservedIPv6Namespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -8,31 +8,43 @@ part of 'apps_app_component.dart';
 class AppComponentBase implements SdkJsonModel {
   /// The name. Must be unique across all components within the same app.
   final String? name;
+
   /// Optional object value serialized in the `git` wire field.
   final AppsGitSourceSpec? git;
+
   /// Optional object value serialized in the `github` wire field.
   final AppsGithubSourceSpec? github;
+
   /// Optional object value serialized in the `gitlab` wire field.
   final AppsGitlabSourceSpec? gitlab;
+
   /// Optional object value serialized in the `bitbucket` wire field.
   final AppsBitbucketSourceSpec? bitbucket;
+
   /// Optional object value serialized in the `image` wire field.
   final AppsImageSourceSpec? image;
+
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
   final String? dockerfilePath;
+
   /// An optional build command to run while building this component from source.
   final String? buildCommand;
+
   /// An optional run command to override the component's default.
   final String? runCommand;
+
   /// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
   /// build context. Must be relative to the root of the repo.
   final String? sourceDir;
+
   /// A list of environment variables made available to the component.
   final List<AppVariableDefinition>? envs;
+
   /// An environment slug describing the type of this app. For a full list, please refer to [the product
   /// documentation](https://docs.digitalocean.com/products/app-platform/).
   final String? environmentSlug;
+
   /// A list of configured log forwarding destinations.
   final List<AppLogDestinationDefinition>? logDestinations;
 
@@ -82,75 +94,127 @@ class AppComponentBase implements SdkJsonModel {
     Object? envs = sdkOmittedValue,
     Object? environmentSlug = sdkOmittedValue,
     Object? logDestinations = sdkOmittedValue,
-  }) => AppComponentBase(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    git: identical(git, sdkOmittedValue) ? this.git : git as AppsGitSourceSpec?,
-    github: identical(github, sdkOmittedValue) ? this.github : github as AppsGithubSourceSpec?,
-    gitlab: identical(gitlab, sdkOmittedValue) ? this.gitlab : gitlab as AppsGitlabSourceSpec?,
-    bitbucket: identical(bitbucket, sdkOmittedValue) ? this.bitbucket : bitbucket as AppsBitbucketSourceSpec?,
-    image: identical(image, sdkOmittedValue) ? this.image : image as AppsImageSourceSpec?,
-    dockerfilePath: identical(dockerfilePath, sdkOmittedValue) ? this.dockerfilePath : dockerfilePath as String?,
-    buildCommand: identical(buildCommand, sdkOmittedValue) ? this.buildCommand : buildCommand as String?,
-    runCommand: identical(runCommand, sdkOmittedValue) ? this.runCommand : runCommand as String?,
-    sourceDir: identical(sourceDir, sdkOmittedValue) ? this.sourceDir : sourceDir as String?,
-    envs: identical(envs, sdkOmittedValue) ? this.envs : envs as List<AppVariableDefinition>?,
-    environmentSlug: identical(environmentSlug, sdkOmittedValue) ? this.environmentSlug : environmentSlug as String?,
-    logDestinations: identical(
-      logDestinations,
-      sdkOmittedValue,
-    ) ? this.logDestinations : logDestinations as List<AppLogDestinationDefinition>?,
-  );
+  }) =>
+      AppComponentBase(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        git: identical(git, sdkOmittedValue)
+            ? this.git
+            : git as AppsGitSourceSpec?,
+        github: identical(github, sdkOmittedValue)
+            ? this.github
+            : github as AppsGithubSourceSpec?,
+        gitlab: identical(gitlab, sdkOmittedValue)
+            ? this.gitlab
+            : gitlab as AppsGitlabSourceSpec?,
+        bitbucket: identical(bitbucket, sdkOmittedValue)
+            ? this.bitbucket
+            : bitbucket as AppsBitbucketSourceSpec?,
+        image: identical(image, sdkOmittedValue)
+            ? this.image
+            : image as AppsImageSourceSpec?,
+        dockerfilePath: identical(dockerfilePath, sdkOmittedValue)
+            ? this.dockerfilePath
+            : dockerfilePath as String?,
+        buildCommand: identical(buildCommand, sdkOmittedValue)
+            ? this.buildCommand
+            : buildCommand as String?,
+        runCommand: identical(runCommand, sdkOmittedValue)
+            ? this.runCommand
+            : runCommand as String?,
+        sourceDir: identical(sourceDir, sdkOmittedValue)
+            ? this.sourceDir
+            : sourceDir as String?,
+        envs: identical(envs, sdkOmittedValue)
+            ? this.envs
+            : envs as List<AppVariableDefinition>?,
+        environmentSlug: identical(environmentSlug, sdkOmittedValue)
+            ? this.environmentSlug
+            : environmentSlug as String?,
+        logDestinations: identical(
+          logDestinations,
+          sdkOmittedValue,
+        )
+            ? this.logDestinations
+            : logDestinations as List<AppLogDestinationDefinition>?,
+      );
 
-  factory AppComponentBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppComponentBase(
-    name: json['name'] as String?,
-    git: json['git'] != null ? AppsGitSourceSpec.fromJson(json['git'] as Map<String, dynamic>) : null,
-    github: json['github'] != null ? AppsGithubSourceSpec.fromJson(json['github'] as Map<String, dynamic>) : null,
-    gitlab: json['gitlab'] != null ? AppsGitlabSourceSpec.fromJson(json['gitlab'] as Map<String, dynamic>) : null,
-    bitbucket: json['bitbucket'] != null ? AppsBitbucketSourceSpec.fromJson(
-      json['bitbucket'] as Map<String, dynamic>
-    ) : null,
-    image: json['image'] != null ? AppsImageSourceSpec.fromJson(json['image'] as Map<String, dynamic>) : null,
-    dockerfilePath: json['dockerfile_path'] as String?,
-    buildCommand: json['build_command'] as String?,
-    runCommand: json['run_command'] as String?,
-    sourceDir: json['source_dir'] as String?,
-    envs: (json['envs'] as List?)?.map((e) => AppVariableDefinition.fromJson(e as Map<String, dynamic>)).toList(),
-    environmentSlug: json['environment_slug'] as String?,
-    logDestinations: (json['log_destinations'] as List?)?.map(
-      (e) => AppLogDestinationDefinition.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AppComponentBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppComponentBase(
+            name: json['name'] as String?,
+            git: json['git'] != null
+                ? AppsGitSourceSpec.fromJson(
+                    json['git'] as Map<String, dynamic>)
+                : null,
+            github: json['github'] != null
+                ? AppsGithubSourceSpec.fromJson(
+                    json['github'] as Map<String, dynamic>)
+                : null,
+            gitlab: json['gitlab'] != null
+                ? AppsGitlabSourceSpec.fromJson(
+                    json['gitlab'] as Map<String, dynamic>)
+                : null,
+            bitbucket: json['bitbucket'] != null
+                ? AppsBitbucketSourceSpec.fromJson(
+                    json['bitbucket'] as Map<String, dynamic>)
+                : null,
+            image: json['image'] != null
+                ? AppsImageSourceSpec.fromJson(
+                    json['image'] as Map<String, dynamic>)
+                : null,
+            dockerfilePath: json['dockerfile_path'] as String?,
+            buildCommand: json['build_command'] as String?,
+            runCommand: json['run_command'] as String?,
+            sourceDir: json['source_dir'] as String?,
+            envs: (json['envs'] as List?)
+                ?.map((e) =>
+                    AppVariableDefinition.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            environmentSlug: json['environment_slug'] as String?,
+            logDestinations: (json['log_destinations'] as List?)
+                ?.map((e) => AppLogDestinationDefinition.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (git case final value?) 'git': value.toJson(),
-    if (github case final value?) 'github': value.toJson(),
-    if (gitlab case final value?) 'gitlab': value.toJson(),
-    if (bitbucket case final value?) 'bitbucket': value.toJson(),
-    if (image case final value?) 'image': value.toJson(),
-    if (dockerfilePath case final value?) 'dockerfile_path': value,
-    if (buildCommand case final value?) 'build_command': value,
-    if (runCommand case final value?) 'run_command': value,
-    if (sourceDir case final value?) 'source_dir': value,
-    if (envs case final value?) 'envs': value.map((item) => item.toJson()).toList(),
-    if (environmentSlug case final value?) 'environment_slug': value,
-    if (logDestinations case final value?) 'log_destinations': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (git case final value?) 'git': value.toJson(),
+        if (github case final value?) 'github': value.toJson(),
+        if (gitlab case final value?) 'gitlab': value.toJson(),
+        if (bitbucket case final value?) 'bitbucket': value.toJson(),
+        if (image case final value?) 'image': value.toJson(),
+        if (dockerfilePath case final value?) 'dockerfile_path': value,
+        if (buildCommand case final value?) 'build_command': value,
+        if (runCommand case final value?) 'run_command': value,
+        if (sourceDir case final value?) 'source_dir': value,
+        if (envs case final value?)
+          'envs': value.map((item) => item.toJson()).toList(),
+        if (environmentSlug case final value?) 'environment_slug': value,
+        if (logDestinations case final value?)
+          'log_destinations': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `AppComponentHealth` API schema.
 class AppComponentHealth implements SdkJsonModel {
   /// Optional `string` value serialized in the `name` wire field.
   final String? name;
+
   /// Optional `double`-formatted value serialized in the `cpu_usage_percent` wire field.
   final double? cpuUsagePercent;
+
   /// Optional `double`-formatted value serialized in the `memory_usage_percent` wire field.
   final double? memoryUsagePercent;
+
   /// Optional `int64`-formatted value serialized in the `replicas_desired` wire field.
   final int? replicasDesired;
+
   /// Optional `int64`-formatted value serialized in the `replicas_ready` wire field.
   final int? replicasReady;
+
   /// Optional enumerated value serialized in the `state` wire field.
   final AppComponentHealthState? state;
 
@@ -179,36 +243,53 @@ class AppComponentHealth implements SdkJsonModel {
     Object? replicasDesired = sdkOmittedValue,
     Object? replicasReady = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => AppComponentHealth(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    cpuUsagePercent: identical(cpuUsagePercent, sdkOmittedValue) ? this.cpuUsagePercent : cpuUsagePercent as double?,
-    memoryUsagePercent: identical(
-      memoryUsagePercent,
-      sdkOmittedValue,
-    ) ? this.memoryUsagePercent : memoryUsagePercent as double?,
-    replicasDesired: identical(replicasDesired, sdkOmittedValue) ? this.replicasDesired : replicasDesired as int?,
-    replicasReady: identical(replicasReady, sdkOmittedValue) ? this.replicasReady : replicasReady as int?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as AppComponentHealthState?,
-  );
+  }) =>
+      AppComponentHealth(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        cpuUsagePercent: identical(cpuUsagePercent, sdkOmittedValue)
+            ? this.cpuUsagePercent
+            : cpuUsagePercent as double?,
+        memoryUsagePercent: identical(
+          memoryUsagePercent,
+          sdkOmittedValue,
+        )
+            ? this.memoryUsagePercent
+            : memoryUsagePercent as double?,
+        replicasDesired: identical(replicasDesired, sdkOmittedValue)
+            ? this.replicasDesired
+            : replicasDesired as int?,
+        replicasReady: identical(replicasReady, sdkOmittedValue)
+            ? this.replicasReady
+            : replicasReady as int?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as AppComponentHealthState?,
+      );
 
-  factory AppComponentHealth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppComponentHealth(
-    name: json['name'] as String?,
-    cpuUsagePercent: (json['cpu_usage_percent'] as num?)?.toDouble(),
-    memoryUsagePercent: (json['memory_usage_percent'] as num?)?.toDouble(),
-    replicasDesired: (json['replicas_desired'] as num?)?.toInt(),
-    replicasReady: (json['replicas_ready'] as num?)?.toInt(),
-    state: json['state'] != null ? AppComponentHealthState.fromJson(json['state'] as String) : null,
-  ), json);
+  factory AppComponentHealth.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppComponentHealth(
+            name: json['name'] as String?,
+            cpuUsagePercent: (json['cpu_usage_percent'] as num?)?.toDouble(),
+            memoryUsagePercent:
+                (json['memory_usage_percent'] as num?)?.toDouble(),
+            replicasDesired: (json['replicas_desired'] as num?)?.toInt(),
+            replicasReady: (json['replicas_ready'] as num?)?.toInt(),
+            state: json['state'] != null
+                ? AppComponentHealthState.fromJson(json['state'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (cpuUsagePercent case final value?) 'cpu_usage_percent': value,
-    if (memoryUsagePercent case final value?) 'memory_usage_percent': value,
-    if (replicasDesired case final value?) 'replicas_desired': value,
-    if (replicasReady case final value?) 'replicas_ready': value,
-    if (state case final value?) 'state': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (cpuUsagePercent case final value?) 'cpu_usage_percent': value,
+        if (memoryUsagePercent case final value?) 'memory_usage_percent': value,
+        if (replicasDesired case final value?) 'replicas_desired': value,
+        if (replicasReady case final value?) 'replicas_ready': value,
+        if (state case final value?) 'state': value.toJson(),
+      };
 }
 
 /// Typed representation of the `AppComponentInstanceBase` API schema.
@@ -216,6 +297,7 @@ class AppComponentInstanceBase implements SdkJsonModel {
   /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is
   /// used.
   final int? instanceCount;
+
   /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
   final AppComponentInstanceBaseInstanceSizeSlug? instanceSizeSlug;
 
@@ -229,24 +311,34 @@ class AppComponentInstanceBase implements SdkJsonModel {
   AppComponentInstanceBase _copyWith({
     Object? instanceCount = sdkOmittedValue,
     Object? instanceSizeSlug = sdkOmittedValue,
-  }) => AppComponentInstanceBase(
-    instanceCount: identical(instanceCount, sdkOmittedValue) ? this.instanceCount : instanceCount as int?,
-    instanceSizeSlug: identical(
-      instanceSizeSlug,
-      sdkOmittedValue,
-    ) ? this.instanceSizeSlug : instanceSizeSlug as AppComponentInstanceBaseInstanceSizeSlug?,
-  );
+  }) =>
+      AppComponentInstanceBase(
+        instanceCount: identical(instanceCount, sdkOmittedValue)
+            ? this.instanceCount
+            : instanceCount as int?,
+        instanceSizeSlug: identical(
+          instanceSizeSlug,
+          sdkOmittedValue,
+        )
+            ? this.instanceSizeSlug
+            : instanceSizeSlug as AppComponentInstanceBaseInstanceSizeSlug?,
+      );
 
-  factory AppComponentInstanceBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppComponentInstanceBase(
-    instanceCount: (json['instance_count'] as num?)?.toInt(),
-    instanceSizeSlug: json['instance_size_slug'] != null
-      ? AppComponentInstanceBaseInstanceSizeSlug.fromJson(json['instance_size_slug'] as String)
-      : null,
-  ), json);
+  factory AppComponentInstanceBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppComponentInstanceBase(
+            instanceCount: (json['instance_count'] as num?)?.toInt(),
+            instanceSizeSlug: json['instance_size_slug'] != null
+                ? AppComponentInstanceBaseInstanceSizeSlug.fromJson(
+                    json['instance_size_slug'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (instanceCount case final value?) 'instance_count': value,
-    if (instanceSizeSlug case final value?) 'instance_size_slug': value.toJson(),
-  };
+        if (instanceCount case final value?) 'instance_count': value,
+        if (instanceSizeSlug case final value?)
+          'instance_size_slug': value.toJson(),
+      };
 }

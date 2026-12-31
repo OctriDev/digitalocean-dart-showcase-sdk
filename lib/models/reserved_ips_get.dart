@@ -11,18 +11,28 @@ class ReservedIpResponse implements SdkJsonModel {
 
   const ReservedIpResponse({this.reservedIp});
 
-  ReservedIpResponse Function({ReservedIp? reservedIp}) get copyWith => _copyWith;
+  ReservedIpResponse Function({ReservedIp? reservedIp}) get copyWith =>
+      _copyWith;
 
-  ReservedIpResponse _copyWith({Object? reservedIp = sdkOmittedValue}) => ReservedIpResponse(
-    reservedIp: identical(reservedIp, sdkOmittedValue) ? this.reservedIp : reservedIp as ReservedIp?,
-  );
+  ReservedIpResponse _copyWith({Object? reservedIp = sdkOmittedValue}) =>
+      ReservedIpResponse(
+        reservedIp: identical(reservedIp, sdkOmittedValue)
+            ? this.reservedIp
+            : reservedIp as ReservedIp?,
+      );
 
-  factory ReservedIpResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpResponse(
-    reservedIp: json['reserved_ip'] != null ? ReservedIp.fromJson(json['reserved_ip'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ReservedIpResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpResponse(
+            reservedIp: json['reserved_ip'] != null
+                ? ReservedIp.fromJson(
+                    json['reserved_ip'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIp case final value?) 'reserved_ip': value.toJson(),
-  };
+        if (reservedIp case final value?) 'reserved_ip': value.toJson(),
+      };
 }

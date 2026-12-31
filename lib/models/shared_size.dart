@@ -8,29 +8,40 @@ part of 'shared.dart';
 class Size implements SdkJsonModel {
   /// A human-readable string that is used to uniquely identify each size.
   final String slug;
+
   /// The amount of RAM allocated to Droplets created of this size. The value is represented in megabytes.
   final int memory;
+
   /// The number of CPUs allocated to Droplets of this size.
   final int vcpus;
+
   /// The amount of disk space set aside for Droplets of this size. The value is represented in gigabytes.
   final int disk;
+
   /// The amount of transfer bandwidth that is available for Droplets created in this size. This only counts traffic on
   /// the public interface. The value is given in terabytes.
   final double transfer;
+
   /// This attribute describes the monthly cost of this Droplet size if the Droplet is kept for an entire month. The
   /// value is measured in US dollars.
   final double priceMonthly;
+
   /// This describes the price of the Droplet size as measured hourly. The value is measured in US dollars.
   final double priceHourly;
+
   /// An array containing the region slugs where this size is available for Droplet creates.
   final List<String> regions;
+
   /// This is a boolean value that represents whether new Droplets can be created with this size.
   final bool available;
+
   /// A string describing the class of Droplets created from this size. For example: Basic, General Purpose,
   /// CPU-Optimized, Memory-Optimized, or Storage-Optimized.
   final String description;
+
   /// An array of objects containing information about the disks available to Droplets created with this size.
   final List<DiskInfo>? diskInfo;
+
   /// An object containing information about the GPU capabilities of Droplets created with this size.
   final GpuInfo? gpuInfo;
 
@@ -77,49 +88,80 @@ class Size implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? diskInfo = sdkOmittedValue,
     Object? gpuInfo = sdkOmittedValue,
-  }) => Size(
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    memory: identical(memory, sdkOmittedValue) ? this.memory : memory as int,
-    vcpus: identical(vcpus, sdkOmittedValue) ? this.vcpus : vcpus as int,
-    disk: identical(disk, sdkOmittedValue) ? this.disk : disk as int,
-    transfer: identical(transfer, sdkOmittedValue) ? this.transfer : transfer as double,
-    priceMonthly: identical(priceMonthly, sdkOmittedValue) ? this.priceMonthly : priceMonthly as double,
-    priceHourly: identical(priceHourly, sdkOmittedValue) ? this.priceHourly : priceHourly as double,
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>,
-    available: identical(available, sdkOmittedValue) ? this.available : available as bool,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    diskInfo: identical(diskInfo, sdkOmittedValue) ? this.diskInfo : diskInfo as List<DiskInfo>?,
-    gpuInfo: identical(gpuInfo, sdkOmittedValue) ? this.gpuInfo : gpuInfo as GpuInfo?,
-  );
+  }) =>
+      Size(
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        memory:
+            identical(memory, sdkOmittedValue) ? this.memory : memory as int,
+        vcpus: identical(vcpus, sdkOmittedValue) ? this.vcpus : vcpus as int,
+        disk: identical(disk, sdkOmittedValue) ? this.disk : disk as int,
+        transfer: identical(transfer, sdkOmittedValue)
+            ? this.transfer
+            : transfer as double,
+        priceMonthly: identical(priceMonthly, sdkOmittedValue)
+            ? this.priceMonthly
+            : priceMonthly as double,
+        priceHourly: identical(priceHourly, sdkOmittedValue)
+            ? this.priceHourly
+            : priceHourly as double,
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>,
+        available: identical(available, sdkOmittedValue)
+            ? this.available
+            : available as bool,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        diskInfo: identical(diskInfo, sdkOmittedValue)
+            ? this.diskInfo
+            : diskInfo as List<DiskInfo>?,
+        gpuInfo: identical(gpuInfo, sdkOmittedValue)
+            ? this.gpuInfo
+            : gpuInfo as GpuInfo?,
+      );
 
-  factory Size.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Size(
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    memory: sdkRequired<int>((json['memory'] as num?)?.toInt(), 'memory'),
-    vcpus: sdkRequired<int>((json['vcpus'] as num?)?.toInt(), 'vcpus'),
-    disk: sdkRequired<int>((json['disk'] as num?)?.toInt(), 'disk'),
-    transfer: sdkRequired<double>((json['transfer'] as num?)?.toDouble(), 'transfer'),
-    priceMonthly: sdkRequired<double>((json['price_monthly'] as num?)?.toDouble(), 'price_monthly'),
-    priceHourly: sdkRequired<double>((json['price_hourly'] as num?)?.toDouble(), 'price_hourly'),
-    regions: sdkRequired<List<String>>((json['regions'] as List?)?.map((e) => e as String).toList(), 'regions'),
-    available: sdkRequired<bool>(json['available'] as bool?, 'available'),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    diskInfo: (json['disk_info'] as List?)?.map((e) => DiskInfo.fromJson(e as Map<String, dynamic>)).toList(),
-    gpuInfo: json['gpu_info'] != null ? GpuInfo.fromJson(json['gpu_info'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Size.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Size(
+        slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+        memory: sdkRequired<int>((json['memory'] as num?)?.toInt(), 'memory'),
+        vcpus: sdkRequired<int>((json['vcpus'] as num?)?.toInt(), 'vcpus'),
+        disk: sdkRequired<int>((json['disk'] as num?)?.toInt(), 'disk'),
+        transfer: sdkRequired<double>(
+            (json['transfer'] as num?)?.toDouble(), 'transfer'),
+        priceMonthly: sdkRequired<double>(
+            (json['price_monthly'] as num?)?.toDouble(), 'price_monthly'),
+        priceHourly: sdkRequired<double>(
+            (json['price_hourly'] as num?)?.toDouble(), 'price_hourly'),
+        regions: sdkRequired<List<String>>(
+            (json['regions'] as List?)?.map((e) => e as String).toList(),
+            'regions'),
+        available: sdkRequired<bool>(json['available'] as bool?, 'available'),
+        description:
+            sdkRequired<String>(json['description'] as String?, 'description'),
+        diskInfo: (json['disk_info'] as List?)
+            ?.map((e) => DiskInfo.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        gpuInfo: json['gpu_info'] != null
+            ? GpuInfo.fromJson(json['gpu_info'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'slug': slug,
-    'memory': memory,
-    'vcpus': vcpus,
-    'disk': disk,
-    'transfer': transfer,
-    'price_monthly': priceMonthly,
-    'price_hourly': priceHourly,
-    'regions': regions,
-    'available': available,
-    'description': description,
-    if (diskInfo case final value?) 'disk_info': value.map((item) => item.toJson()).toList(),
-    if (gpuInfo case final value?) 'gpu_info': value.toJson(),
-  };
+        'slug': slug,
+        'memory': memory,
+        'vcpus': vcpus,
+        'disk': disk,
+        'transfer': transfer,
+        'price_monthly': priceMonthly,
+        'price_hourly': priceHourly,
+        'regions': regions,
+        'available': available,
+        'description': description,
+        if (diskInfo case final value?)
+          'disk_info': value.map((item) => item.toJson()).toList(),
+        if (gpuInfo case final value?) 'gpu_info': value.toJson(),
+      };
 }

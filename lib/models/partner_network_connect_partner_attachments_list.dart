@@ -7,12 +7,15 @@ part of 'partner_network_connect.dart';
 /// Typed representation of the `AllPartnerAttachments` API schema.
 class AllPartnerAttachments implements SdkJsonModel {
   final List<PartnerAttachment>? partnerAttachments;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
-  const AllPartnerAttachments({this.partnerAttachments, this.links, required this.meta});
+  const AllPartnerAttachments(
+      {this.partnerAttachments, this.links, required this.meta});
 
   AllPartnerAttachments Function({
     List<PartnerAttachment>? partnerAttachments,
@@ -24,25 +27,44 @@ class AllPartnerAttachments implements SdkJsonModel {
     Object? partnerAttachments = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllPartnerAttachments(
-    partnerAttachments: identical(partnerAttachments, sdkOmittedValue) ? this.partnerAttachments : partnerAttachments as List<PartnerAttachment>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllPartnerAttachments(
+        partnerAttachments: identical(partnerAttachments, sdkOmittedValue)
+            ? this.partnerAttachments
+            : partnerAttachments as List<PartnerAttachment>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllPartnerAttachments.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllPartnerAttachments(
-    partnerAttachments: (json['partner_attachments'] as List?)?.map((e) => PartnerAttachment.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllPartnerAttachments.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllPartnerAttachments(
+            partnerAttachments: (json['partner_attachments'] as List?)
+                ?.map((e) =>
+                    PartnerAttachment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (partnerAttachments case final value?) 'partner_attachments': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (partnerAttachments case final value?)
+          'partner_attachments': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

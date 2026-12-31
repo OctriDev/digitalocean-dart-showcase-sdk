@@ -46,17 +46,18 @@ Future<KeyList> spacesKeyList(ClientConfig config,
             'permission': permission
           },
           operationId: 'spacesKeyList',
-          fromJsonRaw: (value) => KeyList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the moment, you cannot mix a
 /// fullaccess permission with scoped permissions. A fullaccess permission will be prioritized if fullaccess and scoped
@@ -73,18 +74,19 @@ Future<KeyCreate> spacesKeyCreate(ClientConfig config,
             'grants': SdkUtils.optional(grants)
           },
           operationId: 'spacesKeyCreate',
-          fromJsonRaw: (value) => KeyCreate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyCreate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will return
 /// the Access Key.
@@ -96,18 +98,18 @@ Future<KeyGet> spacesKeyGet(ClientConfig config,
           '/v2/spaces/keys/${SdkUtils.pathSegment('access_key', accessKey)}',
           config: config,
           operationId: 'spacesKeyGet',
-          fromJsonRaw: (value) => KeyGet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyGet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
 /// return a `204 No Content` status code.
@@ -122,15 +124,14 @@ Future<void> spacesKeyDelete(ClientConfig config,
           operationId: 'spacesKeyDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you cannot
 /// convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
@@ -151,7 +152,8 @@ Future<KeyUpdate> spacesKeyUpdate(ClientConfig config,
             'grants': SdkUtils.optional(grants)
           },
           operationId: 'spacesKeyUpdate',
-          fromJsonRaw: (value) => KeyUpdate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyUpdate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -159,11 +161,11 @@ Future<KeyUpdate> spacesKeyUpdate(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you cannot
 /// convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
@@ -184,7 +186,8 @@ Future<KeyUpdate> spacesKeyPatch(ClientConfig config,
             'grants': SdkUtils.optional(grants)
           },
           operationId: 'spacesKeyPatch',
-          fromJsonRaw: (value) => KeyUpdate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyUpdate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -192,7 +195,8 @@ Future<KeyUpdate> spacesKeyPatch(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

@@ -5,25 +5,30 @@ part of 'agent_platform_api_genai.dart';
 
 // agent_platform_api_genai domain models
 final class GenaiListCustomModelsStatus {
-
   final String value;
 
   const GenaiListCustomModelsStatus._(this.value);
 
-  factory GenaiListCustomModelsStatus.fromJson(String value) => GenaiListCustomModelsStatus._(value);
+  factory GenaiListCustomModelsStatus.fromJson(String value) =>
+      GenaiListCustomModelsStatus._(value);
 
-  static const statusUnspecified = GenaiListCustomModelsStatus._('STATUS_UNSPECIFIED');
-  static const statusImporting = GenaiListCustomModelsStatus._('STATUS_IMPORTING');
+  static const statusUnspecified =
+      GenaiListCustomModelsStatus._('STATUS_UNSPECIFIED');
+  static const statusImporting =
+      GenaiListCustomModelsStatus._('STATUS_IMPORTING');
   static const statusReady = GenaiListCustomModelsStatus._('STATUS_READY');
   static const statusFailed = GenaiListCustomModelsStatus._('STATUS_FAILED');
   static const statusDeleted = GenaiListCustomModelsStatus._('STATUS_DELETED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListCustomModelsStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListCustomModelsStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

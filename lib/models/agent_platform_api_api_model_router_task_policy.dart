@@ -8,14 +8,18 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelRouterTaskPolicy implements SdkJsonModel {
   /// Task definition embedded in a model router config.
   final ApiModelRouterTaskDetails? customTask;
+
   /// Models assigned to the task
   final List<String>? models;
+
   /// Selection policy preference for choosing among assigned models.
   final ApiModelRouterSelectionPolicy? selectionPolicy;
+
   /// Task slug
   final String? taskSlug;
 
-  const ApiModelRouterTaskPolicy({this.customTask, this.models, this.selectionPolicy, this.taskSlug});
+  const ApiModelRouterTaskPolicy(
+      {this.customTask, this.models, this.selectionPolicy, this.taskSlug});
 
   ApiModelRouterTaskPolicy Function({
     ApiModelRouterTaskDetails? customTask,
@@ -29,32 +33,47 @@ class ApiModelRouterTaskPolicy implements SdkJsonModel {
     Object? models = sdkOmittedValue,
     Object? selectionPolicy = sdkOmittedValue,
     Object? taskSlug = sdkOmittedValue,
-  }) => ApiModelRouterTaskPolicy(
-    customTask: identical(customTask, sdkOmittedValue) ? this.customTask : customTask as ApiModelRouterTaskDetails?,
-    models: identical(models, sdkOmittedValue) ? this.models : models as List<String>?,
-    selectionPolicy: identical(
-      selectionPolicy,
-      sdkOmittedValue,
-    ) ? this.selectionPolicy : selectionPolicy as ApiModelRouterSelectionPolicy?,
-    taskSlug: identical(taskSlug, sdkOmittedValue) ? this.taskSlug : taskSlug as String?,
-  );
+  }) =>
+      ApiModelRouterTaskPolicy(
+        customTask: identical(customTask, sdkOmittedValue)
+            ? this.customTask
+            : customTask as ApiModelRouterTaskDetails?,
+        models: identical(models, sdkOmittedValue)
+            ? this.models
+            : models as List<String>?,
+        selectionPolicy: identical(
+          selectionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.selectionPolicy
+            : selectionPolicy as ApiModelRouterSelectionPolicy?,
+        taskSlug: identical(taskSlug, sdkOmittedValue)
+            ? this.taskSlug
+            : taskSlug as String?,
+      );
 
-  factory ApiModelRouterTaskPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelRouterTaskPolicy(
-    customTask: json['custom_task'] != null ? ApiModelRouterTaskDetails.fromJson(
-      json['custom_task'] as Map<String, dynamic>
-    ) : null,
-    models: (json['models'] as List?)?.map((e) => e as String).toList(),
-    selectionPolicy: json['selection_policy'] != null ? ApiModelRouterSelectionPolicy.fromJson(
-      json['selection_policy'] as Map<String, dynamic>
-    ) : null,
-    taskSlug: json['task_slug'] as String?,
-  ), json);
+  factory ApiModelRouterTaskPolicy.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelRouterTaskPolicy(
+            customTask: json['custom_task'] != null
+                ? ApiModelRouterTaskDetails.fromJson(
+                    json['custom_task'] as Map<String, dynamic>)
+                : null,
+            models: (json['models'] as List?)?.map((e) => e as String).toList(),
+            selectionPolicy: json['selection_policy'] != null
+                ? ApiModelRouterSelectionPolicy.fromJson(
+                    json['selection_policy'] as Map<String, dynamic>)
+                : null,
+            taskSlug: json['task_slug'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (customTask case final value?) 'custom_task': value.toJson(),
-    if (models case final value?) 'models': value,
-    if (selectionPolicy case final value?) 'selection_policy': value.toJson(),
-    if (taskSlug case final value?) 'task_slug': value,
-  };
+        if (customTask case final value?) 'custom_task': value.toJson(),
+        if (models case final value?) 'models': value,
+        if (selectionPolicy case final value?)
+          'selection_policy': value.toJson(),
+        if (taskSlug case final value?) 'task_slug': value,
+      };
 }

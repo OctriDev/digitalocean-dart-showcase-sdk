@@ -11,18 +11,27 @@ class NfsListResponse implements SdkJsonModel {
 
   const NfsListResponse({this.shares});
 
-  NfsListResponse Function({List<NfsResponse>? shares}) get copyWith => _copyWith;
+  NfsListResponse Function({List<NfsResponse>? shares}) get copyWith =>
+      _copyWith;
 
-  NfsListResponse _copyWith({Object? shares = sdkOmittedValue}) => NfsListResponse(
-    shares: identical(shares, sdkOmittedValue) ? this.shares : shares as List<NfsResponse>?,
-  );
+  NfsListResponse _copyWith({Object? shares = sdkOmittedValue}) =>
+      NfsListResponse(
+        shares: identical(shares, sdkOmittedValue)
+            ? this.shares
+            : shares as List<NfsResponse>?,
+      );
 
-  factory NfsListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsListResponse(
-    shares: (json['shares'] as List?)?.map((e) => NfsResponse.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory NfsListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NfsListResponse(
+        shares: (json['shares'] as List?)
+            ?.map((e) => NfsResponse.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (shares case final value?) 'shares': value.map((item) => item.toJson()).toList(),
-  };
+        if (shares case final value?)
+          'shares': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -6,7 +6,6 @@ part of 'inline.dart';
 // Inline operation models
 /// The reason for the scaling event.
 final class HistoryReason {
-
   final String value;
 
   const HistoryReason._(this.value);
@@ -19,17 +18,19 @@ final class HistoryReason {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is HistoryReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is HistoryReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the scaling event.
 final class HistoryStatus {
-
   final String value;
 
   const HistoryStatus._(this.value);
@@ -42,18 +43,20 @@ final class HistoryStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is HistoryStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is HistoryStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A status string indicating the state of a custom image. This may be `NEW`,
 ///  `available`, `pending`, `deleted`, or `retired`.
 final class ImageStatus {
-
   final String value;
 
   const ImageStatus._(this.value);
@@ -68,12 +71,15 @@ final class ImageStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Describes the kind of image. It may be one of `base`, `snapshot`, `backup`, `custom`, or `admin`. Respectively, this
@@ -81,7 +87,6 @@ final class ImageStatus {
 /// Droplet backup, user-provided virtual machine image, or an image used for DigitalOcean managed resources (e.g. DOKS
 /// worker nodes).
 final class ImageType {
-
   final String value;
 
   const ImageType._(this.value);
@@ -96,12 +101,14 @@ final class ImageType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageType && other.value == value;
+  @override
+  bool operator ==(Object other) => other is ImageType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The action to be taken on the image. Can be either `convert` or `transfer`.
@@ -111,16 +118,21 @@ enum ImageActionBaseType {
 
   static ImageActionBaseType fromJson(String value) {
     switch (value) {
-      case 'convert': return ImageActionBaseType.convert;
-      case 'transfer': return ImageActionBaseType.transfer;
-      default: throw ArgumentError('Unknown ImageActionBaseType: $value');
+      case 'convert':
+        return ImageActionBaseType.convert;
+      case 'transfer':
+        return ImageActionBaseType.transfer;
+      default:
+        throw ArgumentError('Unknown ImageActionBaseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case ImageActionBaseType.convert: return 'convert';
-      case ImageActionBaseType.transfer: return 'transfer';
+      case ImageActionBaseType.convert:
+        return 'convert';
+      case ImageActionBaseType.transfer:
+        return 'transfer';
     }
   }
 
@@ -130,36 +142,39 @@ enum ImageActionBaseType {
 
 /// The background setting for the requested image.
 final class ImageGenPartialImageEventBackground {
-
   final String value;
 
   const ImageGenPartialImageEventBackground._(this.value);
 
-  factory ImageGenPartialImageEventBackground.fromJson(String value) => ImageGenPartialImageEventBackground._(value);
+  factory ImageGenPartialImageEventBackground.fromJson(String value) =>
+      ImageGenPartialImageEventBackground._(value);
 
-  static const transparent = ImageGenPartialImageEventBackground._('transparent');
+  static const transparent =
+      ImageGenPartialImageEventBackground._('transparent');
   static const opaque = ImageGenPartialImageEventBackground._('opaque');
   static const auto = ImageGenPartialImageEventBackground._('auto');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenPartialImageEventBackground && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenPartialImageEventBackground && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The output format for the requested image.
 final class ImageGenPartialImageEventOutputFormat {
-
   final String value;
 
   const ImageGenPartialImageEventOutputFormat._(this.value);
 
   factory ImageGenPartialImageEventOutputFormat.fromJson(String value) =>
-    ImageGenPartialImageEventOutputFormat._(value);
+      ImageGenPartialImageEventOutputFormat._(value);
 
   static const png = ImageGenPartialImageEventOutputFormat._('png');
   static const webp = ImageGenPartialImageEventOutputFormat._('webp');
@@ -167,22 +182,25 @@ final class ImageGenPartialImageEventOutputFormat {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenPartialImageEventOutputFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenPartialImageEventOutputFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The quality setting for the requested image.
 final class ImageGenPartialImageEventQuality {
-
   final String value;
 
   const ImageGenPartialImageEventQuality._(this.value);
 
-  factory ImageGenPartialImageEventQuality.fromJson(String value) => ImageGenPartialImageEventQuality._(value);
+  factory ImageGenPartialImageEventQuality.fromJson(String value) =>
+      ImageGenPartialImageEventQuality._(value);
 
   static const low = ImageGenPartialImageEventQuality._('low');
   static const medium = ImageGenPartialImageEventQuality._('medium');
@@ -191,22 +209,25 @@ final class ImageGenPartialImageEventQuality {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenPartialImageEventQuality && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenPartialImageEventQuality && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The size of the requested image.
 final class ImageGenPartialImageEventSize {
-
   final String value;
 
   const ImageGenPartialImageEventSize._(this.value);
 
-  factory ImageGenPartialImageEventSize.fromJson(String value) => ImageGenPartialImageEventSize._(value);
+  factory ImageGenPartialImageEventSize.fromJson(String value) =>
+      ImageGenPartialImageEventSize._(value);
 
   static const v1024x1024 = ImageGenPartialImageEventSize._('1024x1024');
   static const v1024x1536 = ImageGenPartialImageEventSize._('1024x1536');
@@ -215,82 +236,97 @@ final class ImageGenPartialImageEventSize {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenPartialImageEventSize && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenPartialImageEventSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the event. Always `image_generation.partial_image`.
 final class ImageGenPartialImageEventType {
-
   final String value;
 
   const ImageGenPartialImageEventType._(this.value);
 
-  factory ImageGenPartialImageEventType.fromJson(String value) => ImageGenPartialImageEventType._(value);
+  factory ImageGenPartialImageEventType.fromJson(String value) =>
+      ImageGenPartialImageEventType._(value);
 
-  static const imageGenerationPartialImage = ImageGenPartialImageEventType._('image_generation.partial_image');
+  static const imageGenerationPartialImage =
+      ImageGenPartialImageEventType._('image_generation.partial_image');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageGenPartialImageEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageGenPartialImageEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specify the final compression type for a given topic. This configuration accepts the standard compression codecs
 /// ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression; and
 /// 'producer' which means retain the original compression codec set by the producer.
 final class KafkaAdvancedConfigCompressionType {
-
   final String value;
 
   const KafkaAdvancedConfigCompressionType._(this.value);
 
-  factory KafkaAdvancedConfigCompressionType.fromJson(String value) => KafkaAdvancedConfigCompressionType._(value);
+  factory KafkaAdvancedConfigCompressionType.fromJson(String value) =>
+      KafkaAdvancedConfigCompressionType._(value);
 
   static const gzip = KafkaAdvancedConfigCompressionType._('gzip');
   static const snappy = KafkaAdvancedConfigCompressionType._('snappy');
   static const lz4 = KafkaAdvancedConfigCompressionType._('lz4');
   static const zstd = KafkaAdvancedConfigCompressionType._('zstd');
-  static const uncompressed = KafkaAdvancedConfigCompressionType._('uncompressed');
+  static const uncompressed =
+      KafkaAdvancedConfigCompressionType._('uncompressed');
   static const producer = KafkaAdvancedConfigCompressionType._('producer');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaAdvancedConfigCompressionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaAdvancedConfigCompressionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The default cleanup policy for segments beyond the retention window
 final class KafkaAdvancedConfigLogCleanupPolicy {
-
   final String value;
 
   const KafkaAdvancedConfigLogCleanupPolicy._(this.value);
 
-  factory KafkaAdvancedConfigLogCleanupPolicy.fromJson(String value) => KafkaAdvancedConfigLogCleanupPolicy._(value);
+  factory KafkaAdvancedConfigLogCleanupPolicy.fromJson(String value) =>
+      KafkaAdvancedConfigLogCleanupPolicy._(value);
 
   static const delete = KafkaAdvancedConfigLogCleanupPolicy._('delete');
   static const compact = KafkaAdvancedConfigLogCleanupPolicy._('compact');
-  static const compactDelete = KafkaAdvancedConfigLogCleanupPolicy._('compact,delete');
+  static const compactDelete =
+      KafkaAdvancedConfigLogCleanupPolicy._('compact,delete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaAdvancedConfigLogCleanupPolicy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaAdvancedConfigLogCleanupPolicy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

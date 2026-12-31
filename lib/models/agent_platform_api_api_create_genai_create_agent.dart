@@ -8,42 +8,60 @@ part of 'agent_platform_api_api_create.dart';
 class ApiCreateAgentInputPublic implements SdkJsonModel {
   /// Optional Anthropic API key ID to use with Anthropic models
   final String? anthropicKeyUuid;
+
   /// A text description of the agent, not used in inference
   final String? description;
+
   /// Agent instruction. Instructions help your agent to perform its job effectively. See [Write Effective Agent
   /// Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
   /// for best practices.
   final String? instruction;
+
   /// Ids of the knowledge base(s) to attach to the agent
   final List<String>? knowledgeBaseUuid;
+
   /// MCP (Model Context Protocol) servers to attach to the agent
   final List<ApiMcpServer>? mcpServers;
+
   /// Optional `string` value serialized in the `model_provider_key_uuid` wire field.
   final String? modelProviderKeyUuid;
+
   /// Optional `string` value serialized in the `model_router_uuid` wire field.
   final String? modelRouterUuid;
+
   /// Identifier for the foundation model.
   final String? modelUuid;
+
   /// Agent name
   final String? name;
+
   /// Optional OpenAI API key ID to use with OpenAI models
   final String? openAiKeyUuid;
+
   /// The id of the DigitalOcean project this agent will belong to
   final String? projectId;
+
   /// Optional `string` value serialized in the `reasoning_effort` wire field.
   final String? reasoningEffort;
+
   /// The DigitalOcean region to deploy your agent in
   final String? region;
+
   /// Optional `string` value serialized in the `router_preset_slug` wire field.
   final String? routerPresetSlug;
+
   /// Agent tag to organize related resources
   final List<String>? tags;
+
   /// Optional `int64`-formatted value serialized in the `thinking_token_budget` wire field.
   final int? thinkingTokenBudget;
+
   /// Whether the agent can use the built-in web_fetch tool to retrieve content from public web pages.
   final bool? webFetchEnabled;
+
   /// Whether the agent can use the built-in web_search tool to search the public web for current information.
   final bool? webSearchEnabled;
+
   /// Identifier for the workspace
   final String? workspaceUuid;
 
@@ -111,87 +129,135 @@ class ApiCreateAgentInputPublic implements SdkJsonModel {
     Object? webFetchEnabled = sdkOmittedValue,
     Object? webSearchEnabled = sdkOmittedValue,
     Object? workspaceUuid = sdkOmittedValue,
-  }) => ApiCreateAgentInputPublic(
-    anthropicKeyUuid: identical(
-      anthropicKeyUuid,
-      sdkOmittedValue,
-    ) ? this.anthropicKeyUuid : anthropicKeyUuid as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    instruction: identical(instruction, sdkOmittedValue) ? this.instruction : instruction as String?,
-    knowledgeBaseUuid: identical(
-      knowledgeBaseUuid,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseUuid : knowledgeBaseUuid as List<String>?,
-    mcpServers: identical(mcpServers, sdkOmittedValue) ? this.mcpServers : mcpServers as List<ApiMcpServer>?,
-    modelProviderKeyUuid: identical(
-      modelProviderKeyUuid,
-      sdkOmittedValue,
-    ) ? this.modelProviderKeyUuid : modelProviderKeyUuid as String?,
-    modelRouterUuid: identical(modelRouterUuid, sdkOmittedValue) ? this.modelRouterUuid : modelRouterUuid as String?,
-    modelUuid: identical(modelUuid, sdkOmittedValue) ? this.modelUuid : modelUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    openAiKeyUuid: identical(openAiKeyUuid, sdkOmittedValue) ? this.openAiKeyUuid : openAiKeyUuid as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    reasoningEffort: identical(reasoningEffort, sdkOmittedValue) ? this.reasoningEffort : reasoningEffort as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    routerPresetSlug: identical(
-      routerPresetSlug,
-      sdkOmittedValue,
-    ) ? this.routerPresetSlug : routerPresetSlug as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    thinkingTokenBudget: identical(
-      thinkingTokenBudget,
-      sdkOmittedValue,
-    ) ? this.thinkingTokenBudget : thinkingTokenBudget as int?,
-    webFetchEnabled: identical(webFetchEnabled, sdkOmittedValue) ? this.webFetchEnabled : webFetchEnabled as bool?,
-    webSearchEnabled: identical(webSearchEnabled, sdkOmittedValue) ? this.webSearchEnabled : webSearchEnabled as bool?,
-    workspaceUuid: identical(workspaceUuid, sdkOmittedValue) ? this.workspaceUuid : workspaceUuid as String?,
-  );
+  }) =>
+      ApiCreateAgentInputPublic(
+        anthropicKeyUuid: identical(
+          anthropicKeyUuid,
+          sdkOmittedValue,
+        )
+            ? this.anthropicKeyUuid
+            : anthropicKeyUuid as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        instruction: identical(instruction, sdkOmittedValue)
+            ? this.instruction
+            : instruction as String?,
+        knowledgeBaseUuid: identical(
+          knowledgeBaseUuid,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseUuid
+            : knowledgeBaseUuid as List<String>?,
+        mcpServers: identical(mcpServers, sdkOmittedValue)
+            ? this.mcpServers
+            : mcpServers as List<ApiMcpServer>?,
+        modelProviderKeyUuid: identical(
+          modelProviderKeyUuid,
+          sdkOmittedValue,
+        )
+            ? this.modelProviderKeyUuid
+            : modelProviderKeyUuid as String?,
+        modelRouterUuid: identical(modelRouterUuid, sdkOmittedValue)
+            ? this.modelRouterUuid
+            : modelRouterUuid as String?,
+        modelUuid: identical(modelUuid, sdkOmittedValue)
+            ? this.modelUuid
+            : modelUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        openAiKeyUuid: identical(openAiKeyUuid, sdkOmittedValue)
+            ? this.openAiKeyUuid
+            : openAiKeyUuid as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        reasoningEffort: identical(reasoningEffort, sdkOmittedValue)
+            ? this.reasoningEffort
+            : reasoningEffort as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        routerPresetSlug: identical(
+          routerPresetSlug,
+          sdkOmittedValue,
+        )
+            ? this.routerPresetSlug
+            : routerPresetSlug as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        thinkingTokenBudget: identical(
+          thinkingTokenBudget,
+          sdkOmittedValue,
+        )
+            ? this.thinkingTokenBudget
+            : thinkingTokenBudget as int?,
+        webFetchEnabled: identical(webFetchEnabled, sdkOmittedValue)
+            ? this.webFetchEnabled
+            : webFetchEnabled as bool?,
+        webSearchEnabled: identical(webSearchEnabled, sdkOmittedValue)
+            ? this.webSearchEnabled
+            : webSearchEnabled as bool?,
+        workspaceUuid: identical(workspaceUuid, sdkOmittedValue)
+            ? this.workspaceUuid
+            : workspaceUuid as String?,
+      );
 
-  factory ApiCreateAgentInputPublic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCreateAgentInputPublic(
-    anthropicKeyUuid: json['anthropic_key_uuid'] as String?,
-    description: json['description'] as String?,
-    instruction: json['instruction'] as String?,
-    knowledgeBaseUuid: (json['knowledge_base_uuid'] as List?)?.map((e) => e as String).toList(),
-    mcpServers: (json['mcp_servers'] as List?)?.map((e) => ApiMcpServer.fromJson(e as Map<String, dynamic>)).toList(),
-    modelProviderKeyUuid: json['model_provider_key_uuid'] as String?,
-    modelRouterUuid: json['model_router_uuid'] as String?,
-    modelUuid: json['model_uuid'] as String?,
-    name: json['name'] as String?,
-    openAiKeyUuid: json['open_ai_key_uuid'] as String?,
-    projectId: json['project_id'] as String?,
-    reasoningEffort: json['reasoning_effort'] as String?,
-    region: json['region'] as String?,
-    routerPresetSlug: json['router_preset_slug'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    thinkingTokenBudget: (json['thinking_token_budget'] as num?)?.toInt(),
-    webFetchEnabled: json['web_fetch_enabled'] as bool?,
-    webSearchEnabled: json['web_search_enabled'] as bool?,
-    workspaceUuid: json['workspace_uuid'] as String?,
-  ), json);
+  factory ApiCreateAgentInputPublic.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateAgentInputPublic(
+            anthropicKeyUuid: json['anthropic_key_uuid'] as String?,
+            description: json['description'] as String?,
+            instruction: json['instruction'] as String?,
+            knowledgeBaseUuid: (json['knowledge_base_uuid'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            mcpServers: (json['mcp_servers'] as List?)
+                ?.map((e) => ApiMcpServer.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            modelProviderKeyUuid: json['model_provider_key_uuid'] as String?,
+            modelRouterUuid: json['model_router_uuid'] as String?,
+            modelUuid: json['model_uuid'] as String?,
+            name: json['name'] as String?,
+            openAiKeyUuid: json['open_ai_key_uuid'] as String?,
+            projectId: json['project_id'] as String?,
+            reasoningEffort: json['reasoning_effort'] as String?,
+            region: json['region'] as String?,
+            routerPresetSlug: json['router_preset_slug'] as String?,
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            thinkingTokenBudget:
+                (json['thinking_token_budget'] as num?)?.toInt(),
+            webFetchEnabled: json['web_fetch_enabled'] as bool?,
+            webSearchEnabled: json['web_search_enabled'] as bool?,
+            workspaceUuid: json['workspace_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (anthropicKeyUuid case final value?) 'anthropic_key_uuid': value,
-    if (description case final value?) 'description': value,
-    if (instruction case final value?) 'instruction': value,
-    if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
-    if (mcpServers case final value?) 'mcp_servers': value.map((item) => item.toJson()).toList(),
-    if (modelProviderKeyUuid case final value?) 'model_provider_key_uuid': value,
-    if (modelRouterUuid case final value?) 'model_router_uuid': value,
-    if (modelUuid case final value?) 'model_uuid': value,
-    if (name case final value?) 'name': value,
-    if (openAiKeyUuid case final value?) 'open_ai_key_uuid': value,
-    if (projectId case final value?) 'project_id': value,
-    if (reasoningEffort case final value?) 'reasoning_effort': value,
-    if (region case final value?) 'region': value,
-    if (routerPresetSlug case final value?) 'router_preset_slug': value,
-    if (tags case final value?) 'tags': value,
-    if (thinkingTokenBudget case final value?) 'thinking_token_budget': value,
-    if (webFetchEnabled case final value?) 'web_fetch_enabled': value,
-    if (webSearchEnabled case final value?) 'web_search_enabled': value,
-    if (workspaceUuid case final value?) 'workspace_uuid': value,
-  };
+        if (anthropicKeyUuid case final value?) 'anthropic_key_uuid': value,
+        if (description case final value?) 'description': value,
+        if (instruction case final value?) 'instruction': value,
+        if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
+        if (mcpServers case final value?)
+          'mcp_servers': value.map((item) => item.toJson()).toList(),
+        if (modelProviderKeyUuid case final value?)
+          'model_provider_key_uuid': value,
+        if (modelRouterUuid case final value?) 'model_router_uuid': value,
+        if (modelUuid case final value?) 'model_uuid': value,
+        if (name case final value?) 'name': value,
+        if (openAiKeyUuid case final value?) 'open_ai_key_uuid': value,
+        if (projectId case final value?) 'project_id': value,
+        if (reasoningEffort case final value?) 'reasoning_effort': value,
+        if (region case final value?) 'region': value,
+        if (routerPresetSlug case final value?) 'router_preset_slug': value,
+        if (tags case final value?) 'tags': value,
+        if (thinkingTokenBudget case final value?)
+          'thinking_token_budget': value,
+        if (webFetchEnabled case final value?) 'web_fetch_enabled': value,
+        if (webSearchEnabled case final value?) 'web_search_enabled': value,
+        if (workspaceUuid case final value?) 'workspace_uuid': value,
+      };
 }
 
 /// Information about a newly created Agent
@@ -203,16 +269,23 @@ class ApiCreateAgentOutput implements SdkJsonModel {
 
   ApiCreateAgentOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
 
-  ApiCreateAgentOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiCreateAgentOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiCreateAgentOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiCreateAgentOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
-  factory ApiCreateAgentOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCreateAgentOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiCreateAgentOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateAgentOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }

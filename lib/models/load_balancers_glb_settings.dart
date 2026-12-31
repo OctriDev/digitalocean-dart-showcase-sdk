@@ -13,18 +13,23 @@ class GlbSettingsCdn implements SdkJsonModel {
 
   GlbSettingsCdn Function({bool? isEnabled}) get copyWith => _copyWith;
 
-  GlbSettingsCdn _copyWith({Object? isEnabled = sdkOmittedValue}) => GlbSettingsCdn(
-    isEnabled: identical(isEnabled, sdkOmittedValue) ? this.isEnabled : isEnabled as bool?,
-  );
+  GlbSettingsCdn _copyWith({Object? isEnabled = sdkOmittedValue}) =>
+      GlbSettingsCdn(
+        isEnabled: identical(isEnabled, sdkOmittedValue)
+            ? this.isEnabled
+            : isEnabled as bool?,
+      );
 
-  factory GlbSettingsCdn.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GlbSettingsCdn(
-    isEnabled: json['is_enabled'] as bool?,
-  ), json);
+  factory GlbSettingsCdn.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GlbSettingsCdn(
+        isEnabled: json['is_enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (isEnabled case final value?) 'is_enabled': value,
-  };
+        if (isEnabled case final value?) 'is_enabled': value,
+      };
 }
 
 /// An object specifying forwarding configurations for a Global load balancer.
@@ -32,19 +37,28 @@ class GlbSettings implements SdkJsonModel {
   /// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are
   /// `http`, `https` and `http2`.
   final GlbSettingsTargetProtocol? targetProtocol;
+
   /// An integer representing the port on the target backends which the load balancer will forward traffic to.
   final int? targetPort;
+
   /// An object specifying CDN configurations for a Global load balancer.
   final GlbSettingsCdn? cdn;
+
   /// A map of region string to an integer priority value indicating preference for which regional target a Global load
   /// balancer will forward traffic to. A lower value indicates a higher priority.
   final Map<String, int>? regionPriorities;
+
   /// An integer value as a percentage to indicate failure threshold to decide how the regional priorities will take
   /// effect. A value of `50` would indicate that the Global load balancer will choose a lower priority region to
   /// forward traffic to once this failure threshold has been reached for the higher priority region.
   final int? failoverThreshold;
 
-  const GlbSettings({this.targetProtocol, this.targetPort, this.cdn, this.regionPriorities, this.failoverThreshold});
+  const GlbSettings(
+      {this.targetProtocol,
+      this.targetPort,
+      this.cdn,
+      this.regionPriorities,
+      this.failoverThreshold});
 
   GlbSettings Function({
     GlbSettingsTargetProtocol? targetProtocol,
@@ -60,43 +74,57 @@ class GlbSettings implements SdkJsonModel {
     Object? cdn = sdkOmittedValue,
     Object? regionPriorities = sdkOmittedValue,
     Object? failoverThreshold = sdkOmittedValue,
-  }) => GlbSettings(
-    targetProtocol: identical(
-      targetProtocol,
-      sdkOmittedValue,
-    ) ? this.targetProtocol : targetProtocol as GlbSettingsTargetProtocol?,
-    targetPort: identical(targetPort, sdkOmittedValue) ? this.targetPort : targetPort as int?,
-    cdn: identical(cdn, sdkOmittedValue) ? this.cdn : cdn as GlbSettingsCdn?,
-    regionPriorities: identical(
-      regionPriorities,
-      sdkOmittedValue,
-    ) ? this.regionPriorities : regionPriorities as Map<String, int>?,
-    failoverThreshold: identical(
-      failoverThreshold,
-      sdkOmittedValue,
-    ) ? this.failoverThreshold : failoverThreshold as int?,
-  );
+  }) =>
+      GlbSettings(
+        targetProtocol: identical(
+          targetProtocol,
+          sdkOmittedValue,
+        )
+            ? this.targetProtocol
+            : targetProtocol as GlbSettingsTargetProtocol?,
+        targetPort: identical(targetPort, sdkOmittedValue)
+            ? this.targetPort
+            : targetPort as int?,
+        cdn:
+            identical(cdn, sdkOmittedValue) ? this.cdn : cdn as GlbSettingsCdn?,
+        regionPriorities: identical(
+          regionPriorities,
+          sdkOmittedValue,
+        )
+            ? this.regionPriorities
+            : regionPriorities as Map<String, int>?,
+        failoverThreshold: identical(
+          failoverThreshold,
+          sdkOmittedValue,
+        )
+            ? this.failoverThreshold
+            : failoverThreshold as int?,
+      );
 
-  factory GlbSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GlbSettings(
-    targetProtocol: json['target_protocol'] != null
-      ? GlbSettingsTargetProtocol.fromJson(json['target_protocol'] as String)
-      : null,
-    targetPort: (json['target_port'] as num?)?.toInt(),
-    cdn: json['cdn'] != null ? GlbSettingsCdn.fromJson(json['cdn'] as Map<String, dynamic>) : null,
-    regionPriorities: json['region_priorities'] == null
-      ? null
-      : Map<String, dynamic>.from(json['region_priorities'] as Map).map(
-      (key, value) => MapEntry(key, (value as num).toInt())
-    ),
-    failoverThreshold: (json['failover_threshold'] as num?)?.toInt(),
-  ), json);
+  factory GlbSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GlbSettings(
+        targetProtocol: json['target_protocol'] != null
+            ? GlbSettingsTargetProtocol.fromJson(
+                json['target_protocol'] as String)
+            : null,
+        targetPort: (json['target_port'] as num?)?.toInt(),
+        cdn: json['cdn'] != null
+            ? GlbSettingsCdn.fromJson(json['cdn'] as Map<String, dynamic>)
+            : null,
+        regionPriorities: json['region_priorities'] == null
+            ? null
+            : Map<String, dynamic>.from(json['region_priorities'] as Map)
+                .map((key, value) => MapEntry(key, (value as num).toInt())),
+        failoverThreshold: (json['failover_threshold'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (targetProtocol case final value?) 'target_protocol': value.toJson(),
-    if (targetPort case final value?) 'target_port': value,
-    if (cdn case final value?) 'cdn': value.toJson(),
-    if (regionPriorities case final value?) 'region_priorities': value,
-    if (failoverThreshold case final value?) 'failover_threshold': value,
-  };
+        if (targetProtocol case final value?) 'target_protocol': value.toJson(),
+        if (targetPort case final value?) 'target_port': value,
+        if (cdn case final value?) 'cdn': value.toJson(),
+        if (regionPriorities case final value?) 'region_priorities': value,
+        if (failoverThreshold case final value?) 'failover_threshold': value,
+      };
 }

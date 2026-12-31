@@ -34,9 +34,10 @@ Future<AllDomainRecordsResponse> domainsListRecords(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllDomainRecordsResponse>('GET',
+  return (await sdkRequest<AllDomainRecordsResponse>(
+          'GET',
           '/v2/domains/${SdkUtils.pathSegment('domain_name', domainName)}'
-'/records',
+              '/records',
           config: config,
           query: {
             'name': name,
@@ -45,18 +46,19 @@ Future<AllDomainRecordsResponse> domainsListRecords(ClientConfig config,
             'page': page
           },
           operationId: 'domainsListRecords',
-          fromJsonRaw: (value) => AllDomainRecordsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllDomainRecordsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a DNS record for the specified domain. Supply `type` and the attributes required for that record type, such
 /// as `name` and `data` where applicable. The response includes the created record with its generated `id`.
@@ -70,24 +72,25 @@ Future<CreatedDomainRecord> domainsCreateRecord(ClientConfig config,
     {required String domainName,
     DomainsCreateRecordBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<CreatedDomainRecord>('POST',
+  return (await sdkRequest<CreatedDomainRecord>(
+          'POST',
           '/v2/domains/${SdkUtils.pathSegment('domain_name', domainName)}'
-'/records',
+              '/records',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'domainsCreateRecord',
-          fromJsonRaw: (value) => CreatedDomainRecord.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreatedDomainRecord.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve a specific domain record, send a GET request to `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
 ///
@@ -97,23 +100,24 @@ Future<DomainRecordResponse> domainsGetRecord(ClientConfig config,
     {required String domainName,
     required int domainRecordId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DomainRecordResponse>('GET',
+  return (await sdkRequest<DomainRecordResponse>(
+          'GET',
           '/v2/domains/${SdkUtils.pathSegment('domain_name', domainName)}'
-'/records/${SdkUtils.pathSegment('domain_record_id', domainRecordId)}',
+              '/records/${SdkUtils.pathSegment('domain_record_id', domainRecordId)}',
           config: config,
           operationId: 'domainsGetRecord',
-          fromJsonRaw: (value) => DomainRecordResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DomainRecordResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update an existing record, send a PATCH request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
 /// attribute valid for the record type can be set to a new value for the record. See the attribute table for details
@@ -149,9 +153,10 @@ Future<DomainRecordResponse> domainsPatchRecord(ClientConfig config,
     int? flags,
     String? tag,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DomainRecordResponse>('PATCH',
+  return (await sdkRequest<DomainRecordResponse>(
+          'PATCH',
           '/v2/domains/${SdkUtils.pathSegment('domain_name', domainName)}'
-'/records/${SdkUtils.pathSegment('domain_record_id', domainRecordId)}',
+              '/records/${SdkUtils.pathSegment('domain_record_id', domainRecordId)}',
           config: config,
           body: {
             'type': type,
@@ -165,18 +170,19 @@ Future<DomainRecordResponse> domainsPatchRecord(ClientConfig config,
             'tag': SdkUtils.optional(tag)
           },
           operationId: 'domainsPatchRecord',
-          fromJsonRaw: (value) => DomainRecordResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DomainRecordResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To update an existing record, send a PUT request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
 /// attribute valid for the record type can be set to a new value for the record. See the attribute table for details
@@ -212,9 +218,10 @@ Future<DomainRecordResponse> domainsUpdateRecord(ClientConfig config,
     int? flags,
     String? tag,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DomainRecordResponse>('PUT',
+  return (await sdkRequest<DomainRecordResponse>(
+          'PUT',
           '/v2/domains/${SdkUtils.pathSegment('domain_name', domainName)}'
-'/records/${SdkUtils.pathSegment('domain_record_id', domainRecordId)}',
+              '/records/${SdkUtils.pathSegment('domain_record_id', domainRecordId)}',
           config: config,
           body: {
             'type': type,
@@ -228,18 +235,19 @@ Future<DomainRecordResponse> domainsUpdateRecord(ClientConfig config,
             'tag': SdkUtils.optional(tag)
           },
           operationId: 'domainsUpdateRecord',
-          fromJsonRaw: (value) => DomainRecordResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DomainRecordResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To delete a record for a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. The
 /// record will be deleted and the response status will be a 204. This indicates a successful request with no body
@@ -251,19 +259,20 @@ Future<void> domainsDeleteRecord(ClientConfig config,
     {required String domainName,
     required int domainRecordId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/domains/${SdkUtils.pathSegment('domain_name', domainName)}'
-'/records/${SdkUtils.pathSegment('domain_record_id', domainRecordId)}',
+              '/records/${SdkUtils.pathSegment('domain_record_id', domainRecordId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'domainsDeleteRecord',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

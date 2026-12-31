@@ -8,29 +8,37 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelRouterTaskDetails implements SdkJsonModel {
   /// Short task description
   final String? description;
+
   /// Task name
   final String? name;
 
   const ApiModelRouterTaskDetails({this.description, this.name});
 
-  ApiModelRouterTaskDetails Function({String? description, String? name}) get copyWith => _copyWith;
+  ApiModelRouterTaskDetails Function({String? description, String? name})
+      get copyWith => _copyWith;
 
   ApiModelRouterTaskDetails _copyWith({
     Object? description = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiModelRouterTaskDetails(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiModelRouterTaskDetails(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ApiModelRouterTaskDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelRouterTaskDetails(
-    description: json['description'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory ApiModelRouterTaskDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelRouterTaskDetails(
+            description: json['description'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (name case final value?) 'name': value,
-  };
+        if (description case final value?) 'description': value,
+        if (name case final value?) 'name': value,
+      };
 }

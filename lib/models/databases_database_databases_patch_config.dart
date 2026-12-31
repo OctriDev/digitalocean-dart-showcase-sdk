@@ -11,20 +11,28 @@ class DatabaseConfig implements SdkJsonModel {
 
   const DatabaseConfig({this.config});
 
-  DatabaseConfig Function({DatabaseConfigConfig? config}) get copyWith => _copyWith;
+  DatabaseConfig Function({DatabaseConfigConfig? config}) get copyWith =>
+      _copyWith;
 
-  DatabaseConfig _copyWith({Object? config = sdkOmittedValue}) => DatabaseConfig(
-    config: identical(config, sdkOmittedValue) ? this.config : config as DatabaseConfigConfig?,
-  );
+  DatabaseConfig _copyWith({Object? config = sdkOmittedValue}) =>
+      DatabaseConfig(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as DatabaseConfigConfig?,
+      );
 
-  factory DatabaseConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseConfig(
-    config: json['config'] != null ? DatabaseConfigConfig.fromJson(json['config']) : null,
-  ), json);
+  factory DatabaseConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DatabaseConfig(
+        config: json['config'] != null
+            ? DatabaseConfigConfig.fromJson(json['config'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (config case final value?) 'config': value.toJson(),
+      };
 }
 
 sealed class DatabaseConfigConfig extends SdkUnion {
@@ -33,53 +41,74 @@ sealed class DatabaseConfigConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = MysqlAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigConfigMysqlAdvanced(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DatabaseConfigConfigMysqlAdvanced(value);
+        }
       } catch (_) {}
       try {
         final value = PostgresAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigConfigPostgresAdvanced(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DatabaseConfigConfigPostgresAdvanced(value);
+        }
       } catch (_) {}
       try {
         final value = RedisAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigConfigRedisAdvanced(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DatabaseConfigConfigRedisAdvanced(value);
+        }
       } catch (_) {}
       try {
         final value = ValkeyAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigConfigValkeyAdvanced(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DatabaseConfigConfigValkeyAdvanced(value);
+        }
       } catch (_) {}
       try {
         final value = MongoAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigConfigMongoAdvanced(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DatabaseConfigConfigMongoAdvanced(value);
+        }
       } catch (_) {}
       try {
         final value = KafkaAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigConfigKafkaAdvanced(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DatabaseConfigConfigKafkaAdvanced(value);
+        }
       } catch (_) {}
       try {
         final value = OpensearchAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigConfigOpensearchAdvanced(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return DatabaseConfigConfigOpensearchAdvanced(value);
+        }
       } catch (_) {}
     }
     try {
-      return DatabaseConfigConfigMysqlAdvanced(MysqlAdvancedConfig.fromJson(json as Map<String, dynamic>));
+      return DatabaseConfigConfigMysqlAdvanced(
+          MysqlAdvancedConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DatabaseConfigConfigPostgresAdvanced(PostgresAdvancedConfig.fromJson(json as Map<String, dynamic>));
+      return DatabaseConfigConfigPostgresAdvanced(
+          PostgresAdvancedConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DatabaseConfigConfigRedisAdvanced(RedisAdvancedConfig.fromJson(json as Map<String, dynamic>));
+      return DatabaseConfigConfigRedisAdvanced(
+          RedisAdvancedConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DatabaseConfigConfigValkeyAdvanced(ValkeyAdvancedConfig.fromJson(json as Map<String, dynamic>));
+      return DatabaseConfigConfigValkeyAdvanced(
+          ValkeyAdvancedConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DatabaseConfigConfigMongoAdvanced(MongoAdvancedConfig.fromJson(json as Map<String, dynamic>));
+      return DatabaseConfigConfigMongoAdvanced(
+          MongoAdvancedConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DatabaseConfigConfigKafkaAdvanced(KafkaAdvancedConfig.fromJson(json as Map<String, dynamic>));
+      return DatabaseConfigConfigKafkaAdvanced(
+          KafkaAdvancedConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return DatabaseConfigConfigOpensearchAdvanced(OpensearchAdvancedConfig.fromJson(json as Map<String, dynamic>));
+      return DatabaseConfigConfigOpensearchAdvanced(
+          OpensearchAdvancedConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for DatabaseConfigConfig");
   }
@@ -88,41 +117,49 @@ sealed class DatabaseConfigConfig extends SdkUnion {
 final class DatabaseConfigConfigMysqlAdvanced extends DatabaseConfigConfig {
   final MysqlAdvancedConfig value;
   const DatabaseConfigConfigMysqlAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigPostgresAdvanced extends DatabaseConfigConfig {
   final PostgresAdvancedConfig value;
   const DatabaseConfigConfigPostgresAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigRedisAdvanced extends DatabaseConfigConfig {
   final RedisAdvancedConfig value;
   const DatabaseConfigConfigRedisAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigValkeyAdvanced extends DatabaseConfigConfig {
   final ValkeyAdvancedConfig value;
   const DatabaseConfigConfigValkeyAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigMongoAdvanced extends DatabaseConfigConfig {
   final MongoAdvancedConfig value;
   const DatabaseConfigConfigMongoAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigKafkaAdvanced extends DatabaseConfigConfig {
   final KafkaAdvancedConfig value;
   const DatabaseConfigConfigKafkaAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DatabaseConfigConfigOpensearchAdvanced extends DatabaseConfigConfig {
+final class DatabaseConfigConfigOpensearchAdvanced
+    extends DatabaseConfigConfig {
   final OpensearchAdvancedConfig value;
   const DatabaseConfigConfigOpensearchAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

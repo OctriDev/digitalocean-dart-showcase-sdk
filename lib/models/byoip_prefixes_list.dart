@@ -7,8 +7,10 @@ part of 'byoip_prefixes.dart';
 /// Typed representation of the `ByoipPrefixList` API schema.
 class ByoipPrefixList implements SdkJsonModel {
   final List<ByoipPrefix>? byoipPrefixes;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
@@ -24,27 +26,41 @@ class ByoipPrefixList implements SdkJsonModel {
     Object? byoipPrefixes = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ByoipPrefixList(
-    byoipPrefixes: identical(byoipPrefixes, sdkOmittedValue) ? this.byoipPrefixes : byoipPrefixes as List<ByoipPrefix>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      ByoipPrefixList(
+        byoipPrefixes: identical(byoipPrefixes, sdkOmittedValue)
+            ? this.byoipPrefixes
+            : byoipPrefixes as List<ByoipPrefix>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory ByoipPrefixList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ByoipPrefixList(
-    byoipPrefixes: (json['byoip_prefixes'] as List?)?.map(
-      (e) => ByoipPrefix.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory ByoipPrefixList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ByoipPrefixList(
+        byoipPrefixes: (json['byoip_prefixes'] as List?)
+            ?.map((e) => ByoipPrefix.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (byoipPrefixes case final value?) 'byoip_prefixes': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (byoipPrefixes case final value?)
+          'byoip_prefixes': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

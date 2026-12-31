@@ -11,18 +11,26 @@ class ApiDeleteScenarioSetOutput implements SdkJsonModel {
 
   const ApiDeleteScenarioSetOutput({this.scenarioSetUuid});
 
-  ApiDeleteScenarioSetOutput Function({String? scenarioSetUuid}) get copyWith => _copyWith;
+  ApiDeleteScenarioSetOutput Function({String? scenarioSetUuid}) get copyWith =>
+      _copyWith;
 
-  ApiDeleteScenarioSetOutput _copyWith({Object? scenarioSetUuid = sdkOmittedValue}) => ApiDeleteScenarioSetOutput(
-    scenarioSetUuid: identical(scenarioSetUuid, sdkOmittedValue) ? this.scenarioSetUuid : scenarioSetUuid as String?,
-  );
+  ApiDeleteScenarioSetOutput _copyWith(
+          {Object? scenarioSetUuid = sdkOmittedValue}) =>
+      ApiDeleteScenarioSetOutput(
+        scenarioSetUuid: identical(scenarioSetUuid, sdkOmittedValue)
+            ? this.scenarioSetUuid
+            : scenarioSetUuid as String?,
+      );
 
-  factory ApiDeleteScenarioSetOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiDeleteScenarioSetOutput(
-    scenarioSetUuid: json['scenario_set_uuid'] as String?,
-  ), json);
+  factory ApiDeleteScenarioSetOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDeleteScenarioSetOutput(
+            scenarioSetUuid: json['scenario_set_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioSetUuid case final value?) 'scenario_set_uuid': value,
-  };
+        if (scenarioSetUuid case final value?) 'scenario_set_uuid': value,
+      };
 }

@@ -8,26 +8,35 @@ part of 'micro_vms_public_preview.dart';
 class MicrovmError implements SdkJsonModel {
   /// A service-defined error code.
   final String code;
+
   /// A human-readable description of the error.
   final String message;
 
   const MicrovmError({required this.code, required this.message});
 
-  MicrovmError Function({String code, String message}) get copyWith => _copyWith;
+  MicrovmError Function({String code, String message}) get copyWith =>
+      _copyWith;
 
-  MicrovmError _copyWith({Object? code = sdkOmittedValue, Object? message = sdkOmittedValue}) => MicrovmError(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  MicrovmError _copyWith(
+          {Object? code = sdkOmittedValue,
+          Object? message = sdkOmittedValue}) =>
+      MicrovmError(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory MicrovmError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MicrovmError(
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory MicrovmError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MicrovmError(
+        code: sdkRequired<String>(json['code'] as String?, 'code'),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-    'message': message,
-  };
+        'code': code,
+        'message': message,
+      };
 }

@@ -6,16 +6,19 @@ part of '../digital_ocean.dart';
 class AddOnsNamespace {
   final ClientConfig _config;
   AddOnsNamespace(ClientConfig config) : _config = config;
+
   /// To fetch details of all available Add-On Applications, send a GET request to `/v2/add-ons/apps`.
   Future<AddonsGetApp> getApp({RequestOptions? requestOptions}) async {
-    return add_ons_methods.addonsGetApp(_config, requestOptions: requestOptions);
+    return add_ons_methods.addonsGetApp(_config,
+        requestOptions: requestOptions);
   }
 
   /// To find out what metadata is required for a specific add-on, send a GET request to
   /// `/v2/add-ons/apps/{app_slug}/metadata`. Metadata varies by application.
   Future<AddonsGetAppMetadata> getAppMetadata(
       {required String appSlug, RequestOptions? requestOptions}) async {
-    return add_ons_methods.addonsGetAppMetadata(_config, appSlug: appSlug, requestOptions: requestOptions);
+    return add_ons_methods.addonsGetAppMetadata(_config,
+        appSlug: appSlug, requestOptions: requestOptions);
   }
 
   /// To fetch all Add-On Resources under your team, send a GET request to `/v2/add-ons/saas`.
@@ -50,7 +53,8 @@ class AddOnsNamespace {
   /// `{resource_uuid}` with the UUID of the resource you want to retrieve.
   Future<AddonsGet> get(
       {required String resourceUuid, RequestOptions? requestOptions}) async {
-    return add_ons_methods.addonsGet(_config, resourceUuid: resourceUuid, requestOptions: requestOptions);
+    return add_ons_methods.addonsGet(_config,
+        resourceUuid: resourceUuid, requestOptions: requestOptions);
   }
 
   /// To delete an add-on resource, send a DELETE request to `/v2/add-ons/saas/{resource_uuid}` with the UUID of the
@@ -58,7 +62,8 @@ class AddOnsNamespace {
   /// was sent to the 3rd party add-on provider to delete the resource. You will no longer be billed for this resource.
   Future<void> delete(
       {required String resourceUuid, RequestOptions? requestOptions}) async {
-    return add_ons_methods.addonsDelete(_config, resourceUuid: resourceUuid, requestOptions: requestOptions);
+    return add_ons_methods.addonsDelete(_config,
+        resourceUuid: resourceUuid, requestOptions: requestOptions);
   }
 
   /// To change the name of an Add-On Resource, send a PATCH request to `/v2/add-ons/saas/{resource_uuid}`. Replace
@@ -67,7 +72,8 @@ class AddOnsNamespace {
       {required String resourceUuid,
       required String name,
       RequestOptions? requestOptions}) async {
-    return add_ons_methods.addonsPatch(_config, resourceUuid: resourceUuid, name: name, requestOptions: requestOptions);
+    return add_ons_methods.addonsPatch(_config,
+        resourceUuid: resourceUuid, name: name, requestOptions: requestOptions);
   }
 
   /// To change the plan associated with an Add-On Resource, send a PATCH request to
@@ -84,5 +90,4 @@ class AddOnsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -11,23 +11,29 @@ class ApiDuplicateScenarioSetInputPublic implements SdkJsonModel {
 
   const ApiDuplicateScenarioSetInputPublic({this.scenarioSetUuid});
 
-  ApiDuplicateScenarioSetInputPublic Function({String? scenarioSetUuid}) get copyWith => _copyWith;
+  ApiDuplicateScenarioSetInputPublic Function({String? scenarioSetUuid})
+      get copyWith => _copyWith;
 
-  ApiDuplicateScenarioSetInputPublic _copyWith({
-    Object? scenarioSetUuid = sdkOmittedValue
-  }) => ApiDuplicateScenarioSetInputPublic(
-    scenarioSetUuid: identical(scenarioSetUuid, sdkOmittedValue) ? this.scenarioSetUuid : scenarioSetUuid as String?,
-  );
+  ApiDuplicateScenarioSetInputPublic _copyWith(
+          {Object? scenarioSetUuid = sdkOmittedValue}) =>
+      ApiDuplicateScenarioSetInputPublic(
+        scenarioSetUuid: identical(scenarioSetUuid, sdkOmittedValue)
+            ? this.scenarioSetUuid
+            : scenarioSetUuid as String?,
+      );
 
-  factory ApiDuplicateScenarioSetInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiDuplicateScenarioSetInputPublic(
-    scenarioSetUuid: json['scenario_set_uuid'] as String?,
-  ), json);
+  factory ApiDuplicateScenarioSetInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDuplicateScenarioSetInputPublic(
+            scenarioSetUuid: json['scenario_set_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioSetUuid case final value?) 'scenario_set_uuid': value,
-  };
+        if (scenarioSetUuid case final value?) 'scenario_set_uuid': value,
+      };
 }
 
 /// Output for duplicating a scenario set.
@@ -37,21 +43,29 @@ class ApiDuplicateScenarioSetOutput implements SdkJsonModel {
 
   const ApiDuplicateScenarioSetOutput({this.scenarioSet});
 
-  ApiDuplicateScenarioSetOutput Function({ApiScenarioSet? scenarioSet}) get copyWith => _copyWith;
+  ApiDuplicateScenarioSetOutput Function({ApiScenarioSet? scenarioSet})
+      get copyWith => _copyWith;
 
-  ApiDuplicateScenarioSetOutput _copyWith({Object? scenarioSet = sdkOmittedValue}) => ApiDuplicateScenarioSetOutput(
-    scenarioSet: identical(scenarioSet, sdkOmittedValue) ? this.scenarioSet : scenarioSet as ApiScenarioSet?,
-  );
+  ApiDuplicateScenarioSetOutput _copyWith(
+          {Object? scenarioSet = sdkOmittedValue}) =>
+      ApiDuplicateScenarioSetOutput(
+        scenarioSet: identical(scenarioSet, sdkOmittedValue)
+            ? this.scenarioSet
+            : scenarioSet as ApiScenarioSet?,
+      );
 
   factory ApiDuplicateScenarioSetOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiDuplicateScenarioSetOutput(
-    scenarioSet: json['scenario_set'] != null ? ApiScenarioSet.fromJson(
-      json['scenario_set'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiDuplicateScenarioSetOutput(
+            scenarioSet: json['scenario_set'] != null
+                ? ApiScenarioSet.fromJson(
+                    json['scenario_set'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioSet case final value?) 'scenario_set': value.toJson(),
-  };
+        if (scenarioSet case final value?) 'scenario_set': value.toJson(),
+      };
 }

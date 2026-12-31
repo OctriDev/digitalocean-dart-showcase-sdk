@@ -13,16 +13,24 @@ class AlertPolicyResponse implements SdkJsonModel {
 
   AlertPolicyResponse Function({AlertPolicy? policy}) get copyWith => _copyWith;
 
-  AlertPolicyResponse _copyWith({Object? policy = sdkOmittedValue}) => AlertPolicyResponse(
-    policy: identical(policy, sdkOmittedValue) ? this.policy : policy as AlertPolicy?,
-  );
+  AlertPolicyResponse _copyWith({Object? policy = sdkOmittedValue}) =>
+      AlertPolicyResponse(
+        policy: identical(policy, sdkOmittedValue)
+            ? this.policy
+            : policy as AlertPolicy?,
+      );
 
-  factory AlertPolicyResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AlertPolicyResponse(
-    policy: json['policy'] != null ? AlertPolicy.fromJson(json['policy'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AlertPolicyResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AlertPolicyResponse(
+            policy: json['policy'] != null
+                ? AlertPolicy.fromJson(json['policy'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (policy case final value?) 'policy': value.toJson(),
-  };
+        if (policy case final value?) 'policy': value.toJson(),
+      };
 }

@@ -8,37 +8,52 @@ part of 'harness_runtime_agent.dart';
 class AgentManifestSpecModel implements SdkJsonModel {
   /// Optional `string` value serialized in the `default` wire field.
   final String? default_;
+
   /// Optional `string` value serialized in the `routing` wire field.
   final String? routing;
+
   /// Optional `string` value serialized in the `profile` wire field.
   final String? profile;
 
   const AgentManifestSpecModel({this.default_, this.routing, this.profile});
 
-  AgentManifestSpecModel Function({String? default_, String? routing, String? profile}) get copyWith => _copyWith;
+  AgentManifestSpecModel Function(
+      {String? default_,
+      String? routing,
+      String? profile}) get copyWith => _copyWith;
 
   AgentManifestSpecModel _copyWith({
     Object? default_ = sdkOmittedValue,
     Object? routing = sdkOmittedValue,
     Object? profile = sdkOmittedValue,
-  }) => AgentManifestSpecModel(
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as String?,
-    routing: identical(routing, sdkOmittedValue) ? this.routing : routing as String?,
-    profile: identical(profile, sdkOmittedValue) ? this.profile : profile as String?,
-  );
+  }) =>
+      AgentManifestSpecModel(
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as String?,
+        routing: identical(routing, sdkOmittedValue)
+            ? this.routing
+            : routing as String?,
+        profile: identical(profile, sdkOmittedValue)
+            ? this.profile
+            : profile as String?,
+      );
 
-  factory AgentManifestSpecModel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecModel(
-    default_: json['default'] as String?,
-    routing: json['routing'] as String?,
-    profile: json['profile'] as String?,
-  ), json);
+  factory AgentManifestSpecModel.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecModel(
+            default_: json['default'] as String?,
+            routing: json['routing'] as String?,
+            profile: json['profile'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (default_ case final value?) 'default': value,
-    if (routing case final value?) 'routing': value,
-    if (profile case final value?) 'profile': value,
-  };
+        if (default_ case final value?) 'default': value,
+        if (routing case final value?) 'routing': value,
+        if (profile case final value?) 'profile': value,
+      };
 }
 
 /// Brokered credential for an INLINE server (invalid on the catalog form). secretRef names a declared tenantSecret slot
@@ -47,32 +62,44 @@ class AgentManifestSpecModel implements SdkJsonModel {
 class AgentManifestSpecToolsMcpServersItemAuth implements SdkJsonModel {
   /// HTTP header the credential is sent in. Defaults to Authorization.
   final String? header;
+
   /// Tenant-vault secret name.
   final String secretRef;
 
-  const AgentManifestSpecToolsMcpServersItemAuth({this.header, required this.secretRef});
+  const AgentManifestSpecToolsMcpServersItemAuth(
+      {this.header, required this.secretRef});
 
-  AgentManifestSpecToolsMcpServersItemAuth Function({String? header, String secretRef}) get copyWith => _copyWith;
+  AgentManifestSpecToolsMcpServersItemAuth Function(
+      {String? header, String secretRef}) get copyWith => _copyWith;
 
   AgentManifestSpecToolsMcpServersItemAuth _copyWith({
     Object? header = sdkOmittedValue,
     Object? secretRef = sdkOmittedValue,
-  }) => AgentManifestSpecToolsMcpServersItemAuth(
-    header: identical(header, sdkOmittedValue) ? this.header : header as String?,
-    secretRef: identical(secretRef, sdkOmittedValue) ? this.secretRef : secretRef as String,
-  );
+  }) =>
+      AgentManifestSpecToolsMcpServersItemAuth(
+        header: identical(header, sdkOmittedValue)
+            ? this.header
+            : header as String?,
+        secretRef: identical(secretRef, sdkOmittedValue)
+            ? this.secretRef
+            : secretRef as String,
+      );
 
-  factory AgentManifestSpecToolsMcpServersItemAuth.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecToolsMcpServersItemAuth(
-    header: json['header'] as String?,
-    secretRef: sdkRequired<String>(json['secretRef'] as String?, 'secretRef'),
-  ), json);
+  factory AgentManifestSpecToolsMcpServersItemAuth.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecToolsMcpServersItemAuth(
+            header: json['header'] as String?,
+            secretRef:
+                sdkRequired<String>(json['secretRef'] as String?, 'secretRef'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (header case final value?) 'header': value,
-    'secretRef': secretRef,
-  };
+        if (header case final value?) 'header': value,
+        'secretRef': secretRef,
+      };
 }
 
 /// Exactly one form per entry: CATALOG (ref - do.* only, the reserved DO-owned namespace, e.g. do.actions; there is no
@@ -83,11 +110,14 @@ class AgentManifestSpecToolsMcpServersItemAuth implements SdkJsonModel {
 class AgentManifestSpecToolsMcpServersItem implements SdkJsonModel {
   /// DO-owned catalog reference (catalog form); do.* only, e.g. do.actions. Mutually exclusive with name/url/auth.
   final String? ref;
+
   /// Inline server name (required with url): 1-64 chars of lowercase letters, digits, '-', '.', '_', starting/ending
   /// alphanumeric. Unique across the list. Must not start with do. (reserved for catalog refs).
   final String? name;
+
   /// Inline server endpoint; https:// only.
   final String? url;
+
   /// Optional selection allowlist; omitted means all tools the server advertises. Each entry is an individual tool name
   /// with an optional integer version pin (e.g. web_search, execute_code@3) or a toolbelt reference - a server-defined
   /// named tool group written toolbelt:&lt;name&gt;[@&lt;int&gt;] (e.g. toolbelt:read-only@1; catalog refs only).
@@ -96,17 +126,25 @@ class AgentManifestSpecToolsMcpServersItem implements SdkJsonModel {
   /// non-empty, unique per server. The selection bounds the session and is never preloaded into the session MCP
   /// tools/list; see preloadTools.
   final List<String>? tools;
+
   /// Catalog form only. Individual tools (optional integer pin) advertised directly in the session MCP tools/list next
   /// to the action_search/action_invoke/action_code meta tools. Each entry must appear in tools when tools is set;
   /// toolbelt references are rejected. Every preloaded schema is in the model's context on every turn, so keep this to
   /// a handful of tools. Omitted means nothing is preloaded.
   final List<String>? preloadTools;
+
   /// Brokered credential for an INLINE server (invalid on the catalog form). secretRef names a declared tenantSecret
   /// slot in spec.secrets, validated at create; the slot is resolved server-side and sent as an HTTP header. Plaintext
   /// credentials are never accepted.
   final AgentManifestSpecToolsMcpServersItemAuth? auth;
 
-  const AgentManifestSpecToolsMcpServersItem({this.ref, this.name, this.url, this.tools, this.preloadTools, this.auth});
+  const AgentManifestSpecToolsMcpServersItem(
+      {this.ref,
+      this.name,
+      this.url,
+      this.tools,
+      this.preloadTools,
+      this.auth});
 
   AgentManifestSpecToolsMcpServersItem Function({
     String? ref,
@@ -124,42 +162,56 @@ class AgentManifestSpecToolsMcpServersItem implements SdkJsonModel {
     Object? tools = sdkOmittedValue,
     Object? preloadTools = sdkOmittedValue,
     Object? auth = sdkOmittedValue,
-  }) => AgentManifestSpecToolsMcpServersItem(
-    ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<String>?,
-    preloadTools: identical(preloadTools, sdkOmittedValue) ? this.preloadTools : preloadTools as List<String>?,
-    auth: identical(auth, sdkOmittedValue) ? this.auth : auth as AgentManifestSpecToolsMcpServersItemAuth?,
-  );
+  }) =>
+      AgentManifestSpecToolsMcpServersItem(
+        ref: identical(ref, sdkOmittedValue) ? this.ref : ref as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<String>?,
+        preloadTools: identical(preloadTools, sdkOmittedValue)
+            ? this.preloadTools
+            : preloadTools as List<String>?,
+        auth: identical(auth, sdkOmittedValue)
+            ? this.auth
+            : auth as AgentManifestSpecToolsMcpServersItemAuth?,
+      );
 
-  factory AgentManifestSpecToolsMcpServersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecToolsMcpServersItem(
-    ref: json['ref'] as String?,
-    name: json['name'] as String?,
-    url: json['url'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
-    preloadTools: (json['preloadTools'] as List?)?.map((e) => e as String).toList(),
-    auth: json['auth'] != null
-      ? AgentManifestSpecToolsMcpServersItemAuth.fromJson(json['auth'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AgentManifestSpecToolsMcpServersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecToolsMcpServersItem(
+            ref: json['ref'] as String?,
+            name: json['name'] as String?,
+            url: json['url'] as String?,
+            tools: (json['tools'] as List?)?.map((e) => e as String).toList(),
+            preloadTools: (json['preloadTools'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            auth: json['auth'] != null
+                ? AgentManifestSpecToolsMcpServersItemAuth.fromJson(
+                    json['auth'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ref case final value?) 'ref': value,
-    if (name case final value?) 'name': value,
-    if (url case final value?) 'url': value,
-    if (tools case final value?) 'tools': value,
-    if (preloadTools case final value?) 'preloadTools': value,
-    if (auth case final value?) 'auth': value.toJson(),
-  };
+        if (ref case final value?) 'ref': value,
+        if (name case final value?) 'name': value,
+        if (url case final value?) 'url': value,
+        if (tools case final value?) 'tools': value,
+        if (preloadTools case final value?) 'preloadTools': value,
+        if (auth case final value?) 'auth': value.toJson(),
+      };
 }
 
 /// Accepted, not yet enforced (returns a warning). Exactly one of mcpServers or bundle.
 class AgentManifestSpecTools implements SdkJsonModel {
   /// Optional array value serialized in the `mcpServers` wire field.
   final List<AgentManifestSpecToolsMcpServersItem>? mcpServers;
+
   /// Optional `string` value serialized in the `bundle` wire field.
   final String? bundle;
 
@@ -173,71 +225,101 @@ class AgentManifestSpecTools implements SdkJsonModel {
   AgentManifestSpecTools _copyWith({
     Object? mcpServers = sdkOmittedValue,
     Object? bundle = sdkOmittedValue,
-  }) => AgentManifestSpecTools(
-    mcpServers: identical(
-      mcpServers,
-      sdkOmittedValue,
-    ) ? this.mcpServers : mcpServers as List<AgentManifestSpecToolsMcpServersItem>?,
-    bundle: identical(bundle, sdkOmittedValue) ? this.bundle : bundle as String?,
-  );
+  }) =>
+      AgentManifestSpecTools(
+        mcpServers: identical(
+          mcpServers,
+          sdkOmittedValue,
+        )
+            ? this.mcpServers
+            : mcpServers as List<AgentManifestSpecToolsMcpServersItem>?,
+        bundle: identical(bundle, sdkOmittedValue)
+            ? this.bundle
+            : bundle as String?,
+      );
 
-  factory AgentManifestSpecTools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecTools(
-    mcpServers: (json['mcpServers'] as List?)?.map(
-      (e) => AgentManifestSpecToolsMcpServersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    bundle: json['bundle'] as String?,
-  ), json);
+  factory AgentManifestSpecTools.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecTools(
+            mcpServers: (json['mcpServers'] as List?)
+                ?.map((e) => AgentManifestSpecToolsMcpServersItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            bundle: json['bundle'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mcpServers case final value?) 'mcpServers': value.map((item) => item.toJson()).toList(),
-    if (bundle case final value?) 'bundle': value,
-  };
+        if (mcpServers case final value?)
+          'mcpServers': value.map((item) => item.toJson()).toList(),
+        if (bundle case final value?) 'bundle': value,
+      };
 }
 
 /// Accepted, not yet enforced (returns a warning).
 class AgentManifestSpecMemory implements SdkJsonModel {
   /// Required `string` value serialized in the `backend` wire field.
   final String backend;
+
   /// Optional enumerated value serialized in the `scope` wire field.
   final AgentManifestSpecMemoryScope? scope;
 
   const AgentManifestSpecMemory({required this.backend, this.scope});
 
-  AgentManifestSpecMemory Function({String backend, AgentManifestSpecMemoryScope? scope}) get copyWith => _copyWith;
+  AgentManifestSpecMemory Function(
+      {String backend,
+      AgentManifestSpecMemoryScope? scope}) get copyWith => _copyWith;
 
   AgentManifestSpecMemory _copyWith({
     Object? backend = sdkOmittedValue,
     Object? scope = sdkOmittedValue,
-  }) => AgentManifestSpecMemory(
-    backend: identical(backend, sdkOmittedValue) ? this.backend : backend as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as AgentManifestSpecMemoryScope?,
-  );
+  }) =>
+      AgentManifestSpecMemory(
+        backend: identical(backend, sdkOmittedValue)
+            ? this.backend
+            : backend as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as AgentManifestSpecMemoryScope?,
+      );
 
-  factory AgentManifestSpecMemory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecMemory(
-    backend: sdkRequired<String>(json['backend'] as String?, 'backend'),
-    scope: json['scope'] != null ? AgentManifestSpecMemoryScope.fromJson(json['scope'] as String) : null,
-  ), json);
+  factory AgentManifestSpecMemory.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecMemory(
+            backend: sdkRequired<String>(json['backend'] as String?, 'backend'),
+            scope: json['scope'] != null
+                ? AgentManifestSpecMemoryScope.fromJson(json['scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'backend': backend,
-    if (scope case final value?) 'scope': value.toJson(),
-  };
+        'backend': backend,
+        if (scope case final value?) 'scope': value.toJson(),
+      };
 }
 
 /// Accepted, not yet enforced (returns a warning). Advisory per-run ceilings, clamped server-side to tenant policy.
 class AgentManifestSpecDefaultsBudget implements SdkJsonModel {
   /// Optional `number` value serialized in the `maxCostUSD` wire field.
   final double? maxCostUsd;
+
   /// Optional `integer` value serialized in the `maxSteps` wire field.
   final int? maxSteps;
+
   /// Optional `int64`-formatted value serialized in the `maxWallClockSeconds` wire field.
   final int? maxWallClockSeconds;
+
   /// Optional enumerated value serialized in the `onBreach` wire field.
   final AgentManifestSpecDefaultsBudgetOnBreach? onBreach;
 
-  const AgentManifestSpecDefaultsBudget({this.maxCostUsd, this.maxSteps, this.maxWallClockSeconds, this.onBreach});
+  const AgentManifestSpecDefaultsBudget(
+      {this.maxCostUsd,
+      this.maxSteps,
+      this.maxWallClockSeconds,
+      this.onBreach});
 
   AgentManifestSpecDefaultsBudget Function({
     double? maxCostUsd,
@@ -251,36 +333,48 @@ class AgentManifestSpecDefaultsBudget implements SdkJsonModel {
     Object? maxSteps = sdkOmittedValue,
     Object? maxWallClockSeconds = sdkOmittedValue,
     Object? onBreach = sdkOmittedValue,
-  }) => AgentManifestSpecDefaultsBudget(
-    maxCostUsd: identical(maxCostUsd, sdkOmittedValue) ? this.maxCostUsd : maxCostUsd as double?,
-    maxSteps: identical(maxSteps, sdkOmittedValue) ? this.maxSteps : maxSteps as int?,
-    maxWallClockSeconds: identical(
-      maxWallClockSeconds,
-      sdkOmittedValue,
-    ) ? this.maxWallClockSeconds : maxWallClockSeconds as int?,
-    onBreach: identical(
-      onBreach,
-      sdkOmittedValue,
-    ) ? this.onBreach : onBreach as AgentManifestSpecDefaultsBudgetOnBreach?,
-  );
+  }) =>
+      AgentManifestSpecDefaultsBudget(
+        maxCostUsd: identical(maxCostUsd, sdkOmittedValue)
+            ? this.maxCostUsd
+            : maxCostUsd as double?,
+        maxSteps: identical(maxSteps, sdkOmittedValue)
+            ? this.maxSteps
+            : maxSteps as int?,
+        maxWallClockSeconds: identical(
+          maxWallClockSeconds,
+          sdkOmittedValue,
+        )
+            ? this.maxWallClockSeconds
+            : maxWallClockSeconds as int?,
+        onBreach: identical(
+          onBreach,
+          sdkOmittedValue,
+        )
+            ? this.onBreach
+            : onBreach as AgentManifestSpecDefaultsBudgetOnBreach?,
+      );
 
   factory AgentManifestSpecDefaultsBudget.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecDefaultsBudget(
-    maxCostUsd: (json['maxCostUSD'] as num?)?.toDouble(),
-    maxSteps: (json['maxSteps'] as num?)?.toInt(),
-    maxWallClockSeconds: (json['maxWallClockSeconds'] as num?)?.toInt(),
-    onBreach: json['onBreach'] != null
-      ? AgentManifestSpecDefaultsBudgetOnBreach.fromJson(json['onBreach'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          AgentManifestSpecDefaultsBudget(
+            maxCostUsd: (json['maxCostUSD'] as num?)?.toDouble(),
+            maxSteps: (json['maxSteps'] as num?)?.toInt(),
+            maxWallClockSeconds: (json['maxWallClockSeconds'] as num?)?.toInt(),
+            onBreach: json['onBreach'] != null
+                ? AgentManifestSpecDefaultsBudgetOnBreach.fromJson(
+                    json['onBreach'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxCostUsd case final value?) 'maxCostUSD': value,
-    if (maxSteps case final value?) 'maxSteps': value,
-    if (maxWallClockSeconds case final value?) 'maxWallClockSeconds': value,
-    if (onBreach case final value?) 'onBreach': value.toJson(),
-  };
+        if (maxCostUsd case final value?) 'maxCostUSD': value,
+        if (maxSteps case final value?) 'maxSteps': value,
+        if (maxWallClockSeconds case final value?) 'maxWallClockSeconds': value,
+        if (onBreach case final value?) 'onBreach': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `defaults` wire field.
@@ -290,22 +384,30 @@ class AgentManifestSpecDefaults implements SdkJsonModel {
 
   const AgentManifestSpecDefaults({this.budget});
 
-  AgentManifestSpecDefaults Function({AgentManifestSpecDefaultsBudget? budget}) get copyWith => _copyWith;
+  AgentManifestSpecDefaults Function({AgentManifestSpecDefaultsBudget? budget})
+      get copyWith => _copyWith;
 
-  AgentManifestSpecDefaults _copyWith({Object? budget = sdkOmittedValue}) => AgentManifestSpecDefaults(
-    budget: identical(budget, sdkOmittedValue) ? this.budget : budget as AgentManifestSpecDefaultsBudget?,
-  );
+  AgentManifestSpecDefaults _copyWith({Object? budget = sdkOmittedValue}) =>
+      AgentManifestSpecDefaults(
+        budget: identical(budget, sdkOmittedValue)
+            ? this.budget
+            : budget as AgentManifestSpecDefaultsBudget?,
+      );
 
-  factory AgentManifestSpecDefaults.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecDefaults(
-    budget: json['budget'] != null
-      ? AgentManifestSpecDefaultsBudget.fromJson(json['budget'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AgentManifestSpecDefaults.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecDefaults(
+            budget: json['budget'] != null
+                ? AgentManifestSpecDefaultsBudget.fromJson(
+                    json['budget'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (budget case final value?) 'budget': value.toJson(),
-  };
+        if (budget case final value?) 'budget': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `scaleToZero` wire field.
@@ -315,37 +417,50 @@ class AgentManifestSpecServingScaleToZero implements SdkJsonModel {
 
   const AgentManifestSpecServingScaleToZero({this.idleSeconds});
 
-  AgentManifestSpecServingScaleToZero Function({int? idleSeconds}) get copyWith => _copyWith;
+  AgentManifestSpecServingScaleToZero Function({int? idleSeconds})
+      get copyWith => _copyWith;
 
   AgentManifestSpecServingScaleToZero _copyWith(
-    {Object? idleSeconds = sdkOmittedValue}
-  ) => AgentManifestSpecServingScaleToZero(
-    idleSeconds: identical(idleSeconds, sdkOmittedValue) ? this.idleSeconds : idleSeconds as int?,
-  );
+          {Object? idleSeconds = sdkOmittedValue}) =>
+      AgentManifestSpecServingScaleToZero(
+        idleSeconds: identical(idleSeconds, sdkOmittedValue)
+            ? this.idleSeconds
+            : idleSeconds as int?,
+      );
 
-  factory AgentManifestSpecServingScaleToZero.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AgentManifestSpecServingScaleToZero(
-    idleSeconds: (json['idleSeconds'] as num?)?.toInt(),
-  ), json);
+  factory AgentManifestSpecServingScaleToZero.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecServingScaleToZero(
+            idleSeconds: (json['idleSeconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (idleSeconds case final value?) 'idleSeconds': value,
-  };
+        if (idleSeconds case final value?) 'idleSeconds': value,
+      };
 }
 
 /// Present only when spec.mode is "served" (autoscaled fleet).
 class AgentManifestSpecServing implements SdkJsonModel {
   /// Optional `integer` value serialized in the `minReplicas` wire field.
   final int? minReplicas;
+
   /// Optional `integer` value serialized in the `maxReplicas` wire field.
   final int? maxReplicas;
+
   /// Optional `integer` value serialized in the `targetConcurrency` wire field.
   final int? targetConcurrency;
+
   /// Optional object value serialized in the `scaleToZero` wire field.
   final AgentManifestSpecServingScaleToZero? scaleToZero;
 
-  const AgentManifestSpecServing({this.minReplicas, this.maxReplicas, this.targetConcurrency, this.scaleToZero});
+  const AgentManifestSpecServing(
+      {this.minReplicas,
+      this.maxReplicas,
+      this.targetConcurrency,
+      this.scaleToZero});
 
   AgentManifestSpecServing Function({
     int? minReplicas,
@@ -359,33 +474,46 @@ class AgentManifestSpecServing implements SdkJsonModel {
     Object? maxReplicas = sdkOmittedValue,
     Object? targetConcurrency = sdkOmittedValue,
     Object? scaleToZero = sdkOmittedValue,
-  }) => AgentManifestSpecServing(
-    minReplicas: identical(minReplicas, sdkOmittedValue) ? this.minReplicas : minReplicas as int?,
-    maxReplicas: identical(maxReplicas, sdkOmittedValue) ? this.maxReplicas : maxReplicas as int?,
-    targetConcurrency: identical(
-      targetConcurrency,
-      sdkOmittedValue,
-    ) ? this.targetConcurrency : targetConcurrency as int?,
-    scaleToZero: identical(
-      scaleToZero,
-      sdkOmittedValue,
-    ) ? this.scaleToZero : scaleToZero as AgentManifestSpecServingScaleToZero?,
-  );
+  }) =>
+      AgentManifestSpecServing(
+        minReplicas: identical(minReplicas, sdkOmittedValue)
+            ? this.minReplicas
+            : minReplicas as int?,
+        maxReplicas: identical(maxReplicas, sdkOmittedValue)
+            ? this.maxReplicas
+            : maxReplicas as int?,
+        targetConcurrency: identical(
+          targetConcurrency,
+          sdkOmittedValue,
+        )
+            ? this.targetConcurrency
+            : targetConcurrency as int?,
+        scaleToZero: identical(
+          scaleToZero,
+          sdkOmittedValue,
+        )
+            ? this.scaleToZero
+            : scaleToZero as AgentManifestSpecServingScaleToZero?,
+      );
 
-  factory AgentManifestSpecServing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentManifestSpecServing(
-    minReplicas: (json['minReplicas'] as num?)?.toInt(),
-    maxReplicas: (json['maxReplicas'] as num?)?.toInt(),
-    targetConcurrency: (json['targetConcurrency'] as num?)?.toInt(),
-    scaleToZero: json['scaleToZero'] != null ? AgentManifestSpecServingScaleToZero.fromJson(
-      json['scaleToZero'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AgentManifestSpecServing.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentManifestSpecServing(
+            minReplicas: (json['minReplicas'] as num?)?.toInt(),
+            maxReplicas: (json['maxReplicas'] as num?)?.toInt(),
+            targetConcurrency: (json['targetConcurrency'] as num?)?.toInt(),
+            scaleToZero: json['scaleToZero'] != null
+                ? AgentManifestSpecServingScaleToZero.fromJson(
+                    json['scaleToZero'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (minReplicas case final value?) 'minReplicas': value,
-    if (maxReplicas case final value?) 'maxReplicas': value,
-    if (targetConcurrency case final value?) 'targetConcurrency': value,
-    if (scaleToZero case final value?) 'scaleToZero': value.toJson(),
-  };
+        if (minReplicas case final value?) 'minReplicas': value,
+        if (maxReplicas case final value?) 'maxReplicas': value,
+        if (targetConcurrency case final value?) 'targetConcurrency': value,
+        if (scaleToZero case final value?) 'scaleToZero': value.toJson(),
+      };
 }

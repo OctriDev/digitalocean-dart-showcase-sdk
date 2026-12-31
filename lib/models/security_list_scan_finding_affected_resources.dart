@@ -8,37 +8,44 @@ part of 'security.dart';
 class AffectedResource implements SdkJsonModel {
   /// The URN for the affected resource.
   final String? urn;
+
   /// The name of the affected resource.
   final String? name;
+
   /// The type of the affected resource.
   final String? type;
 
   const AffectedResource({this.urn, this.name, this.type});
 
-  AffectedResource Function({String? urn, String? name, String? type}) get copyWith => _copyWith;
+  AffectedResource Function({String? urn, String? name, String? type})
+      get copyWith => _copyWith;
 
   AffectedResource _copyWith({
     Object? urn = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => AffectedResource(
-    urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-  );
+  }) =>
+      AffectedResource(
+        urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+      );
 
-  factory AffectedResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AffectedResource(
-    urn: json['urn'] as String?,
-    name: json['name'] as String?,
-    type: json['type'] as String?,
-  ), json);
+  factory AffectedResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AffectedResource(
+            urn: json['urn'] as String?,
+            name: json['name'] as String?,
+            type: json['type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (urn case final value?) 'urn': value,
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value,
-  };
+        if (urn case final value?) 'urn': value,
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value,
+      };
 }
 
 /// Typed representation of the `AffectedResources` API schema.
@@ -48,23 +55,32 @@ class AffectedResources implements SdkJsonModel {
 
   const AffectedResources({this.affectedResources});
 
-  AffectedResources Function({List<AffectedResource>? affectedResources}) get copyWith => _copyWith;
+  AffectedResources Function({List<AffectedResource>? affectedResources})
+      get copyWith => _copyWith;
 
-  AffectedResources _copyWith({Object? affectedResources = sdkOmittedValue}) => AffectedResources(
-    affectedResources: identical(
-      affectedResources,
-      sdkOmittedValue,
-    ) ? this.affectedResources : affectedResources as List<AffectedResource>?,
-  );
+  AffectedResources _copyWith({Object? affectedResources = sdkOmittedValue}) =>
+      AffectedResources(
+        affectedResources: identical(
+          affectedResources,
+          sdkOmittedValue,
+        )
+            ? this.affectedResources
+            : affectedResources as List<AffectedResource>?,
+      );
 
-  factory AffectedResources.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AffectedResources(
-    affectedResources: (json['affected_resources'] as List?)?.map(
-      (e) => AffectedResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AffectedResources.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AffectedResources(
+            affectedResources: (json['affected_resources'] as List?)
+                ?.map(
+                    (e) => AffectedResource.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (affectedResources case final value?) 'affected_resources': value.map((item) => item.toJson()).toList(),
-  };
+        if (affectedResources case final value?)
+          'affected_resources': value.map((item) => item.toJson()).toList(),
+      };
 }

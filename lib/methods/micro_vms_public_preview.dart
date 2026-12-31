@@ -40,17 +40,18 @@ Future<AllMicrovms> microvmsList(ClientConfig config,
             'tag_name': tagName
           },
           operationId: 'microvmsList',
-          fromJsonRaw: (value) => AllMicrovms.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllMicrovms.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a MicroVM, send a POST request to `/v2/microvms`. `name` and `source` are required. Set `source.oci_ref`
 /// to create the MicroVM from a `linux/amd64` container image, or `source.checkpoint_id` to create it from a
@@ -126,19 +127,22 @@ Future<MicrovmCreated> microvmsCreate(ClientConfig config,
             'tags': SdkUtils.optional(tags)
           },
           operationId: 'microvmsCreate',
-          fromJsonRaw: (value) => MicrovmCreated.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MicrovmCreated.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list the default region, sizes, prices, account limits, and features available to your team, send a GET request
 /// to `/v2/microvms/options`.
@@ -147,17 +151,17 @@ Future<MicrovmOptions> microvmsGetOptions(ClientConfig config,
   return (await sdkRequest<MicrovmOptions>('GET', '/v2/microvms/options',
           config: config,
           operationId: 'microvmsGetOptions',
-          fromJsonRaw: (value) => MicrovmOptions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MicrovmOptions.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To list your team's checkpoints, newest first, send a GET request to `/v2/microvms/checkpoints`. To list one
 /// MicroVM's checkpoints, add the `microvm_id` query parameter.
@@ -184,17 +188,18 @@ Future<AllCheckpoints> microvmCheckpointsList(ClientConfig config,
           config: config,
           query: {'page': page, 'per_page': perPage, 'microvm_id': microvmId},
           operationId: 'microvmCheckpointsList',
-          fromJsonRaw: (value) => AllCheckpoints.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllCheckpoints.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To show information about a checkpoint, send a GET request to `/v2/microvms/checkpoints/{checkpoint_id}`.
 ///
@@ -203,23 +208,24 @@ Future<CheckpointResponse> microvmCheckpointsGet(ClientConfig config,
     {required String checkpointId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('checkpoint_id', checkpointId);
 
-  return (await sdkRequest<CheckpointResponse>('GET',
+  return (await sdkRequest<CheckpointResponse>(
+          'GET',
           '/v2/microvms/checkpoints'
-'/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
+              '/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
           config: config,
           operationId: 'microvmCheckpointsGet',
-          fromJsonRaw: (value) => CheckpointResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckpointResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a checkpoint, send a DELETE request to `/v2/microvms/checkpoints/{checkpoint_id}`. You can no longer
 /// create MicroVMs from a deleted checkpoint. The request returns HTTP 400 while the checkpoint is still being
@@ -230,24 +236,24 @@ Future<void> microvmCheckpointsDelete(ClientConfig config,
     {required String checkpointId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('checkpoint_id', checkpointId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/microvms/checkpoints'
-'/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
+              '/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'microvmCheckpointsDelete',
           options: requestOptions,
           errors: {
-            '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To show information about a MicroVM, send a GET request to `/v2/microvms/{microvm_id}`. The endpoint is in the
 /// `urls` entry with `default` set to `true`. Its `hostname` is empty and its `status` is `PENDING` until provisioning
@@ -262,18 +268,18 @@ Future<MicrovmResponse> microvmsGet(ClientConfig config,
           '/v2/microvms/${SdkUtils.pathSegment('microvm_id', microvmId)}',
           config: config,
           operationId: 'microvmsGet',
-          fromJsonRaw: (value) => MicrovmResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MicrovmResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a MicroVM and the data on its disk, send a DELETE request to `/v2/microvms/{microvm_id}`. The MicroVM's
 /// checkpoints are not deleted. A successful request returns a `204 No Content` status code.
@@ -290,15 +296,14 @@ Future<void> microvmsDelete(ClientConfig config,
           operationId: 'microvmsDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To pause a MicroVM, send a POST request to `/v2/microvms/{microvm_id}/pause`. Pausing suspends the MicroVM's
 /// processes and preserves its memory, files, and processes. A paused MicroVM incurs storage charges only. The request
@@ -314,19 +319,19 @@ Future<MicrovmResponse> microvmsPostPause(ClientConfig config,
           '/v2/microvms/${SdkUtils.pathSegment('microvm_id', microvmId)}/pause',
           config: config,
           operationId: 'microvmsPostPause',
-          fromJsonRaw: (value) => MicrovmResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MicrovmResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To resume a paused MicroVM, send a POST request to `/v2/microvms/{microvm_id}/resume`. The request returns when the
 /// change completes. Resuming a MicroVM that is already running succeeds. The request returns HTTP 400 when the MicroVM
@@ -341,19 +346,19 @@ Future<MicrovmResponse> microvmsPostResume(ClientConfig config,
           '/v2/microvms/${SdkUtils.pathSegment('microvm_id', microvmId)}/resume',
           config: config,
           operationId: 'microvmsPostResume',
-          fromJsonRaw: (value) => MicrovmResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MicrovmResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To run a command in a MicroVM's workload container, send a POST request to `/v2/microvms/{microvm_id}/exec`. `argv`
 /// runs directly, not through a shell, with standard input closed. If the MicroVM is paused and auto-resume is on, the
@@ -376,21 +381,26 @@ Future<ExecResponse> microvmsRunCommand(ClientConfig config,
           config: config,
           body: {'argv': argv, 'cwd': SdkUtils.optional(cwd)},
           operationId: 'microvmsRunCommand',
-          fromJsonRaw: (value) => ExecResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExecResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '502': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '502': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To open an interactive `/bin/sh` console in a MicroVM's workload container, open a WebSocket connection to
 /// `wss://api.digitalocean.com/v2/microvms/{microvm_id}/console`. Send the API token in the `Authorization` header of
@@ -414,25 +424,29 @@ Future<ApiError> microvmsGetConsole(ClientConfig config,
     validateRange('cols', cols, min: 1, max: 65535);
   }
 
-  return (await sdkRequest<ApiError>('GET',
+  return (await sdkRequest<ApiError>(
+          'GET',
           '/v2/microvms/${SdkUtils.pathSegment('microvm_id', microvmId)}'
-'/console',
+              '/console',
           config: config,
           query: {'rows': rows, 'cols': cols},
           operationId: 'microvmsGetConsole',
-          fromJsonRaw: (value) => ApiError.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiError.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+            '403': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a checkpoint of a running or paused MicroVM, send a POST request to
 /// `/v2/microvms/{microvm_id}/checkpoints`. The capture runs in the background and does not change the MicroVM's state.
@@ -447,21 +461,26 @@ Future<CheckpointResponse> microvmCheckpointsCreate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('microvm_id', microvmId);
 
-  return (await sdkRequest<CheckpointResponse>('POST',
+  return (await sdkRequest<CheckpointResponse>(
+          'POST',
           '/v2/microvms/${SdkUtils.pathSegment('microvm_id', microvmId)}'
-'/checkpoints',
+              '/checkpoints',
           config: config,
           body: {'name': SdkUtils.optional(name)},
           operationId: 'microvmCheckpointsCreate',
-          fromJsonRaw: (value) => CheckpointResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CheckpointResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => MicrovmError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                MicrovmError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

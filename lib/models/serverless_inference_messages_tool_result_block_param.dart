@@ -8,12 +8,15 @@ part of 'serverless_inference_messages.dart';
 class MessagesToolResultBlockParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final MessagesToolResultBlockParamType type;
+
   /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
+
   /// Tool output as plain text or structured objects.
   final MessagesToolResultBlockParamContent content;
 
-  const MessagesToolResultBlockParam({required this.type, required this.toolUseId, required this.content});
+  const MessagesToolResultBlockParam(
+      {required this.type, required this.toolUseId, required this.content});
 
   MessagesToolResultBlockParam Function({
     MessagesToolResultBlockParamType type,
@@ -25,29 +28,45 @@ class MessagesToolResultBlockParam implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? toolUseId = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => MessagesToolResultBlockParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesToolResultBlockParamType,
-    toolUseId: identical(toolUseId, sdkOmittedValue) ? this.toolUseId : toolUseId as String,
-    content: identical(content, sdkOmittedValue) ? this.content : content as MessagesToolResultBlockParamContent,
-  );
+  }) =>
+      MessagesToolResultBlockParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesToolResultBlockParamType,
+        toolUseId: identical(toolUseId, sdkOmittedValue)
+            ? this.toolUseId
+            : toolUseId as String,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as MessagesToolResultBlockParamContent,
+      );
 
   factory MessagesToolResultBlockParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessagesToolResultBlockParam(
-    type: sdkRequired<MessagesToolResultBlockParamType>(
-      json['type'] != null ? MessagesToolResultBlockParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    toolUseId: sdkRequired<String>(json['tool_use_id'] as String?, 'tool_use_id'),
-    content: sdkRequired<MessagesToolResultBlockParamContent>(
-      json['content'] != null ? MessagesToolResultBlockParamContent.fromJson(json['content']) : null,
-      'content',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          MessagesToolResultBlockParam(
+            type: sdkRequired<MessagesToolResultBlockParamType>(
+              json['type'] != null
+                  ? MessagesToolResultBlockParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            toolUseId: sdkRequired<String>(
+                json['tool_use_id'] as String?, 'tool_use_id'),
+            content: sdkRequired<MessagesToolResultBlockParamContent>(
+              json['content'] != null
+                  ? MessagesToolResultBlockParamContent.fromJson(
+                      json['content'])
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'tool_use_id': toolUseId,
-    'content': content.toJson(),
-  };
+        'type': type.toJson(),
+        'tool_use_id': toolUseId,
+        'content': content.toJson(),
+      };
 }

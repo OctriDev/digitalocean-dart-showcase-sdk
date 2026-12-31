@@ -9,48 +9,66 @@ class ApiModelPricing implements SdkJsonModel {
   /// Per-million cache read rate for standard chat models (token_type "cache read input").
   /// Multimodal models use text_cache_read_input_price_per_million / image_cache_read_input_price_per_million instead.
   final double? cacheReadInputPricePerMillion;
+
   /// Price per million tokens written to the prompt cache with a 1-hour lifetime.
   final double? cacheWrite1hInputPricePerMillion;
+
   /// Price per million tokens written to the prompt cache with a 5-minute lifetime.
   final double? cacheWrite5mInputPricePerMillion;
+
   /// Optional `double`-formatted value serialized in the `image_cache_read_input_price_per_million` wire field.
   final double? imageCacheReadInputPricePerMillion;
+
   /// Optional `double`-formatted value serialized in the `image_input_price_per_million` wire field.
   final double? imageInputPricePerMillion;
+
   /// Optional `double`-formatted value serialized in the `image_output_price_per_million` wire field.
   final double? imageOutputPricePerMillion;
+
   /// Cache read input price per single token. Equivalent to
   /// cache_read_input_price_per_million.
   final double? inputCacheRead;
+
   /// Optional `double`-formatted value serialized in the `input_price_per_million` wire field.
   final double? inputPricePerMillion;
+
   /// Optional `double`-formatted value serialized in the `output_price_per_million` wire field.
   final double? outputPricePerMillion;
+
   /// Optional `double`-formatted value serialized in the `price_per_audio` wire field.
   final double? pricePerAudio;
+
   /// Unit-based pricing for non-token models (e.g., Fal AI image/video/audio
   /// generation, speech models). At most one of these is typically populated
   /// per model. Token-based models (chat, embeddings) leave all of these at 0
   /// and populate input_price_per_million / output_price_per_million instead.
   final double? pricePerImage;
+
   /// Optional `double`-formatted value serialized in the `price_per_megapixel` wire field.
   final double? pricePerMegapixel;
+
   /// Optional `double`-formatted value serialized in the `price_per_second` wire field.
   final double? pricePerSecond;
+
   /// Optional `double`-formatted value serialized in the `price_per_thousand_characters` wire field.
   final double? pricePerThousandCharacters;
+
   /// Optional `double`-formatted value serialized in the `price_per_video` wire field.
   final double? pricePerVideo;
+
   /// Price per million reasoning tokens. 0 if the model does not charge
   /// separately for reasoning tokens.
   final double? reasoningPricePerMillion;
+
   /// Optional `double`-formatted value serialized in the `text_cache_read_input_price_per_million` wire field.
   final double? textCacheReadInputPricePerMillion;
+
   /// Per-million token rates for models that bill text vs image tokens separately
   /// (e.g. OpenAI gpt-image-2). Standard chat models leave these at 0 and use
   /// input_price_per_million / output_price_per_million instead. Values align
   /// with usage token_type / internal/usage.Type string values for each meter.
   final double? textInputPricePerMillion;
+
   /// Optional `double`-formatted value serialized in the `text_output_price_per_million` wire field.
   final double? textOutputPricePerMillion;
 
@@ -118,112 +136,183 @@ class ApiModelPricing implements SdkJsonModel {
     Object? textCacheReadInputPricePerMillion = sdkOmittedValue,
     Object? textInputPricePerMillion = sdkOmittedValue,
     Object? textOutputPricePerMillion = sdkOmittedValue,
-  }) => ApiModelPricing(
-    cacheReadInputPricePerMillion: identical(
-      cacheReadInputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputPricePerMillion : cacheReadInputPricePerMillion as double?,
-    cacheWrite1hInputPricePerMillion: identical(
-      cacheWrite1hInputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.cacheWrite1hInputPricePerMillion : cacheWrite1hInputPricePerMillion as double?,
-    cacheWrite5mInputPricePerMillion: identical(
-      cacheWrite5mInputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.cacheWrite5mInputPricePerMillion : cacheWrite5mInputPricePerMillion as double?,
-    imageCacheReadInputPricePerMillion: identical(
-      imageCacheReadInputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.imageCacheReadInputPricePerMillion : imageCacheReadInputPricePerMillion as double?,
-    imageInputPricePerMillion: identical(
-      imageInputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.imageInputPricePerMillion : imageInputPricePerMillion as double?,
-    imageOutputPricePerMillion: identical(
-      imageOutputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.imageOutputPricePerMillion : imageOutputPricePerMillion as double?,
-    inputCacheRead: identical(inputCacheRead, sdkOmittedValue) ? this.inputCacheRead : inputCacheRead as double?,
-    inputPricePerMillion: identical(
-      inputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.inputPricePerMillion : inputPricePerMillion as double?,
-    outputPricePerMillion: identical(
-      outputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.outputPricePerMillion : outputPricePerMillion as double?,
-    pricePerAudio: identical(pricePerAudio, sdkOmittedValue) ? this.pricePerAudio : pricePerAudio as double?,
-    pricePerImage: identical(pricePerImage, sdkOmittedValue) ? this.pricePerImage : pricePerImage as double?,
-    pricePerMegapixel: identical(
-      pricePerMegapixel,
-      sdkOmittedValue,
-    ) ? this.pricePerMegapixel : pricePerMegapixel as double?,
-    pricePerSecond: identical(pricePerSecond, sdkOmittedValue) ? this.pricePerSecond : pricePerSecond as double?,
-    pricePerThousandCharacters: identical(
-      pricePerThousandCharacters,
-      sdkOmittedValue,
-    ) ? this.pricePerThousandCharacters : pricePerThousandCharacters as double?,
-    pricePerVideo: identical(pricePerVideo, sdkOmittedValue) ? this.pricePerVideo : pricePerVideo as double?,
-    reasoningPricePerMillion: identical(
-      reasoningPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.reasoningPricePerMillion : reasoningPricePerMillion as double?,
-    textCacheReadInputPricePerMillion: identical(
-      textCacheReadInputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.textCacheReadInputPricePerMillion : textCacheReadInputPricePerMillion as double?,
-    textInputPricePerMillion: identical(
-      textInputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.textInputPricePerMillion : textInputPricePerMillion as double?,
-    textOutputPricePerMillion: identical(
-      textOutputPricePerMillion,
-      sdkOmittedValue,
-    ) ? this.textOutputPricePerMillion : textOutputPricePerMillion as double?,
-  );
+  }) =>
+      ApiModelPricing(
+        cacheReadInputPricePerMillion: identical(
+          cacheReadInputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputPricePerMillion
+            : cacheReadInputPricePerMillion as double?,
+        cacheWrite1hInputPricePerMillion: identical(
+          cacheWrite1hInputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.cacheWrite1hInputPricePerMillion
+            : cacheWrite1hInputPricePerMillion as double?,
+        cacheWrite5mInputPricePerMillion: identical(
+          cacheWrite5mInputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.cacheWrite5mInputPricePerMillion
+            : cacheWrite5mInputPricePerMillion as double?,
+        imageCacheReadInputPricePerMillion: identical(
+          imageCacheReadInputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.imageCacheReadInputPricePerMillion
+            : imageCacheReadInputPricePerMillion as double?,
+        imageInputPricePerMillion: identical(
+          imageInputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.imageInputPricePerMillion
+            : imageInputPricePerMillion as double?,
+        imageOutputPricePerMillion: identical(
+          imageOutputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.imageOutputPricePerMillion
+            : imageOutputPricePerMillion as double?,
+        inputCacheRead: identical(inputCacheRead, sdkOmittedValue)
+            ? this.inputCacheRead
+            : inputCacheRead as double?,
+        inputPricePerMillion: identical(
+          inputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.inputPricePerMillion
+            : inputPricePerMillion as double?,
+        outputPricePerMillion: identical(
+          outputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.outputPricePerMillion
+            : outputPricePerMillion as double?,
+        pricePerAudio: identical(pricePerAudio, sdkOmittedValue)
+            ? this.pricePerAudio
+            : pricePerAudio as double?,
+        pricePerImage: identical(pricePerImage, sdkOmittedValue)
+            ? this.pricePerImage
+            : pricePerImage as double?,
+        pricePerMegapixel: identical(
+          pricePerMegapixel,
+          sdkOmittedValue,
+        )
+            ? this.pricePerMegapixel
+            : pricePerMegapixel as double?,
+        pricePerSecond: identical(pricePerSecond, sdkOmittedValue)
+            ? this.pricePerSecond
+            : pricePerSecond as double?,
+        pricePerThousandCharacters: identical(
+          pricePerThousandCharacters,
+          sdkOmittedValue,
+        )
+            ? this.pricePerThousandCharacters
+            : pricePerThousandCharacters as double?,
+        pricePerVideo: identical(pricePerVideo, sdkOmittedValue)
+            ? this.pricePerVideo
+            : pricePerVideo as double?,
+        reasoningPricePerMillion: identical(
+          reasoningPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.reasoningPricePerMillion
+            : reasoningPricePerMillion as double?,
+        textCacheReadInputPricePerMillion: identical(
+          textCacheReadInputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.textCacheReadInputPricePerMillion
+            : textCacheReadInputPricePerMillion as double?,
+        textInputPricePerMillion: identical(
+          textInputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.textInputPricePerMillion
+            : textInputPricePerMillion as double?,
+        textOutputPricePerMillion: identical(
+          textOutputPricePerMillion,
+          sdkOmittedValue,
+        )
+            ? this.textOutputPricePerMillion
+            : textOutputPricePerMillion as double?,
+      );
 
-  factory ApiModelPricing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelPricing(
-    cacheReadInputPricePerMillion: (json['cache_read_input_price_per_million'] as num?)?.toDouble(),
-    cacheWrite1hInputPricePerMillion: (json['cache_write_1h_input_price_per_million'] as num?)?.toDouble(),
-    cacheWrite5mInputPricePerMillion: (json['cache_write_5m_input_price_per_million'] as num?)?.toDouble(),
-    imageCacheReadInputPricePerMillion: (json['image_cache_read_input_price_per_million'] as num?)?.toDouble(),
-    imageInputPricePerMillion: (json['image_input_price_per_million'] as num?)?.toDouble(),
-    imageOutputPricePerMillion: (json['image_output_price_per_million'] as num?)?.toDouble(),
-    inputCacheRead: (json['input_cache_read'] as num?)?.toDouble(),
-    inputPricePerMillion: (json['input_price_per_million'] as num?)?.toDouble(),
-    outputPricePerMillion: (json['output_price_per_million'] as num?)?.toDouble(),
-    pricePerAudio: (json['price_per_audio'] as num?)?.toDouble(),
-    pricePerImage: (json['price_per_image'] as num?)?.toDouble(),
-    pricePerMegapixel: (json['price_per_megapixel'] as num?)?.toDouble(),
-    pricePerSecond: (json['price_per_second'] as num?)?.toDouble(),
-    pricePerThousandCharacters: (json['price_per_thousand_characters'] as num?)?.toDouble(),
-    pricePerVideo: (json['price_per_video'] as num?)?.toDouble(),
-    reasoningPricePerMillion: (json['reasoning_price_per_million'] as num?)?.toDouble(),
-    textCacheReadInputPricePerMillion: (json['text_cache_read_input_price_per_million'] as num?)?.toDouble(),
-    textInputPricePerMillion: (json['text_input_price_per_million'] as num?)?.toDouble(),
-    textOutputPricePerMillion: (json['text_output_price_per_million'] as num?)?.toDouble(),
-  ), json);
+  factory ApiModelPricing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiModelPricing(
+        cacheReadInputPricePerMillion:
+            (json['cache_read_input_price_per_million'] as num?)?.toDouble(),
+        cacheWrite1hInputPricePerMillion:
+            (json['cache_write_1h_input_price_per_million'] as num?)
+                ?.toDouble(),
+        cacheWrite5mInputPricePerMillion:
+            (json['cache_write_5m_input_price_per_million'] as num?)
+                ?.toDouble(),
+        imageCacheReadInputPricePerMillion:
+            (json['image_cache_read_input_price_per_million'] as num?)
+                ?.toDouble(),
+        imageInputPricePerMillion:
+            (json['image_input_price_per_million'] as num?)?.toDouble(),
+        imageOutputPricePerMillion:
+            (json['image_output_price_per_million'] as num?)?.toDouble(),
+        inputCacheRead: (json['input_cache_read'] as num?)?.toDouble(),
+        inputPricePerMillion:
+            (json['input_price_per_million'] as num?)?.toDouble(),
+        outputPricePerMillion:
+            (json['output_price_per_million'] as num?)?.toDouble(),
+        pricePerAudio: (json['price_per_audio'] as num?)?.toDouble(),
+        pricePerImage: (json['price_per_image'] as num?)?.toDouble(),
+        pricePerMegapixel: (json['price_per_megapixel'] as num?)?.toDouble(),
+        pricePerSecond: (json['price_per_second'] as num?)?.toDouble(),
+        pricePerThousandCharacters:
+            (json['price_per_thousand_characters'] as num?)?.toDouble(),
+        pricePerVideo: (json['price_per_video'] as num?)?.toDouble(),
+        reasoningPricePerMillion:
+            (json['reasoning_price_per_million'] as num?)?.toDouble(),
+        textCacheReadInputPricePerMillion:
+            (json['text_cache_read_input_price_per_million'] as num?)
+                ?.toDouble(),
+        textInputPricePerMillion:
+            (json['text_input_price_per_million'] as num?)?.toDouble(),
+        textOutputPricePerMillion:
+            (json['text_output_price_per_million'] as num?)?.toDouble(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cacheReadInputPricePerMillion case final value?) 'cache_read_input_price_per_million': value,
-    if (cacheWrite1hInputPricePerMillion case final value?) 'cache_write_1h_input_price_per_million': value,
-    if (cacheWrite5mInputPricePerMillion case final value?) 'cache_write_5m_input_price_per_million': value,
-    if (imageCacheReadInputPricePerMillion case final value?) 'image_cache_read_input_price_per_million': value,
-    if (imageInputPricePerMillion case final value?) 'image_input_price_per_million': value,
-    if (imageOutputPricePerMillion case final value?) 'image_output_price_per_million': value,
-    if (inputCacheRead case final value?) 'input_cache_read': value,
-    if (inputPricePerMillion case final value?) 'input_price_per_million': value,
-    if (outputPricePerMillion case final value?) 'output_price_per_million': value,
-    if (pricePerAudio case final value?) 'price_per_audio': value,
-    if (pricePerImage case final value?) 'price_per_image': value,
-    if (pricePerMegapixel case final value?) 'price_per_megapixel': value,
-    if (pricePerSecond case final value?) 'price_per_second': value,
-    if (pricePerThousandCharacters case final value?) 'price_per_thousand_characters': value,
-    if (pricePerVideo case final value?) 'price_per_video': value,
-    if (reasoningPricePerMillion case final value?) 'reasoning_price_per_million': value,
-    if (textCacheReadInputPricePerMillion case final value?) 'text_cache_read_input_price_per_million': value,
-    if (textInputPricePerMillion case final value?) 'text_input_price_per_million': value,
-    if (textOutputPricePerMillion case final value?) 'text_output_price_per_million': value,
-  };
+        if (cacheReadInputPricePerMillion case final value?)
+          'cache_read_input_price_per_million': value,
+        if (cacheWrite1hInputPricePerMillion case final value?)
+          'cache_write_1h_input_price_per_million': value,
+        if (cacheWrite5mInputPricePerMillion case final value?)
+          'cache_write_5m_input_price_per_million': value,
+        if (imageCacheReadInputPricePerMillion case final value?)
+          'image_cache_read_input_price_per_million': value,
+        if (imageInputPricePerMillion case final value?)
+          'image_input_price_per_million': value,
+        if (imageOutputPricePerMillion case final value?)
+          'image_output_price_per_million': value,
+        if (inputCacheRead case final value?) 'input_cache_read': value,
+        if (inputPricePerMillion case final value?)
+          'input_price_per_million': value,
+        if (outputPricePerMillion case final value?)
+          'output_price_per_million': value,
+        if (pricePerAudio case final value?) 'price_per_audio': value,
+        if (pricePerImage case final value?) 'price_per_image': value,
+        if (pricePerMegapixel case final value?) 'price_per_megapixel': value,
+        if (pricePerSecond case final value?) 'price_per_second': value,
+        if (pricePerThousandCharacters case final value?)
+          'price_per_thousand_characters': value,
+        if (pricePerVideo case final value?) 'price_per_video': value,
+        if (reasoningPricePerMillion case final value?)
+          'reasoning_price_per_million': value,
+        if (textCacheReadInputPricePerMillion case final value?)
+          'text_cache_read_input_price_per_million': value,
+        if (textInputPricePerMillion case final value?)
+          'text_input_price_per_million': value,
+        if (textOutputPricePerMillion case final value?)
+          'text_output_price_per_million': value,
+      };
 }

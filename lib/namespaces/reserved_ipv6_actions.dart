@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class ReservedIPv6ActionsNamespace {
   final ClientConfig _config;
   ReservedIPv6ActionsNamespace(ClientConfig config) : _config = config;
+
   /// Triggers an action on a reserved IPv6 address to assign it to a Droplet or unassign it. Set `type` to `assign` or
   /// `unassign`, and include `droplet_id` when assigning the address. A 201 response returns the created action object.
   ///
@@ -23,5 +24,4 @@ class ReservedIPv6ActionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

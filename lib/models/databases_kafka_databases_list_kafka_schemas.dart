@@ -11,34 +11,46 @@ class KafkaSchemas implements SdkJsonModel {
 
   const KafkaSchemas({this.subjects});
 
-  KafkaSchemas Function({List<KafkaSchemaVerbose>? subjects}) get copyWith => _copyWith;
+  KafkaSchemas Function({List<KafkaSchemaVerbose>? subjects}) get copyWith =>
+      _copyWith;
 
   KafkaSchemas _copyWith({Object? subjects = sdkOmittedValue}) => KafkaSchemas(
-    subjects: identical(subjects, sdkOmittedValue) ? this.subjects : subjects as List<KafkaSchemaVerbose>?,
-  );
+        subjects: identical(subjects, sdkOmittedValue)
+            ? this.subjects
+            : subjects as List<KafkaSchemaVerbose>?,
+      );
 
-  factory KafkaSchemas.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaSchemas(
-    subjects: (json['subjects'] as List?)?.map((e) => KafkaSchemaVerbose.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory KafkaSchemas.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KafkaSchemas(
+        subjects: (json['subjects'] as List?)
+            ?.map((e) => KafkaSchemaVerbose.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (subjects case final value?) 'subjects': value.map((item) => item.toJson()).toList(),
-  };
+        if (subjects case final value?)
+          'subjects': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `KafkaSchemaVerbose` API schema.
 class KafkaSchemaVerbose implements SdkJsonModel {
   /// The id for schema.
   final int? schemaId;
+
   /// The name of the schema subject.
   final String? subjectName;
+
   /// The type of the schema.
   final KafkaSchemaVerboseSchemaType? schemaType;
+
   /// The schema definition in the specified format.
   final String? schema;
 
-  const KafkaSchemaVerbose({this.schemaId, this.subjectName, this.schemaType, this.schema});
+  const KafkaSchemaVerbose(
+      {this.schemaId, this.subjectName, this.schemaType, this.schema});
 
   KafkaSchemaVerbose Function({
     int? schemaId,
@@ -52,27 +64,40 @@ class KafkaSchemaVerbose implements SdkJsonModel {
     Object? subjectName = sdkOmittedValue,
     Object? schemaType = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => KafkaSchemaVerbose(
-    schemaId: identical(schemaId, sdkOmittedValue) ? this.schemaId : schemaId as int?,
-    subjectName: identical(subjectName, sdkOmittedValue) ? this.subjectName : subjectName as String?,
-    schemaType: identical(schemaType, sdkOmittedValue) ? this.schemaType : schemaType as KafkaSchemaVerboseSchemaType?,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as String?,
-  );
+  }) =>
+      KafkaSchemaVerbose(
+        schemaId: identical(schemaId, sdkOmittedValue)
+            ? this.schemaId
+            : schemaId as int?,
+        subjectName: identical(subjectName, sdkOmittedValue)
+            ? this.subjectName
+            : subjectName as String?,
+        schemaType: identical(schemaType, sdkOmittedValue)
+            ? this.schemaType
+            : schemaType as KafkaSchemaVerboseSchemaType?,
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as String?,
+      );
 
-  factory KafkaSchemaVerbose.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaSchemaVerbose(
-    schemaId: (json['schema_id'] as num?)?.toInt(),
-    subjectName: json['subject_name'] as String?,
-    schemaType: json['schema_type'] != null
-      ? KafkaSchemaVerboseSchemaType.fromJson(json['schema_type'] as String)
-      : null,
-    schema: json['schema'] as String?,
-  ), json);
+  factory KafkaSchemaVerbose.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KafkaSchemaVerbose(
+            schemaId: (json['schema_id'] as num?)?.toInt(),
+            subjectName: json['subject_name'] as String?,
+            schemaType: json['schema_type'] != null
+                ? KafkaSchemaVerboseSchemaType.fromJson(
+                    json['schema_type'] as String)
+                : null,
+            schema: json['schema'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (schemaId case final value?) 'schema_id': value,
-    if (subjectName case final value?) 'subject_name': value,
-    if (schemaType case final value?) 'schema_type': value.toJson(),
-    if (schema case final value?) 'schema': value,
-  };
+        if (schemaId case final value?) 'schema_id': value,
+        if (subjectName case final value?) 'subject_name': value,
+        if (schemaType case final value?) 'schema_type': value.toJson(),
+        if (schema case final value?) 'schema': value,
+      };
 }

@@ -14,52 +14,68 @@ class DropletAction implements SdkJsonModel {
   DropletAction Function({DropletActionType type}) get copyWith => _copyWith;
 
   DropletAction _copyWith({Object? type = sdkOmittedValue}) => DropletAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DropletActionType,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DropletActionType,
+      );
 
-  factory DropletAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletAction(
-    type: sdkRequired<DropletActionType>(
-      json['type'] != null ? DropletActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory DropletAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DropletAction(
+        type: sdkRequired<DropletActionType>(
+          json['type'] != null
+              ? DropletActionType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `DropletActionSnapshot` API schema.
 class DropletActionSnapshot implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;
+
   /// The name to give the new snapshot of the Droplet.
   final String? name;
 
   const DropletActionSnapshot({required this.type, this.name});
 
-  DropletActionSnapshot Function({DropletActionType type, String? name}) get copyWith => _copyWith;
+  DropletActionSnapshot Function({DropletActionType type, String? name})
+      get copyWith => _copyWith;
 
   DropletActionSnapshot _copyWith({
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => DropletActionSnapshot(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DropletActionType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      DropletActionSnapshot(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DropletActionType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory DropletActionSnapshot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletActionSnapshot(
-    type: sdkRequired<DropletActionType>(
-      json['type'] != null ? DropletActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: json['name'] as String?,
-  ), json);
+  factory DropletActionSnapshot.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletActionSnapshot(
+            type: sdkRequired<DropletActionType>(
+              json['type'] != null
+                  ? DropletActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (name case final value?) 'name': value,
-  };
+        'type': type.toJson(),
+        if (name case final value?) 'name': value,
+      };
 }

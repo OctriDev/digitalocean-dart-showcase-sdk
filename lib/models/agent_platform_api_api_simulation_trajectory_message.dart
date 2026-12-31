@@ -8,16 +8,22 @@ part of 'agent_platform_api_api_simulation.dart';
 class ApiSimulationTrajectoryMessage implements SdkJsonModel {
   /// ISO-8601 timestamp when the message completed.
   final String? completedAt;
+
   /// Message body text.
   final String? content;
+
   /// Message role: "user" or "assistant".
   final String? role;
+
   /// ISO-8601 timestamp when the message started.
   final String? startedAt;
+
   /// Token usage for a single assistant message in the trajectory JSON.
   final ApiSimulationTrajectoryMessageTokens? tokens;
+
   /// Tool calls on assistant turns.
   final List<ApiSimulationTrajectoryToolCall>? toolCalls;
+
   /// Zero-based turn index shared by the user and assistant messages in one exchange.
   final int? turnIndex;
 
@@ -49,42 +55,60 @@ class ApiSimulationTrajectoryMessage implements SdkJsonModel {
     Object? tokens = sdkOmittedValue,
     Object? toolCalls = sdkOmittedValue,
     Object? turnIndex = sdkOmittedValue,
-  }) => ApiSimulationTrajectoryMessage(
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    tokens: identical(tokens, sdkOmittedValue) ? this.tokens : tokens as ApiSimulationTrajectoryMessageTokens?,
-    toolCalls: identical(
-      toolCalls,
-      sdkOmittedValue,
-    ) ? this.toolCalls : toolCalls as List<ApiSimulationTrajectoryToolCall>?,
-    turnIndex: identical(turnIndex, sdkOmittedValue) ? this.turnIndex : turnIndex as int?,
-  );
+  }) =>
+      ApiSimulationTrajectoryMessage(
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        tokens: identical(tokens, sdkOmittedValue)
+            ? this.tokens
+            : tokens as ApiSimulationTrajectoryMessageTokens?,
+        toolCalls: identical(
+          toolCalls,
+          sdkOmittedValue,
+        )
+            ? this.toolCalls
+            : toolCalls as List<ApiSimulationTrajectoryToolCall>?,
+        turnIndex: identical(turnIndex, sdkOmittedValue)
+            ? this.turnIndex
+            : turnIndex as int?,
+      );
 
   factory ApiSimulationTrajectoryMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiSimulationTrajectoryMessage(
-    completedAt: json['completed_at'] as String?,
-    content: json['content'] as String?,
-    role: json['role'] as String?,
-    startedAt: json['started_at'] as String?,
-    tokens: json['tokens'] != null
-      ? ApiSimulationTrajectoryMessageTokens.fromJson(json['tokens'] as Map<String, dynamic>)
-      : null,
-    toolCalls: (json['tool_calls'] as List?)?.map(
-      (e) => ApiSimulationTrajectoryToolCall.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    turnIndex: (json['turn_index'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          ApiSimulationTrajectoryMessage(
+            completedAt: json['completed_at'] as String?,
+            content: json['content'] as String?,
+            role: json['role'] as String?,
+            startedAt: json['started_at'] as String?,
+            tokens: json['tokens'] != null
+                ? ApiSimulationTrajectoryMessageTokens.fromJson(
+                    json['tokens'] as Map<String, dynamic>)
+                : null,
+            toolCalls: (json['tool_calls'] as List?)
+                ?.map((e) => ApiSimulationTrajectoryToolCall.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            turnIndex: (json['turn_index'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (completedAt case final value?) 'completed_at': value,
-    if (content case final value?) 'content': value,
-    if (role case final value?) 'role': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (tokens case final value?) 'tokens': value.toJson(),
-    if (toolCalls case final value?) 'tool_calls': value.map((item) => item.toJson()).toList(),
-    if (turnIndex case final value?) 'turn_index': value,
-  };
+        if (completedAt case final value?) 'completed_at': value,
+        if (content case final value?) 'content': value,
+        if (role case final value?) 'role': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (tokens case final value?) 'tokens': value.toJson(),
+        if (toolCalls case final value?)
+          'tool_calls': value.map((item) => item.toJson()).toList(),
+        if (turnIndex case final value?) 'turn_index': value,
+      };
 }

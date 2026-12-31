@@ -28,17 +28,18 @@ Future<AllCertificates> certificatesList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page, 'name': name},
           operationId: 'certificatesList',
-          fromJsonRaw: (value) => AllCertificates.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllCertificates.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a certificate from a user-generated certificate and private key or requests one from Let's Encrypt. Set
 /// `type` to `custom` and provide `private_key` and `leaf_certificate`, or set it to `lets_encrypt` and provide
@@ -56,17 +57,17 @@ Future<NewCertificate> certificatesCreate(ClientConfig config,
           config: config,
           body: body,
           operationId: 'certificatesCreate',
-          fromJsonRaw: (value) => NewCertificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NewCertificate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
 ///
@@ -75,23 +76,24 @@ Future<ExistingCertificate> certificatesGet(ClientConfig config,
     {required String certificateId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('certificate_id', certificateId);
 
-  return (await sdkRequest<ExistingCertificate>('GET',
+  return (await sdkRequest<ExistingCertificate>(
+          'GET',
           '/v2/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}',
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}',
           config: config,
           operationId: 'certificatesGet',
-          fromJsonRaw: (value) => ExistingCertificate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingCertificate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
 ///
@@ -100,19 +102,20 @@ Future<void> certificatesDelete(ClientConfig config,
     {required String certificateId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('certificate_id', certificateId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}',
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'certificatesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

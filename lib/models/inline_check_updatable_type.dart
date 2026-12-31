@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of health check to perform.
 final class CheckUpdatableType {
-
   final String value;
 
   const CheckUpdatableType._(this.value);
 
-  factory CheckUpdatableType.fromJson(String value) => CheckUpdatableType._(value);
+  factory CheckUpdatableType.fromJson(String value) =>
+      CheckUpdatableType._(value);
 
   static const ping = CheckUpdatableType._('ping');
   static const http = CheckUpdatableType._('http');
@@ -19,22 +19,25 @@ final class CheckUpdatableType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckUpdatableType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckUpdatableType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating the current status of the cluster.
 final class ClusterStatusState {
-
   final String value;
 
   const ClusterStatusState._(this.value);
 
-  factory ClusterStatusState.fromJson(String value) => ClusterStatusState._(value);
+  factory ClusterStatusState.fromJson(String value) =>
+      ClusterStatusState._(value);
 
   static const running = ClusterStatusState._('running');
   static const provisioning = ClusterStatusState._('provisioning');
@@ -46,47 +49,54 @@ final class ClusterStatusState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ClusterStatusState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ClusterStatusState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `expanders[]` wire field.
 final class ClusterAutoscalerConfigurationExpandersItem {
-
   final String value;
 
   const ClusterAutoscalerConfigurationExpandersItem._(this.value);
 
   factory ClusterAutoscalerConfigurationExpandersItem.fromJson(String value) =>
-    ClusterAutoscalerConfigurationExpandersItem._(value);
+      ClusterAutoscalerConfigurationExpandersItem._(value);
 
   static const random = ClusterAutoscalerConfigurationExpandersItem._('random');
-  static const priority = ClusterAutoscalerConfigurationExpandersItem._('priority');
-  static const leastWaste = ClusterAutoscalerConfigurationExpandersItem._('least_waste');
+  static const priority =
+      ClusterAutoscalerConfigurationExpandersItem._('priority');
+  static const leastWaste =
+      ClusterAutoscalerConfigurationExpandersItem._('least_waste');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ClusterAutoscalerConfigurationExpandersItem && other.value == value;
+  bool operator ==(Object other) =>
+      other is ClusterAutoscalerConfigurationExpandersItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating the current status of the cluster.
 final class ClusterReadStatusState {
-
   final String value;
 
   const ClusterReadStatusState._(this.value);
 
-  factory ClusterReadStatusState.fromJson(String value) => ClusterReadStatusState._(value);
+  factory ClusterReadStatusState.fromJson(String value) =>
+      ClusterReadStatusState._(value);
 
   static const running = ClusterReadStatusState._('running');
   static const provisioning = ClusterReadStatusState._('provisioning');
@@ -98,40 +108,46 @@ final class ClusterReadStatusState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ClusterReadStatusState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ClusterReadStatusState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `digitalocean_oauth`, `private_oauth`, or `team_api_key`.
 final class ConnectionCredentialKind {
-
   final String value;
 
   const ConnectionCredentialKind._(this.value);
 
-  factory ConnectionCredentialKind.fromJson(String value) => ConnectionCredentialKind._(value);
+  factory ConnectionCredentialKind.fromJson(String value) =>
+      ConnectionCredentialKind._(value);
 
-  static const digitaloceanOauth = ConnectionCredentialKind._('digitalocean_oauth');
+  static const digitaloceanOauth =
+      ConnectionCredentialKind._('digitalocean_oauth');
   static const privateOauth = ConnectionCredentialKind._('private_oauth');
   static const teamApiKey = ConnectionCredentialKind._('team_api_key');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConnectionCredentialKind && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConnectionCredentialKind && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// pending, active, revoked, or expired.
 final class ConnectionStatus {
-
   final String value;
 
   const ConnectionStatus._(this.value);
@@ -145,43 +161,50 @@ final class ConnectionStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConnectionStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConnectionStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Currently always `requires_authorization`.
 final class ConnectionAuthorizationStatus {
-
   final String value;
 
   const ConnectionAuthorizationStatus._(this.value);
 
-  factory ConnectionAuthorizationStatus.fromJson(String value) => ConnectionAuthorizationStatus._(value);
+  factory ConnectionAuthorizationStatus.fromJson(String value) =>
+      ConnectionAuthorizationStatus._(value);
 
-  static const requiresAuthorization = ConnectionAuthorizationStatus._('requires_authorization');
+  static const requiresAuthorization =
+      ConnectionAuthorizationStatus._('requires_authorization');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConnectionAuthorizationStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConnectionAuthorizationStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How the value is entered: string, `https_origin`, or enum.
 final class ConnectionParameterSpecInputKind {
-
   final String value;
 
   const ConnectionParameterSpecInputKind._(this.value);
 
-  factory ConnectionParameterSpecInputKind.fromJson(String value) => ConnectionParameterSpecInputKind._(value);
+  factory ConnectionParameterSpecInputKind.fromJson(String value) =>
+      ConnectionParameterSpecInputKind._(value);
 
   static const string = ConnectionParameterSpecInputKind._('string');
   static const httpsOrigin = ConnectionParameterSpecInputKind._('https_origin');
@@ -189,94 +212,106 @@ final class ConnectionParameterSpecInputKind {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConnectionParameterSpecInputKind && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConnectionParameterSpecInputKind && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The source this consent applies to. `agent` is per-environment consent for Harness Runtime; `inference` is
 /// team-level consent for Serverless Inference chat completions.
 final class ConsentRecordSource {
-
   final String value;
 
   const ConsentRecordSource._(this.value);
 
-  factory ConsentRecordSource.fromJson(String value) => ConsentRecordSource._(value);
+  factory ConsentRecordSource.fromJson(String value) =>
+      ConsentRecordSource._(value);
 
   static const agent = ConsentRecordSource._('agent');
   static const inference = ConsentRecordSource._('inference');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ConsentRecordSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ConsentRecordSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime environment and requires
 /// `agent_id`. `inference` deletes Serverless Inference Signals conversations for the whole team (team-wide; omit
 /// `agent_id`).
 final class CreateDeletionRequestType {
-
   final String value;
 
   const CreateDeletionRequestType._(this.value);
 
-  factory CreateDeletionRequestType.fromJson(String value) => CreateDeletionRequestType._(value);
+  factory CreateDeletionRequestType.fromJson(String value) =>
+      CreateDeletionRequestType._(value);
 
   static const agent = CreateDeletionRequestType._('agent');
   static const inference = CreateDeletionRequestType._('inference');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateDeletionRequestType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateDeletionRequestType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The scope of the export. `agent` exports Signals conversations for one Harness Runtime environment and requires
 /// `agent_id`. `inference` exports Serverless Inference Signals conversations for the whole team (team-wide; omit
 /// `agent_id`). Defaults to `agent` when `agent_id` is provided and to `inference` when it is omitted.
 final class CreateExportRequestType {
-
   final String value;
 
   const CreateExportRequestType._(this.value);
 
-  factory CreateExportRequestType.fromJson(String value) => CreateExportRequestType._(value);
+  factory CreateExportRequestType.fromJson(String value) =>
+      CreateExportRequestType._(value);
 
   static const agent = CreateExportRequestType._('agent');
   static const inference = CreateExportRequestType._('inference');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateExportRequestType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateExportRequestType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The size of the generated images. GPT-IMAGE-1 supports: auto (automatically select best size), 1536x1024
 /// (landscape), 1024x1536 (portrait).
 final class CreateImageRequestSize {
-
   final String value;
 
   const CreateImageRequestSize._(this.value);
 
-  factory CreateImageRequestSize.fromJson(String value) => CreateImageRequestSize._(value);
+  factory CreateImageRequestSize.fromJson(String value) =>
+      CreateImageRequestSize._(value);
 
   static const auto = CreateImageRequestSize._('auto');
   static const v1536x1024 = CreateImageRequestSize._('1536x1024');
@@ -284,10 +319,13 @@ final class CreateImageRequestSize {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CreateImageRequestSize && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CreateImageRequestSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

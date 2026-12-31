@@ -8,14 +8,18 @@ part of 'dedicated_inference.dart';
 class DedicatedInferenceGpuModelConfig implements SdkJsonModel {
   /// Optional array value serialized in the `gpu_slugs` wire field.
   final List<String>? gpuSlugs;
+
   /// Optional `string` value serialized in the `model_slug` wire field.
   final String? modelSlug;
+
   /// Optional `string` value serialized in the `model_name` wire field.
   final String? modelName;
+
   /// Whether the model requires gated access (e.g. Hugging Face token).
   final bool? isGatedModel;
 
-  const DedicatedInferenceGpuModelConfig({this.gpuSlugs, this.modelSlug, this.modelName, this.isGatedModel});
+  const DedicatedInferenceGpuModelConfig(
+      {this.gpuSlugs, this.modelSlug, this.modelName, this.isGatedModel});
 
   DedicatedInferenceGpuModelConfig Function({
     List<String>? gpuSlugs,
@@ -29,28 +33,41 @@ class DedicatedInferenceGpuModelConfig implements SdkJsonModel {
     Object? modelSlug = sdkOmittedValue,
     Object? modelName = sdkOmittedValue,
     Object? isGatedModel = sdkOmittedValue,
-  }) => DedicatedInferenceGpuModelConfig(
-    gpuSlugs: identical(gpuSlugs, sdkOmittedValue) ? this.gpuSlugs : gpuSlugs as List<String>?,
-    modelSlug: identical(modelSlug, sdkOmittedValue) ? this.modelSlug : modelSlug as String?,
-    modelName: identical(modelName, sdkOmittedValue) ? this.modelName : modelName as String?,
-    isGatedModel: identical(isGatedModel, sdkOmittedValue) ? this.isGatedModel : isGatedModel as bool?,
-  );
+  }) =>
+      DedicatedInferenceGpuModelConfig(
+        gpuSlugs: identical(gpuSlugs, sdkOmittedValue)
+            ? this.gpuSlugs
+            : gpuSlugs as List<String>?,
+        modelSlug: identical(modelSlug, sdkOmittedValue)
+            ? this.modelSlug
+            : modelSlug as String?,
+        modelName: identical(modelName, sdkOmittedValue)
+            ? this.modelName
+            : modelName as String?,
+        isGatedModel: identical(isGatedModel, sdkOmittedValue)
+            ? this.isGatedModel
+            : isGatedModel as bool?,
+      );
 
-  factory DedicatedInferenceGpuModelConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceGpuModelConfig(
-    gpuSlugs: (json['gpu_slugs'] as List?)?.map((e) => e as String).toList(),
-    modelSlug: json['model_slug'] as String?,
-    modelName: json['model_name'] as String?,
-    isGatedModel: json['is_gated_model'] as bool?,
-  ), json);
+  factory DedicatedInferenceGpuModelConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceGpuModelConfig(
+            gpuSlugs:
+                (json['gpu_slugs'] as List?)?.map((e) => e as String).toList(),
+            modelSlug: json['model_slug'] as String?,
+            modelName: json['model_name'] as String?,
+            isGatedModel: json['is_gated_model'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (gpuSlugs case final value?) 'gpu_slugs': value,
-    if (modelSlug case final value?) 'model_slug': value,
-    if (modelName case final value?) 'model_name': value,
-    if (isGatedModel case final value?) 'is_gated_model': value,
-  };
+        if (gpuSlugs case final value?) 'gpu_slugs': value,
+        if (modelSlug case final value?) 'model_slug': value,
+        if (modelName case final value?) 'model_name': value,
+        if (isGatedModel case final value?) 'is_gated_model': value,
+      };
 }
 
 /// Supported GPU and model configurations for Dedicated Inference.
@@ -60,28 +77,35 @@ class DedicatedInferenceGpuModelConfigsResponse implements SdkJsonModel {
 
   const DedicatedInferenceGpuModelConfigsResponse({this.gpuModelConfigs});
 
-  DedicatedInferenceGpuModelConfigsResponse Function({
-    List<DedicatedInferenceGpuModelConfig>? gpuModelConfigs
-  }) get copyWith => _copyWith;
+  DedicatedInferenceGpuModelConfigsResponse Function(
+          {List<DedicatedInferenceGpuModelConfig>? gpuModelConfigs})
+      get copyWith => _copyWith;
 
-  DedicatedInferenceGpuModelConfigsResponse _copyWith({
-    Object? gpuModelConfigs = sdkOmittedValue
-  }) => DedicatedInferenceGpuModelConfigsResponse(
-    gpuModelConfigs: identical(
-      gpuModelConfigs,
-      sdkOmittedValue,
-    ) ? this.gpuModelConfigs : gpuModelConfigs as List<DedicatedInferenceGpuModelConfig>?,
-  );
+  DedicatedInferenceGpuModelConfigsResponse _copyWith(
+          {Object? gpuModelConfigs = sdkOmittedValue}) =>
+      DedicatedInferenceGpuModelConfigsResponse(
+        gpuModelConfigs: identical(
+          gpuModelConfigs,
+          sdkOmittedValue,
+        )
+            ? this.gpuModelConfigs
+            : gpuModelConfigs as List<DedicatedInferenceGpuModelConfig>?,
+      );
 
-  factory DedicatedInferenceGpuModelConfigsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceGpuModelConfigsResponse(
-    gpuModelConfigs: (json['gpu_model_configs'] as List?)?.map(
-      (e) => DedicatedInferenceGpuModelConfig.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory DedicatedInferenceGpuModelConfigsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceGpuModelConfigsResponse(
+            gpuModelConfigs: (json['gpu_model_configs'] as List?)
+                ?.map((e) => DedicatedInferenceGpuModelConfig.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (gpuModelConfigs case final value?) 'gpu_model_configs': value.map((item) => item.toJson()).toList(),
-  };
+        if (gpuModelConfigs case final value?)
+          'gpu_model_configs': value.map((item) => item.toJson()).toList(),
+      };
 }

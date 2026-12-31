@@ -16,37 +16,49 @@ class Volume implements SdkJsonModel {
   Volume Function({VolumeFull? volume}) get copyWith => _copyWith;
 
   Volume _copyWith({Object? volume = sdkOmittedValue}) => Volume(
-    volume: identical(volume, sdkOmittedValue) ? this.volume : volume as VolumeFull?,
-  );
+        volume: identical(volume, sdkOmittedValue)
+            ? this.volume
+            : volume as VolumeFull?,
+      );
 
-  factory Volume.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Volume(
-    volume: json['volume'] != null ? VolumeFull.fromJson(json['volume'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Volume.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Volume(
+        volume: json['volume'] != null
+            ? VolumeFull.fromJson(json['volume'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (volume case final value?) 'volume': value.toJson(),
-  };
+        if (volume case final value?) 'volume': value.toJson(),
+      };
 }
 
 /// Typed representation of the `VolumeBaseRead` API schema.
 class VolumeBaseRead implements SdkJsonModel {
   /// The unique identifier for the block storage volume.
   final String? id;
+
   /// An array containing the IDs of the Droplets the volume is attached to. Note that at this time, a volume can only
   /// be attached to a single Droplet.
   final List<int>? dropletIds;
+
   /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and
   /// "-", up to a limit of 64 characters. The name must begin with a letter.
   final String? name;
+
   /// An optional free-form text field to describe a block storage volume.
   final String? description;
+
   /// The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
   /// snapshot.
   final int? sizeGigabytes;
+
   /// A time value given in ISO8601 combined date and time format that represents when the block storage volume was
   /// created.
   final String? createdAt;
+
   /// A flat array of tag names as strings applied to the resource. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
   final List<String>? tags;
 
@@ -78,63 +90,87 @@ class VolumeBaseRead implements SdkJsonModel {
     Object? sizeGigabytes = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => VolumeBaseRead(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue) ? this.sizeGigabytes : sizeGigabytes as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  }) =>
+      VolumeBaseRead(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue)
+            ? this.sizeGigabytes
+            : sizeGigabytes as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
-  factory VolumeBaseRead.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeBaseRead(
-    id: json['id'] as String?,
-    dropletIds: (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    sizeGigabytes: (json['size_gigabytes'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory VolumeBaseRead.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VolumeBaseRead(
+        id: json['id'] as String?,
+        dropletIds: (json['droplet_ids'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        sizeGigabytes: (json['size_gigabytes'] as num?)?.toInt(),
+        createdAt: json['created_at'] as String?,
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (dropletIds case final value?) 'droplet_ids': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (sizeGigabytes case final value?) 'size_gigabytes': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (tags case final value?) 'tags': value,
-  };
+        if (id case final value?) 'id': value,
+        if (dropletIds case final value?) 'droplet_ids': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (sizeGigabytes case final value?) 'size_gigabytes': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (tags case final value?) 'tags': value,
+      };
 }
 
 /// Typed representation of the `VolumeFull` API schema.
 class VolumeFull implements SdkJsonModel {
   /// The unique identifier for the block storage volume.
   final String? id;
+
   /// An array containing the IDs of the Droplets the volume is attached to. Note that at this time, a volume can only
   /// be attached to a single Droplet.
   final List<int>? dropletIds;
+
   /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and
   /// "-", up to a limit of 64 characters. The name must begin with a letter.
   final String? name;
+
   /// An optional free-form text field to describe a block storage volume.
   final String? description;
+
   /// The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
   /// snapshot.
   final int? sizeGigabytes;
+
   /// A time value given in ISO8601 combined date and time format that represents when the block storage volume was
   /// created.
   final String? createdAt;
+
   /// A flat array of tag names as strings applied to the resource. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
   final List<String>? tags;
+
   /// The region that the block storage volume is located in. When setting a region, the value should be the slug
   /// identifier for the region. When you query a block storage volume, the entire region object will be returned.
   final Region? region;
+
   /// The type of filesystem currently in-use on the volume.
   final String? filesystemType;
+
   /// The label currently applied to the filesystem.
   final String? filesystemLabel;
 
@@ -175,45 +211,68 @@ class VolumeFull implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? filesystemType = sdkOmittedValue,
     Object? filesystemLabel = sdkOmittedValue,
-  }) => VolumeFull(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue) ? this.sizeGigabytes : sizeGigabytes as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as Region?,
-    filesystemType: identical(filesystemType, sdkOmittedValue) ? this.filesystemType : filesystemType as String?,
-    filesystemLabel: identical(filesystemLabel, sdkOmittedValue) ? this.filesystemLabel : filesystemLabel as String?,
-  );
+  }) =>
+      VolumeFull(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue)
+            ? this.sizeGigabytes
+            : sizeGigabytes as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as Region?,
+        filesystemType: identical(filesystemType, sdkOmittedValue)
+            ? this.filesystemType
+            : filesystemType as String?,
+        filesystemLabel: identical(filesystemLabel, sdkOmittedValue)
+            ? this.filesystemLabel
+            : filesystemLabel as String?,
+      );
 
-  factory VolumeFull.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeFull(
-    id: json['id'] as String?,
-    dropletIds: (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    sizeGigabytes: (json['size_gigabytes'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    region: json['region'] != null ? Region.fromJson(json['region'] as Map<String, dynamic>) : null,
-    filesystemType: json['filesystem_type'] as String?,
-    filesystemLabel: json['filesystem_label'] as String?,
-  ), json);
+  factory VolumeFull.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VolumeFull(
+        id: json['id'] as String?,
+        dropletIds: (json['droplet_ids'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        sizeGigabytes: (json['size_gigabytes'] as num?)?.toInt(),
+        createdAt: json['created_at'] as String?,
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+        region: json['region'] != null
+            ? Region.fromJson(json['region'] as Map<String, dynamic>)
+            : null,
+        filesystemType: json['filesystem_type'] as String?,
+        filesystemLabel: json['filesystem_label'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (dropletIds case final value?) 'droplet_ids': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (sizeGigabytes case final value?) 'size_gigabytes': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (tags case final value?) 'tags': value,
-    if (region case final value?) 'region': value.toJson(),
-    if (filesystemType case final value?) 'filesystem_type': value,
-    if (filesystemLabel case final value?) 'filesystem_label': value,
-  };
+        if (id case final value?) 'id': value,
+        if (dropletIds case final value?) 'droplet_ids': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (sizeGigabytes case final value?) 'size_gigabytes': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (tags case final value?) 'tags': value,
+        if (region case final value?) 'region': value.toJson(),
+        if (filesystemType case final value?) 'filesystem_type': value,
+        if (filesystemLabel case final value?) 'filesystem_label': value,
+      };
 }
 
 /// Typed representation of the `VolumeSnapshot` API schema.
@@ -225,16 +284,23 @@ class VolumeSnapshot implements SdkJsonModel {
 
   VolumeSnapshot Function({Snapshots? snapshot}) get copyWith => _copyWith;
 
-  VolumeSnapshot _copyWith({Object? snapshot = sdkOmittedValue}) => VolumeSnapshot(
-    snapshot: identical(snapshot, sdkOmittedValue) ? this.snapshot : snapshot as Snapshots?,
-  );
+  VolumeSnapshot _copyWith({Object? snapshot = sdkOmittedValue}) =>
+      VolumeSnapshot(
+        snapshot: identical(snapshot, sdkOmittedValue)
+            ? this.snapshot
+            : snapshot as Snapshots?,
+      );
 
-  factory VolumeSnapshot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeSnapshot(
-    snapshot: json['snapshot'] != null ? Snapshots.fromJson(json['snapshot'] as Map<String, dynamic>) : null,
-  ), json);
+  factory VolumeSnapshot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VolumeSnapshot(
+        snapshot: json['snapshot'] != null
+            ? Snapshots.fromJson(json['snapshot'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshot case final value?) 'snapshot': value.toJson(),
-  };
+        if (snapshot case final value?) 'snapshot': value.toJson(),
+      };
 }

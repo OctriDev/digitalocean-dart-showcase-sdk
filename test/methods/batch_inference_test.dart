@@ -4,8 +4,10 @@
 import 'dart:convert';
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/batch_inference.dart' as batch_inference_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/batch_inference.dart'
+    as batch_inference_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -20,11 +22,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceCancelBatch answers 401 with its declared error body', () async {
+    test('inferenceCancelBatch answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_cancel_batch', '401');
       await example.expectError(
         401,
-        () => batch_inference_methods.inferenceCancelBatch(config, batchId: '0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21'),
+        () => batch_inference_methods.inferenceCancelBatch(config,
+            batchId: '0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21'),
       );
     });
 
@@ -42,7 +46,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateBatch answers 400 with its declared error body', () async {
+    test('inferenceCreateBatch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_batch', '400');
       await example.expectError(
         400,
@@ -60,15 +65,18 @@ void main() {
 
     test('inferenceCreateBatchFile', () async {
       final example = MethodExample('inference_create_batch_file');
-      final actual = await batch_inference_methods.inferenceCreateBatchFile(config, fileName: 'batch_requests.jsonl');
+      final actual = await batch_inference_methods
+          .inferenceCreateBatchFile(config, fileName: 'batch_requests.jsonl');
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateBatchFile answers 400 with its declared error body', () async {
+    test('inferenceCreateBatchFile answers 400 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_batch_file', '400');
       await example.expectError(
         400,
-        () => batch_inference_methods.inferenceCreateBatchFile(config, fileName: 'batch_requests.jsonl'),
+        () => batch_inference_methods.inferenceCreateBatchFile(config,
+            fileName: 'batch_requests.jsonl'),
       );
     });
 
@@ -81,11 +89,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceGetBatch answers 401 with its declared error body', () async {
+    test('inferenceGetBatch answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_get_batch', '401');
       await example.expectError(
         401,
-        () => batch_inference_methods.inferenceGetBatch(config, batchId: '0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21'),
+        () => batch_inference_methods.inferenceGetBatch(config,
+            batchId: '0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21'),
       );
     });
 
@@ -98,11 +108,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceGetBatchResults answers 401 with its declared error body', () async {
+    test('inferenceGetBatchResults answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_get_batch_results', '401');
       await example.expectError(
         401,
-        () => batch_inference_methods.inferenceGetBatchResults(config, batchId: '0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21'),
+        () => batch_inference_methods.inferenceGetBatchResults(config,
+            batchId: '0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21'),
       );
     });
 
@@ -117,7 +129,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceListBatches answers 401 with its declared error body', () async {
+    test('inferenceListBatches answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_list_batches', '401');
       await example.expectError(
         401,
@@ -138,7 +151,8 @@ void main() {
       );
     });
 
-    test('inferenceUploadBatchFile answers 401 with its declared error body', () async {
+    test('inferenceUploadBatchFile answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_upload_batch_file', '401');
       await example.expectError(
         401,

@@ -14,15 +14,21 @@ class AddonsGet implements SdkJsonModel {
   AddonsGet Function({AddonsResource? resource}) get copyWith => _copyWith;
 
   AddonsGet _copyWith({Object? resource = sdkOmittedValue}) => AddonsGet(
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as AddonsResource?,
-  );
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as AddonsResource?,
+      );
 
-  factory AddonsGet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsGet(
-    resource: json['resource'] != null ? AddonsResource.fromJson(json['resource'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AddonsGet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AddonsGet(
+        resource: json['resource'] != null
+            ? AddonsResource.fromJson(json['resource'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resource case final value?) 'resource': value.toJson(),
-  };
+        if (resource case final value?) 'resource': value.toJson(),
+      };
 }

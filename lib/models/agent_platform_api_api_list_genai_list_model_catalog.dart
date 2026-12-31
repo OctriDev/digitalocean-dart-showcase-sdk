@@ -8,18 +8,25 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListModelCatalogOutput implements SdkJsonModel {
   /// All deployment availability values the client can offer in the availability filter UI.
   final List<String>? availableAvailability;
+
   /// All badge values the client can offer in the badges filter UI.
   final List<String>? availableBadges;
+
   /// All model type values the client can offer in the type filter UI.
   final List<String>? availableModelTypes;
+
   /// All provider values the client can offer in the provider filter UI.
   final List<String>? availableProviders;
+
   /// All sort-by field values the client can offer in the sort UI.
   final List<ApiModelCatalogSortBy>? availableSortBy;
+
   /// All sort-direction values the client can offer in the sort UI.
   final List<ApiSortDirection>? availableSortDirections;
+
   /// Optional array value serialized in the `data` wire field.
   final List<ApiModelCatalogEntry>? data;
+
   /// Meta information about the data set
   final ApiMeta? meta;
 
@@ -54,61 +61,97 @@ class ApiListModelCatalogOutput implements SdkJsonModel {
     Object? availableSortDirections = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ApiListModelCatalogOutput(
-    availableAvailability: identical(
-      availableAvailability,
-      sdkOmittedValue,
-    ) ? this.availableAvailability : availableAvailability as List<String>?,
-    availableBadges: identical(
-      availableBadges,
-      sdkOmittedValue,
-    ) ? this.availableBadges : availableBadges as List<String>?,
-    availableModelTypes: identical(
-      availableModelTypes,
-      sdkOmittedValue,
-    ) ? this.availableModelTypes : availableModelTypes as List<String>?,
-    availableProviders: identical(
-      availableProviders,
-      sdkOmittedValue,
-    ) ? this.availableProviders : availableProviders as List<String>?,
-    availableSortBy: identical(
-      availableSortBy,
-      sdkOmittedValue,
-    ) ? this.availableSortBy : availableSortBy as List<ApiModelCatalogSortBy>?,
-    availableSortDirections: identical(
-      availableSortDirections,
-      sdkOmittedValue,
-    ) ? this.availableSortDirections : availableSortDirections as List<ApiSortDirection>?,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<ApiModelCatalogEntry>?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-  );
+  }) =>
+      ApiListModelCatalogOutput(
+        availableAvailability: identical(
+          availableAvailability,
+          sdkOmittedValue,
+        )
+            ? this.availableAvailability
+            : availableAvailability as List<String>?,
+        availableBadges: identical(
+          availableBadges,
+          sdkOmittedValue,
+        )
+            ? this.availableBadges
+            : availableBadges as List<String>?,
+        availableModelTypes: identical(
+          availableModelTypes,
+          sdkOmittedValue,
+        )
+            ? this.availableModelTypes
+            : availableModelTypes as List<String>?,
+        availableProviders: identical(
+          availableProviders,
+          sdkOmittedValue,
+        )
+            ? this.availableProviders
+            : availableProviders as List<String>?,
+        availableSortBy: identical(
+          availableSortBy,
+          sdkOmittedValue,
+        )
+            ? this.availableSortBy
+            : availableSortBy as List<ApiModelCatalogSortBy>?,
+        availableSortDirections: identical(
+          availableSortDirections,
+          sdkOmittedValue,
+        )
+            ? this.availableSortDirections
+            : availableSortDirections as List<ApiSortDirection>?,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<ApiModelCatalogEntry>?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+      );
 
-  factory ApiListModelCatalogOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiListModelCatalogOutput(
-    availableAvailability: (json['available_availability'] as List?)?.map((e) => e as String).toList(),
-    availableBadges: (json['available_badges'] as List?)?.map((e) => e as String).toList(),
-    availableModelTypes: (json['available_model_types'] as List?)?.map((e) => e as String).toList(),
-    availableProviders: (json['available_providers'] as List?)?.map((e) => e as String).toList(),
-    availableSortBy: (json['available_sort_by'] as List?)?.map(
-      (e) => ApiModelCatalogSortBy.fromJson(e as String)
-    ).toList(),
-    availableSortDirections: (json['available_sort_directions'] as List?)?.map(
-      (e) => ApiSortDirection.fromJson(e as String)
-    ).toList(),
-    data: (json['data'] as List?)?.map((e) => ApiModelCatalogEntry.fromJson(e as Map<String, dynamic>)).toList(),
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiListModelCatalogOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListModelCatalogOutput(
+            availableAvailability: (json['available_availability'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            availableBadges: (json['available_badges'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            availableModelTypes: (json['available_model_types'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            availableProviders: (json['available_providers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            availableSortBy: (json['available_sort_by'] as List?)
+                ?.map((e) => ApiModelCatalogSortBy.fromJson(e as String))
+                .toList(),
+            availableSortDirections:
+                (json['available_sort_directions'] as List?)
+                    ?.map((e) => ApiSortDirection.fromJson(e as String))
+                    .toList(),
+            data: (json['data'] as List?)
+                ?.map((e) =>
+                    ApiModelCatalogEntry.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (availableAvailability case final value?) 'available_availability': value,
-    if (availableBadges case final value?) 'available_badges': value,
-    if (availableModelTypes case final value?) 'available_model_types': value,
-    if (availableProviders case final value?) 'available_providers': value,
-    if (availableSortBy case final value?) 'available_sort_by': value.map((item) => item.toJson()).toList(),
-    if (
-      availableSortDirections case final value?
-    ) 'available_sort_directions': value.map((item) => item.toJson()).toList(),
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (meta case final value?) 'meta': value.toJson(),
-  };
+        if (availableAvailability case final value?)
+          'available_availability': value,
+        if (availableBadges case final value?) 'available_badges': value,
+        if (availableModelTypes case final value?)
+          'available_model_types': value,
+        if (availableProviders case final value?) 'available_providers': value,
+        if (availableSortBy case final value?)
+          'available_sort_by': value.map((item) => item.toJson()).toList(),
+        if (availableSortDirections case final value?)
+          'available_sort_directions':
+              value.map((item) => item.toJson()).toList(),
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (meta case final value?) 'meta': value.toJson(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/reserved_ip_actions.dart' as reserved_ip_actions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/reserved_ip_actions.dart'
+    as reserved_ip_actions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,25 +21,30 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reservedIpsActionsGet answers 401 with its declared error body', () async {
+    test('reservedIpsActionsGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('reservedIPsActions_get', '401');
       await example.expectError(
         401,
-        () => reserved_ip_actions_methods.reservedIpsActionsGet(config, reservedIp: '45.55.96.47', actionId: 36804636),
+        () => reserved_ip_actions_methods.reservedIpsActionsGet(config,
+            reservedIp: '45.55.96.47', actionId: 36804636),
       );
     });
 
     test('reservedIpsActionsList', () async {
       final example = MethodExample('reservedIPsActions_list');
-      final actual = await reserved_ip_actions_methods.reservedIpsActionsList(config, reservedIp: '45.55.96.47');
+      final actual = await reserved_ip_actions_methods
+          .reservedIpsActionsList(config, reservedIp: '45.55.96.47');
       example.expectAnswer(actual);
     });
 
-    test('reservedIpsActionsList answers 401 with its declared error body', () async {
+    test('reservedIpsActionsList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('reservedIPsActions_list', '401');
       await example.expectError(
         401,
-        () => reserved_ip_actions_methods.reservedIpsActionsList(config, reservedIp: '45.55.96.47'),
+        () => reserved_ip_actions_methods.reservedIpsActionsList(config,
+            reservedIp: '45.55.96.47'),
       );
     });
 
@@ -51,7 +58,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reservedIpsActionsPost answers 401 with its declared error body', () async {
+    test('reservedIpsActionsPost answers 401 with its declared error body',
+        () async {
       final example = MethodExample('reservedIPsActions_post', '401');
       await example.expectError(
         401,

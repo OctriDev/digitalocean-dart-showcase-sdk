@@ -11,23 +11,31 @@ class ApiRegenerateAgentAPIKeyOutput implements SdkJsonModel {
 
   const ApiRegenerateAgentAPIKeyOutput({this.apiKeyInfo});
 
-  ApiRegenerateAgentAPIKeyOutput Function({ApiAgentAPIKeyInfo? apiKeyInfo}) get copyWith => _copyWith;
+  ApiRegenerateAgentAPIKeyOutput Function({ApiAgentAPIKeyInfo? apiKeyInfo})
+      get copyWith => _copyWith;
 
-  ApiRegenerateAgentAPIKeyOutput _copyWith({Object? apiKeyInfo = sdkOmittedValue}) => ApiRegenerateAgentAPIKeyOutput(
-    apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue) ? this.apiKeyInfo : apiKeyInfo as ApiAgentAPIKeyInfo?,
-  );
+  ApiRegenerateAgentAPIKeyOutput _copyWith(
+          {Object? apiKeyInfo = sdkOmittedValue}) =>
+      ApiRegenerateAgentAPIKeyOutput(
+        apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue)
+            ? this.apiKeyInfo
+            : apiKeyInfo as ApiAgentAPIKeyInfo?,
+      );
 
   factory ApiRegenerateAgentAPIKeyOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiRegenerateAgentAPIKeyOutput(
-    apiKeyInfo: json['api_key_info'] != null ? ApiAgentAPIKeyInfo.fromJson(
-      json['api_key_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiRegenerateAgentAPIKeyOutput(
+            apiKeyInfo: json['api_key_info'] != null
+                ? ApiAgentAPIKeyInfo.fromJson(
+                    json['api_key_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
-  };
+        if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
+      };
 }
 
 /// Typed representation of the `ApiRegenerateModelAPIKeyOutput` API schema.
@@ -37,21 +45,29 @@ class ApiRegenerateModelAPIKeyOutput implements SdkJsonModel {
 
   const ApiRegenerateModelAPIKeyOutput({this.apiKeyInfo});
 
-  ApiRegenerateModelAPIKeyOutput Function({ApiModelAPIKeyInfo? apiKeyInfo}) get copyWith => _copyWith;
+  ApiRegenerateModelAPIKeyOutput Function({ApiModelAPIKeyInfo? apiKeyInfo})
+      get copyWith => _copyWith;
 
-  ApiRegenerateModelAPIKeyOutput _copyWith({Object? apiKeyInfo = sdkOmittedValue}) => ApiRegenerateModelAPIKeyOutput(
-    apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue) ? this.apiKeyInfo : apiKeyInfo as ApiModelAPIKeyInfo?,
-  );
+  ApiRegenerateModelAPIKeyOutput _copyWith(
+          {Object? apiKeyInfo = sdkOmittedValue}) =>
+      ApiRegenerateModelAPIKeyOutput(
+        apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue)
+            ? this.apiKeyInfo
+            : apiKeyInfo as ApiModelAPIKeyInfo?,
+      );
 
   factory ApiRegenerateModelAPIKeyOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiRegenerateModelAPIKeyOutput(
-    apiKeyInfo: json['api_key_info'] != null ? ApiModelAPIKeyInfo.fromJson(
-      json['api_key_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiRegenerateModelAPIKeyOutput(
+            apiKeyInfo: json['api_key_info'] != null
+                ? ApiModelAPIKeyInfo.fromJson(
+                    json['api_key_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
-  };
+        if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
+      };
 }

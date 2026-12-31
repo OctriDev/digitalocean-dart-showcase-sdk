@@ -8,36 +8,46 @@ part of 'load_balancers.dart';
 class Domains implements SdkJsonModel {
   /// FQDN to associate with a Global load balancer.
   final String? name;
+
   /// A boolean value indicating if the domain is already managed by DigitalOcean. If true, all A and AAAA records
   /// required to enable Global load balancers will be automatically added.
   final bool? isManaged;
+
   /// The ID of the TLS certificate used for SSL termination.
   final String? certificateId;
 
   const Domains({this.name, this.isManaged, this.certificateId});
 
-  Domains Function({String? name, bool? isManaged, String? certificateId}) get copyWith => _copyWith;
+  Domains Function({String? name, bool? isManaged, String? certificateId})
+      get copyWith => _copyWith;
 
   Domains _copyWith({
     Object? name = sdkOmittedValue,
     Object? isManaged = sdkOmittedValue,
     Object? certificateId = sdkOmittedValue,
-  }) => Domains(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    isManaged: identical(isManaged, sdkOmittedValue) ? this.isManaged : isManaged as bool?,
-    certificateId: identical(certificateId, sdkOmittedValue) ? this.certificateId : certificateId as String?,
-  );
+  }) =>
+      Domains(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        isManaged: identical(isManaged, sdkOmittedValue)
+            ? this.isManaged
+            : isManaged as bool?,
+        certificateId: identical(certificateId, sdkOmittedValue)
+            ? this.certificateId
+            : certificateId as String?,
+      );
 
-  factory Domains.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Domains(
-    name: json['name'] as String?,
-    isManaged: json['is_managed'] as bool?,
-    certificateId: json['certificate_id'] as String?,
-  ), json);
+  factory Domains.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Domains(
+        name: json['name'] as String?,
+        isManaged: json['is_managed'] as bool?,
+        certificateId: json['certificate_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (isManaged case final value?) 'is_managed': value,
-    if (certificateId case final value?) 'certificate_id': value,
-  };
+        if (name case final value?) 'name': value,
+        if (isManaged case final value?) 'is_managed': value,
+        if (certificateId case final value?) 'certificate_id': value,
+      };
 }

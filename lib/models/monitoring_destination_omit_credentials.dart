@@ -8,15 +8,19 @@ part of 'monitoring.dart';
 class DestinationOmitCredentials implements SdkJsonModel {
   /// A unique identifier for a destination.
   final String? id;
+
   /// destination name
   final String? name;
+
   /// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
   /// cluster or `opensearch_ext` for an externally managed one.
   final DestinationOmitCredentialsType? type;
+
   /// OpenSearch destination configuration with `credentials` omitted.
   final OpensearchConfigOmitCredentials? config;
 
-  const DestinationOmitCredentials({this.id, this.name, this.type, this.config});
+  const DestinationOmitCredentials(
+      {this.id, this.name, this.type, this.config});
 
   DestinationOmitCredentials Function({
     String? id,
@@ -30,27 +34,39 @@ class DestinationOmitCredentials implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => DestinationOmitCredentials(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DestinationOmitCredentialsType?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as OpensearchConfigOmitCredentials?,
-  );
+  }) =>
+      DestinationOmitCredentials(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DestinationOmitCredentialsType?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as OpensearchConfigOmitCredentials?,
+      );
 
-  factory DestinationOmitCredentials.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DestinationOmitCredentials(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    type: json['type'] != null ? DestinationOmitCredentialsType.fromJson(json['type'] as String) : null,
-    config: json['config'] != null
-      ? OpensearchConfigOmitCredentials.fromJson(json['config'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory DestinationOmitCredentials.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DestinationOmitCredentials(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            type: json['type'] != null
+                ? DestinationOmitCredentialsType.fromJson(
+                    json['type'] as String)
+                : null,
+            config: json['config'] != null
+                ? OpensearchConfigOmitCredentials.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (config case final value?) 'config': value.toJson(),
+      };
 }

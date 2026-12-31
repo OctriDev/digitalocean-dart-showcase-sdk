@@ -7,47 +7,66 @@ part of 'images.dart';
 /// Typed representation of the `AllImages` API schema.
 class AllImages implements SdkJsonModel {
   final List<Image> images;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllImages({required this.images, this.links, required this.meta});
 
-  AllImages Function({List<Image> images, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllImages Function(
+      {List<Image> images,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllImages _copyWith({
     Object? images = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllImages(
-    images: identical(images, sdkOmittedValue) ? this.images : images as List<Image>,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllImages(
+        images: identical(images, sdkOmittedValue)
+            ? this.images
+            : images as List<Image>,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllImages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllImages(
-    images: sdkRequired<List<Image>>(
-      (json['images'] as List?)?.map((e) => Image.fromJson(e as Map<String, dynamic>)).toList(),
-      'images',
-    ),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllImages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllImages(
+        images: sdkRequired<List<Image>>(
+          (json['images'] as List?)
+              ?.map((e) => Image.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'images',
+        ),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'images': images.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        'images': images.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 final class ImagesListType {
-
   final String value;
 
   const ImagesListType._(this.value);
@@ -59,10 +78,13 @@ final class ImagesListType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImagesListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImagesListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

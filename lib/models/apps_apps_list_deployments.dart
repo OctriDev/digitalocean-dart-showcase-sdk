@@ -7,12 +7,15 @@ part of 'apps_apps.dart';
 /// Typed representation of the `AppsDeploymentsResponse` API schema.
 class AppsDeploymentsResponse implements SdkJsonModel {
   final List<AppsDeployment>? deployments;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
-  const AppsDeploymentsResponse({this.deployments, this.links, required this.meta});
+  const AppsDeploymentsResponse(
+      {this.deployments, this.links, required this.meta});
 
   AppsDeploymentsResponse Function({
     List<AppsDeployment>? deployments,
@@ -24,27 +27,43 @@ class AppsDeploymentsResponse implements SdkJsonModel {
     Object? deployments = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AppsDeploymentsResponse(
-    deployments: identical(deployments, sdkOmittedValue) ? this.deployments : deployments as List<AppsDeployment>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AppsDeploymentsResponse(
+        deployments: identical(deployments, sdkOmittedValue)
+            ? this.deployments
+            : deployments as List<AppsDeployment>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AppsDeploymentsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeploymentsResponse(
-    deployments: (json['deployments'] as List?)?.map(
-      (e) => AppsDeployment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AppsDeploymentsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeploymentsResponse(
+            deployments: (json['deployments'] as List?)
+                ?.map((e) => AppsDeployment.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deployments case final value?) 'deployments': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (deployments case final value?)
+          'deployments': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

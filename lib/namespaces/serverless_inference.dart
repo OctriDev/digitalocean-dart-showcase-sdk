@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class ServerlessInferenceNamespace {
   final ClientConfig _config;
   ServerlessInferenceNamespace(ClientConfig config) : _config = config;
+
   /// Creates a model response for the given chat conversation.
   Future<ChatCompletionResponse> inferenceCreateChatCompletion(
       {required List<ChatMessage> messages,
@@ -275,7 +276,8 @@ class ServerlessInferenceNamespace {
   /// availability.
   Future<ListModelsResponse> inferenceListModels(
       {RequestOptions? requestOptions}) async {
-    return serverless_inference_methods.inferenceListModels(_config, requestOptions: requestOptions);
+    return serverless_inference_methods.inferenceListModels(_config,
+        requestOptions: requestOptions);
   }
 
   /// Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat
@@ -425,7 +427,8 @@ class ServerlessInferenceNamespace {
   /// `completed` or `failed`.
   Future<VideoGeneration> inferenceGetVideo(
       {required String videoId, RequestOptions? requestOptions}) async {
-    return serverless_inference_methods.inferenceGetVideo(_config, videoId: videoId, requestOptions: requestOptions);
+    return serverless_inference_methods.inferenceGetVideo(_config,
+        videoId: videoId, requestOptions: requestOptions);
   }
 
   /// Downloads the generated MP4 for a completed video generation job.
@@ -437,5 +440,4 @@ class ServerlessInferenceNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

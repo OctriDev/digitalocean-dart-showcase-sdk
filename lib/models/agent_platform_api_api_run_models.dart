@@ -8,10 +8,13 @@ part of 'agent_platform_api_api_run.dart';
 class ApiRunEvaluationTestCaseInputPublic implements SdkJsonModel {
   /// Agent deployment names to run the test case against.
   final List<String>? agentDeploymentNames;
+
   /// Agent UUIDs to run the test case against (legacy agents).
   final List<String>? agentUuids;
+
   /// The name of the run.
   final String? runName;
+
   /// Test-case UUID to run
   final String? testCaseUuid;
 
@@ -34,31 +37,48 @@ class ApiRunEvaluationTestCaseInputPublic implements SdkJsonModel {
     Object? agentUuids = sdkOmittedValue,
     Object? runName = sdkOmittedValue,
     Object? testCaseUuid = sdkOmittedValue,
-  }) => ApiRunEvaluationTestCaseInputPublic(
-    agentDeploymentNames: identical(
-      agentDeploymentNames,
-      sdkOmittedValue,
-    ) ? this.agentDeploymentNames : agentDeploymentNames as List<String>?,
-    agentUuids: identical(agentUuids, sdkOmittedValue) ? this.agentUuids : agentUuids as List<String>?,
-    runName: identical(runName, sdkOmittedValue) ? this.runName : runName as String?,
-    testCaseUuid: identical(testCaseUuid, sdkOmittedValue) ? this.testCaseUuid : testCaseUuid as String?,
-  );
+  }) =>
+      ApiRunEvaluationTestCaseInputPublic(
+        agentDeploymentNames: identical(
+          agentDeploymentNames,
+          sdkOmittedValue,
+        )
+            ? this.agentDeploymentNames
+            : agentDeploymentNames as List<String>?,
+        agentUuids: identical(agentUuids, sdkOmittedValue)
+            ? this.agentUuids
+            : agentUuids as List<String>?,
+        runName: identical(runName, sdkOmittedValue)
+            ? this.runName
+            : runName as String?,
+        testCaseUuid: identical(testCaseUuid, sdkOmittedValue)
+            ? this.testCaseUuid
+            : testCaseUuid as String?,
+      );
 
-  factory ApiRunEvaluationTestCaseInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiRunEvaluationTestCaseInputPublic(
-    agentDeploymentNames: (json['agent_deployment_names'] as List?)?.map((e) => e as String).toList(),
-    agentUuids: (json['agent_uuids'] as List?)?.map((e) => e as String).toList(),
-    runName: json['run_name'] as String?,
-    testCaseUuid: json['test_case_uuid'] as String?,
-  ), json);
+  factory ApiRunEvaluationTestCaseInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiRunEvaluationTestCaseInputPublic(
+            agentDeploymentNames: (json['agent_deployment_names'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            agentUuids: (json['agent_uuids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            runName: json['run_name'] as String?,
+            testCaseUuid: json['test_case_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentDeploymentNames case final value?) 'agent_deployment_names': value,
-    if (agentUuids case final value?) 'agent_uuids': value,
-    if (runName case final value?) 'run_name': value,
-    if (testCaseUuid case final value?) 'test_case_uuid': value,
-  };
+        if (agentDeploymentNames case final value?)
+          'agent_deployment_names': value,
+        if (agentUuids case final value?) 'agent_uuids': value,
+        if (runName case final value?) 'run_name': value,
+        if (testCaseUuid case final value?) 'test_case_uuid': value,
+      };
 }
 
 /// Typed representation of the `ApiRunEvaluationTestCaseOutput` API schema.
@@ -68,24 +88,31 @@ class ApiRunEvaluationTestCaseOutput implements SdkJsonModel {
 
   const ApiRunEvaluationTestCaseOutput({this.evaluationRunUuids});
 
-  ApiRunEvaluationTestCaseOutput Function({List<String>? evaluationRunUuids}) get copyWith => _copyWith;
+  ApiRunEvaluationTestCaseOutput Function({List<String>? evaluationRunUuids})
+      get copyWith => _copyWith;
 
-  ApiRunEvaluationTestCaseOutput _copyWith({
-    Object? evaluationRunUuids = sdkOmittedValue
-  }) => ApiRunEvaluationTestCaseOutput(
-    evaluationRunUuids: identical(
-      evaluationRunUuids,
-      sdkOmittedValue,
-    ) ? this.evaluationRunUuids : evaluationRunUuids as List<String>?,
-  );
+  ApiRunEvaluationTestCaseOutput _copyWith(
+          {Object? evaluationRunUuids = sdkOmittedValue}) =>
+      ApiRunEvaluationTestCaseOutput(
+        evaluationRunUuids: identical(
+          evaluationRunUuids,
+          sdkOmittedValue,
+        )
+            ? this.evaluationRunUuids
+            : evaluationRunUuids as List<String>?,
+      );
 
   factory ApiRunEvaluationTestCaseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiRunEvaluationTestCaseOutput(
-    evaluationRunUuids: (json['evaluation_run_uuids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ApiRunEvaluationTestCaseOutput(
+            evaluationRunUuids: (json['evaluation_run_uuids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluationRunUuids case final value?) 'evaluation_run_uuids': value,
-  };
+        if (evaluationRunUuids case final value?) 'evaluation_run_uuids': value,
+      };
 }

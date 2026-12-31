@@ -8,103 +8,143 @@ part of 'databases_opensearch.dart';
 class OpensearchAdvancedConfig implements SdkJsonModel {
   /// Maximum content length for HTTP requests to the OpenSearch HTTP API, in bytes.
   final int? httpMaxContentLengthBytes;
+
   /// Maximum size of allowed headers, in bytes.
   final int? httpMaxHeaderSizeBytes;
+
   /// Maximum length of an HTTP URL, in bytes.
   final int? httpMaxInitialLineLengthBytes;
+
   /// Maximum number of clauses Lucene BooleanQuery can have. Only increase it if necessary, as it may cause performance
   /// issues.
   final int? indicesQueryBoolMaxClauseCount;
+
   /// Maximum amount of heap memory used for field data cache, expressed as a percentage. Decreasing the value too much
   /// will increase overhead of loading field data. Increasing the value too much will decrease amount of heap available
   /// for other operations.
   final int? indicesFielddataCacheSizePercentage;
+
   /// Total amount of heap used for indexing buffer before writing segments to disk, expressed as a percentage. Too low
   /// value will slow down indexing; too high value will increase indexing performance but causes performance issues for
   /// query performance.
   final int? indicesMemoryIndexBufferSizePercentage;
+
   /// Minimum amount of heap used for indexing buffer before writing segments to disk, in mb. Works in conjunction with
   /// indices_memory_index_buffer_size_percentage, each being enforced.
   final int? indicesMemoryMinIndexBufferSizeMb;
+
   /// Maximum amount of heap used for indexing buffer before writing segments to disk, in mb. Works in conjunction with
   /// indices_memory_index_buffer_size_percentage, each being enforced. The default is unbounded.
   final int? indicesMemoryMaxIndexBufferSizeMb;
+
   /// Maximum amount of heap used for query cache. Too low value will decrease query performance and increase
   /// performance for other operations; too high value will cause issues with other functionality.
   final int? indicesQueriesCacheSizePercentage;
+
   /// Limits total inbound and outbound recovery traffic for each node, expressed in mb per second. Applies to both peer
   /// recoveries as well as snapshot recoveries (i.e., restores from a snapshot).
   final int? indicesRecoveryMaxMbPerSec;
+
   /// Maximum number of file chunks sent in parallel for each recovery.
   final int? indicesRecoveryMaxConcurrentFileChunks;
+
   /// Number of workers in the search operation thread pool. Do note this may have maximum value depending on CPU count -
   /// value is automatically lowered if set to higher than maximum value.
   final int? threadPoolSearchSize;
+
   /// Number of workers in the search throttled operation thread pool. This pool is used for searching frozen indices.
   /// Do note this may have maximum value depending on CPU count - value is automatically lowered if set to higher than
   /// maximum value.
   final int? threadPoolSearchThrottledSize;
+
   /// Number of workers in the get operation thread pool. Do note this may have maximum value depending on CPU count -
   /// value is automatically lowered if set to higher than maximum value.
   final int? threadPoolGetSize;
+
   /// Number of workers in the analyze operation thread pool. Do note this may have maximum value depending on CPU count -
   /// value is automatically lowered if set to higher than maximum value.
   final int? threadPoolAnalyzeSize;
+
   /// Number of workers in the write operation thread pool. Do note this may have maximum value depending on CPU count -
   /// value is automatically lowered if set to higher than maximum value.
   final int? threadPoolWriteSize;
+
   /// Number of workers in the force merge operation thread pool. This pool is used for forcing a merge between shards
   /// of one or more indices. Do note this may have maximum value depending on CPU count - value is automatically
   /// lowered if set to higher than maximum value.
   final int? threadPoolForceMergeSize;
+
   /// Size of queue for operations in the search thread pool.
   final int? threadPoolSearchQueueSize;
+
   /// Size of queue for operations in the search throttled thread pool.
   final int? threadPoolSearchThrottledQueueSize;
+
   /// Size of queue for operations in the get thread pool.
   final int? threadPoolGetQueueSize;
+
   /// Size of queue for operations in the analyze thread pool.
   final int? threadPoolAnalyzeQueueSize;
+
   /// Size of queue for operations in the write thread pool.
   final int? threadPoolWriteQueueSize;
+
   /// Specifies whether ISM is enabled or not.
   final bool? ismEnabled;
+
   /// Specifies whether audit history is enabled or not. The logs from ISM are automatically indexed to a logs document.
   final bool? ismHistoryEnabled;
+
   /// Maximum age before rolling over the audit history index, in hours.
   final int? ismHistoryMaxAgeHours;
+
   /// Maximum number of documents before rolling over the audit history index.
   final int? ismHistoryMaxDocs;
+
   /// The time between rollover checks for the audit history index, in hours.
   final int? ismHistoryRolloverCheckPeriodHours;
+
   /// Length of time long audit history indices are kept, in days.
   final int? ismHistoryRolloverRetentionPeriodDays;
+
   /// Maximum number of aggregation buckets allowed in a single response.
   final int? searchMaxBuckets;
+
   /// Specifices whether to allow automatic creation of indices.
   final bool? actionAutoCreateIndexEnabled;
+
   /// Specifies whether to allow security audit logging.
   final bool? enableSecurityAudit;
+
   /// Specifies whether to require explicit index names when deleting indices.
   final bool? actionDestructiveRequiresName;
+
   /// Maximum number of shards allowed per data node.
   final int? clusterMaxShardsPerNode;
+
   /// Compatibility mode sets OpenSearch to report its version as 7.10 so clients continue to work.
   final bool? overrideMainResponseVersion;
+
   /// Limits the number of inline script compilations within a period of time. Default is use-context
   final String? scriptMaxCompilationsRate;
+
   /// Maximum concurrent incoming/outgoing shard recoveries (normally replicas) are allowed to happen per node .
   final int? clusterRoutingAllocationNodeConcurrentRecoveries;
+
   /// Allowlist of remote IP addresses for reindexing. Changing this value will cause all OpenSearch instances to
   /// restart.
   final List<String>? reindexRemoteWhitelist;
+
   /// Enable or disable filtering of alerting by backend roles.
   final bool? pluginsAlertingFilterByBackendRolesEnabled;
+
   /// Enable or disable KNN memory circuit breaker.
   final bool? knnMemoryCircuitBreakerEnabled;
+
   /// Maximum amount of memory in percentage that can be used for the KNN index. Defaults to 50% of the JVM heap size. 0
   /// is used to set it to null which can be used to invalidate caches.
   final int? knnMemoryCircuitBreakerLimit;
+
   /// DigitalOcean automatically resets the `index.refresh_interval` to the default value (once per second) to ensure
   /// that new documents are quickly available for search queries. If you are setting your own refresh intervals, you
   /// can disable this by setting this field to true.
@@ -240,261 +280,423 @@ class OpensearchAdvancedConfig implements SdkJsonModel {
     Object? knnMemoryCircuitBreakerEnabled = sdkOmittedValue,
     Object? knnMemoryCircuitBreakerLimit = sdkOmittedValue,
     Object? keepIndexRefreshInterval = sdkOmittedValue,
-  }) => OpensearchAdvancedConfig(
-    httpMaxContentLengthBytes: identical(
-      httpMaxContentLengthBytes,
-      sdkOmittedValue,
-    ) ? this.httpMaxContentLengthBytes : httpMaxContentLengthBytes as int?,
-    httpMaxHeaderSizeBytes: identical(
-      httpMaxHeaderSizeBytes,
-      sdkOmittedValue,
-    ) ? this.httpMaxHeaderSizeBytes : httpMaxHeaderSizeBytes as int?,
-    httpMaxInitialLineLengthBytes: identical(
-      httpMaxInitialLineLengthBytes,
-      sdkOmittedValue,
-    ) ? this.httpMaxInitialLineLengthBytes : httpMaxInitialLineLengthBytes as int?,
-    indicesQueryBoolMaxClauseCount: identical(
-      indicesQueryBoolMaxClauseCount,
-      sdkOmittedValue,
-    ) ? this.indicesQueryBoolMaxClauseCount : indicesQueryBoolMaxClauseCount as int?,
-    indicesFielddataCacheSizePercentage: identical(
-      indicesFielddataCacheSizePercentage,
-      sdkOmittedValue,
-    ) ? this.indicesFielddataCacheSizePercentage : indicesFielddataCacheSizePercentage as int?,
-    indicesMemoryIndexBufferSizePercentage: identical(
-      indicesMemoryIndexBufferSizePercentage,
-      sdkOmittedValue,
-    ) ? this.indicesMemoryIndexBufferSizePercentage : indicesMemoryIndexBufferSizePercentage as int?,
-    indicesMemoryMinIndexBufferSizeMb: identical(
-      indicesMemoryMinIndexBufferSizeMb,
-      sdkOmittedValue,
-    ) ? this.indicesMemoryMinIndexBufferSizeMb : indicesMemoryMinIndexBufferSizeMb as int?,
-    indicesMemoryMaxIndexBufferSizeMb: identical(
-      indicesMemoryMaxIndexBufferSizeMb,
-      sdkOmittedValue,
-    ) ? this.indicesMemoryMaxIndexBufferSizeMb : indicesMemoryMaxIndexBufferSizeMb as int?,
-    indicesQueriesCacheSizePercentage: identical(
-      indicesQueriesCacheSizePercentage,
-      sdkOmittedValue,
-    ) ? this.indicesQueriesCacheSizePercentage : indicesQueriesCacheSizePercentage as int?,
-    indicesRecoveryMaxMbPerSec: identical(
-      indicesRecoveryMaxMbPerSec,
-      sdkOmittedValue,
-    ) ? this.indicesRecoveryMaxMbPerSec : indicesRecoveryMaxMbPerSec as int?,
-    indicesRecoveryMaxConcurrentFileChunks: identical(
-      indicesRecoveryMaxConcurrentFileChunks,
-      sdkOmittedValue,
-    ) ? this.indicesRecoveryMaxConcurrentFileChunks : indicesRecoveryMaxConcurrentFileChunks as int?,
-    threadPoolSearchSize: identical(
-      threadPoolSearchSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolSearchSize : threadPoolSearchSize as int?,
-    threadPoolSearchThrottledSize: identical(
-      threadPoolSearchThrottledSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolSearchThrottledSize : threadPoolSearchThrottledSize as int?,
-    threadPoolGetSize: identical(
-      threadPoolGetSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolGetSize : threadPoolGetSize as int?,
-    threadPoolAnalyzeSize: identical(
-      threadPoolAnalyzeSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolAnalyzeSize : threadPoolAnalyzeSize as int?,
-    threadPoolWriteSize: identical(
-      threadPoolWriteSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolWriteSize : threadPoolWriteSize as int?,
-    threadPoolForceMergeSize: identical(
-      threadPoolForceMergeSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolForceMergeSize : threadPoolForceMergeSize as int?,
-    threadPoolSearchQueueSize: identical(
-      threadPoolSearchQueueSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolSearchQueueSize : threadPoolSearchQueueSize as int?,
-    threadPoolSearchThrottledQueueSize: identical(
-      threadPoolSearchThrottledQueueSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolSearchThrottledQueueSize : threadPoolSearchThrottledQueueSize as int?,
-    threadPoolGetQueueSize: identical(
-      threadPoolGetQueueSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolGetQueueSize : threadPoolGetQueueSize as int?,
-    threadPoolAnalyzeQueueSize: identical(
-      threadPoolAnalyzeQueueSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolAnalyzeQueueSize : threadPoolAnalyzeQueueSize as int?,
-    threadPoolWriteQueueSize: identical(
-      threadPoolWriteQueueSize,
-      sdkOmittedValue,
-    ) ? this.threadPoolWriteQueueSize : threadPoolWriteQueueSize as int?,
-    ismEnabled: identical(ismEnabled, sdkOmittedValue) ? this.ismEnabled : ismEnabled as bool?,
-    ismHistoryEnabled: identical(
-      ismHistoryEnabled,
-      sdkOmittedValue,
-    ) ? this.ismHistoryEnabled : ismHistoryEnabled as bool?,
-    ismHistoryMaxAgeHours: identical(
-      ismHistoryMaxAgeHours,
-      sdkOmittedValue,
-    ) ? this.ismHistoryMaxAgeHours : ismHistoryMaxAgeHours as int?,
-    ismHistoryMaxDocs: identical(
-      ismHistoryMaxDocs,
-      sdkOmittedValue,
-    ) ? this.ismHistoryMaxDocs : ismHistoryMaxDocs as int?,
-    ismHistoryRolloverCheckPeriodHours: identical(
-      ismHistoryRolloverCheckPeriodHours,
-      sdkOmittedValue,
-    ) ? this.ismHistoryRolloverCheckPeriodHours : ismHistoryRolloverCheckPeriodHours as int?,
-    ismHistoryRolloverRetentionPeriodDays: identical(
-      ismHistoryRolloverRetentionPeriodDays,
-      sdkOmittedValue,
-    ) ? this.ismHistoryRolloverRetentionPeriodDays : ismHistoryRolloverRetentionPeriodDays as int?,
-    searchMaxBuckets: identical(searchMaxBuckets, sdkOmittedValue) ? this.searchMaxBuckets : searchMaxBuckets as int?,
-    actionAutoCreateIndexEnabled: identical(
-      actionAutoCreateIndexEnabled,
-      sdkOmittedValue,
-    ) ? this.actionAutoCreateIndexEnabled : actionAutoCreateIndexEnabled as bool?,
-    enableSecurityAudit: identical(
-      enableSecurityAudit,
-      sdkOmittedValue,
-    ) ? this.enableSecurityAudit : enableSecurityAudit as bool?,
-    actionDestructiveRequiresName: identical(
-      actionDestructiveRequiresName,
-      sdkOmittedValue,
-    ) ? this.actionDestructiveRequiresName : actionDestructiveRequiresName as bool?,
-    clusterMaxShardsPerNode: identical(
-      clusterMaxShardsPerNode,
-      sdkOmittedValue,
-    ) ? this.clusterMaxShardsPerNode : clusterMaxShardsPerNode as int?,
-    overrideMainResponseVersion: identical(
-      overrideMainResponseVersion,
-      sdkOmittedValue,
-    ) ? this.overrideMainResponseVersion : overrideMainResponseVersion as bool?,
-    scriptMaxCompilationsRate: identical(
-      scriptMaxCompilationsRate,
-      sdkOmittedValue,
-    ) ? this.scriptMaxCompilationsRate : scriptMaxCompilationsRate as String?,
-    clusterRoutingAllocationNodeConcurrentRecoveries: identical(
-      clusterRoutingAllocationNodeConcurrentRecoveries,
-      sdkOmittedValue,
-    )
-      ? this.clusterRoutingAllocationNodeConcurrentRecoveries
-      : clusterRoutingAllocationNodeConcurrentRecoveries as int?,
-    reindexRemoteWhitelist: identical(
-      reindexRemoteWhitelist,
-      sdkOmittedValue,
-    ) ? this.reindexRemoteWhitelist : reindexRemoteWhitelist as List<String>?,
-    pluginsAlertingFilterByBackendRolesEnabled: identical(
-      pluginsAlertingFilterByBackendRolesEnabled,
-      sdkOmittedValue,
-    ) ? this.pluginsAlertingFilterByBackendRolesEnabled : pluginsAlertingFilterByBackendRolesEnabled as bool?,
-    knnMemoryCircuitBreakerEnabled: identical(
-      knnMemoryCircuitBreakerEnabled,
-      sdkOmittedValue,
-    ) ? this.knnMemoryCircuitBreakerEnabled : knnMemoryCircuitBreakerEnabled as bool?,
-    knnMemoryCircuitBreakerLimit: identical(
-      knnMemoryCircuitBreakerLimit,
-      sdkOmittedValue,
-    ) ? this.knnMemoryCircuitBreakerLimit : knnMemoryCircuitBreakerLimit as int?,
-    keepIndexRefreshInterval: identical(
-      keepIndexRefreshInterval,
-      sdkOmittedValue,
-    ) ? this.keepIndexRefreshInterval : keepIndexRefreshInterval as bool?,
-  );
+  }) =>
+      OpensearchAdvancedConfig(
+        httpMaxContentLengthBytes: identical(
+          httpMaxContentLengthBytes,
+          sdkOmittedValue,
+        )
+            ? this.httpMaxContentLengthBytes
+            : httpMaxContentLengthBytes as int?,
+        httpMaxHeaderSizeBytes: identical(
+          httpMaxHeaderSizeBytes,
+          sdkOmittedValue,
+        )
+            ? this.httpMaxHeaderSizeBytes
+            : httpMaxHeaderSizeBytes as int?,
+        httpMaxInitialLineLengthBytes: identical(
+          httpMaxInitialLineLengthBytes,
+          sdkOmittedValue,
+        )
+            ? this.httpMaxInitialLineLengthBytes
+            : httpMaxInitialLineLengthBytes as int?,
+        indicesQueryBoolMaxClauseCount: identical(
+          indicesQueryBoolMaxClauseCount,
+          sdkOmittedValue,
+        )
+            ? this.indicesQueryBoolMaxClauseCount
+            : indicesQueryBoolMaxClauseCount as int?,
+        indicesFielddataCacheSizePercentage: identical(
+          indicesFielddataCacheSizePercentage,
+          sdkOmittedValue,
+        )
+            ? this.indicesFielddataCacheSizePercentage
+            : indicesFielddataCacheSizePercentage as int?,
+        indicesMemoryIndexBufferSizePercentage: identical(
+          indicesMemoryIndexBufferSizePercentage,
+          sdkOmittedValue,
+        )
+            ? this.indicesMemoryIndexBufferSizePercentage
+            : indicesMemoryIndexBufferSizePercentage as int?,
+        indicesMemoryMinIndexBufferSizeMb: identical(
+          indicesMemoryMinIndexBufferSizeMb,
+          sdkOmittedValue,
+        )
+            ? this.indicesMemoryMinIndexBufferSizeMb
+            : indicesMemoryMinIndexBufferSizeMb as int?,
+        indicesMemoryMaxIndexBufferSizeMb: identical(
+          indicesMemoryMaxIndexBufferSizeMb,
+          sdkOmittedValue,
+        )
+            ? this.indicesMemoryMaxIndexBufferSizeMb
+            : indicesMemoryMaxIndexBufferSizeMb as int?,
+        indicesQueriesCacheSizePercentage: identical(
+          indicesQueriesCacheSizePercentage,
+          sdkOmittedValue,
+        )
+            ? this.indicesQueriesCacheSizePercentage
+            : indicesQueriesCacheSizePercentage as int?,
+        indicesRecoveryMaxMbPerSec: identical(
+          indicesRecoveryMaxMbPerSec,
+          sdkOmittedValue,
+        )
+            ? this.indicesRecoveryMaxMbPerSec
+            : indicesRecoveryMaxMbPerSec as int?,
+        indicesRecoveryMaxConcurrentFileChunks: identical(
+          indicesRecoveryMaxConcurrentFileChunks,
+          sdkOmittedValue,
+        )
+            ? this.indicesRecoveryMaxConcurrentFileChunks
+            : indicesRecoveryMaxConcurrentFileChunks as int?,
+        threadPoolSearchSize: identical(
+          threadPoolSearchSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolSearchSize
+            : threadPoolSearchSize as int?,
+        threadPoolSearchThrottledSize: identical(
+          threadPoolSearchThrottledSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolSearchThrottledSize
+            : threadPoolSearchThrottledSize as int?,
+        threadPoolGetSize: identical(
+          threadPoolGetSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolGetSize
+            : threadPoolGetSize as int?,
+        threadPoolAnalyzeSize: identical(
+          threadPoolAnalyzeSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolAnalyzeSize
+            : threadPoolAnalyzeSize as int?,
+        threadPoolWriteSize: identical(
+          threadPoolWriteSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolWriteSize
+            : threadPoolWriteSize as int?,
+        threadPoolForceMergeSize: identical(
+          threadPoolForceMergeSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolForceMergeSize
+            : threadPoolForceMergeSize as int?,
+        threadPoolSearchQueueSize: identical(
+          threadPoolSearchQueueSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolSearchQueueSize
+            : threadPoolSearchQueueSize as int?,
+        threadPoolSearchThrottledQueueSize: identical(
+          threadPoolSearchThrottledQueueSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolSearchThrottledQueueSize
+            : threadPoolSearchThrottledQueueSize as int?,
+        threadPoolGetQueueSize: identical(
+          threadPoolGetQueueSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolGetQueueSize
+            : threadPoolGetQueueSize as int?,
+        threadPoolAnalyzeQueueSize: identical(
+          threadPoolAnalyzeQueueSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolAnalyzeQueueSize
+            : threadPoolAnalyzeQueueSize as int?,
+        threadPoolWriteQueueSize: identical(
+          threadPoolWriteQueueSize,
+          sdkOmittedValue,
+        )
+            ? this.threadPoolWriteQueueSize
+            : threadPoolWriteQueueSize as int?,
+        ismEnabled: identical(ismEnabled, sdkOmittedValue)
+            ? this.ismEnabled
+            : ismEnabled as bool?,
+        ismHistoryEnabled: identical(
+          ismHistoryEnabled,
+          sdkOmittedValue,
+        )
+            ? this.ismHistoryEnabled
+            : ismHistoryEnabled as bool?,
+        ismHistoryMaxAgeHours: identical(
+          ismHistoryMaxAgeHours,
+          sdkOmittedValue,
+        )
+            ? this.ismHistoryMaxAgeHours
+            : ismHistoryMaxAgeHours as int?,
+        ismHistoryMaxDocs: identical(
+          ismHistoryMaxDocs,
+          sdkOmittedValue,
+        )
+            ? this.ismHistoryMaxDocs
+            : ismHistoryMaxDocs as int?,
+        ismHistoryRolloverCheckPeriodHours: identical(
+          ismHistoryRolloverCheckPeriodHours,
+          sdkOmittedValue,
+        )
+            ? this.ismHistoryRolloverCheckPeriodHours
+            : ismHistoryRolloverCheckPeriodHours as int?,
+        ismHistoryRolloverRetentionPeriodDays: identical(
+          ismHistoryRolloverRetentionPeriodDays,
+          sdkOmittedValue,
+        )
+            ? this.ismHistoryRolloverRetentionPeriodDays
+            : ismHistoryRolloverRetentionPeriodDays as int?,
+        searchMaxBuckets: identical(searchMaxBuckets, sdkOmittedValue)
+            ? this.searchMaxBuckets
+            : searchMaxBuckets as int?,
+        actionAutoCreateIndexEnabled: identical(
+          actionAutoCreateIndexEnabled,
+          sdkOmittedValue,
+        )
+            ? this.actionAutoCreateIndexEnabled
+            : actionAutoCreateIndexEnabled as bool?,
+        enableSecurityAudit: identical(
+          enableSecurityAudit,
+          sdkOmittedValue,
+        )
+            ? this.enableSecurityAudit
+            : enableSecurityAudit as bool?,
+        actionDestructiveRequiresName: identical(
+          actionDestructiveRequiresName,
+          sdkOmittedValue,
+        )
+            ? this.actionDestructiveRequiresName
+            : actionDestructiveRequiresName as bool?,
+        clusterMaxShardsPerNode: identical(
+          clusterMaxShardsPerNode,
+          sdkOmittedValue,
+        )
+            ? this.clusterMaxShardsPerNode
+            : clusterMaxShardsPerNode as int?,
+        overrideMainResponseVersion: identical(
+          overrideMainResponseVersion,
+          sdkOmittedValue,
+        )
+            ? this.overrideMainResponseVersion
+            : overrideMainResponseVersion as bool?,
+        scriptMaxCompilationsRate: identical(
+          scriptMaxCompilationsRate,
+          sdkOmittedValue,
+        )
+            ? this.scriptMaxCompilationsRate
+            : scriptMaxCompilationsRate as String?,
+        clusterRoutingAllocationNodeConcurrentRecoveries: identical(
+          clusterRoutingAllocationNodeConcurrentRecoveries,
+          sdkOmittedValue,
+        )
+            ? this.clusterRoutingAllocationNodeConcurrentRecoveries
+            : clusterRoutingAllocationNodeConcurrentRecoveries as int?,
+        reindexRemoteWhitelist: identical(
+          reindexRemoteWhitelist,
+          sdkOmittedValue,
+        )
+            ? this.reindexRemoteWhitelist
+            : reindexRemoteWhitelist as List<String>?,
+        pluginsAlertingFilterByBackendRolesEnabled: identical(
+          pluginsAlertingFilterByBackendRolesEnabled,
+          sdkOmittedValue,
+        )
+            ? this.pluginsAlertingFilterByBackendRolesEnabled
+            : pluginsAlertingFilterByBackendRolesEnabled as bool?,
+        knnMemoryCircuitBreakerEnabled: identical(
+          knnMemoryCircuitBreakerEnabled,
+          sdkOmittedValue,
+        )
+            ? this.knnMemoryCircuitBreakerEnabled
+            : knnMemoryCircuitBreakerEnabled as bool?,
+        knnMemoryCircuitBreakerLimit: identical(
+          knnMemoryCircuitBreakerLimit,
+          sdkOmittedValue,
+        )
+            ? this.knnMemoryCircuitBreakerLimit
+            : knnMemoryCircuitBreakerLimit as int?,
+        keepIndexRefreshInterval: identical(
+          keepIndexRefreshInterval,
+          sdkOmittedValue,
+        )
+            ? this.keepIndexRefreshInterval
+            : keepIndexRefreshInterval as bool?,
+      );
 
-  factory OpensearchAdvancedConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OpensearchAdvancedConfig(
-    httpMaxContentLengthBytes: (json['http_max_content_length_bytes'] as num?)?.toInt(),
-    httpMaxHeaderSizeBytes: (json['http_max_header_size_bytes'] as num?)?.toInt(),
-    httpMaxInitialLineLengthBytes: (json['http_max_initial_line_length_bytes'] as num?)?.toInt(),
-    indicesQueryBoolMaxClauseCount: (json['indices_query_bool_max_clause_count'] as num?)?.toInt(),
-    indicesFielddataCacheSizePercentage: (json['indices_fielddata_cache_size_percentage'] as num?)?.toInt(),
-    indicesMemoryIndexBufferSizePercentage: (json['indices_memory_index_buffer_size_percentage'] as num?)?.toInt(),
-    indicesMemoryMinIndexBufferSizeMb: (json['indices_memory_min_index_buffer_size_mb'] as num?)?.toInt(),
-    indicesMemoryMaxIndexBufferSizeMb: (json['indices_memory_max_index_buffer_size_mb'] as num?)?.toInt(),
-    indicesQueriesCacheSizePercentage: (json['indices_queries_cache_size_percentage'] as num?)?.toInt(),
-    indicesRecoveryMaxMbPerSec: (json['indices_recovery_max_mb_per_sec'] as num?)?.toInt(),
-    indicesRecoveryMaxConcurrentFileChunks: (json['indices_recovery_max_concurrent_file_chunks'] as num?)?.toInt(),
-    threadPoolSearchSize: (json['thread_pool_search_size'] as num?)?.toInt(),
-    threadPoolSearchThrottledSize: (json['thread_pool_search_throttled_size'] as num?)?.toInt(),
-    threadPoolGetSize: (json['thread_pool_get_size'] as num?)?.toInt(),
-    threadPoolAnalyzeSize: (json['thread_pool_analyze_size'] as num?)?.toInt(),
-    threadPoolWriteSize: (json['thread_pool_write_size'] as num?)?.toInt(),
-    threadPoolForceMergeSize: (json['thread_pool_force_merge_size'] as num?)?.toInt(),
-    threadPoolSearchQueueSize: (json['thread_pool_search_queue_size'] as num?)?.toInt(),
-    threadPoolSearchThrottledQueueSize: (json['thread_pool_search_throttled_queue_size'] as num?)?.toInt(),
-    threadPoolGetQueueSize: (json['thread_pool_get_queue_size'] as num?)?.toInt(),
-    threadPoolAnalyzeQueueSize: (json['thread_pool_analyze_queue_size'] as num?)?.toInt(),
-    threadPoolWriteQueueSize: (json['thread_pool_write_queue_size'] as num?)?.toInt(),
-    ismEnabled: json['ism_enabled'] as bool?,
-    ismHistoryEnabled: json['ism_history_enabled'] as bool?,
-    ismHistoryMaxAgeHours: (json['ism_history_max_age_hours'] as num?)?.toInt(),
-    ismHistoryMaxDocs: (json['ism_history_max_docs'] as num?)?.toInt(),
-    ismHistoryRolloverCheckPeriodHours: (json['ism_history_rollover_check_period_hours'] as num?)?.toInt(),
-    ismHistoryRolloverRetentionPeriodDays: (json['ism_history_rollover_retention_period_days'] as num?)?.toInt(),
-    searchMaxBuckets: (json['search_max_buckets'] as num?)?.toInt(),
-    actionAutoCreateIndexEnabled: json['action_auto_create_index_enabled'] as bool?,
-    enableSecurityAudit: json['enable_security_audit'] as bool?,
-    actionDestructiveRequiresName: json['action_destructive_requires_name'] as bool?,
-    clusterMaxShardsPerNode: (json['cluster_max_shards_per_node'] as num?)?.toInt(),
-    overrideMainResponseVersion: json['override_main_response_version'] as bool?,
-    scriptMaxCompilationsRate: json['script_max_compilations_rate'] as String?,
-    clusterRoutingAllocationNodeConcurrentRecoveries: (
-      json['cluster_routing_allocation_node_concurrent_recoveries'] as num?
-    )?.toInt(),
-    reindexRemoteWhitelist: (json['reindex_remote_whitelist'] as List?)?.map((e) => e as String).toList(),
-    pluginsAlertingFilterByBackendRolesEnabled: json['plugins_alerting_filter_by_backend_roles_enabled'] as bool?,
-    knnMemoryCircuitBreakerEnabled: json['knn_memory_circuit_breaker_enabled'] as bool?,
-    knnMemoryCircuitBreakerLimit: (json['knn_memory_circuit_breaker_limit'] as num?)?.toInt(),
-    keepIndexRefreshInterval: json['keep_index_refresh_interval'] as bool?,
-  ), json);
+  factory OpensearchAdvancedConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OpensearchAdvancedConfig(
+            httpMaxContentLengthBytes:
+                (json['http_max_content_length_bytes'] as num?)?.toInt(),
+            httpMaxHeaderSizeBytes:
+                (json['http_max_header_size_bytes'] as num?)?.toInt(),
+            httpMaxInitialLineLengthBytes:
+                (json['http_max_initial_line_length_bytes'] as num?)?.toInt(),
+            indicesQueryBoolMaxClauseCount:
+                (json['indices_query_bool_max_clause_count'] as num?)?.toInt(),
+            indicesFielddataCacheSizePercentage:
+                (json['indices_fielddata_cache_size_percentage'] as num?)
+                    ?.toInt(),
+            indicesMemoryIndexBufferSizePercentage:
+                (json['indices_memory_index_buffer_size_percentage'] as num?)
+                    ?.toInt(),
+            indicesMemoryMinIndexBufferSizeMb:
+                (json['indices_memory_min_index_buffer_size_mb'] as num?)
+                    ?.toInt(),
+            indicesMemoryMaxIndexBufferSizeMb:
+                (json['indices_memory_max_index_buffer_size_mb'] as num?)
+                    ?.toInt(),
+            indicesQueriesCacheSizePercentage:
+                (json['indices_queries_cache_size_percentage'] as num?)
+                    ?.toInt(),
+            indicesRecoveryMaxMbPerSec:
+                (json['indices_recovery_max_mb_per_sec'] as num?)?.toInt(),
+            indicesRecoveryMaxConcurrentFileChunks:
+                (json['indices_recovery_max_concurrent_file_chunks'] as num?)
+                    ?.toInt(),
+            threadPoolSearchSize:
+                (json['thread_pool_search_size'] as num?)?.toInt(),
+            threadPoolSearchThrottledSize:
+                (json['thread_pool_search_throttled_size'] as num?)?.toInt(),
+            threadPoolGetSize: (json['thread_pool_get_size'] as num?)?.toInt(),
+            threadPoolAnalyzeSize:
+                (json['thread_pool_analyze_size'] as num?)?.toInt(),
+            threadPoolWriteSize:
+                (json['thread_pool_write_size'] as num?)?.toInt(),
+            threadPoolForceMergeSize:
+                (json['thread_pool_force_merge_size'] as num?)?.toInt(),
+            threadPoolSearchQueueSize:
+                (json['thread_pool_search_queue_size'] as num?)?.toInt(),
+            threadPoolSearchThrottledQueueSize:
+                (json['thread_pool_search_throttled_queue_size'] as num?)
+                    ?.toInt(),
+            threadPoolGetQueueSize:
+                (json['thread_pool_get_queue_size'] as num?)?.toInt(),
+            threadPoolAnalyzeQueueSize:
+                (json['thread_pool_analyze_queue_size'] as num?)?.toInt(),
+            threadPoolWriteQueueSize:
+                (json['thread_pool_write_queue_size'] as num?)?.toInt(),
+            ismEnabled: json['ism_enabled'] as bool?,
+            ismHistoryEnabled: json['ism_history_enabled'] as bool?,
+            ismHistoryMaxAgeHours:
+                (json['ism_history_max_age_hours'] as num?)?.toInt(),
+            ismHistoryMaxDocs: (json['ism_history_max_docs'] as num?)?.toInt(),
+            ismHistoryRolloverCheckPeriodHours:
+                (json['ism_history_rollover_check_period_hours'] as num?)
+                    ?.toInt(),
+            ismHistoryRolloverRetentionPeriodDays:
+                (json['ism_history_rollover_retention_period_days'] as num?)
+                    ?.toInt(),
+            searchMaxBuckets: (json['search_max_buckets'] as num?)?.toInt(),
+            actionAutoCreateIndexEnabled:
+                json['action_auto_create_index_enabled'] as bool?,
+            enableSecurityAudit: json['enable_security_audit'] as bool?,
+            actionDestructiveRequiresName:
+                json['action_destructive_requires_name'] as bool?,
+            clusterMaxShardsPerNode:
+                (json['cluster_max_shards_per_node'] as num?)?.toInt(),
+            overrideMainResponseVersion:
+                json['override_main_response_version'] as bool?,
+            scriptMaxCompilationsRate:
+                json['script_max_compilations_rate'] as String?,
+            clusterRoutingAllocationNodeConcurrentRecoveries:
+                (json['cluster_routing_allocation_node_concurrent_recoveries']
+                        as num?)
+                    ?.toInt(),
+            reindexRemoteWhitelist: (json['reindex_remote_whitelist'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            pluginsAlertingFilterByBackendRolesEnabled:
+                json['plugins_alerting_filter_by_backend_roles_enabled']
+                    as bool?,
+            knnMemoryCircuitBreakerEnabled:
+                json['knn_memory_circuit_breaker_enabled'] as bool?,
+            knnMemoryCircuitBreakerLimit:
+                (json['knn_memory_circuit_breaker_limit'] as num?)?.toInt(),
+            keepIndexRefreshInterval:
+                json['keep_index_refresh_interval'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (httpMaxContentLengthBytes case final value?) 'http_max_content_length_bytes': value,
-    if (httpMaxHeaderSizeBytes case final value?) 'http_max_header_size_bytes': value,
-    if (httpMaxInitialLineLengthBytes case final value?) 'http_max_initial_line_length_bytes': value,
-    if (indicesQueryBoolMaxClauseCount case final value?) 'indices_query_bool_max_clause_count': value,
-    if (indicesFielddataCacheSizePercentage case final value?) 'indices_fielddata_cache_size_percentage': value,
-    if (indicesMemoryIndexBufferSizePercentage case final value?) 'indices_memory_index_buffer_size_percentage': value,
-    if (indicesMemoryMinIndexBufferSizeMb case final value?) 'indices_memory_min_index_buffer_size_mb': value,
-    if (indicesMemoryMaxIndexBufferSizeMb case final value?) 'indices_memory_max_index_buffer_size_mb': value,
-    if (indicesQueriesCacheSizePercentage case final value?) 'indices_queries_cache_size_percentage': value,
-    if (indicesRecoveryMaxMbPerSec case final value?) 'indices_recovery_max_mb_per_sec': value,
-    if (indicesRecoveryMaxConcurrentFileChunks case final value?) 'indices_recovery_max_concurrent_file_chunks': value,
-    if (threadPoolSearchSize case final value?) 'thread_pool_search_size': value,
-    if (threadPoolSearchThrottledSize case final value?) 'thread_pool_search_throttled_size': value,
-    if (threadPoolGetSize case final value?) 'thread_pool_get_size': value,
-    if (threadPoolAnalyzeSize case final value?) 'thread_pool_analyze_size': value,
-    if (threadPoolWriteSize case final value?) 'thread_pool_write_size': value,
-    if (threadPoolForceMergeSize case final value?) 'thread_pool_force_merge_size': value,
-    if (threadPoolSearchQueueSize case final value?) 'thread_pool_search_queue_size': value,
-    if (threadPoolSearchThrottledQueueSize case final value?) 'thread_pool_search_throttled_queue_size': value,
-    if (threadPoolGetQueueSize case final value?) 'thread_pool_get_queue_size': value,
-    if (threadPoolAnalyzeQueueSize case final value?) 'thread_pool_analyze_queue_size': value,
-    if (threadPoolWriteQueueSize case final value?) 'thread_pool_write_queue_size': value,
-    if (ismEnabled case final value?) 'ism_enabled': value,
-    if (ismHistoryEnabled case final value?) 'ism_history_enabled': value,
-    if (ismHistoryMaxAgeHours case final value?) 'ism_history_max_age_hours': value,
-    if (ismHistoryMaxDocs case final value?) 'ism_history_max_docs': value,
-    if (ismHistoryRolloverCheckPeriodHours case final value?) 'ism_history_rollover_check_period_hours': value,
-    if (ismHistoryRolloverRetentionPeriodDays case final value?) 'ism_history_rollover_retention_period_days': value,
-    if (searchMaxBuckets case final value?) 'search_max_buckets': value,
-    if (actionAutoCreateIndexEnabled case final value?) 'action_auto_create_index_enabled': value,
-    if (enableSecurityAudit case final value?) 'enable_security_audit': value,
-    if (actionDestructiveRequiresName case final value?) 'action_destructive_requires_name': value,
-    if (clusterMaxShardsPerNode case final value?) 'cluster_max_shards_per_node': value,
-    if (overrideMainResponseVersion case final value?) 'override_main_response_version': value,
-    if (scriptMaxCompilationsRate case final value?) 'script_max_compilations_rate': value,
-    if (
-      clusterRoutingAllocationNodeConcurrentRecoveries case final value?
-    ) 'cluster_routing_allocation_node_concurrent_recoveries': value,
-    if (reindexRemoteWhitelist case final value?) 'reindex_remote_whitelist': value,
-    if (
-      pluginsAlertingFilterByBackendRolesEnabled case final value?
-    ) 'plugins_alerting_filter_by_backend_roles_enabled': value,
-    if (knnMemoryCircuitBreakerEnabled case final value?) 'knn_memory_circuit_breaker_enabled': value,
-    if (knnMemoryCircuitBreakerLimit case final value?) 'knn_memory_circuit_breaker_limit': value,
-    if (keepIndexRefreshInterval case final value?) 'keep_index_refresh_interval': value,
-  };
+        if (httpMaxContentLengthBytes case final value?)
+          'http_max_content_length_bytes': value,
+        if (httpMaxHeaderSizeBytes case final value?)
+          'http_max_header_size_bytes': value,
+        if (httpMaxInitialLineLengthBytes case final value?)
+          'http_max_initial_line_length_bytes': value,
+        if (indicesQueryBoolMaxClauseCount case final value?)
+          'indices_query_bool_max_clause_count': value,
+        if (indicesFielddataCacheSizePercentage case final value?)
+          'indices_fielddata_cache_size_percentage': value,
+        if (indicesMemoryIndexBufferSizePercentage case final value?)
+          'indices_memory_index_buffer_size_percentage': value,
+        if (indicesMemoryMinIndexBufferSizeMb case final value?)
+          'indices_memory_min_index_buffer_size_mb': value,
+        if (indicesMemoryMaxIndexBufferSizeMb case final value?)
+          'indices_memory_max_index_buffer_size_mb': value,
+        if (indicesQueriesCacheSizePercentage case final value?)
+          'indices_queries_cache_size_percentage': value,
+        if (indicesRecoveryMaxMbPerSec case final value?)
+          'indices_recovery_max_mb_per_sec': value,
+        if (indicesRecoveryMaxConcurrentFileChunks case final value?)
+          'indices_recovery_max_concurrent_file_chunks': value,
+        if (threadPoolSearchSize case final value?)
+          'thread_pool_search_size': value,
+        if (threadPoolSearchThrottledSize case final value?)
+          'thread_pool_search_throttled_size': value,
+        if (threadPoolGetSize case final value?) 'thread_pool_get_size': value,
+        if (threadPoolAnalyzeSize case final value?)
+          'thread_pool_analyze_size': value,
+        if (threadPoolWriteSize case final value?)
+          'thread_pool_write_size': value,
+        if (threadPoolForceMergeSize case final value?)
+          'thread_pool_force_merge_size': value,
+        if (threadPoolSearchQueueSize case final value?)
+          'thread_pool_search_queue_size': value,
+        if (threadPoolSearchThrottledQueueSize case final value?)
+          'thread_pool_search_throttled_queue_size': value,
+        if (threadPoolGetQueueSize case final value?)
+          'thread_pool_get_queue_size': value,
+        if (threadPoolAnalyzeQueueSize case final value?)
+          'thread_pool_analyze_queue_size': value,
+        if (threadPoolWriteQueueSize case final value?)
+          'thread_pool_write_queue_size': value,
+        if (ismEnabled case final value?) 'ism_enabled': value,
+        if (ismHistoryEnabled case final value?) 'ism_history_enabled': value,
+        if (ismHistoryMaxAgeHours case final value?)
+          'ism_history_max_age_hours': value,
+        if (ismHistoryMaxDocs case final value?) 'ism_history_max_docs': value,
+        if (ismHistoryRolloverCheckPeriodHours case final value?)
+          'ism_history_rollover_check_period_hours': value,
+        if (ismHistoryRolloverRetentionPeriodDays case final value?)
+          'ism_history_rollover_retention_period_days': value,
+        if (searchMaxBuckets case final value?) 'search_max_buckets': value,
+        if (actionAutoCreateIndexEnabled case final value?)
+          'action_auto_create_index_enabled': value,
+        if (enableSecurityAudit case final value?)
+          'enable_security_audit': value,
+        if (actionDestructiveRequiresName case final value?)
+          'action_destructive_requires_name': value,
+        if (clusterMaxShardsPerNode case final value?)
+          'cluster_max_shards_per_node': value,
+        if (overrideMainResponseVersion case final value?)
+          'override_main_response_version': value,
+        if (scriptMaxCompilationsRate case final value?)
+          'script_max_compilations_rate': value,
+        if (clusterRoutingAllocationNodeConcurrentRecoveries case final value?)
+          'cluster_routing_allocation_node_concurrent_recoveries': value,
+        if (reindexRemoteWhitelist case final value?)
+          'reindex_remote_whitelist': value,
+        if (pluginsAlertingFilterByBackendRolesEnabled case final value?)
+          'plugins_alerting_filter_by_backend_roles_enabled': value,
+        if (knnMemoryCircuitBreakerEnabled case final value?)
+          'knn_memory_circuit_breaker_enabled': value,
+        if (knnMemoryCircuitBreakerLimit case final value?)
+          'knn_memory_circuit_breaker_limit': value,
+        if (keepIndexRefreshInterval case final value?)
+          'keep_index_refresh_interval': value,
+      };
 }

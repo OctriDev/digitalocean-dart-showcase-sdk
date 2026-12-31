@@ -14,15 +14,19 @@ class SqlMode implements SdkJsonModel {
   SqlMode Function({String sqlMode}) get copyWith => _copyWith;
 
   SqlMode _copyWith({Object? sqlMode = sdkOmittedValue}) => SqlMode(
-    sqlMode: identical(sqlMode, sdkOmittedValue) ? this.sqlMode : sqlMode as String,
-  );
+        sqlMode: identical(sqlMode, sdkOmittedValue)
+            ? this.sqlMode
+            : sqlMode as String,
+      );
 
-  factory SqlMode.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SqlMode(
-    sqlMode: sdkRequired<String>(json['sql_mode'] as String?, 'sql_mode'),
-  ), json);
+  factory SqlMode.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SqlMode(
+        sqlMode: sdkRequired<String>(json['sql_mode'] as String?, 'sql_mode'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sql_mode': sqlMode,
-  };
+        'sql_mode': sqlMode,
+      };
 }

@@ -8,16 +8,21 @@ part of 'harness_runtime.dart';
 class ResolvedRule implements SdkJsonModel {
   /// Stable rule id assigned during resolution; correlates with the PolicyDenied event's matched rule.
   final String? id;
+
   /// Optional `string` value serialized in the `tool` wire field.
   final String? tool;
+
   /// Optional object value serialized in the `match` wire field.
   final Map<String, String>? match;
+
   /// Optional enumerated value serialized in the `action` wire field.
   final ResolvedRuleAction? action;
+
   /// Optional enumerated value serialized in the `enforcement` wire field.
   final ResolvedRuleEnforcement? enforcement;
 
-  const ResolvedRule({this.id, this.tool, this.match, this.action, this.enforcement});
+  const ResolvedRule(
+      {this.id, this.tool, this.match, this.action, this.enforcement});
 
   ResolvedRule Function({
     String? id,
@@ -33,51 +38,70 @@ class ResolvedRule implements SdkJsonModel {
     Object? match = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? enforcement = sdkOmittedValue,
-  }) => ResolvedRule(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
-    match: identical(match, sdkOmittedValue) ? this.match : match as Map<String, String>?,
-    action: identical(action, sdkOmittedValue) ? this.action : action as ResolvedRuleAction?,
-    enforcement: identical(enforcement, sdkOmittedValue) ? this.enforcement : enforcement as ResolvedRuleEnforcement?,
-  );
+  }) =>
+      ResolvedRule(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as Map<String, String>?,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as ResolvedRuleAction?,
+        enforcement: identical(enforcement, sdkOmittedValue)
+            ? this.enforcement
+            : enforcement as ResolvedRuleEnforcement?,
+      );
 
-  factory ResolvedRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResolvedRule(
-    id: json['id'] as String?,
-    tool: json['tool'] as String?,
-    match: json['match'] == null ? null : Map<String, dynamic>.from(json['match'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    action: json['action'] != null ? ResolvedRuleAction.fromJson(json['action'] as String) : null,
-    enforcement: json['enforcement'] != null ? ResolvedRuleEnforcement.fromJson(json['enforcement'] as String) : null,
-  ), json);
+  factory ResolvedRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ResolvedRule(
+        id: json['id'] as String?,
+        tool: json['tool'] as String?,
+        match: json['match'] == null
+            ? null
+            : Map<String, dynamic>.from(json['match'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        action: json['action'] != null
+            ? ResolvedRuleAction.fromJson(json['action'] as String)
+            : null,
+        enforcement: json['enforcement'] != null
+            ? ResolvedRuleEnforcement.fromJson(json['enforcement'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (tool case final value?) 'tool': value,
-    if (match case final value?) 'match': value,
-    if (action case final value?) 'action': value.toJson(),
-    if (enforcement case final value?) 'enforcement': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (tool case final value?) 'tool': value,
+        if (match case final value?) 'match': value,
+        if (action case final value?) 'action': value.toJson(),
+        if (enforcement case final value?) 'enforcement': value.toJson(),
+      };
 }
 
 /// Validation outcome for one resolved rule.
 class RuleVerdict implements SdkJsonModel {
   /// A rule after resolution (∩ tenant ∩ platform), carrying a stable id for audit correlation.
   final ResolvedRule? rule;
+
   /// exact — enforced precisely as written; degraded — renderable only in a more-restrictive form (deny→ask), warned;
   /// unsupported — cannot be enforced (strict ⇒ session reject); unverified — no descriptor available, rendered
   /// conservatively but unproven.
   final RuleVerdictVerdict? verdict;
+
   /// The disposition the agent will actually enforce: the requested action when exact/unverified, the more-restrictive
   /// target when degraded, omitted when unsupported (cannot render).
   final RuleVerdictRendered? rendered;
+
   /// Human-readable explanation of the verdict.
   final String? reason;
+
   /// Optional actionable hint (e.g. "set enforcement: best-effort, or target a capable agent").
   final String? suggestion;
 
-  const RuleVerdict({this.rule, this.verdict, this.rendered, this.reason, this.suggestion});
+  const RuleVerdict(
+      {this.rule, this.verdict, this.rendered, this.reason, this.suggestion});
 
   RuleVerdict Function({
     ResolvedRule? rule,
@@ -93,30 +117,49 @@ class RuleVerdict implements SdkJsonModel {
     Object? rendered = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
     Object? suggestion = sdkOmittedValue,
-  }) => RuleVerdict(
-    rule: identical(rule, sdkOmittedValue) ? this.rule : rule as ResolvedRule?,
-    verdict: identical(verdict, sdkOmittedValue) ? this.verdict : verdict as RuleVerdictVerdict?,
-    rendered: identical(rendered, sdkOmittedValue) ? this.rendered : rendered as RuleVerdictRendered?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    suggestion: identical(suggestion, sdkOmittedValue) ? this.suggestion : suggestion as String?,
-  );
+  }) =>
+      RuleVerdict(
+        rule: identical(rule, sdkOmittedValue)
+            ? this.rule
+            : rule as ResolvedRule?,
+        verdict: identical(verdict, sdkOmittedValue)
+            ? this.verdict
+            : verdict as RuleVerdictVerdict?,
+        rendered: identical(rendered, sdkOmittedValue)
+            ? this.rendered
+            : rendered as RuleVerdictRendered?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        suggestion: identical(suggestion, sdkOmittedValue)
+            ? this.suggestion
+            : suggestion as String?,
+      );
 
-  factory RuleVerdict.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RuleVerdict(
-    rule: json['rule'] != null ? ResolvedRule.fromJson(json['rule'] as Map<String, dynamic>) : null,
-    verdict: json['verdict'] != null ? RuleVerdictVerdict.fromJson(json['verdict'] as String) : null,
-    rendered: json['rendered'] != null ? RuleVerdictRendered.fromJson(json['rendered'] as String) : null,
-    reason: json['reason'] as String?,
-    suggestion: json['suggestion'] as String?,
-  ), json);
+  factory RuleVerdict.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RuleVerdict(
+        rule: json['rule'] != null
+            ? ResolvedRule.fromJson(json['rule'] as Map<String, dynamic>)
+            : null,
+        verdict: json['verdict'] != null
+            ? RuleVerdictVerdict.fromJson(json['verdict'] as String)
+            : null,
+        rendered: json['rendered'] != null
+            ? RuleVerdictRendered.fromJson(json['rendered'] as String)
+            : null,
+        reason: json['reason'] as String?,
+        suggestion: json['suggestion'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (rule case final value?) 'rule': value.toJson(),
-    if (verdict case final value?) 'verdict': value.toJson(),
-    if (rendered case final value?) 'rendered': value.toJson(),
-    if (reason case final value?) 'reason': value,
-    if (suggestion case final value?) 'suggestion': value,
-  };
+        if (rule case final value?) 'rule': value.toJson(),
+        if (verdict case final value?) 'verdict': value.toJson(),
+        if (rendered case final value?) 'rendered': value.toJson(),
+        if (reason case final value?) 'reason': value,
+        if (suggestion case final value?) 'suggestion': value,
+      };
 }
 
 /// Response of POST /v2/agents/sessions/policy/validate: per-rule verdicts for the (agent, version). The same shape is
@@ -124,22 +167,29 @@ class RuleVerdict implements SdkJsonModel {
 class ValidationResult implements SdkJsonModel {
   /// Optional `string` value serialized in the `agent` wire field.
   final String? agent;
+
   /// Optional `string` value serialized in the `version` wire field.
   final String? version;
+
   /// False when any strict rule is unsupported or unverified — i.e. CreateSession would reject this policy for this
   /// (agent, version).
   final bool? ok;
+
   /// Catch-all disposition AS SHIPPED (after unverified allow→ask downgrade). When defaultActionVerdict is degraded,
   /// this remains the shipped value; see defaultActionRendered for what the agent will actually enforce.
   final ValidationResultDefaultAction? defaultAction;
+
   /// exact — agent can enforce the catch-all as written; degraded — agent cannot enforce the requested defaultAction
   /// (warn-only; shipped value unchanged); omitted when no descriptor was available to classify against.
   final ValidationResultDefaultActionVerdict? defaultActionVerdict;
+
   /// Disposition the agent will actually enforce as the catch-all: equals defaultAction when exact; the
   /// more-restrictive degrade target (usually ask) when degraded.
   final ValidationResultDefaultActionRendered? defaultActionRendered;
+
   /// Human-readable explanation when defaultActionVerdict is degraded.
   final String? defaultActionReason;
+
   /// Optional array value serialized in the `verdicts` wire field.
   final List<RuleVerdict>? verdicts;
 
@@ -174,55 +224,80 @@ class ValidationResult implements SdkJsonModel {
     Object? defaultActionRendered = sdkOmittedValue,
     Object? defaultActionReason = sdkOmittedValue,
     Object? verdicts = sdkOmittedValue,
-  }) => ValidationResult(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    ok: identical(ok, sdkOmittedValue) ? this.ok : ok as bool?,
-    defaultAction: identical(
-      defaultAction,
-      sdkOmittedValue,
-    ) ? this.defaultAction : defaultAction as ValidationResultDefaultAction?,
-    defaultActionVerdict: identical(
-      defaultActionVerdict,
-      sdkOmittedValue,
-    ) ? this.defaultActionVerdict : defaultActionVerdict as ValidationResultDefaultActionVerdict?,
-    defaultActionRendered: identical(
-      defaultActionRendered,
-      sdkOmittedValue,
-    ) ? this.defaultActionRendered : defaultActionRendered as ValidationResultDefaultActionRendered?,
-    defaultActionReason: identical(
-      defaultActionReason,
-      sdkOmittedValue,
-    ) ? this.defaultActionReason : defaultActionReason as String?,
-    verdicts: identical(verdicts, sdkOmittedValue) ? this.verdicts : verdicts as List<RuleVerdict>?,
-  );
+  }) =>
+      ValidationResult(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        ok: identical(ok, sdkOmittedValue) ? this.ok : ok as bool?,
+        defaultAction: identical(
+          defaultAction,
+          sdkOmittedValue,
+        )
+            ? this.defaultAction
+            : defaultAction as ValidationResultDefaultAction?,
+        defaultActionVerdict: identical(
+          defaultActionVerdict,
+          sdkOmittedValue,
+        )
+            ? this.defaultActionVerdict
+            : defaultActionVerdict as ValidationResultDefaultActionVerdict?,
+        defaultActionRendered: identical(
+          defaultActionRendered,
+          sdkOmittedValue,
+        )
+            ? this.defaultActionRendered
+            : defaultActionRendered as ValidationResultDefaultActionRendered?,
+        defaultActionReason: identical(
+          defaultActionReason,
+          sdkOmittedValue,
+        )
+            ? this.defaultActionReason
+            : defaultActionReason as String?,
+        verdicts: identical(verdicts, sdkOmittedValue)
+            ? this.verdicts
+            : verdicts as List<RuleVerdict>?,
+      );
 
-  factory ValidationResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ValidationResult(
-    agent: json['agent'] as String?,
-    version: json['version'] as String?,
-    ok: json['ok'] as bool?,
-    defaultAction: json['defaultAction'] != null
-      ? ValidationResultDefaultAction.fromJson(json['defaultAction'] as String)
-      : null,
-    defaultActionVerdict: json['defaultActionVerdict'] != null
-      ? ValidationResultDefaultActionVerdict.fromJson(json['defaultActionVerdict'] as String)
-      : null,
-    defaultActionRendered: json['defaultActionRendered'] != null
-      ? ValidationResultDefaultActionRendered.fromJson(json['defaultActionRendered'] as String)
-      : null,
-    defaultActionReason: json['defaultActionReason'] as String?,
-    verdicts: (json['verdicts'] as List?)?.map((e) => RuleVerdict.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ValidationResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ValidationResult(
+            agent: json['agent'] as String?,
+            version: json['version'] as String?,
+            ok: json['ok'] as bool?,
+            defaultAction: json['defaultAction'] != null
+                ? ValidationResultDefaultAction.fromJson(
+                    json['defaultAction'] as String)
+                : null,
+            defaultActionVerdict: json['defaultActionVerdict'] != null
+                ? ValidationResultDefaultActionVerdict.fromJson(
+                    json['defaultActionVerdict'] as String)
+                : null,
+            defaultActionRendered: json['defaultActionRendered'] != null
+                ? ValidationResultDefaultActionRendered.fromJson(
+                    json['defaultActionRendered'] as String)
+                : null,
+            defaultActionReason: json['defaultActionReason'] as String?,
+            verdicts: (json['verdicts'] as List?)
+                ?.map((e) => RuleVerdict.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value,
-    if (version case final value?) 'version': value,
-    if (ok case final value?) 'ok': value,
-    if (defaultAction case final value?) 'defaultAction': value.toJson(),
-    if (defaultActionVerdict case final value?) 'defaultActionVerdict': value.toJson(),
-    if (defaultActionRendered case final value?) 'defaultActionRendered': value.toJson(),
-    if (defaultActionReason case final value?) 'defaultActionReason': value,
-    if (verdicts case final value?) 'verdicts': value.map((item) => item.toJson()).toList(),
-  };
+        if (agent case final value?) 'agent': value,
+        if (version case final value?) 'version': value,
+        if (ok case final value?) 'ok': value,
+        if (defaultAction case final value?) 'defaultAction': value.toJson(),
+        if (defaultActionVerdict case final value?)
+          'defaultActionVerdict': value.toJson(),
+        if (defaultActionRendered case final value?)
+          'defaultActionRendered': value.toJson(),
+        if (defaultActionReason case final value?) 'defaultActionReason': value,
+        if (verdicts case final value?)
+          'verdicts': value.map((item) => item.toJson()).toList(),
+      };
 }

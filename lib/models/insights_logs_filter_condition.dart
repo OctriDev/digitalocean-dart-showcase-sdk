@@ -8,12 +8,15 @@ part of 'insights_logs.dart';
 class LogsFilterCondition implements SdkJsonModel {
   /// A reference to a logical field for filters, ordering, grouping, or facets.
   final LogsFieldRef field;
+
   /// The comparison operator.
   final LogsFilterConditionOperator operator_;
+
   /// A typed literal or list value for a filter condition. Exactly one kind is set per message.
   final LogsFilterValue? value;
 
-  const LogsFilterCondition({required this.field, required this.operator_, this.value});
+  const LogsFilterCondition(
+      {required this.field, required this.operator_, this.value});
 
   LogsFilterCondition Function({
     LogsFieldRef field,
@@ -25,28 +28,46 @@ class LogsFilterCondition implements SdkJsonModel {
     Object? field = sdkOmittedValue,
     Object? operator_ = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => LogsFilterCondition(
-    field: identical(field, sdkOmittedValue) ? this.field : field as LogsFieldRef,
-    operator_: identical(operator_, sdkOmittedValue) ? this.operator_ : operator_ as LogsFilterConditionOperator,
-    value: identical(value, sdkOmittedValue) ? this.value : value as LogsFilterValue?,
-  );
+  }) =>
+      LogsFilterCondition(
+        field: identical(field, sdkOmittedValue)
+            ? this.field
+            : field as LogsFieldRef,
+        operator_: identical(operator_, sdkOmittedValue)
+            ? this.operator_
+            : operator_ as LogsFilterConditionOperator,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as LogsFilterValue?,
+      );
 
-  factory LogsFilterCondition.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsFilterCondition(
-    field: sdkRequired<LogsFieldRef>(
-      json['field'] != null ? LogsFieldRef.fromJson(json['field'] as Map<String, dynamic>) : null,
-      'field',
-    ),
-    operator_: sdkRequired<LogsFilterConditionOperator>(
-      json['operator'] != null ? LogsFilterConditionOperator.fromJson(json['operator'] as String) : null,
-      'operator',
-    ),
-    value: json['value'] != null ? LogsFilterValue.fromJson(json['value'] as Map<String, dynamic>) : null,
-  ), json);
+  factory LogsFilterCondition.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LogsFilterCondition(
+            field: sdkRequired<LogsFieldRef>(
+              json['field'] != null
+                  ? LogsFieldRef.fromJson(json['field'] as Map<String, dynamic>)
+                  : null,
+              'field',
+            ),
+            operator_: sdkRequired<LogsFilterConditionOperator>(
+              json['operator'] != null
+                  ? LogsFilterConditionOperator.fromJson(
+                      json['operator'] as String)
+                  : null,
+              'operator',
+            ),
+            value: json['value'] != null
+                ? LogsFilterValue.fromJson(
+                    json['value'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'field': field.toJson(),
-    'operator': operator_.toJson(),
-    if (value case final value?) 'value': value.toJson(),
-  };
+        'field': field.toJson(),
+        'operator': operator_.toJson(),
+        if (value case final value?) 'value': value.toJson(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/agent_platform_api.dart' as agent_platform_api_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/agent_platform_api.dart'
+    as agent_platform_api_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -55,7 +57,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiAttachAgentFunction answers 401 with its declared error body', () async {
+    test('genaiAttachAgentFunction answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_attach_agent_function', '401');
       await example.expectError(
         401,
@@ -75,18 +78,23 @@ void main() {
 
     test('genaiAttachAgentGuardrails', () async {
       final example = MethodExample('genai_attach_agent_guardrails');
-      final actual = await agent_platform_api_methods.genaiAttachAgentGuardrails(
+      final actual =
+          await agent_platform_api_methods.genaiAttachAgentGuardrails(
         config,
         agentUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         agentUuid_2: '"12345678-1234-1234-1234-123456789012"',
         guardrails: [
-          ApiAgentGuardrailInput.fromJson({'guardrail_uuid': '123e4567-e89b-12d3-a456-426614174000', 'priority': 123})
+          ApiAgentGuardrailInput.fromJson({
+            'guardrail_uuid': '123e4567-e89b-12d3-a456-426614174000',
+            'priority': 123
+          })
         ],
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiAttachAgentGuardrails answers 401 with its declared error body', () async {
+    test('genaiAttachAgentGuardrails answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_attach_agent_guardrails', '401');
       await example.expectError(
         401,
@@ -95,7 +103,10 @@ void main() {
           agentUuid: '"123e4567-e89b-12d3-a456-426614174000"',
           agentUuid_2: '"12345678-1234-1234-1234-123456789012"',
           guardrails: [
-            ApiAgentGuardrailInput.fromJson({'guardrail_uuid': '123e4567-e89b-12d3-a456-426614174000', 'priority': 123})
+            ApiAgentGuardrailInput.fromJson({
+              'guardrail_uuid': '123e4567-e89b-12d3-a456-426614174000',
+              'priority': 123
+            })
           ],
         ),
       );
@@ -111,7 +122,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiAttachKnowledgeBase answers 401 with its declared error body', () async {
+    test('genaiAttachKnowledgeBase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_attach_knowledge_base', '401');
       await example.expectError(
         401,
@@ -132,7 +144,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiAttachKnowledgeBases answers 401 with its declared error body', () async {
+    test('genaiAttachKnowledgeBases answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_attach_knowledge_bases', '401');
       await example.expectError(
         401,
@@ -153,7 +166,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCancelIndexingJob answers 401 with its declared error body', () async {
+    test('genaiCancelIndexingJob answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_cancel_indexing_job', '401');
       await example.expectError(
         401,
@@ -167,7 +181,8 @@ void main() {
 
     test('genaiCancelModelEvaluationRun', () async {
       final example = MethodExample('genai_cancel_model_evaluation_run');
-      final actual = await agent_platform_api_methods.genaiCancelModelEvaluationRun(
+      final actual =
+          await agent_platform_api_methods.genaiCancelModelEvaluationRun(
         config,
         evalRunUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         evalRunUuid_2: '"12345678-1234-1234-1234-123456789012"',
@@ -175,7 +190,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCancelModelEvaluationRun answers 401 with its declared error body', () async {
+    test(
+        'genaiCancelModelEvaluationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_cancel_model_evaluation_run', '401');
       await example.expectError(
         401,
@@ -195,9 +212,10 @@ void main() {
         description: '"My Agent Description"',
         instruction: '"You are an agent who thinks deeply about the world"',
         knowledgeBaseUuid: ['example string'],
-        mcpServers: (example.argument('mcpServers') as List).map(
-          (element) => ApiMcpServer.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        mcpServers: (example.argument('mcpServers') as List)
+            .map((element) =>
+                ApiMcpServer.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         modelProviderKeyUuid: '"12345678-1234-1234-1234-123456789012"',
         modelRouterUuid: '"12345678-1234-1234-1234-123456789012"',
         modelUuid: '"12345678-1234-1234-1234-123456789012"',
@@ -226,9 +244,10 @@ void main() {
           description: '"My Agent Description"',
           instruction: '"You are an agent who thinks deeply about the world"',
           knowledgeBaseUuid: ['example string'],
-          mcpServers: (example.argument('mcpServers') as List).map(
-            (element) => ApiMcpServer.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          mcpServers: (example.argument('mcpServers') as List)
+              .map((element) => ApiMcpServer.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           modelProviderKeyUuid: '"12345678-1234-1234-1234-123456789012"',
           modelRouterUuid: '"12345678-1234-1234-1234-123456789012"',
           modelUuid: '"12345678-1234-1234-1234-123456789012"',
@@ -258,7 +277,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateAgentApiKey answers 401 with its declared error body', () async {
+    test('genaiCreateAgentApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_agent_api_key', '401');
       await example.expectError(
         401,
@@ -273,7 +293,8 @@ void main() {
 
     test('genaiCreateAnthropicApiKey', () async {
       final example = MethodExample('genai_create_anthropic_api_key');
-      final actual = await agent_platform_api_methods.genaiCreateAnthropicApiKey(
+      final actual =
+          await agent_platform_api_methods.genaiCreateAnthropicApiKey(
         config,
         apiKey: '"sk-ant-12345678901234567890123456789012"',
         name: '"Production Key"',
@@ -281,7 +302,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateAnthropicApiKey answers 401 with its declared error body', () async {
+    test('genaiCreateAnthropicApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_anthropic_api_key', '401');
       await example.expectError(
         401,
@@ -295,24 +317,28 @@ void main() {
 
     test('genaiCreateCustomEvaluationMetric', () async {
       final example = MethodExample('genai_create_custom_evaluation_metric');
-      final actual = await agent_platform_api_methods.genaiCreateCustomEvaluationMetric(
+      final actual =
+          await agent_platform_api_methods.genaiCreateCustomEvaluationMetric(
         config,
-        config_: ApiCustomEvaluationMetricConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+        config_: ApiCustomEvaluationMetricConfig.fromJson(
+            (example.argument('config') as Map).cast<String, dynamic>()),
         description: '"Scores adherence to our support macros"',
         metricName: '"My domain tone metric"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateCustomEvaluationMetric answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_custom_evaluation_metric', '401');
+    test(
+        'genaiCreateCustomEvaluationMetric answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_create_custom_evaluation_metric', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateCustomEvaluationMetric(
           config,
           config_: ApiCustomEvaluationMetricConfig.fromJson(
-            (example.argument('config') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('config') as Map).cast<String, dynamic>()),
           description: '"Scores adherence to our support macros"',
           metricName: '"My domain tone metric"',
         ),
@@ -320,28 +346,41 @@ void main() {
     });
 
     test('genaiCreateDataSourceFileUploadPresignedUrls', () async {
-      final example = MethodExample('genai_create_data_source_file_upload_presigned_urls');
-      final actual = await agent_platform_api_methods.genaiCreateDataSourceFileUploadPresignedUrls(
+      final example =
+          MethodExample('genai_create_data_source_file_upload_presigned_urls');
+      final actual = await agent_platform_api_methods
+          .genaiCreateDataSourceFileUploadPresignedUrls(
         config,
-        files: [ApiPresignedUrlFile.fromJson({'file_name': 'example name', 'file_size': '12345'})],
+        files: [
+          ApiPresignedUrlFile.fromJson(
+              {'file_name': 'example name', 'file_size': '12345'})
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateDataSourceFileUploadPresignedUrls answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_data_source_file_upload_presigned_urls', '401');
+    test(
+        'genaiCreateDataSourceFileUploadPresignedUrls answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'genai_create_data_source_file_upload_presigned_urls', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiCreateDataSourceFileUploadPresignedUrls(
+        () => agent_platform_api_methods
+            .genaiCreateDataSourceFileUploadPresignedUrls(
           config,
-          files: [ApiPresignedUrlFile.fromJson({'file_name': 'example name', 'file_size': '12345'})],
+          files: [
+            ApiPresignedUrlFile.fromJson(
+                {'file_name': 'example name', 'file_size': '12345'})
+          ],
         ),
       );
     });
 
     test('genaiCreateDuplicateScenarioSet', () async {
       final example = MethodExample('genai_create_duplicate_scenario_set');
-      final actual = await agent_platform_api_methods.genaiCreateDuplicateScenarioSet(
+      final actual =
+          await agent_platform_api_methods.genaiCreateDuplicateScenarioSet(
         config,
         scenarioSetUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         scenarioSetUuid_2: '123e4567-e89b-12d3-a456-426614174000',
@@ -349,8 +388,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateDuplicateScenarioSet answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_duplicate_scenario_set', '401');
+    test(
+        'genaiCreateDuplicateScenarioSet answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_create_duplicate_scenario_set', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateDuplicateScenarioSet(
@@ -363,70 +405,93 @@ void main() {
 
     test('genaiCreateEvaluationDataset', () async {
       final example = MethodExample('genai_create_evaluation_dataset');
-      final actual = await agent_platform_api_methods.genaiCreateEvaluationDataset(
+      final actual =
+          await agent_platform_api_methods.genaiCreateEvaluationDataset(
         config,
-        datasetParadigm: ApiEvaluationDatasetParadigm.fromJson('EVALUATION_DATASET_PARADIGM_SINGLE_TURN'),
-        datasetType: ApiEvaluationDatasetType.fromJson('EVALUATION_DATASET_TYPE_UNKNOWN'),
+        datasetParadigm: ApiEvaluationDatasetParadigm.fromJson(
+            'EVALUATION_DATASET_PARADIGM_SINGLE_TURN'),
+        datasetType: ApiEvaluationDatasetType.fromJson(
+            'EVALUATION_DATASET_TYPE_UNKNOWN'),
         fileUploadDataset: ApiFileUploadDataSource.fromJson(
-          (example.argument('fileUploadDataset') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('fileUploadDataset') as Map)
+                .cast<String, dynamic>()),
         name: 'example name',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateEvaluationDataset answers 401 with its declared error body', () async {
+    test(
+        'genaiCreateEvaluationDataset answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_evaluation_dataset', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateEvaluationDataset(
           config,
-          datasetParadigm: ApiEvaluationDatasetParadigm.fromJson('EVALUATION_DATASET_PARADIGM_SINGLE_TURN'),
-          datasetType: ApiEvaluationDatasetType.fromJson('EVALUATION_DATASET_TYPE_UNKNOWN'),
+          datasetParadigm: ApiEvaluationDatasetParadigm.fromJson(
+              'EVALUATION_DATASET_PARADIGM_SINGLE_TURN'),
+          datasetType: ApiEvaluationDatasetType.fromJson(
+              'EVALUATION_DATASET_TYPE_UNKNOWN'),
           fileUploadDataset: ApiFileUploadDataSource.fromJson(
-            (example.argument('fileUploadDataset') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('fileUploadDataset') as Map)
+                  .cast<String, dynamic>()),
           name: 'example name',
         ),
       );
     });
 
     test('genaiCreateEvaluationDatasetFileUploadPresignedUrls', () async {
-      final example = MethodExample('genai_create_evaluation_dataset_file_upload_presigned_urls');
-      final actual = await agent_platform_api_methods.genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+      final example = MethodExample(
+          'genai_create_evaluation_dataset_file_upload_presigned_urls');
+      final actual = await agent_platform_api_methods
+          .genaiCreateEvaluationDatasetFileUploadPresignedUrls(
         config,
-        files: [ApiPresignedUrlFile.fromJson({'file_name': 'example name', 'file_size': '12345'})],
+        files: [
+          ApiPresignedUrlFile.fromJson(
+              {'file_name': 'example name', 'file_size': '12345'})
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateEvaluationDatasetFileUploadPresignedUrls answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_evaluation_dataset_file_upload_presigned_urls', '401');
+    test(
+        'genaiCreateEvaluationDatasetFileUploadPresignedUrls answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'genai_create_evaluation_dataset_file_upload_presigned_urls', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+        () => agent_platform_api_methods
+            .genaiCreateEvaluationDatasetFileUploadPresignedUrls(
           config,
-          files: [ApiPresignedUrlFile.fromJson({'file_name': 'example name', 'file_size': '12345'})],
+          files: [
+            ApiPresignedUrlFile.fromJson(
+                {'file_name': 'example name', 'file_size': '12345'})
+          ],
         ),
       );
     });
 
     test('genaiCreateEvaluationTestCase', () async {
       final example = MethodExample('genai_create_evaluation_test_case');
-      final actual = await agent_platform_api_methods.genaiCreateEvaluationTestCase(
+      final actual =
+          await agent_platform_api_methods.genaiCreateEvaluationTestCase(
         config,
         agentWorkspaceName: 'example name',
         datasetUuid: '123e4567-e89b-12d3-a456-426614174000',
         description: 'example string',
         metrics: ['example string'],
         name: 'example name',
-        starMetric: ApiStarMetric.fromJson((example.argument('starMetric') as Map).cast<String, dynamic>()),
+        starMetric: ApiStarMetric.fromJson(
+            (example.argument('starMetric') as Map).cast<String, dynamic>()),
         workspaceUuid: '123e4567-e89b-12d3-a456-426614174000',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateEvaluationTestCase answers 401 with its declared error body', () async {
+    test(
+        'genaiCreateEvaluationTestCase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_evaluation_test_case', '401');
       await example.expectError(
         401,
@@ -437,7 +502,8 @@ void main() {
           description: 'example string',
           metrics: ['example string'],
           name: 'example name',
-          starMetric: ApiStarMetric.fromJson((example.argument('starMetric') as Map).cast<String, dynamic>()),
+          starMetric: ApiStarMetric.fromJson(
+              (example.argument('starMetric') as Map).cast<String, dynamic>()),
           workspaceUuid: '123e4567-e89b-12d3-a456-426614174000',
         ),
       );
@@ -445,7 +511,8 @@ void main() {
 
     test('genaiCreateGeneratedScenarioSet', () async {
       final example = MethodExample('genai_create_generated_scenario_set');
-      final actual = await agent_platform_api_methods.genaiCreateGeneratedScenarioSet(
+      final actual =
+          await agent_platform_api_methods.genaiCreateGeneratedScenarioSet(
         config,
         generatorModelUuid: '123e4567-e89b-12d3-a456-426614174000',
         goalDescription: 'Test how the agent handles refund requests',
@@ -455,8 +522,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateGeneratedScenarioSet answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_generated_scenario_set', '401');
+    test(
+        'genaiCreateGeneratedScenarioSet answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_create_generated_scenario_set', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateGeneratedScenarioSet(
@@ -479,7 +549,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateIndexingJob answers 401 with its declared error body', () async {
+    test('genaiCreateIndexingJob answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_indexing_job', '401');
       await example.expectError(
         401,
@@ -496,37 +567,44 @@ void main() {
       final actual = await agent_platform_api_methods.genaiCreateKnowledgeBase(
         config,
         databaseId: '"12345678-1234-1234-1234-123456789012"',
-        datasources: (example.argument('datasources') as List).map(
-          (element) => ApiKBDataSource.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        datasources: (example.argument('datasources') as List)
+            .map((element) => ApiKBDataSource.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         embeddingModelUuid: '"12345678-1234-1234-1234-123456789012"',
         name: '"My Knowledge Base"',
         projectId: '"12345678-1234-1234-1234-123456789012"',
         region: '"tor1"',
-        rerankingConfig: ApiRerankingConfiguration.fromJson({'enabled': true, 'model': '"bge-reranker-v2-m3"'}),
-        size: ApiOpenSearchPlanSize.fromJson('OPEN_SEARCH_PLAN_SIZE_UNSPECIFIED'),
+        rerankingConfig: ApiRerankingConfiguration.fromJson(
+            {'enabled': true, 'model': '"bge-reranker-v2-m3"'}),
+        size:
+            ApiOpenSearchPlanSize.fromJson('OPEN_SEARCH_PLAN_SIZE_UNSPECIFIED'),
         tags: ['example string'],
         vpcUuid: '"12345678-1234-1234-1234-123456789012"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateKnowledgeBase answers 401 with its declared error body', () async {
+    test('genaiCreateKnowledgeBase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_knowledge_base', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateKnowledgeBase(
           config,
           databaseId: '"12345678-1234-1234-1234-123456789012"',
-          datasources: (example.argument('datasources') as List).map(
-            (element) => ApiKBDataSource.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          datasources: (example.argument('datasources') as List)
+              .map((element) => ApiKBDataSource.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           embeddingModelUuid: '"12345678-1234-1234-1234-123456789012"',
           name: '"My Knowledge Base"',
           projectId: '"12345678-1234-1234-1234-123456789012"',
           region: '"tor1"',
-          rerankingConfig: ApiRerankingConfiguration.fromJson({'enabled': true, 'model': '"bge-reranker-v2-m3"'}),
-          size: ApiOpenSearchPlanSize.fromJson('OPEN_SEARCH_PLAN_SIZE_UNSPECIFIED'),
+          rerankingConfig: ApiRerankingConfiguration.fromJson(
+              {'enabled': true, 'model': '"bge-reranker-v2-m3"'}),
+          size: ApiOpenSearchPlanSize.fromJson(
+              'OPEN_SEARCH_PLAN_SIZE_UNSPECIFIED'),
           tags: ['example string'],
           vpcUuid: '"12345678-1234-1234-1234-123456789012"',
         ),
@@ -535,14 +613,17 @@ void main() {
 
     test('genaiCreateKnowledgeBaseDataSource', () async {
       final example = MethodExample('genai_create_knowledge_base_data_source');
-      final actual = await agent_platform_api_methods.genaiCreateKnowledgeBaseDataSource(
+      final actual =
+          await agent_platform_api_methods.genaiCreateKnowledgeBaseDataSource(
         config,
         knowledgeBaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
-        awsDataSource: ApiAWSDataSource.fromJson((example.argument('awsDataSource') as Map).cast<String, dynamic>()),
-        chunkingAlgorithm: ApiChunkingAlgorithm.fromJson('CHUNKING_ALGORITHM_UNKNOWN'),
+        awsDataSource: ApiAWSDataSource.fromJson(
+            (example.argument('awsDataSource') as Map).cast<String, dynamic>()),
+        chunkingAlgorithm:
+            ApiChunkingAlgorithm.fromJson('CHUNKING_ALGORITHM_UNKNOWN'),
         chunkingOptions: ApiChunkingOptions.fromJson(
-          (example.argument('chunkingOptions') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('chunkingOptions') as Map)
+                .cast<String, dynamic>()),
         knowledgeBaseUuid_2: '"12345678-1234-1234-1234-123456789012"',
         spacesDataSource: ApiSpacesDataSource.fromJson({
           'bucket_name': 'example name',
@@ -550,24 +631,30 @@ void main() {
           'region': 'example string',
         }),
         webCrawlerDataSource: ApiWebCrawlerDataSource.fromJson(
-          (example.argument('webCrawlerDataSource') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('webCrawlerDataSource') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateKnowledgeBaseDataSource answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_knowledge_base_data_source', '401');
+    test(
+        'genaiCreateKnowledgeBaseDataSource answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_create_knowledge_base_data_source', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateKnowledgeBaseDataSource(
           config,
           knowledgeBaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
-          awsDataSource: ApiAWSDataSource.fromJson((example.argument('awsDataSource') as Map).cast<String, dynamic>()),
-          chunkingAlgorithm: ApiChunkingAlgorithm.fromJson('CHUNKING_ALGORITHM_UNKNOWN'),
+          awsDataSource: ApiAWSDataSource.fromJson(
+              (example.argument('awsDataSource') as Map)
+                  .cast<String, dynamic>()),
+          chunkingAlgorithm:
+              ApiChunkingAlgorithm.fromJson('CHUNKING_ALGORITHM_UNKNOWN'),
           chunkingOptions: ApiChunkingOptions.fromJson(
-            (example.argument('chunkingOptions') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('chunkingOptions') as Map)
+                  .cast<String, dynamic>()),
           knowledgeBaseUuid_2: '"12345678-1234-1234-1234-123456789012"',
           spacesDataSource: ApiSpacesDataSource.fromJson({
             'bucket_name': 'example name',
@@ -575,55 +662,72 @@ void main() {
             'region': 'example string',
           }),
           webCrawlerDataSource: ApiWebCrawlerDataSource.fromJson(
-            (example.argument('webCrawlerDataSource') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('webCrawlerDataSource') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });
 
     test('genaiCreateModelApiKey', () async {
       final example = MethodExample('genai_create_model_api_key');
-      final actual = await agent_platform_api_methods.genaiCreateModelApiKey(config, name: 'Production Key');
+      final actual = await agent_platform_api_methods
+          .genaiCreateModelApiKey(config, name: 'Production Key');
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateModelApiKey answers 401 with its declared error body', () async {
+    test('genaiCreateModelApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_model_api_key', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiCreateModelApiKey(config, name: 'Production Key'),
+        () => agent_platform_api_methods.genaiCreateModelApiKey(config,
+            name: 'Production Key'),
       );
     });
 
     test('genaiCreateModelEvalDatasetUploadPresignedUrls', () async {
-      final example = MethodExample('genai_create_model_eval_dataset_upload_presigned_urls');
-      final actual = await agent_platform_api_methods.genaiCreateModelEvalDatasetUploadPresignedUrls(
+      final example = MethodExample(
+          'genai_create_model_eval_dataset_upload_presigned_urls');
+      final actual = await agent_platform_api_methods
+          .genaiCreateModelEvalDatasetUploadPresignedUrls(
         config,
-        files: [ApiPresignedUrlFile.fromJson({'file_name': 'example name', 'file_size': '12345'})],
+        files: [
+          ApiPresignedUrlFile.fromJson(
+              {'file_name': 'example name', 'file_size': '12345'})
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateModelEvalDatasetUploadPresignedUrls answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_model_eval_dataset_upload_presigned_urls', '401');
+    test(
+        'genaiCreateModelEvalDatasetUploadPresignedUrls answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'genai_create_model_eval_dataset_upload_presigned_urls', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiCreateModelEvalDatasetUploadPresignedUrls(
+        () => agent_platform_api_methods
+            .genaiCreateModelEvalDatasetUploadPresignedUrls(
           config,
-          files: [ApiPresignedUrlFile.fromJson({'file_name': 'example name', 'file_size': '12345'})],
+          files: [
+            ApiPresignedUrlFile.fromJson(
+                {'file_name': 'example name', 'file_size': '12345'})
+          ],
         ),
       );
     });
 
     test('genaiCreateModelEvaluationRun', () async {
       final example = MethodExample('genai_create_model_evaluation_run');
-      final actual = await agent_platform_api_methods.genaiCreateModelEvaluationRun(
+      final actual =
+          await agent_platform_api_methods.genaiCreateModelEvaluationRun(
         config,
         candidateInferenceConfig: ApiCandidateInferenceConfig.fromJson(
-          (example.argument('candidateInferenceConfig') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('candidateInferenceConfig') as Map)
+                .cast<String, dynamic>()),
         candidateModelName: 'example name',
-        candidateModelSource: ApiCandidateModelSource.fromJson('CANDIDATE_MODEL_SOURCE_SERVERLESS'),
+        candidateModelSource: ApiCandidateModelSource.fromJson(
+            'CANDIDATE_MODEL_SOURCE_SERVERLESS'),
         candidateModelUuid: '123e4567-e89b-12d3-a456-426614174000',
         datasetUuid: '123e4567-e89b-12d3-a456-426614174000',
         epochs: 1,
@@ -632,27 +736,31 @@ void main() {
         metricUuids: ['example string'],
         name: 'example name',
         presetName: 'example name',
-        presetSaveSections: (example.argument('presetSaveSections') as List).map(
-          (element) => ApiPresetSaveSection.fromJson(element as String)
-        ).toList(),
+        presetSaveSections: (example.argument('presetSaveSections') as List)
+            .map((element) => ApiPresetSaveSection.fromJson(element as String))
+            .toList(),
         saveAsPreset: true,
         source: 'example string',
-        starMetric: ApiStarMetric.fromJson((example.argument('starMetric') as Map).cast<String, dynamic>()),
+        starMetric: ApiStarMetric.fromJson(
+            (example.argument('starMetric') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateModelEvaluationRun answers 401 with its declared error body', () async {
+    test(
+        'genaiCreateModelEvaluationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_model_evaluation_run', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateModelEvaluationRun(
           config,
           candidateInferenceConfig: ApiCandidateInferenceConfig.fromJson(
-            (example.argument('candidateInferenceConfig') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('candidateInferenceConfig') as Map)
+                  .cast<String, dynamic>()),
           candidateModelName: 'example name',
-          candidateModelSource: ApiCandidateModelSource.fromJson('CANDIDATE_MODEL_SOURCE_SERVERLESS'),
+          candidateModelSource: ApiCandidateModelSource.fromJson(
+              'CANDIDATE_MODEL_SOURCE_SERVERLESS'),
           candidateModelUuid: '123e4567-e89b-12d3-a456-426614174000',
           datasetUuid: '123e4567-e89b-12d3-a456-426614174000',
           epochs: 1,
@@ -661,12 +769,14 @@ void main() {
           metricUuids: ['example string'],
           name: 'example name',
           presetName: 'example name',
-          presetSaveSections: (example.argument('presetSaveSections') as List).map(
-            (element) => ApiPresetSaveSection.fromJson(element as String)
-          ).toList(),
+          presetSaveSections: (example.argument('presetSaveSections') as List)
+              .map(
+                  (element) => ApiPresetSaveSection.fromJson(element as String))
+              .toList(),
           saveAsPreset: true,
           source: 'example string',
-          starMetric: ApiStarMetric.fromJson((example.argument('starMetric') as Map).cast<String, dynamic>()),
+          starMetric: ApiStarMetric.fromJson(
+              (example.argument('starMetric') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -678,15 +788,17 @@ void main() {
         description: '"My Model Router Description"',
         fallbackModels: ['example string'],
         name: '"my-model-router"',
-        policies: (example.argument('policies') as List).map(
-          (element) => ApiModelRouterTaskPolicy.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        policies: (example.argument('policies') as List)
+            .map((element) => ApiModelRouterTaskPolicy.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         regions: ['example string'],
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateModelRouter answers 401 with its declared error body', () async {
+    test('genaiCreateModelRouter answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_model_router', '401');
       await example.expectError(
         401,
@@ -695,9 +807,10 @@ void main() {
           description: '"My Model Router Description"',
           fallbackModels: ['example string'],
           name: '"my-model-router"',
-          policies: (example.argument('policies') as List).map(
-            (element) => ApiModelRouterTaskPolicy.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          policies: (example.argument('policies') as List)
+              .map((element) => ApiModelRouterTaskPolicy.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           regions: ['example string'],
         ),
       );
@@ -705,7 +818,8 @@ void main() {
 
     test('genaiCreateOauth2DropboxTokens', () async {
       final example = MethodExample('genai_create_oauth2_dropbox_tokens');
-      final actual = await agent_platform_api_methods.genaiCreateOauth2DropboxTokens(
+      final actual =
+          await agent_platform_api_methods.genaiCreateOauth2DropboxTokens(
         config,
         code: 'example string',
         redirectUrl: 'example string',
@@ -713,8 +827,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateOauth2DropboxTokens answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_oauth2_dropbox_tokens', '401');
+    test(
+        'genaiCreateOauth2DropboxTokens answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_create_oauth2_dropbox_tokens', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateOauth2DropboxTokens(
@@ -735,7 +852,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateOpenaiApiKey answers 401 with its declared error body', () async {
+    test('genaiCreateOpenaiApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_openai_api_key', '401');
       await example.expectError(
         401,
@@ -752,36 +870,40 @@ void main() {
       final actual = await agent_platform_api_methods.genaiCreateScenarioSet(
         config,
         fileUploadScenarioSet: ApiFileUploadDataSource.fromJson(
-          (example.argument('fileUploadScenarioSet') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('fileUploadScenarioSet') as Map)
+                .cast<String, dynamic>()),
         name: 'support-agent-scenarios',
-        scenarios: (example.argument('scenarios') as List).map(
-          (element) => ApiScenario.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        scenarios: (example.argument('scenarios') as List)
+            .map((element) =>
+                ApiScenario.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateScenarioSet answers 401 with its declared error body', () async {
+    test('genaiCreateScenarioSet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_scenario_set', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateScenarioSet(
           config,
           fileUploadScenarioSet: ApiFileUploadDataSource.fromJson(
-            (example.argument('fileUploadScenarioSet') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('fileUploadScenarioSet') as Map)
+                  .cast<String, dynamic>()),
           name: 'support-agent-scenarios',
-          scenarios: (example.argument('scenarios') as List).map(
-            (element) => ApiScenario.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          scenarios: (example.argument('scenarios') as List)
+              .map((element) => ApiScenario.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('genaiCreateScenarioSetFromLibrary', () async {
       final example = MethodExample('genai_create_scenario_set_from_library');
-      final actual = await agent_platform_api_methods.genaiCreateScenarioSetFromLibrary(
+      final actual =
+          await agent_platform_api_methods.genaiCreateScenarioSetFromLibrary(
         config,
         libraryScenarioUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         libraryScenarioUuid_2: '123e4567-e89b-12d3-a456-426614174000',
@@ -790,8 +912,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateScenarioSetFromLibrary answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_scenario_set_from_library', '401');
+    test(
+        'genaiCreateScenarioSetFromLibrary answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_create_scenario_set_from_library', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateScenarioSetFromLibrary(
@@ -804,43 +929,62 @@ void main() {
     });
 
     test('genaiCreateScenarioSetUploadPresignedUrls', () async {
-      final example = MethodExample('genai_create_scenario_set_upload_presigned_urls');
-      final actual = await agent_platform_api_methods.genaiCreateScenarioSetUploadPresignedUrls(
+      final example =
+          MethodExample('genai_create_scenario_set_upload_presigned_urls');
+      final actual = await agent_platform_api_methods
+          .genaiCreateScenarioSetUploadPresignedUrls(
         config,
-        files: [ApiPresignedUrlFile.fromJson({'file_name': 'example name', 'file_size': '12345'})],
+        files: [
+          ApiPresignedUrlFile.fromJson(
+              {'file_name': 'example name', 'file_size': '12345'})
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateScenarioSetUploadPresignedUrls answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_create_scenario_set_upload_presigned_urls', '401');
+    test(
+        'genaiCreateScenarioSetUploadPresignedUrls answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'genai_create_scenario_set_upload_presigned_urls', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiCreateScenarioSetUploadPresignedUrls(
+        () => agent_platform_api_methods
+            .genaiCreateScenarioSetUploadPresignedUrls(
           config,
-          files: [ApiPresignedUrlFile.fromJson({'file_name': 'example name', 'file_size': '12345'})],
+          files: [
+            ApiPresignedUrlFile.fromJson(
+                {'file_name': 'example name', 'file_size': '12345'})
+          ],
         ),
       );
     });
 
     test('genaiCreateScheduledIndexing', () async {
       final example = MethodExample('genai_create_scheduled_indexing');
-      final actual = await agent_platform_api_methods.genaiCreateScheduledIndexing(
+      final actual =
+          await agent_platform_api_methods.genaiCreateScheduledIndexing(
         config,
-        days: (example.argument('days') as List).map((element) => (element as num).toInt()).toList(),
+        days: (example.argument('days') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
         knowledgeBaseUuid: '123e4567-e89b-12d3-a456-426614174000',
         time: 'example string',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateScheduledIndexing answers 401 with its declared error body', () async {
+    test(
+        'genaiCreateScheduledIndexing answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_scheduled_indexing', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateScheduledIndexing(
           config,
-          days: (example.argument('days') as List).map((element) => (element as num).toInt()).toList(),
+          days: (example.argument('days') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
           knowledgeBaseUuid: '123e4567-e89b-12d3-a456-426614174000',
           time: 'example string',
         ),
@@ -851,10 +995,11 @@ void main() {
       final example = MethodExample('genai_create_simulation_run');
       final actual = await agent_platform_api_methods.genaiCreateSimulationRun(
         config,
-        agentConfig: ApiCandidateAgentConfig.fromJson((example.argument('agentConfig') as Map).cast<String, dynamic>()),
+        agentConfig: ApiCandidateAgentConfig.fromJson(
+            (example.argument('agentConfig') as Map).cast<String, dynamic>()),
         evaluationConfig: ApiSimulationEvaluationConfig.fromJson(
-          (example.argument('evaluationConfig') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('evaluationConfig') as Map)
+                .cast<String, dynamic>()),
         explorationBudget: 123,
         judgeModelUuid: '123e4567-e89b-12d3-a456-426614174000',
         maxTurns: 123,
@@ -866,18 +1011,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateSimulationRun answers 401 with its declared error body', () async {
+    test('genaiCreateSimulationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_simulation_run', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiCreateSimulationRun(
           config,
           agentConfig: ApiCandidateAgentConfig.fromJson(
-            (example.argument('agentConfig') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('agentConfig') as Map).cast<String, dynamic>()),
           evaluationConfig: ApiSimulationEvaluationConfig.fromJson(
-            (example.argument('evaluationConfig') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('evaluationConfig') as Map)
+                  .cast<String, dynamic>()),
           explorationBudget: 123,
           judgeModelUuid: '123e4567-e89b-12d3-a456-426614174000',
           maxTurns: 123,
@@ -900,7 +1045,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiCreateWorkspace answers 401 with its declared error body', () async {
+    test('genaiCreateWorkspace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_create_workspace', '401');
       await example.expectError(
         401,
@@ -926,7 +1072,8 @@ void main() {
       final example = MethodExample('genai_delete_agent', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiDeleteAgent(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiDeleteAgent(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
@@ -940,7 +1087,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteAgentApiKey answers 401 with its declared error body', () async {
+    test('genaiDeleteAgentApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_agent_api_key', '401');
       await example.expectError(
         401,
@@ -954,14 +1102,16 @@ void main() {
 
     test('genaiDeleteAnthropicApiKey', () async {
       final example = MethodExample('genai_delete_anthropic_api_key');
-      final actual = await agent_platform_api_methods.genaiDeleteAnthropicApiKey(
+      final actual =
+          await agent_platform_api_methods.genaiDeleteAnthropicApiKey(
         config,
         apiKeyUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteAnthropicApiKey answers 401 with its declared error body', () async {
+    test('genaiDeleteAnthropicApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_anthropic_api_key', '401');
       await example.expectError(
         401,
@@ -974,15 +1124,19 @@ void main() {
 
     test('genaiDeleteCustomEvaluationMetric', () async {
       final example = MethodExample('genai_delete_custom_evaluation_metric');
-      final actual = await agent_platform_api_methods.genaiDeleteCustomEvaluationMetric(
+      final actual =
+          await agent_platform_api_methods.genaiDeleteCustomEvaluationMetric(
         config,
         metricUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteCustomEvaluationMetric answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_delete_custom_evaluation_metric', '401');
+    test(
+        'genaiDeleteCustomEvaluationMetric answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_delete_custom_evaluation_metric', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiDeleteCustomEvaluationMetric(
@@ -1001,24 +1155,29 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteCustomModel answers 401 with its declared error body', () async {
+    test('genaiDeleteCustomModel answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_custom_model', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiDeleteCustomModel(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiDeleteCustomModel(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
     test('genaiDeleteEvaluationDataset', () async {
       final example = MethodExample('genai_delete_evaluation_dataset');
-      final actual = await agent_platform_api_methods.genaiDeleteEvaluationDataset(
+      final actual =
+          await agent_platform_api_methods.genaiDeleteEvaluationDataset(
         config,
         datasetUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteEvaluationDataset answers 401 with its declared error body', () async {
+    test(
+        'genaiDeleteEvaluationDataset answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_evaluation_dataset', '401');
       await example.expectError(
         401,
@@ -1038,7 +1197,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteKnowledgeBase answers 401 with its declared error body', () async {
+    test('genaiDeleteKnowledgeBase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_knowledge_base', '401');
       await example.expectError(
         401,
@@ -1051,7 +1211,8 @@ void main() {
 
     test('genaiDeleteKnowledgeBaseDataSource', () async {
       final example = MethodExample('genai_delete_knowledge_base_data_source');
-      final actual = await agent_platform_api_methods.genaiDeleteKnowledgeBaseDataSource(
+      final actual =
+          await agent_platform_api_methods.genaiDeleteKnowledgeBaseDataSource(
         config,
         knowledgeBaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         dataSourceUuid: '"123e4567-e89b-12d3-a456-426614174000"',
@@ -1059,8 +1220,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteKnowledgeBaseDataSource answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_delete_knowledge_base_data_source', '401');
+    test(
+        'genaiDeleteKnowledgeBaseDataSource answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_delete_knowledge_base_data_source', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiDeleteKnowledgeBaseDataSource(
@@ -1080,7 +1244,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteModelApiKey answers 401 with its declared error body', () async {
+    test('genaiDeleteModelApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_model_api_key', '401');
       await example.expectError(
         401,
@@ -1093,15 +1258,19 @@ void main() {
 
     test('genaiDeleteModelEvaluationPreset', () async {
       final example = MethodExample('genai_delete_model_evaluation_preset');
-      final actual = await agent_platform_api_methods.genaiDeleteModelEvaluationPreset(
+      final actual =
+          await agent_platform_api_methods.genaiDeleteModelEvaluationPreset(
         config,
         evalPresetUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteModelEvaluationPreset answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_delete_model_evaluation_preset', '401');
+    test(
+        'genaiDeleteModelEvaluationPreset answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_delete_model_evaluation_preset', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiDeleteModelEvaluationPreset(
@@ -1113,14 +1282,17 @@ void main() {
 
     test('genaiDeleteModelEvaluationRun', () async {
       final example = MethodExample('genai_delete_model_evaluation_run');
-      final actual = await agent_platform_api_methods.genaiDeleteModelEvaluationRun(
+      final actual =
+          await agent_platform_api_methods.genaiDeleteModelEvaluationRun(
         config,
         evalRunUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteModelEvaluationRun answers 401 with its declared error body', () async {
+    test(
+        'genaiDeleteModelEvaluationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_model_evaluation_run', '401');
       await example.expectError(
         401,
@@ -1140,11 +1312,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteModelRouter answers 401 with its declared error body', () async {
+    test('genaiDeleteModelRouter answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_model_router', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiDeleteModelRouter(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiDeleteModelRouter(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
@@ -1157,7 +1331,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteOpenaiApiKey answers 401 with its declared error body', () async {
+    test('genaiDeleteOpenaiApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_openai_api_key', '401');
       await example.expectError(
         401,
@@ -1177,7 +1352,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteScenarioSet answers 401 with its declared error body', () async {
+    test('genaiDeleteScenarioSet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_scenario_set', '401');
       await example.expectError(
         401,
@@ -1190,14 +1366,17 @@ void main() {
 
     test('genaiDeleteScheduledIndexing', () async {
       final example = MethodExample('genai_delete_scheduled_indexing');
-      final actual = await agent_platform_api_methods.genaiDeleteScheduledIndexing(
+      final actual =
+          await agent_platform_api_methods.genaiDeleteScheduledIndexing(
         config,
         uuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteScheduledIndexing answers 401 with its declared error body', () async {
+    test(
+        'genaiDeleteScheduledIndexing answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_scheduled_indexing', '401');
       await example.expectError(
         401,
@@ -1217,7 +1396,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteSimulationRun answers 401 with its declared error body', () async {
+    test('genaiDeleteSimulationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_simulation_run', '401');
       await example.expectError(
         401,
@@ -1237,7 +1417,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDeleteWorkspace answers 401 with its declared error body', () async {
+    test('genaiDeleteWorkspace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_delete_workspace', '401');
       await example.expectError(
         401,
@@ -1280,7 +1461,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDetachAgentFunction answers 401 with its declared error body', () async {
+    test('genaiDetachAgentFunction answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_detach_agent_function', '401');
       await example.expectError(
         401,
@@ -1302,7 +1484,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDetachAgentGuardrail answers 401 with its declared error body', () async {
+    test('genaiDetachAgentGuardrail answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_detach_agent_guardrail', '401');
       await example.expectError(
         401,
@@ -1324,7 +1507,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiDetachKnowledgeBase answers 401 with its declared error body', () async {
+    test('genaiDetachKnowledgeBase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_detach_knowledge_base', '401');
       await example.expectError(
         401,
@@ -1349,7 +1533,8 @@ void main() {
       final example = MethodExample('genai_get_agent', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiGetAgent(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiGetAgent(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
@@ -1362,11 +1547,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetAgentChildren answers 401 with its declared error body', () async {
+    test('genaiGetAgentChildren answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_agent_children', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiGetAgentChildren(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiGetAgentChildren(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
@@ -1381,7 +1568,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetAgentUsage answers 401 with its declared error body', () async {
+    test('genaiGetAgentUsage answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_agent_usage', '401');
       await example.expectError(
         401,
@@ -1403,7 +1591,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetAnthropicApiKey answers 401 with its declared error body', () async {
+    test('genaiGetAnthropicApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_anthropic_api_key', '401');
       await example.expectError(
         401,
@@ -1423,25 +1612,32 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetCustomModel answers 401 with its declared error body', () async {
+    test('genaiGetCustomModel answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_custom_model', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiGetCustomModel(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiGetCustomModel(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
     test('genaiGetEvaluationDatasetDownloadUrl', () async {
-      final example = MethodExample('genai_get_evaluation_dataset_download_url');
-      final actual = await agent_platform_api_methods.genaiGetEvaluationDatasetDownloadUrl(
+      final example =
+          MethodExample('genai_get_evaluation_dataset_download_url');
+      final actual =
+          await agent_platform_api_methods.genaiGetEvaluationDatasetDownloadUrl(
         config,
         datasetUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiGetEvaluationDatasetDownloadUrl answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_get_evaluation_dataset_download_url', '401');
+    test(
+        'genaiGetEvaluationDatasetDownloadUrl answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_get_evaluation_dataset_download_url', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiGetEvaluationDatasetDownloadUrl(
@@ -1460,7 +1656,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetEvaluationRun answers 401 with its declared error body', () async {
+    test('genaiGetEvaluationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_evaluation_run', '401');
       await example.expectError(
         401,
@@ -1473,7 +1670,8 @@ void main() {
 
     test('genaiGetEvaluationRunPromptResults', () async {
       final example = MethodExample('genai_get_evaluation_run_prompt_results');
-      final actual = await agent_platform_api_methods.genaiGetEvaluationRunPromptResults(
+      final actual =
+          await agent_platform_api_methods.genaiGetEvaluationRunPromptResults(
         config,
         evaluationRunUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         promptId: 1,
@@ -1481,8 +1679,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetEvaluationRunPromptResults answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_get_evaluation_run_prompt_results', '401');
+    test(
+        'genaiGetEvaluationRunPromptResults answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_get_evaluation_run_prompt_results', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiGetEvaluationRunPromptResults(
@@ -1495,7 +1696,8 @@ void main() {
 
     test('genaiGetEvaluationRunResults', () async {
       final example = MethodExample('genai_get_evaluation_run_results');
-      final actual = await agent_platform_api_methods.genaiGetEvaluationRunResults(
+      final actual =
+          await agent_platform_api_methods.genaiGetEvaluationRunResults(
         config,
         evaluationRunUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         page: 1,
@@ -1504,7 +1706,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetEvaluationRunResults answers 401 with its declared error body', () async {
+    test(
+        'genaiGetEvaluationRunResults answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_evaluation_run_results', '401');
       await example.expectError(
         401,
@@ -1519,7 +1723,8 @@ void main() {
 
     test('genaiGetEvaluationTestCase', () async {
       final example = MethodExample('genai_get_evaluation_test_case');
-      final actual = await agent_platform_api_methods.genaiGetEvaluationTestCase(
+      final actual =
+          await agent_platform_api_methods.genaiGetEvaluationTestCase(
         config,
         testCaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         evaluationTestCaseVersion: 1,
@@ -1527,7 +1732,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetEvaluationTestCase answers 401 with its declared error body', () async {
+    test('genaiGetEvaluationTestCase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_evaluation_test_case', '401');
       await example.expectError(
         401,
@@ -1548,25 +1754,32 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetIndexingJob answers 401 with its declared error body', () async {
+    test('genaiGetIndexingJob answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_indexing_job', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiGetIndexingJob(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiGetIndexingJob(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
     test('genaiGetIndexingJobDetailsSignedUrl', () async {
-      final example = MethodExample('genai_get_indexing_job_details_signed_url');
-      final actual = await agent_platform_api_methods.genaiGetIndexingJobDetailsSignedUrl(
+      final example =
+          MethodExample('genai_get_indexing_job_details_signed_url');
+      final actual =
+          await agent_platform_api_methods.genaiGetIndexingJobDetailsSignedUrl(
         config,
         indexingJobUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiGetIndexingJobDetailsSignedUrl answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_get_indexing_job_details_signed_url', '401');
+    test(
+        'genaiGetIndexingJobDetailsSignedUrl answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_get_indexing_job_details_signed_url', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiGetIndexingJobDetailsSignedUrl(
@@ -1585,11 +1798,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetKnowledgeBase answers 401 with its declared error body', () async {
+    test('genaiGetKnowledgeBase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_knowledge_base', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiGetKnowledgeBase(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiGetKnowledgeBase(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
@@ -1603,7 +1818,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetModelCatalogCard answers 401 with its declared error body', () async {
+    test('genaiGetModelCatalogCard answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_model_catalog_card', '401');
       await example.expectError(
         401,
@@ -1617,14 +1833,17 @@ void main() {
 
     test('genaiGetModelEvaluationPreset', () async {
       final example = MethodExample('genai_get_model_evaluation_preset');
-      final actual = await agent_platform_api_methods.genaiGetModelEvaluationPreset(
+      final actual =
+          await agent_platform_api_methods.genaiGetModelEvaluationPreset(
         config,
         evalPresetUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiGetModelEvaluationPreset answers 401 with its declared error body', () async {
+    test(
+        'genaiGetModelEvaluationPreset answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_model_evaluation_preset', '401');
       await example.expectError(
         401,
@@ -1637,7 +1856,8 @@ void main() {
 
     test('genaiGetModelEvaluationRun', () async {
       final example = MethodExample('genai_get_model_evaluation_run');
-      final actual = await agent_platform_api_methods.genaiGetModelEvaluationRun(
+      final actual =
+          await agent_platform_api_methods.genaiGetModelEvaluationRun(
         config,
         evalRunUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         page: 1,
@@ -1646,7 +1866,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetModelEvaluationRun answers 401 with its declared error body', () async {
+    test('genaiGetModelEvaluationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_model_evaluation_run', '401');
       await example.expectError(
         401,
@@ -1660,19 +1881,25 @@ void main() {
     });
 
     test('genaiGetModelEvaluationRunResultsDownloadUrl', () async {
-      final example = MethodExample('genai_get_model_evaluation_run_results_download_url');
-      final actual = await agent_platform_api_methods.genaiGetModelEvaluationRunResultsDownloadUrl(
+      final example =
+          MethodExample('genai_get_model_evaluation_run_results_download_url');
+      final actual = await agent_platform_api_methods
+          .genaiGetModelEvaluationRunResultsDownloadUrl(
         config,
         evalRunUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiGetModelEvaluationRunResultsDownloadUrl answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_get_model_evaluation_run_results_download_url', '401');
+    test(
+        'genaiGetModelEvaluationRunResultsDownloadUrl answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'genai_get_model_evaluation_run_results_download_url', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiGetModelEvaluationRunResultsDownloadUrl(
+        () => agent_platform_api_methods
+            .genaiGetModelEvaluationRunResultsDownloadUrl(
           config,
           evalRunUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         ),
@@ -1688,11 +1915,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetModelRouter answers 401 with its declared error body', () async {
+    test('genaiGetModelRouter answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_model_router', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiGetModelRouter(config, uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
+        () => agent_platform_api_methods.genaiGetModelRouter(config,
+            uuid: '"123e4567-e89b-12d3-a456-426614174000"'),
       );
     });
 
@@ -1706,7 +1935,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetOauth2Url answers 401 with its declared error body', () async {
+    test('genaiGetOauth2Url answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_oauth2_url', '401');
       await example.expectError(
         401,
@@ -1727,7 +1957,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetOpenaiApiKey answers 401 with its declared error body', () async {
+    test('genaiGetOpenaiApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_openai_api_key', '401');
       await example.expectError(
         401,
@@ -1747,7 +1978,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetScenarioSet answers 401 with its declared error body', () async {
+    test('genaiGetScenarioSet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_scenario_set', '401');
       await example.expectError(
         401,
@@ -1760,15 +1992,19 @@ void main() {
 
     test('genaiGetScenarioSetDownloadUrl', () async {
       final example = MethodExample('genai_get_scenario_set_download_url');
-      final actual = await agent_platform_api_methods.genaiGetScenarioSetDownloadUrl(
+      final actual =
+          await agent_platform_api_methods.genaiGetScenarioSetDownloadUrl(
         config,
         scenarioSetUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiGetScenarioSetDownloadUrl answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_get_scenario_set_download_url', '401');
+    test(
+        'genaiGetScenarioSetDownloadUrl answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_get_scenario_set_download_url', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiGetScenarioSetDownloadUrl(
@@ -1787,7 +2023,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetScheduledIndexing answers 401 with its declared error body', () async {
+    test('genaiGetScheduledIndexing answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_scheduled_indexing', '401');
       await example.expectError(
         401,
@@ -1808,7 +2045,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetSimulationEpisode answers 401 with its declared error body', () async {
+    test('genaiGetSimulationEpisode answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_simulation_episode', '401');
       await example.expectError(
         401,
@@ -1822,7 +2060,8 @@ void main() {
 
     test('genaiGetSimulationEpisodeTrajectory', () async {
       final example = MethodExample('genai_get_simulation_episode_trajectory');
-      final actual = await agent_platform_api_methods.genaiGetSimulationEpisodeTrajectory(
+      final actual =
+          await agent_platform_api_methods.genaiGetSimulationEpisodeTrajectory(
         config,
         runUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         episodeUuid: '"123e4567-e89b-12d3-a456-426614174000"',
@@ -1830,8 +2069,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetSimulationEpisodeTrajectory answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_get_simulation_episode_trajectory', '401');
+    test(
+        'genaiGetSimulationEpisodeTrajectory answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_get_simulation_episode_trajectory', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiGetSimulationEpisodeTrajectory(
@@ -1843,8 +2085,10 @@ void main() {
     });
 
     test('genaiGetSimulationEpisodeTrajectoryUrl', () async {
-      final example = MethodExample('genai_get_simulation_episode_trajectory_url');
-      final actual = await agent_platform_api_methods.genaiGetSimulationEpisodeTrajectoryUrl(
+      final example =
+          MethodExample('genai_get_simulation_episode_trajectory_url');
+      final actual = await agent_platform_api_methods
+          .genaiGetSimulationEpisodeTrajectoryUrl(
         config,
         runUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         episodeUuid: '"123e4567-e89b-12d3-a456-426614174000"',
@@ -1852,8 +2096,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetSimulationEpisodeTrajectoryUrl answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_get_simulation_episode_trajectory_url', '401');
+    test(
+        'genaiGetSimulationEpisodeTrajectoryUrl answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_get_simulation_episode_trajectory_url', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiGetSimulationEpisodeTrajectoryUrl(
@@ -1873,7 +2120,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetSimulationRun answers 401 with its declared error body', () async {
+    test('genaiGetSimulationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_simulation_run', '401');
       await example.expectError(
         401,
@@ -1893,7 +2141,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiGetWorkspace answers 401 with its declared error body', () async {
+    test('genaiGetWorkspace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_get_workspace', '401');
       await example.expectError(
         401,
@@ -1913,14 +2162,18 @@ void main() {
         description: 'Production model for customer support',
         name: 'my-mistral-7b',
         preferredGpuRegion: 'nyc3',
-        sourceRef: CustomModelSourceRef.fromJson((example.argument('sourceRef') as Map).cast<String, dynamic>()),
+        sourceRef: CustomModelSourceRef.fromJson(
+            (example.argument('sourceRef') as Map).cast<String, dynamic>()),
         sourceType: CustomModelSourceType.fromJson('SOURCE_TYPE_UNSPECIFIED'),
-        tags: CustomModelTags.fromJson({'tags': ['example string']}),
+        tags: CustomModelTags.fromJson({
+          'tags': ['example string']
+        }),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiImportCustomModel answers 401 with its declared error body', () async {
+    test('genaiImportCustomModel answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_import_custom_model', '401');
       await example.expectError(
         401,
@@ -1931,9 +2184,12 @@ void main() {
           description: 'Production model for customer support',
           name: 'my-mistral-7b',
           preferredGpuRegion: 'nyc3',
-          sourceRef: CustomModelSourceRef.fromJson((example.argument('sourceRef') as Map).cast<String, dynamic>()),
+          sourceRef: CustomModelSourceRef.fromJson(
+              (example.argument('sourceRef') as Map).cast<String, dynamic>()),
           sourceType: CustomModelSourceType.fromJson('SOURCE_TYPE_UNSPECIFIED'),
-          tags: CustomModelTags.fromJson({'tags': ['example string']}),
+          tags: CustomModelTags.fromJson({
+            'tags': ['example string']
+          }),
         ),
       );
     });
@@ -1949,7 +2205,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListAgentApiKeys answers 401 with its declared error body', () async {
+    test('genaiListAgentApiKeys answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_agent_api_keys', '401');
       await example.expectError(
         401,
@@ -1964,7 +2221,8 @@ void main() {
 
     test('genaiListAgents', () async {
       final example = MethodExample('genai_list_agents');
-      final actual = await agent_platform_api_methods.genaiListAgents(config, onlyDeployed: true, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods.genaiListAgents(config,
+          onlyDeployed: true, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
@@ -1972,13 +2230,15 @@ void main() {
       final example = MethodExample('genai_list_agents', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListAgents(config, onlyDeployed: true, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListAgents(config,
+            onlyDeployed: true, page: 1, perPage: 1),
       );
     });
 
     test('genaiListAgentsByAnthropicKey', () async {
       final example = MethodExample('genai_list_agents_by_anthropic_key');
-      final actual = await agent_platform_api_methods.genaiListAgentsByAnthropicKey(
+      final actual =
+          await agent_platform_api_methods.genaiListAgentsByAnthropicKey(
         config,
         uuid: '"123e4567-e89b-12d3-a456-426614174000"',
         page: 1,
@@ -1987,8 +2247,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListAgentsByAnthropicKey answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_agents_by_anthropic_key', '401');
+    test(
+        'genaiListAgentsByAnthropicKey answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_agents_by_anthropic_key', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiListAgentsByAnthropicKey(
@@ -2002,7 +2265,8 @@ void main() {
 
     test('genaiListAgentsByOpenaiKey', () async {
       final example = MethodExample('genai_list_agents_by_openai_key');
-      final actual = await agent_platform_api_methods.genaiListAgentsByOpenaiKey(
+      final actual =
+          await agent_platform_api_methods.genaiListAgentsByOpenaiKey(
         config,
         uuid: '"123e4567-e89b-12d3-a456-426614174000"',
         page: 1,
@@ -2011,7 +2275,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListAgentsByOpenaiKey answers 401 with its declared error body', () async {
+    test('genaiListAgentsByOpenaiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_agents_by_openai_key', '401');
       await example.expectError(
         401,
@@ -2026,7 +2291,8 @@ void main() {
 
     test('genaiListAgentsByWorkspace', () async {
       final example = MethodExample('genai_list_agents_by_workspace');
-      final actual = await agent_platform_api_methods.genaiListAgentsByWorkspace(
+      final actual =
+          await agent_platform_api_methods.genaiListAgentsByWorkspace(
         config,
         workspaceUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         onlyDeployed: true,
@@ -2036,7 +2302,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListAgentsByWorkspace answers 401 with its declared error body', () async {
+    test('genaiListAgentsByWorkspace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_agents_by_workspace', '401');
       await example.expectError(
         401,
@@ -2061,7 +2328,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListAgentVersions answers 401 with its declared error body', () async {
+    test('genaiListAgentVersions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_agent_versions', '401');
       await example.expectError(
         401,
@@ -2076,15 +2344,18 @@ void main() {
 
     test('genaiListAnthropicApiKeys', () async {
       final example = MethodExample('genai_list_anthropic_api_keys');
-      final actual = await agent_platform_api_methods.genaiListAnthropicApiKeys(config, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods
+          .genaiListAnthropicApiKeys(config, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('genaiListAnthropicApiKeys answers 401 with its declared error body', () async {
+    test('genaiListAnthropicApiKeys answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_anthropic_api_keys', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListAnthropicApiKeys(config, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListAnthropicApiKeys(config,
+            page: 1, perPage: 1),
       );
     });
 
@@ -2099,7 +2370,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListCustomModels answers 401 with its declared error body', () async {
+    test('genaiListCustomModels answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_custom_models', '401');
       await example.expectError(
         401,
@@ -2114,7 +2386,8 @@ void main() {
 
     test('genaiListDatacenterRegions', () async {
       final example = MethodExample('genai_list_datacenter_regions');
-      final actual = await agent_platform_api_methods.genaiListDatacenterRegions(
+      final actual =
+          await agent_platform_api_methods.genaiListDatacenterRegions(
         config,
         servesInference: true,
         servesBatch: true,
@@ -2122,33 +2395,41 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListDatacenterRegions answers 401 with its declared error body', () async {
+    test('genaiListDatacenterRegions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_datacenter_regions', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListDatacenterRegions(config, servesInference: true, servesBatch: true),
+        () => agent_platform_api_methods.genaiListDatacenterRegions(config,
+            servesInference: true, servesBatch: true),
       );
     });
 
     test('genaiListEvaluationDatasets', () async {
       final example = MethodExample('genai_list_evaluation_datasets');
-      final actual = await agent_platform_api_methods.genaiListEvaluationDatasets(
+      final actual =
+          await agent_platform_api_methods.genaiListEvaluationDatasets(
         config,
-        datasetType: GenaiListEvaluationDatasetsDatasetType.fromJson('EVALUATION_DATASET_TYPE_UNKNOWN'),
-        datasetParadigm: ApiEvaluationDatasetParadigm.fromJson('EVALUATION_DATASET_PARADIGM_SINGLE_TURN'),
+        datasetType: GenaiListEvaluationDatasetsDatasetType.fromJson(
+            'EVALUATION_DATASET_TYPE_UNKNOWN'),
+        datasetParadigm: ApiEvaluationDatasetParadigm.fromJson(
+            'EVALUATION_DATASET_PARADIGM_SINGLE_TURN'),
         hasGroundTruth: true,
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListEvaluationDatasets answers 401 with its declared error body', () async {
+    test('genaiListEvaluationDatasets answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_evaluation_datasets', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiListEvaluationDatasets(
           config,
-          datasetType: GenaiListEvaluationDatasetsDatasetType.fromJson('EVALUATION_DATASET_TYPE_UNKNOWN'),
-          datasetParadigm: ApiEvaluationDatasetParadigm.fromJson('EVALUATION_DATASET_PARADIGM_SINGLE_TURN'),
+          datasetType: GenaiListEvaluationDatasetsDatasetType.fromJson(
+              'EVALUATION_DATASET_TYPE_UNKNOWN'),
+          datasetParadigm: ApiEvaluationDatasetParadigm.fromJson(
+              'EVALUATION_DATASET_PARADIGM_SINGLE_TURN'),
           hasGroundTruth: true,
         ),
       );
@@ -2156,18 +2437,22 @@ void main() {
 
     test('genaiListEvaluationMetrics', () async {
       final example = MethodExample('genai_list_evaluation_metrics');
-      final actual = await agent_platform_api_methods.genaiListEvaluationMetrics(config);
+      final actual =
+          await agent_platform_api_methods.genaiListEvaluationMetrics(config);
       example.expectAnswer(actual);
     });
 
-    test('genaiListEvaluationMetrics answers 401 with its declared error body', () async {
+    test('genaiListEvaluationMetrics answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_evaluation_metrics', '401');
-      await example.expectError(401, () => agent_platform_api_methods.genaiListEvaluationMetrics(config));
+      await example.expectError(401,
+          () => agent_platform_api_methods.genaiListEvaluationMetrics(config));
     });
 
     test('genaiListEvaluationRunsByTestCase', () async {
       final example = MethodExample('genai_list_evaluation_runs_by_test_case');
-      final actual = await agent_platform_api_methods.genaiListEvaluationRunsByTestCase(
+      final actual =
+          await agent_platform_api_methods.genaiListEvaluationRunsByTestCase(
         config,
         evaluationTestCaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         evaluationTestCaseVersion: 1,
@@ -2175,8 +2460,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListEvaluationRunsByTestCase answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_evaluation_runs_by_test_case', '401');
+    test(
+        'genaiListEvaluationRunsByTestCase answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_evaluation_runs_by_test_case', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiListEvaluationRunsByTestCase(
@@ -2189,29 +2477,41 @@ void main() {
 
     test('genaiListEvaluationTestCases', () async {
       final example = MethodExample('genai_list_evaluation_test_cases');
-      final actual = await agent_platform_api_methods.genaiListEvaluationTestCases(config);
+      final actual =
+          await agent_platform_api_methods.genaiListEvaluationTestCases(config);
       example.expectAnswer(actual);
     });
 
-    test('genaiListEvaluationTestCases answers 401 with its declared error body', () async {
+    test(
+        'genaiListEvaluationTestCases answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_evaluation_test_cases', '401');
-      await example.expectError(401, () => agent_platform_api_methods.genaiListEvaluationTestCases(config));
+      await example.expectError(
+          401,
+          () =>
+              agent_platform_api_methods.genaiListEvaluationTestCases(config));
     });
 
     test('genaiListEvaluationTestCasesByWorkspace', () async {
-      final example = MethodExample('genai_list_evaluation_test_cases_by_workspace');
-      final actual = await agent_platform_api_methods.genaiListEvaluationTestCasesByWorkspace(
+      final example =
+          MethodExample('genai_list_evaluation_test_cases_by_workspace');
+      final actual = await agent_platform_api_methods
+          .genaiListEvaluationTestCasesByWorkspace(
         config,
         workspaceUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListEvaluationTestCasesByWorkspace answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_evaluation_test_cases_by_workspace', '401');
+    test(
+        'genaiListEvaluationTestCasesByWorkspace answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_evaluation_test_cases_by_workspace', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListEvaluationTestCasesByWorkspace(
+        () =>
+            agent_platform_api_methods.genaiListEvaluationTestCasesByWorkspace(
           config,
           workspaceUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         ),
@@ -2220,15 +2520,19 @@ void main() {
 
     test('genaiListIndexingJobDataSources', () async {
       final example = MethodExample('genai_list_indexing_job_data_sources');
-      final actual = await agent_platform_api_methods.genaiListIndexingJobDataSources(
+      final actual =
+          await agent_platform_api_methods.genaiListIndexingJobDataSources(
         config,
         indexingJobUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListIndexingJobDataSources answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_indexing_job_data_sources', '401');
+    test(
+        'genaiListIndexingJobDataSources answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_indexing_job_data_sources', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiListIndexingJobDataSources(
@@ -2240,29 +2544,37 @@ void main() {
 
     test('genaiListIndexingJobs', () async {
       final example = MethodExample('genai_list_indexing_jobs');
-      final actual = await agent_platform_api_methods.genaiListIndexingJobs(config, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods
+          .genaiListIndexingJobs(config, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('genaiListIndexingJobs answers 401 with its declared error body', () async {
+    test('genaiListIndexingJobs answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_indexing_jobs', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListIndexingJobs(config, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListIndexingJobs(config,
+            page: 1, perPage: 1),
       );
     });
 
     test('genaiListIndexingJobsByKnowledgeBase', () async {
-      final example = MethodExample('genai_list_indexing_jobs_by_knowledge_base');
-      final actual = await agent_platform_api_methods.genaiListIndexingJobsByKnowledgeBase(
+      final example =
+          MethodExample('genai_list_indexing_jobs_by_knowledge_base');
+      final actual =
+          await agent_platform_api_methods.genaiListIndexingJobsByKnowledgeBase(
         config,
         knowledgeBaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListIndexingJobsByKnowledgeBase answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_indexing_jobs_by_knowledge_base', '401');
+    test(
+        'genaiListIndexingJobsByKnowledgeBase answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_indexing_jobs_by_knowledge_base', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiListIndexingJobsByKnowledgeBase(
@@ -2274,7 +2586,8 @@ void main() {
 
     test('genaiListKnowledgeBaseDataSources', () async {
       final example = MethodExample('genai_list_knowledge_base_data_sources');
-      final actual = await agent_platform_api_methods.genaiListKnowledgeBaseDataSources(
+      final actual =
+          await agent_platform_api_methods.genaiListKnowledgeBaseDataSources(
         config,
         knowledgeBaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         page: 1,
@@ -2283,8 +2596,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiListKnowledgeBaseDataSources answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_knowledge_base_data_sources', '401');
+    test(
+        'genaiListKnowledgeBaseDataSources answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_knowledge_base_data_sources', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiListKnowledgeBaseDataSources(
@@ -2298,29 +2614,35 @@ void main() {
 
     test('genaiListKnowledgeBases', () async {
       final example = MethodExample('genai_list_knowledge_bases');
-      final actual = await agent_platform_api_methods.genaiListKnowledgeBases(config, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods
+          .genaiListKnowledgeBases(config, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('genaiListKnowledgeBases answers 401 with its declared error body', () async {
+    test('genaiListKnowledgeBases answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_knowledge_bases', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListKnowledgeBases(config, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListKnowledgeBases(config,
+            page: 1, perPage: 1),
       );
     });
 
     test('genaiListModelApiKeys', () async {
       final example = MethodExample('genai_list_model_api_keys');
-      final actual = await agent_platform_api_methods.genaiListModelApiKeys(config, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods
+          .genaiListModelApiKeys(config, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('genaiListModelApiKeys answers 401 with its declared error body', () async {
+    test('genaiListModelApiKeys answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_model_api_keys', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListModelApiKeys(config, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListModelApiKeys(config,
+            page: 1, perPage: 1),
       );
     });
 
@@ -2335,15 +2657,19 @@ void main() {
         provider: ['Meta'],
         availability: ['serverless'],
         badges: ['featured'],
-        sortBy: GenaiListModelCatalogSortBy.fromJson('MODEL_CATALOG_SORT_BY_NAME'),
+        sortBy:
+            GenaiListModelCatalogSortBy.fromJson('MODEL_CATALOG_SORT_BY_NAME'),
         perPage: 1,
-        sortDirection: GenaiListModelCatalogSortDirection.fromJson('SORT_DIRECTION_ASC'),
-        useCase: GenaiListModelCatalogUseCase.fromJson('MODEL_CATALOG_USE_CASE_CODING'),
+        sortDirection:
+            GenaiListModelCatalogSortDirection.fromJson('SORT_DIRECTION_ASC'),
+        useCase: GenaiListModelCatalogUseCase.fromJson(
+            'MODEL_CATALOG_USE_CASE_CODING'),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListModelCatalog answers 401 with its declared error body', () async {
+    test('genaiListModelCatalog answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_model_catalog', '401');
       await example.expectError(
         401,
@@ -2356,111 +2682,160 @@ void main() {
           provider: ['Meta'],
           availability: ['serverless'],
           badges: ['featured'],
-          sortBy: GenaiListModelCatalogSortBy.fromJson('MODEL_CATALOG_SORT_BY_NAME'),
+          sortBy: GenaiListModelCatalogSortBy.fromJson(
+              'MODEL_CATALOG_SORT_BY_NAME'),
           perPage: 1,
-          sortDirection: GenaiListModelCatalogSortDirection.fromJson('SORT_DIRECTION_ASC'),
-          useCase: GenaiListModelCatalogUseCase.fromJson('MODEL_CATALOG_USE_CASE_CODING'),
+          sortDirection:
+              GenaiListModelCatalogSortDirection.fromJson('SORT_DIRECTION_ASC'),
+          useCase: GenaiListModelCatalogUseCase.fromJson(
+              'MODEL_CATALOG_USE_CASE_CODING'),
         ),
       );
     });
 
     test('genaiListModelEvaluationMetrics', () async {
       final example = MethodExample('genai_list_model_evaluation_metrics');
-      final actual = await agent_platform_api_methods.genaiListModelEvaluationMetrics(config);
+      final actual = await agent_platform_api_methods
+          .genaiListModelEvaluationMetrics(config);
       example.expectAnswer(actual);
     });
 
-    test('genaiListModelEvaluationMetrics answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_model_evaluation_metrics', '401');
-      await example.expectError(401, () => agent_platform_api_methods.genaiListModelEvaluationMetrics(config));
+    test(
+        'genaiListModelEvaluationMetrics answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_model_evaluation_metrics', '401');
+      await example.expectError(
+          401,
+          () => agent_platform_api_methods
+              .genaiListModelEvaluationMetrics(config));
     });
 
     test('genaiListModelEvaluationPresets', () async {
       final example = MethodExample('genai_list_model_evaluation_presets');
-      final actual = await agent_platform_api_methods.genaiListModelEvaluationPresets(config);
+      final actual = await agent_platform_api_methods
+          .genaiListModelEvaluationPresets(config);
       example.expectAnswer(actual);
     });
 
-    test('genaiListModelEvaluationPresets answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_model_evaluation_presets', '401');
-      await example.expectError(401, () => agent_platform_api_methods.genaiListModelEvaluationPresets(config));
+    test(
+        'genaiListModelEvaluationPresets answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_model_evaluation_presets', '401');
+      await example.expectError(
+          401,
+          () => agent_platform_api_methods
+              .genaiListModelEvaluationPresets(config));
     });
 
     test('genaiListModelEvaluationRuns', () async {
       final example = MethodExample('genai_list_model_evaluation_runs');
-      final actual = await agent_platform_api_methods.genaiListModelEvaluationRuns(
+      final actual =
+          await agent_platform_api_methods.genaiListModelEvaluationRuns(
         config,
         evalPresetUuid: '123e4567-e89b-12d3-a456-426614174000',
-        status: GenaiListModelEvaluationRunsStatus.fromJson('MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED'),
+        status: GenaiListModelEvaluationRunsStatus.fromJson(
+            'MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED'),
         page: 1,
         perPage: 1,
-        statuses: [GenaiListModelEvaluationRunsStatus.fromJson('MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED')],
-        candidateTypes: [GenaiListModelEvaluationRunsCandidateType.fromJson('CANDIDATE_MODEL_SOURCE_SERVERLESS')],
+        statuses: [
+          GenaiListModelEvaluationRunsStatus.fromJson(
+              'MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED')
+        ],
+        candidateTypes: [
+          GenaiListModelEvaluationRunsCandidateType.fromJson(
+              'CANDIDATE_MODEL_SOURCE_SERVERLESS')
+        ],
         search: 'example string',
-        sortBy: GenaiListModelEvaluationRunsSortBy.fromJson('MODEL_EVALUATION_RUN_SORT_FIELD_UNSPECIFIED'),
-        sortDirection: GenaiListModelEvaluationRunsSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+        sortBy: GenaiListModelEvaluationRunsSortBy.fromJson(
+            'MODEL_EVALUATION_RUN_SORT_FIELD_UNSPECIFIED'),
+        sortDirection: GenaiListModelEvaluationRunsSortDirection.fromJson(
+            'SORT_DIRECTION_UNSPECIFIED'),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListModelEvaluationRuns answers 401 with its declared error body', () async {
+    test(
+        'genaiListModelEvaluationRuns answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_model_evaluation_runs', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiListModelEvaluationRuns(
           config,
           evalPresetUuid: '123e4567-e89b-12d3-a456-426614174000',
-          status: GenaiListModelEvaluationRunsStatus.fromJson('MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED'),
+          status: GenaiListModelEvaluationRunsStatus.fromJson(
+              'MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED'),
           page: 1,
           perPage: 1,
-          statuses: [GenaiListModelEvaluationRunsStatus.fromJson('MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED')],
-          candidateTypes: [GenaiListModelEvaluationRunsCandidateType.fromJson('CANDIDATE_MODEL_SOURCE_SERVERLESS')],
+          statuses: [
+            GenaiListModelEvaluationRunsStatus.fromJson(
+                'MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED')
+          ],
+          candidateTypes: [
+            GenaiListModelEvaluationRunsCandidateType.fromJson(
+                'CANDIDATE_MODEL_SOURCE_SERVERLESS')
+          ],
           search: 'example string',
-          sortBy: GenaiListModelEvaluationRunsSortBy.fromJson('MODEL_EVALUATION_RUN_SORT_FIELD_UNSPECIFIED'),
-          sortDirection: GenaiListModelEvaluationRunsSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+          sortBy: GenaiListModelEvaluationRunsSortBy.fromJson(
+              'MODEL_EVALUATION_RUN_SORT_FIELD_UNSPECIFIED'),
+          sortDirection: GenaiListModelEvaluationRunsSortDirection.fromJson(
+              'SORT_DIRECTION_UNSPECIFIED'),
         ),
       );
     });
 
     test('genaiListModelRouterPresets', () async {
       final example = MethodExample('genai_list_model_router_presets');
-      final actual = await agent_platform_api_methods.genaiListModelRouterPresets(config, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods
+          .genaiListModelRouterPresets(config, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('genaiListModelRouterPresets answers 401 with its declared error body', () async {
+    test('genaiListModelRouterPresets answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_model_router_presets', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListModelRouterPresets(config, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListModelRouterPresets(config,
+            page: 1, perPage: 1),
       );
     });
 
     test('genaiListModelRouters', () async {
       final example = MethodExample('genai_list_model_routers');
-      final actual = await agent_platform_api_methods.genaiListModelRouters(config, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods
+          .genaiListModelRouters(config, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('genaiListModelRouters answers 401 with its declared error body', () async {
+    test('genaiListModelRouters answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_model_routers', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListModelRouters(config, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListModelRouters(config,
+            page: 1, perPage: 1),
       );
     });
 
     test('genaiListModelRouterTaskPresets', () async {
       final example = MethodExample('genai_list_model_router_task_presets');
-      final actual = await agent_platform_api_methods.genaiListModelRouterTaskPresets(config, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods
+          .genaiListModelRouterTaskPresets(config, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('genaiListModelRouterTaskPresets answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_model_router_task_presets', '401');
+    test(
+        'genaiListModelRouterTaskPresets answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_model_router_task_presets', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListModelRouterTaskPresets(config, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListModelRouterTaskPresets(config,
+            page: 1, perPage: 1),
       );
     });
 
@@ -2492,15 +2867,18 @@ void main() {
 
     test('genaiListOpenaiApiKeys', () async {
       final example = MethodExample('genai_list_openai_api_keys');
-      final actual = await agent_platform_api_methods.genaiListOpenaiApiKeys(config, page: 1, perPage: 1);
+      final actual = await agent_platform_api_methods
+          .genaiListOpenaiApiKeys(config, page: 1, perPage: 1);
       example.expectAnswer(actual);
     });
 
-    test('genaiListOpenaiApiKeys answers 401 with its declared error body', () async {
+    test('genaiListOpenaiApiKeys answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_openai_api_keys', '401');
       await example.expectError(
         401,
-        () => agent_platform_api_methods.genaiListOpenaiApiKeys(config, page: 1, perPage: 1),
+        () => agent_platform_api_methods.genaiListOpenaiApiKeys(config,
+            page: 1, perPage: 1),
       );
     });
 
@@ -2512,13 +2890,16 @@ void main() {
         perPage: 1,
         category: 'example string',
         search: 'example string',
-        sortBy: GenaiListScenarioLibrarySortBy.fromJson('SCENARIO_LIBRARY_SORT_FIELD_UNSPECIFIED'),
-        sortDirection: GenaiListScenarioLibrarySortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+        sortBy: GenaiListScenarioLibrarySortBy.fromJson(
+            'SCENARIO_LIBRARY_SORT_FIELD_UNSPECIFIED'),
+        sortDirection: GenaiListScenarioLibrarySortDirection.fromJson(
+            'SORT_DIRECTION_UNSPECIFIED'),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListScenarioLibrary answers 401 with its declared error body', () async {
+    test('genaiListScenarioLibrary answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_scenario_library', '401');
       await example.expectError(
         401,
@@ -2528,28 +2909,36 @@ void main() {
           perPage: 1,
           category: 'example string',
           search: 'example string',
-          sortBy: GenaiListScenarioLibrarySortBy.fromJson('SCENARIO_LIBRARY_SORT_FIELD_UNSPECIFIED'),
-          sortDirection: GenaiListScenarioLibrarySortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+          sortBy: GenaiListScenarioLibrarySortBy.fromJson(
+              'SCENARIO_LIBRARY_SORT_FIELD_UNSPECIFIED'),
+          sortDirection: GenaiListScenarioLibrarySortDirection.fromJson(
+              'SORT_DIRECTION_UNSPECIFIED'),
         ),
       );
     });
 
     test('genaiListScenarioLibraryScenarios', () async {
       final example = MethodExample('genai_list_scenario_library_scenarios');
-      final actual = await agent_platform_api_methods.genaiListScenarioLibraryScenarios(
+      final actual =
+          await agent_platform_api_methods.genaiListScenarioLibraryScenarios(
         config,
         libraryScenarioUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         page: 1,
         perPage: 1,
         search: 'example string',
-        sortBy: GenaiListScenarioLibraryScenariosSortBy.fromJson('SCENARIO_SORT_FIELD_UNSPECIFIED'),
-        sortDirection: GenaiListScenarioLibraryScenariosSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+        sortBy: GenaiListScenarioLibraryScenariosSortBy.fromJson(
+            'SCENARIO_SORT_FIELD_UNSPECIFIED'),
+        sortDirection: GenaiListScenarioLibraryScenariosSortDirection.fromJson(
+            'SORT_DIRECTION_UNSPECIFIED'),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListScenarioLibraryScenarios answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_list_scenario_library_scenarios', '401');
+    test(
+        'genaiListScenarioLibraryScenarios answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_list_scenario_library_scenarios', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiListScenarioLibraryScenarios(
@@ -2558,8 +2947,11 @@ void main() {
           page: 1,
           perPage: 1,
           search: 'example string',
-          sortBy: GenaiListScenarioLibraryScenariosSortBy.fromJson('SCENARIO_SORT_FIELD_UNSPECIFIED'),
-          sortDirection: GenaiListScenarioLibraryScenariosSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+          sortBy: GenaiListScenarioLibraryScenariosSortBy.fromJson(
+              'SCENARIO_SORT_FIELD_UNSPECIFIED'),
+          sortDirection:
+              GenaiListScenarioLibraryScenariosSortDirection.fromJson(
+                  'SORT_DIRECTION_UNSPECIFIED'),
         ),
       );
     });
@@ -2572,13 +2964,16 @@ void main() {
         page: 1,
         perPage: 1,
         search: 'example string',
-        sortBy: GenaiListScenariosSortBy.fromJson('SCENARIO_SORT_FIELD_UNSPECIFIED'),
-        sortDirection: GenaiListScenariosSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+        sortBy: GenaiListScenariosSortBy.fromJson(
+            'SCENARIO_SORT_FIELD_UNSPECIFIED'),
+        sortDirection: GenaiListScenariosSortDirection.fromJson(
+            'SORT_DIRECTION_UNSPECIFIED'),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListScenarios answers 401 with its declared error body', () async {
+    test('genaiListScenarios answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_scenarios', '401');
       await example.expectError(
         401,
@@ -2588,8 +2983,10 @@ void main() {
           page: 1,
           perPage: 1,
           search: 'example string',
-          sortBy: GenaiListScenariosSortBy.fromJson('SCENARIO_SORT_FIELD_UNSPECIFIED'),
-          sortDirection: GenaiListScenariosSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+          sortBy: GenaiListScenariosSortBy.fromJson(
+              'SCENARIO_SORT_FIELD_UNSPECIFIED'),
+          sortDirection: GenaiListScenariosSortDirection.fromJson(
+              'SORT_DIRECTION_UNSPECIFIED'),
         ),
       );
     });
@@ -2600,16 +2997,24 @@ void main() {
         config,
         page: 1,
         perPage: 1,
-        statuses: [GenaiListScenarioSetsStatus.fromJson('SCENARIO_SET_STATUS_READY')],
-        sourceKinds: [GenaiListScenarioSetsSourceKind.fromJson('SCENARIO_SET_SOURCE_KIND_USER_UPLOAD')],
+        statuses: [
+          GenaiListScenarioSetsStatus.fromJson('SCENARIO_SET_STATUS_READY')
+        ],
+        sourceKinds: [
+          GenaiListScenarioSetsSourceKind.fromJson(
+              'SCENARIO_SET_SOURCE_KIND_USER_UPLOAD')
+        ],
         search: 'example string',
-        sortBy: GenaiListScenarioSetsSortBy.fromJson('SCENARIO_SET_SORT_FIELD_UNSPECIFIED'),
-        sortDirection: GenaiListScenarioSetsSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+        sortBy: GenaiListScenarioSetsSortBy.fromJson(
+            'SCENARIO_SET_SORT_FIELD_UNSPECIFIED'),
+        sortDirection: GenaiListScenarioSetsSortDirection.fromJson(
+            'SORT_DIRECTION_UNSPECIFIED'),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListScenarioSets answers 401 with its declared error body', () async {
+    test('genaiListScenarioSets answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_scenario_sets', '401');
       await example.expectError(
         401,
@@ -2617,33 +3022,50 @@ void main() {
           config,
           page: 1,
           perPage: 1,
-          statuses: [GenaiListScenarioSetsStatus.fromJson('SCENARIO_SET_STATUS_READY')],
-          sourceKinds: [GenaiListScenarioSetsSourceKind.fromJson('SCENARIO_SET_SOURCE_KIND_USER_UPLOAD')],
+          statuses: [
+            GenaiListScenarioSetsStatus.fromJson('SCENARIO_SET_STATUS_READY')
+          ],
+          sourceKinds: [
+            GenaiListScenarioSetsSourceKind.fromJson(
+                'SCENARIO_SET_SOURCE_KIND_USER_UPLOAD')
+          ],
           search: 'example string',
-          sortBy: GenaiListScenarioSetsSortBy.fromJson('SCENARIO_SET_SORT_FIELD_UNSPECIFIED'),
-          sortDirection: GenaiListScenarioSetsSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+          sortBy: GenaiListScenarioSetsSortBy.fromJson(
+              'SCENARIO_SET_SORT_FIELD_UNSPECIFIED'),
+          sortDirection: GenaiListScenarioSetsSortDirection.fromJson(
+              'SORT_DIRECTION_UNSPECIFIED'),
         ),
       );
     });
 
     test('genaiListSimulationEpisodes', () async {
       final example = MethodExample('genai_list_simulation_episodes');
-      final actual = await agent_platform_api_methods.genaiListSimulationEpisodes(
+      final actual =
+          await agent_platform_api_methods.genaiListSimulationEpisodes(
         config,
         runUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         scenarioUuid: '123e4567-e89b-12d3-a456-426614174000',
         page: 1,
         perPage: 1,
-        statuses: [GenaiListSimulationEpisodesStatus.fromJson('SIMULATION_EPISODE_STATUS_FINISHED')],
-        verdicts: [GenaiListSimulationEpisodesVerdict.fromJson('SIMULATION_EPISODE_VERDICT_SUCCESS')],
+        statuses: [
+          GenaiListSimulationEpisodesStatus.fromJson(
+              'SIMULATION_EPISODE_STATUS_FINISHED')
+        ],
+        verdicts: [
+          GenaiListSimulationEpisodesVerdict.fromJson(
+              'SIMULATION_EPISODE_VERDICT_SUCCESS')
+        ],
         search: 'example string',
-        sortBy: GenaiListSimulationEpisodesSortBy.fromJson('SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED'),
-        sortDirection: GenaiListSimulationEpisodesSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+        sortBy: GenaiListSimulationEpisodesSortBy.fromJson(
+            'SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED'),
+        sortDirection: GenaiListSimulationEpisodesSortDirection.fromJson(
+            'SORT_DIRECTION_UNSPECIFIED'),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListSimulationEpisodes answers 401 with its declared error body', () async {
+    test('genaiListSimulationEpisodes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_simulation_episodes', '401');
       await example.expectError(
         401,
@@ -2653,11 +3075,19 @@ void main() {
           scenarioUuid: '123e4567-e89b-12d3-a456-426614174000',
           page: 1,
           perPage: 1,
-          statuses: [GenaiListSimulationEpisodesStatus.fromJson('SIMULATION_EPISODE_STATUS_FINISHED')],
-          verdicts: [GenaiListSimulationEpisodesVerdict.fromJson('SIMULATION_EPISODE_VERDICT_SUCCESS')],
+          statuses: [
+            GenaiListSimulationEpisodesStatus.fromJson(
+                'SIMULATION_EPISODE_STATUS_FINISHED')
+          ],
+          verdicts: [
+            GenaiListSimulationEpisodesVerdict.fromJson(
+                'SIMULATION_EPISODE_VERDICT_SUCCESS')
+          ],
           search: 'example string',
-          sortBy: GenaiListSimulationEpisodesSortBy.fromJson('SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED'),
-          sortDirection: GenaiListSimulationEpisodesSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+          sortBy: GenaiListSimulationEpisodesSortBy.fromJson(
+              'SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED'),
+          sortDirection: GenaiListSimulationEpisodesSortDirection.fromJson(
+              'SORT_DIRECTION_UNSPECIFIED'),
         ),
       );
     });
@@ -2669,15 +3099,21 @@ void main() {
         scenarioSetUuid: '123e4567-e89b-12d3-a456-426614174000',
         page: 1,
         perPage: 1,
-        statuses: [GenaiListSimulationRunsStatus.fromJson('SIMULATION_RUN_STATUS_RUNNING')],
+        statuses: [
+          GenaiListSimulationRunsStatus.fromJson(
+              'SIMULATION_RUN_STATUS_RUNNING')
+        ],
         search: 'example string',
-        sortBy: GenaiListSimulationRunsSortBy.fromJson('SIMULATION_RUN_SORT_FIELD_UNSPECIFIED'),
-        sortDirection: GenaiListSimulationRunsSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+        sortBy: GenaiListSimulationRunsSortBy.fromJson(
+            'SIMULATION_RUN_SORT_FIELD_UNSPECIFIED'),
+        sortDirection: GenaiListSimulationRunsSortDirection.fromJson(
+            'SORT_DIRECTION_UNSPECIFIED'),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiListSimulationRuns answers 401 with its declared error body', () async {
+    test('genaiListSimulationRuns answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_simulation_runs', '401');
       await example.expectError(
         401,
@@ -2686,28 +3122,37 @@ void main() {
           scenarioSetUuid: '123e4567-e89b-12d3-a456-426614174000',
           page: 1,
           perPage: 1,
-          statuses: [GenaiListSimulationRunsStatus.fromJson('SIMULATION_RUN_STATUS_RUNNING')],
+          statuses: [
+            GenaiListSimulationRunsStatus.fromJson(
+                'SIMULATION_RUN_STATUS_RUNNING')
+          ],
           search: 'example string',
-          sortBy: GenaiListSimulationRunsSortBy.fromJson('SIMULATION_RUN_SORT_FIELD_UNSPECIFIED'),
-          sortDirection: GenaiListSimulationRunsSortDirection.fromJson('SORT_DIRECTION_UNSPECIFIED'),
+          sortBy: GenaiListSimulationRunsSortBy.fromJson(
+              'SIMULATION_RUN_SORT_FIELD_UNSPECIFIED'),
+          sortDirection: GenaiListSimulationRunsSortDirection.fromJson(
+              'SORT_DIRECTION_UNSPECIFIED'),
         ),
       );
     });
 
     test('genaiListWorkspaces', () async {
       final example = MethodExample('genai_list_workspaces');
-      final actual = await agent_platform_api_methods.genaiListWorkspaces(config);
+      final actual =
+          await agent_platform_api_methods.genaiListWorkspaces(config);
       example.expectAnswer(actual);
     });
 
-    test('genaiListWorkspaces answers 401 with its declared error body', () async {
+    test('genaiListWorkspaces answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_list_workspaces', '401');
-      await example.expectError(401, () => agent_platform_api_methods.genaiListWorkspaces(config));
+      await example.expectError(
+          401, () => agent_platform_api_methods.genaiListWorkspaces(config));
     });
 
     test('genaiPatchCancelSimulationRun', () async {
       final example = MethodExample('genai_patch_cancel_simulation_run');
-      final actual = await agent_platform_api_methods.genaiPatchCancelSimulationRun(
+      final actual =
+          await agent_platform_api_methods.genaiPatchCancelSimulationRun(
         config,
         runUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         runUuid_2: '123e4567-e89b-12d3-a456-426614174000',
@@ -2715,7 +3160,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiPatchCancelSimulationRun answers 401 with its declared error body', () async {
+    test(
+        'genaiPatchCancelSimulationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_patch_cancel_simulation_run', '401');
       await example.expectError(
         401,
@@ -2729,7 +3176,8 @@ void main() {
 
     test('genaiRegenerateAgentApiKey', () async {
       final example = MethodExample('genai_regenerate_agent_api_key');
-      final actual = await agent_platform_api_methods.genaiRegenerateAgentApiKey(
+      final actual =
+          await agent_platform_api_methods.genaiRegenerateAgentApiKey(
         config,
         agentUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         apiKeyUuid: '"123e4567-e89b-12d3-a456-426614174000"',
@@ -2737,7 +3185,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiRegenerateAgentApiKey answers 401 with its declared error body', () async {
+    test('genaiRegenerateAgentApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_regenerate_agent_api_key', '401');
       await example.expectError(
         401,
@@ -2751,14 +3200,16 @@ void main() {
 
     test('genaiRegenerateModelApiKey', () async {
       final example = MethodExample('genai_regenerate_model_api_key');
-      final actual = await agent_platform_api_methods.genaiRegenerateModelApiKey(
+      final actual =
+          await agent_platform_api_methods.genaiRegenerateModelApiKey(
         config,
         apiKeyUuid: '"123e4567-e89b-12d3-a456-426614174000"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiRegenerateModelApiKey answers 401 with its declared error body', () async {
+    test('genaiRegenerateModelApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_regenerate_model_api_key', '401');
       await example.expectError(
         401,
@@ -2771,16 +3222,19 @@ void main() {
 
     test('genaiRollbackToAgentVersion', () async {
       final example = MethodExample('genai_rollback_to_agent_version');
-      final actual = await agent_platform_api_methods.genaiRollbackToAgentVersion(
+      final actual =
+          await agent_platform_api_methods.genaiRollbackToAgentVersion(
         config,
         uuid: '"123e4567-e89b-12d3-a456-426614174000"',
         uuid_2: '"12345678-1234-1234-1234-123456789012"',
-        versionHash: 'c3658d8b5c05494cd03ce042926ef08157889ed54b1b74b5ee0b3d66dcee4b73',
+        versionHash:
+            'c3658d8b5c05494cd03ce042926ef08157889ed54b1b74b5ee0b3d66dcee4b73',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiRollbackToAgentVersion answers 401 with its declared error body', () async {
+    test('genaiRollbackToAgentVersion answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_rollback_to_agent_version', '401');
       await example.expectError(
         401,
@@ -2788,14 +3242,16 @@ void main() {
           config,
           uuid: '"123e4567-e89b-12d3-a456-426614174000"',
           uuid_2: '"12345678-1234-1234-1234-123456789012"',
-          versionHash: 'c3658d8b5c05494cd03ce042926ef08157889ed54b1b74b5ee0b3d66dcee4b73',
+          versionHash:
+              'c3658d8b5c05494cd03ce042926ef08157889ed54b1b74b5ee0b3d66dcee4b73',
         ),
       );
     });
 
     test('genaiRunEvaluationTestCase', () async {
       final example = MethodExample('genai_run_evaluation_test_case');
-      final actual = await agent_platform_api_methods.genaiRunEvaluationTestCase(
+      final actual =
+          await agent_platform_api_methods.genaiRunEvaluationTestCase(
         config,
         agentDeploymentNames: ['example string'],
         agentUuids: ['example string'],
@@ -2805,7 +3261,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiRunEvaluationTestCase answers 401 with its declared error body', () async {
+    test('genaiRunEvaluationTestCase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_run_evaluation_test_case', '401');
       await example.expectError(
         401,
@@ -2833,9 +3290,10 @@ void main() {
         instruction: '"You are an agent who thinks deeply about the world"',
         k: 5,
         maxTokens: 100,
-        mcpServers: (example.argument('mcpServers') as List).map(
-          (element) => ApiMcpServer.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        mcpServers: (example.argument('mcpServers') as List)
+            .map((element) =>
+                ApiMcpServer.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         modelProviderKeyUuid: '"12345678-1234-1234-1234-123456789012"',
         modelRouterUuid: '"12345678-1234-1234-1234-123456789012"',
         modelUuid: '"12345678-1234-1234-1234-123456789012"',
@@ -2844,7 +3302,8 @@ void main() {
         projectId: '"12345678-1234-1234-1234-123456789012"',
         provideCitations: true,
         reasoningEffort: '"low"',
-        retrievalMethod: ApiRetrievalMethod.fromJson('RETRIEVAL_METHOD_UNKNOWN'),
+        retrievalMethod:
+            ApiRetrievalMethod.fromJson('RETRIEVAL_METHOD_UNKNOWN'),
         routerPresetSlug: '"general"',
         tags: ['example string'],
         temperature: 0.7,
@@ -2873,9 +3332,10 @@ void main() {
           instruction: '"You are an agent who thinks deeply about the world"',
           k: 5,
           maxTokens: 100,
-          mcpServers: (example.argument('mcpServers') as List).map(
-            (element) => ApiMcpServer.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          mcpServers: (example.argument('mcpServers') as List)
+              .map((element) => ApiMcpServer.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           modelProviderKeyUuid: '"12345678-1234-1234-1234-123456789012"',
           modelRouterUuid: '"12345678-1234-1234-1234-123456789012"',
           modelUuid: '"12345678-1234-1234-1234-123456789012"',
@@ -2884,7 +3344,8 @@ void main() {
           projectId: '"12345678-1234-1234-1234-123456789012"',
           provideCitations: true,
           reasoningEffort: '"low"',
-          retrievalMethod: ApiRetrievalMethod.fromJson('RETRIEVAL_METHOD_UNKNOWN'),
+          retrievalMethod:
+              ApiRetrievalMethod.fromJson('RETRIEVAL_METHOD_UNKNOWN'),
           routerPresetSlug: '"general"',
           tags: ['example string'],
           temperature: 0.7,
@@ -2910,7 +3371,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateAgentApiKey answers 401 with its declared error body', () async {
+    test('genaiUpdateAgentApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_agent_api_key', '401');
       await example.expectError(
         401,
@@ -2927,7 +3389,8 @@ void main() {
 
     test('genaiUpdateAgentDeploymentVisibility', () async {
       final example = MethodExample('genai_update_agent_deployment_visibility');
-      final actual = await agent_platform_api_methods.genaiUpdateAgentDeploymentVisibility(
+      final actual =
+          await agent_platform_api_methods.genaiUpdateAgentDeploymentVisibility(
         config,
         uuid: '"123e4567-e89b-12d3-a456-426614174000"',
         uuid_2: '"12345678-1234-1234-1234-123456789012"',
@@ -2936,8 +3399,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateAgentDeploymentVisibility answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_update_agent_deployment_visibility', '401');
+    test(
+        'genaiUpdateAgentDeploymentVisibility answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_update_agent_deployment_visibility', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiUpdateAgentDeploymentVisibility(
@@ -2967,7 +3433,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateAgentFunction answers 401 with its declared error body', () async {
+    test('genaiUpdateAgentFunction answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_agent_function', '401');
       await example.expectError(
         401,
@@ -2989,7 +3456,8 @@ void main() {
 
     test('genaiUpdateAgentsWorkspace', () async {
       final example = MethodExample('genai_update_agents_workspace');
-      final actual = await agent_platform_api_methods.genaiUpdateAgentsWorkspace(
+      final actual =
+          await agent_platform_api_methods.genaiUpdateAgentsWorkspace(
         config,
         workspaceUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         agentUuids: ['example string'],
@@ -2998,7 +3466,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateAgentsWorkspace answers 401 with its declared error body', () async {
+    test('genaiUpdateAgentsWorkspace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_agents_workspace', '401');
       await example.expectError(
         401,
@@ -3013,7 +3482,8 @@ void main() {
 
     test('genaiUpdateAnthropicApiKey', () async {
       final example = MethodExample('genai_update_anthropic_api_key');
-      final actual = await agent_platform_api_methods.genaiUpdateAnthropicApiKey(
+      final actual =
+          await agent_platform_api_methods.genaiUpdateAnthropicApiKey(
         config,
         apiKeyUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         apiKey: '"sk-ant-12345678901234567890123456789012"',
@@ -3023,7 +3493,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateAnthropicApiKey answers 401 with its declared error body', () async {
+    test('genaiUpdateAnthropicApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_anthropic_api_key', '401');
       await example.expectError(
         401,
@@ -3052,7 +3523,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateAttachedAgent answers 401 with its declared error body', () async {
+    test('genaiUpdateAttachedAgent answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_attached_agent', '401');
       await example.expectError(
         401,
@@ -3071,10 +3543,12 @@ void main() {
 
     test('genaiUpdateCustomEvaluationMetric', () async {
       final example = MethodExample('genai_update_custom_evaluation_metric');
-      final actual = await agent_platform_api_methods.genaiUpdateCustomEvaluationMetric(
+      final actual =
+          await agent_platform_api_methods.genaiUpdateCustomEvaluationMetric(
         config,
         metricUuid: '"123e4567-e89b-12d3-a456-426614174000"',
-        config_: ApiCustomEvaluationMetricConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+        config_: ApiCustomEvaluationMetricConfig.fromJson(
+            (example.argument('config') as Map).cast<String, dynamic>()),
         description: 'example string',
         metricName: '"My domain tone metric"',
         metricUuid_2: '"12345678-1234-1234-1234-123456789012"',
@@ -3082,16 +3556,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateCustomEvaluationMetric answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_update_custom_evaluation_metric', '401');
+    test(
+        'genaiUpdateCustomEvaluationMetric answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_update_custom_evaluation_metric', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiUpdateCustomEvaluationMetric(
           config,
           metricUuid: '"123e4567-e89b-12d3-a456-426614174000"',
           config_: ApiCustomEvaluationMetricConfig.fromJson(
-            (example.argument('config') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('config') as Map).cast<String, dynamic>()),
           description: 'example string',
           metricName: '"My domain tone metric"',
           metricUuid_2: '"12345678-1234-1234-1234-123456789012"',
@@ -3101,7 +3577,8 @@ void main() {
 
     test('genaiUpdateCustomModelMetadata', () async {
       final example = MethodExample('genai_update_custom_model_metadata');
-      final actual = await agent_platform_api_methods.genaiUpdateCustomModelMetadata(
+      final actual =
+          await agent_platform_api_methods.genaiUpdateCustomModelMetadata(
         config,
         uuid: '"123e4567-e89b-12d3-a456-426614174000"',
         description: 'example string',
@@ -3110,14 +3587,19 @@ void main() {
         name: 'example name',
         outputModalities: ['example string'],
         parameters: '12345',
-        tags: CustomModelTags.fromJson({'tags': ['example string']}),
+        tags: CustomModelTags.fromJson({
+          'tags': ['example string']
+        }),
         uuid_2: 'a1b2c3d4-...',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateCustomModelMetadata answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_update_custom_model_metadata', '401');
+    test(
+        'genaiUpdateCustomModelMetadata answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_update_custom_model_metadata', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiUpdateCustomModelMetadata(
@@ -3129,7 +3611,9 @@ void main() {
           name: 'example name',
           outputModalities: ['example string'],
           parameters: '12345',
-          tags: CustomModelTags.fromJson({'tags': ['example string']}),
+          tags: CustomModelTags.fromJson({
+            'tags': ['example string']
+          }),
           uuid_2: 'a1b2c3d4-...',
         ),
       );
@@ -3137,20 +3621,26 @@ void main() {
 
     test('genaiUpdateEvaluationTestCase', () async {
       final example = MethodExample('genai_update_evaluation_test_case');
-      final actual = await agent_platform_api_methods.genaiUpdateEvaluationTestCase(
+      final actual =
+          await agent_platform_api_methods.genaiUpdateEvaluationTestCase(
         config,
         testCaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         datasetUuid: '123e4567-e89b-12d3-a456-426614174000',
         description: 'example string',
-        metrics: ApiEvaluationTestCaseMetricList.fromJson({'metric_uuids': ['example string']}),
+        metrics: ApiEvaluationTestCaseMetricList.fromJson({
+          'metric_uuids': ['example string']
+        }),
         name: 'example name',
-        starMetric: ApiStarMetric.fromJson((example.argument('starMetric') as Map).cast<String, dynamic>()),
+        starMetric: ApiStarMetric.fromJson(
+            (example.argument('starMetric') as Map).cast<String, dynamic>()),
         testCaseUuid_2: '123e4567-e89b-12d3-a456-426614174000',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateEvaluationTestCase answers 401 with its declared error body', () async {
+    test(
+        'genaiUpdateEvaluationTestCase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_evaluation_test_case', '401');
       await example.expectError(
         401,
@@ -3159,9 +3649,12 @@ void main() {
           testCaseUuid: '"123e4567-e89b-12d3-a456-426614174000"',
           datasetUuid: '123e4567-e89b-12d3-a456-426614174000',
           description: 'example string',
-          metrics: ApiEvaluationTestCaseMetricList.fromJson({'metric_uuids': ['example string']}),
+          metrics: ApiEvaluationTestCaseMetricList.fromJson({
+            'metric_uuids': ['example string']
+          }),
           name: 'example name',
-          starMetric: ApiStarMetric.fromJson((example.argument('starMetric') as Map).cast<String, dynamic>()),
+          starMetric: ApiStarMetric.fromJson(
+              (example.argument('starMetric') as Map).cast<String, dynamic>()),
           testCaseUuid_2: '123e4567-e89b-12d3-a456-426614174000',
         ),
       );
@@ -3175,14 +3668,16 @@ void main() {
         databaseId: '"12345678-1234-1234-1234-123456789012"',
         name: '"My Knowledge Base"',
         projectId: '"12345678-1234-1234-1234-123456789012"',
-        rerankingConfig: ApiRerankingConfiguration.fromJson({'enabled': true, 'model': '"bge-reranker-v2-m3"'}),
+        rerankingConfig: ApiRerankingConfiguration.fromJson(
+            {'enabled': true, 'model': '"bge-reranker-v2-m3"'}),
         tags: ['example string'],
         uuid_2: '"12345678-1234-1234-1234-123456789012"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateKnowledgeBase answers 401 with its declared error body', () async {
+    test('genaiUpdateKnowledgeBase answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_knowledge_base', '401');
       await example.expectError(
         401,
@@ -3192,7 +3687,8 @@ void main() {
           databaseId: '"12345678-1234-1234-1234-123456789012"',
           name: '"My Knowledge Base"',
           projectId: '"12345678-1234-1234-1234-123456789012"',
-          rerankingConfig: ApiRerankingConfiguration.fromJson({'enabled': true, 'model': '"bge-reranker-v2-m3"'}),
+          rerankingConfig: ApiRerankingConfiguration.fromJson(
+              {'enabled': true, 'model': '"bge-reranker-v2-m3"'}),
           tags: ['example string'],
           uuid_2: '"12345678-1234-1234-1234-123456789012"',
         ),
@@ -3201,32 +3697,38 @@ void main() {
 
     test('genaiUpdateKnowledgeBaseDataSource', () async {
       final example = MethodExample('genai_update_knowledge_base_data_source');
-      final actual = await agent_platform_api_methods.genaiUpdateKnowledgeBaseDataSource(
+      final actual =
+          await agent_platform_api_methods.genaiUpdateKnowledgeBaseDataSource(
         config,
         knowledgeBaseUuid: '123e4567-e89b-12d3-a456-426614174000',
         dataSourceUuid: '123e4567-e89b-12d3-a456-426614174000',
-        chunkingAlgorithm: ApiChunkingAlgorithm.fromJson('CHUNKING_ALGORITHM_UNKNOWN'),
+        chunkingAlgorithm:
+            ApiChunkingAlgorithm.fromJson('CHUNKING_ALGORITHM_UNKNOWN'),
         chunkingOptions: ApiChunkingOptions.fromJson(
-          (example.argument('chunkingOptions') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('chunkingOptions') as Map)
+                .cast<String, dynamic>()),
         dataSourceUuid_2: '"98765432-1234-1234-1234-123456789012"',
         knowledgeBaseUuid_2: '"12345678-1234-1234-1234-123456789012"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateKnowledgeBaseDataSource answers 401 with its declared error body', () async {
-      final example = MethodExample('genai_update_knowledge_base_data_source', '401');
+    test(
+        'genaiUpdateKnowledgeBaseDataSource answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('genai_update_knowledge_base_data_source', '401');
       await example.expectError(
         401,
         () => agent_platform_api_methods.genaiUpdateKnowledgeBaseDataSource(
           config,
           knowledgeBaseUuid: '123e4567-e89b-12d3-a456-426614174000',
           dataSourceUuid: '123e4567-e89b-12d3-a456-426614174000',
-          chunkingAlgorithm: ApiChunkingAlgorithm.fromJson('CHUNKING_ALGORITHM_UNKNOWN'),
+          chunkingAlgorithm:
+              ApiChunkingAlgorithm.fromJson('CHUNKING_ALGORITHM_UNKNOWN'),
           chunkingOptions: ApiChunkingOptions.fromJson(
-            (example.argument('chunkingOptions') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('chunkingOptions') as Map)
+                  .cast<String, dynamic>()),
           dataSourceUuid_2: '"98765432-1234-1234-1234-123456789012"',
           knowledgeBaseUuid_2: '"12345678-1234-1234-1234-123456789012"',
         ),
@@ -3244,7 +3746,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateModelApiKey answers 401 with its declared error body', () async {
+    test('genaiUpdateModelApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_model_api_key', '401');
       await example.expectError(
         401,
@@ -3259,7 +3762,8 @@ void main() {
 
     test('genaiUpdateModelEvaluationRun', () async {
       final example = MethodExample('genai_update_model_evaluation_run');
-      final actual = await agent_platform_api_methods.genaiUpdateModelEvaluationRun(
+      final actual =
+          await agent_platform_api_methods.genaiUpdateModelEvaluationRun(
         config,
         evalRunUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         evalRunUuid_2: '"12345678-1234-1234-1234-123456789012"',
@@ -3268,7 +3772,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateModelEvaluationRun answers 401 with its declared error body', () async {
+    test(
+        'genaiUpdateModelEvaluationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_model_evaluation_run', '401');
       await example.expectError(
         401,
@@ -3289,16 +3795,18 @@ void main() {
         description: '"My Model Router Description"',
         fallbackModels: [{}],
         name: '"my-model-router"',
-        policies: (example.argument('policies') as List).map(
-          (element) => ApiModelRouterTaskPolicy.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        policies: (example.argument('policies') as List)
+            .map((element) => ApiModelRouterTaskPolicy.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         regions: ['example string'],
         uuid_2: '"12345678-1234-1234-1234-123456789012"',
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateModelRouter answers 401 with its declared error body', () async {
+    test('genaiUpdateModelRouter answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_model_router', '401');
       await example.expectError(
         401,
@@ -3308,9 +3816,10 @@ void main() {
           description: '"My Model Router Description"',
           fallbackModels: [{}],
           name: '"my-model-router"',
-          policies: (example.argument('policies') as List).map(
-            (element) => ApiModelRouterTaskPolicy.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          policies: (example.argument('policies') as List)
+              .map((element) => ApiModelRouterTaskPolicy.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           regions: ['example string'],
           uuid_2: '"12345678-1234-1234-1234-123456789012"',
         ),
@@ -3329,7 +3838,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateOpenaiApiKey answers 401 with its declared error body', () async {
+    test('genaiUpdateOpenaiApiKey answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_openai_api_key', '401');
       await example.expectError(
         401,
@@ -3350,14 +3860,16 @@ void main() {
         scenarioSetUuid: '"123e4567-e89b-12d3-a456-426614174000"',
         name: 'example name',
         scenarioSetUuid_2: '123e4567-e89b-12d3-a456-426614174000',
-        scenarios: (example.argument('scenarios') as List).map(
-          (element) => ApiScenario.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        scenarios: (example.argument('scenarios') as List)
+            .map((element) =>
+                ApiScenario.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateScenarioSet answers 401 with its declared error body', () async {
+    test('genaiUpdateScenarioSet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_scenario_set', '401');
       await example.expectError(
         401,
@@ -3366,9 +3878,10 @@ void main() {
           scenarioSetUuid: '"123e4567-e89b-12d3-a456-426614174000"',
           name: 'example name',
           scenarioSetUuid_2: '123e4567-e89b-12d3-a456-426614174000',
-          scenarios: (example.argument('scenarios') as List).map(
-            (element) => ApiScenario.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          scenarios: (example.argument('scenarios') as List)
+              .map((element) => ApiScenario.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -3384,7 +3897,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateSimulationRun answers 401 with its declared error body', () async {
+    test('genaiUpdateSimulationRun answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_simulation_run', '401');
       await example.expectError(
         401,
@@ -3409,7 +3923,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('genaiUpdateWorkspace answers 401 with its declared error body', () async {
+    test('genaiUpdateWorkspace answers 401 with its declared error body',
+        () async {
       final example = MethodExample('genai_update_workspace', '401');
       await example.expectError(
         401,

@@ -11,15 +11,20 @@ part of 'harness_runtime_trigger.dart';
 class Trigger implements SdkJsonModel {
   /// Server-allocated UUID; opaque to clients.
   final String? triggerId;
+
   /// How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable after create.
   final TriggerKind? kind;
+
   /// Unique per team among non-deleted triggers. Same rules as session names; not UUID-form.
   final String? name;
+
   /// Trigger lifecycle state. Soft-deleted triggers are never returned (404).
   final TriggerStatus? status;
+
   /// fresh = a new session is created from the trigger's spec on every firing and destroyed after. reuse = the trigger
   /// binds an existing PAUSED session, resumed on each firing and paused after; multiple triggers may bind one session.
   final TriggerSessionMode? sessionMode;
+
   /// AgentKind identifies what runs inside the session sandbox. CreateSession accepts CLAUDE_CODE, OPENCODE, CODEX_CLI,
   /// CURSOR_CLI, OPENAI_CODEX, LANGGRAPH, and CREWAI (the supported set is overridable via
   /// HARNESS_SUPPORTED_AGENT_KINDS); other values are rejected with 400. AGENT_KIND_OPENAI_CODEX is the OpenAI
@@ -28,25 +33,33 @@ class Trigger implements SdkJsonModel {
   /// bakes no agent code, so spec.env must supply FRAMEWORK_REPO and FRAMEWORK_REPO_SHA; a Crew kickoff is one-shot and
   /// exposes no HITL surface. CREWAI is additionally gated per team and returns 400 for teams it is not enabled for.
   final AgentKind? agentKind;
+
   /// The prompt sent on each fire. Opaque to clients; payload-interpolation syntax is server-defined. For cron triggers
   /// it must not reference payload placeholders.
   final String? promptTemplate;
+
   /// Output-delivery configuration as seen on reads. The email address and Slack webhook URL are write-only and never
   /// returned.
   final TriggerOutputRead? output;
+
   /// Present iff session_mode=fresh. The agents.yaml Agent manifest used to CREATE a session on each fire, returned
   /// with its env values REDACTED.
   final String? sessionTemplate;
+
   /// Present iff session_mode=reuse. UUID of the existing PAUSED session this trigger resumes; may be shared by
   /// multiple triggers.
   final String? boundSessionId;
+
   /// Present iff kind=webhook. The secret is never in this object (see create_trigger_response /
   /// rotate_secret_response).
   final WebhookConfig? webhook;
+
   /// Present iff kind=cron.
   final CronConfig? cron;
+
   /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
@@ -99,55 +112,96 @@ class Trigger implements SdkJsonModel {
     Object? cron = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => Trigger(
-    triggerId: identical(triggerId, sdkOmittedValue) ? this.triggerId : triggerId as String?,
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as TriggerKind?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as TriggerStatus?,
-    sessionMode: identical(sessionMode, sdkOmittedValue) ? this.sessionMode : sessionMode as TriggerSessionMode?,
-    agentKind: identical(agentKind, sdkOmittedValue) ? this.agentKind : agentKind as AgentKind?,
-    promptTemplate: identical(promptTemplate, sdkOmittedValue) ? this.promptTemplate : promptTemplate as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as TriggerOutputRead?,
-    sessionTemplate: identical(sessionTemplate, sdkOmittedValue) ? this.sessionTemplate : sessionTemplate as String?,
-    boundSessionId: identical(boundSessionId, sdkOmittedValue) ? this.boundSessionId : boundSessionId as String?,
-    webhook: identical(webhook, sdkOmittedValue) ? this.webhook : webhook as WebhookConfig?,
-    cron: identical(cron, sdkOmittedValue) ? this.cron : cron as CronConfig?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      Trigger(
+        triggerId: identical(triggerId, sdkOmittedValue)
+            ? this.triggerId
+            : triggerId as String?,
+        kind:
+            identical(kind, sdkOmittedValue) ? this.kind : kind as TriggerKind?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as TriggerStatus?,
+        sessionMode: identical(sessionMode, sdkOmittedValue)
+            ? this.sessionMode
+            : sessionMode as TriggerSessionMode?,
+        agentKind: identical(agentKind, sdkOmittedValue)
+            ? this.agentKind
+            : agentKind as AgentKind?,
+        promptTemplate: identical(promptTemplate, sdkOmittedValue)
+            ? this.promptTemplate
+            : promptTemplate as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as TriggerOutputRead?,
+        sessionTemplate: identical(sessionTemplate, sdkOmittedValue)
+            ? this.sessionTemplate
+            : sessionTemplate as String?,
+        boundSessionId: identical(boundSessionId, sdkOmittedValue)
+            ? this.boundSessionId
+            : boundSessionId as String?,
+        webhook: identical(webhook, sdkOmittedValue)
+            ? this.webhook
+            : webhook as WebhookConfig?,
+        cron:
+            identical(cron, sdkOmittedValue) ? this.cron : cron as CronConfig?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory Trigger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Trigger(
-    triggerId: json['trigger_id'] as String?,
-    kind: json['kind'] != null ? TriggerKind.fromJson(json['kind'] as String) : null,
-    name: json['name'] as String?,
-    status: json['status'] != null ? TriggerStatus.fromJson(json['status'] as String) : null,
-    sessionMode: json['session_mode'] != null ? TriggerSessionMode.fromJson(json['session_mode'] as String) : null,
-    agentKind: json['agent_kind'] != null ? AgentKind.fromJson(json['agent_kind'] as String) : null,
-    promptTemplate: json['prompt_template'] as String?,
-    output: json['output'] != null ? TriggerOutputRead.fromJson(json['output'] as Map<String, dynamic>) : null,
-    sessionTemplate: json['session_template'] as String?,
-    boundSessionId: json['bound_session_id'] as String?,
-    webhook: json['webhook'] != null ? WebhookConfig.fromJson(json['webhook'] as Map<String, dynamic>) : null,
-    cron: json['cron'] != null ? CronConfig.fromJson(json['cron'] as Map<String, dynamic>) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory Trigger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Trigger(
+        triggerId: json['trigger_id'] as String?,
+        kind: json['kind'] != null
+            ? TriggerKind.fromJson(json['kind'] as String)
+            : null,
+        name: json['name'] as String?,
+        status: json['status'] != null
+            ? TriggerStatus.fromJson(json['status'] as String)
+            : null,
+        sessionMode: json['session_mode'] != null
+            ? TriggerSessionMode.fromJson(json['session_mode'] as String)
+            : null,
+        agentKind: json['agent_kind'] != null
+            ? AgentKind.fromJson(json['agent_kind'] as String)
+            : null,
+        promptTemplate: json['prompt_template'] as String?,
+        output: json['output'] != null
+            ? TriggerOutputRead.fromJson(json['output'] as Map<String, dynamic>)
+            : null,
+        sessionTemplate: json['session_template'] as String?,
+        boundSessionId: json['bound_session_id'] as String?,
+        webhook: json['webhook'] != null
+            ? WebhookConfig.fromJson(json['webhook'] as Map<String, dynamic>)
+            : null,
+        cron: json['cron'] != null
+            ? CronConfig.fromJson(json['cron'] as Map<String, dynamic>)
+            : null,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (triggerId case final value?) 'trigger_id': value,
-    if (kind case final value?) 'kind': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (sessionMode case final value?) 'session_mode': value.toJson(),
-    if (agentKind case final value?) 'agent_kind': value.toJson(),
-    if (promptTemplate case final value?) 'prompt_template': value,
-    if (output case final value?) 'output': value.toJson(),
-    if (sessionTemplate case final value?) 'session_template': value,
-    if (boundSessionId case final value?) 'bound_session_id': value,
-    if (webhook case final value?) 'webhook': value.toJson(),
-    if (cron case final value?) 'cron': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (triggerId case final value?) 'trigger_id': value,
+        if (kind case final value?) 'kind': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (sessionMode case final value?) 'session_mode': value.toJson(),
+        if (agentKind case final value?) 'agent_kind': value.toJson(),
+        if (promptTemplate case final value?) 'prompt_template': value,
+        if (output case final value?) 'output': value.toJson(),
+        if (sessionTemplate case final value?) 'session_template': value,
+        if (boundSessionId case final value?) 'bound_session_id': value,
+        if (webhook case final value?) 'webhook': value.toJson(),
+        if (cron case final value?) 'cron': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

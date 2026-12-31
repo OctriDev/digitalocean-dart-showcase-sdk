@@ -10,60 +10,80 @@ class KafkaTopicConfig implements SdkJsonModel {
   /// retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest
   /// value for each key.
   final KafkaTopicConfigCleanupPolicy? cleanupPolicy;
+
   /// The compression_type specifies the compression type of the topic.
   final KafkaTopicConfigCompressionType? compressionType;
+
   /// The delete_retention_ms specifies how long (in ms) to retain delete tombstone markers for topics.
   final int? deleteRetentionMs;
+
   /// The file_delete_delay_ms specifies the time (in ms) to wait before deleting a file from the filesystem.
   final int? fileDeleteDelayMs;
+
   /// The flush_messages specifies the number of messages to accumulate on a log partition before messages are flushed
   /// to disk.
   final int? flushMessages;
+
   /// The flush_ms specifies the maximum time (in ms) that a message is kept in memory before being flushed to disk.
   final int? flushMs;
+
   /// The index_interval_bytes specifies the number of bytes between entries being added into te offset index.
   final int? indexIntervalBytes;
+
   /// The max_compaction_lag_ms specifies the maximum amount of time (in ms) that a message will remain uncompacted.
   /// This is only applicable if the logs are have compaction enabled.
   final int? maxCompactionLagMs;
+
   /// The max_messages_bytes specifies the largest record batch size (in bytes) that can be sent to the server. This is
   /// calculated after compression if compression is enabled.
   final int? maxMessageBytes;
+
   /// The message_down_conversion_enable specifies whether down-conversion of message formats is enabled to satisfy
   /// consumer requests. When 'false', the broker will not perform conversion for consumers expecting older message
   /// formats. The broker will respond with an `UNSUPPORTED_VERSION` error for consume requests from these older
   /// clients.
   final bool? messageDownConversionEnable;
+
   /// The message_format_version specifies the message format version used by the broker to append messages to the logs.
   /// The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a
   /// particular message format version, all existing messages on disk must be smaller or equal to the specified
   /// version.
   final KafkaTopicConfigMessageFormatVersion? messageFormatVersion;
+
   /// The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on
   /// a message.
   final KafkaTopicConfigMessageTimestampType? messageTimestampType;
+
   /// The min_cleanable_dirty_ratio specifies the frequency of log compaction (if enabled) in relation to duplicates
   /// present in the logs. For example, at 0.5, at most 50% of the log could be duplicates before compaction would
   /// begin.
   final double? minCleanableDirtyRatio;
+
   /// The min_compaction_lag_ms specifies the minimum time (in ms) that a message will remain uncompacted in the log.
   /// Only relevant if log compaction is enabled.
   final int? minCompactionLagMs;
+
   /// The min_insync_replicas specifies the number of replicas that must ACK a write for the write to be considered
   /// successful.
   final int? minInsyncReplicas;
+
   /// The preallocate specifies whether a file should be preallocated on disk when creating a new log segment.
   final bool? preallocate;
+
   /// The retention_bytes specifies the maximum size of the log (in bytes) before deleting messages. -1 indicates that
   /// there is no limit.
   final int? retentionBytes;
+
   /// The retention_ms specifies the maximum amount of time (in ms) to keep a message before deleting it.
   final int? retentionMs;
+
   /// The segment_bytes specifies the maximum size of a single log file (in bytes).
   final int? segmentBytes;
+
   /// The segment_jitter_ms specifies the maximum random jitter subtracted from the scheduled segment roll time to avoid
   /// thundering herds of segment rolling.
   final int? segmentJitterMs;
+
   /// The segment_ms specifies the period of time after which the log will be forced to roll if the segment file isn't
   /// full. This ensures that retention can delete or compact old data.
   final int? segmentMs;
@@ -138,120 +158,181 @@ class KafkaTopicConfig implements SdkJsonModel {
     Object? segmentBytes = sdkOmittedValue,
     Object? segmentJitterMs = sdkOmittedValue,
     Object? segmentMs = sdkOmittedValue,
-  }) => KafkaTopicConfig(
-    cleanupPolicy: identical(
-      cleanupPolicy,
-      sdkOmittedValue,
-    ) ? this.cleanupPolicy : cleanupPolicy as KafkaTopicConfigCleanupPolicy?,
-    compressionType: identical(
-      compressionType,
-      sdkOmittedValue,
-    ) ? this.compressionType : compressionType as KafkaTopicConfigCompressionType?,
-    deleteRetentionMs: identical(
-      deleteRetentionMs,
-      sdkOmittedValue,
-    ) ? this.deleteRetentionMs : deleteRetentionMs as int?,
-    fileDeleteDelayMs: identical(
-      fileDeleteDelayMs,
-      sdkOmittedValue,
-    ) ? this.fileDeleteDelayMs : fileDeleteDelayMs as int?,
-    flushMessages: identical(flushMessages, sdkOmittedValue) ? this.flushMessages : flushMessages as int?,
-    flushMs: identical(flushMs, sdkOmittedValue) ? this.flushMs : flushMs as int?,
-    indexIntervalBytes: identical(
-      indexIntervalBytes,
-      sdkOmittedValue,
-    ) ? this.indexIntervalBytes : indexIntervalBytes as int?,
-    maxCompactionLagMs: identical(
-      maxCompactionLagMs,
-      sdkOmittedValue,
-    ) ? this.maxCompactionLagMs : maxCompactionLagMs as int?,
-    maxMessageBytes: identical(maxMessageBytes, sdkOmittedValue) ? this.maxMessageBytes : maxMessageBytes as int?,
-    messageDownConversionEnable: identical(
-      messageDownConversionEnable,
-      sdkOmittedValue,
-    ) ? this.messageDownConversionEnable : messageDownConversionEnable as bool?,
-    messageFormatVersion: identical(
-      messageFormatVersion,
-      sdkOmittedValue,
-    ) ? this.messageFormatVersion : messageFormatVersion as KafkaTopicConfigMessageFormatVersion?,
-    messageTimestampType: identical(
-      messageTimestampType,
-      sdkOmittedValue,
-    ) ? this.messageTimestampType : messageTimestampType as KafkaTopicConfigMessageTimestampType?,
-    minCleanableDirtyRatio: identical(
-      minCleanableDirtyRatio,
-      sdkOmittedValue,
-    ) ? this.minCleanableDirtyRatio : minCleanableDirtyRatio as double?,
-    minCompactionLagMs: identical(
-      minCompactionLagMs,
-      sdkOmittedValue,
-    ) ? this.minCompactionLagMs : minCompactionLagMs as int?,
-    minInsyncReplicas: identical(
-      minInsyncReplicas,
-      sdkOmittedValue,
-    ) ? this.minInsyncReplicas : minInsyncReplicas as int?,
-    preallocate: identical(preallocate, sdkOmittedValue) ? this.preallocate : preallocate as bool?,
-    retentionBytes: identical(retentionBytes, sdkOmittedValue) ? this.retentionBytes : retentionBytes as int?,
-    retentionMs: identical(retentionMs, sdkOmittedValue) ? this.retentionMs : retentionMs as int?,
-    segmentBytes: identical(segmentBytes, sdkOmittedValue) ? this.segmentBytes : segmentBytes as int?,
-    segmentJitterMs: identical(segmentJitterMs, sdkOmittedValue) ? this.segmentJitterMs : segmentJitterMs as int?,
-    segmentMs: identical(segmentMs, sdkOmittedValue) ? this.segmentMs : segmentMs as int?,
-  );
+  }) =>
+      KafkaTopicConfig(
+        cleanupPolicy: identical(
+          cleanupPolicy,
+          sdkOmittedValue,
+        )
+            ? this.cleanupPolicy
+            : cleanupPolicy as KafkaTopicConfigCleanupPolicy?,
+        compressionType: identical(
+          compressionType,
+          sdkOmittedValue,
+        )
+            ? this.compressionType
+            : compressionType as KafkaTopicConfigCompressionType?,
+        deleteRetentionMs: identical(
+          deleteRetentionMs,
+          sdkOmittedValue,
+        )
+            ? this.deleteRetentionMs
+            : deleteRetentionMs as int?,
+        fileDeleteDelayMs: identical(
+          fileDeleteDelayMs,
+          sdkOmittedValue,
+        )
+            ? this.fileDeleteDelayMs
+            : fileDeleteDelayMs as int?,
+        flushMessages: identical(flushMessages, sdkOmittedValue)
+            ? this.flushMessages
+            : flushMessages as int?,
+        flushMs: identical(flushMs, sdkOmittedValue)
+            ? this.flushMs
+            : flushMs as int?,
+        indexIntervalBytes: identical(
+          indexIntervalBytes,
+          sdkOmittedValue,
+        )
+            ? this.indexIntervalBytes
+            : indexIntervalBytes as int?,
+        maxCompactionLagMs: identical(
+          maxCompactionLagMs,
+          sdkOmittedValue,
+        )
+            ? this.maxCompactionLagMs
+            : maxCompactionLagMs as int?,
+        maxMessageBytes: identical(maxMessageBytes, sdkOmittedValue)
+            ? this.maxMessageBytes
+            : maxMessageBytes as int?,
+        messageDownConversionEnable: identical(
+          messageDownConversionEnable,
+          sdkOmittedValue,
+        )
+            ? this.messageDownConversionEnable
+            : messageDownConversionEnable as bool?,
+        messageFormatVersion: identical(
+          messageFormatVersion,
+          sdkOmittedValue,
+        )
+            ? this.messageFormatVersion
+            : messageFormatVersion as KafkaTopicConfigMessageFormatVersion?,
+        messageTimestampType: identical(
+          messageTimestampType,
+          sdkOmittedValue,
+        )
+            ? this.messageTimestampType
+            : messageTimestampType as KafkaTopicConfigMessageTimestampType?,
+        minCleanableDirtyRatio: identical(
+          minCleanableDirtyRatio,
+          sdkOmittedValue,
+        )
+            ? this.minCleanableDirtyRatio
+            : minCleanableDirtyRatio as double?,
+        minCompactionLagMs: identical(
+          minCompactionLagMs,
+          sdkOmittedValue,
+        )
+            ? this.minCompactionLagMs
+            : minCompactionLagMs as int?,
+        minInsyncReplicas: identical(
+          minInsyncReplicas,
+          sdkOmittedValue,
+        )
+            ? this.minInsyncReplicas
+            : minInsyncReplicas as int?,
+        preallocate: identical(preallocate, sdkOmittedValue)
+            ? this.preallocate
+            : preallocate as bool?,
+        retentionBytes: identical(retentionBytes, sdkOmittedValue)
+            ? this.retentionBytes
+            : retentionBytes as int?,
+        retentionMs: identical(retentionMs, sdkOmittedValue)
+            ? this.retentionMs
+            : retentionMs as int?,
+        segmentBytes: identical(segmentBytes, sdkOmittedValue)
+            ? this.segmentBytes
+            : segmentBytes as int?,
+        segmentJitterMs: identical(segmentJitterMs, sdkOmittedValue)
+            ? this.segmentJitterMs
+            : segmentJitterMs as int?,
+        segmentMs: identical(segmentMs, sdkOmittedValue)
+            ? this.segmentMs
+            : segmentMs as int?,
+      );
 
-  factory KafkaTopicConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaTopicConfig(
-    cleanupPolicy: json['cleanup_policy'] != null
-      ? KafkaTopicConfigCleanupPolicy.fromJson(json['cleanup_policy'] as String)
-      : null,
-    compressionType: json['compression_type'] != null
-      ? KafkaTopicConfigCompressionType.fromJson(json['compression_type'] as String)
-      : null,
-    deleteRetentionMs: (json['delete_retention_ms'] as num?)?.toInt(),
-    fileDeleteDelayMs: (json['file_delete_delay_ms'] as num?)?.toInt(),
-    flushMessages: (json['flush_messages'] as num?)?.toInt(),
-    flushMs: (json['flush_ms'] as num?)?.toInt(),
-    indexIntervalBytes: (json['index_interval_bytes'] as num?)?.toInt(),
-    maxCompactionLagMs: (json['max_compaction_lag_ms'] as num?)?.toInt(),
-    maxMessageBytes: (json['max_message_bytes'] as num?)?.toInt(),
-    messageDownConversionEnable: json['message_down_conversion_enable'] as bool?,
-    messageFormatVersion: json['message_format_version'] != null ? KafkaTopicConfigMessageFormatVersion.fromJson(
-      json['message_format_version'] as String
-    ) : null,
-    messageTimestampType: json['message_timestamp_type'] != null ? KafkaTopicConfigMessageTimestampType.fromJson(
-      json['message_timestamp_type'] as String
-    ) : null,
-    minCleanableDirtyRatio: (json['min_cleanable_dirty_ratio'] as num?)?.toDouble(),
-    minCompactionLagMs: (json['min_compaction_lag_ms'] as num?)?.toInt(),
-    minInsyncReplicas: (json['min_insync_replicas'] as num?)?.toInt(),
-    preallocate: json['preallocate'] as bool?,
-    retentionBytes: (json['retention_bytes'] as num?)?.toInt(),
-    retentionMs: (json['retention_ms'] as num?)?.toInt(),
-    segmentBytes: (json['segment_bytes'] as num?)?.toInt(),
-    segmentJitterMs: (json['segment_jitter_ms'] as num?)?.toInt(),
-    segmentMs: (json['segment_ms'] as num?)?.toInt(),
-  ), json);
+  factory KafkaTopicConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KafkaTopicConfig(
+            cleanupPolicy: json['cleanup_policy'] != null
+                ? KafkaTopicConfigCleanupPolicy.fromJson(
+                    json['cleanup_policy'] as String)
+                : null,
+            compressionType: json['compression_type'] != null
+                ? KafkaTopicConfigCompressionType.fromJson(
+                    json['compression_type'] as String)
+                : null,
+            deleteRetentionMs: (json['delete_retention_ms'] as num?)?.toInt(),
+            fileDeleteDelayMs: (json['file_delete_delay_ms'] as num?)?.toInt(),
+            flushMessages: (json['flush_messages'] as num?)?.toInt(),
+            flushMs: (json['flush_ms'] as num?)?.toInt(),
+            indexIntervalBytes: (json['index_interval_bytes'] as num?)?.toInt(),
+            maxCompactionLagMs:
+                (json['max_compaction_lag_ms'] as num?)?.toInt(),
+            maxMessageBytes: (json['max_message_bytes'] as num?)?.toInt(),
+            messageDownConversionEnable:
+                json['message_down_conversion_enable'] as bool?,
+            messageFormatVersion: json['message_format_version'] != null
+                ? KafkaTopicConfigMessageFormatVersion.fromJson(
+                    json['message_format_version'] as String)
+                : null,
+            messageTimestampType: json['message_timestamp_type'] != null
+                ? KafkaTopicConfigMessageTimestampType.fromJson(
+                    json['message_timestamp_type'] as String)
+                : null,
+            minCleanableDirtyRatio:
+                (json['min_cleanable_dirty_ratio'] as num?)?.toDouble(),
+            minCompactionLagMs:
+                (json['min_compaction_lag_ms'] as num?)?.toInt(),
+            minInsyncReplicas: (json['min_insync_replicas'] as num?)?.toInt(),
+            preallocate: json['preallocate'] as bool?,
+            retentionBytes: (json['retention_bytes'] as num?)?.toInt(),
+            retentionMs: (json['retention_ms'] as num?)?.toInt(),
+            segmentBytes: (json['segment_bytes'] as num?)?.toInt(),
+            segmentJitterMs: (json['segment_jitter_ms'] as num?)?.toInt(),
+            segmentMs: (json['segment_ms'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cleanupPolicy case final value?) 'cleanup_policy': value.toJson(),
-    if (compressionType case final value?) 'compression_type': value.toJson(),
-    if (deleteRetentionMs case final value?) 'delete_retention_ms': value,
-    if (fileDeleteDelayMs case final value?) 'file_delete_delay_ms': value,
-    if (flushMessages case final value?) 'flush_messages': value,
-    if (flushMs case final value?) 'flush_ms': value,
-    if (indexIntervalBytes case final value?) 'index_interval_bytes': value,
-    if (maxCompactionLagMs case final value?) 'max_compaction_lag_ms': value,
-    if (maxMessageBytes case final value?) 'max_message_bytes': value,
-    if (messageDownConversionEnable case final value?) 'message_down_conversion_enable': value,
-    if (messageFormatVersion case final value?) 'message_format_version': value.toJson(),
-    if (messageTimestampType case final value?) 'message_timestamp_type': value.toJson(),
-    if (minCleanableDirtyRatio case final value?) 'min_cleanable_dirty_ratio': value,
-    if (minCompactionLagMs case final value?) 'min_compaction_lag_ms': value,
-    if (minInsyncReplicas case final value?) 'min_insync_replicas': value,
-    if (preallocate case final value?) 'preallocate': value,
-    if (retentionBytes case final value?) 'retention_bytes': value,
-    if (retentionMs case final value?) 'retention_ms': value,
-    if (segmentBytes case final value?) 'segment_bytes': value,
-    if (segmentJitterMs case final value?) 'segment_jitter_ms': value,
-    if (segmentMs case final value?) 'segment_ms': value,
-  };
+        if (cleanupPolicy case final value?) 'cleanup_policy': value.toJson(),
+        if (compressionType case final value?)
+          'compression_type': value.toJson(),
+        if (deleteRetentionMs case final value?) 'delete_retention_ms': value,
+        if (fileDeleteDelayMs case final value?) 'file_delete_delay_ms': value,
+        if (flushMessages case final value?) 'flush_messages': value,
+        if (flushMs case final value?) 'flush_ms': value,
+        if (indexIntervalBytes case final value?) 'index_interval_bytes': value,
+        if (maxCompactionLagMs case final value?)
+          'max_compaction_lag_ms': value,
+        if (maxMessageBytes case final value?) 'max_message_bytes': value,
+        if (messageDownConversionEnable case final value?)
+          'message_down_conversion_enable': value,
+        if (messageFormatVersion case final value?)
+          'message_format_version': value.toJson(),
+        if (messageTimestampType case final value?)
+          'message_timestamp_type': value.toJson(),
+        if (minCleanableDirtyRatio case final value?)
+          'min_cleanable_dirty_ratio': value,
+        if (minCompactionLagMs case final value?)
+          'min_compaction_lag_ms': value,
+        if (minInsyncReplicas case final value?) 'min_insync_replicas': value,
+        if (preallocate case final value?) 'preallocate': value,
+        if (retentionBytes case final value?) 'retention_bytes': value,
+        if (retentionMs case final value?) 'retention_ms': value,
+        if (segmentBytes case final value?) 'segment_bytes': value,
+        if (segmentJitterMs case final value?) 'segment_jitter_ms': value,
+        if (segmentMs case final value?) 'segment_ms': value,
+      };
 }

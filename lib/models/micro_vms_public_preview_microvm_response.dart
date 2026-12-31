@@ -13,16 +13,23 @@ class MicrovmResponse implements SdkJsonModel {
 
   MicrovmResponse Function({Microvm? microvm}) get copyWith => _copyWith;
 
-  MicrovmResponse _copyWith({Object? microvm = sdkOmittedValue}) => MicrovmResponse(
-    microvm: identical(microvm, sdkOmittedValue) ? this.microvm : microvm as Microvm?,
-  );
+  MicrovmResponse _copyWith({Object? microvm = sdkOmittedValue}) =>
+      MicrovmResponse(
+        microvm: identical(microvm, sdkOmittedValue)
+            ? this.microvm
+            : microvm as Microvm?,
+      );
 
-  factory MicrovmResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MicrovmResponse(
-    microvm: json['microvm'] != null ? Microvm.fromJson(json['microvm'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MicrovmResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MicrovmResponse(
+        microvm: json['microvm'] != null
+            ? Microvm.fromJson(json['microvm'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (microvm case final value?) 'microvm': value.toJson(),
-  };
+        if (microvm case final value?) 'microvm': value.toJson(),
+      };
 }

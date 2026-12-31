@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class CdnEndpointsNamespace {
   final ClientConfig _config;
   CdnEndpointsNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the CDN endpoints available on your account, send a GET request to `/v2/cdn/endpoints`.
   Future<AllCdnEndpoints> cdnListEndpoints(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
@@ -40,7 +41,8 @@ class CdnEndpointsNamespace {
   /// To show information about an existing CDN endpoint, send a GET request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
   Future<ExistingEndpoint> cdnGetEndpoint(
       {required String cdnId, RequestOptions? requestOptions}) async {
-    return cdn_endpoints_methods.cdnGetEndpoint(_config, cdnId: cdnId, requestOptions: requestOptions);
+    return cdn_endpoints_methods.cdnGetEndpoint(_config,
+        cdnId: cdnId, requestOptions: requestOptions);
   }
 
   /// To update the TTL, certificate ID, or the FQDN of the custom subdomain for an existing CDN endpoint, send a PUT
@@ -65,7 +67,8 @@ class CdnEndpointsNamespace {
   /// be given. This indicates that the request was processed successfully, but that no response body is needed.
   Future<void> cdnDeleteEndpoint(
       {required String cdnId, RequestOptions? requestOptions}) async {
-    return cdn_endpoints_methods.cdnDeleteEndpoint(_config, cdnId: cdnId, requestOptions: requestOptions);
+    return cdn_endpoints_methods.cdnDeleteEndpoint(_config,
+        cdnId: cdnId, requestOptions: requestOptions);
   }
 
   /// To purge cached content from a CDN endpoint, send a DELETE request to `/v2/cdn/endpoints/$ENDPOINT_ID/cache`. The
@@ -79,7 +82,7 @@ class CdnEndpointsNamespace {
       {required String cdnId,
       required List<String> files,
       RequestOptions? requestOptions}) async {
-    return cdn_endpoints_methods.cdnPurgeCache(_config, cdnId: cdnId, files: files, requestOptions: requestOptions);
+    return cdn_endpoints_methods.cdnPurgeCache(_config,
+        cdnId: cdnId, files: files, requestOptions: requestOptions);
   }
-
 }

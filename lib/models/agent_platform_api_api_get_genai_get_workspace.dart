@@ -11,18 +11,28 @@ class ApiGetWorkspaceOutput implements SdkJsonModel {
 
   const ApiGetWorkspaceOutput({this.workspace});
 
-  ApiGetWorkspaceOutput Function({ApiWorkspace? workspace}) get copyWith => _copyWith;
+  ApiGetWorkspaceOutput Function({ApiWorkspace? workspace}) get copyWith =>
+      _copyWith;
 
-  ApiGetWorkspaceOutput _copyWith({Object? workspace = sdkOmittedValue}) => ApiGetWorkspaceOutput(
-    workspace: identical(workspace, sdkOmittedValue) ? this.workspace : workspace as ApiWorkspace?,
-  );
+  ApiGetWorkspaceOutput _copyWith({Object? workspace = sdkOmittedValue}) =>
+      ApiGetWorkspaceOutput(
+        workspace: identical(workspace, sdkOmittedValue)
+            ? this.workspace
+            : workspace as ApiWorkspace?,
+      );
 
-  factory ApiGetWorkspaceOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetWorkspaceOutput(
-    workspace: json['workspace'] != null ? ApiWorkspace.fromJson(json['workspace'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiGetWorkspaceOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetWorkspaceOutput(
+            workspace: json['workspace'] != null
+                ? ApiWorkspace.fromJson(
+                    json['workspace'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workspace case final value?) 'workspace': value.toJson(),
-  };
+        if (workspace case final value?) 'workspace': value.toJson(),
+      };
 }

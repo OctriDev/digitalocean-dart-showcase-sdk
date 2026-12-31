@@ -8,26 +8,36 @@ part of 'databases.dart';
 class DatadogLogsink implements SdkJsonModel {
   /// Datadog connection URL
   final String site;
+
   /// Datadog API key
   final String datadogApiKey;
 
   const DatadogLogsink({required this.site, required this.datadogApiKey});
 
-  DatadogLogsink Function({String site, String datadogApiKey}) get copyWith => _copyWith;
+  DatadogLogsink Function({String site, String datadogApiKey}) get copyWith =>
+      _copyWith;
 
-  DatadogLogsink _copyWith({Object? site = sdkOmittedValue, Object? datadogApiKey = sdkOmittedValue}) => DatadogLogsink(
-    site: identical(site, sdkOmittedValue) ? this.site : site as String,
-    datadogApiKey: identical(datadogApiKey, sdkOmittedValue) ? this.datadogApiKey : datadogApiKey as String,
-  );
+  DatadogLogsink _copyWith(
+          {Object? site = sdkOmittedValue,
+          Object? datadogApiKey = sdkOmittedValue}) =>
+      DatadogLogsink(
+        site: identical(site, sdkOmittedValue) ? this.site : site as String,
+        datadogApiKey: identical(datadogApiKey, sdkOmittedValue)
+            ? this.datadogApiKey
+            : datadogApiKey as String,
+      );
 
-  factory DatadogLogsink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatadogLogsink(
-    site: sdkRequired<String>(json['site'] as String?, 'site'),
-    datadogApiKey: sdkRequired<String>(json['datadog_api_key'] as String?, 'datadog_api_key'),
-  ), json);
+  factory DatadogLogsink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DatadogLogsink(
+        site: sdkRequired<String>(json['site'] as String?, 'site'),
+        datadogApiKey: sdkRequired<String>(
+            json['datadog_api_key'] as String?, 'datadog_api_key'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'site': site,
-    'datadog_api_key': datadogApiKey,
-  };
+        'site': site,
+        'datadog_api_key': datadogApiKey,
+      };
 }

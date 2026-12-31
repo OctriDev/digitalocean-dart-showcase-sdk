@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/vpc_peerings.dart' as vpc_peerings_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/vpc_peerings.dart'
+    as vpc_peerings_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,19 +16,26 @@ void main() {
       final actual = await vpc_peerings_methods.vpcPeeringsCreate(
         config,
         name: 'nyc1-blr1-peering',
-        vpcIds: ['c140286f-e6ce-4131-8b7b-df4590ce8d6a', '994a2735-dc84-11e8-80bc-3cfdfea9fba1'],
+        vpcIds: [
+          'c140286f-e6ce-4131-8b7b-df4590ce8d6a',
+          '994a2735-dc84-11e8-80bc-3cfdfea9fba1'
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('vpcPeeringsCreate answers 401 with its declared error body', () async {
+    test('vpcPeeringsCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcPeerings_create', '401');
       await example.expectError(
         401,
         () => vpc_peerings_methods.vpcPeeringsCreate(
           config,
           name: 'nyc1-blr1-peering',
-          vpcIds: ['c140286f-e6ce-4131-8b7b-df4590ce8d6a', '994a2735-dc84-11e8-80bc-3cfdfea9fba1'],
+          vpcIds: [
+            'c140286f-e6ce-4131-8b7b-df4590ce8d6a',
+            '994a2735-dc84-11e8-80bc-3cfdfea9fba1'
+          ],
         ),
       );
     });
@@ -40,11 +49,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vpcPeeringsDelete answers 401 with its declared error body', () async {
+    test('vpcPeeringsDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcPeerings_delete', '401');
       await example.expectError(
         401,
-        () => vpc_peerings_methods.vpcPeeringsDelete(config, vpcPeeringId: '5a4981aa-9653-4bd1-bef5-d6bff52042e4'),
+        () => vpc_peerings_methods.vpcPeeringsDelete(config,
+            vpcPeeringId: '5a4981aa-9653-4bd1-bef5-d6bff52042e4'),
       );
     });
 
@@ -61,7 +72,8 @@ void main() {
       final example = MethodExample('vpcPeerings_get', '401');
       await example.expectError(
         401,
-        () => vpc_peerings_methods.vpcPeeringsGet(config, vpcPeeringId: '5a4981aa-9653-4bd1-bef5-d6bff52042e4'),
+        () => vpc_peerings_methods.vpcPeeringsGet(config,
+            vpcPeeringId: '5a4981aa-9653-4bd1-bef5-d6bff52042e4'),
       );
     });
 
@@ -80,7 +92,8 @@ void main() {
       final example = MethodExample('vpcPeerings_list', '401');
       await example.expectError(
         401,
-        () => vpc_peerings_methods.vpcPeeringsList(config, perPage: 2, page: 1, region: RegionSlug.fromJson('nyc3')),
+        () => vpc_peerings_methods.vpcPeeringsList(config,
+            perPage: 2, page: 1, region: RegionSlug.fromJson('nyc3')),
       );
     });
 

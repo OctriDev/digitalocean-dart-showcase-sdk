@@ -14,15 +14,22 @@ class Logsinks implements SdkJsonModel {
   Logsinks Function({List<LogsinkSchema>? sinks}) get copyWith => _copyWith;
 
   Logsinks _copyWith({Object? sinks = sdkOmittedValue}) => Logsinks(
-    sinks: identical(sinks, sdkOmittedValue) ? this.sinks : sinks as List<LogsinkSchema>?,
-  );
+        sinks: identical(sinks, sdkOmittedValue)
+            ? this.sinks
+            : sinks as List<LogsinkSchema>?,
+      );
 
-  factory Logsinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Logsinks(
-    sinks: (json['sinks'] as List?)?.map((e) => LogsinkSchema.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory Logsinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Logsinks(
+        sinks: (json['sinks'] as List?)
+            ?.map((e) => LogsinkSchema.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sinks case final value?) 'sinks': value.map((item) => item.toJson()).toList(),
-  };
+        if (sinks case final value?)
+          'sinks': value.map((item) => item.toJson()).toList(),
+      };
 }

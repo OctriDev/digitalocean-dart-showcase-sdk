@@ -12,12 +12,12 @@ part of 'agent_platform_api_api.dart';
 ///  - SUBDOMAINS: Crawl the base URL and linked pages for any subdomain.
 ///  - SITEMAP: Crawl URLs discovered in the sitemap.
 final class ApiCrawlingOption {
-
   final String value;
 
   const ApiCrawlingOption._(this.value);
 
-  factory ApiCrawlingOption.fromJson(String value) => ApiCrawlingOption._(value);
+  factory ApiCrawlingOption.fromJson(String value) =>
+      ApiCrawlingOption._(value);
 
   static const unknown = ApiCrawlingOption._('UNKNOWN');
   static const scoped = ApiCrawlingOption._('SCOPED');
@@ -28,10 +28,13 @@ final class ApiCrawlingOption {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiCrawlingOption && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiCrawlingOption && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

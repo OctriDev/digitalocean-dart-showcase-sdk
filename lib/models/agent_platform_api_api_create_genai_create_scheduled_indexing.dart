@@ -8,12 +8,15 @@ part of 'agent_platform_api_api_create.dart';
 class ApiCreateScheduledIndexingInputPublic implements SdkJsonModel {
   /// Days for execution (day is represented same as in a cron expression, e.g. Monday begins with 1 )
   final List<int>? days;
+
   /// Knowledge base uuid for which the schedule is created
   final String? knowledgeBaseUuid;
+
   /// Time of execution (HH:MM) UTC
   final String? time;
 
-  const ApiCreateScheduledIndexingInputPublic({this.days, this.knowledgeBaseUuid, this.time});
+  const ApiCreateScheduledIndexingInputPublic(
+      {this.days, this.knowledgeBaseUuid, this.time});
 
   ApiCreateScheduledIndexingInputPublic Function({
     List<int>? days,
@@ -25,28 +28,36 @@ class ApiCreateScheduledIndexingInputPublic implements SdkJsonModel {
     Object? days = sdkOmittedValue,
     Object? knowledgeBaseUuid = sdkOmittedValue,
     Object? time = sdkOmittedValue,
-  }) => ApiCreateScheduledIndexingInputPublic(
-    days: identical(days, sdkOmittedValue) ? this.days : days as List<int>?,
-    knowledgeBaseUuid: identical(
-      knowledgeBaseUuid,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseUuid : knowledgeBaseUuid as String?,
-    time: identical(time, sdkOmittedValue) ? this.time : time as String?,
-  );
+  }) =>
+      ApiCreateScheduledIndexingInputPublic(
+        days: identical(days, sdkOmittedValue) ? this.days : days as List<int>?,
+        knowledgeBaseUuid: identical(
+          knowledgeBaseUuid,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseUuid
+            : knowledgeBaseUuid as String?,
+        time: identical(time, sdkOmittedValue) ? this.time : time as String?,
+      );
 
-  factory ApiCreateScheduledIndexingInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateScheduledIndexingInputPublic(
-    days: (json['days'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
-    time: json['time'] as String?,
-  ), json);
+  factory ApiCreateScheduledIndexingInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateScheduledIndexingInputPublic(
+            days: (json['days'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
+            time: json['time'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (days case final value?) 'days': value,
-    if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
-    if (time case final value?) 'time': value,
-  };
+        if (days case final value?) 'days': value,
+        if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
+        if (time case final value?) 'time': value,
+      };
 }
 
 /// Typed representation of the `ApiCreateScheduledIndexingOutput` API schema.
@@ -56,26 +67,33 @@ class ApiCreateScheduledIndexingOutput implements SdkJsonModel {
 
   const ApiCreateScheduledIndexingOutput({this.indexingInfo});
 
-  ApiCreateScheduledIndexingOutput Function({ApiScheduledIndexingInfo? indexingInfo}) get copyWith => _copyWith;
+  ApiCreateScheduledIndexingOutput Function(
+      {ApiScheduledIndexingInfo? indexingInfo}) get copyWith => _copyWith;
 
   ApiCreateScheduledIndexingOutput _copyWith(
-    {Object? indexingInfo = sdkOmittedValue}
-  ) => ApiCreateScheduledIndexingOutput(
-    indexingInfo: identical(
-      indexingInfo,
-      sdkOmittedValue,
-    ) ? this.indexingInfo : indexingInfo as ApiScheduledIndexingInfo?,
-  );
+          {Object? indexingInfo = sdkOmittedValue}) =>
+      ApiCreateScheduledIndexingOutput(
+        indexingInfo: identical(
+          indexingInfo,
+          sdkOmittedValue,
+        )
+            ? this.indexingInfo
+            : indexingInfo as ApiScheduledIndexingInfo?,
+      );
 
-  factory ApiCreateScheduledIndexingOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateScheduledIndexingOutput(
-    indexingInfo: json['indexing_info'] != null ? ApiScheduledIndexingInfo.fromJson(
-      json['indexing_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiCreateScheduledIndexingOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateScheduledIndexingOutput(
+            indexingInfo: json['indexing_info'] != null
+                ? ApiScheduledIndexingInfo.fromJson(
+                    json['indexing_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (indexingInfo case final value?) 'indexing_info': value.toJson(),
-  };
+        if (indexingInfo case final value?) 'indexing_info': value.toJson(),
+      };
 }

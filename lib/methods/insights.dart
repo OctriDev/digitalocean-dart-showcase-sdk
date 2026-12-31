@@ -22,14 +22,14 @@ import '../types.dart';
 ///   rule with this ID are returned.
 /// [resourceUrn] Optional filter. When set, only resources associated with this
 ///   resource URN are returned.
-Future<ListAlertInstancesResponse>
-    insightsListAlertInstances(ClientConfig config,
-        {int? perPage,
-        int? page,
-        InsightsListAlertInstancesStatus? status,
-        String? ruleId,
-        String? resourceUrn,
-        RequestOptions? requestOptions}) async {
+Future<ListAlertInstancesResponse> insightsListAlertInstances(
+    ClientConfig config,
+    {int? perPage,
+    int? page,
+    InsightsListAlertInstancesStatus? status,
+    String? ruleId,
+    String? resourceUrn,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 200);
   }
@@ -51,18 +51,19 @@ Future<ListAlertInstancesResponse>
             'resource_urn': resourceUrn
           },
           operationId: 'insightsListAlertInstances',
-          fromJsonRaw: (value) => ListAlertInstancesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListAlertInstancesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve a single alert instance, send a GET request to `/v2/insights/alert-instances/{id}`.
 ///
@@ -75,18 +76,18 @@ Future<AlertInstanceResponse> insightsGetAlertInstance(ClientConfig config,
           '/v2/insights/alert-instances/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'insightsGetAlertInstance',
-          fromJsonRaw: (value) => AlertInstanceResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AlertInstanceResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`. Results are paginated with
 /// `page` and `per_page` (default `20`, maximum `200`). Optionally filter by `resource_urn`.
@@ -95,12 +96,12 @@ Future<AlertInstanceResponse> insightsGetAlertInstance(ClientConfig config,
 /// [perPage] Number of items returned per page
 /// [resourceUrn] Optional filter. When set, only resources associated with this
 ///   resource URN are returned.
-Future<InsightsListAlertRulesResponse>
-    insightsListAlertRules(ClientConfig config,
-        {int? page,
-        int? perPage,
-        String? resourceUrn,
-        RequestOptions? requestOptions}) async {
+Future<InsightsListAlertRulesResponse> insightsListAlertRules(
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    String? resourceUrn,
+    RequestOptions? requestOptions}) async {
   if (page != null) {
     validateRange('page', page, min: 1);
   }
@@ -117,17 +118,18 @@ Future<InsightsListAlertRulesResponse>
             'resource_urn': resourceUrn
           },
           operationId: 'insightsListAlertRules',
-          fromJsonRaw: (value) => InsightsListAlertRulesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => InsightsListAlertRulesResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates an alert rule for a metric query and its configured thresholds. Provide a `spec` with `name`, `query`,
 /// `thresholds`, and at least one `notification_channels` binding; `status` defaults to `ALERT_RULE_STATUS_ACTIVE` and
@@ -147,19 +149,19 @@ Future<AlertRuleResponse> insightsCreateAlertRule(ClientConfig config,
           config: config,
           body: body,
           operationId: 'insightsCreateAlertRule',
-          fromJsonRaw: (value) => AlertRuleResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AlertRuleResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve an alert rule, send a GET request to `/v2/insights/alert-rules/{id}`.
 ///
@@ -172,18 +174,18 @@ Future<AlertRuleResponse> insightsGetAlertRule(ClientConfig config,
           'GET', '/v2/insights/alert-rules/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'insightsGetAlertRule',
-          fromJsonRaw: (value) => AlertRuleResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AlertRuleResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// This PUT endpoint uses merge semantics. To update an alert rule, send a request to `/v2/insights/alert-rules/{id}`
 /// with a full `spec`. Omit `notification_channels` to keep existing bindings. Omit `status` or `re_alert_duration` to
@@ -208,7 +210,8 @@ Future<AlertRuleResponse> insightsUpdateAlertRule(ClientConfig config,
           config: config,
           body: {'spec': spec, 'status': SdkUtils.optional(status)},
           operationId: 'insightsUpdateAlertRule',
-          fromJsonRaw: (value) => AlertRuleResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AlertRuleResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -217,11 +220,11 @@ Future<AlertRuleResponse> insightsUpdateAlertRule(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To delete an alert rule, send a DELETE request to `/v2/insights/alert-rules/{id}`.
 ///
@@ -237,23 +240,23 @@ Future<void> insightsDeleteAlertRule(ClientConfig config,
           operationId: 'insightsDeleteAlertRule',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
 /// Results are paginated with `page` and `per_page` (default `20`, maximum `200`).
 ///
 /// [page] Which 'page' of paginated results to return.
 /// [perPage] Number of items returned per page
-Future<InsightsListNotificationChannelsResponse> insightsListNotificationChannels(ClientConfig config,
-    {int? page, int? perPage, RequestOptions? requestOptions}) async {
+Future<InsightsListNotificationChannelsResponse>
+    insightsListNotificationChannels(ClientConfig config,
+        {int? page, int? perPage, RequestOptions? requestOptions}) async {
   if (page != null) {
     validateRange('page', page, min: 1);
   }
@@ -266,17 +269,19 @@ Future<InsightsListNotificationChannelsResponse> insightsListNotificationChannel
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'insightsListNotificationChannels',
-          fromJsonRaw: (value) => InsightsListNotificationChannelsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InsightsListNotificationChannelsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a notification channel, send a POST request to `/v2/insights/notification-channels` with a `name` and
 /// exactly one of `email`, `slack`, or `webhook`. Email recipients must be verified team member addresses. Webhook URLs
@@ -297,13 +302,13 @@ Future<InsightsListNotificationChannelsResponse> insightsListNotificationChannel
 ///   `bearer_token.token`, `signature.secret`) are write-only: send the full
 ///   value to set or rotate. Omit a secret field on update to keep the existing
 ///   value. Responses return nested `*_status` objects instead of secret values.
-Future<NotificationChannelResponse>
-    insightsCreateNotificationChannel(ClientConfig config,
-        {required String name,
-        EmailNotificationConfig? email,
-        SlackNotificationConfigRequest? slack,
-        WebhookNotificationConfigRequest? webhook,
-        RequestOptions? requestOptions}) async {
+Future<NotificationChannelResponse> insightsCreateNotificationChannel(
+    ClientConfig config,
+    {required String name,
+    EmailNotificationConfig? email,
+    SlackNotificationConfigRequest? slack,
+    WebhookNotificationConfigRequest? webhook,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<NotificationChannelResponse>(
           'POST', '/v2/insights/notification-channels',
           config: config,
@@ -314,44 +319,47 @@ Future<NotificationChannelResponse>
             'webhook': SdkUtils.optional(webhook)
           },
           operationId: 'insightsCreateNotificationChannel',
-          fromJsonRaw: (value) => NotificationChannelResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => NotificationChannelResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve a notification channel, send a GET request to `/v2/insights/notification-channels/{id}`. Secret
 /// credentials are never returned. When a secret is configured, the response includes an optional `*_status` object
 /// (for example `webhook_url_status`) with `configured: true`.
 ///
 /// [id] A unique identifier for a notification channel.
-Future<NotificationChannelResponse> insightsGetNotificationChannel(ClientConfig config,
-    {required String id, RequestOptions? requestOptions}) async {
+Future<NotificationChannelResponse> insightsGetNotificationChannel(
+    ClientConfig config,
+    {required String id,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('id', id);
 
   return (await sdkRequest<NotificationChannelResponse>('GET',
           '/v2/insights/notification-channels/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'insightsGetNotificationChannel',
-          fromJsonRaw: (value) => NotificationChannelResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => NotificationChannelResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update a notification channel, send a PUT request to `/v2/insights/notification-channels/{id}` with a `name` and
 /// exactly one of `email`, `slack`, or `webhook`. Sending a secret field rotates it; omitting the secret field keeps
@@ -373,14 +381,14 @@ Future<NotificationChannelResponse> insightsGetNotificationChannel(ClientConfig 
 ///   `bearer_token.token`, `signature.secret`) are write-only: send the full
 ///   value to set or rotate. Omit a secret field on update to keep the existing
 ///   value. Responses return nested `*_status` objects instead of secret values.
-Future<NotificationChannelResponse>
-    insightsUpdateNotificationChannel(ClientConfig config,
-        {required String id,
-        required String name,
-        EmailNotificationConfig? email,
-        SlackNotificationConfigRequest? slack,
-        WebhookNotificationConfigRequest? webhook,
-        RequestOptions? requestOptions}) async {
+Future<NotificationChannelResponse> insightsUpdateNotificationChannel(
+    ClientConfig config,
+    {required String id,
+    required String name,
+    EmailNotificationConfig? email,
+    SlackNotificationConfigRequest? slack,
+    WebhookNotificationConfigRequest? webhook,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('id', id);
 
   return (await sdkRequest<NotificationChannelResponse>('PUT',
@@ -393,7 +401,8 @@ Future<NotificationChannelResponse>
             'webhook': SdkUtils.optional(webhook)
           },
           operationId: 'insightsUpdateNotificationChannel',
-          fromJsonRaw: (value) => NotificationChannelResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => NotificationChannelResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -401,11 +410,11 @@ Future<NotificationChannelResponse>
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To delete a notification channel, send a DELETE request to `/v2/insights/notification-channels/{id}`. Deleting a
 /// channel that is still referenced by one or more alert rules returns `409 Conflict`.
@@ -422,16 +431,15 @@ Future<void> insightsDeleteNotificationChannel(ClientConfig config,
           operationId: 'insightsDeleteNotificationChannel',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To evaluate a PromQL expression at a single point in time, send a GET request to
 /// `/v2/insights/query/{region}/prom/api/v1/query`.
@@ -449,13 +457,15 @@ Future<PromQueryResponse> insightsGetPromQuery(ClientConfig config,
     String? time,
     String? timeout,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromQueryResponse>('GET',
+  return (await sdkRequest<PromQueryResponse>(
+          'GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/query',
+              '/api/v1/query',
           config: config,
           query: {'query': query, 'time': time, 'timeout': timeout},
           operationId: 'insightsGetPromQuery',
-          fromJsonRaw: (value) => PromQueryResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromQueryResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -466,11 +476,11 @@ Future<PromQueryResponse> insightsGetPromQuery(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To evaluate a PromQL expression at a single point in time, send a POST request to
 /// `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded` parameters.
@@ -485,9 +495,10 @@ Future<PromQueryResponse> insightsPostPromQuery(ClientConfig config,
     String? time,
     String? timeout,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromQueryResponse>('POST',
+  return (await sdkRequest<PromQueryResponse>(
+          'POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/query',
+              '/api/v1/query',
           config: config,
           body: {
             'query': query,
@@ -496,7 +507,8 @@ Future<PromQueryResponse> insightsPostPromQuery(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'insightsPostPromQuery',
-          fromJsonRaw: (value) => PromQueryResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromQueryResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -507,11 +519,11 @@ Future<PromQueryResponse> insightsPostPromQuery(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To evaluate a PromQL expression over a time range, send a GET request to
 /// `/v2/insights/query/{region}/prom/api/v1/query_range`.
@@ -535,9 +547,10 @@ Future<PromQueryRangeResponse> insightsGetPromQueryRange(ClientConfig config,
     required String step,
     String? timeout,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromQueryRangeResponse>('GET',
+  return (await sdkRequest<PromQueryRangeResponse>(
+          'GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/query_range',
+              '/api/v1/query_range',
           config: config,
           query: {
             'query': query,
@@ -547,7 +560,8 @@ Future<PromQueryRangeResponse> insightsGetPromQueryRange(ClientConfig config,
             'timeout': timeout
           },
           operationId: 'insightsGetPromQueryRange',
-          fromJsonRaw: (value) => PromQueryRangeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromQueryRangeResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -558,11 +572,11 @@ Future<PromQueryRangeResponse> insightsGetPromQueryRange(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To evaluate a PromQL expression over a time range, send a POST request to
 /// `/v2/insights/query/{region}/prom/api/v1/query_range` with `application/x-www-form-urlencoded` parameters.
@@ -581,9 +595,10 @@ Future<PromQueryRangeResponse> insightsPostPromQueryRange(ClientConfig config,
     required String step,
     String? timeout,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromQueryRangeResponse>('POST',
+  return (await sdkRequest<PromQueryRangeResponse>(
+          'POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/query_range',
+              '/api/v1/query_range',
           config: config,
           body: {
             'query': query,
@@ -594,7 +609,8 @@ Future<PromQueryRangeResponse> insightsPostPromQueryRange(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'insightsPostPromQueryRange',
-          fromJsonRaw: (value) => PromQueryRangeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromQueryRangeResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -605,11 +621,11 @@ Future<PromQueryRangeResponse> insightsPostPromQueryRange(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list label names, send a GET request to `/v2/insights/query/{region}/prom/api/v1/labels`.
 ///
@@ -626,13 +642,15 @@ Future<PromStringListResponse> insightsGetPromLabels(ClientConfig config,
     String? end,
     List<String>? match,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromStringListResponse>('GET',
+  return (await sdkRequest<PromStringListResponse>(
+          'GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/labels',
+              '/api/v1/labels',
           config: config,
           query: {'start': start, 'end': end, 'match[]': match},
           operationId: 'insightsGetPromLabels',
-          fromJsonRaw: (value) => PromStringListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromStringListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -643,11 +661,11 @@ Future<PromStringListResponse> insightsGetPromLabels(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels` with
 /// `application/x-www-form-urlencoded` parameters.
@@ -662,9 +680,10 @@ Future<PromStringListResponse> insightsPostPromLabels(ClientConfig config,
     String? end,
     List<String>? match,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromStringListResponse>('POST',
+  return (await sdkRequest<PromStringListResponse>(
+          'POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/labels',
+              '/api/v1/labels',
           config: config,
           body: {
             'start': SdkUtils.optional(start),
@@ -673,7 +692,8 @@ Future<PromStringListResponse> insightsPostPromLabels(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'insightsPostPromLabels',
-          fromJsonRaw: (value) => PromStringListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromStringListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -684,11 +704,11 @@ Future<PromStringListResponse> insightsPostPromLabels(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To list values for a label name, send a GET request to
 /// `/v2/insights/query/{region}/prom/api/v1/label/{name}/values`.
@@ -708,13 +728,15 @@ Future<PromStringListResponse> insightsGetPromLabelValues(ClientConfig config,
     String? end,
     List<String>? match,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromStringListResponse>('GET',
+  return (await sdkRequest<PromStringListResponse>(
+          'GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/label/${SdkUtils.pathSegment('name', name)}/values',
+              '/api/v1/label/${SdkUtils.pathSegment('name', name)}/values',
           config: config,
           query: {'start': start, 'end': end, 'match[]': match},
           operationId: 'insightsGetPromLabelValues',
-          fromJsonRaw: (value) => PromStringListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromStringListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -725,11 +747,11 @@ Future<PromStringListResponse> insightsGetPromLabelValues(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To find series matching one or more selectors, send a GET request to
 /// `/v2/insights/query/{region}/prom/api/v1/series`.
@@ -747,13 +769,15 @@ Future<PromSeriesResponse> insightsGetPromSeries(ClientConfig config,
     String? start,
     String? end,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromSeriesResponse>('GET',
+  return (await sdkRequest<PromSeriesResponse>(
+          'GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/series',
+              '/api/v1/series',
           config: config,
           query: {'match[]': match, 'start': start, 'end': end},
           operationId: 'insightsGetPromSeries',
-          fromJsonRaw: (value) => PromSeriesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromSeriesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -764,11 +788,11 @@ Future<PromSeriesResponse> insightsGetPromSeries(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To find series matching one or more selectors, send a POST request to
 /// `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded` parameters.
@@ -783,9 +807,10 @@ Future<PromSeriesResponse> insightsPostPromSeries(ClientConfig config,
     String? start,
     String? end,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<PromSeriesResponse>('POST',
+  return (await sdkRequest<PromSeriesResponse>(
+          'POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/series',
+              '/api/v1/series',
           config: config,
           body: {
             'match[]': match,
@@ -794,7 +819,8 @@ Future<PromSeriesResponse> insightsPostPromSeries(ClientConfig config,
           },
           contentType: 'application/x-www-form-urlencoded',
           operationId: 'insightsPostPromSeries',
-          fromJsonRaw: (value) => PromSeriesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PromSeriesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => PromError.fromJson(value as Map<String, dynamic>),
@@ -805,11 +831,11 @@ Future<PromSeriesResponse> insightsPostPromSeries(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => PromError.fromJson(value as Map<String, dynamic>),
             '503': (value) => PromError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To search log records in a region, send a POST request to `/v2/insights/query/{region}/logs/search` with a JSON body
 /// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
@@ -830,9 +856,10 @@ Future<LogsSearchResponse> insightsPostLogsSearch(ClientConfig config,
     List<LogsOrderBy>? orderBy,
     LogsPaginationRequest? pagination,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<LogsSearchResponse>('POST',
+  return (await sdkRequest<LogsSearchResponse>(
+          'POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/logs'
-'/search',
+              '/search',
           config: config,
           body: {
             'time_range': timeRange,
@@ -841,7 +868,8 @@ Future<LogsSearchResponse> insightsPostLogsSearch(ClientConfig config,
             'pagination': SdkUtils.optional(pagination)
           },
           operationId: 'insightsPostLogsSearch',
-          fromJsonRaw: (value) => LogsSearchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              LogsSearchResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -850,11 +878,11 @@ Future<LogsSearchResponse> insightsPostLogsSearch(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To search traces in a region, send a POST request to `/v2/insights/query/{region}/traces/search` with a JSON body
 /// describing the time range, optional filter, ordering, and pagination. Each result is one trace, aggregated from all
@@ -895,9 +923,10 @@ Future<TracesSearchResponse> insightsPostTracesSearch(ClientConfig config,
     List<TracesOrderBy>? orderBy,
     TracesPaginationRequest? pagination,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TracesSearchResponse>('POST',
+  return (await sdkRequest<TracesSearchResponse>(
+          'POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/traces'
-'/search',
+              '/search',
           config: config,
           body: {
             'timeRange': timeRange,
@@ -906,7 +935,8 @@ Future<TracesSearchResponse> insightsPostTracesSearch(ClientConfig config,
             'pagination': SdkUtils.optional(pagination)
           },
           operationId: 'insightsPostTracesSearch',
-          fromJsonRaw: (value) => TracesSearchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TracesSearchResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -914,11 +944,11 @@ Future<TracesSearchResponse> insightsPostTracesSearch(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve a single trace and all of its spans, send a GET request to
 /// `/v2/insights/query/{region}/traces/{trace_id}`. Only spans that started within the lookup window are returned. The
@@ -952,13 +982,15 @@ Future<TracesTraceResponse> insightsGetTrace(ClientConfig config,
     String? from,
     String? to,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TracesTraceResponse>('GET',
+  return (await sdkRequest<TracesTraceResponse>(
+          'GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/traces'
-'/${SdkUtils.pathSegment('trace_id', traceId)}',
+              '/${SdkUtils.pathSegment('trace_id', traceId)}',
           config: config,
           query: {'from': from, 'to': to},
           operationId: 'insightsGetTrace',
-          fromJsonRaw: (value) => TracesTraceResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TracesTraceResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -966,11 +998,11 @@ Future<TracesTraceResponse> insightsGetTrace(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To search spans in a region, send a POST request to `/v2/insights/query/{region}/spans/search` with a JSON body
 /// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
@@ -995,9 +1027,10 @@ Future<SpansSearchResponse> insightsPostSpansSearch(ClientConfig config,
     List<SpansOrderBy>? orderBy,
     SpansPaginationRequest? pagination,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SpansSearchResponse>('POST',
+  return (await sdkRequest<SpansSearchResponse>(
+          'POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/spans'
-'/search',
+              '/search',
           config: config,
           body: {
             'timeRange': timeRange,
@@ -1006,7 +1039,8 @@ Future<SpansSearchResponse> insightsPostSpansSearch(ClientConfig config,
             'pagination': SdkUtils.optional(pagination)
           },
           operationId: 'insightsPostSpansSearch',
-          fromJsonRaw: (value) => SpansSearchResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SpansSearchResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1015,7 +1049,8 @@ Future<SpansSearchResponse> insightsPostSpansSearch(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

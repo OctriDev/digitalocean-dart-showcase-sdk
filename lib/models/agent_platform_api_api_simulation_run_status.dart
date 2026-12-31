@@ -17,30 +17,39 @@ part of 'agent_platform_api_api_simulation.dart';
 ///  - SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL: The simulation or its attached evaluation completed with a mixture of
 /// successful and failed results.
 final class ApiSimulationRunStatus {
-
   final String value;
 
   const ApiSimulationRunStatus._(this.value);
 
-  factory ApiSimulationRunStatus.fromJson(String value) => ApiSimulationRunStatus._(value);
+  factory ApiSimulationRunStatus.fromJson(String value) =>
+      ApiSimulationRunStatus._(value);
 
-  static const simulationRunStatusUnspecified = ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_UNSPECIFIED');
-  static const simulationRunStatusPending = ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_PENDING');
-  static const simulationRunStatusRunning = ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_RUNNING');
-  static const simulationRunStatusSucceeded = ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_SUCCEEDED');
-  static const simulationRunStatusFailed = ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_FAILED');
-  static const simulationRunStatusCancelled = ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_CANCELLED');
-  static const simulationRunStatusEvaluating = ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_EVALUATING');
-  static const simulationRunStatusPartiallySuccessful = ApiSimulationRunStatus._(
-    'SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL'
-  );
+  static const simulationRunStatusUnspecified =
+      ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_UNSPECIFIED');
+  static const simulationRunStatusPending =
+      ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_PENDING');
+  static const simulationRunStatusRunning =
+      ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_RUNNING');
+  static const simulationRunStatusSucceeded =
+      ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_SUCCEEDED');
+  static const simulationRunStatusFailed =
+      ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_FAILED');
+  static const simulationRunStatusCancelled =
+      ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_CANCELLED');
+  static const simulationRunStatusEvaluating =
+      ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_EVALUATING');
+  static const simulationRunStatusPartiallySuccessful =
+      ApiSimulationRunStatus._('SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiSimulationRunStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiSimulationRunStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

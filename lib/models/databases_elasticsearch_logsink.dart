@@ -8,16 +8,25 @@ part of 'databases.dart';
 class ElasticsearchLogsink implements SdkJsonModel {
   /// Elasticsearch connection URL
   final String url;
+
   /// Elasticsearch index prefix
   final String indexPrefix;
+
   /// Maximum number of days of logs to keep
   final int? indexDaysMax;
+
   /// Elasticsearch request timeout limit
   final double? timeout;
+
   /// PEM encoded CA certificate
   final String? ca;
 
-  const ElasticsearchLogsink({required this.url, required this.indexPrefix, this.indexDaysMax, this.timeout, this.ca});
+  const ElasticsearchLogsink(
+      {required this.url,
+      required this.indexPrefix,
+      this.indexDaysMax,
+      this.timeout,
+      this.ca});
 
   ElasticsearchLogsink Function({
     String url,
@@ -33,28 +42,39 @@ class ElasticsearchLogsink implements SdkJsonModel {
     Object? indexDaysMax = sdkOmittedValue,
     Object? timeout = sdkOmittedValue,
     Object? ca = sdkOmittedValue,
-  }) => ElasticsearchLogsink(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String,
-    indexPrefix: identical(indexPrefix, sdkOmittedValue) ? this.indexPrefix : indexPrefix as String,
-    indexDaysMax: identical(indexDaysMax, sdkOmittedValue) ? this.indexDaysMax : indexDaysMax as int?,
-    timeout: identical(timeout, sdkOmittedValue) ? this.timeout : timeout as double?,
-    ca: identical(ca, sdkOmittedValue) ? this.ca : ca as String?,
-  );
+  }) =>
+      ElasticsearchLogsink(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String,
+        indexPrefix: identical(indexPrefix, sdkOmittedValue)
+            ? this.indexPrefix
+            : indexPrefix as String,
+        indexDaysMax: identical(indexDaysMax, sdkOmittedValue)
+            ? this.indexDaysMax
+            : indexDaysMax as int?,
+        timeout: identical(timeout, sdkOmittedValue)
+            ? this.timeout
+            : timeout as double?,
+        ca: identical(ca, sdkOmittedValue) ? this.ca : ca as String?,
+      );
 
-  factory ElasticsearchLogsink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ElasticsearchLogsink(
-    url: sdkRequired<String>(json['url'] as String?, 'url'),
-    indexPrefix: sdkRequired<String>(json['index_prefix'] as String?, 'index_prefix'),
-    indexDaysMax: (json['index_days_max'] as num?)?.toInt(),
-    timeout: (json['timeout'] as num?)?.toDouble(),
-    ca: json['ca'] as String?,
-  ), json);
+  factory ElasticsearchLogsink.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ElasticsearchLogsink(
+            url: sdkRequired<String>(json['url'] as String?, 'url'),
+            indexPrefix: sdkRequired<String>(
+                json['index_prefix'] as String?, 'index_prefix'),
+            indexDaysMax: (json['index_days_max'] as num?)?.toInt(),
+            timeout: (json['timeout'] as num?)?.toDouble(),
+            ca: json['ca'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'url': url,
-    'index_prefix': indexPrefix,
-    if (indexDaysMax case final value?) 'index_days_max': value,
-    if (timeout case final value?) 'timeout': value,
-    if (ca case final value?) 'ca': value,
-  };
+        'url': url,
+        'index_prefix': indexPrefix,
+        if (indexDaysMax case final value?) 'index_days_max': value,
+        if (timeout case final value?) 'timeout': value,
+        if (ca case final value?) 'ca': value,
+      };
 }

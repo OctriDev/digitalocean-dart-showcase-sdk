@@ -18,7 +18,6 @@ part of 'agent_platform_api_api_model.dart';
 ///  - MODEL_USECASE_TEXT: The model usecase for text modality (non image, non audio, non embedding, non reranking)
 ///    serverless chat models
 final class ApiModelUsecase {
-
   final String value;
 
   const ApiModelUsecase._(this.value);
@@ -27,23 +26,33 @@ final class ApiModelUsecase {
 
   static const modelUsecaseUnknown = ApiModelUsecase._('MODEL_USECASE_UNKNOWN');
   static const modelUsecaseAgent = ApiModelUsecase._('MODEL_USECASE_AGENT');
-  static const modelUsecaseFinetuned = ApiModelUsecase._('MODEL_USECASE_FINETUNED');
-  static const modelUsecaseKnowledgebase = ApiModelUsecase._('MODEL_USECASE_KNOWLEDGEBASE');
-  static const modelUsecaseGuardrail = ApiModelUsecase._('MODEL_USECASE_GUARDRAIL');
-  static const modelUsecaseReasoning = ApiModelUsecase._('MODEL_USECASE_REASONING');
-  static const modelUsecaseServerless = ApiModelUsecase._('MODEL_USECASE_SERVERLESS');
-  static const modelUsecaseEvaluationJudge = ApiModelUsecase._('MODEL_USECASE_EVALUATION_JUDGE');
+  static const modelUsecaseFinetuned =
+      ApiModelUsecase._('MODEL_USECASE_FINETUNED');
+  static const modelUsecaseKnowledgebase =
+      ApiModelUsecase._('MODEL_USECASE_KNOWLEDGEBASE');
+  static const modelUsecaseGuardrail =
+      ApiModelUsecase._('MODEL_USECASE_GUARDRAIL');
+  static const modelUsecaseReasoning =
+      ApiModelUsecase._('MODEL_USECASE_REASONING');
+  static const modelUsecaseServerless =
+      ApiModelUsecase._('MODEL_USECASE_SERVERLESS');
+  static const modelUsecaseEvaluationJudge =
+      ApiModelUsecase._('MODEL_USECASE_EVALUATION_JUDGE');
   static const modelUsecaseCoding = ApiModelUsecase._('MODEL_USECASE_CODING');
   static const modelUsecaseAudio = ApiModelUsecase._('MODEL_USECASE_AUDIO');
-  static const modelUsecaseReranking = ApiModelUsecase._('MODEL_USECASE_RERANKING');
+  static const modelUsecaseReranking =
+      ApiModelUsecase._('MODEL_USECASE_RERANKING');
   static const modelUsecaseText = ApiModelUsecase._('MODEL_USECASE_TEXT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiModelUsecase && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiModelUsecase && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

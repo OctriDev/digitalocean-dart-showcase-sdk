@@ -14,24 +14,32 @@ class RedisAdvancedConfig implements SdkJsonModel {
   /// - `volatile-random`: Evict keys with expiration only in a random order.
   /// - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
   final RedisAdvancedConfigRedisMaxmemoryPolicy? redisMaxmemoryPolicy;
+
   /// Set output buffer limit for pub / sub clients in MB. The value is the hard limit, the soft limit is 1/4 of the
   /// hard limit. When setting the limit, be mindful of the available memory in the selected service plan.
   final int? redisPubsubClientOutputBufferLimit;
+
   /// Set number of redis databases. Changing this will cause a restart of redis service.
   final int? redisNumberOfDatabases;
+
   /// Caching IO thread count
   final int? redisIoThreads;
+
   /// Counter logarithm factor for volatile-lfu and allkeys-lfu maxmemory-policies
   final int? redisLfuLogFactor;
+
   /// LFU maxmemory-policy counter decay time in minutes
   final int? redisLfuDecayTime;
+
   /// Require SSL to access Caching.
   /// - When enabled, Caching accepts only SSL connections on port `25061`.
   /// - When disabled, port `25060` is opened for non-SSL connections, while port `25061` remains available for SSL
   ///   connections.
   final bool? redisSsl;
+
   /// Caching idle connection timeout in seconds
   final int? redisTimeout;
+
   /// Set notify-keyspace-events option. Requires at least `K` or `E` and accepts any combination of the following
   /// options. Setting the parameter to `""` disables notifications.
   /// - `K` &mdash; Keyspace events
@@ -50,11 +58,13 @@ class RedisAdvancedConfig implements SdkJsonModel {
   /// - `n` &mdash; New key events
   /// - `A` &mdash; Alias for `"g$lshztxed"`
   final String? redisNotifyKeyspaceEvents;
+
   /// Creates an RDB dump of the database every 10 minutes that can be used to recover data after a node crash. The
   /// database does not create the dump if no keys have changed since the last dump. When set to `off`, the database
   /// cannot fork services, and data can be lost if a service is restarted or powered off. DigitalOcean Managed Caching
   /// databases do not support the Append Only File (AOF) persistence method.
   final RedisAdvancedConfigRedisPersistence? redisPersistence;
+
   /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined,
   /// all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration
   /// acl-pubsub-default.
@@ -100,77 +110,116 @@ class RedisAdvancedConfig implements SdkJsonModel {
     Object? redisNotifyKeyspaceEvents = sdkOmittedValue,
     Object? redisPersistence = sdkOmittedValue,
     Object? redisAclChannelsDefault = sdkOmittedValue,
-  }) => RedisAdvancedConfig(
-    redisMaxmemoryPolicy: identical(
-      redisMaxmemoryPolicy,
-      sdkOmittedValue,
-    ) ? this.redisMaxmemoryPolicy : redisMaxmemoryPolicy as RedisAdvancedConfigRedisMaxmemoryPolicy?,
-    redisPubsubClientOutputBufferLimit: identical(
-      redisPubsubClientOutputBufferLimit,
-      sdkOmittedValue,
-    ) ? this.redisPubsubClientOutputBufferLimit : redisPubsubClientOutputBufferLimit as int?,
-    redisNumberOfDatabases: identical(
-      redisNumberOfDatabases,
-      sdkOmittedValue,
-    ) ? this.redisNumberOfDatabases : redisNumberOfDatabases as int?,
-    redisIoThreads: identical(redisIoThreads, sdkOmittedValue) ? this.redisIoThreads : redisIoThreads as int?,
-    redisLfuLogFactor: identical(
-      redisLfuLogFactor,
-      sdkOmittedValue,
-    ) ? this.redisLfuLogFactor : redisLfuLogFactor as int?,
-    redisLfuDecayTime: identical(
-      redisLfuDecayTime,
-      sdkOmittedValue,
-    ) ? this.redisLfuDecayTime : redisLfuDecayTime as int?,
-    redisSsl: identical(redisSsl, sdkOmittedValue) ? this.redisSsl : redisSsl as bool?,
-    redisTimeout: identical(redisTimeout, sdkOmittedValue) ? this.redisTimeout : redisTimeout as int?,
-    redisNotifyKeyspaceEvents: identical(
-      redisNotifyKeyspaceEvents,
-      sdkOmittedValue,
-    ) ? this.redisNotifyKeyspaceEvents : redisNotifyKeyspaceEvents as String?,
-    redisPersistence: identical(
-      redisPersistence,
-      sdkOmittedValue,
-    ) ? this.redisPersistence : redisPersistence as RedisAdvancedConfigRedisPersistence?,
-    redisAclChannelsDefault: identical(
-      redisAclChannelsDefault,
-      sdkOmittedValue,
-    ) ? this.redisAclChannelsDefault : redisAclChannelsDefault as RedisAdvancedConfigRedisAclChannelsDefault?,
-  );
+  }) =>
+      RedisAdvancedConfig(
+        redisMaxmemoryPolicy: identical(
+          redisMaxmemoryPolicy,
+          sdkOmittedValue,
+        )
+            ? this.redisMaxmemoryPolicy
+            : redisMaxmemoryPolicy as RedisAdvancedConfigRedisMaxmemoryPolicy?,
+        redisPubsubClientOutputBufferLimit: identical(
+          redisPubsubClientOutputBufferLimit,
+          sdkOmittedValue,
+        )
+            ? this.redisPubsubClientOutputBufferLimit
+            : redisPubsubClientOutputBufferLimit as int?,
+        redisNumberOfDatabases: identical(
+          redisNumberOfDatabases,
+          sdkOmittedValue,
+        )
+            ? this.redisNumberOfDatabases
+            : redisNumberOfDatabases as int?,
+        redisIoThreads: identical(redisIoThreads, sdkOmittedValue)
+            ? this.redisIoThreads
+            : redisIoThreads as int?,
+        redisLfuLogFactor: identical(
+          redisLfuLogFactor,
+          sdkOmittedValue,
+        )
+            ? this.redisLfuLogFactor
+            : redisLfuLogFactor as int?,
+        redisLfuDecayTime: identical(
+          redisLfuDecayTime,
+          sdkOmittedValue,
+        )
+            ? this.redisLfuDecayTime
+            : redisLfuDecayTime as int?,
+        redisSsl: identical(redisSsl, sdkOmittedValue)
+            ? this.redisSsl
+            : redisSsl as bool?,
+        redisTimeout: identical(redisTimeout, sdkOmittedValue)
+            ? this.redisTimeout
+            : redisTimeout as int?,
+        redisNotifyKeyspaceEvents: identical(
+          redisNotifyKeyspaceEvents,
+          sdkOmittedValue,
+        )
+            ? this.redisNotifyKeyspaceEvents
+            : redisNotifyKeyspaceEvents as String?,
+        redisPersistence: identical(
+          redisPersistence,
+          sdkOmittedValue,
+        )
+            ? this.redisPersistence
+            : redisPersistence as RedisAdvancedConfigRedisPersistence?,
+        redisAclChannelsDefault: identical(
+          redisAclChannelsDefault,
+          sdkOmittedValue,
+        )
+            ? this.redisAclChannelsDefault
+            : redisAclChannelsDefault
+                as RedisAdvancedConfigRedisAclChannelsDefault?,
+      );
 
-  factory RedisAdvancedConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RedisAdvancedConfig(
-    redisMaxmemoryPolicy: json['redis_maxmemory_policy'] != null ? RedisAdvancedConfigRedisMaxmemoryPolicy.fromJson(
-      json['redis_maxmemory_policy'] as String
-    ) : null,
-    redisPubsubClientOutputBufferLimit: (json['redis_pubsub_client_output_buffer_limit'] as num?)?.toInt(),
-    redisNumberOfDatabases: (json['redis_number_of_databases'] as num?)?.toInt(),
-    redisIoThreads: (json['redis_io_threads'] as num?)?.toInt(),
-    redisLfuLogFactor: (json['redis_lfu_log_factor'] as num?)?.toInt(),
-    redisLfuDecayTime: (json['redis_lfu_decay_time'] as num?)?.toInt(),
-    redisSsl: json['redis_ssl'] as bool?,
-    redisTimeout: (json['redis_timeout'] as num?)?.toInt(),
-    redisNotifyKeyspaceEvents: json['redis_notify_keyspace_events'] as String?,
-    redisPersistence: json['redis_persistence'] != null
-      ? RedisAdvancedConfigRedisPersistence.fromJson(json['redis_persistence'] as String)
-      : null,
-    redisAclChannelsDefault: json['redis_acl_channels_default'] != null
-      ? RedisAdvancedConfigRedisAclChannelsDefault.fromJson(
-      json['redis_acl_channels_default'] as String
-    ) : null,
-  ), json);
+  factory RedisAdvancedConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RedisAdvancedConfig(
+            redisMaxmemoryPolicy: json['redis_maxmemory_policy'] != null
+                ? RedisAdvancedConfigRedisMaxmemoryPolicy.fromJson(
+                    json['redis_maxmemory_policy'] as String)
+                : null,
+            redisPubsubClientOutputBufferLimit:
+                (json['redis_pubsub_client_output_buffer_limit'] as num?)
+                    ?.toInt(),
+            redisNumberOfDatabases:
+                (json['redis_number_of_databases'] as num?)?.toInt(),
+            redisIoThreads: (json['redis_io_threads'] as num?)?.toInt(),
+            redisLfuLogFactor: (json['redis_lfu_log_factor'] as num?)?.toInt(),
+            redisLfuDecayTime: (json['redis_lfu_decay_time'] as num?)?.toInt(),
+            redisSsl: json['redis_ssl'] as bool?,
+            redisTimeout: (json['redis_timeout'] as num?)?.toInt(),
+            redisNotifyKeyspaceEvents:
+                json['redis_notify_keyspace_events'] as String?,
+            redisPersistence: json['redis_persistence'] != null
+                ? RedisAdvancedConfigRedisPersistence.fromJson(
+                    json['redis_persistence'] as String)
+                : null,
+            redisAclChannelsDefault: json['redis_acl_channels_default'] != null
+                ? RedisAdvancedConfigRedisAclChannelsDefault.fromJson(
+                    json['redis_acl_channels_default'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (redisMaxmemoryPolicy case final value?) 'redis_maxmemory_policy': value.toJson(),
-    if (redisPubsubClientOutputBufferLimit case final value?) 'redis_pubsub_client_output_buffer_limit': value,
-    if (redisNumberOfDatabases case final value?) 'redis_number_of_databases': value,
-    if (redisIoThreads case final value?) 'redis_io_threads': value,
-    if (redisLfuLogFactor case final value?) 'redis_lfu_log_factor': value,
-    if (redisLfuDecayTime case final value?) 'redis_lfu_decay_time': value,
-    if (redisSsl case final value?) 'redis_ssl': value,
-    if (redisTimeout case final value?) 'redis_timeout': value,
-    if (redisNotifyKeyspaceEvents case final value?) 'redis_notify_keyspace_events': value,
-    if (redisPersistence case final value?) 'redis_persistence': value.toJson(),
-    if (redisAclChannelsDefault case final value?) 'redis_acl_channels_default': value.toJson(),
-  };
+        if (redisMaxmemoryPolicy case final value?)
+          'redis_maxmemory_policy': value.toJson(),
+        if (redisPubsubClientOutputBufferLimit case final value?)
+          'redis_pubsub_client_output_buffer_limit': value,
+        if (redisNumberOfDatabases case final value?)
+          'redis_number_of_databases': value,
+        if (redisIoThreads case final value?) 'redis_io_threads': value,
+        if (redisLfuLogFactor case final value?) 'redis_lfu_log_factor': value,
+        if (redisLfuDecayTime case final value?) 'redis_lfu_decay_time': value,
+        if (redisSsl case final value?) 'redis_ssl': value,
+        if (redisTimeout case final value?) 'redis_timeout': value,
+        if (redisNotifyKeyspaceEvents case final value?)
+          'redis_notify_keyspace_events': value,
+        if (redisPersistence case final value?)
+          'redis_persistence': value.toJson(),
+        if (redisAclChannelsDefault case final value?)
+          'redis_acl_channels_default': value.toJson(),
+      };
 }

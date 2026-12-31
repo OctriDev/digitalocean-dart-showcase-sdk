@@ -5,29 +5,38 @@ part of 'agent_platform_api_api_create.dart';
 
 // agent_platform_api_api_create domain models
 /// Public request for presigned upload URLs for model evaluation dataset files.
-class ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic implements SdkJsonModel {
+class ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic
+    implements SdkJsonModel {
   /// A list of files to generate presigned URLs for.
   final List<ApiPresignedUrlFile>? files;
 
   const ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic({this.files});
 
   ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic Function(
-    {List<ApiPresignedUrlFile>? files}
-  ) get copyWith => _copyWith;
+      {List<ApiPresignedUrlFile>? files}) get copyWith => _copyWith;
 
   ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic _copyWith(
-    {Object? files = sdkOmittedValue}
-  ) => ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic(
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<ApiPresignedUrlFile>?,
-  );
+          {Object? files = sdkOmittedValue}) =>
+      ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic(
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<ApiPresignedUrlFile>?,
+      );
 
-  factory ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic(
-    files: (json['files'] as List?)?.map((e) => ApiPresignedUrlFile.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic(
+            files: (json['files'] as List?)
+                ?.map((e) =>
+                    ApiPresignedUrlFile.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (files case final value?) 'files': value.map((item) => item.toJson()).toList(),
-  };
+        if (files case final value?)
+          'files': value.map((item) => item.toJson()).toList(),
+      };
 }

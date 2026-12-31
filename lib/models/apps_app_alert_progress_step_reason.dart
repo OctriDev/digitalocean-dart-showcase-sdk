@@ -8,29 +8,37 @@ part of 'apps_app_alert.dart';
 class AppAlertProgressStepReason implements SdkJsonModel {
   /// Optional `string` value serialized in the `code` wire field.
   final String? code;
+
   /// Optional `string` value serialized in the `message` wire field.
   final String? message;
 
   const AppAlertProgressStepReason({this.code, this.message});
 
-  AppAlertProgressStepReason Function({String? code, String? message}) get copyWith => _copyWith;
+  AppAlertProgressStepReason Function({String? code, String? message})
+      get copyWith => _copyWith;
 
   AppAlertProgressStepReason _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AppAlertProgressStepReason(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AppAlertProgressStepReason(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AppAlertProgressStepReason.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppAlertProgressStepReason(
-    code: json['code'] as String?,
-    message: json['message'] as String?,
-  ), json);
+  factory AppAlertProgressStepReason.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppAlertProgressStepReason(
+            code: json['code'] as String?,
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (code case final value?) 'code': value,
-    if (message case final value?) 'message': value,
-  };
+        if (code case final value?) 'code': value,
+        if (message case final value?) 'message': value,
+      };
 }

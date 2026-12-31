@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class SignalsNamespace {
   final ClientConfig _config;
   SignalsNamespace(ClientConfig config) : _config = config;
+
   /// To list all signals consent records for your team, send a GET request to `/v1/consent`. Each record indicates
   /// whether signals collection is enabled for a source: per-environment records (`source: agent`) for Harness Runtime,
   /// and the team-level record (`source: inference`) for Serverless Inference chat completions. Pass `?source=agent` or
@@ -13,7 +14,8 @@ class SignalsNamespace {
   Future<ListConsents> listConsents(
       {SignalsListConsentsSource? source,
       RequestOptions? requestOptions}) async {
-    return signals_methods.signalsListConsents(_config, source: source, requestOptions: requestOptions);
+    return signals_methods.signalsListConsents(_config,
+        source: source, requestOptions: requestOptions);
   }
 
   /// To enable or disable signals collection for a source that is consented at the team level, send a PUT request to
@@ -39,7 +41,8 @@ class SignalsNamespace {
   /// /v1/consent?source=inference`.
   Future<AgentConsent> getConsent(
       {required String agentId, RequestOptions? requestOptions}) async {
-    return signals_methods.signalsGetConsent(_config, agentId: agentId, requestOptions: requestOptions);
+    return signals_methods.signalsGetConsent(_config,
+        agentId: agentId, requestOptions: requestOptions);
   }
 
   /// To enable or disable signals collection for a specific environment, send a PUT request to `/v1/consent/{agent_id}`
@@ -107,7 +110,8 @@ class SignalsNamespace {
   /// using cursor-based pagination with `limit` and `after` parameters.
   Future<ListExportsResponse> listExports(
       {int? limit, String? after, RequestOptions? requestOptions}) async {
-    return signals_methods.signalsListExports(_config, limit: limit, after: after, requestOptions: requestOptions);
+    return signals_methods.signalsListExports(_config,
+        limit: limit, after: after, requestOptions: requestOptions);
   }
 
   /// To create a new signals data export, send a POST request to `/v1/signals/exports`. To export one Harness Runtime
@@ -141,14 +145,16 @@ class SignalsNamespace {
   /// when creating an export.
   Future<ExportOptions> getExportOptions(
       {RequestOptions? requestOptions}) async {
-    return signals_methods.signalsGetExportOptions(_config, requestOptions: requestOptions);
+    return signals_methods.signalsGetExportOptions(_config,
+        requestOptions: requestOptions);
   }
 
   /// To retrieve the status and details of a signals export job, send a GET request to
   /// `/v1/signals/exports/{export_id}`.
   Future<ExportJob> getExport(
       {required String exportId, RequestOptions? requestOptions}) async {
-    return signals_methods.signalsGetExport(_config, exportId: exportId, requestOptions: requestOptions);
+    return signals_methods.signalsGetExport(_config,
+        exportId: exportId, requestOptions: requestOptions);
   }
 
   /// To retrieve a pre-signed download URL for a completed export, send a GET request to
@@ -156,14 +162,16 @@ class SignalsNamespace {
   /// will expire.
   Future<ExportDownload> getExportDownload(
       {required String exportId, RequestOptions? requestOptions}) async {
-    return signals_methods.signalsGetExportDownload(_config, exportId: exportId, requestOptions: requestOptions);
+    return signals_methods.signalsGetExportDownload(_config,
+        exportId: exportId, requestOptions: requestOptions);
   }
 
   /// To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
   /// Results are paginated using cursor-based pagination with `limit` and `after` parameters.
   Future<ListDeletionsResponse> listDeletions(
       {int? limit, String? after, RequestOptions? requestOptions}) async {
-    return signals_methods.signalsListDeletions(_config, limit: limit, after: after, requestOptions: requestOptions);
+    return signals_methods.signalsListDeletions(_config,
+        limit: limit, after: after, requestOptions: requestOptions);
   }
 
   /// To permanently delete Signals conversation data, send a POST request to `/v1/signals/deletions`. Deletion cannot
@@ -201,7 +209,7 @@ class SignalsNamespace {
   /// `/v1/signals/deletions/{deletion_id}`.
   Future<DeletionJob> getDeletion(
       {required String deletionId, RequestOptions? requestOptions}) async {
-    return signals_methods.signalsGetDeletion(_config, deletionId: deletionId, requestOptions: requestOptions);
+    return signals_methods.signalsGetDeletion(_config,
+        deletionId: deletionId, requestOptions: requestOptions);
   }
-
 }

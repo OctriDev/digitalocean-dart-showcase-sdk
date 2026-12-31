@@ -7,8 +7,12 @@ part of 'droplet_actions.dart';
 sealed class DropletActionRebuildImage extends SdkUnion {
   const DropletActionRebuildImage();
   factory DropletActionRebuildImage.fromJson(Object? json) {
-    if (json is String) { return DropletActionRebuildImageString(json); }
-    if (json is num) { return DropletActionRebuildImageInt(json.toInt()); }
+    if (json is String) {
+      return DropletActionRebuildImageString(json);
+    }
+    if (json is num) {
+      return DropletActionRebuildImageInt(json.toInt());
+    }
     throw FormatException("No variant matched for DropletActionRebuildImage");
   }
 }
@@ -16,11 +20,13 @@ sealed class DropletActionRebuildImage extends SdkUnion {
 final class DropletActionRebuildImageString extends DropletActionRebuildImage {
   final String value;
   const DropletActionRebuildImageString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class DropletActionRebuildImageInt extends DropletActionRebuildImage {
   final int value;
   const DropletActionRebuildImageInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

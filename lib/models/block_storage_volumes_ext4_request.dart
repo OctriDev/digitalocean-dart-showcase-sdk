@@ -9,24 +9,31 @@ class VolumesExt4Request implements SdkJsonModel {
   /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and
   /// "-", up to a limit of 64 characters. The name must begin with a letter.
   final String name;
+
   /// An optional free-form text field to describe a block storage volume.
   final String? description;
+
   /// The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
   /// snapshot.
   final int sizeGigabytes;
+
   /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new
   /// tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
   final List<String>? tags;
+
   /// The unique identifier for the volume snapshot from which to create the volume.
   final String? snapshotId;
+
   /// The name of the filesystem type to be used on the volume. When provided, the volume will automatically be
   /// formatted to the specified filesystem type. Currently, the available options are `ext4` and `xfs`. Pre-formatted
   /// volumes are automatically mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets
   /// created on or after April 26, 2018. Attaching pre-formatted volumes to other Droplets is not recommended.
   final String? filesystemType;
+
   /// The slug identifier for the region where the resource will initially be available.
   final RegionSlug region;
   final String? filesystemLabel;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -62,42 +69,63 @@ class VolumesExt4Request implements SdkJsonModel {
     Object? filesystemType = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? filesystemLabel = sdkOmittedValue,
-  }) => VolumesExt4Request(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue) ? this.sizeGigabytes : sizeGigabytes as int,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    snapshotId: identical(snapshotId, sdkOmittedValue) ? this.snapshotId : snapshotId as String?,
-    filesystemType: identical(filesystemType, sdkOmittedValue) ? this.filesystemType : filesystemType as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as RegionSlug,
-    filesystemLabel: identical(filesystemLabel, sdkOmittedValue) ? this.filesystemLabel : filesystemLabel as String?,
-    clear: clear,
-  );
+  }) =>
+      VolumesExt4Request(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue)
+            ? this.sizeGigabytes
+            : sizeGigabytes as int,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        snapshotId: identical(snapshotId, sdkOmittedValue)
+            ? this.snapshotId
+            : snapshotId as String?,
+        filesystemType: identical(filesystemType, sdkOmittedValue)
+            ? this.filesystemType
+            : filesystemType as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as RegionSlug,
+        filesystemLabel: identical(filesystemLabel, sdkOmittedValue)
+            ? this.filesystemLabel
+            : filesystemLabel as String?,
+        clear: clear,
+      );
 
-  factory VolumesExt4Request.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumesExt4Request(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    sizeGigabytes: sdkRequired<int>((json['size_gigabytes'] as num?)?.toInt(), 'size_gigabytes'),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    snapshotId: json['snapshot_id'] as String?,
-    filesystemType: json['filesystem_type'] as String?,
-    region: sdkRequired<RegionSlug>(
-      json['region'] != null ? RegionSlug.fromJson(json['region'] as String) : null,
-      'region',
-    ),
-    filesystemLabel: json['filesystem_label'] as String?,
-  ), json);
+  factory VolumesExt4Request.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumesExt4Request(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            sizeGigabytes: sdkRequired<int>(
+                (json['size_gigabytes'] as num?)?.toInt(), 'size_gigabytes'),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            snapshotId: json['snapshot_id'] as String?,
+            filesystemType: json['filesystem_type'] as String?,
+            region: sdkRequired<RegionSlug>(
+              json['region'] != null
+                  ? RegionSlug.fromJson(json['region'] as String)
+                  : null,
+              'region',
+            ),
+            filesystemLabel: json['filesystem_label'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'tags'}),
-    'name': name,
-    if (description case final value?) 'description': value,
-    'size_gigabytes': sizeGigabytes,
-    if (tags case final value?) 'tags': value,
-    if (snapshotId case final value?) 'snapshot_id': value,
-    if (filesystemType case final value?) 'filesystem_type': value,
-    'region': region.toJson(),
-    if (filesystemLabel case final value?) 'filesystem_label': value,
-  };
+        ...sdkClearedFields(clear, const {'tags'}),
+        'name': name,
+        if (description case final value?) 'description': value,
+        'size_gigabytes': sizeGigabytes,
+        if (tags case final value?) 'tags': value,
+        if (snapshotId case final value?) 'snapshot_id': value,
+        if (filesystemType case final value?) 'filesystem_type': value,
+        'region': region.toJson(),
+        if (filesystemLabel case final value?) 'filesystem_label': value,
+      };
 }

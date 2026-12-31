@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class ImagesNamespace {
   final ClientConfig _config;
   ImagesNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results -----
   /// It's possible to request filtered results by including certain query parameters. **Image Type** Either 1-Click
   /// Application or OS Distribution images can be filtered by using the `type` query parameter. &gt; Important: The
@@ -38,14 +39,16 @@ class ImagesNamespace {
   /// vmdk format. It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
   Future<NewCustomImage> createCustom(
       {required ImageNewCustom body, RequestOptions? requestOptions}) async {
-    return images_methods.imagesCreateCustom(_config, body: body, requestOptions: requestOptions);
+    return images_methods.imagesCreateCustom(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
   Future<ExistingImage> get(
       {required ImagesGetImageId imageId,
       RequestOptions? requestOptions}) async {
-    return images_methods.imagesGet(_config, imageId: imageId, requestOptions: requestOptions);
+    return images_methods.imagesGet(_config,
+        imageId: imageId, requestOptions: requestOptions);
   }
 
   /// To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute to the new value you
@@ -69,7 +72,8 @@ class ImagesNamespace {
   /// To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`.
   Future<void> delete(
       {required int imageId, RequestOptions? requestOptions}) async {
-    return images_methods.imagesDelete(_config, imageId: imageId, requestOptions: requestOptions);
+    return images_methods.imagesDelete(_config,
+        imageId: imageId, requestOptions: requestOptions);
   }
 
   /// Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either
@@ -141,5 +145,4 @@ class ImagesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

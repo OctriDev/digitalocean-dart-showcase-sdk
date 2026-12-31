@@ -8,6 +8,7 @@ part of 'spaces_keys.dart';
 class Grant implements SdkJsonModel {
   /// The name of the bucket.
   final String bucket;
+
   /// The permission to grant to the user. Possible values are `read`, `readwrite`, `fullaccess`, or an empty string.
   final String permission;
 
@@ -15,64 +16,92 @@ class Grant implements SdkJsonModel {
 
   Grant Function({String bucket, String permission}) get copyWith => _copyWith;
 
-  Grant _copyWith({Object? bucket = sdkOmittedValue, Object? permission = sdkOmittedValue}) => Grant(
-    bucket: identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as String,
-  );
+  Grant _copyWith(
+          {Object? bucket = sdkOmittedValue,
+          Object? permission = sdkOmittedValue}) =>
+      Grant(
+        bucket:
+            identical(bucket, sdkOmittedValue) ? this.bucket : bucket as String,
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as String,
+      );
 
-  factory Grant.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Grant(
-    bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
-    permission: sdkRequired<String>(json['permission'] as String?, 'permission'),
-  ), json);
+  factory Grant.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Grant(
+        bucket: sdkRequired<String>(json['bucket'] as String?, 'bucket'),
+        permission:
+            sdkRequired<String>(json['permission'] as String?, 'permission'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'bucket': bucket,
-    'permission': permission,
-  };
+        'bucket': bucket,
+        'permission': permission,
+      };
 }
 
 /// Typed representation of the `Key` API schema.
 class Key implements SdkJsonModel {
   /// The access key's name.
   final String? name;
+
   /// The list of permissions for the access key.
   final List<Grant>? grants;
+
   /// The Access Key ID used to access a bucket.
   final String? accessKey;
+
   /// The date and time the key was created.
   final String? createdAt;
 
   const Key({this.name, this.grants, this.accessKey, this.createdAt});
 
-  Key Function({String? name, List<Grant>? grants, String? accessKey, String? createdAt}) get copyWith => _copyWith;
+  Key Function(
+      {String? name,
+      List<Grant>? grants,
+      String? accessKey,
+      String? createdAt}) get copyWith => _copyWith;
 
   Key _copyWith({
     Object? name = sdkOmittedValue,
     Object? grants = sdkOmittedValue,
     Object? accessKey = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => Key(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    grants: identical(grants, sdkOmittedValue) ? this.grants : grants as List<Grant>?,
-    accessKey: identical(accessKey, sdkOmittedValue) ? this.accessKey : accessKey as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      Key(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        grants: identical(grants, sdkOmittedValue)
+            ? this.grants
+            : grants as List<Grant>?,
+        accessKey: identical(accessKey, sdkOmittedValue)
+            ? this.accessKey
+            : accessKey as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory Key.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Key(
-    name: json['name'] as String?,
-    grants: (json['grants'] as List?)?.map((e) => Grant.fromJson(e as Map<String, dynamic>)).toList(),
-    accessKey: json['access_key'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory Key.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Key(
+        name: json['name'] as String?,
+        grants: (json['grants'] as List?)
+            ?.map((e) => Grant.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        accessKey: json['access_key'] as String?,
+        createdAt: json['created_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (grants case final value?) 'grants': value.map((item) => item.toJson()).toList(),
-    if (accessKey case final value?) 'access_key': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (name case final value?) 'name': value,
+        if (grants case final value?)
+          'grants': value.map((item) => item.toJson()).toList(),
+        if (accessKey case final value?) 'access_key': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 /// Typed representation of the `KeyCreate` API schema.
@@ -85,17 +114,23 @@ class KeyCreate implements SdkJsonModel {
   KeyCreate Function({KeyCreateResponse? key}) get copyWith => _copyWith;
 
   KeyCreate _copyWith({Object? key = sdkOmittedValue}) => KeyCreate(
-    key: identical(key, sdkOmittedValue) ? this.key : key as KeyCreateResponse?,
-  );
+        key: identical(key, sdkOmittedValue)
+            ? this.key
+            : key as KeyCreateResponse?,
+      );
 
-  factory KeyCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KeyCreate(
-    key: json['key'] != null ? KeyCreateResponse.fromJson(json['key'] as Map<String, dynamic>) : null,
-  ), json);
+  factory KeyCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KeyCreate(
+        key: json['key'] != null
+            ? KeyCreateResponse.fromJson(json['key'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (key case final value?) 'key': value.toJson(),
-  };
+        if (key case final value?) 'key': value.toJson(),
+      };
 }
 
 /// Typed representation of the `KeyCreateResponse` API schema.
@@ -103,16 +138,21 @@ class KeyCreateResponse implements SdkJsonModel {
   /// The secret key used to access the bucket. We return secret keys only once upon creation. Make sure to copy the key
   /// and securely store it.
   final String? secretKey;
+
   /// The access key's name.
   final String? name;
+
   /// The list of permissions for the access key.
   final List<Grant>? grants;
+
   /// The Access Key ID used to access a bucket.
   final String? accessKey;
+
   /// The date and time the key was created.
   final String? createdAt;
 
-  const KeyCreateResponse({this.secretKey, this.name, this.grants, this.accessKey, this.createdAt});
+  const KeyCreateResponse(
+      {this.secretKey, this.name, this.grants, this.accessKey, this.createdAt});
 
   KeyCreateResponse Function({
     String? secretKey,
@@ -128,30 +168,45 @@ class KeyCreateResponse implements SdkJsonModel {
     Object? grants = sdkOmittedValue,
     Object? accessKey = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => KeyCreateResponse(
-    secretKey: identical(secretKey, sdkOmittedValue) ? this.secretKey : secretKey as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    grants: identical(grants, sdkOmittedValue) ? this.grants : grants as List<Grant>?,
-    accessKey: identical(accessKey, sdkOmittedValue) ? this.accessKey : accessKey as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      KeyCreateResponse(
+        secretKey: identical(secretKey, sdkOmittedValue)
+            ? this.secretKey
+            : secretKey as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        grants: identical(grants, sdkOmittedValue)
+            ? this.grants
+            : grants as List<Grant>?,
+        accessKey: identical(accessKey, sdkOmittedValue)
+            ? this.accessKey
+            : accessKey as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory KeyCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KeyCreateResponse(
-    secretKey: json['secret_key'] as String?,
-    name: json['name'] as String?,
-    grants: (json['grants'] as List?)?.map((e) => Grant.fromJson(e as Map<String, dynamic>)).toList(),
-    accessKey: json['access_key'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory KeyCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KeyCreateResponse(
+            secretKey: json['secret_key'] as String?,
+            name: json['name'] as String?,
+            grants: (json['grants'] as List?)
+                ?.map((e) => Grant.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            accessKey: json['access_key'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (secretKey case final value?) 'secret_key': value,
-    if (name case final value?) 'name': value,
-    if (grants case final value?) 'grants': value.map((item) => item.toJson()).toList(),
-    if (accessKey case final value?) 'access_key': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (secretKey case final value?) 'secret_key': value,
+        if (name case final value?) 'name': value,
+        if (grants case final value?)
+          'grants': value.map((item) => item.toJson()).toList(),
+        if (accessKey case final value?) 'access_key': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 /// Typed representation of the `KeyGet` API schema.
@@ -163,84 +218,117 @@ class KeyGet implements SdkJsonModel {
   KeyGet Function({List<Key>? keys}) get copyWith => _copyWith;
 
   KeyGet _copyWith({Object? keys = sdkOmittedValue}) => KeyGet(
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<Key>?,
-  );
+        keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<Key>?,
+      );
 
-  factory KeyGet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KeyGet(
-    keys: (json['keys'] as List?)?.map((e) => Key.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory KeyGet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KeyGet(
+        keys: (json['keys'] as List?)
+            ?.map((e) => Key.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (keys case final value?) 'keys': value.map((item) => item.toJson()).toList(),
-  };
+        if (keys case final value?)
+          'keys': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `KeyList` API schema.
 class KeyList implements SdkJsonModel {
   final List<Key>? keys;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const KeyList({this.keys, this.links, required this.meta});
 
-  KeyList Function({List<Key>? keys, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  KeyList Function({List<Key>? keys, PageLinks? links, MetaProperties meta})
+      get copyWith => _copyWith;
 
   KeyList _copyWith({
     Object? keys = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => KeyList(
-    keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<Key>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      KeyList(
+        keys: identical(keys, sdkOmittedValue) ? this.keys : keys as List<Key>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory KeyList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KeyList(
-    keys: (json['keys'] as List?)?.map((e) => Key.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory KeyList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KeyList(
+        keys: (json['keys'] as List?)
+            ?.map((e) => Key.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (keys case final value?) 'keys': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (keys case final value?)
+          'keys': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `KeyRequest` API schema.
 class KeyRequest implements SdkJsonModel {
   /// The access key's name.
   final String? name;
+
   /// The list of permissions for the access key.
   final List<Grant>? grants;
 
   const KeyRequest({this.name, this.grants});
 
-  KeyRequest Function({String? name, List<Grant>? grants}) get copyWith => _copyWith;
+  KeyRequest Function({String? name, List<Grant>? grants}) get copyWith =>
+      _copyWith;
 
-  KeyRequest _copyWith({Object? name = sdkOmittedValue, Object? grants = sdkOmittedValue}) => KeyRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    grants: identical(grants, sdkOmittedValue) ? this.grants : grants as List<Grant>?,
-  );
+  KeyRequest _copyWith(
+          {Object? name = sdkOmittedValue, Object? grants = sdkOmittedValue}) =>
+      KeyRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        grants: identical(grants, sdkOmittedValue)
+            ? this.grants
+            : grants as List<Grant>?,
+      );
 
-  factory KeyRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KeyRequest(
-    name: json['name'] as String?,
-    grants: (json['grants'] as List?)?.map((e) => Grant.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory KeyRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KeyRequest(
+        name: json['name'] as String?,
+        grants: (json['grants'] as List?)
+            ?.map((e) => Grant.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (grants case final value?) 'grants': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (grants case final value?)
+          'grants': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `KeyUpdate` API schema.
@@ -253,15 +341,19 @@ class KeyUpdate implements SdkJsonModel {
   KeyUpdate Function({Key? key}) get copyWith => _copyWith;
 
   KeyUpdate _copyWith({Object? key = sdkOmittedValue}) => KeyUpdate(
-    key: identical(key, sdkOmittedValue) ? this.key : key as Key?,
-  );
+        key: identical(key, sdkOmittedValue) ? this.key : key as Key?,
+      );
 
-  factory KeyUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KeyUpdate(
-    key: json['key'] != null ? Key.fromJson(json['key'] as Map<String, dynamic>) : null,
-  ), json);
+  factory KeyUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KeyUpdate(
+        key: json['key'] != null
+            ? Key.fromJson(json['key'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (key case final value?) 'key': value.toJson(),
-  };
+        if (key case final value?) 'key': value.toJson(),
+      };
 }

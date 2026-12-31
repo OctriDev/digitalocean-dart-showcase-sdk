@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The state of the Kafka topic.
 final class KafkaTopicVerboseState {
-
   final String value;
 
   const KafkaTopicVerboseState._(this.value);
 
-  factory KafkaTopicVerboseState.fromJson(String value) => KafkaTopicVerboseState._(value);
+  factory KafkaTopicVerboseState.fromJson(String value) =>
+      KafkaTopicVerboseState._(value);
 
   static const active = KafkaTopicVerboseState._('active');
   static const configuring = KafkaTopicVerboseState._('configuring');
@@ -20,175 +20,203 @@ final class KafkaTopicVerboseState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaTopicVerboseState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaTopicVerboseState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning. Immutable
 /// after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
 final class KubernetesNodePoolGpuPartitionGpuPartitionMode {
-
   final String value;
 
   const KubernetesNodePoolGpuPartitionGpuPartitionMode._(this.value);
 
-  factory KubernetesNodePoolGpuPartitionGpuPartitionMode.fromJson(String value) =>
-    KubernetesNodePoolGpuPartitionGpuPartitionMode._(value);
+  factory KubernetesNodePoolGpuPartitionGpuPartitionMode.fromJson(
+          String value) =>
+      KubernetesNodePoolGpuPartitionGpuPartitionMode._(value);
 
   static const amdPartitionModeSpxNps1 =
-    KubernetesNodePoolGpuPartitionGpuPartitionMode._('AMD_PARTITION_MODE_SPX_NPS1');
+      KubernetesNodePoolGpuPartitionGpuPartitionMode._(
+          'AMD_PARTITION_MODE_SPX_NPS1');
   static const amdPartitionModeDpxNps2 =
-    KubernetesNodePoolGpuPartitionGpuPartitionMode._('AMD_PARTITION_MODE_DPX_NPS2');
+      KubernetesNodePoolGpuPartitionGpuPartitionMode._(
+          'AMD_PARTITION_MODE_DPX_NPS2');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is KubernetesNodePoolGpuPartitionGpuPartitionMode && other.value == value;
+  bool operator ==(Object other) =>
+      other is KubernetesNodePoolGpuPartitionGpuPartitionMode &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How the node reacts to pods that it won't tolerate. Available effect values are `NoSchedule`, `PreferNoSchedule`,
 /// and `NoExecute`.
 final class KubernetesNodePoolTaintEffect {
-
   final String value;
 
   const KubernetesNodePoolTaintEffect._(this.value);
 
-  factory KubernetesNodePoolTaintEffect.fromJson(String value) => KubernetesNodePoolTaintEffect._(value);
+  factory KubernetesNodePoolTaintEffect.fromJson(String value) =>
+      KubernetesNodePoolTaintEffect._(value);
 
   static const noschedule = KubernetesNodePoolTaintEffect._('NoSchedule');
-  static const prefernoschedule = KubernetesNodePoolTaintEffect._('PreferNoSchedule');
+  static const prefernoschedule =
+      KubernetesNodePoolTaintEffect._('PreferNoSchedule');
   static const noexecute = KubernetesNodePoolTaintEffect._('NoExecute');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KubernetesNodePoolTaintEffect && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KubernetesNodePoolTaintEffect && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Echoes the `source` filter when the request was filtered by source. Omitted when the list was not filtered.
 final class ListConsentsSource {
-
   final String value;
 
   const ListConsentsSource._(this.value);
 
-  factory ListConsentsSource.fromJson(String value) => ListConsentsSource._(value);
+  factory ListConsentsSource.fromJson(String value) =>
+      ListConsentsSource._(value);
 
   static const agent = ListConsentsSource._('agent');
   static const inference = ListConsentsSource._('inference');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListConsentsSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListConsentsSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always "list".
 final class ListModelsResponseObject {
-
   final String value;
 
   const ListModelsResponseObject._(this.value);
 
-  factory ListModelsResponseObject.fromJson(String value) => ListModelsResponseObject._(value);
+  factory ListModelsResponseObject.fromJson(String value) =>
+      ListModelsResponseObject._(value);
 
   static const list = ListModelsResponseObject._('list');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ListModelsResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ListModelsResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// This field has been deprecated. You can no longer specify an algorithm for load balancers.
 final class LoadBalancerBaseAlgorithm {
-
   final String value;
 
   const LoadBalancerBaseAlgorithm._(this.value);
 
-  factory LoadBalancerBaseAlgorithm.fromJson(String value) => LoadBalancerBaseAlgorithm._(value);
+  factory LoadBalancerBaseAlgorithm.fromJson(String value) =>
+      LoadBalancerBaseAlgorithm._(value);
 
   static const roundRobin = LoadBalancerBaseAlgorithm._('round_robin');
-  static const leastConnections = LoadBalancerBaseAlgorithm._('least_connections');
+  static const leastConnections =
+      LoadBalancerBaseAlgorithm._('least_connections');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseAlgorithm && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseAlgorithm && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating whether the load balancer should be external or internal. Internal load balancers have no public
 /// IPs and are only accessible to resources on the same VPC network. This property cannot be updated after creating the
 /// load balancer.
 final class LoadBalancerBaseNetwork {
-
   final String value;
 
   const LoadBalancerBaseNetwork._(this.value);
 
-  factory LoadBalancerBaseNetwork.fromJson(String value) => LoadBalancerBaseNetwork._(value);
+  factory LoadBalancerBaseNetwork.fromJson(String value) =>
+      LoadBalancerBaseNetwork._(value);
 
   static const external_ = LoadBalancerBaseNetwork._('EXTERNAL');
   static const internal = LoadBalancerBaseNetwork._('INTERNAL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseNetwork && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseNetwork && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating whether the load balancer will support IPv4 or both IPv4 and IPv6 networking. This property
 /// cannot be updated after creating the load balancer.
 final class LoadBalancerBaseNetworkStack {
-
   final String value;
 
   const LoadBalancerBaseNetworkStack._(this.value);
 
-  factory LoadBalancerBaseNetworkStack.fromJson(String value) => LoadBalancerBaseNetworkStack._(value);
+  factory LoadBalancerBaseNetworkStack.fromJson(String value) =>
+      LoadBalancerBaseNetworkStack._(value);
 
   static const ipv4 = LoadBalancerBaseNetworkStack._('IPV4');
   static const dualstack = LoadBalancerBaseNetworkStack._('DUALSTACK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseNetworkStack && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseNetworkStack && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// This field has been replaced by the `size_unit` field for all regions except in AMS2, NYC2, and SFO1. Each available
@@ -199,12 +227,12 @@ final class LoadBalancerBaseNetworkStack {
 /// You can resize load balancers after creation up to once per hour. You cannot resize a load balancer within the first
 /// hour of its creation.
 final class LoadBalancerBaseSize {
-
   final String value;
 
   const LoadBalancerBaseSize._(this.value);
 
-  factory LoadBalancerBaseSize.fromJson(String value) => LoadBalancerBaseSize._(value);
+  factory LoadBalancerBaseSize.fromJson(String value) =>
+      LoadBalancerBaseSize._(value);
 
   static const lbSmall = LoadBalancerBaseSize._('lb-small');
   static const lbMedium = LoadBalancerBaseSize._('lb-medium');
@@ -212,22 +240,25 @@ final class LoadBalancerBaseSize {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseSize && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A status string indicating the current state of the load balancer. This can be `new`, `active`, or `errored`.
 final class LoadBalancerBaseStatus {
-
   final String value;
 
   const LoadBalancerBaseStatus._(this.value);
 
-  factory LoadBalancerBaseStatus.fromJson(String value) => LoadBalancerBaseStatus._(value);
+  factory LoadBalancerBaseStatus.fromJson(String value) =>
+      LoadBalancerBaseStatus._(value);
 
   static const new_ = LoadBalancerBaseStatus._('new');
   static const active = LoadBalancerBaseStatus._('active');
@@ -235,46 +266,52 @@ final class LoadBalancerBaseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are
 /// `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
 final class LoadBalancerBaseTlsCipherPolicy {
-
   final String value;
 
   const LoadBalancerBaseTlsCipherPolicy._(this.value);
 
-  factory LoadBalancerBaseTlsCipherPolicy.fromJson(String value) => LoadBalancerBaseTlsCipherPolicy._(value);
+  factory LoadBalancerBaseTlsCipherPolicy.fromJson(String value) =>
+      LoadBalancerBaseTlsCipherPolicy._(value);
 
   static const default_ = LoadBalancerBaseTlsCipherPolicy._('DEFAULT');
   static const strong = LoadBalancerBaseTlsCipherPolicy._('STRONG');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseTlsCipherPolicy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseTlsCipherPolicy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network
 /// load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
 final class LoadBalancerBaseType {
-
   final String value;
 
   const LoadBalancerBaseType._(this.value);
 
-  factory LoadBalancerBaseType.fromJson(String value) => LoadBalancerBaseType._(value);
+  factory LoadBalancerBaseType.fromJson(String value) =>
+      LoadBalancerBaseType._(value);
 
   static const regional = LoadBalancerBaseType._('REGIONAL');
   static const regionalNetwork = LoadBalancerBaseType._('REGIONAL_NETWORK');
@@ -282,10 +319,13 @@ final class LoadBalancerBaseType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

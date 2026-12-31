@@ -75,30 +75,30 @@ import '../types.dart';
 ///   both.
 /// [user] A unique identifier representing your end-user, which can help
 ///   DigitalOcean to monitor and detect abuse.
-Future<ChatCompletionResponse>
-    inferenceCreateChatCompletion(ClientConfig config,
-        {required List<ChatMessage> messages,
-        required String model,
-        int? maxTokens,
-        int? maxCompletionTokens,
-        double? frequencyPenalty,
-        double? presencePenalty,
-        int? topLogprobs,
-        List<ChatCompletionTool>? tools,
-        ChatCompletionRequestToolChoice? toolChoice,
-        bool? stream,
-        List<String>? stop,
-        Map<String, int>? logitBias,
-        bool? logprobs,
-        int? n,
-        ChatCompletionRequestStreamOptions? streamOptions,
-        ChatCompletionRequestReasoningEffort? reasoningEffort,
-        int? seed,
-        Map<String, String>? metadata,
-        double? temperature,
-        double? topP,
-        String? user,
-        RequestOptions? requestOptions}) async {
+Future<ChatCompletionResponse> inferenceCreateChatCompletion(
+    ClientConfig config,
+    {required List<ChatMessage> messages,
+    required String model,
+    int? maxTokens,
+    int? maxCompletionTokens,
+    double? frequencyPenalty,
+    double? presencePenalty,
+    int? topLogprobs,
+    List<ChatCompletionTool>? tools,
+    ChatCompletionRequestToolChoice? toolChoice,
+    bool? stream,
+    List<String>? stop,
+    Map<String, int>? logitBias,
+    bool? logprobs,
+    int? n,
+    ChatCompletionRequestStreamOptions? streamOptions,
+    ChatCompletionRequestReasoningEffort? reasoningEffort,
+    int? seed,
+    Map<String, String>? metadata,
+    double? temperature,
+    double? topP,
+    String? user,
+    RequestOptions? requestOptions}) async {
   validateItems('messages', messages, min: 1);
   if (maxTokens != null) {
     validateRange('max_tokens', maxTokens, min: 0);
@@ -155,17 +155,18 @@ Future<ChatCompletionResponse>
             'user': SdkUtils.optional(user)
           },
           operationId: 'inferenceCreateChatCompletion',
-          fromJsonRaw: (value) => ChatCompletionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ChatCompletionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a model response for the given chat conversation.
 ///
@@ -234,57 +235,55 @@ Future<ChatCompletionResponse>
 /// [user] A unique identifier representing your end-user, which can help
 ///   DigitalOcean to monitor and detect abuse.
 Stream<ChatCompletionChunk> inferenceCreateChatCompletionStream(
-  ClientConfig config,
-  {
-    required List<ChatMessage> messages,
-    required String model,
-    int? maxTokens,
-    int? maxCompletionTokens,
-    double? frequencyPenalty,
-    double? presencePenalty,
-    int? topLogprobs,
-    List<ChatCompletionTool>? tools,
-    ChatCompletionRequestToolChoice? toolChoice,
-    List<String>? stop,
-    Map<String, int>? logitBias,
-    bool? logprobs,
-    int? n,
-    ChatCompletionRequestStreamOptions? streamOptions,
-    ChatCompletionRequestReasoningEffort? reasoningEffort,
-    int? seed,
-    Map<String, String>? metadata,
-    double? temperature,
-    double? topP,
-    String? user,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required List<ChatMessage> messages,
+  required String model,
+  int? maxTokens,
+  int? maxCompletionTokens,
+  double? frequencyPenalty,
+  double? presencePenalty,
+  int? topLogprobs,
+  List<ChatCompletionTool>? tools,
+  ChatCompletionRequestToolChoice? toolChoice,
+  List<String>? stop,
+  Map<String, int>? logitBias,
+  bool? logprobs,
+  int? n,
+  ChatCompletionRequestStreamOptions? streamOptions,
+  ChatCompletionRequestReasoningEffort? reasoningEffort,
+  int? seed,
+  Map<String, String>? metadata,
+  double? temperature,
+  double? topP,
+  String? user,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/v1/chat/completions',
     config: config,
     body: {
-    'messages': messages,
-    'model': model,
-    'max_tokens': SdkUtils.optional(maxTokens),
-    'max_completion_tokens': SdkUtils.optional(maxCompletionTokens),
-    'frequency_penalty': SdkUtils.optional(frequencyPenalty),
-    'presence_penalty': SdkUtils.optional(presencePenalty),
-    'top_logprobs': SdkUtils.optional(topLogprobs),
-    'tools': SdkUtils.optional(tools),
-    'tool_choice': SdkUtils.optional(toolChoice),
-    'stop': SdkUtils.optional(stop),
-    'logit_bias': SdkUtils.optional(logitBias),
-    'logprobs': SdkUtils.optional(logprobs),
-    'n': SdkUtils.optional(n),
-    'stream_options': SdkUtils.optional(streamOptions),
-    'reasoning_effort': SdkUtils.optional(reasoningEffort),
-    'seed': SdkUtils.optional(seed),
-    'metadata': SdkUtils.optional(metadata),
-    'temperature': SdkUtils.optional(temperature),
-    'top_p': SdkUtils.optional(topP),
-    'user': SdkUtils.optional(user),
-  },
+      'messages': messages,
+      'model': model,
+      'max_tokens': SdkUtils.optional(maxTokens),
+      'max_completion_tokens': SdkUtils.optional(maxCompletionTokens),
+      'frequency_penalty': SdkUtils.optional(frequencyPenalty),
+      'presence_penalty': SdkUtils.optional(presencePenalty),
+      'top_logprobs': SdkUtils.optional(topLogprobs),
+      'tools': SdkUtils.optional(tools),
+      'tool_choice': SdkUtils.optional(toolChoice),
+      'stop': SdkUtils.optional(stop),
+      'logit_bias': SdkUtils.optional(logitBias),
+      'logprobs': SdkUtils.optional(logprobs),
+      'n': SdkUtils.optional(n),
+      'stream_options': SdkUtils.optional(streamOptions),
+      'reasoning_effort': SdkUtils.optional(reasoningEffort),
+      'seed': SdkUtils.optional(seed),
+      'metadata': SdkUtils.optional(metadata),
+      'temperature': SdkUtils.optional(temperature),
+      'top_p': SdkUtils.optional(topP),
+      'user': SdkUtils.optional(user),
+    },
     operationId: 'inferenceCreateChatCompletionStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
@@ -297,9 +296,13 @@ Stream<ChatCompletionChunk> inferenceCreateChatCompletionStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => ChatCompletionChunk.fromJson(event.data as Map<String, dynamic>)));
+    yield sdkEventValue(
+        event,
+        () => sdkDecode(() =>
+            ChatCompletionChunk.fromJson(event.data as Map<String, dynamic>)));
   }
 }
+
 /// Send a structured list of input messages with text and/or image content, and the model will generate the next
 /// message in the conversation.
 ///
@@ -369,18 +372,20 @@ Future<MessagesCreateResponse> inferenceCreateMessages(ClientConfig config,
             'thinking': SdkUtils.optional(thinking)
           },
           operationId: 'inferenceCreateMessages',
-          fromJsonRaw: (value) => MessagesCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              MessagesCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => MessagesCreateErrorResponse.fromJson(value as Map<String, dynamic>),
+            '400': (value) => MessagesCreateErrorResponse.fromJson(
+                value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Send a structured list of input messages with text and/or image content, and the model will generate the next
 /// message in the conversation.
@@ -405,61 +410,64 @@ Future<MessagesCreateResponse> inferenceCreateMessages(ClientConfig config,
 /// [thinking] Extended thinking configuration. Executors that do not support
 ///   thinking may ignore this field.
 Stream<MessagesStreamEvent> inferenceCreateMessagesStream(
-  ClientConfig config,
-  {
-    required String model,
-    required int maxTokens,
-    required List<MessagesApiMessageParam> messages,
-    MessagesCreateRequestSystem? system,
-    List<String>? stopSequences,
-    double? temperature,
-    double? topP,
-    int? topK,
-    List<MessagesToolDefinitionParam>? tools,
-    MessagesToolChoiceParam? toolChoice,
-    MessagesCreateRequestMetadata? metadata,
-    MessagesCreateRequestReasoningEffort? reasoningEffort,
-    MessagesCreateRequestSpeed? speed,
-    MessagesThinkingConfigParam? thinking,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String model,
+  required int maxTokens,
+  required List<MessagesApiMessageParam> messages,
+  MessagesCreateRequestSystem? system,
+  List<String>? stopSequences,
+  double? temperature,
+  double? topP,
+  int? topK,
+  List<MessagesToolDefinitionParam>? tools,
+  MessagesToolChoiceParam? toolChoice,
+  MessagesCreateRequestMetadata? metadata,
+  MessagesCreateRequestReasoningEffort? reasoningEffort,
+  MessagesCreateRequestSpeed? speed,
+  MessagesThinkingConfigParam? thinking,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/v1/messages',
     config: config,
     body: {
-    'model': model,
-    'max_tokens': maxTokens,
-    'messages': messages,
-    'system': SdkUtils.optional(system),
-    'stop_sequences': SdkUtils.optional(stopSequences),
-    'temperature': SdkUtils.optional(temperature),
-    'top_p': SdkUtils.optional(topP),
-    'top_k': SdkUtils.optional(topK),
-    'tools': SdkUtils.optional(tools),
-    'tool_choice': SdkUtils.optional(toolChoice),
-    'metadata': SdkUtils.optional(metadata),
-    'reasoning_effort': SdkUtils.optional(reasoningEffort),
-    'speed': SdkUtils.optional(speed),
-    'thinking': SdkUtils.optional(thinking),
-  },
+      'model': model,
+      'max_tokens': maxTokens,
+      'messages': messages,
+      'system': SdkUtils.optional(system),
+      'stop_sequences': SdkUtils.optional(stopSequences),
+      'temperature': SdkUtils.optional(temperature),
+      'top_p': SdkUtils.optional(topP),
+      'top_k': SdkUtils.optional(topK),
+      'tools': SdkUtils.optional(tools),
+      'tool_choice': SdkUtils.optional(toolChoice),
+      'metadata': SdkUtils.optional(metadata),
+      'reasoning_effort': SdkUtils.optional(reasoningEffort),
+      'speed': SdkUtils.optional(speed),
+      'thinking': SdkUtils.optional(thinking),
+    },
     operationId: 'inferenceCreateMessagesStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
     chunkDomain: 'bytes',
     options: requestOptions,
     errors: {
-      '400': (value) => MessagesCreateErrorResponse.fromJson(value as Map<String, dynamic>),
+      '400': (value) =>
+          MessagesCreateErrorResponse.fromJson(value as Map<String, dynamic>),
       '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
       '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
       '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => MessagesStreamEvent.fromJson(event.data as Map<String, dynamic>)));
+    yield sdkEventValue(
+        event,
+        () => sdkDecode(() =>
+            MessagesStreamEvent.fromJson(event.data as Map<String, dynamic>)));
   }
 }
+
 /// Create vector embeddings for one or more text inputs. OpenAI-compatible request and response. Unknown fields in the
 /// request body are rejected. There is no streaming response for this endpoint.
 ///
@@ -487,17 +495,18 @@ Future<EmbeddingsResponse> inferenceCreateEmbedding(ClientConfig config,
             'encoding_format': SdkUtils.optional(encodingFormat)
           },
           operationId: 'inferenceCreateEmbedding',
-          fromJsonRaw: (value) => EmbeddingsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              EmbeddingsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with automatic
 /// prompt optimization and enhanced visual capabilities.
@@ -571,17 +580,18 @@ Future<ImagesResponse> inferenceCreateImage(ClientConfig config,
             'user': SdkUtils.optional(user)
           },
           operationId: 'inferenceCreateImage',
-          fromJsonRaw: (value) => ImagesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ImagesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with automatic
 /// prompt optimization and enhanced visual capabilities.
@@ -609,39 +619,37 @@ Future<ImagesResponse> inferenceCreateImage(ClientConfig config,
 /// [user] A unique identifier representing your end-user, which can help
 ///   DigitalOcean to monitor and detect abuse.
 Stream<ImageGenPartialImageEvent> inferenceCreateImageStream(
-  ClientConfig config,
-  {
-    required String prompt,
-    required String model,
-    required int n,
-    String? moderation,
-    String? background,
-    String? outputFormat,
-    int? outputCompression,
-    String? quality,
-    CreateImageRequestSize? size,
-    int? partialImages,
-    String? user,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String prompt,
+  required String model,
+  required int n,
+  String? moderation,
+  String? background,
+  String? outputFormat,
+  int? outputCompression,
+  String? quality,
+  CreateImageRequestSize? size,
+  int? partialImages,
+  String? user,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/v1/images/generations',
     config: config,
     body: {
-    'prompt': prompt,
-    'model': model,
-    'n': n,
-    'moderation': SdkUtils.optional(moderation),
-    'background': SdkUtils.optional(background),
-    'output_format': SdkUtils.optional(outputFormat),
-    'output_compression': SdkUtils.optional(outputCompression),
-    'quality': SdkUtils.optional(quality),
-    'size': SdkUtils.optional(size),
-    'partial_images': SdkUtils.optional(partialImages),
-    'user': SdkUtils.optional(user),
-  },
+      'prompt': prompt,
+      'model': model,
+      'n': n,
+      'moderation': SdkUtils.optional(moderation),
+      'background': SdkUtils.optional(background),
+      'output_format': SdkUtils.optional(outputFormat),
+      'output_compression': SdkUtils.optional(outputCompression),
+      'quality': SdkUtils.optional(quality),
+      'size': SdkUtils.optional(size),
+      'partial_images': SdkUtils.optional(partialImages),
+      'user': SdkUtils.optional(user),
+    },
     operationId: 'inferenceCreateImageStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
@@ -656,10 +664,12 @@ Stream<ImageGenPartialImageEvent> inferenceCreateImageStream(
     if (event.data == '[DONE]') return;
     yield sdkEventValue(
       event,
-      () => sdkDecode(() => ImageGenPartialImageEvent.fromJson(event.data as Map<String, dynamic>)),
+      () => sdkDecode(() => ImageGenPartialImageEvent.fromJson(
+          event.data as Map<String, dynamic>)),
     );
   }
 }
+
 /// Lists the currently available models, and provides basic information about each one such as the owner and
 /// availability.
 Future<ListModelsResponse> inferenceListModels(ClientConfig config,
@@ -667,17 +677,17 @@ Future<ListModelsResponse> inferenceListModels(ClientConfig config,
   return (await sdkRequest<ListModelsResponse>('GET', '/v1/models',
           config: config,
           operationId: 'inferenceListModels',
-          fromJsonRaw: (value) => ListModelsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListModelsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat completion
 /// endpoints, System One returns typed answers, a truth-likelihood score, a choice from a fixed set, or a numeric
@@ -696,7 +706,8 @@ Future<SystemoneResponse> inferenceCreateSystemone(ClientConfig config,
           config: config,
           body: {'state': state, 'model': model, 'questions': questions},
           operationId: 'inferenceCreateSystemone',
-          fromJsonRaw: (value) => SystemoneResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SystemoneResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -707,11 +718,11 @@ Future<SystemoneResponse> inferenceCreateSystemone(ClientConfig config,
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '502': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
 /// supported text models.
@@ -784,17 +795,18 @@ Future<CreateResponseResponse> inferenceCreateResponse(ClientConfig config,
             'user': SdkUtils.optional(user)
           },
           operationId: 'inferenceCreateResponse',
-          fromJsonRaw: (value) => CreateResponseResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateResponseResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
 /// supported text models.
@@ -821,41 +833,39 @@ Future<CreateResponseResponse> inferenceCreateResponse(ClientConfig config,
 /// [metadata] Set of key-value pairs that can be attached to the request.
 /// [user] A unique identifier representing your end-user.
 Stream<CreateResponseStreamResponse> inferenceCreateResponseStream(
-  ClientConfig config,
-  {
-    required String model,
-    required CreateResponseRequestInput input,
-    int? maxOutputTokens,
-    double? temperature,
-    String? instructions,
-    double? topP,
-    CreateResponseRequestStreamOptions? streamOptions,
-    List<CreateResponseRequestToolsItem>? tools,
-    CreateResponseRequestToolChoice? toolChoice,
-    List<String>? stop,
-    Map<String, String>? metadata,
-    String? user,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String model,
+  required CreateResponseRequestInput input,
+  int? maxOutputTokens,
+  double? temperature,
+  String? instructions,
+  double? topP,
+  CreateResponseRequestStreamOptions? streamOptions,
+  List<CreateResponseRequestToolsItem>? tools,
+  CreateResponseRequestToolChoice? toolChoice,
+  List<String>? stop,
+  Map<String, String>? metadata,
+  String? user,
+  RequestOptions? requestOptions,
+}) async* {
   await for (final event in sdkStream(
     'POST',
     '/v1/responses',
     config: config,
     body: {
-    'model': model,
-    'input': input,
-    'max_output_tokens': SdkUtils.optional(maxOutputTokens),
-    'temperature': SdkUtils.optional(temperature),
-    'instructions': SdkUtils.optional(instructions),
-    'top_p': SdkUtils.optional(topP),
-    'stream_options': SdkUtils.optional(streamOptions),
-    'tools': SdkUtils.optional(tools),
-    'tool_choice': SdkUtils.optional(toolChoice),
-    'stop': SdkUtils.optional(stop),
-    'metadata': SdkUtils.optional(metadata),
-    'user': SdkUtils.optional(user),
-  },
+      'model': model,
+      'input': input,
+      'max_output_tokens': SdkUtils.optional(maxOutputTokens),
+      'temperature': SdkUtils.optional(temperature),
+      'instructions': SdkUtils.optional(instructions),
+      'top_p': SdkUtils.optional(topP),
+      'stream_options': SdkUtils.optional(streamOptions),
+      'tools': SdkUtils.optional(tools),
+      'tool_choice': SdkUtils.optional(toolChoice),
+      'stop': SdkUtils.optional(stop),
+      'metadata': SdkUtils.optional(metadata),
+      'user': SdkUtils.optional(user),
+    },
     operationId: 'inferenceCreateResponseStream',
     streamFormat: 'sse',
     streamMediaType: 'text/event-stream',
@@ -870,10 +880,12 @@ Stream<CreateResponseStreamResponse> inferenceCreateResponseStream(
     if (event.data == '[DONE]') return;
     yield sdkEventValue(
       event,
-      () => sdkDecode(() => CreateResponseStreamResponse.fromJson(event.data as Map<String, dynamic>)),
+      () => sdkDecode(() => CreateResponseStreamResponse.fromJson(
+          event.data as Map<String, dynamic>)),
     );
   }
 }
+
 /// Generate Image, Audio, or Text-to-Speech Using fal Models. This endpoint starts an asynchronous job and returns a
 /// request_id. The job status is QUEUED initially. Use the request_id to poll for the result.
 ///
@@ -902,17 +914,18 @@ Future<AsyncInvokeResponse> inferenceCreateAsyncInvoke(ClientConfig config,
             'tags': SdkUtils.optional(tags)
           },
           operationId: 'inferenceCreateAsyncInvoke',
-          fromJsonRaw: (value) => AsyncInvokeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AsyncInvokeResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`, `audio/wav`, and similar) or
 /// a JSON envelope with base64-encoded audio in `data[].b64_json`.
@@ -943,17 +956,18 @@ Future<SpeechResponse> inferenceCreateSpeech(ClientConfig config,
             'instructions': SdkUtils.optional(instructions)
           },
           operationId: 'inferenceCreateSpeech',
-          fromJsonRaw: (value) => SpeechResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SpeechResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Start an asynchronous video generation job from a text prompt. Poll `GET /v1/videos/{video_id}` until the job
 /// reaches a terminal status, then download the MP4 with `GET /v1/videos/{video_id}/content` or from `output.url` when
@@ -983,17 +997,18 @@ Future<VideoGeneration> inferenceCreateVideo(ClientConfig config,
             'fps': SdkUtils.optional(fps)
           },
           operationId: 'inferenceCreateVideo',
-          fromJsonRaw: (value) => VideoGeneration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoGeneration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Returns the current state of a video generation job. Poll until `status` reaches a terminal value such as
 /// `completed` or `failed`.
@@ -1005,18 +1020,18 @@ Future<VideoGeneration> inferenceGetVideo(ClientConfig config,
           'GET', '/v1/videos/${SdkUtils.pathSegment('video_id', videoId)}',
           config: config,
           operationId: 'inferenceGetVideo',
-          fromJsonRaw: (value) => VideoGeneration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VideoGeneration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Downloads the generated MP4 for a completed video generation job.
 ///
@@ -1030,11 +1045,11 @@ Future<List<int>> inferenceGetVideoContent(ClientConfig config,
           operationId: 'inferenceGetVideoContent',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

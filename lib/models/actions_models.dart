@@ -7,38 +7,59 @@ part of 'actions.dart';
 /// Typed representation of the `Actions` API schema.
 class Actions implements SdkJsonModel {
   final List<Action>? actions;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const Actions({this.actions, this.links, required this.meta});
 
-  Actions Function({List<Action>? actions, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  Actions Function(
+      {List<Action>? actions,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   Actions _copyWith({
     Object? actions = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => Actions(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<Action>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      Actions(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<Action>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory Actions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Actions(
-    actions: (json['actions'] as List?)?.map((e) => Action.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory Actions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Actions(
+        actions: (json['actions'] as List?)
+            ?.map((e) => Action.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

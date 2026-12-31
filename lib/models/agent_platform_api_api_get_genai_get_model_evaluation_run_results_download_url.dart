@@ -8,10 +8,12 @@ part of 'agent_platform_api_api_get.dart';
 class ApiGetModelEvaluationRunResultsDownloadURLOutput implements SdkJsonModel {
   /// The presigned URL to download the gzip-compressed JSON results file (.json.gz).
   final String? downloadUrl;
+
   /// The time the URL expires at.
   final String? expiresAt;
 
-  const ApiGetModelEvaluationRunResultsDownloadURLOutput({this.downloadUrl, this.expiresAt});
+  const ApiGetModelEvaluationRunResultsDownloadURLOutput(
+      {this.downloadUrl, this.expiresAt});
 
   ApiGetModelEvaluationRunResultsDownloadURLOutput Function({
     String? downloadUrl,
@@ -21,20 +23,28 @@ class ApiGetModelEvaluationRunResultsDownloadURLOutput implements SdkJsonModel {
   ApiGetModelEvaluationRunResultsDownloadURLOutput _copyWith({
     Object? downloadUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => ApiGetModelEvaluationRunResultsDownloadURLOutput(
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      ApiGetModelEvaluationRunResultsDownloadURLOutput(
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory ApiGetModelEvaluationRunResultsDownloadURLOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetModelEvaluationRunResultsDownloadURLOutput(
-    downloadUrl: json['download_url'] as String?,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory ApiGetModelEvaluationRunResultsDownloadURLOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetModelEvaluationRunResultsDownloadURLOutput(
+            downloadUrl: json['download_url'] as String?,
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (downloadUrl case final value?) 'download_url': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (downloadUrl case final value?) 'download_url': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }

@@ -14,17 +14,23 @@ class Logsink implements SdkJsonModel {
   Logsink Function({LogsinkSchema? sink}) get copyWith => _copyWith;
 
   Logsink _copyWith({Object? sink = sdkOmittedValue}) => Logsink(
-    sink: identical(sink, sdkOmittedValue) ? this.sink : sink as LogsinkSchema?,
-  );
+        sink: identical(sink, sdkOmittedValue)
+            ? this.sink
+            : sink as LogsinkSchema?,
+      );
 
-  factory Logsink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Logsink(
-    sink: json['sink'] != null ? LogsinkSchema.fromJson(json['sink'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Logsink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Logsink(
+        sink: json['sink'] != null
+            ? LogsinkSchema.fromJson(json['sink'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sink case final value?) 'sink': value.toJson(),
-  };
+        if (sink case final value?) 'sink': value.toJson(),
+      };
 }
 
 sealed class LogsinkCreateConfig extends SdkUnion {
@@ -33,27 +39,45 @@ sealed class LogsinkCreateConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RsyslogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkCreateConfigRsyslog(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkCreateConfigRsyslog(value);
+        }
       } catch (_) {}
       try {
         final value = ElasticsearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkCreateConfigElasticsearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkCreateConfigElasticsearch(value);
+        }
       } catch (_) {}
       try {
         final value = OpensearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkCreateConfigOpensearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkCreateConfigOpensearch(value);
+        }
       } catch (_) {}
       try {
         final value = DatadogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkCreateConfigDatadog(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkCreateConfigDatadog(value);
+        }
       } catch (_) {}
     }
-    try { return LogsinkCreateConfigRsyslog(RsyslogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return LogsinkCreateConfigElasticsearch(ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
+      return LogsinkCreateConfigRsyslog(
+          RsyslogLogsink.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return LogsinkCreateConfigOpensearch(OpensearchLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return LogsinkCreateConfigDatadog(DatadogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return LogsinkCreateConfigElasticsearch(
+          ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return LogsinkCreateConfigOpensearch(
+          OpensearchLogsink.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return LogsinkCreateConfigDatadog(
+          DatadogLogsink.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for LogsinkCreateConfig");
   }
 }
@@ -61,39 +85,50 @@ sealed class LogsinkCreateConfig extends SdkUnion {
 final class LogsinkCreateConfigRsyslog extends LogsinkCreateConfig {
   final RsyslogLogsink value;
   const LogsinkCreateConfigRsyslog(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkCreateConfigElasticsearch extends LogsinkCreateConfig {
   final ElasticsearchLogsink value;
   const LogsinkCreateConfigElasticsearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkCreateConfigOpensearch extends LogsinkCreateConfig {
   final OpensearchLogsink value;
   const LogsinkCreateConfigOpensearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkCreateConfigDatadog extends LogsinkCreateConfig {
   final DatadogLogsink value;
   const LogsinkCreateConfigDatadog(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// Typed representation of the `LogsinkSchema` API schema.
 class LogsinkSchema implements SdkJsonModel {
   /// A unique identifier for Logsink
   final String sinkId;
+
   /// The name of the Logsink
   final String sinkName;
+
   /// Optional enumerated value serialized in the `sink_type` wire field.
   final LogsinkSchemaSinkType sinkType;
+
   /// Required API value serialized in the `config` wire field.
   final LogsinkVerboseConfig config;
 
-  const LogsinkSchema({required this.sinkId, required this.sinkName, required this.sinkType, required this.config});
+  const LogsinkSchema(
+      {required this.sinkId,
+      required this.sinkName,
+      required this.sinkType,
+      required this.config});
 
   LogsinkSchema Function({
     String sinkId,
@@ -107,33 +142,48 @@ class LogsinkSchema implements SdkJsonModel {
     Object? sinkName = sdkOmittedValue,
     Object? sinkType = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => LogsinkSchema(
-    sinkId: identical(sinkId, sdkOmittedValue) ? this.sinkId : sinkId as String,
-    sinkName: identical(sinkName, sdkOmittedValue) ? this.sinkName : sinkName as String,
-    sinkType: identical(sinkType, sdkOmittedValue) ? this.sinkType : sinkType as LogsinkSchemaSinkType,
-    config: identical(config, sdkOmittedValue) ? this.config : config as LogsinkVerboseConfig,
-  );
+  }) =>
+      LogsinkSchema(
+        sinkId:
+            identical(sinkId, sdkOmittedValue) ? this.sinkId : sinkId as String,
+        sinkName: identical(sinkName, sdkOmittedValue)
+            ? this.sinkName
+            : sinkName as String,
+        sinkType: identical(sinkType, sdkOmittedValue)
+            ? this.sinkType
+            : sinkType as LogsinkSchemaSinkType,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as LogsinkVerboseConfig,
+      );
 
-  factory LogsinkSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsinkSchema(
-    sinkId: sdkRequired<String>(json['sink_id'] as String?, 'sink_id'),
-    sinkName: sdkRequired<String>(json['sink_name'] as String?, 'sink_name'),
-    sinkType: sdkRequired<LogsinkSchemaSinkType>(
-      json['sink_type'] != null ? LogsinkSchemaSinkType.fromJson(json['sink_type'] as String) : null,
-      'sink_type',
-    ),
-    config: sdkRequired<LogsinkVerboseConfig>(
-      json['config'] != null ? LogsinkVerboseConfig.fromJson(json['config']) : null,
-      'config',
-    ),
-  ), json);
+  factory LogsinkSchema.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LogsinkSchema(
+        sinkId: sdkRequired<String>(json['sink_id'] as String?, 'sink_id'),
+        sinkName:
+            sdkRequired<String>(json['sink_name'] as String?, 'sink_name'),
+        sinkType: sdkRequired<LogsinkSchemaSinkType>(
+          json['sink_type'] != null
+              ? LogsinkSchemaSinkType.fromJson(json['sink_type'] as String)
+              : null,
+          'sink_type',
+        ),
+        config: sdkRequired<LogsinkVerboseConfig>(
+          json['config'] != null
+              ? LogsinkVerboseConfig.fromJson(json['config'])
+              : null,
+          'config',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sink_id': sinkId,
-    'sink_name': sinkName,
-    'sink_type': sinkType.toJson(),
-    'config': config.toJson(),
-  };
+        'sink_id': sinkId,
+        'sink_name': sinkName,
+        'sink_type': sinkType.toJson(),
+        'config': config.toJson(),
+      };
 }
 
 /// Typed representation of the `LogsinkUpdate` API schema.
@@ -143,23 +193,30 @@ class LogsinkUpdate implements SdkJsonModel {
 
   const LogsinkUpdate({required this.config});
 
-  LogsinkUpdate Function({LogsinkUpdateConfig config}) get copyWith => _copyWith;
+  LogsinkUpdate Function({LogsinkUpdateConfig config}) get copyWith =>
+      _copyWith;
 
   LogsinkUpdate _copyWith({Object? config = sdkOmittedValue}) => LogsinkUpdate(
-    config: identical(config, sdkOmittedValue) ? this.config : config as LogsinkUpdateConfig,
-  );
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as LogsinkUpdateConfig,
+      );
 
-  factory LogsinkUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsinkUpdate(
-    config: sdkRequired<LogsinkUpdateConfig>(
-      json['config'] != null ? LogsinkUpdateConfig.fromJson(json['config']) : null,
-      'config',
-    ),
-  ), json);
+  factory LogsinkUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LogsinkUpdate(
+        config: sdkRequired<LogsinkUpdateConfig>(
+          json['config'] != null
+              ? LogsinkUpdateConfig.fromJson(json['config'])
+              : null,
+          'config',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'config': config.toJson(),
-  };
+        'config': config.toJson(),
+      };
 }
 
 sealed class LogsinkUpdateConfig extends SdkUnion {
@@ -168,27 +225,45 @@ sealed class LogsinkUpdateConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RsyslogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkUpdateConfigRsyslog(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkUpdateConfigRsyslog(value);
+        }
       } catch (_) {}
       try {
         final value = ElasticsearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkUpdateConfigElasticsearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkUpdateConfigElasticsearch(value);
+        }
       } catch (_) {}
       try {
         final value = OpensearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkUpdateConfigOpensearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkUpdateConfigOpensearch(value);
+        }
       } catch (_) {}
       try {
         final value = DatadogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkUpdateConfigDatadog(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkUpdateConfigDatadog(value);
+        }
       } catch (_) {}
     }
-    try { return LogsinkUpdateConfigRsyslog(RsyslogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return LogsinkUpdateConfigElasticsearch(ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
+      return LogsinkUpdateConfigRsyslog(
+          RsyslogLogsink.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return LogsinkUpdateConfigOpensearch(OpensearchLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return LogsinkUpdateConfigDatadog(DatadogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return LogsinkUpdateConfigElasticsearch(
+          ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return LogsinkUpdateConfigOpensearch(
+          OpensearchLogsink.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return LogsinkUpdateConfigDatadog(
+          DatadogLogsink.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for LogsinkUpdateConfig");
   }
 }
@@ -196,25 +271,29 @@ sealed class LogsinkUpdateConfig extends SdkUnion {
 final class LogsinkUpdateConfigRsyslog extends LogsinkUpdateConfig {
   final RsyslogLogsink value;
   const LogsinkUpdateConfigRsyslog(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkUpdateConfigElasticsearch extends LogsinkUpdateConfig {
   final ElasticsearchLogsink value;
   const LogsinkUpdateConfigElasticsearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkUpdateConfigOpensearch extends LogsinkUpdateConfig {
   final OpensearchLogsink value;
   const LogsinkUpdateConfigOpensearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkUpdateConfigDatadog extends LogsinkUpdateConfig {
   final DatadogLogsink value;
   const LogsinkUpdateConfigDatadog(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 sealed class LogsinkVerboseConfig extends SdkUnion {
@@ -223,29 +302,45 @@ sealed class LogsinkVerboseConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = RsyslogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkVerboseConfigRsyslog(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkVerboseConfigRsyslog(value);
+        }
       } catch (_) {}
       try {
         final value = ElasticsearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkVerboseConfigElasticsearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkVerboseConfigElasticsearch(value);
+        }
       } catch (_) {}
       try {
         final value = OpensearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkVerboseConfigOpensearch(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkVerboseConfigOpensearch(value);
+        }
       } catch (_) {}
       try {
         final value = DatadogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkVerboseConfigDatadog(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return LogsinkVerboseConfigDatadog(value);
+        }
       } catch (_) {}
     }
-    try { return LogsinkVerboseConfigRsyslog(RsyslogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     try {
-      return LogsinkVerboseConfigElasticsearch(ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
+      return LogsinkVerboseConfigRsyslog(
+          RsyslogLogsink.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return LogsinkVerboseConfigOpensearch(OpensearchLogsink.fromJson(json as Map<String, dynamic>));
+      return LogsinkVerboseConfigElasticsearch(
+          ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    try { return LogsinkVerboseConfigDatadog(DatadogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return LogsinkVerboseConfigOpensearch(
+          OpensearchLogsink.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return LogsinkVerboseConfigDatadog(
+          DatadogLogsink.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for LogsinkVerboseConfig");
   }
 }
@@ -253,23 +348,27 @@ sealed class LogsinkVerboseConfig extends SdkUnion {
 final class LogsinkVerboseConfigRsyslog extends LogsinkVerboseConfig {
   final RsyslogLogsink value;
   const LogsinkVerboseConfigRsyslog(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkVerboseConfigElasticsearch extends LogsinkVerboseConfig {
   final ElasticsearchLogsink value;
   const LogsinkVerboseConfigElasticsearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkVerboseConfigOpensearch extends LogsinkVerboseConfig {
   final OpensearchLogsink value;
   const LogsinkVerboseConfigOpensearch(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class LogsinkVerboseConfigDatadog extends LogsinkVerboseConfig {
   final DatadogLogsink value;
   const LogsinkVerboseConfigDatadog(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

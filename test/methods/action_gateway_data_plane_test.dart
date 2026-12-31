@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/action_gateway_data_plane.dart' as action_gateway_data_plane_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/action_gateway_data_plane.dart'
+    as action_gateway_data_plane_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('action_gateway_data_plane', (config) {
     test('gatewayApprovalsUpdate', () async {
       final example = MethodExample('gatewayApprovals_update');
-      final actual = await action_gateway_data_plane_methods.gatewayApprovalsUpdate(
+      final actual =
+          await action_gateway_data_plane_methods.gatewayApprovalsUpdate(
         config,
         approvalId: '7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d',
         xSessionId: '2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
@@ -20,7 +23,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('gatewayApprovalsUpdate answers 400 with its declared error body', () async {
+    test('gatewayApprovalsUpdate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('gatewayApprovals_update', '400');
       await example.expectError(
         400,
@@ -57,7 +61,8 @@ void main() {
 
     test('gatewaySessionApprovalsUpdate', () async {
       final example = MethodExample('gatewaySessionApprovals_update');
-      final actual = await action_gateway_data_plane_methods.gatewaySessionApprovalsUpdate(
+      final actual =
+          await action_gateway_data_plane_methods.gatewaySessionApprovalsUpdate(
         config,
         sessionId: '2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
         approvalId: '7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d',
@@ -66,7 +71,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('gatewaySessionApprovalsUpdate answers 400 with its declared error body', () async {
+    test(
+        'gatewaySessionApprovalsUpdate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('gatewaySessionApprovals_update', '400');
       await example.expectError(
         400,
@@ -85,7 +92,8 @@ void main() {
         config,
         xSessionId: '2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
         pageSize: 20,
-        pageToken: 'eyJ2IjoxLCJhZnRlciI6ImV4YV93ZWJfc2VhcmNoIiwiZnAiOiI5YzFlNWI3YTNkMmY0ZTYwIn0',
+        pageToken:
+            'eyJ2IjoxLCJhZnRlciI6ImV4YV93ZWJfc2VhcmNoIiwiZnAiOiI5YzFlNWI3YTNkMmY0ZTYwIn0',
         ifNoneMatch: '"3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c"',
       );
       example.expectAnswer(actual);
@@ -99,7 +107,8 @@ void main() {
           config,
           xSessionId: '2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
           pageSize: 20,
-          pageToken: 'eyJ2IjoxLCJhZnRlciI6ImV4YV93ZWJfc2VhcmNoIiwiZnAiOiI5YzFlNWI3YTNkMmY0ZTYwIn0',
+          pageToken:
+              'eyJ2IjoxLCJhZnRlciI6ImV4YV93ZWJfc2VhcmNoIiwiZnAiOiI5YzFlNWI3YTNkMmY0ZTYwIn0',
           ifNoneMatch: '"3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c"',
         ),
       );
@@ -107,10 +116,14 @@ void main() {
 
     test('gatewayToolsListSearch', () async {
       final example = MethodExample('gatewayTools_list_search');
-      final actual = await action_gateway_data_plane_methods.gatewayToolsListSearch(
+      final actual =
+          await action_gateway_data_plane_methods.gatewayToolsListSearch(
         config,
         xSessionId: '2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
-        queries: [SearchQuery.fromJson({'use_case': 'search the public web for current information'})],
+        queries: [
+          SearchQuery.fromJson(
+              {'use_case': 'search the public web for current information'})
+        ],
         providers: null,
         tags: null,
         limit: 3,
@@ -118,14 +131,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('gatewayToolsListSearch answers 400 with its declared error body', () async {
+    test('gatewayToolsListSearch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('gatewayTools_list_search', '400');
       await example.expectError(
         400,
         () => action_gateway_data_plane_methods.gatewayToolsListSearch(
           config,
           xSessionId: '2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
-          queries: [SearchQuery.fromJson({'use_case': 'search the public web for current information'})],
+          queries: [
+            SearchQuery.fromJson(
+                {'use_case': 'search the public web for current information'})
+          ],
           providers: null,
           tags: null,
           limit: 3,
@@ -138,9 +155,10 @@ void main() {
       final actual = await action_gateway_data_plane_methods.gatewayToolsRun(
         config,
         xSessionId: '2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
-        tools: (example.argument('tools') as List).map(
-          (element) => ToolCall.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        tools: (example.argument('tools') as List)
+            .map((element) =>
+                ToolCall.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         rationale: 'Find current information about DigitalOcean.',
       );
       example.expectAnswer(actual);
@@ -153,9 +171,10 @@ void main() {
         () => action_gateway_data_plane_methods.gatewayToolsRun(
           config,
           xSessionId: '2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
-          tools: (example.argument('tools') as List).map(
-            (element) => ToolCall.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          tools: (example.argument('tools') as List)
+              .map((element) =>
+                  ToolCall.fromJson((element as Map).cast<String, dynamic>()))
+              .toList(),
           rationale: 'Find current information about DigitalOcean.',
         ),
       );

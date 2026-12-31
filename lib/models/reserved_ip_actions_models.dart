@@ -8,23 +8,32 @@ part of 'reserved_ip_actions.dart';
 class ReservedIpActionAction implements SdkJsonModel {
   /// A unique numeric ID that can be used to identify and reference an action.
   final int? id;
+
   /// The current status of the action. This can be "in-progress", "completed", or "errored".
   final ReservedIpActionActionStatus? status;
+
   /// This is the type of action that the object represents. For example, this could be "transfer" to represent the
   /// state of an image transfer action.
   final String? type;
+
   /// A time value given in ISO8601 combined date and time format that represents when the action was initiated.
   final String? startedAt;
+
   /// A time value given in ISO8601 combined date and time format that represents when the action was completed.
   final String? completedAt;
+
   /// A unique identifier for the resource that the action is associated with.
   final int? resourceId;
+
   /// The type of resource that the action is associated with.
   final String? resourceType;
+
   /// Optional object value serialized in the `region` wire field.
   final Region? region;
+
   /// A human-readable string that is used as a unique identifier for each region.
   final String? regionSlug;
+
   /// The UUID of the project to which the reserved IP currently belongs.
   final String? projectId;
 
@@ -65,45 +74,70 @@ class ReservedIpActionAction implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? regionSlug = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => ReservedIpActionAction(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ReservedIpActionActionStatus?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as int?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as Region?,
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      ReservedIpActionAction(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ReservedIpActionActionStatus?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as int?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as Region?,
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
-  factory ReservedIpActionAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpActionAction(
-    id: (json['id'] as num?)?.toInt(),
-    status: json['status'] != null ? ReservedIpActionActionStatus.fromJson(json['status'] as String) : null,
-    type: json['type'] as String?,
-    startedAt: json['started_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    resourceId: (json['resource_id'] as num?)?.toInt(),
-    resourceType: json['resource_type'] as String?,
-    region: json['region'] != null ? Region.fromJson(json['region'] as Map<String, dynamic>) : null,
-    regionSlug: json['region_slug'] as String?,
-    projectId: json['project_id'] as String?,
-  ), json);
+  factory ReservedIpActionAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpActionAction(
+            id: (json['id'] as num?)?.toInt(),
+            status: json['status'] != null
+                ? ReservedIpActionActionStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            type: json['type'] as String?,
+            startedAt: json['started_at'] as String?,
+            completedAt: json['completed_at'] as String?,
+            resourceId: (json['resource_id'] as num?)?.toInt(),
+            resourceType: json['resource_type'] as String?,
+            region: json['region'] != null
+                ? Region.fromJson(json['region'] as Map<String, dynamic>)
+                : null,
+            regionSlug: json['region_slug'] as String?,
+            projectId: json['project_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (type case final value?) 'type': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value,
-    if (region case final value?) 'region': value.toJson(),
-    if (regionSlug case final value?) 'region_slug': value,
-    if (projectId case final value?) 'project_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (type case final value?) 'type': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value,
+        if (region case final value?) 'region': value.toJson(),
+        if (regionSlug case final value?) 'region_slug': value,
+        if (projectId case final value?) 'project_id': value,
+      };
 }
 
 /// Typed representation of the `ReservedIpAction` API schema.
@@ -113,93 +147,139 @@ class ReservedIpAction implements SdkJsonModel {
 
   const ReservedIpAction({this.action});
 
-  ReservedIpAction Function({ReservedIpActionAction? action}) get copyWith => _copyWith;
+  ReservedIpAction Function({ReservedIpActionAction? action}) get copyWith =>
+      _copyWith;
 
-  ReservedIpAction _copyWith({Object? action = sdkOmittedValue}) => ReservedIpAction(
-    action: identical(action, sdkOmittedValue) ? this.action : action as ReservedIpActionAction?,
-  );
+  ReservedIpAction _copyWith({Object? action = sdkOmittedValue}) =>
+      ReservedIpAction(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as ReservedIpActionAction?,
+      );
 
-  factory ReservedIpAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpAction(
-    action: json['action'] != null ? ReservedIpActionAction.fromJson(json['action'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ReservedIpAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpAction(
+            action: json['action'] != null
+                ? ReservedIpActionAction.fromJson(
+                    json['action'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (action case final value?) 'action': value.toJson(),
-  };
+        if (action case final value?) 'action': value.toJson(),
+      };
 }
 
 /// Typed representation of the `ReservedIpActionAssign` API schema.
 class ReservedIpActionAssign implements SdkJsonModel {
   /// The type of action to initiate for the reserved IP.
   final ReservedIpActionTypeType type;
+
   /// The ID of the Droplet that the reserved IP will be assigned to.
   final int dropletId;
 
   const ReservedIpActionAssign({required this.type, required this.dropletId});
 
-  ReservedIpActionAssign Function({ReservedIpActionTypeType type, int dropletId}) get copyWith => _copyWith;
+  ReservedIpActionAssign Function(
+      {ReservedIpActionTypeType type, int dropletId}) get copyWith => _copyWith;
 
   ReservedIpActionAssign _copyWith({
     Object? type = sdkOmittedValue,
     Object? dropletId = sdkOmittedValue,
-  }) => ReservedIpActionAssign(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ReservedIpActionTypeType,
-    dropletId: identical(dropletId, sdkOmittedValue) ? this.dropletId : dropletId as int,
-  );
+  }) =>
+      ReservedIpActionAssign(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ReservedIpActionTypeType,
+        dropletId: identical(dropletId, sdkOmittedValue)
+            ? this.dropletId
+            : dropletId as int,
+      );
 
-  factory ReservedIpActionAssign.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpActionAssign(
-    type: sdkRequired<ReservedIpActionTypeType>(
-      json['type'] != null ? ReservedIpActionTypeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    dropletId: sdkRequired<int>((json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
-  ), json);
+  factory ReservedIpActionAssign.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpActionAssign(
+            type: sdkRequired<ReservedIpActionTypeType>(
+              json['type'] != null
+                  ? ReservedIpActionTypeType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            dropletId: sdkRequired<int>(
+                (json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'droplet_id': dropletId,
-  };
+        'type': type.toJson(),
+        'droplet_id': dropletId,
+      };
 }
 
 /// Typed representation of the `ReservedIpActions` API schema.
 class ReservedIpActions implements SdkJsonModel {
   final List<Action>? actions;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const ReservedIpActions({this.actions, this.links, required this.meta});
 
-  ReservedIpActions Function({List<Action>? actions, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  ReservedIpActions Function(
+      {List<Action>? actions,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   ReservedIpActions _copyWith({
     Object? actions = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ReservedIpActions(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<Action>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      ReservedIpActions(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<Action>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory ReservedIpActions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpActions(
-    actions: (json['actions'] as List?)?.map((e) => Action.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory ReservedIpActions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpActions(
+            actions: (json['actions'] as List?)
+                ?.map((e) => Action.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `ReservedIpActionType` API schema.
@@ -209,23 +289,32 @@ class ReservedIpActionType implements SdkJsonModel {
 
   const ReservedIpActionType({required this.type});
 
-  ReservedIpActionType Function({ReservedIpActionTypeType type}) get copyWith => _copyWith;
+  ReservedIpActionType Function({ReservedIpActionTypeType type}) get copyWith =>
+      _copyWith;
 
-  ReservedIpActionType _copyWith({Object? type = sdkOmittedValue}) => ReservedIpActionType(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ReservedIpActionTypeType,
-  );
+  ReservedIpActionType _copyWith({Object? type = sdkOmittedValue}) =>
+      ReservedIpActionType(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ReservedIpActionTypeType,
+      );
 
-  factory ReservedIpActionType.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpActionType(
-    type: sdkRequired<ReservedIpActionTypeType>(
-      json['type'] != null ? ReservedIpActionTypeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ReservedIpActionType.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpActionType(
+            type: sdkRequired<ReservedIpActionTypeType>(
+              json['type'] != null
+                  ? ReservedIpActionTypeType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 /// Typed representation of the `ReservedIpActionUnassign` API schema.
@@ -235,23 +324,32 @@ class ReservedIpActionUnassign implements SdkJsonModel {
 
   const ReservedIpActionUnassign({required this.type});
 
-  ReservedIpActionUnassign Function({ReservedIpActionTypeType type}) get copyWith => _copyWith;
+  ReservedIpActionUnassign Function({ReservedIpActionTypeType type})
+      get copyWith => _copyWith;
 
-  ReservedIpActionUnassign _copyWith({Object? type = sdkOmittedValue}) => ReservedIpActionUnassign(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ReservedIpActionTypeType,
-  );
+  ReservedIpActionUnassign _copyWith({Object? type = sdkOmittedValue}) =>
+      ReservedIpActionUnassign(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ReservedIpActionTypeType,
+      );
 
-  factory ReservedIpActionUnassign.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpActionUnassign(
-    type: sdkRequired<ReservedIpActionTypeType>(
-      json['type'] != null ? ReservedIpActionTypeType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ReservedIpActionUnassign.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpActionUnassign(
+            type: sdkRequired<ReservedIpActionTypeType>(
+              json['type'] != null
+                  ? ReservedIpActionTypeType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 sealed class ReservedIPsActionsPostBody extends SdkUnion {
@@ -260,46 +358,57 @@ sealed class ReservedIPsActionsPostBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ReservedIpActionUnassign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIPsActionsPostBodyIpActionUnassign(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ReservedIPsActionsPostBodyIpActionUnassign(value);
+        }
       } catch (_) {}
       try {
         final value = ReservedIpActionAssign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIPsActionsPostBodyIpActionAssign(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ReservedIPsActionsPostBodyIpActionAssign(value);
+        }
       } catch (_) {}
     }
     try {
       return ReservedIPsActionsPostBodyIpActionUnassign(
-        ReservedIpActionUnassign.fromJson(json as Map<String, dynamic>)
-      );
+          ReservedIpActionUnassign.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return ReservedIPsActionsPostBodyIpActionAssign(ReservedIpActionAssign.fromJson(json as Map<String, dynamic>));
+      return ReservedIPsActionsPostBodyIpActionAssign(
+          ReservedIpActionAssign.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"unassign", "assign"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"unassign", "assign"}.contains(json["type"])) {
       return UnknownReservedIPsActionsPostBody(json);
     }
     throw FormatException("No variant matched for ReservedIPsActionsPostBody");
   }
 }
 
-final class ReservedIPsActionsPostBodyIpActionUnassign extends ReservedIPsActionsPostBody {
+final class ReservedIPsActionsPostBodyIpActionUnassign
+    extends ReservedIPsActionsPostBody {
   final ReservedIpActionUnassign value;
   const ReservedIPsActionsPostBodyIpActionUnassign(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ReservedIPsActionsPostBodyIpActionAssign extends ReservedIPsActionsPostBody {
+final class ReservedIPsActionsPostBodyIpActionAssign
+    extends ReservedIPsActionsPostBody {
   final ReservedIpActionAssign value;
   const ReservedIPsActionsPostBodyIpActionAssign(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ReservedIPsActionsPostBody] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownReservedIPsActionsPostBody extends ReservedIPsActionsPostBody {
+final class UnknownReservedIPsActionsPostBody
+    extends ReservedIPsActionsPostBody {
   final Map<String, dynamic> raw;
   const UnknownReservedIPsActionsPostBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

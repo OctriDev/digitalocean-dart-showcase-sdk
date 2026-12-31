@@ -4,16 +4,20 @@
 import 'dart:convert';
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/harness_runtime.dart' as harness_runtime_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/harness_runtime.dart'
+    as harness_runtime_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('harness_runtime', (config) {
     test('harnessCancelSessionWorkspaceTransfer', () async {
-      final example = MethodExample('harness_cancel_session_workspace_transfer');
-      final actual = await harness_runtime_methods.harnessCancelSessionWorkspaceTransfer(
+      final example =
+          MethodExample('harness_cancel_session_workspace_transfer');
+      final actual =
+          await harness_runtime_methods.harnessCancelSessionWorkspaceTransfer(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         transferId: 'tr_example',
@@ -22,8 +26,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCancelSessionWorkspaceTransfer answers 401 with its declared error body', () async {
-      final example = MethodExample('harness_cancel_session_workspace_transfer', '401');
+    test(
+        'harnessCancelSessionWorkspaceTransfer answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('harness_cancel_session_workspace_transfer', '401');
       await example.expectError(
         401,
         () => harness_runtime_methods.harnessCancelSessionWorkspaceTransfer(
@@ -37,7 +44,8 @@ void main() {
 
     test('harnessCancelTriggerExecution', () async {
       final example = MethodExample('harness_cancel_trigger_execution');
-      final actual = await harness_runtime_methods.harnessCancelTriggerExecution(
+      final actual =
+          await harness_runtime_methods.harnessCancelTriggerExecution(
         config,
         triggerId: 'b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d',
         executionId: '7c1f9e2a-3b4c-5d6e-7f80-91a2b3c4d5e6',
@@ -46,7 +54,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCancelTriggerExecution answers 401 with its declared error body', () async {
+    test(
+        'harnessCancelTriggerExecution answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_cancel_trigger_execution', '401');
       await example.expectError(
         401,
@@ -60,8 +70,10 @@ void main() {
     });
 
     test('harnessCommitSessionWorkspaceTransfer', () async {
-      final example = MethodExample('harness_commit_session_workspace_transfer');
-      final actual = await harness_runtime_methods.harnessCommitSessionWorkspaceTransfer(
+      final example =
+          MethodExample('harness_commit_session_workspace_transfer');
+      final actual =
+          await harness_runtime_methods.harnessCommitSessionWorkspaceTransfer(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         transferId: 'tr_example',
@@ -70,8 +82,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCommitSessionWorkspaceTransfer answers 400 with its declared error body', () async {
-      final example = MethodExample('harness_commit_session_workspace_transfer', '400');
+    test(
+        'harnessCommitSessionWorkspaceTransfer answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('harness_commit_session_workspace_transfer', '400');
       await example.expectError(
         400,
         () => harness_runtime_methods.harnessCommitSessionWorkspaceTransfer(
@@ -88,21 +103,26 @@ void main() {
       final actual = await harness_runtime_methods.harnessCreateConfig(
         config,
         name: 'support-agent',
-        manifestYaml: 'apiVersion: agents.digitalocean.com/v1alpha1\nkind: Agent\nspec:\n  runtime:\n    adapter: opencode\n',
-        insights: InsightsOptIn.fromJson({'metrics': false, 'logs': false, 'traces': false}),
+        manifestYaml:
+            'apiVersion: agents.digitalocean.com/v1alpha1\nkind: Agent\nspec:\n  runtime:\n    adapter: opencode\n',
+        insights: InsightsOptIn.fromJson(
+            {'metrics': false, 'logs': false, 'traces': false}),
       );
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateConfig answers 400 with its declared error body', () async {
+    test('harnessCreateConfig answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_create_config', '400');
       await example.expectError(
         400,
         () => harness_runtime_methods.harnessCreateConfig(
           config,
           name: 'support-agent',
-          manifestYaml: 'apiVersion: agents.digitalocean.com/v1alpha1\nkind: Agent\nspec:\n  runtime:\n    adapter: opencode\n',
-          insights: InsightsOptIn.fromJson({'metrics': false, 'logs': false, 'traces': false}),
+          manifestYaml:
+              'apiVersion: agents.digitalocean.com/v1alpha1\nkind: Agent\nspec:\n  runtime:\n    adapter: opencode\n',
+          insights: InsightsOptIn.fromJson(
+              {'metrics': false, 'logs': false, 'traces': false}),
         ),
       );
     });
@@ -119,7 +139,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateConfigClone answers 400 with its declared error body', () async {
+    test('harnessCreateConfigClone answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_create_config_clone', '400');
       await example.expectError(
         400,
@@ -147,7 +168,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateSession answers 400 with its declared error body', () async {
+    test('harnessCreateSession answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_create_session', '400');
       await example.expectError(
         400,
@@ -165,7 +187,8 @@ void main() {
 
     test('harnessCreateSessionCheckpoint', () async {
       final example = MethodExample('harness_create_session_checkpoint');
-      final actual = await harness_runtime_methods.harnessCreateSessionCheckpoint(
+      final actual =
+          await harness_runtime_methods.harnessCreateSessionCheckpoint(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         label: 'label',
@@ -173,7 +196,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateSessionCheckpoint answers 401 with its declared error body', () async {
+    test(
+        'harnessCreateSessionCheckpoint answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_create_session_checkpoint', '401');
       await example.expectError(
         401,
@@ -196,7 +221,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateSessionFork answers 401 with its declared error body', () async {
+    test('harnessCreateSessionFork answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_create_session_fork', '401');
       await example.expectError(
         401,
@@ -219,7 +245,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateSessionInput answers 400 with its declared error body', () async {
+    test('harnessCreateSessionInput answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_create_session_input', '400');
       await example.expectError(
         400,
@@ -232,35 +259,49 @@ void main() {
     });
 
     test('harnessCreateSessionWorkspacePartUploadUrls', () async {
-      final example = MethodExample('harness_create_session_workspace_part_upload_urls');
-      final actual = await harness_runtime_methods.harnessCreateSessionWorkspacePartUploadUrls(
+      final example =
+          MethodExample('harness_create_session_workspace_part_upload_urls');
+      final actual = await harness_runtime_methods
+          .harnessCreateSessionWorkspacePartUploadUrls(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         transferId: 'tr_example',
-        partNumbers: (example.argument('partNumbers') as List).map((element) => (element as num).toInt()).toList(),
+        partNumbers: (example.argument('partNumbers') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateSessionWorkspacePartUploadUrls answers 400 with its declared error body', () async {
-      final example = MethodExample('harness_create_session_workspace_part_upload_urls', '400');
+    test(
+        'harnessCreateSessionWorkspacePartUploadUrls answers 400 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'harness_create_session_workspace_part_upload_urls', '400');
       await example.expectError(
         400,
-        () => harness_runtime_methods.harnessCreateSessionWorkspacePartUploadUrls(
+        () =>
+            harness_runtime_methods.harnessCreateSessionWorkspacePartUploadUrls(
           config,
           sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
           transferId: 'tr_example',
-          partNumbers: (example.argument('partNumbers') as List).map((element) => (element as num).toInt()).toList(),
+          partNumbers: (example.argument('partNumbers') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });
 
     test('harnessCreateSessionWorkspaceTransfer', () async {
-      final example = MethodExample('harness_create_session_workspace_transfer');
-      final actual = await harness_runtime_methods.harnessCreateSessionWorkspaceTransfer(
+      final example =
+          MethodExample('harness_create_session_workspace_transfer');
+      final actual =
+          await harness_runtime_methods.harnessCreateSessionWorkspaceTransfer(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-        direction: HarnessCreateSessionWorkspaceTransferRequestBodyDirection.fromJson('upload'),
+        direction:
+            HarnessCreateSessionWorkspaceTransferRequestBodyDirection.fromJson(
+                'upload'),
         path: 'example',
         isArchive: true,
         asArchive: true,
@@ -270,14 +311,18 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateSessionWorkspaceTransfer answers 400 with its declared error body', () async {
-      final example = MethodExample('harness_create_session_workspace_transfer', '400');
+    test(
+        'harnessCreateSessionWorkspaceTransfer answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('harness_create_session_workspace_transfer', '400');
       await example.expectError(
         400,
         () => harness_runtime_methods.harnessCreateSessionWorkspaceTransfer(
           config,
           sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-          direction: HarnessCreateSessionWorkspaceTransferRequestBodyDirection.fromJson('upload'),
+          direction: HarnessCreateSessionWorkspaceTransferRequestBodyDirection
+              .fromJson('upload'),
           path: 'example',
           isArchive: true,
           asArchive: true,
@@ -289,7 +334,8 @@ void main() {
 
     test('harnessCreateSessionWorkspaceUpload', () async {
       final example = MethodExample('harness_create_session_workspace_upload');
-      final actual = await harness_runtime_methods.harnessCreateSessionWorkspaceUpload(
+      final actual =
+          await harness_runtime_methods.harnessCreateSessionWorkspaceUpload(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         path: 'example',
@@ -300,8 +346,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateSessionWorkspaceUpload answers 400 with its declared error body', () async {
-      final example = MethodExample('harness_create_session_workspace_upload', '400');
+    test(
+        'harnessCreateSessionWorkspaceUpload answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('harness_create_session_workspace_upload', '400');
       await example.expectError(
         400,
         () => harness_runtime_methods.harnessCreateSessionWorkspaceUpload(
@@ -326,7 +375,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateTemplate answers 400 with its declared error body', () async {
+    test('harnessCreateTemplate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_create_template', '400');
       await example.expectError(
         400,
@@ -347,16 +397,19 @@ void main() {
         name: 'nightly-deploy-check',
         sessionMode: TriggerSessionMode.fromJson('fresh'),
         promptTemplate: 'Review the latest push and summarize risks.',
-        output: TriggerOutputWrite.fromJson((example.argument('output') as Map).cast<String, dynamic>()),
+        output: TriggerOutputWrite.fromJson(
+            (example.argument('output') as Map).cast<String, dynamic>()),
         sessionTemplate: '',
         boundSessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         webhook: CreateWebhookConfig.fromJson({'provider': 'github'}),
-        cron: CreateCronConfig.fromJson({'cron_expr': '0 9 * * 1-5', 'timezone': 'America/New_York'}),
+        cron: CreateCronConfig.fromJson(
+            {'cron_expr': '0 9 * * 1-5', 'timezone': 'America/New_York'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('harnessCreateTrigger answers 400 with its declared error body', () async {
+    test('harnessCreateTrigger answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_create_trigger', '400');
       await example.expectError(
         400,
@@ -366,24 +419,29 @@ void main() {
           name: 'nightly-deploy-check',
           sessionMode: TriggerSessionMode.fromJson('fresh'),
           promptTemplate: 'Review the latest push and summarize risks.',
-          output: TriggerOutputWrite.fromJson((example.argument('output') as Map).cast<String, dynamic>()),
+          output: TriggerOutputWrite.fromJson(
+              (example.argument('output') as Map).cast<String, dynamic>()),
           sessionTemplate: '',
           boundSessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
           webhook: CreateWebhookConfig.fromJson({'provider': 'github'}),
-          cron: CreateCronConfig.fromJson({'cron_expr': '0 9 * * 1-5', 'timezone': 'America/New_York'}),
+          cron: CreateCronConfig.fromJson(
+              {'cron_expr': '0 9 * * 1-5', 'timezone': 'America/New_York'}),
         ),
       );
     });
 
     test('harnessDeleteConfig', () async {
-      await harness_runtime_methods.harnessDeleteConfig(config, configId: '019fb39c-14d9-7080-933e-b9b90e25acda');
+      await harness_runtime_methods.harnessDeleteConfig(config,
+          configId: '019fb39c-14d9-7080-933e-b9b90e25acda');
     });
 
-    test('harnessDeleteConfig answers 400 with its declared error body', () async {
+    test('harnessDeleteConfig answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_delete_config', '400');
       await example.expectError(
         400,
-        () => harness_runtime_methods.harnessDeleteConfig(config, configId: '019fb39c-14d9-7080-933e-b9b90e25acda'),
+        () => harness_runtime_methods.harnessDeleteConfig(config,
+            configId: '019fb39c-14d9-7080-933e-b9b90e25acda'),
       );
     });
 
@@ -395,7 +453,8 @@ void main() {
       );
     });
 
-    test('harnessDeleteSession answers 401 with its declared error body', () async {
+    test('harnessDeleteSession answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_delete_session', '401');
       await example.expectError(
         401,
@@ -409,7 +468,8 @@ void main() {
 
     test('harnessDeleteSessionCheckpoint', () async {
       final example = MethodExample('harness_delete_session_checkpoint');
-      final actual = await harness_runtime_methods.harnessDeleteSessionCheckpoint(
+      final actual =
+          await harness_runtime_methods.harnessDeleteSessionCheckpoint(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         checkpointId: 'cp_9f2c1a4b',
@@ -417,7 +477,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessDeleteSessionCheckpoint answers 401 with its declared error body', () async {
+    test(
+        'harnessDeleteSessionCheckpoint answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_delete_session_checkpoint', '401');
       await example.expectError(
         401,
@@ -438,23 +500,28 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessDeleteTemplate answers 401 with its declared error body', () async {
+    test('harnessDeleteTemplate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_delete_template', '401');
       await example.expectError(
         401,
-        () => harness_runtime_methods.harnessDeleteTemplate(config, templateId: '11111111-2222-3333-4444-555555555555'),
+        () => harness_runtime_methods.harnessDeleteTemplate(config,
+            templateId: '11111111-2222-3333-4444-555555555555'),
       );
     });
 
     test('harnessDeleteTrigger', () async {
-      await harness_runtime_methods.harnessDeleteTrigger(config, triggerId: 'b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d');
+      await harness_runtime_methods.harnessDeleteTrigger(config,
+          triggerId: 'b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d');
     });
 
-    test('harnessDeleteTrigger answers 401 with its declared error body', () async {
+    test('harnessDeleteTrigger answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_delete_trigger', '401');
       await example.expectError(
         401,
-        () => harness_runtime_methods.harnessDeleteTrigger(config, triggerId: 'b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d'),
+        () => harness_runtime_methods.harnessDeleteTrigger(config,
+            triggerId: 'b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d'),
       );
     });
 
@@ -471,7 +538,8 @@ void main() {
       final example = MethodExample('harness_get_config', '400');
       await example.expectError(
         400,
-        () => harness_runtime_methods.harnessGetConfig(config, configId: '019fb39c-14d9-7080-933e-b9b90e25acda'),
+        () => harness_runtime_methods.harnessGetConfig(config,
+            configId: '019fb39c-14d9-7080-933e-b9b90e25acda'),
       );
     });
 
@@ -484,11 +552,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetSession answers 401 with its declared error body', () async {
+    test('harnessGetSession answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_session', '401');
       await example.expectError(
         401,
-        () => harness_runtime_methods.harnessGetSession(config, sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'),
+        () => harness_runtime_methods.harnessGetSession(config,
+            sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890'),
       );
     });
 
@@ -502,7 +572,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetSessionCheckpoint answers 401 with its declared error body', () async {
+    test('harnessGetSessionCheckpoint answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_session_checkpoint', '401');
       await example.expectError(
         401,
@@ -516,16 +587,18 @@ void main() {
 
     test('harnessGetSessionEvents', () async {
       final example = MethodExample('harness_get_session_events');
-      final actual = await harness_runtime_methods.harnessGetSessionEvents(
-        config,
-        sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-        replayOnly: false,
-        replayFrom: '',
-        cursor: '',
-        deviceId: '',
-        lastEventId: '01K9YQ0R2M4A7X',
-        xDeviceUuid: 'd1e2f3a4-b5c6-7890-abcd-ef1234567890',
-      ).first;
+      final actual = await harness_runtime_methods
+          .harnessGetSessionEvents(
+            config,
+            sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+            replayOnly: false,
+            replayFrom: '',
+            cursor: '',
+            deviceId: '',
+            lastEventId: '01K9YQ0R2M4A7X',
+            xDeviceUuid: 'd1e2f3a4-b5c6-7890-abcd-ef1234567890',
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -538,7 +611,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetSessionIngress answers 401 with its declared error body', () async {
+    test('harnessGetSessionIngress answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_session_ingress', '401');
       await example.expectError(
         401,
@@ -559,7 +633,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetSessionPortForward answers 401 with its declared error body', () async {
+    test(
+        'harnessGetSessionPortForward answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_session_port_forward', '401');
       await example.expectError(
         401,
@@ -572,7 +648,8 @@ void main() {
     });
 
     test('harnessGetSessionWorkspaceDownload', () async {
-      final actual = await harness_runtime_methods.harnessGetSessionWorkspaceDownload(
+      final actual =
+          await harness_runtime_methods.harnessGetSessionWorkspaceDownload(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         path: 'example',
@@ -581,8 +658,11 @@ void main() {
       expect(actual.length, 12);
     });
 
-    test('harnessGetSessionWorkspaceDownload answers 400 with its declared error body', () async {
-      final example = MethodExample('harness_get_session_workspace_download', '400');
+    test(
+        'harnessGetSessionWorkspaceDownload answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('harness_get_session_workspace_download', '400');
       await example.expectError(
         400,
         () => harness_runtime_methods.harnessGetSessionWorkspaceDownload(
@@ -596,7 +676,8 @@ void main() {
 
     test('harnessGetSessionWorkspaceTransfer', () async {
       final example = MethodExample('harness_get_session_workspace_transfer');
-      final actual = await harness_runtime_methods.harnessGetSessionWorkspaceTransfer(
+      final actual =
+          await harness_runtime_methods.harnessGetSessionWorkspaceTransfer(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         transferId: 'tr_example',
@@ -604,8 +685,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetSessionWorkspaceTransfer answers 401 with its declared error body', () async {
-      final example = MethodExample('harness_get_session_workspace_transfer', '401');
+    test(
+        'harnessGetSessionWorkspaceTransfer answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('harness_get_session_workspace_transfer', '401');
       await example.expectError(
         401,
         () => harness_runtime_methods.harnessGetSessionWorkspaceTransfer(
@@ -625,11 +709,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetTemplate answers 401 with its declared error body', () async {
+    test('harnessGetTemplate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_template', '401');
       await example.expectError(
         401,
-        () => harness_runtime_methods.harnessGetTemplate(config, templateId: '11111111-2222-3333-4444-555555555555'),
+        () => harness_runtime_methods.harnessGetTemplate(config,
+            templateId: '11111111-2222-3333-4444-555555555555'),
       );
     });
 
@@ -643,7 +729,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetTemplateBuild answers 401 with its declared error body', () async {
+    test('harnessGetTemplateBuild answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_template_build', '401');
       await example.expectError(
         401,
@@ -664,11 +751,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetTrigger answers 401 with its declared error body', () async {
+    test('harnessGetTrigger answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_trigger', '401');
       await example.expectError(
         401,
-        () => harness_runtime_methods.harnessGetTrigger(config, triggerId: 'b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d'),
+        () => harness_runtime_methods.harnessGetTrigger(config,
+            triggerId: 'b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d'),
       );
     });
 
@@ -681,7 +770,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetTriggerBySession answers 401 with its declared error body', () async {
+    test('harnessGetTriggerBySession answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_trigger_by_session', '401');
       await example.expectError(
         401,
@@ -702,7 +792,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessGetTriggerExecution answers 401 with its declared error body', () async {
+    test('harnessGetTriggerExecution answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_get_trigger_execution', '401');
       await example.expectError(
         401,
@@ -725,11 +816,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessListConfigs answers 400 with its declared error body', () async {
+    test('harnessListConfigs answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_configs', '400');
       await example.expectError(
         400,
-        () => harness_runtime_methods.harnessListConfigs(config, pageSize: 50, pageToken: '', search: 'support'),
+        () => harness_runtime_methods.harnessListConfigs(config,
+            pageSize: 50, pageToken: '', search: 'support'),
       );
     });
 
@@ -740,12 +833,14 @@ void main() {
         configId: '019fb39c-14d9-7080-933e-b9b90e25acda',
         pageSize: 50,
         pageToken: '',
-        status: HarnessListConfigSessionsStatus.fromJson('SESSION_STATUS_READY'),
+        status:
+            HarnessListConfigSessionsStatus.fromJson('SESSION_STATUS_READY'),
       );
       example.expectAnswer(actual);
     });
 
-    test('harnessListConfigSessions answers 400 with its declared error body', () async {
+    test('harnessListConfigSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_config_sessions', '400');
       await example.expectError(
         400,
@@ -754,28 +849,33 @@ void main() {
           configId: '019fb39c-14d9-7080-933e-b9b90e25acda',
           pageSize: 50,
           pageToken: '',
-          status: HarnessListConfigSessionsStatus.fromJson('SESSION_STATUS_READY'),
+          status:
+              HarnessListConfigSessionsStatus.fromJson('SESSION_STATUS_READY'),
         ),
       );
     });
 
     test('harnessListReusableSessions', () async {
       final example = MethodExample('harness_list_reusable_sessions');
-      final actual = await harness_runtime_methods.harnessListReusableSessions(config, pageSize: 50, pageToken: '');
+      final actual = await harness_runtime_methods
+          .harnessListReusableSessions(config, pageSize: 50, pageToken: '');
       example.expectAnswer(actual);
     });
 
-    test('harnessListReusableSessions answers 401 with its declared error body', () async {
+    test('harnessListReusableSessions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_reusable_sessions', '401');
       await example.expectError(
         401,
-        () => harness_runtime_methods.harnessListReusableSessions(config, pageSize: 50, pageToken: ''),
+        () => harness_runtime_methods.harnessListReusableSessions(config,
+            pageSize: 50, pageToken: ''),
       );
     });
 
     test('harnessListSessionCheckpoints', () async {
       final example = MethodExample('harness_list_session_checkpoints');
-      final actual = await harness_runtime_methods.harnessListSessionCheckpoints(
+      final actual =
+          await harness_runtime_methods.harnessListSessionCheckpoints(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         pageSize: 50,
@@ -784,7 +884,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessListSessionCheckpoints answers 400 with its declared error body', () async {
+    test(
+        'harnessListSessionCheckpoints answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_session_checkpoints', '400');
       await example.expectError(
         400,
@@ -810,7 +912,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessListSessions answers 400 with its declared error body', () async {
+    test('harnessListSessions answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_sessions', '400');
       await example.expectError(
         400,
@@ -827,13 +930,18 @@ void main() {
 
     test('harnessListSessionSandboxSizes', () async {
       final example = MethodExample('harness_list_session_sandbox_sizes');
-      final actual = await harness_runtime_methods.harnessListSessionSandboxSizes(config);
+      final actual =
+          await harness_runtime_methods.harnessListSessionSandboxSizes(config);
       example.expectAnswer(actual);
     });
 
-    test('harnessListSessionSandboxSizes answers 401 with its declared error body', () async {
-      final example = MethodExample('harness_list_session_sandbox_sizes', '401');
-      await example.expectError(401, () => harness_runtime_methods.harnessListSessionSandboxSizes(config));
+    test(
+        'harnessListSessionSandboxSizes answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('harness_list_session_sandbox_sizes', '401');
+      await example.expectError(401,
+          () => harness_runtime_methods.harnessListSessionSandboxSizes(config));
     });
 
     test('harnessListTemplateBuilds', () async {
@@ -847,7 +955,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessListTemplateBuilds answers 401 with its declared error body', () async {
+    test('harnessListTemplateBuilds answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_template_builds', '401');
       await example.expectError(
         401,
@@ -862,15 +971,18 @@ void main() {
 
     test('harnessListTemplates', () async {
       final example = MethodExample('harness_list_templates');
-      final actual = await harness_runtime_methods.harnessListTemplates(config, pageSize: 50, pageToken: '');
+      final actual = await harness_runtime_methods.harnessListTemplates(config,
+          pageSize: 50, pageToken: '');
       example.expectAnswer(actual);
     });
 
-    test('harnessListTemplates answers 401 with its declared error body', () async {
+    test('harnessListTemplates answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_templates', '401');
       await example.expectError(
         401,
-        () => harness_runtime_methods.harnessListTemplates(config, pageSize: 50, pageToken: ''),
+        () => harness_runtime_methods.harnessListTemplates(config,
+            pageSize: 50, pageToken: ''),
       );
     });
 
@@ -886,7 +998,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessListTriggerExecutions answers 401 with its declared error body', () async {
+    test(
+        'harnessListTriggerExecutions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_trigger_executions', '401');
       await example.expectError(
         401,
@@ -912,7 +1026,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessListTriggers answers 400 with its declared error body', () async {
+    test('harnessListTriggers answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_triggers', '400');
       await example.expectError(
         400,
@@ -928,13 +1043,16 @@ void main() {
 
     test('harnessListWebhookProviders', () async {
       final example = MethodExample('harness_list_webhook_providers');
-      final actual = await harness_runtime_methods.harnessListWebhookProviders(config);
+      final actual =
+          await harness_runtime_methods.harnessListWebhookProviders(config);
       example.expectAnswer(actual);
     });
 
-    test('harnessListWebhookProviders answers 401 with its declared error body', () async {
+    test('harnessListWebhookProviders answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_list_webhook_providers', '401');
-      await example.expectError(401, () => harness_runtime_methods.harnessListWebhookProviders(config));
+      await example.expectError(401,
+          () => harness_runtime_methods.harnessListWebhookProviders(config));
     });
 
     test('harnessPostSessionHitl', () async {
@@ -949,7 +1067,8 @@ void main() {
       );
     });
 
-    test('harnessPostSessionHitl answers 400 with its declared error body', () async {
+    test('harnessPostSessionHitl answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_post_session_hitl', '400');
       await example.expectError(
         400,
@@ -973,7 +1092,8 @@ void main() {
       );
     });
 
-    test('harnessPostSessionPause answers 401 with its declared error body', () async {
+    test('harnessPostSessionPause answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_post_session_pause', '401');
       await example.expectError(
         401,
@@ -993,7 +1113,8 @@ void main() {
       );
     });
 
-    test('harnessPostSessionResume answers 401 with its declared error body', () async {
+    test('harnessPostSessionResume answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_post_session_resume', '401');
       await example.expectError(
         401,
@@ -1007,7 +1128,8 @@ void main() {
 
     test('harnessPostSessionSandboxExec', () async {
       final example = MethodExample('harness_post_session_sandbox_exec');
-      final actual = await harness_runtime_methods.harnessPostSessionSandboxExec(
+      final actual =
+          await harness_runtime_methods.harnessPostSessionSandboxExec(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         argv: ['uname', '-a'],
@@ -1018,7 +1140,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessPostSessionSandboxExec answers 400 with its declared error body', () async {
+    test(
+        'harnessPostSessionSandboxExec answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_post_session_sandbox_exec', '400');
       await example.expectError(
         400,
@@ -1035,7 +1159,8 @@ void main() {
 
     test('harnessPostTriggerRotateSecret', () async {
       final example = MethodExample('harness_post_trigger_rotate_secret');
-      final actual = await harness_runtime_methods.harnessPostTriggerRotateSecret(
+      final actual =
+          await harness_runtime_methods.harnessPostTriggerRotateSecret(
         config,
         triggerId: 'b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d',
         gracePeriodSeconds: 300,
@@ -1043,8 +1168,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessPostTriggerRotateSecret answers 400 with its declared error body', () async {
-      final example = MethodExample('harness_post_trigger_rotate_secret', '400');
+    test(
+        'harnessPostTriggerRotateSecret answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('harness_post_trigger_rotate_secret', '400');
       await example.expectError(
         400,
         () => harness_runtime_methods.harnessPostTriggerRotateSecret(
@@ -1065,7 +1193,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessPostTriggerWebhook answers 400 with its declared error body', () async {
+    test('harnessPostTriggerWebhook answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_post_trigger_webhook', '400');
       await example.expectError(
         400,
@@ -1079,7 +1208,8 @@ void main() {
 
     test('harnessRevertSessionCheckpoint', () async {
       final example = MethodExample('harness_revert_session_checkpoint');
-      final actual = await harness_runtime_methods.harnessRevertSessionCheckpoint(
+      final actual =
+          await harness_runtime_methods.harnessRevertSessionCheckpoint(
         config,
         sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         checkpointId: 'cp_9f2c1a4b',
@@ -1087,7 +1217,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessRevertSessionCheckpoint answers 401 with its declared error body', () async {
+    test(
+        'harnessRevertSessionCheckpoint answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_revert_session_checkpoint', '401');
       await example.expectError(
         401,
@@ -1109,7 +1241,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessUpdateSession answers 400 with its declared error body', () async {
+    test('harnessUpdateSession answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_update_session', '400');
       await example.expectError(
         400,
@@ -1132,7 +1265,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('harnessUpdateTemplate answers 401 with its declared error body', () async {
+    test('harnessUpdateTemplate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('harness_update_template', '401');
       await example.expectError(
         401,
@@ -1153,15 +1287,18 @@ void main() {
         name: 'nightly-deploy-check',
         status: TriggerStatus.fromJson('active'),
         promptTemplate: 'Review the latest push and summarize risks.',
-        output: TriggerOutputWrite.fromJson((example.argument('output') as Map).cast<String, dynamic>()),
+        output: TriggerOutputWrite.fromJson(
+            (example.argument('output') as Map).cast<String, dynamic>()),
         sessionTemplate: '',
         boundSessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-        cron: CreateCronConfig.fromJson({'cron_expr': '0 9 * * 1-5', 'timezone': 'America/New_York'}),
+        cron: CreateCronConfig.fromJson(
+            {'cron_expr': '0 9 * * 1-5', 'timezone': 'America/New_York'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('harnessUpdateTrigger answers 400 with its declared error body', () async {
+    test('harnessUpdateTrigger answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_update_trigger', '400');
       await example.expectError(
         400,
@@ -1171,10 +1308,12 @@ void main() {
           name: 'nightly-deploy-check',
           status: TriggerStatus.fromJson('active'),
           promptTemplate: 'Review the latest push and summarize risks.',
-          output: TriggerOutputWrite.fromJson((example.argument('output') as Map).cast<String, dynamic>()),
+          output: TriggerOutputWrite.fromJson(
+              (example.argument('output') as Map).cast<String, dynamic>()),
           sessionTemplate: '',
           boundSessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
-          cron: CreateCronConfig.fromJson({'cron_expr': '0 9 * * 1-5', 'timezone': 'America/New_York'}),
+          cron: CreateCronConfig.fromJson(
+              {'cron_expr': '0 9 * * 1-5', 'timezone': 'America/New_York'}),
         ),
       );
     });
@@ -1183,34 +1322,38 @@ void main() {
       final example = MethodExample('harness_validate_session_policy');
       final actual = await harness_runtime_methods.harnessValidateSessionPolicy(
         config,
-        apiVersion: AgentManifestApiVersion.fromJson('agents.digitalocean.com/v1alpha1'),
+        apiVersion: AgentManifestApiVersion.fromJson(
+            'agents.digitalocean.com/v1alpha1'),
         kind: AgentManifestKind.fromJson('Agent'),
         metadata: AgentManifestMetadata.fromJson({
           'name': 'example',
           'description': 'Use when ...',
-          'labels': <String,
-          dynamic>{},
+          'labels': <String, dynamic>{},
         }),
-        spec: AgentManifestSpec.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+        spec: AgentManifestSpec.fromJson(
+            (example.argument('spec') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('harnessValidateSessionPolicy answers 400 with its declared error body', () async {
+    test(
+        'harnessValidateSessionPolicy answers 400 with its declared error body',
+        () async {
       final example = MethodExample('harness_validate_session_policy', '400');
       await example.expectError(
         400,
         () => harness_runtime_methods.harnessValidateSessionPolicy(
           config,
-          apiVersion: AgentManifestApiVersion.fromJson('agents.digitalocean.com/v1alpha1'),
+          apiVersion: AgentManifestApiVersion.fromJson(
+              'agents.digitalocean.com/v1alpha1'),
           kind: AgentManifestKind.fromJson('Agent'),
           metadata: AgentManifestMetadata.fromJson({
             'name': 'example',
             'description': 'Use when ...',
-            'labels': <String,
-            dynamic>{},
+            'labels': <String, dynamic>{},
           }),
-          spec: AgentManifestSpec.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+          spec: AgentManifestSpec.fromJson(
+              (example.argument('spec') as Map).cast<String, dynamic>()),
         ),
       );
     });

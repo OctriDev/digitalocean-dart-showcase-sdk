@@ -15,18 +15,22 @@ class EmailNotificationConfig implements SdkJsonModel {
 
   EmailNotificationConfig Function({String to}) get copyWith => _copyWith;
 
-  EmailNotificationConfig _copyWith({Object? to = sdkOmittedValue}) => EmailNotificationConfig(
-    to: identical(to, sdkOmittedValue) ? this.to : to as String,
-  );
+  EmailNotificationConfig _copyWith({Object? to = sdkOmittedValue}) =>
+      EmailNotificationConfig(
+        to: identical(to, sdkOmittedValue) ? this.to : to as String,
+      );
 
-  factory EmailNotificationConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmailNotificationConfig(
-    to: sdkRequired<String>(json['to'] as String?, 'to'),
-  ), json);
+  factory EmailNotificationConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmailNotificationConfig(
+            to: sdkRequired<String>(json['to'] as String?, 'to'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'to': to,
-  };
+        'to': to,
+      };
 }
 
 /// Metrics query that the alert rule evaluates. `metric` must be a dotted
@@ -37,15 +41,19 @@ class MetricsQuery implements SdkJsonModel {
   /// Dotted OpenTelemetry metric name to evaluate
   /// (for example `do.droplets.cpu_utilization`).
   final String metric;
+
   /// Optional label filters applied to the metric series.
   final List<QueryFilter>? filters;
+
   /// Optional list of DigitalOcean resource URNs the rule applies to. Empty or
   /// omitted means the rule is not scoped to specific resources.
   final List<String>? resourceUrns;
+
   /// Optional resource tags used to select matching resources.
   final List<String>? tags;
 
-  const MetricsQuery({required this.metric, this.filters, this.resourceUrns, this.tags});
+  const MetricsQuery(
+      {required this.metric, this.filters, this.resourceUrns, this.tags});
 
   MetricsQuery Function({
     String metric,
@@ -59,33 +67,48 @@ class MetricsQuery implements SdkJsonModel {
     Object? filters = sdkOmittedValue,
     Object? resourceUrns = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => MetricsQuery(
-    metric: identical(metric, sdkOmittedValue) ? this.metric : metric as String,
-    filters: identical(filters, sdkOmittedValue) ? this.filters : filters as List<QueryFilter>?,
-    resourceUrns: identical(resourceUrns, sdkOmittedValue) ? this.resourceUrns : resourceUrns as List<String>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  }) =>
+      MetricsQuery(
+        metric:
+            identical(metric, sdkOmittedValue) ? this.metric : metric as String,
+        filters: identical(filters, sdkOmittedValue)
+            ? this.filters
+            : filters as List<QueryFilter>?,
+        resourceUrns: identical(resourceUrns, sdkOmittedValue)
+            ? this.resourceUrns
+            : resourceUrns as List<String>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
-  factory MetricsQuery.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MetricsQuery(
-    metric: sdkRequired<String>(json['metric'] as String?, 'metric'),
-    filters: (json['filters'] as List?)?.map((e) => QueryFilter.fromJson(e as Map<String, dynamic>)).toList(),
-    resourceUrns: (json['resource_urns'] as List?)?.map((e) => e as String).toList(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory MetricsQuery.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MetricsQuery(
+        metric: sdkRequired<String>(json['metric'] as String?, 'metric'),
+        filters: (json['filters'] as List?)
+            ?.map((e) => QueryFilter.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        resourceUrns:
+            (json['resource_urns'] as List?)?.map((e) => e as String).toList(),
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'metric': metric,
-    if (filters case final value?) 'filters': value.map((item) => item.toJson()).toList(),
-    if (resourceUrns case final value?) 'resource_urns': value,
-    if (tags case final value?) 'tags': value,
-  };
+        'metric': metric,
+        if (filters case final value?)
+          'filters': value.map((item) => item.toJson()).toList(),
+        if (resourceUrns case final value?) 'resource_urns': value,
+        if (tags case final value?) 'tags': value,
+      };
 }
 
 /// A filter applied to the metrics query.
 class QueryFilter implements SdkJsonModel {
   /// The metric label or field to filter on.
   final String field;
+
   /// Comparison operator for the filter. Allowed values:
   /// - `FILTER_OPERATOR_EQUAL` = equal
   /// - `FILTER_OPERATOR_NOT_EQUAL` = `not_equal`
@@ -94,38 +117,50 @@ class QueryFilter implements SdkJsonModel {
   /// - `FILTER_OPERATOR_GREATER_THAN` = `greater_than`
   /// - `FILTER_OPERATOR_GREATER_THAN_OR_EQUAL` = `greater_than_or_equal`
   final QueryFilterOperator operator_;
+
   /// Value compared against the field.
   final String value;
 
-  const QueryFilter({required this.field, required this.operator_, required this.value});
+  const QueryFilter(
+      {required this.field, required this.operator_, required this.value});
 
-  QueryFilter Function({String field, QueryFilterOperator operator_, String value}) get copyWith => _copyWith;
+  QueryFilter Function(
+      {String field,
+      QueryFilterOperator operator_,
+      String value}) get copyWith => _copyWith;
 
   QueryFilter _copyWith({
     Object? field = sdkOmittedValue,
     Object? operator_ = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => QueryFilter(
-    field: identical(field, sdkOmittedValue) ? this.field : field as String,
-    operator_: identical(operator_, sdkOmittedValue) ? this.operator_ : operator_ as QueryFilterOperator,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      QueryFilter(
+        field: identical(field, sdkOmittedValue) ? this.field : field as String,
+        operator_: identical(operator_, sdkOmittedValue)
+            ? this.operator_
+            : operator_ as QueryFilterOperator,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory QueryFilter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(QueryFilter(
-    field: sdkRequired<String>(json['field'] as String?, 'field'),
-    operator_: sdkRequired<QueryFilterOperator>(
-      json['operator'] != null ? QueryFilterOperator.fromJson(json['operator'] as String) : null,
-      'operator',
-    ),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory QueryFilter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      QueryFilter(
+        field: sdkRequired<String>(json['field'] as String?, 'field'),
+        operator_: sdkRequired<QueryFilterOperator>(
+          json['operator'] != null
+              ? QueryFilterOperator.fromJson(json['operator'] as String)
+              : null,
+          'operator',
+        ),
+        value: sdkRequired<String>(json['value'] as String?, 'value'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'field': field,
-    'operator': operator_.toJson(),
-    'value': value,
-  };
+        'field': field,
+        'operator': operator_.toJson(),
+        'value': value,
+      };
 }
 
 /// Indicates whether a secret credential is configured without exposing its
@@ -139,48 +174,67 @@ class SecretStatus implements SdkJsonModel {
 
   SecretStatus Function({bool configured}) get copyWith => _copyWith;
 
-  SecretStatus _copyWith({Object? configured = sdkOmittedValue}) => SecretStatus(
-    configured: identical(configured, sdkOmittedValue) ? this.configured : configured as bool,
-  );
+  SecretStatus _copyWith({Object? configured = sdkOmittedValue}) =>
+      SecretStatus(
+        configured: identical(configured, sdkOmittedValue)
+            ? this.configured
+            : configured as bool,
+      );
 
-  factory SecretStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SecretStatus(
-    configured: sdkRequired<bool>(json['configured'] as bool?, 'configured'),
-  ), json);
+  factory SecretStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SecretStatus(
+        configured:
+            sdkRequired<bool>(json['configured'] as bool?, 'configured'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'configured': configured,
-  };
+        'configured': configured,
+      };
 }
 
 /// A single span returned by a spans search.
 class SpanRecord implements SdkJsonModel {
   /// The trace identifier the span belongs to.
   final String? traceId;
+
   /// The span identifier.
   final String? spanId;
+
   /// The parent span identifier. Omitted for root spans.
   final String? parentSpanId;
+
   /// The span start time.
   final String? startTime;
+
   /// The span end time.
   final String? endTime;
+
   /// The span duration in nanoseconds.
   final int? durationNs;
+
   /// The span name.
   final String? name;
+
   /// The span kind.
   final String? kind;
+
   /// The span status code.
   final String? statusCode;
+
   /// The span status message. Omitted when empty.
   final String? statusMessage;
+
   /// The name of the service that emitted the span.
   final String? serviceName;
+
   /// Resource attributes associated with the span.
   final Map<String, String>? resource;
+
   /// Span attributes.
   final Map<String, String>? attributes;
+
   /// The datacenter region slug the span was queried from.
   final String? region;
 
@@ -233,59 +287,88 @@ class SpanRecord implements SdkJsonModel {
     Object? resource = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
     Object? region = sdkOmittedValue,
-  }) => SpanRecord(
-    traceId: identical(traceId, sdkOmittedValue) ? this.traceId : traceId as String?,
-    spanId: identical(spanId, sdkOmittedValue) ? this.spanId : spanId as String?,
-    parentSpanId: identical(parentSpanId, sdkOmittedValue) ? this.parentSpanId : parentSpanId as String?,
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as String?,
-    endTime: identical(endTime, sdkOmittedValue) ? this.endTime : endTime as String?,
-    durationNs: identical(durationNs, sdkOmittedValue) ? this.durationNs : durationNs as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as String?,
-    statusCode: identical(statusCode, sdkOmittedValue) ? this.statusCode : statusCode as String?,
-    statusMessage: identical(statusMessage, sdkOmittedValue) ? this.statusMessage : statusMessage as String?,
-    serviceName: identical(serviceName, sdkOmittedValue) ? this.serviceName : serviceName as String?,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as Map<String, String>?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, String>?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-  );
+  }) =>
+      SpanRecord(
+        traceId: identical(traceId, sdkOmittedValue)
+            ? this.traceId
+            : traceId as String?,
+        spanId: identical(spanId, sdkOmittedValue)
+            ? this.spanId
+            : spanId as String?,
+        parentSpanId: identical(parentSpanId, sdkOmittedValue)
+            ? this.parentSpanId
+            : parentSpanId as String?,
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as String?,
+        endTime: identical(endTime, sdkOmittedValue)
+            ? this.endTime
+            : endTime as String?,
+        durationNs: identical(durationNs, sdkOmittedValue)
+            ? this.durationNs
+            : durationNs as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        kind: identical(kind, sdkOmittedValue) ? this.kind : kind as String?,
+        statusCode: identical(statusCode, sdkOmittedValue)
+            ? this.statusCode
+            : statusCode as String?,
+        statusMessage: identical(statusMessage, sdkOmittedValue)
+            ? this.statusMessage
+            : statusMessage as String?,
+        serviceName: identical(serviceName, sdkOmittedValue)
+            ? this.serviceName
+            : serviceName as String?,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as Map<String, String>?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, String>?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+      );
 
-  factory SpanRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpanRecord(
-    traceId: json['traceId'] as String?,
-    spanId: json['spanId'] as String?,
-    parentSpanId: json['parentSpanId'] as String?,
-    startTime: json['startTime'] as String?,
-    endTime: json['endTime'] as String?,
-    durationNs: (json['durationNs'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    kind: json['kind'] as String?,
-    statusCode: json['statusCode'] as String?,
-    statusMessage: json['statusMessage'] as String?,
-    serviceName: json['serviceName'] as String?,
-    resource: json['resource'] == null ? null : Map<String, dynamic>.from(json['resource'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    attributes: json['attributes'] == null ? null : Map<String, dynamic>.from(json['attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    region: json['region'] as String?,
-  ), json);
+  factory SpanRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SpanRecord(
+        traceId: json['traceId'] as String?,
+        spanId: json['spanId'] as String?,
+        parentSpanId: json['parentSpanId'] as String?,
+        startTime: json['startTime'] as String?,
+        endTime: json['endTime'] as String?,
+        durationNs: (json['durationNs'] as num?)?.toInt(),
+        name: json['name'] as String?,
+        kind: json['kind'] as String?,
+        statusCode: json['statusCode'] as String?,
+        statusMessage: json['statusMessage'] as String?,
+        serviceName: json['serviceName'] as String?,
+        resource: json['resource'] == null
+            ? null
+            : Map<String, dynamic>.from(json['resource'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        attributes: json['attributes'] == null
+            ? null
+            : Map<String, dynamic>.from(json['attributes'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        region: json['region'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (traceId case final value?) 'traceId': value,
-    if (spanId case final value?) 'spanId': value,
-    if (parentSpanId case final value?) 'parentSpanId': value,
-    if (startTime case final value?) 'startTime': value,
-    if (endTime case final value?) 'endTime': value,
-    if (durationNs case final value?) 'durationNs': value,
-    if (name case final value?) 'name': value,
-    if (kind case final value?) 'kind': value,
-    if (statusCode case final value?) 'statusCode': value,
-    if (statusMessage case final value?) 'statusMessage': value,
-    if (serviceName case final value?) 'serviceName': value,
-    if (resource case final value?) 'resource': value,
-    if (attributes case final value?) 'attributes': value,
-    if (region case final value?) 'region': value,
-  };
+        if (traceId case final value?) 'traceId': value,
+        if (spanId case final value?) 'spanId': value,
+        if (parentSpanId case final value?) 'parentSpanId': value,
+        if (startTime case final value?) 'startTime': value,
+        if (endTime case final value?) 'endTime': value,
+        if (durationNs case final value?) 'durationNs': value,
+        if (name case final value?) 'name': value,
+        if (kind case final value?) 'kind': value,
+        if (statusCode case final value?) 'statusCode': value,
+        if (statusMessage case final value?) 'statusMessage': value,
+        if (serviceName case final value?) 'serviceName': value,
+        if (resource case final value?) 'resource': value,
+        if (attributes case final value?) 'attributes': value,
+        if (region case final value?) 'region': value,
+      };
 }

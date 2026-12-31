@@ -8,17 +8,22 @@ part of 'dedicated_inference.dart';
 class DedicatedInferenceAccessToken implements SdkJsonModel {
   /// Unique ID of the token.
   final String? id;
+
   /// Name of the token.
   final String? name;
+
   /// Token value; only returned once on create. Store securely.
   final String? value;
+
   /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// When true, the token is managed by DigitalOcean (for example, system-provisioned). When false, the token was
   /// created by the user.
   final bool? isManaged;
 
-  const DedicatedInferenceAccessToken({this.id, this.name, this.value, this.createdAt, this.isManaged});
+  const DedicatedInferenceAccessToken(
+      {this.id, this.name, this.value, this.createdAt, this.isManaged});
 
   DedicatedInferenceAccessToken Function({
     String? id,
@@ -34,29 +39,37 @@ class DedicatedInferenceAccessToken implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? isManaged = sdkOmittedValue,
-  }) => DedicatedInferenceAccessToken(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    isManaged: identical(isManaged, sdkOmittedValue) ? this.isManaged : isManaged as bool?,
-  );
+  }) =>
+      DedicatedInferenceAccessToken(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        isManaged: identical(isManaged, sdkOmittedValue)
+            ? this.isManaged
+            : isManaged as bool?,
+      );
 
   factory DedicatedInferenceAccessToken.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceAccessToken(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    value: json['value'] as String?,
-    createdAt: json['created_at'] as String?,
-    isManaged: json['is_managed'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          DedicatedInferenceAccessToken(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            value: json['value'] as String?,
+            createdAt: json['created_at'] as String?,
+            isManaged: json['is_managed'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (value case final value?) 'value': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (isManaged case final value?) 'is_managed': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (value case final value?) 'value': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (isManaged case final value?) 'is_managed': value,
+      };
 }

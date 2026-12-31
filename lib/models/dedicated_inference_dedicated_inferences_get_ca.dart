@@ -14,15 +14,17 @@ class CaCertificate implements SdkJsonModel {
   CaCertificate Function({String cert}) get copyWith => _copyWith;
 
   CaCertificate _copyWith({Object? cert = sdkOmittedValue}) => CaCertificate(
-    cert: identical(cert, sdkOmittedValue) ? this.cert : cert as String,
-  );
+        cert: identical(cert, sdkOmittedValue) ? this.cert : cert as String,
+      );
 
-  factory CaCertificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CaCertificate(
-    cert: sdkRequired<String>(json['cert'] as String?, 'cert'),
-  ), json);
+  factory CaCertificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CaCertificate(
+        cert: sdkRequired<String>(json['cert'] as String?, 'cert'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cert': cert,
-  };
+        'cert': cert,
+      };
 }

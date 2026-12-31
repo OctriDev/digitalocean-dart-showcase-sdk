@@ -11,23 +11,33 @@ class DedicatedInferenceResponse implements SdkJsonModel {
 
   const DedicatedInferenceResponse({this.dedicatedInference});
 
-  DedicatedInferenceResponse Function({DedicatedInference? dedicatedInference}) get copyWith => _copyWith;
+  DedicatedInferenceResponse Function({DedicatedInference? dedicatedInference})
+      get copyWith => _copyWith;
 
-  DedicatedInferenceResponse _copyWith({Object? dedicatedInference = sdkOmittedValue}) => DedicatedInferenceResponse(
-    dedicatedInference: identical(
-      dedicatedInference,
-      sdkOmittedValue,
-    ) ? this.dedicatedInference : dedicatedInference as DedicatedInference?,
-  );
+  DedicatedInferenceResponse _copyWith(
+          {Object? dedicatedInference = sdkOmittedValue}) =>
+      DedicatedInferenceResponse(
+        dedicatedInference: identical(
+          dedicatedInference,
+          sdkOmittedValue,
+        )
+            ? this.dedicatedInference
+            : dedicatedInference as DedicatedInference?,
+      );
 
-  factory DedicatedInferenceResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DedicatedInferenceResponse(
-    dedicatedInference: json['dedicated_inference'] != null ? DedicatedInference.fromJson(
-      json['dedicated_inference'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DedicatedInferenceResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceResponse(
+            dedicatedInference: json['dedicated_inference'] != null
+                ? DedicatedInference.fromJson(
+                    json['dedicated_inference'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dedicatedInference case final value?) 'dedicated_inference': value.toJson(),
-  };
+        if (dedicatedInference case final value?)
+          'dedicated_inference': value.toJson(),
+      };
 }

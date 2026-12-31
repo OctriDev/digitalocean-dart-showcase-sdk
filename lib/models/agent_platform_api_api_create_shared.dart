@@ -5,41 +5,52 @@ part of 'agent_platform_api_api_create.dart';
 
 // agent_platform_api_api_create domain models
 /// Request for pre-signed URL's to upload files for KB Data Sources
-class ApiCreateDataSourceFileUploadPresignedUrlsInputPublic implements SdkJsonModel {
+class ApiCreateDataSourceFileUploadPresignedUrlsInputPublic
+    implements SdkJsonModel {
   /// A list of files to generate presigned URLs for.
   final List<ApiPresignedUrlFile>? files;
 
   const ApiCreateDataSourceFileUploadPresignedUrlsInputPublic({this.files});
 
   ApiCreateDataSourceFileUploadPresignedUrlsInputPublic Function(
-    {List<ApiPresignedUrlFile>? files}
-  ) get copyWith => _copyWith;
+      {List<ApiPresignedUrlFile>? files}) get copyWith => _copyWith;
 
   ApiCreateDataSourceFileUploadPresignedUrlsInputPublic _copyWith(
-    {Object? files = sdkOmittedValue}
-  ) => ApiCreateDataSourceFileUploadPresignedUrlsInputPublic(
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<ApiPresignedUrlFile>?,
-  );
+          {Object? files = sdkOmittedValue}) =>
+      ApiCreateDataSourceFileUploadPresignedUrlsInputPublic(
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<ApiPresignedUrlFile>?,
+      );
 
-  factory ApiCreateDataSourceFileUploadPresignedUrlsInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateDataSourceFileUploadPresignedUrlsInputPublic(
-    files: (json['files'] as List?)?.map((e) => ApiPresignedUrlFile.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiCreateDataSourceFileUploadPresignedUrlsInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateDataSourceFileUploadPresignedUrlsInputPublic(
+            files: (json['files'] as List?)
+                ?.map((e) =>
+                    ApiPresignedUrlFile.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (files case final value?) 'files': value.map((item) => item.toJson()).toList(),
-  };
+        if (files case final value?)
+          'files': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Response with pre-signed urls to upload files.
 class ApiCreateDataSourceFileUploadPresignedUrlsOutput implements SdkJsonModel {
   /// The ID generated for the request for Presigned URLs.
   final String? requestId;
+
   /// A list of generated presigned URLs and object keys, one per file.
   final List<ApiFilePresignedUrlResponse>? uploads;
 
-  const ApiCreateDataSourceFileUploadPresignedUrlsOutput({this.requestId, this.uploads});
+  const ApiCreateDataSourceFileUploadPresignedUrlsOutput(
+      {this.requestId, this.uploads});
 
   ApiCreateDataSourceFileUploadPresignedUrlsOutput Function({
     String? requestId,
@@ -49,22 +60,32 @@ class ApiCreateDataSourceFileUploadPresignedUrlsOutput implements SdkJsonModel {
   ApiCreateDataSourceFileUploadPresignedUrlsOutput _copyWith({
     Object? requestId = sdkOmittedValue,
     Object? uploads = sdkOmittedValue,
-  }) => ApiCreateDataSourceFileUploadPresignedUrlsOutput(
-    requestId: identical(requestId, sdkOmittedValue) ? this.requestId : requestId as String?,
-    uploads: identical(uploads, sdkOmittedValue) ? this.uploads : uploads as List<ApiFilePresignedUrlResponse>?,
-  );
+  }) =>
+      ApiCreateDataSourceFileUploadPresignedUrlsOutput(
+        requestId: identical(requestId, sdkOmittedValue)
+            ? this.requestId
+            : requestId as String?,
+        uploads: identical(uploads, sdkOmittedValue)
+            ? this.uploads
+            : uploads as List<ApiFilePresignedUrlResponse>?,
+      );
 
-  factory ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateDataSourceFileUploadPresignedUrlsOutput(
-    requestId: json['request_id'] as String?,
-    uploads: (json['uploads'] as List?)?.map(
-      (e) => ApiFilePresignedUrlResponse.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateDataSourceFileUploadPresignedUrlsOutput(
+            requestId: json['request_id'] as String?,
+            uploads: (json['uploads'] as List?)
+                ?.map((e) => ApiFilePresignedUrlResponse.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (requestId case final value?) 'request_id': value,
-    if (uploads case final value?) 'uploads': value.map((item) => item.toJson()).toList(),
-  };
+        if (requestId case final value?) 'request_id': value,
+        if (uploads case final value?)
+          'uploads': value.map((item) => item.toJson()).toList(),
+      };
 }

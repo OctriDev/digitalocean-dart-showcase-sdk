@@ -8,12 +8,15 @@ part of 'action_gateway_list.dart';
 class ListProviderHealthResponse implements SdkJsonModel {
   /// When the metrics were computed and the window they cover.
   final HealthSnapshot? snapshot;
+
   /// Providers sorted by ID.
   final List<ProviderHealth>? providers;
+
   /// Paging applied to this response and the total number of providers.
   final Pagination? pagination;
 
-  const ListProviderHealthResponse({this.snapshot, this.providers, this.pagination});
+  const ListProviderHealthResponse(
+      {this.snapshot, this.providers, this.pagination});
 
   ListProviderHealthResponse Function({
     HealthSnapshot? snapshot,
@@ -25,22 +28,41 @@ class ListProviderHealthResponse implements SdkJsonModel {
     Object? snapshot = sdkOmittedValue,
     Object? providers = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => ListProviderHealthResponse(
-    snapshot: identical(snapshot, sdkOmittedValue) ? this.snapshot : snapshot as HealthSnapshot?,
-    providers: identical(providers, sdkOmittedValue) ? this.providers : providers as List<ProviderHealth>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as Pagination?,
-  );
+  }) =>
+      ListProviderHealthResponse(
+        snapshot: identical(snapshot, sdkOmittedValue)
+            ? this.snapshot
+            : snapshot as HealthSnapshot?,
+        providers: identical(providers, sdkOmittedValue)
+            ? this.providers
+            : providers as List<ProviderHealth>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as Pagination?,
+      );
 
-  factory ListProviderHealthResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListProviderHealthResponse(
-    snapshot: json['snapshot'] != null ? HealthSnapshot.fromJson(json['snapshot'] as Map<String, dynamic>) : null,
-    providers: (json['providers'] as List?)?.map((e) => ProviderHealth.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ListProviderHealthResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListProviderHealthResponse(
+            snapshot: json['snapshot'] != null
+                ? HealthSnapshot.fromJson(
+                    json['snapshot'] as Map<String, dynamic>)
+                : null,
+            providers: (json['providers'] as List?)
+                ?.map((e) => ProviderHealth.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? Pagination.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshot case final value?) 'snapshot': value.toJson(),
-    if (providers case final value?) 'providers': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (snapshot case final value?) 'snapshot': value.toJson(),
+        if (providers case final value?)
+          'providers': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

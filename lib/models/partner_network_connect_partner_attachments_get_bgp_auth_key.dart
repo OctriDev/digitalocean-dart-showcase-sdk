@@ -10,21 +10,29 @@ class SinglePartnerAttachmentBgpAuthKey implements SdkJsonModel {
 
   const SinglePartnerAttachmentBgpAuthKey({this.bgpAuthKey});
 
-  SinglePartnerAttachmentBgpAuthKey Function({Map<String, dynamic>? bgpAuthKey}) get copyWith => _copyWith;
+  SinglePartnerAttachmentBgpAuthKey Function({Map<String, dynamic>? bgpAuthKey})
+      get copyWith => _copyWith;
 
   SinglePartnerAttachmentBgpAuthKey _copyWith(
-    {Object? bgpAuthKey = sdkOmittedValue}
-  ) => SinglePartnerAttachmentBgpAuthKey(
-    bgpAuthKey: identical(bgpAuthKey, sdkOmittedValue) ? this.bgpAuthKey : bgpAuthKey as Map<String, dynamic>?,
-  );
+          {Object? bgpAuthKey = sdkOmittedValue}) =>
+      SinglePartnerAttachmentBgpAuthKey(
+        bgpAuthKey: identical(bgpAuthKey, sdkOmittedValue)
+            ? this.bgpAuthKey
+            : bgpAuthKey as Map<String, dynamic>?,
+      );
 
-  factory SinglePartnerAttachmentBgpAuthKey.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SinglePartnerAttachmentBgpAuthKey(
-    bgpAuthKey: json['bgp_auth_key'] == null ? null : json['bgp_auth_key'] as Map<String, dynamic>,
-  ), json);
+  factory SinglePartnerAttachmentBgpAuthKey.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SinglePartnerAttachmentBgpAuthKey(
+            bgpAuthKey: json['bgp_auth_key'] == null
+                ? null
+                : json['bgp_auth_key'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bgpAuthKey case final value?) 'bgp_auth_key': value,
-  };
+        if (bgpAuthKey case final value?) 'bgp_auth_key': value,
+      };
 }

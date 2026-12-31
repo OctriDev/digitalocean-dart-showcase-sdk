@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class UptimeNamespace {
   final ClientConfig _config;
   UptimeNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the Uptime checks on your account, send a GET request to `/v2/uptime/checks`.
   Future<AllChecks> listChecks(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return uptime_methods.uptimeListChecks(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return uptime_methods.uptimeListChecks(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the attributes in the table below
@@ -35,7 +37,8 @@ class UptimeNamespace {
   /// To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
   Future<ExistingCheck> getCheck(
       {required String checkId, RequestOptions? requestOptions}) async {
-    return uptime_methods.uptimeGetCheck(_config, checkId: checkId, requestOptions: requestOptions);
+    return uptime_methods.uptimeGetCheck(_config,
+        checkId: checkId, requestOptions: requestOptions);
   }
 
   /// To update the settings of an Uptime check, send a PUT request to `/v2/uptime/checks/$CHECK_ID`.
@@ -64,13 +67,15 @@ class UptimeNamespace {
   /// check.
   Future<void> deleteCheck(
       {required String checkId, RequestOptions? requestOptions}) async {
-    return uptime_methods.uptimeDeleteCheck(_config, checkId: checkId, requestOptions: requestOptions);
+    return uptime_methods.uptimeDeleteCheck(_config,
+        checkId: checkId, requestOptions: requestOptions);
   }
 
   /// To show information about an existing check's state, send a GET request to `/v2/uptime/checks/$CHECK_ID/state`.
   Future<ExistingCheckState> getCheckState(
       {required String checkId, RequestOptions? requestOptions}) async {
-    return uptime_methods.uptimeGetCheckState(_config, checkId: checkId, requestOptions: requestOptions);
+    return uptime_methods.uptimeGetCheckState(_config,
+        checkId: checkId, requestOptions: requestOptions);
   }
 
   /// To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
@@ -117,7 +122,8 @@ class UptimeNamespace {
       {required String checkId,
       required String alertId,
       RequestOptions? requestOptions}) async {
-    return uptime_methods.uptimeGetAlert(_config, checkId: checkId, alertId: alertId, requestOptions: requestOptions);
+    return uptime_methods.uptimeGetAlert(_config,
+        checkId: checkId, alertId: alertId, requestOptions: requestOptions);
   }
 
   /// To update the settings of an Uptime alert, send a PUT request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
@@ -158,5 +164,4 @@ class UptimeNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

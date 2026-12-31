@@ -3,7 +3,8 @@
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
 import 'package:octridev_digitalocean/methods/add_ons.dart' as add_ons_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,7 +17,10 @@ void main() {
         appSlug: 'example-app',
         planSlug: 'basic_plan',
         name: 'my-resource-01',
-        metadata: [AddonsResourceMetadata.fromJson({'name': 'property_name', 'value': 'example_value'})],
+        metadata: [
+          AddonsResourceMetadata.fromJson(
+              {'name': 'property_name', 'value': 'example_value'})
+        ],
         linkedDropletId: 12345678,
         fleetUuid: 'f1234567-89ab-cdef-0123-456789abcdef01',
       );
@@ -32,7 +36,10 @@ void main() {
           appSlug: 'example-app',
           planSlug: 'basic_plan',
           name: 'my-resource-01',
-          metadata: [AddonsResourceMetadata.fromJson({'name': 'property_name', 'value': 'example_value'})],
+          metadata: [
+            AddonsResourceMetadata.fromJson(
+                {'name': 'property_name', 'value': 'example_value'})
+          ],
           linkedDropletId: 12345678,
           fleetUuid: 'f1234567-89ab-cdef-0123-456789abcdef01',
         ),
@@ -40,20 +47,23 @@ void main() {
     });
 
     test('addonsDelete', () async {
-      await add_ons_methods.addonsDelete(config, resourceUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      await add_ons_methods.addonsDelete(config,
+          resourceUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
     });
 
     test('addonsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('addons_delete', '401');
       await example.expectError(
         401,
-        () => add_ons_methods.addonsDelete(config, resourceUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => add_ons_methods.addonsDelete(config,
+            resourceUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
     test('addonsGet', () async {
       final example = MethodExample('addons_get');
-      final actual = await add_ons_methods.addonsGet(config, resourceUuid: '123e4567-e89b-12d3-a456-426614174000');
+      final actual = await add_ons_methods.addonsGet(config,
+          resourceUuid: '123e4567-e89b-12d3-a456-426614174000');
       example.expectAnswer(actual);
     });
 
@@ -61,7 +71,8 @@ void main() {
       final example = MethodExample('addons_get', '401');
       await example.expectError(
         401,
-        () => add_ons_methods.addonsGet(config, resourceUuid: '123e4567-e89b-12d3-a456-426614174000'),
+        () => add_ons_methods.addonsGet(config,
+            resourceUuid: '123e4567-e89b-12d3-a456-426614174000'),
       );
     });
 
@@ -73,18 +84,24 @@ void main() {
 
     test('addonsGetApp answers 401 with its declared error body', () async {
       final example = MethodExample('addons_get_app', '401');
-      await example.expectError(401, () => add_ons_methods.addonsGetApp(config));
+      await example.expectError(
+          401, () => add_ons_methods.addonsGetApp(config));
     });
 
     test('addonsGetAppMetadata', () async {
       final example = MethodExample('addons_get_app_metadata');
-      final actual = await add_ons_methods.addonsGetAppMetadata(config, appSlug: 'example_app');
+      final actual = await add_ons_methods.addonsGetAppMetadata(config,
+          appSlug: 'example_app');
       example.expectAnswer(actual);
     });
 
-    test('addonsGetAppMetadata answers 401 with its declared error body', () async {
+    test('addonsGetAppMetadata answers 401 with its declared error body',
+        () async {
       final example = MethodExample('addons_get_app_metadata', '401');
-      await example.expectError(401, () => add_ons_methods.addonsGetAppMetadata(config, appSlug: 'example_app'));
+      await example.expectError(
+          401,
+          () => add_ons_methods.addonsGetAppMetadata(config,
+              appSlug: 'example_app'));
     });
 
     test('addonsList', () async {

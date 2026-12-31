@@ -11,89 +11,124 @@ part of 'shared_droplet.dart';
 class DropletNetworks implements SdkJsonModel {
   /// Optional array value serialized in the `v4` wire field.
   final List<NetworkV4>? v4;
+
   /// Optional array value serialized in the `v6` wire field.
   final List<NetworkV6>? v6;
 
   const DropletNetworks({this.v4, this.v6});
 
-  DropletNetworks Function({List<NetworkV4>? v4, List<NetworkV6>? v6}) get copyWith => _copyWith;
+  DropletNetworks Function({List<NetworkV4>? v4, List<NetworkV6>? v6})
+      get copyWith => _copyWith;
 
-  DropletNetworks _copyWith({Object? v4 = sdkOmittedValue, Object? v6 = sdkOmittedValue}) => DropletNetworks(
-    v4: identical(v4, sdkOmittedValue) ? this.v4 : v4 as List<NetworkV4>?,
-    v6: identical(v6, sdkOmittedValue) ? this.v6 : v6 as List<NetworkV6>?,
-  );
+  DropletNetworks _copyWith(
+          {Object? v4 = sdkOmittedValue, Object? v6 = sdkOmittedValue}) =>
+      DropletNetworks(
+        v4: identical(v4, sdkOmittedValue) ? this.v4 : v4 as List<NetworkV4>?,
+        v6: identical(v6, sdkOmittedValue) ? this.v6 : v6 as List<NetworkV6>?,
+      );
 
-  factory DropletNetworks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletNetworks(
-    v4: (json['v4'] as List?)?.map((e) => NetworkV4.fromJson(e as Map<String, dynamic>)).toList(),
-    v6: (json['v6'] as List?)?.map((e) => NetworkV6.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory DropletNetworks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DropletNetworks(
+        v4: (json['v4'] as List?)
+            ?.map((e) => NetworkV4.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        v6: (json['v6'] as List?)
+            ?.map((e) => NetworkV6.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (v4 case final value?) 'v4': value.map((item) => item.toJson()).toList(),
-    if (v6 case final value?) 'v6': value.map((item) => item.toJson()).toList(),
-  };
+        if (v4 case final value?)
+          'v4': value.map((item) => item.toJson()).toList(),
+        if (v6 case final value?)
+          'v6': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `Droplet` API schema.
 class Droplet implements SdkJsonModel {
   /// A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
   final int id;
+
   /// The human-readable name set for the Droplet instance.
   final String name;
+
   /// Memory of the Droplet in megabytes.
   final int memory;
+
   /// The number of virtual CPUs.
   final int vcpus;
+
   /// The size of the Droplet's disk in gigabytes.
   final int disk;
+
   /// An array of objects containing information about the disks available to the Droplet.
   final List<DiskInfo>? diskInfo;
+
   /// A boolean value indicating whether the Droplet has been locked, preventing actions by users.
   final bool locked;
+
   /// A status string indicating the state of the Droplet instance. This may be "new", "active", "off", or "archive".
   final DropletStatus status;
+
   /// **Note**: All Droplets created after March 2017 use internal kernels by default.
   /// These Droplets will have this attribute set to `null`.
   /// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)
   /// for Droplets with externally managed kernels. This will initially be set to
   /// the kernel of the base image when the Droplet is created.
   final Kernel? kernel;
+
   /// A time value given in ISO8601 combined date and time format that represents when the Droplet was created.
   final String createdAt;
+
   /// An array of features enabled on this Droplet.
   final List<String> features;
+
   /// An array of backup IDs of any backups that have been taken of the Droplet instance. Droplet backups are enabled at
   /// the time of the instance creation.&lt;br&gt;Requires `image:read` scope.
   final List<int> backupIds;
+
   /// The details of the Droplet's backups feature, if backups are configured for the Droplet. This object contains keys
   /// for the start and end times of the window during which the backup will start.
   final DropletNextBackupWindow? nextBackupWindow;
+
   /// An array of snapshot IDs of any snapshots created from the Droplet instance.&lt;br&gt;Requires `image:read` scope.
   final List<int> snapshotIds;
+
   /// The Droplet's image.&lt;br&gt;Requires `image:read` scope.
   final Image image;
+
   /// A flat array including the unique identifier for each Block Storage volume attached to the
   /// Droplet.&lt;br&gt;Requires `block_storage:read` scope.
   final List<String> volumeIds;
+
   /// Required object value serialized in the `size` wire field.
   final Size size;
+
   /// The unique slug identifier for the size of this Droplet.
   final String sizeSlug;
+
   /// The details of the network that are configured for the Droplet instance. This is an object that contains keys for
   /// IPv4 and IPv6. The value of each of these is an array that contains objects describing an individual IP resource
   /// allocated to the Droplet. These will define attributes like the IP address, netmask, and gateway of the specific
   /// network depending on the type of network it is.
   final DropletNetworks networks;
+
   /// Required object value serialized in the `region` wire field.
   final Region region;
+
   /// An array of Tags the Droplet has been tagged with.&lt;br&gt;Requires `tag:read` scope.
   final List<String> tags;
+
   /// A string specifying the UUID of the VPC to which the Droplet is assigned.&lt;br&gt;Requires `vpc:read` scope.
   final String? vpcUuid;
+
   /// A string specifying the UUID of the VPC subnet to which the Droplet is assigned.&lt;br&gt;Requires `vpc:read`
   /// scope.
   final String? subnetUuid;
+
   /// An object containing information about the GPU capabilities of Droplets created with this size.
   final GpuInfo? gpuInfo;
 
@@ -176,126 +211,202 @@ class Droplet implements SdkJsonModel {
     Object? vpcUuid = sdkOmittedValue,
     Object? subnetUuid = sdkOmittedValue,
     Object? gpuInfo = sdkOmittedValue,
-  }) => Droplet(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    memory: identical(memory, sdkOmittedValue) ? this.memory : memory as int,
-    vcpus: identical(vcpus, sdkOmittedValue) ? this.vcpus : vcpus as int,
-    disk: identical(disk, sdkOmittedValue) ? this.disk : disk as int,
-    diskInfo: identical(diskInfo, sdkOmittedValue) ? this.diskInfo : diskInfo as List<DiskInfo>?,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DropletStatus,
-    kernel: identical(kernel, sdkOmittedValue) ? this.kernel : kernel as Kernel?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    features: identical(features, sdkOmittedValue) ? this.features : features as List<String>,
-    backupIds: identical(backupIds, sdkOmittedValue) ? this.backupIds : backupIds as List<int>,
-    nextBackupWindow: identical(
-      nextBackupWindow,
-      sdkOmittedValue,
-    ) ? this.nextBackupWindow : nextBackupWindow as DropletNextBackupWindow?,
-    snapshotIds: identical(snapshotIds, sdkOmittedValue) ? this.snapshotIds : snapshotIds as List<int>,
-    image: identical(image, sdkOmittedValue) ? this.image : image as Image,
-    volumeIds: identical(volumeIds, sdkOmittedValue) ? this.volumeIds : volumeIds as List<String>,
-    size: identical(size, sdkOmittedValue) ? this.size : size as Size,
-    sizeSlug: identical(sizeSlug, sdkOmittedValue) ? this.sizeSlug : sizeSlug as String,
-    networks: identical(networks, sdkOmittedValue) ? this.networks : networks as DropletNetworks,
-    region: identical(region, sdkOmittedValue) ? this.region : region as Region,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    subnetUuid: identical(subnetUuid, sdkOmittedValue) ? this.subnetUuid : subnetUuid as String?,
-    gpuInfo: identical(gpuInfo, sdkOmittedValue) ? this.gpuInfo : gpuInfo as GpuInfo?,
-  );
+  }) =>
+      Droplet(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        memory:
+            identical(memory, sdkOmittedValue) ? this.memory : memory as int,
+        vcpus: identical(vcpus, sdkOmittedValue) ? this.vcpus : vcpus as int,
+        disk: identical(disk, sdkOmittedValue) ? this.disk : disk as int,
+        diskInfo: identical(diskInfo, sdkOmittedValue)
+            ? this.diskInfo
+            : diskInfo as List<DiskInfo>?,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DropletStatus,
+        kernel: identical(kernel, sdkOmittedValue)
+            ? this.kernel
+            : kernel as Kernel?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        features: identical(features, sdkOmittedValue)
+            ? this.features
+            : features as List<String>,
+        backupIds: identical(backupIds, sdkOmittedValue)
+            ? this.backupIds
+            : backupIds as List<int>,
+        nextBackupWindow: identical(
+          nextBackupWindow,
+          sdkOmittedValue,
+        )
+            ? this.nextBackupWindow
+            : nextBackupWindow as DropletNextBackupWindow?,
+        snapshotIds: identical(snapshotIds, sdkOmittedValue)
+            ? this.snapshotIds
+            : snapshotIds as List<int>,
+        image: identical(image, sdkOmittedValue) ? this.image : image as Image,
+        volumeIds: identical(volumeIds, sdkOmittedValue)
+            ? this.volumeIds
+            : volumeIds as List<String>,
+        size: identical(size, sdkOmittedValue) ? this.size : size as Size,
+        sizeSlug: identical(sizeSlug, sdkOmittedValue)
+            ? this.sizeSlug
+            : sizeSlug as String,
+        networks: identical(networks, sdkOmittedValue)
+            ? this.networks
+            : networks as DropletNetworks,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as Region,
+        tags:
+            identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        subnetUuid: identical(subnetUuid, sdkOmittedValue)
+            ? this.subnetUuid
+            : subnetUuid as String?,
+        gpuInfo: identical(gpuInfo, sdkOmittedValue)
+            ? this.gpuInfo
+            : gpuInfo as GpuInfo?,
+      );
 
-  factory Droplet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Droplet(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    memory: sdkRequired<int>((json['memory'] as num?)?.toInt(), 'memory'),
-    vcpus: sdkRequired<int>((json['vcpus'] as num?)?.toInt(), 'vcpus'),
-    disk: sdkRequired<int>((json['disk'] as num?)?.toInt(), 'disk'),
-    diskInfo: (json['disk_info'] as List?)?.map((e) => DiskInfo.fromJson(e as Map<String, dynamic>)).toList(),
-    locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
-    status: sdkRequired<DropletStatus>(
-      json['status'] != null ? DropletStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    kernel: json['kernel'] != null ? Kernel.fromJson(json['kernel'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    features: sdkRequired<List<String>>((json['features'] as List?)?.map((e) => e as String).toList(), 'features'),
-    backupIds: sdkRequired<List<int>>(
-      (json['backup_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'backup_ids',
-    ),
-    nextBackupWindow: json['next_backup_window'] != null ? DropletNextBackupWindow.fromJson(
-      json['next_backup_window'] as Map<String, dynamic>
-    ) : null,
-    snapshotIds: sdkRequired<List<int>>(
-      (json['snapshot_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'snapshot_ids',
-    ),
-    image: sdkRequired<Image>(
-      json['image'] != null ? Image.fromJson(json['image'] as Map<String, dynamic>) : null,
-      'image',
-    ),
-    volumeIds: sdkRequired<List<String>>((json['volume_ids'] as List?)?.map((e) => e as String).toList(), 'volume_ids'),
-    size: sdkRequired<Size>(json['size'] != null ? Size.fromJson(json['size'] as Map<String, dynamic>) : null, 'size'),
-    sizeSlug: sdkRequired<String>(json['size_slug'] as String?, 'size_slug'),
-    networks: sdkRequired<DropletNetworks>(
-      json['networks'] != null ? DropletNetworks.fromJson(json['networks'] as Map<String, dynamic>) : null,
-      'networks',
-    ),
-    region: sdkRequired<Region>(
-      json['region'] != null ? Region.fromJson(json['region'] as Map<String, dynamic>) : null,
-      'region',
-    ),
-    tags: sdkRequired<List<String>>((json['tags'] as List?)?.map((e) => e as String).toList(), 'tags'),
-    vpcUuid: json['vpc_uuid'] as String?,
-    subnetUuid: json['subnet_uuid'] as String?,
-    gpuInfo: json['gpu_info'] != null ? GpuInfo.fromJson(json['gpu_info'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Droplet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Droplet(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        memory: sdkRequired<int>((json['memory'] as num?)?.toInt(), 'memory'),
+        vcpus: sdkRequired<int>((json['vcpus'] as num?)?.toInt(), 'vcpus'),
+        disk: sdkRequired<int>((json['disk'] as num?)?.toInt(), 'disk'),
+        diskInfo: (json['disk_info'] as List?)
+            ?.map((e) => DiskInfo.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        locked: sdkRequired<bool>(json['locked'] as bool?, 'locked'),
+        status: sdkRequired<DropletStatus>(
+          json['status'] != null
+              ? DropletStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        kernel: json['kernel'] != null
+            ? Kernel.fromJson(json['kernel'] as Map<String, dynamic>)
+            : null,
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        features: sdkRequired<List<String>>(
+            (json['features'] as List?)?.map((e) => e as String).toList(),
+            'features'),
+        backupIds: sdkRequired<List<int>>(
+          (json['backup_ids'] as List?)
+              ?.map((e) => (e as num).toInt())
+              .toList(),
+          'backup_ids',
+        ),
+        nextBackupWindow: json['next_backup_window'] != null
+            ? DropletNextBackupWindow.fromJson(
+                json['next_backup_window'] as Map<String, dynamic>)
+            : null,
+        snapshotIds: sdkRequired<List<int>>(
+          (json['snapshot_ids'] as List?)
+              ?.map((e) => (e as num).toInt())
+              .toList(),
+          'snapshot_ids',
+        ),
+        image: sdkRequired<Image>(
+          json['image'] != null
+              ? Image.fromJson(json['image'] as Map<String, dynamic>)
+              : null,
+          'image',
+        ),
+        volumeIds: sdkRequired<List<String>>(
+            (json['volume_ids'] as List?)?.map((e) => e as String).toList(),
+            'volume_ids'),
+        size: sdkRequired<Size>(
+            json['size'] != null
+                ? Size.fromJson(json['size'] as Map<String, dynamic>)
+                : null,
+            'size'),
+        sizeSlug:
+            sdkRequired<String>(json['size_slug'] as String?, 'size_slug'),
+        networks: sdkRequired<DropletNetworks>(
+          json['networks'] != null
+              ? DropletNetworks.fromJson(
+                  json['networks'] as Map<String, dynamic>)
+              : null,
+          'networks',
+        ),
+        region: sdkRequired<Region>(
+          json['region'] != null
+              ? Region.fromJson(json['region'] as Map<String, dynamic>)
+              : null,
+          'region',
+        ),
+        tags: sdkRequired<List<String>>(
+            (json['tags'] as List?)?.map((e) => e as String).toList(), 'tags'),
+        vpcUuid: json['vpc_uuid'] as String?,
+        subnetUuid: json['subnet_uuid'] as String?,
+        gpuInfo: json['gpu_info'] != null
+            ? GpuInfo.fromJson(json['gpu_info'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'memory': memory,
-    'vcpus': vcpus,
-    'disk': disk,
-    if (diskInfo case final value?) 'disk_info': value.map((item) => item.toJson()).toList(),
-    'locked': locked,
-    'status': status.toJson(),
-    if (kernel case final value?) 'kernel': value.toJson(),
-    'created_at': createdAt,
-    'features': features,
-    'backup_ids': backupIds,
-    'next_backup_window': nextBackupWindow?.toJson(),
-    'snapshot_ids': snapshotIds,
-    'image': image.toJson(),
-    'volume_ids': volumeIds,
-    'size': size.toJson(),
-    'size_slug': sizeSlug,
-    'networks': networks.toJson(),
-    'region': region.toJson(),
-    'tags': tags,
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-    if (subnetUuid case final value?) 'subnet_uuid': value,
-    if (gpuInfo case final value?) 'gpu_info': value.toJson(),
-  };
+        'id': id,
+        'name': name,
+        'memory': memory,
+        'vcpus': vcpus,
+        'disk': disk,
+        if (diskInfo case final value?)
+          'disk_info': value.map((item) => item.toJson()).toList(),
+        'locked': locked,
+        'status': status.toJson(),
+        if (kernel case final value?) 'kernel': value.toJson(),
+        'created_at': createdAt,
+        'features': features,
+        'backup_ids': backupIds,
+        'next_backup_window': nextBackupWindow?.toJson(),
+        'snapshot_ids': snapshotIds,
+        'image': image.toJson(),
+        'volume_ids': volumeIds,
+        'size': size.toJson(),
+        'size_slug': sizeSlug,
+        'networks': networks.toJson(),
+        'region': region.toJson(),
+        'tags': tags,
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+        if (subnetUuid case final value?) 'subnet_uuid': value,
+        if (gpuInfo case final value?) 'gpu_info': value.toJson(),
+      };
 }
 
 /// Typed representation of the `DropletBackupPolicy` API schema.
 class DropletBackupPolicy implements SdkJsonModel {
   /// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
   final DropletBackupPolicyPlan? plan;
+
   /// The day of the week on which the backup will occur.
   final DropletBackupPolicyWeekday? weekday;
+
   /// The hour of the day that the backup window will start.
   final DropletBackupPolicyHour? hour;
+
   /// The length of the backup window starting from `hour`.
   final int? windowLengthHours;
+
   /// The number of days the backup will be retained.
   final int? retentionPeriodDays;
 
-  const DropletBackupPolicy({this.plan, this.weekday, this.hour, this.windowLengthHours, this.retentionPeriodDays});
+  const DropletBackupPolicy(
+      {this.plan,
+      this.weekday,
+      this.hour,
+      this.windowLengthHours,
+      this.retentionPeriodDays});
 
   DropletBackupPolicy Function({
     DropletBackupPolicyPlan? plan,
@@ -311,36 +422,59 @@ class DropletBackupPolicy implements SdkJsonModel {
     Object? hour = sdkOmittedValue,
     Object? windowLengthHours = sdkOmittedValue,
     Object? retentionPeriodDays = sdkOmittedValue,
-  }) => DropletBackupPolicy(
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as DropletBackupPolicyPlan?,
-    weekday: identical(weekday, sdkOmittedValue) ? this.weekday : weekday as DropletBackupPolicyWeekday?,
-    hour: identical(hour, sdkOmittedValue) ? this.hour : hour as DropletBackupPolicyHour?,
-    windowLengthHours: identical(
-      windowLengthHours,
-      sdkOmittedValue,
-    ) ? this.windowLengthHours : windowLengthHours as int?,
-    retentionPeriodDays: identical(
-      retentionPeriodDays,
-      sdkOmittedValue,
-    ) ? this.retentionPeriodDays : retentionPeriodDays as int?,
-  );
+  }) =>
+      DropletBackupPolicy(
+        plan: identical(plan, sdkOmittedValue)
+            ? this.plan
+            : plan as DropletBackupPolicyPlan?,
+        weekday: identical(weekday, sdkOmittedValue)
+            ? this.weekday
+            : weekday as DropletBackupPolicyWeekday?,
+        hour: identical(hour, sdkOmittedValue)
+            ? this.hour
+            : hour as DropletBackupPolicyHour?,
+        windowLengthHours: identical(
+          windowLengthHours,
+          sdkOmittedValue,
+        )
+            ? this.windowLengthHours
+            : windowLengthHours as int?,
+        retentionPeriodDays: identical(
+          retentionPeriodDays,
+          sdkOmittedValue,
+        )
+            ? this.retentionPeriodDays
+            : retentionPeriodDays as int?,
+      );
 
-  factory DropletBackupPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletBackupPolicy(
-    plan: json['plan'] != null ? DropletBackupPolicyPlan.fromJson(json['plan'] as String) : null,
-    weekday: json['weekday'] != null ? DropletBackupPolicyWeekday.fromJson(json['weekday'] as String) : null,
-    hour: json['hour'] != null ? DropletBackupPolicyHour.fromJson((json['hour'] as num).toInt()) : null,
-    windowLengthHours: (json['window_length_hours'] as num?)?.toInt(),
-    retentionPeriodDays: (json['retention_period_days'] as num?)?.toInt(),
-  ), json);
+  factory DropletBackupPolicy.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletBackupPolicy(
+            plan: json['plan'] != null
+                ? DropletBackupPolicyPlan.fromJson(json['plan'] as String)
+                : null,
+            weekday: json['weekday'] != null
+                ? DropletBackupPolicyWeekday.fromJson(json['weekday'] as String)
+                : null,
+            hour: json['hour'] != null
+                ? DropletBackupPolicyHour.fromJson(
+                    (json['hour'] as num).toInt())
+                : null,
+            windowLengthHours: (json['window_length_hours'] as num?)?.toInt(),
+            retentionPeriodDays:
+                (json['retention_period_days'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (plan case final value?) 'plan': value.toJson(),
-    if (weekday case final value?) 'weekday': value.toJson(),
-    if (hour case final value?) 'hour': value.toJson(),
-    if (windowLengthHours case final value?) 'window_length_hours': value,
-    if (retentionPeriodDays case final value?) 'retention_period_days': value,
-  };
+        if (plan case final value?) 'plan': value.toJson(),
+        if (weekday case final value?) 'weekday': value.toJson(),
+        if (hour case final value?) 'hour': value.toJson(),
+        if (windowLengthHours case final value?) 'window_length_hours': value,
+        if (retentionPeriodDays case final value?)
+          'retention_period_days': value,
+      };
 }
 
 /// An object specifying the backup policy for the Droplet. If omitted and `backups` is `true`, the backup plan will
@@ -348,8 +482,10 @@ class DropletBackupPolicy implements SdkJsonModel {
 class DropletBackupPolicyRequest implements SdkJsonModel {
   /// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
   final DropletBackupPolicyRequestPlan? plan;
+
   /// The day of the week on which the backup will occur.
   final DropletBackupPolicyRequestWeekday? weekday;
+
   /// The hour of the day that the backup window will start.
   final DropletBackupPolicyRequestHour? hour;
 
@@ -365,53 +501,79 @@ class DropletBackupPolicyRequest implements SdkJsonModel {
     Object? plan = sdkOmittedValue,
     Object? weekday = sdkOmittedValue,
     Object? hour = sdkOmittedValue,
-  }) => DropletBackupPolicyRequest(
-    plan: identical(plan, sdkOmittedValue) ? this.plan : plan as DropletBackupPolicyRequestPlan?,
-    weekday: identical(weekday, sdkOmittedValue) ? this.weekday : weekday as DropletBackupPolicyRequestWeekday?,
-    hour: identical(hour, sdkOmittedValue) ? this.hour : hour as DropletBackupPolicyRequestHour?,
-  );
+  }) =>
+      DropletBackupPolicyRequest(
+        plan: identical(plan, sdkOmittedValue)
+            ? this.plan
+            : plan as DropletBackupPolicyRequestPlan?,
+        weekday: identical(weekday, sdkOmittedValue)
+            ? this.weekday
+            : weekday as DropletBackupPolicyRequestWeekday?,
+        hour: identical(hour, sdkOmittedValue)
+            ? this.hour
+            : hour as DropletBackupPolicyRequestHour?,
+      );
 
-  factory DropletBackupPolicyRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletBackupPolicyRequest(
-    plan: json['plan'] != null ? DropletBackupPolicyRequestPlan.fromJson(json['plan'] as String) : null,
-    weekday: json['weekday'] != null ? DropletBackupPolicyRequestWeekday.fromJson(json['weekday'] as String) : null,
-    hour: json['hour'] != null ? DropletBackupPolicyRequestHour.fromJson((json['hour'] as num).toInt()) : null,
-  ), json);
+  factory DropletBackupPolicyRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletBackupPolicyRequest(
+            plan: json['plan'] != null
+                ? DropletBackupPolicyRequestPlan.fromJson(
+                    json['plan'] as String)
+                : null,
+            weekday: json['weekday'] != null
+                ? DropletBackupPolicyRequestWeekday.fromJson(
+                    json['weekday'] as String)
+                : null,
+            hour: json['hour'] != null
+                ? DropletBackupPolicyRequestHour.fromJson(
+                    (json['hour'] as num).toInt())
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (plan case final value?) 'plan': value.toJson(),
-    if (weekday case final value?) 'weekday': value.toJson(),
-    if (hour case final value?) 'hour': value.toJson(),
-  };
+        if (plan case final value?) 'plan': value.toJson(),
+        if (weekday case final value?) 'weekday': value.toJson(),
+        if (hour case final value?) 'hour': value.toJson(),
+      };
 }
 
 /// Typed representation of the `DropletNextBackupWindow` API schema.
 class DropletNextBackupWindow implements SdkJsonModel {
   /// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
   final String? start;
+
   /// A time value given in ISO8601 combined date and time format specifying the end of the Droplet's backup window.
   final String? end;
 
   const DropletNextBackupWindow({this.start, this.end});
 
-  DropletNextBackupWindow Function({String? start, String? end}) get copyWith => _copyWith;
+  DropletNextBackupWindow Function({String? start, String? end}) get copyWith =>
+      _copyWith;
 
   DropletNextBackupWindow _copyWith({
     Object? start = sdkOmittedValue,
     Object? end = sdkOmittedValue,
-  }) => DropletNextBackupWindow(
-    start: identical(start, sdkOmittedValue) ? this.start : start as String?,
-    end: identical(end, sdkOmittedValue) ? this.end : end as String?,
-  );
+  }) =>
+      DropletNextBackupWindow(
+        start:
+            identical(start, sdkOmittedValue) ? this.start : start as String?,
+        end: identical(end, sdkOmittedValue) ? this.end : end as String?,
+      );
 
-  factory DropletNextBackupWindow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletNextBackupWindow(
-    start: json['start'] as String?,
-    end: json['end'] as String?,
-  ), json);
+  factory DropletNextBackupWindow.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletNextBackupWindow(
+            start: json['start'] as String?,
+            end: json['end'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (start case final value?) 'start': value,
-    if (end case final value?) 'end': value,
-  };
+        if (start case final value?) 'start': value,
+        if (end case final value?) 'end': value,
+      };
 }

@@ -7,24 +7,31 @@ part of 'serverless_inference_messages.dart';
 sealed class MessagesCreateRequestSystem extends SdkUnion {
   const MessagesCreateRequestSystem();
   factory MessagesCreateRequestSystem.fromJson(Object? json) {
-    if (json is String) { return MessagesCreateRequestSystemString(json); }
+    if (json is String) {
+      return MessagesCreateRequestSystemString(json);
+    }
     if (json is List) {
-      return MessagesCreateRequestSystemList(
-        json.map((item) => MessagesRequestTextBlockParam.fromJson(item as Map<String, dynamic>)).toList()
-      );
+      return MessagesCreateRequestSystemList(json
+          .map((item) => MessagesRequestTextBlockParam.fromJson(
+              item as Map<String, dynamic>))
+          .toList());
     }
     throw FormatException("No variant matched for MessagesCreateRequestSystem");
   }
 }
 
-final class MessagesCreateRequestSystemString extends MessagesCreateRequestSystem {
+final class MessagesCreateRequestSystemString
+    extends MessagesCreateRequestSystem {
   final String value;
   const MessagesCreateRequestSystemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class MessagesCreateRequestSystemList extends MessagesCreateRequestSystem {
+final class MessagesCreateRequestSystemList
+    extends MessagesCreateRequestSystem {
   final List<MessagesRequestTextBlockParam> value;
   const MessagesCreateRequestSystemList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

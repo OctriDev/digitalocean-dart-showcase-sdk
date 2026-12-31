@@ -8,14 +8,19 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateKnowledgeBaseInputPublic implements SdkJsonModel {
   /// The id of the DigitalOcean database this knowledge base will use, optional.
   final String? databaseId;
+
   /// Knowledge base name
   final String? name;
+
   /// The id of the DigitalOcean project this knowledge base will belong to
   final String? projectId;
+
   /// Configuration for cross-encoder reranking during retrieval.
   final ApiRerankingConfiguration? rerankingConfig;
+
   /// Tags to organize your knowledge base.
   final List<String>? tags;
+
   /// Knowledge base id
   final String? uuid;
 
@@ -44,39 +49,53 @@ class ApiUpdateKnowledgeBaseInputPublic implements SdkJsonModel {
     Object? rerankingConfig = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiUpdateKnowledgeBaseInputPublic(
-    databaseId: identical(databaseId, sdkOmittedValue) ? this.databaseId : databaseId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    rerankingConfig: identical(
-      rerankingConfig,
-      sdkOmittedValue,
-    ) ? this.rerankingConfig : rerankingConfig as ApiRerankingConfiguration?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiUpdateKnowledgeBaseInputPublic(
+        databaseId: identical(databaseId, sdkOmittedValue)
+            ? this.databaseId
+            : databaseId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        rerankingConfig: identical(
+          rerankingConfig,
+          sdkOmittedValue,
+        )
+            ? this.rerankingConfig
+            : rerankingConfig as ApiRerankingConfiguration?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiUpdateKnowledgeBaseInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateKnowledgeBaseInputPublic(
-    databaseId: json['database_id'] as String?,
-    name: json['name'] as String?,
-    projectId: json['project_id'] as String?,
-    rerankingConfig: json['reranking_config'] != null ? ApiRerankingConfiguration.fromJson(
-      json['reranking_config'] as Map<String, dynamic>
-    ) : null,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiUpdateKnowledgeBaseInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateKnowledgeBaseInputPublic(
+            databaseId: json['database_id'] as String?,
+            name: json['name'] as String?,
+            projectId: json['project_id'] as String?,
+            rerankingConfig: json['reranking_config'] != null
+                ? ApiRerankingConfiguration.fromJson(
+                    json['reranking_config'] as Map<String, dynamic>)
+                : null,
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (databaseId case final value?) 'database_id': value,
-    if (name case final value?) 'name': value,
-    if (projectId case final value?) 'project_id': value,
-    if (rerankingConfig case final value?) 'reranking_config': value.toJson(),
-    if (tags case final value?) 'tags': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (databaseId case final value?) 'database_id': value,
+        if (name case final value?) 'name': value,
+        if (projectId case final value?) 'project_id': value,
+        if (rerankingConfig case final value?)
+          'reranking_config': value.toJson(),
+        if (tags case final value?) 'tags': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// Information about an updated knowledge base
@@ -86,21 +105,29 @@ class ApiUpdateKnowledgeBaseOutput implements SdkJsonModel {
 
   const ApiUpdateKnowledgeBaseOutput({this.knowledgeBase});
 
-  ApiUpdateKnowledgeBaseOutput Function({ApiKnowledgeBase? knowledgeBase}) get copyWith => _copyWith;
+  ApiUpdateKnowledgeBaseOutput Function({ApiKnowledgeBase? knowledgeBase})
+      get copyWith => _copyWith;
 
-  ApiUpdateKnowledgeBaseOutput _copyWith({Object? knowledgeBase = sdkOmittedValue}) => ApiUpdateKnowledgeBaseOutput(
-    knowledgeBase: identical(knowledgeBase, sdkOmittedValue) ? this.knowledgeBase : knowledgeBase as ApiKnowledgeBase?,
-  );
+  ApiUpdateKnowledgeBaseOutput _copyWith(
+          {Object? knowledgeBase = sdkOmittedValue}) =>
+      ApiUpdateKnowledgeBaseOutput(
+        knowledgeBase: identical(knowledgeBase, sdkOmittedValue)
+            ? this.knowledgeBase
+            : knowledgeBase as ApiKnowledgeBase?,
+      );
 
   factory ApiUpdateKnowledgeBaseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateKnowledgeBaseOutput(
-    knowledgeBase: json['knowledge_base'] != null ? ApiKnowledgeBase.fromJson(
-      json['knowledge_base'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateKnowledgeBaseOutput(
+            knowledgeBase: json['knowledge_base'] != null
+                ? ApiKnowledgeBase.fromJson(
+                    json['knowledge_base'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (knowledgeBase case final value?) 'knowledge_base': value.toJson(),
-  };
+        if (knowledgeBase case final value?) 'knowledge_base': value.toJson(),
+      };
 }

@@ -13,16 +13,23 @@ class ExistingDroplet implements SdkJsonModel {
 
   ExistingDroplet Function({Droplet? droplet}) get copyWith => _copyWith;
 
-  ExistingDroplet _copyWith({Object? droplet = sdkOmittedValue}) => ExistingDroplet(
-    droplet: identical(droplet, sdkOmittedValue) ? this.droplet : droplet as Droplet?,
-  );
+  ExistingDroplet _copyWith({Object? droplet = sdkOmittedValue}) =>
+      ExistingDroplet(
+        droplet: identical(droplet, sdkOmittedValue)
+            ? this.droplet
+            : droplet as Droplet?,
+      );
 
-  factory ExistingDroplet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingDroplet(
-    droplet: json['droplet'] != null ? Droplet.fromJson(json['droplet'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingDroplet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExistingDroplet(
+        droplet: json['droplet'] != null
+            ? Droplet.fromJson(json['droplet'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (droplet case final value?) 'droplet': value.toJson(),
-  };
+        if (droplet case final value?) 'droplet': value.toJson(),
+      };
 }

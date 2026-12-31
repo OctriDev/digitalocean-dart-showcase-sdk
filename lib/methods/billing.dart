@@ -13,18 +13,18 @@ Future<Balance> balanceGet(ClientConfig config,
   return (await sdkRequest<Balance>('GET', '/v2/customers/my/balance',
           config: config,
           operationId: 'balanceGet',
-          fromJsonRaw: (value) => Balance.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Balance.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET request
 /// to `/v2/customers/my/prepayment_config`.
@@ -34,18 +34,18 @@ Future<PrepaymentConfigResponse> prepaymentConfigGet(ClientConfig config,
           'GET', '/v2/customers/my/prepayment_config',
           config: config,
           operationId: 'prepaymentConfigGet',
-          fromJsonRaw: (value) => PrepaymentConfigResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PrepaymentConfigResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
 /// `/v2/customers/my/prepayment_status`.
@@ -55,18 +55,18 @@ Future<PrepaymentStatusResponse> prepaymentStatusGet(ClientConfig config,
           'GET', '/v2/customers/my/prepayment_status',
           config: config,
           operationId: 'prepaymentStatusGet',
-          fromJsonRaw: (value) => PrepaymentStatusResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PrepaymentStatusResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
 Future<BillingHistoryResponse> billingHistoryList(ClientConfig config,
@@ -75,18 +75,18 @@ Future<BillingHistoryResponse> billingHistoryList(ClientConfig config,
           'GET', '/v2/customers/my/billing_history',
           config: config,
           operationId: 'billingHistoryList',
-          fromJsonRaw: (value) => BillingHistoryResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BillingHistoryResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
 ///
@@ -105,17 +105,18 @@ Future<Invoices> invoicesList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'invoicesList',
-          fromJsonRaw: (value) => Invoices.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Invoices.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
 ///
@@ -134,93 +135,96 @@ Future<Invoice> invoicesGetByUuid(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<Invoice>('GET',
+  return (await sdkRequest<Invoice>(
+          'GET',
           '/v2/customers/my/invoices'
-'/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}',
+              '/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'invoicesGetByUuid',
-          fromJsonRaw: (value) => Invoice.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Invoice.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
 ///
 /// [invoiceUuid] UUID of the invoice
 Future<String> invoicesGetCsvByUuid(ClientConfig config,
     {required String invoiceUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<String>('GET',
+  return (await sdkRequest<String>(
+          'GET',
           '/v2/customers/my/invoices'
-'/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/csv',
+              '/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/csv',
           config: config,
           decoder: SdkResponseDecoder.text,
           operationId: 'invoicesGetCsvByUuid',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
 ///
 /// [invoiceUuid] UUID of the invoice
 Future<List<int>> invoicesGetPdfByUuid(ClientConfig config,
     {required String invoiceUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<List<int>>('GET',
+  return (await sdkRequest<List<int>>(
+          'GET',
           '/v2/customers/my/invoices'
-'/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/pdf',
+              '/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/pdf',
           config: config,
           decoder: SdkResponseDecoder.bytes,
           operationId: 'invoicesGetPdfByUuid',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
 ///
 /// [invoiceUuid] UUID of the invoice
 Future<InvoiceSummary> invoicesGetSummaryByUuid(ClientConfig config,
     {required String invoiceUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<InvoiceSummary>('GET',
+  return (await sdkRequest<InvoiceSummary>(
+          'GET',
           '/v2/customers/my/invoices'
-'/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/summary',
+              '/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/summary',
           config: config,
           operationId: 'invoicesGetSummaryByUuid',
-          fromJsonRaw: (value) => InvoiceSummary.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InvoiceSummary.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including total
 /// amount, region, SKU, and description for a specified date range. It is important to note that the daily resource
@@ -250,26 +254,27 @@ Future<BillingInsights> billingInsightsList(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<BillingInsights>('GET',
+  return (await sdkRequest<BillingInsights>(
+          'GET',
           '/v2/billing/${SdkUtils.pathSegment('account_urn', accountUrn)}'
-'/insights/${SdkUtils.pathSegment('start_date', startDate)}'
-'/${SdkUtils.pathSegment('end_date', endDate)}',
+              '/insights/${SdkUtils.pathSegment('start_date', startDate)}'
+              '/${SdkUtils.pathSegment('end_date', endDate)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'billingInsightsList',
-          fromJsonRaw: (value) => BillingInsights.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BillingInsights.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
-
 
 /// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including total
 /// amount, region, SKU, and description for a specified date range. It is important to note that the daily resource
@@ -284,43 +289,37 @@ Future<BillingInsights> billingInsightsList(ClientConfig config,
 /// [perPage] Number of items returned per page
 /// [page] Which 'page' of paginated results to return.
 Stream<BillingDataPoint> billingInsightsListPaginated(
-  ClientConfig config,
-  {
-    required String accountUrn,
-    required String startDate,
-    required String endDate,
-    int? perPage,
-    int? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in billingInsightsListPages(
-      config,
-      accountUrn: accountUrn,
-      startDate: startDate,
-      endDate: endDate,
-      perPage: perPage,
-      page: page,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String accountUrn,
+  required String startDate,
+  required String endDate,
+  int? perPage,
+  int? page,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in billingInsightsListPages(
+    config,
+    accountUrn: accountUrn,
+    startDate: startDate,
+    endDate: endDate,
+    perPage: perPage,
+    page: page,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [billingInsightsListPaginated], each with the answer it came in.
 Stream<SdkPage<BillingInsights, BillingDataPoint>> billingInsightsListPages(
-  ClientConfig config,
-  {
-    required String accountUrn,
-    required String startDate,
-    required String endDate,
-    int? perPage,
-    int? page,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String accountUrn,
+  required String startDate,
+  required String endDate,
+  int? perPage,
+  int? page,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkPageNumber = page ?? 1;
   while (true) {
     final sdkPage = await billingInsightsList(

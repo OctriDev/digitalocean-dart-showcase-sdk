@@ -8,32 +8,48 @@ part of 'monitoring.dart';
 class MetricsData implements SdkJsonModel {
   /// Result of query.
   final List<MetricsResult> result;
+
   /// Required enumerated value serialized in the `resultType` wire field.
   final MetricsDataResultType resultType;
 
   const MetricsData({required this.result, required this.resultType});
 
-  MetricsData Function({List<MetricsResult> result, MetricsDataResultType resultType}) get copyWith => _copyWith;
+  MetricsData Function(
+      {List<MetricsResult> result,
+      MetricsDataResultType resultType}) get copyWith => _copyWith;
 
-  MetricsData _copyWith({Object? result = sdkOmittedValue, Object? resultType = sdkOmittedValue}) => MetricsData(
-    result: identical(result, sdkOmittedValue) ? this.result : result as List<MetricsResult>,
-    resultType: identical(resultType, sdkOmittedValue) ? this.resultType : resultType as MetricsDataResultType,
-  );
+  MetricsData _copyWith(
+          {Object? result = sdkOmittedValue,
+          Object? resultType = sdkOmittedValue}) =>
+      MetricsData(
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as List<MetricsResult>,
+        resultType: identical(resultType, sdkOmittedValue)
+            ? this.resultType
+            : resultType as MetricsDataResultType,
+      );
 
-  factory MetricsData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MetricsData(
-    result: sdkRequired<List<MetricsResult>>(
-      (json['result'] as List?)?.map((e) => MetricsResult.fromJson(e as Map<String, dynamic>)).toList(),
-      'result',
-    ),
-    resultType: sdkRequired<MetricsDataResultType>(
-      json['resultType'] != null ? MetricsDataResultType.fromJson(json['resultType'] as String) : null,
-      'resultType',
-    ),
-  ), json);
+  factory MetricsData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MetricsData(
+        result: sdkRequired<List<MetricsResult>>(
+          (json['result'] as List?)
+              ?.map((e) => MetricsResult.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'result',
+        ),
+        resultType: sdkRequired<MetricsDataResultType>(
+          json['resultType'] != null
+              ? MetricsDataResultType.fromJson(json['resultType'] as String)
+              : null,
+          'resultType',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'result': result.map((item) => item.toJson()).toList(),
-    'resultType': resultType.toJson(),
-  };
+        'result': result.map((item) => item.toJson()).toList(),
+        'resultType': resultType.toJson(),
+      };
 }

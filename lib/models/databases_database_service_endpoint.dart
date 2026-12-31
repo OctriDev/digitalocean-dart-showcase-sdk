@@ -8,29 +8,35 @@ part of 'databases_database.dart';
 class DatabaseServiceEndpoint implements SdkJsonModel {
   /// A FQDN pointing to the database cluster's node(s).
   final String? host;
+
   /// The port on which a service is listening.
   final int? port;
 
   const DatabaseServiceEndpoint({this.host, this.port});
 
-  DatabaseServiceEndpoint Function({String? host, int? port}) get copyWith => _copyWith;
+  DatabaseServiceEndpoint Function({String? host, int? port}) get copyWith =>
+      _copyWith;
 
   DatabaseServiceEndpoint _copyWith({
     Object? host = sdkOmittedValue,
     Object? port = sdkOmittedValue,
-  }) => DatabaseServiceEndpoint(
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-  );
+  }) =>
+      DatabaseServiceEndpoint(
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+      );
 
-  factory DatabaseServiceEndpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseServiceEndpoint(
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-  ), json);
+  factory DatabaseServiceEndpoint.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseServiceEndpoint(
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-  };
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+      };
 }

@@ -12,23 +12,27 @@ class VpcNatGatewayGetEgressesPublicGatewaysItem implements SdkJsonModel {
 
   const VpcNatGatewayGetEgressesPublicGatewaysItem({this.ipv4});
 
-  VpcNatGatewayGetEgressesPublicGatewaysItem Function({String? ipv4}) get copyWith => _copyWith;
+  VpcNatGatewayGetEgressesPublicGatewaysItem Function({String? ipv4})
+      get copyWith => _copyWith;
 
   VpcNatGatewayGetEgressesPublicGatewaysItem _copyWith(
-    {Object? ipv4 = sdkOmittedValue}
-  ) => VpcNatGatewayGetEgressesPublicGatewaysItem(
-    ipv4: identical(ipv4, sdkOmittedValue) ? this.ipv4 : ipv4 as String?,
-  );
+          {Object? ipv4 = sdkOmittedValue}) =>
+      VpcNatGatewayGetEgressesPublicGatewaysItem(
+        ipv4: identical(ipv4, sdkOmittedValue) ? this.ipv4 : ipv4 as String?,
+      );
 
-  factory VpcNatGatewayGetEgressesPublicGatewaysItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VpcNatGatewayGetEgressesPublicGatewaysItem(
-    ipv4: json['ipv4'] as String?,
-  ), json);
+  factory VpcNatGatewayGetEgressesPublicGatewaysItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcNatGatewayGetEgressesPublicGatewaysItem(
+            ipv4: json['ipv4'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ipv4 case final value?) 'ipv4': value,
-  };
+        if (ipv4 case final value?) 'ipv4': value,
+      };
 }
 
 /// An object containing egress information for the VPC NAT gateway.
@@ -38,92 +42,131 @@ class VpcNatGatewayGetEgresses implements SdkJsonModel {
 
   const VpcNatGatewayGetEgresses({this.publicGateways});
 
-  VpcNatGatewayGetEgresses Function({
-    List<VpcNatGatewayGetEgressesPublicGatewaysItem>? publicGateways
-  }) get copyWith => _copyWith;
+  VpcNatGatewayGetEgresses Function(
+          {List<VpcNatGatewayGetEgressesPublicGatewaysItem>? publicGateways})
+      get copyWith => _copyWith;
 
-  VpcNatGatewayGetEgresses _copyWith({Object? publicGateways = sdkOmittedValue}) => VpcNatGatewayGetEgresses(
-    publicGateways: identical(
-      publicGateways,
-      sdkOmittedValue,
-    ) ? this.publicGateways : publicGateways as List<VpcNatGatewayGetEgressesPublicGatewaysItem>?,
-  );
+  VpcNatGatewayGetEgresses _copyWith(
+          {Object? publicGateways = sdkOmittedValue}) =>
+      VpcNatGatewayGetEgresses(
+        publicGateways: identical(
+          publicGateways,
+          sdkOmittedValue,
+        )
+            ? this.publicGateways
+            : publicGateways
+                as List<VpcNatGatewayGetEgressesPublicGatewaysItem>?,
+      );
 
-  factory VpcNatGatewayGetEgresses.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcNatGatewayGetEgresses(
-    publicGateways: (json['public_gateways'] as List?)?.map(
-      (e) => VpcNatGatewayGetEgressesPublicGatewaysItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory VpcNatGatewayGetEgresses.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcNatGatewayGetEgresses(
+            publicGateways: (json['public_gateways'] as List?)
+                ?.map((e) =>
+                    VpcNatGatewayGetEgressesPublicGatewaysItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (publicGateways case final value?) 'public_gateways': value.map((item) => item.toJson()).toList(),
-  };
+        if (publicGateways case final value?)
+          'public_gateways': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Required object value serialized in the `vpcs[]` wire field.
 class VpcNatGatewayGetVpcsItem implements SdkJsonModel {
   /// The unique identifier of the VPC to which the NAT gateway is attached.
   final String? vpcUuid;
+
   /// The unique identifier of the VPC subnet to which the NAT gateway is attached.
   final String? subnetUuid;
+
   /// The gateway IP address of the VPC NAT gateway.
   final String? gatewayIp;
 
-  const VpcNatGatewayGetVpcsItem({this.vpcUuid, this.subnetUuid, this.gatewayIp});
+  const VpcNatGatewayGetVpcsItem(
+      {this.vpcUuid, this.subnetUuid, this.gatewayIp});
 
-  VpcNatGatewayGetVpcsItem Function({String? vpcUuid, String? subnetUuid, String? gatewayIp}) get copyWith => _copyWith;
+  VpcNatGatewayGetVpcsItem Function(
+      {String? vpcUuid,
+      String? subnetUuid,
+      String? gatewayIp}) get copyWith => _copyWith;
 
   VpcNatGatewayGetVpcsItem _copyWith({
     Object? vpcUuid = sdkOmittedValue,
     Object? subnetUuid = sdkOmittedValue,
     Object? gatewayIp = sdkOmittedValue,
-  }) => VpcNatGatewayGetVpcsItem(
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    subnetUuid: identical(subnetUuid, sdkOmittedValue) ? this.subnetUuid : subnetUuid as String?,
-    gatewayIp: identical(gatewayIp, sdkOmittedValue) ? this.gatewayIp : gatewayIp as String?,
-  );
+  }) =>
+      VpcNatGatewayGetVpcsItem(
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        subnetUuid: identical(subnetUuid, sdkOmittedValue)
+            ? this.subnetUuid
+            : subnetUuid as String?,
+        gatewayIp: identical(gatewayIp, sdkOmittedValue)
+            ? this.gatewayIp
+            : gatewayIp as String?,
+      );
 
-  factory VpcNatGatewayGetVpcsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcNatGatewayGetVpcsItem(
-    vpcUuid: json['vpc_uuid'] as String?,
-    subnetUuid: json['subnet_uuid'] as String?,
-    gatewayIp: json['gateway_ip'] as String?,
-  ), json);
+  factory VpcNatGatewayGetVpcsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcNatGatewayGetVpcsItem(
+            vpcUuid: json['vpc_uuid'] as String?,
+            subnetUuid: json['subnet_uuid'] as String?,
+            gatewayIp: json['gateway_ip'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-    if (subnetUuid case final value?) 'subnet_uuid': value,
-    if (gatewayIp case final value?) 'gateway_ip': value,
-  };
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+        if (subnetUuid case final value?) 'subnet_uuid': value,
+        if (gatewayIp case final value?) 'gateway_ip': value,
+      };
 }
 
 /// Typed representation of the `VpcNatGatewayGet` API schema.
 class VpcNatGatewayGet implements SdkJsonModel {
   /// The unique identifier for the VPC NAT gateway. This is automatically generated upon creation.
   final String? id;
+
   /// The human-readable name of the VPC NAT gateway.
   final String? name;
+
   /// The type of the VPC NAT gateway.
   final VpcNatGatewayGetType? type;
+
   /// The current state of the VPC NAT gateway.
   final VpcNatGatewayGetState? state;
+
   /// The region in which the VPC NAT gateway is created.
   final VpcNatGatewayGetRegion? region;
+
   /// The size of the VPC NAT gateway.
   final int? size;
+
   /// An array of VPCs associated with the VPC NAT gateway.
   final List<VpcNatGatewayGetVpcsItem>? vpcs;
+
   /// An object containing egress information for the VPC NAT gateway.
   final VpcNatGatewayGetEgresses? egresses;
+
   /// The UDP timeout in seconds for the VPC NAT gateway.
   final int? udpTimeoutSeconds;
+
   /// The ICMP timeout in seconds for the VPC NAT gateway.
   final int? icmpTimeoutSeconds;
+
   /// The TCP timeout in seconds for the VPC NAT gateway.
   final int? tcpTimeoutSeconds;
+
   /// A time value given in ISO8601 combined date and time format that represents when the VPC NAT gateway was created.
   final String? createdAt;
+
   /// A time value given in ISO8601 combined date and time format that represents when the VPC NAT gateway was last
   /// updated.
   final String? updatedAt;
@@ -174,63 +217,98 @@ class VpcNatGatewayGet implements SdkJsonModel {
     Object? tcpTimeoutSeconds = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => VpcNatGatewayGet(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as VpcNatGatewayGetType?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as VpcNatGatewayGetState?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as VpcNatGatewayGetRegion?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    vpcs: identical(vpcs, sdkOmittedValue) ? this.vpcs : vpcs as List<VpcNatGatewayGetVpcsItem>?,
-    egresses: identical(egresses, sdkOmittedValue) ? this.egresses : egresses as VpcNatGatewayGetEgresses?,
-    udpTimeoutSeconds: identical(
-      udpTimeoutSeconds,
-      sdkOmittedValue,
-    ) ? this.udpTimeoutSeconds : udpTimeoutSeconds as int?,
-    icmpTimeoutSeconds: identical(
-      icmpTimeoutSeconds,
-      sdkOmittedValue,
-    ) ? this.icmpTimeoutSeconds : icmpTimeoutSeconds as int?,
-    tcpTimeoutSeconds: identical(
-      tcpTimeoutSeconds,
-      sdkOmittedValue,
-    ) ? this.tcpTimeoutSeconds : tcpTimeoutSeconds as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      VpcNatGatewayGet(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VpcNatGatewayGetType?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as VpcNatGatewayGetState?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as VpcNatGatewayGetRegion?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        vpcs: identical(vpcs, sdkOmittedValue)
+            ? this.vpcs
+            : vpcs as List<VpcNatGatewayGetVpcsItem>?,
+        egresses: identical(egresses, sdkOmittedValue)
+            ? this.egresses
+            : egresses as VpcNatGatewayGetEgresses?,
+        udpTimeoutSeconds: identical(
+          udpTimeoutSeconds,
+          sdkOmittedValue,
+        )
+            ? this.udpTimeoutSeconds
+            : udpTimeoutSeconds as int?,
+        icmpTimeoutSeconds: identical(
+          icmpTimeoutSeconds,
+          sdkOmittedValue,
+        )
+            ? this.icmpTimeoutSeconds
+            : icmpTimeoutSeconds as int?,
+        tcpTimeoutSeconds: identical(
+          tcpTimeoutSeconds,
+          sdkOmittedValue,
+        )
+            ? this.tcpTimeoutSeconds
+            : tcpTimeoutSeconds as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory VpcNatGatewayGet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcNatGatewayGet(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    type: json['type'] != null ? VpcNatGatewayGetType.fromJson(json['type'] as String) : null,
-    state: json['state'] != null ? VpcNatGatewayGetState.fromJson(json['state'] as String) : null,
-    region: json['region'] != null ? VpcNatGatewayGetRegion.fromJson(json['region'] as String) : null,
-    size: (json['size'] as num?)?.toInt(),
-    vpcs: (json['vpcs'] as List?)?.map((e) => VpcNatGatewayGetVpcsItem.fromJson(e as Map<String, dynamic>)).toList(),
-    egresses: json['egresses'] != null ? VpcNatGatewayGetEgresses.fromJson(
-      json['egresses'] as Map<String, dynamic>
-    ) : null,
-    udpTimeoutSeconds: (json['udp_timeout_seconds'] as num?)?.toInt(),
-    icmpTimeoutSeconds: (json['icmp_timeout_seconds'] as num?)?.toInt(),
-    tcpTimeoutSeconds: (json['tcp_timeout_seconds'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory VpcNatGatewayGet.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcNatGatewayGet(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            type: json['type'] != null
+                ? VpcNatGatewayGetType.fromJson(json['type'] as String)
+                : null,
+            state: json['state'] != null
+                ? VpcNatGatewayGetState.fromJson(json['state'] as String)
+                : null,
+            region: json['region'] != null
+                ? VpcNatGatewayGetRegion.fromJson(json['region'] as String)
+                : null,
+            size: (json['size'] as num?)?.toInt(),
+            vpcs: (json['vpcs'] as List?)
+                ?.map((e) => VpcNatGatewayGetVpcsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            egresses: json['egresses'] != null
+                ? VpcNatGatewayGetEgresses.fromJson(
+                    json['egresses'] as Map<String, dynamic>)
+                : null,
+            udpTimeoutSeconds: (json['udp_timeout_seconds'] as num?)?.toInt(),
+            icmpTimeoutSeconds: (json['icmp_timeout_seconds'] as num?)?.toInt(),
+            tcpTimeoutSeconds: (json['tcp_timeout_seconds'] as num?)?.toInt(),
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (state case final value?) 'state': value.toJson(),
-    if (region case final value?) 'region': value.toJson(),
-    if (size case final value?) 'size': value,
-    if (vpcs case final value?) 'vpcs': value.map((item) => item.toJson()).toList(),
-    if (egresses case final value?) 'egresses': value.toJson(),
-    if (udpTimeoutSeconds case final value?) 'udp_timeout_seconds': value,
-    if (icmpTimeoutSeconds case final value?) 'icmp_timeout_seconds': value,
-    if (tcpTimeoutSeconds case final value?) 'tcp_timeout_seconds': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (state case final value?) 'state': value.toJson(),
+        if (region case final value?) 'region': value.toJson(),
+        if (size case final value?) 'size': value,
+        if (vpcs case final value?)
+          'vpcs': value.map((item) => item.toJson()).toList(),
+        if (egresses case final value?) 'egresses': value.toJson(),
+        if (udpTimeoutSeconds case final value?) 'udp_timeout_seconds': value,
+        if (icmpTimeoutSeconds case final value?) 'icmp_timeout_seconds': value,
+        if (tcpTimeoutSeconds case final value?) 'tcp_timeout_seconds': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

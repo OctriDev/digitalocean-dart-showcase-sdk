@@ -11,18 +11,28 @@ class PrepaymentStatusResponse implements SdkJsonModel {
 
   const PrepaymentStatusResponse({this.status});
 
-  PrepaymentStatusResponse Function({PrepaymentStatus? status}) get copyWith => _copyWith;
+  PrepaymentStatusResponse Function({PrepaymentStatus? status}) get copyWith =>
+      _copyWith;
 
-  PrepaymentStatusResponse _copyWith({Object? status = sdkOmittedValue}) => PrepaymentStatusResponse(
-    status: identical(status, sdkOmittedValue) ? this.status : status as PrepaymentStatus?,
-  );
+  PrepaymentStatusResponse _copyWith({Object? status = sdkOmittedValue}) =>
+      PrepaymentStatusResponse(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as PrepaymentStatus?,
+      );
 
-  factory PrepaymentStatusResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PrepaymentStatusResponse(
-    status: json['status'] != null ? PrepaymentStatus.fromJson(json['status'] as Map<String, dynamic>) : null,
-  ), json);
+  factory PrepaymentStatusResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PrepaymentStatusResponse(
+            status: json['status'] != null
+                ? PrepaymentStatus.fromJson(
+                    json['status'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

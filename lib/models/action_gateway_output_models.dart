@@ -8,61 +8,85 @@ part of 'action_gateway_output.dart';
 class OutputViewAudit implements SdkJsonModel {
   /// When the resource was created.
   final String? createdAt;
+
   /// When the resource was last modified.
   final String? updatedAt;
+
   /// Set once the resource is deleted.
   final String? deletedAt;
 
   const OutputViewAudit({this.createdAt, this.updatedAt, this.deletedAt});
 
-  OutputViewAudit Function({String? createdAt, String? updatedAt, String? deletedAt}) get copyWith => _copyWith;
+  OutputViewAudit Function(
+      {String? createdAt,
+      String? updatedAt,
+      String? deletedAt}) get copyWith => _copyWith;
 
   OutputViewAudit _copyWith({
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? deletedAt = sdkOmittedValue,
-  }) => OutputViewAudit(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-  );
+  }) =>
+      OutputViewAudit(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+      );
 
-  factory OutputViewAudit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputViewAudit(
-    createdAt: json['createdAt'] as String?,
-    updatedAt: json['updatedAt'] as String?,
-    deletedAt: json['deletedAt'] as String?,
-  ), json);
+  factory OutputViewAudit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OutputViewAudit(
+        createdAt: json['createdAt'] as String?,
+        updatedAt: json['updatedAt'] as String?,
+        deletedAt: json['deletedAt'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'createdAt': value,
-    if (updatedAt case final value?) 'updatedAt': value,
-    if (deletedAt case final value?) 'deletedAt': value,
-  };
+        if (createdAt case final value?) 'createdAt': value,
+        if (updatedAt case final value?) 'updatedAt': value,
+        if (deletedAt case final value?) 'deletedAt': value,
+      };
 }
 
 /// Output view as your team sees it.
 class OutputView implements SdkJsonModel {
   /// Output view ID, for example `ov_` followed by 32 hex digits. Empty on a preview.
   final String? viewId;
+
   /// The opaque identity of the exact tool version the view is bound to; tool and version are its readable coordinates.
   final String? toolId;
+
   /// The provider-qualified tool slug, for example `exa_search`.
   final String? tool;
+
   /// The tool version, for example `v3`.
   final String? version;
+
   /// Your team's ID on your team's views, and empty for a view DigitalOcean publishes to every team.
   final String? teamId;
+
   /// View name, unique per tool version among its owner's views.
   final String? name;
+
   /// View description.
   final String? description;
+
   /// `OUTPUT_VIEW_KIND_PROJECTION` or `OUTPUT_VIEW_KIND_TRANSFORM`.
   final OutputViewKind? kind;
+
   /// The dotted output paths a projection keeps; arrays are traversed element-wise. Empty for a transform.
   final List<String>? fields;
+
   /// The JSON Schema every result of this view satisfies.
   final Map<String, dynamic>? outputSchema;
+
   /// Null on a preview, which stores nothing.
   final OutputViewAudit? audit;
 
@@ -106,48 +130,75 @@ class OutputView implements SdkJsonModel {
     Object? fields = sdkOmittedValue,
     Object? outputSchema = sdkOmittedValue,
     Object? audit = sdkOmittedValue,
-  }) => OutputView(
-    viewId: identical(viewId, sdkOmittedValue) ? this.viewId : viewId as String?,
-    toolId: identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String?,
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    teamId: identical(teamId, sdkOmittedValue) ? this.teamId : teamId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as OutputViewKind?,
-    fields: identical(fields, sdkOmittedValue) ? this.fields : fields as List<String>?,
-    outputSchema: identical(outputSchema, sdkOmittedValue) ? this.outputSchema : outputSchema as Map<String, dynamic>?,
-    audit: identical(audit, sdkOmittedValue) ? this.audit : audit as OutputViewAudit?,
-  );
+  }) =>
+      OutputView(
+        viewId: identical(viewId, sdkOmittedValue)
+            ? this.viewId
+            : viewId as String?,
+        toolId: identical(toolId, sdkOmittedValue)
+            ? this.toolId
+            : toolId as String?,
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        teamId: identical(teamId, sdkOmittedValue)
+            ? this.teamId
+            : teamId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        kind: identical(kind, sdkOmittedValue)
+            ? this.kind
+            : kind as OutputViewKind?,
+        fields: identical(fields, sdkOmittedValue)
+            ? this.fields
+            : fields as List<String>?,
+        outputSchema: identical(outputSchema, sdkOmittedValue)
+            ? this.outputSchema
+            : outputSchema as Map<String, dynamic>?,
+        audit: identical(audit, sdkOmittedValue)
+            ? this.audit
+            : audit as OutputViewAudit?,
+      );
 
-  factory OutputView.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputView(
-    viewId: json['view_id'] as String?,
-    toolId: json['tool_id'] as String?,
-    tool: json['tool'] as String?,
-    version: json['version'] as String?,
-    teamId: json['team_id'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    kind: json['kind'] != null ? OutputViewKind.fromJson(json['kind'] as String) : null,
-    fields: (json['fields'] as List?)?.map((e) => e as String).toList(),
-    outputSchema: json['output_schema'] == null ? null : json['output_schema'] as Map<String, dynamic>,
-    audit: json['audit'] != null ? OutputViewAudit.fromJson(json['audit'] as Map<String, dynamic>) : null,
-  ), json);
+  factory OutputView.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OutputView(
+        viewId: json['view_id'] as String?,
+        toolId: json['tool_id'] as String?,
+        tool: json['tool'] as String?,
+        version: json['version'] as String?,
+        teamId: json['team_id'] as String?,
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        kind: json['kind'] != null
+            ? OutputViewKind.fromJson(json['kind'] as String)
+            : null,
+        fields: (json['fields'] as List?)?.map((e) => e as String).toList(),
+        outputSchema: json['output_schema'] == null
+            ? null
+            : json['output_schema'] as Map<String, dynamic>,
+        audit: json['audit'] != null
+            ? OutputViewAudit.fromJson(json['audit'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (viewId case final value?) 'view_id': value,
-    if (toolId case final value?) 'tool_id': value,
-    if (tool case final value?) 'tool': value,
-    if (version case final value?) 'version': value,
-    if (teamId case final value?) 'team_id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (kind case final value?) 'kind': value.toJson(),
-    if (fields case final value?) 'fields': value,
-    if (outputSchema case final value?) 'output_schema': value,
-    if (audit case final value?) 'audit': value.toJson(),
-  };
+        if (viewId case final value?) 'view_id': value,
+        if (toolId case final value?) 'tool_id': value,
+        if (tool case final value?) 'tool': value,
+        if (version case final value?) 'version': value,
+        if (teamId case final value?) 'team_id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (kind case final value?) 'kind': value.toJson(),
+        if (fields case final value?) 'fields': value,
+        if (outputSchema case final value?) 'output_schema': value,
+        if (audit case final value?) 'audit': value.toJson(),
+      };
 }
 
 /// Describes a projection of one tool version's output.
@@ -157,18 +208,27 @@ class OutputViewCreate implements SdkJsonModel {
   /// resolves it and the response echoes it as version; a pin must equal it, and a `tool_id` (the opaque identity from
   /// tool search) must be that version. Any other version returns 404.
   final String? tool;
+
   /// Opaque ID of the tool version; see tool.
   final String? toolId;
+
   /// View name. Must match `^`[a-z]``[a-z0-9_-]`{0,63}$` and be unique per tool version within your team.
   final String name;
+
   /// Optional description. At most 512 bytes.
   final String? description;
+
   /// Output paths to keep, 1 to 64 of them. Each is a dotted path of up to 8 segments made of `[A-Za-z0-9_-]`, and must
   /// be declared by the tool's output schema; arrays are traversed element-wise. Paths may not repeat or be a prefix of
   /// one another. The tool version must declare an object output schema.
   final List<String> fields;
 
-  const OutputViewCreate({this.tool, this.toolId, required this.name, this.description, required this.fields});
+  const OutputViewCreate(
+      {this.tool,
+      this.toolId,
+      required this.name,
+      this.description,
+      required this.fields});
 
   OutputViewCreate Function({
     String? tool,
@@ -184,30 +244,42 @@ class OutputViewCreate implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? fields = sdkOmittedValue,
-  }) => OutputViewCreate(
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
-    toolId: identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    fields: identical(fields, sdkOmittedValue) ? this.fields : fields as List<String>,
-  );
+  }) =>
+      OutputViewCreate(
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
+        toolId: identical(toolId, sdkOmittedValue)
+            ? this.toolId
+            : toolId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        fields: identical(fields, sdkOmittedValue)
+            ? this.fields
+            : fields as List<String>,
+      );
 
-  factory OutputViewCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputViewCreate(
-    tool: json['tool'] as String?,
-    toolId: json['tool_id'] as String?,
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    fields: sdkRequired<List<String>>((json['fields'] as List?)?.map((e) => e as String).toList(), 'fields'),
-  ), json);
+  factory OutputViewCreate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OutputViewCreate(
+            tool: json['tool'] as String?,
+            toolId: json['tool_id'] as String?,
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            fields: sdkRequired<List<String>>(
+                (json['fields'] as List?)?.map((e) => e as String).toList(),
+                'fields'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tool case final value?) 'tool': value,
-    if (toolId case final value?) 'tool_id': value,
-    'name': name,
-    if (description case final value?) 'description': value,
-    'fields': fields,
-  };
+        if (tool case final value?) 'tool': value,
+        if (toolId case final value?) 'tool_id': value,
+        'name': name,
+        if (description case final value?) 'description': value,
+        'fields': fields,
+      };
 }
 
 /// Carries the same fields as CreateOutputViewRequest. name and description are optional here: when present they are
@@ -215,16 +287,25 @@ class OutputViewCreate implements SdkJsonModel {
 class OutputViewPreview implements SdkJsonModel {
   /// Tool slug, optionally pinned; as on create.
   final String? tool;
+
   /// Opaque ID of the tool version; as on create.
   final String? toolId;
+
   /// Optional view name, validated as on create when present.
   final String? name;
+
   /// Optional description, validated as on create when present.
   final String? description;
+
   /// Output paths to keep; as on create.
   final List<String> fields;
 
-  const OutputViewPreview({this.tool, this.toolId, this.name, this.description, required this.fields});
+  const OutputViewPreview(
+      {this.tool,
+      this.toolId,
+      this.name,
+      this.description,
+      required this.fields});
 
   OutputViewPreview Function({
     String? tool,
@@ -240,30 +321,42 @@ class OutputViewPreview implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? fields = sdkOmittedValue,
-  }) => OutputViewPreview(
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
-    toolId: identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    fields: identical(fields, sdkOmittedValue) ? this.fields : fields as List<String>,
-  );
+  }) =>
+      OutputViewPreview(
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
+        toolId: identical(toolId, sdkOmittedValue)
+            ? this.toolId
+            : toolId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        fields: identical(fields, sdkOmittedValue)
+            ? this.fields
+            : fields as List<String>,
+      );
 
-  factory OutputViewPreview.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputViewPreview(
-    tool: json['tool'] as String?,
-    toolId: json['tool_id'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    fields: sdkRequired<List<String>>((json['fields'] as List?)?.map((e) => e as String).toList(), 'fields'),
-  ), json);
+  factory OutputViewPreview.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OutputViewPreview(
+            tool: json['tool'] as String?,
+            toolId: json['tool_id'] as String?,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            fields: sdkRequired<List<String>>(
+                (json['fields'] as List?)?.map((e) => e as String).toList(),
+                'fields'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tool case final value?) 'tool': value,
-    if (toolId case final value?) 'tool_id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    'fields': fields,
-  };
+        if (tool case final value?) 'tool': value,
+        if (toolId case final value?) 'tool_id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        'fields': fields,
+      };
 }
 
 /// Returns one output view.
@@ -275,16 +368,23 @@ class OutputViewResponse implements SdkJsonModel {
 
   OutputViewResponse Function({OutputView? view}) get copyWith => _copyWith;
 
-  OutputViewResponse _copyWith({Object? view = sdkOmittedValue}) => OutputViewResponse(
-    view: identical(view, sdkOmittedValue) ? this.view : view as OutputView?,
-  );
+  OutputViewResponse _copyWith({Object? view = sdkOmittedValue}) =>
+      OutputViewResponse(
+        view:
+            identical(view, sdkOmittedValue) ? this.view : view as OutputView?,
+      );
 
-  factory OutputViewResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OutputViewResponse(
-    view: json['view'] != null ? OutputView.fromJson(json['view'] as Map<String, dynamic>) : null,
-  ), json);
+  factory OutputViewResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OutputViewResponse(
+            view: json['view'] != null
+                ? OutputView.fromJson(json['view'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (view case final value?) 'view': value.toJson(),
-  };
+        if (view case final value?) 'view': value.toJson(),
+      };
 }

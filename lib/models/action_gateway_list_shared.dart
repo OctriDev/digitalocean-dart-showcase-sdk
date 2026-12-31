@@ -11,18 +11,28 @@ class ListMcpServerToolsResponse implements SdkJsonModel {
 
   const ListMcpServerToolsResponse({this.tools});
 
-  ListMcpServerToolsResponse Function({List<McpServerTool>? tools}) get copyWith => _copyWith;
+  ListMcpServerToolsResponse Function({List<McpServerTool>? tools})
+      get copyWith => _copyWith;
 
-  ListMcpServerToolsResponse _copyWith({Object? tools = sdkOmittedValue}) => ListMcpServerToolsResponse(
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<McpServerTool>?,
-  );
+  ListMcpServerToolsResponse _copyWith({Object? tools = sdkOmittedValue}) =>
+      ListMcpServerToolsResponse(
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<McpServerTool>?,
+      );
 
-  factory ListMcpServerToolsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListMcpServerToolsResponse(
-    tools: (json['tools'] as List?)?.map((e) => McpServerTool.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListMcpServerToolsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListMcpServerToolsResponse(
+            tools: (json['tools'] as List?)
+                ?.map((e) => McpServerTool.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-  };
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+      };
 }

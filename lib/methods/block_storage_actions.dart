@@ -44,18 +44,19 @@ Future<VolumeActionResponse> volumeActionsPost(ClientConfig config,
           query: {'per_page': perPage, 'page': page},
           body: body,
           operationId: 'volumeActionsPost',
-          fromJsonRaw: (value) => VolumeActionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeActionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve all actions that have been executed on a volume, send a GET request to `/v2/volumes/$VOLUME_ID/actions`.
 ///
@@ -80,18 +81,19 @@ Future<VolumeActions> volumeActionsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'volumeActionsList',
-          fromJsonRaw: (value) => VolumeActions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeActions.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the action to
 /// perform and provide the corresponding Droplet or size details, along with the volume's region. Use `page` and
@@ -137,18 +139,19 @@ Future<VolumeActionResponse> volumeActionsPostById(ClientConfig config,
           query: {'per_page': perPage, 'page': page},
           body: body,
           operationId: 'volumeActionsPostById',
-          fromJsonRaw: (value) => VolumeActionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeActionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
 ///
@@ -172,20 +175,23 @@ Future<VolumeActionResponse> volumeActionsGet(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<VolumeActionResponse>('GET',
+  return (await sdkRequest<VolumeActionResponse>(
+          'GET',
           '/v2/volumes/${SdkUtils.pathSegment('volume_id', volumeId)}/actions'
-'/${SdkUtils.pathSegment('action_id', actionId)}',
+              '/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'volumeActionsGet',
-          fromJsonRaw: (value) => VolumeActionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeActionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

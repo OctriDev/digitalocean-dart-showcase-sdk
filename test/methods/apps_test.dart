@@ -3,7 +3,8 @@
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
 import 'package:octridev_digitalocean/methods/apps.dart' as apps_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,14 +17,16 @@ void main() {
         appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf',
         alertId: '5a624ab5-dd58-4b39-b7dd-8b7c36e8a91d',
         emails: ['sammy@digitalocean.com'],
-        slackWebhooks: (example.argument('slackWebhooks') as List).map(
-          (element) => AppAlertSlackWebhook.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        slackWebhooks: (example.argument('slackWebhooks') as List)
+            .map((element) => AppAlertSlackWebhook.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
       example.expectAnswer(actual);
     });
 
-    test('appsAssignAlertDestinations answers 401 with its declared error body', () async {
+    test('appsAssignAlertDestinations answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_assign_alertDestinations', '401');
       await example.expectError(
         401,
@@ -32,9 +35,10 @@ void main() {
           appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf',
           alertId: '5a624ab5-dd58-4b39-b7dd-8b7c36e8a91d',
           emails: ['sammy@digitalocean.com'],
-          slackWebhooks: (example.argument('slackWebhooks') as List).map(
-            (element) => AppAlertSlackWebhook.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          slackWebhooks: (example.argument('slackWebhooks') as List)
+              .map((element) => AppAlertSlackWebhook.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -49,7 +53,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsCancelDeployment answers 401 with its declared error body', () async {
+    test('appsCancelDeployment answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_cancel_deployment', '401');
       await example.expectError(
         401,
@@ -94,7 +99,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsCancelJobInvocation answers 401 with its declared error body', () async {
+    test('appsCancelJobInvocation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_cancel_job_invocation', '401');
       await example.expectError(
         401,
@@ -108,14 +114,17 @@ void main() {
     });
 
     test('appsCommitRollback', () async {
-      await apps_methods.appsCommitRollback(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
+      await apps_methods.appsCommitRollback(config,
+          appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
     });
 
-    test('appsCommitRollback answers 401 with its declared error body', () async {
+    test('appsCommitRollback answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_commit_rollback', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsCommitRollback(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
+        () => apps_methods.appsCommitRollback(config,
+            appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
       );
     });
 
@@ -123,7 +132,8 @@ void main() {
       final example = MethodExample('apps_create');
       final actual = await apps_methods.appsCreate(
         config,
-        spec: AppSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+        spec: AppSpecRequest.fromJson(
+            (example.argument('spec') as Map).cast<String, dynamic>()),
         accept: AppsCreateAccept.fromJson('application/json'),
         projectId: null,
       );
@@ -136,7 +146,8 @@ void main() {
         401,
         () => apps_methods.appsCreate(
           config,
-          spec: AppSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+          spec: AppSpecRequest.fromJson(
+              (example.argument('spec') as Map).cast<String, dynamic>()),
           accept: AppsCreateAccept.fromJson('application/json'),
           projectId: null,
         ),
@@ -153,7 +164,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsCreateDeployment answers 401 with its declared error body', () async {
+    test('appsCreateDeployment answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_create_deployment', '401');
       await example.expectError(
         401,
@@ -176,7 +188,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsCreateRollback answers 401 with its declared error body', () async {
+    test('appsCreateRollback answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_create_rollback', '401');
       await example.expectError(
         401,
@@ -191,18 +204,23 @@ void main() {
 
     test('appsDelete', () async {
       final example = MethodExample('apps_delete');
-      final actual = await apps_methods.appsDelete(config, id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
+      final actual = await apps_methods.appsDelete(config,
+          id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
       example.expectAnswer(actual);
     });
 
     test('appsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('apps_delete', '401');
-      await example.expectError(401, () => apps_methods.appsDelete(config, id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'));
+      await example.expectError(
+          401,
+          () => apps_methods.appsDelete(config,
+              id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'));
     });
 
     test('appsGet', () async {
       final example = MethodExample('apps_get');
-      final actual = await apps_methods.appsGet(config, id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf', name: 'myApp');
+      final actual = await apps_methods.appsGet(config,
+          id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf', name: 'myApp');
       example.expectAnswer(actual);
     });
 
@@ -210,7 +228,8 @@ void main() {
       final example = MethodExample('apps_get', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsGet(config, id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf', name: 'myApp'),
+        () => apps_methods.appsGet(config,
+            id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf', name: 'myApp'),
       );
     });
 
@@ -224,7 +243,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsGetDeployment answers 401 with its declared error body', () async {
+    test('appsGetDeployment answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_get_deployment', '401');
       await example.expectError(
         401,
@@ -323,7 +343,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsGetExecActiveDeployment answers 401 with its declared error body', () async {
+    test('appsGetExecActiveDeployment answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_get_exec_active_deployment', '401');
       await example.expectError(
         401,
@@ -338,7 +359,8 @@ void main() {
 
     test('appsGetHealth', () async {
       final example = MethodExample('apps_get_health');
-      final actual = await apps_methods.appsGetHealth(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
+      final actual = await apps_methods.appsGetHealth(config,
+          appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
       example.expectAnswer(actual);
     });
 
@@ -346,13 +368,15 @@ void main() {
       final example = MethodExample('apps_get_health', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsGetHealth(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
+        () => apps_methods.appsGetHealth(config,
+            appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
       );
     });
 
     test('appsGetInstances', () async {
       final example = MethodExample('apps_get_instances');
-      final actual = await apps_methods.appsGetInstances(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
+      final actual = await apps_methods.appsGetInstances(config,
+          appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
       example.expectAnswer(actual);
     });
 
@@ -360,19 +384,25 @@ void main() {
       final example = MethodExample('apps_get_instances', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsGetInstances(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
+        () => apps_methods.appsGetInstances(config,
+            appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
       );
     });
 
     test('appsGetInstanceSize', () async {
       final example = MethodExample('apps_get_instanceSize');
-      final actual = await apps_methods.appsGetInstanceSize(config, slug: 'apps-s-1vcpu-0.5gb');
+      final actual = await apps_methods.appsGetInstanceSize(config,
+          slug: 'apps-s-1vcpu-0.5gb');
       example.expectAnswer(actual);
     });
 
-    test('appsGetInstanceSize answers 401 with its declared error body', () async {
+    test('appsGetInstanceSize answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_get_instanceSize', '401');
-      await example.expectError(401, () => apps_methods.appsGetInstanceSize(config, slug: 'apps-s-1vcpu-0.5gb'));
+      await example.expectError(
+          401,
+          () => apps_methods.appsGetInstanceSize(config,
+              slug: 'apps-s-1vcpu-0.5gb'));
     });
 
     test('appsGetJobInvocation', () async {
@@ -386,7 +416,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsGetJobInvocation answers 401 with its declared error body', () async {
+    test('appsGetJobInvocation answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_get_job_invocation', '401');
       await example.expectError(
         401,
@@ -415,7 +446,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsGetJobInvocationLogs answers 401 with its declared error body', () async {
+    test('appsGetJobInvocationLogs answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_get_job_invocation_logs', '401');
       await example.expectError(
         401,
@@ -476,7 +508,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsGetLogsActiveDeployment answers 401 with its declared error body', () async {
+    test('appsGetLogsActiveDeployment answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_get_logs_active_deployment', '401');
       await example.expectError(
         401,
@@ -492,7 +525,8 @@ void main() {
     });
 
     test('appsGetLogsActiveDeploymentAggregate', () async {
-      final example = MethodExample('apps_get_logs_active_deployment_aggregate');
+      final example =
+          MethodExample('apps_get_logs_active_deployment_aggregate');
       final actual = await apps_methods.appsGetLogsActiveDeploymentAggregate(
         config,
         appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf',
@@ -503,8 +537,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsGetLogsActiveDeploymentAggregate answers 401 with its declared error body', () async {
-      final example = MethodExample('apps_get_logs_active_deployment_aggregate', '401');
+    test(
+        'appsGetLogsActiveDeploymentAggregate answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('apps_get_logs_active_deployment_aggregate', '401');
       await example.expectError(
         401,
         () => apps_methods.appsGetLogsActiveDeploymentAggregate(
@@ -530,7 +567,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsGetLogsAggregate answers 401 with its declared error body', () async {
+    test('appsGetLogsAggregate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_get_logs_aggregate', '401');
       await example.expectError(
         401,
@@ -555,7 +593,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsGetMetricsBandwidthDaily answers 401 with its declared error body', () async {
+    test(
+        'appsGetMetricsBandwidthDaily answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_get_metrics_bandwidth_daily', '401');
       await example.expectError(
         401,
@@ -569,18 +609,23 @@ void main() {
 
     test('appsList', () async {
       final example = MethodExample('apps_list');
-      final actual = await apps_methods.appsList(config, page: 1, perPage: 2, withProjects: true);
+      final actual = await apps_methods.appsList(config,
+          page: 1, perPage: 2, withProjects: true);
       example.expectAnswer(actual);
     });
 
     test('appsList answers 401 with its declared error body', () async {
       final example = MethodExample('apps_list', '401');
-      await example.expectError(401, () => apps_methods.appsList(config, page: 1, perPage: 2, withProjects: true));
+      await example.expectError(
+          401,
+          () => apps_methods.appsList(config,
+              page: 1, perPage: 2, withProjects: true));
     });
 
     test('appsListAlerts', () async {
       final example = MethodExample('apps_list_alerts');
-      final actual = await apps_methods.appsListAlerts(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
+      final actual = await apps_methods.appsListAlerts(config,
+          appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
       example.expectAnswer(actual);
     });
 
@@ -588,7 +633,8 @@ void main() {
       final example = MethodExample('apps_list_alerts', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsListAlerts(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
+        () => apps_methods.appsListAlerts(config,
+            appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
       );
     });
 
@@ -607,7 +653,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsListDeployments answers 401 with its declared error body', () async {
+    test('appsListDeployments answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_list_deployments', '401');
       await example.expectError(
         401,
@@ -656,9 +703,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsListInstanceSizes answers 401 with its declared error body', () async {
+    test('appsListInstanceSizes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_list_instanceSizes', '401');
-      await example.expectError(401, () => apps_methods.appsListInstanceSizes(config));
+      await example.expectError(
+          401, () => apps_methods.appsListInstanceSizes(config));
     });
 
     test('appsListJobInvocations', () async {
@@ -674,7 +723,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsListJobInvocations answers 401 with its declared error body', () async {
+    test('appsListJobInvocations answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_list_job_invocations', '401');
       await example.expectError(
         401,
@@ -693,19 +743,27 @@ void main() {
       final example = MethodExample('apps_list_metrics_bandwidth_daily');
       final actual = await apps_methods.appsListMetricsBandwidthDaily(
         config,
-        appIds: ['4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf', 'c2a93513-8d9b-4223-9d61-5e7272c81cf5'],
+        appIds: [
+          '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf',
+          'c2a93513-8d9b-4223-9d61-5e7272c81cf5'
+        ],
         date: '2023-01-17T00:00:00Z',
       );
       example.expectAnswer(actual);
     });
 
-    test('appsListMetricsBandwidthDaily answers 401 with its declared error body', () async {
+    test(
+        'appsListMetricsBandwidthDaily answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_list_metrics_bandwidth_daily', '401');
       await example.expectError(
         401,
         () => apps_methods.appsListMetricsBandwidthDaily(
           config,
-          appIds: ['4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf', 'c2a93513-8d9b-4223-9d61-5e7272c81cf5'],
+          appIds: [
+            '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf',
+            'c2a93513-8d9b-4223-9d61-5e7272c81cf5'
+          ],
           date: '2023-01-17T00:00:00Z',
         ),
       );
@@ -719,7 +777,8 @@ void main() {
 
     test('appsListRegions answers 401 with its declared error body', () async {
       final example = MethodExample('apps_list_regions', '401');
-      await example.expectError(401, () => apps_methods.appsListRegions(config));
+      await example.expectError(
+          401, () => apps_methods.appsListRegions(config));
     });
 
     test('appsRestart', () async {
@@ -746,15 +805,18 @@ void main() {
 
     test('appsRevertRollback', () async {
       final example = MethodExample('apps_revert_rollback');
-      final actual = await apps_methods.appsRevertRollback(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
+      final actual = await apps_methods.appsRevertRollback(config,
+          appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf');
       example.expectAnswer(actual);
     });
 
-    test('appsRevertRollback answers 401 with its declared error body', () async {
+    test('appsRevertRollback answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_revert_rollback', '401');
       await example.expectError(
         401,
-        () => apps_methods.appsRevertRollback(config, appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
+        () => apps_methods.appsRevertRollback(config,
+            appId: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf'),
       );
     });
 
@@ -763,7 +825,8 @@ void main() {
       final actual = await apps_methods.appsUpdate(
         config,
         id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf',
-        spec: AppSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+        spec: AppSpecRequest.fromJson(
+            (example.argument('spec') as Map).cast<String, dynamic>()),
         updateAllSourceVersions: true,
       );
       example.expectAnswer(actual);
@@ -776,7 +839,8 @@ void main() {
         () => apps_methods.appsUpdate(
           config,
           id: '4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf',
-          spec: AppSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+          spec: AppSpecRequest.fromJson(
+              (example.argument('spec') as Map).cast<String, dynamic>()),
           updateAllSourceVersions: true,
         ),
       );
@@ -786,19 +850,22 @@ void main() {
       final example = MethodExample('apps_validate_appSpec');
       final actual = await apps_methods.appsValidateAppSpec(
         config,
-        spec: AppSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+        spec: AppSpecRequest.fromJson(
+            (example.argument('spec') as Map).cast<String, dynamic>()),
         appId: 'b6bdf840-2854-4f87-a36c-5f231c617c84',
       );
       example.expectAnswer(actual);
     });
 
-    test('appsValidateAppSpec answers 401 with its declared error body', () async {
+    test('appsValidateAppSpec answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_validate_appSpec', '401');
       await example.expectError(
         401,
         () => apps_methods.appsValidateAppSpec(
           config,
-          spec: AppSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+          spec: AppSpecRequest.fromJson(
+              (example.argument('spec') as Map).cast<String, dynamic>()),
           appId: 'b6bdf840-2854-4f87-a36c-5f231c617c84',
         ),
       );
@@ -815,7 +882,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('appsValidateRollback answers 401 with its declared error body', () async {
+    test('appsValidateRollback answers 401 with its declared error body',
+        () async {
       final example = MethodExample('apps_validate_rollback', '401');
       await example.expectError(
         401,

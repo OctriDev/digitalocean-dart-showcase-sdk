@@ -11,25 +11,36 @@ class AvailableUpgrades implements SdkJsonModel {
 
   const AvailableUpgrades({this.availableUpgradeVersions});
 
-  AvailableUpgrades Function({List<KubernetesVersion>? availableUpgradeVersions}) get copyWith => _copyWith;
+  AvailableUpgrades Function(
+          {List<KubernetesVersion>? availableUpgradeVersions})
+      get copyWith => _copyWith;
 
-  AvailableUpgrades _copyWith({Object? availableUpgradeVersions = sdkOmittedValue}) => AvailableUpgrades(
-    availableUpgradeVersions: identical(
-      availableUpgradeVersions,
-      sdkOmittedValue,
-    ) ? this.availableUpgradeVersions : availableUpgradeVersions as List<KubernetesVersion>?,
-  );
+  AvailableUpgrades _copyWith(
+          {Object? availableUpgradeVersions = sdkOmittedValue}) =>
+      AvailableUpgrades(
+        availableUpgradeVersions: identical(
+          availableUpgradeVersions,
+          sdkOmittedValue,
+        )
+            ? this.availableUpgradeVersions
+            : availableUpgradeVersions as List<KubernetesVersion>?,
+      );
 
-  factory AvailableUpgrades.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AvailableUpgrades(
-    availableUpgradeVersions: (json['available_upgrade_versions'] as List?)?.map(
-      (e) => KubernetesVersion.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AvailableUpgrades.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AvailableUpgrades(
+            availableUpgradeVersions:
+                (json['available_upgrade_versions'] as List?)
+                    ?.map((e) =>
+                        KubernetesVersion.fromJson(e as Map<String, dynamic>))
+                    .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (
-      availableUpgradeVersions case final value?
-    ) 'available_upgrade_versions': value.map((item) => item.toJson()).toList(),
-  };
+        if (availableUpgradeVersions case final value?)
+          'available_upgrade_versions':
+              value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -8,32 +8,42 @@ part of 'droplet_actions.dart';
 class DropletActionRename implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;
+
   /// The new name for the Droplet.
   final String? name;
 
   const DropletActionRename({required this.type, this.name});
 
-  DropletActionRename Function({DropletActionType type, String? name}) get copyWith => _copyWith;
+  DropletActionRename Function({DropletActionType type, String? name})
+      get copyWith => _copyWith;
 
   DropletActionRename _copyWith({
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => DropletActionRename(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DropletActionType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      DropletActionRename(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DropletActionType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory DropletActionRename.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletActionRename(
-    type: sdkRequired<DropletActionType>(
-      json['type'] != null ? DropletActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: json['name'] as String?,
-  ), json);
+  factory DropletActionRename.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletActionRename(
+            type: sdkRequired<DropletActionType>(
+              json['type'] != null
+                  ? DropletActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (name case final value?) 'name': value,
-  };
+        'type': type.toJson(),
+        if (name case final value?) 'name': value,
+      };
 }

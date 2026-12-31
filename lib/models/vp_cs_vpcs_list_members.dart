@@ -7,49 +7,70 @@ part of 'vp_cs.dart';
 /// Typed representation of the `VpcMembers` API schema.
 class VpcMembers implements SdkJsonModel {
   final List<VpcMember>? members;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const VpcMembers({this.members, this.links, required this.meta});
 
-  VpcMembers Function({List<VpcMember>? members, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  VpcMembers Function(
+      {List<VpcMember>? members,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   VpcMembers _copyWith({
     Object? members = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => VpcMembers(
-    members: identical(members, sdkOmittedValue) ? this.members : members as List<VpcMember>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      VpcMembers(
+        members: identical(members, sdkOmittedValue)
+            ? this.members
+            : members as List<VpcMember>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory VpcMembers.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcMembers(
-    members: (json['members'] as List?)?.map((e) => VpcMember.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory VpcMembers.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcMembers(
+        members: (json['members'] as List?)
+            ?.map((e) => VpcMember.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (members case final value?) 'members': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (members case final value?)
+          'members': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 final class VpcsListMembersResourceType {
-
   final String value;
 
   const VpcsListMembersResourceType._(this.value);
 
-  factory VpcsListMembersResourceType.fromJson(String value) => VpcsListMembersResourceType._(value);
+  factory VpcsListMembersResourceType.fromJson(String value) =>
+      VpcsListMembersResourceType._(value);
 
   static const droplet = VpcsListMembersResourceType._('droplet');
   static const loadbalancer = VpcsListMembersResourceType._('loadbalancer');
@@ -61,10 +82,13 @@ final class VpcsListMembersResourceType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcsListMembersResourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcsListMembersResourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

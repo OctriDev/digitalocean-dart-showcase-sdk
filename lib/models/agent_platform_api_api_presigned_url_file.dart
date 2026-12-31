@@ -8,29 +8,39 @@ part of 'agent_platform_api_api.dart';
 class ApiPresignedUrlFile implements SdkJsonModel {
   /// Local filename
   final String? fileName;
+
   /// The size of the file in bytes.
   final String? fileSize;
 
   const ApiPresignedUrlFile({this.fileName, this.fileSize});
 
-  ApiPresignedUrlFile Function({String? fileName, String? fileSize}) get copyWith => _copyWith;
+  ApiPresignedUrlFile Function({String? fileName, String? fileSize})
+      get copyWith => _copyWith;
 
   ApiPresignedUrlFile _copyWith({
     Object? fileName = sdkOmittedValue,
     Object? fileSize = sdkOmittedValue,
-  }) => ApiPresignedUrlFile(
-    fileName: identical(fileName, sdkOmittedValue) ? this.fileName : fileName as String?,
-    fileSize: identical(fileSize, sdkOmittedValue) ? this.fileSize : fileSize as String?,
-  );
+  }) =>
+      ApiPresignedUrlFile(
+        fileName: identical(fileName, sdkOmittedValue)
+            ? this.fileName
+            : fileName as String?,
+        fileSize: identical(fileSize, sdkOmittedValue)
+            ? this.fileSize
+            : fileSize as String?,
+      );
 
-  factory ApiPresignedUrlFile.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPresignedUrlFile(
-    fileName: json['file_name'] as String?,
-    fileSize: json['file_size'] as String?,
-  ), json);
+  factory ApiPresignedUrlFile.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiPresignedUrlFile(
+            fileName: json['file_name'] as String?,
+            fileSize: json['file_size'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileName case final value?) 'file_name': value,
-    if (fileSize case final value?) 'file_size': value,
-  };
+        if (fileName case final value?) 'file_name': value,
+        if (fileSize case final value?) 'file_size': value,
+      };
 }

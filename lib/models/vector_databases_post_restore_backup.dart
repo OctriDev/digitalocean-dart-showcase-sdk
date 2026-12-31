@@ -8,62 +8,78 @@ part of 'vector_databases.dart';
 class VectordbRestoreBackupRequest implements SdkJsonModel {
   /// Required. ID of the backup to restore from.
   final String? backupId;
+
   /// Required. ID of the vector database.
   final String? id;
 
   const VectordbRestoreBackupRequest({this.backupId, this.id});
 
-  VectordbRestoreBackupRequest Function({String? backupId, String? id}) get copyWith => _copyWith;
+  VectordbRestoreBackupRequest Function({String? backupId, String? id})
+      get copyWith => _copyWith;
 
   VectordbRestoreBackupRequest _copyWith({
     Object? backupId = sdkOmittedValue,
     Object? id = sdkOmittedValue,
-  }) => VectordbRestoreBackupRequest(
-    backupId: identical(backupId, sdkOmittedValue) ? this.backupId : backupId as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  }) =>
+      VectordbRestoreBackupRequest(
+        backupId: identical(backupId, sdkOmittedValue)
+            ? this.backupId
+            : backupId as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
   factory VectordbRestoreBackupRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbRestoreBackupRequest(
-    backupId: json['backup_id'] as String?,
-    id: json['id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          VectordbRestoreBackupRequest(
+            backupId: json['backup_id'] as String?,
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (backupId case final value?) 'backup_id': value,
-    if (id case final value?) 'id': value,
-  };
+        if (backupId case final value?) 'backup_id': value,
+        if (id case final value?) 'id': value,
+      };
 }
 
 /// Typed representation of the `VectordbRestoreBackupResponse` API schema.
 class VectordbRestoreBackupResponse implements SdkJsonModel {
   /// The backup ID being restored.
   final String? backupId;
+
   /// Initial status of the restore operation (e.g., "STARTED").
   final String? status;
 
   const VectordbRestoreBackupResponse({this.backupId, this.status});
 
-  VectordbRestoreBackupResponse Function({String? backupId, String? status}) get copyWith => _copyWith;
+  VectordbRestoreBackupResponse Function({String? backupId, String? status})
+      get copyWith => _copyWith;
 
   VectordbRestoreBackupResponse _copyWith({
     Object? backupId = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => VectordbRestoreBackupResponse(
-    backupId: identical(backupId, sdkOmittedValue) ? this.backupId : backupId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      VectordbRestoreBackupResponse(
+        backupId: identical(backupId, sdkOmittedValue)
+            ? this.backupId
+            : backupId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
   factory VectordbRestoreBackupResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbRestoreBackupResponse(
-    backupId: json['backup_id'] as String?,
-    status: json['status'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          VectordbRestoreBackupResponse(
+            backupId: json['backup_id'] as String?,
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (backupId case final value?) 'backup_id': value,
-    if (status case final value?) 'status': value,
-  };
+        if (backupId case final value?) 'backup_id': value,
+        if (status case final value?) 'status': value,
+      };
 }

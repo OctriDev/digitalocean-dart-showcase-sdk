@@ -8,41 +8,54 @@ part of 'agent_platform_api_api.dart';
 class ApiPages implements SdkJsonModel {
   /// First page
   final String? first;
+
   /// Last page
   final String? last;
+
   /// Next page
   final String? next;
+
   /// Previous page
   final String? previous;
 
   const ApiPages({this.first, this.last, this.next, this.previous});
 
-  ApiPages Function({String? first, String? last, String? next, String? previous}) get copyWith => _copyWith;
+  ApiPages Function(
+      {String? first,
+      String? last,
+      String? next,
+      String? previous}) get copyWith => _copyWith;
 
   ApiPages _copyWith({
     Object? first = sdkOmittedValue,
     Object? last = sdkOmittedValue,
     Object? next = sdkOmittedValue,
     Object? previous = sdkOmittedValue,
-  }) => ApiPages(
-    first: identical(first, sdkOmittedValue) ? this.first : first as String?,
-    last: identical(last, sdkOmittedValue) ? this.last : last as String?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-    previous: identical(previous, sdkOmittedValue) ? this.previous : previous as String?,
-  );
+  }) =>
+      ApiPages(
+        first:
+            identical(first, sdkOmittedValue) ? this.first : first as String?,
+        last: identical(last, sdkOmittedValue) ? this.last : last as String?,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+        previous: identical(previous, sdkOmittedValue)
+            ? this.previous
+            : previous as String?,
+      );
 
-  factory ApiPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPages(
-    first: json['first'] as String?,
-    last: json['last'] as String?,
-    next: json['next'] as String?,
-    previous: json['previous'] as String?,
-  ), json);
+  factory ApiPages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiPages(
+        first: json['first'] as String?,
+        last: json['last'] as String?,
+        next: json['next'] as String?,
+        previous: json['previous'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (first case final value?) 'first': value,
-    if (last case final value?) 'last': value,
-    if (next case final value?) 'next': value,
-    if (previous case final value?) 'previous': value,
-  };
+        if (first case final value?) 'first': value,
+        if (last case final value?) 'last': value,
+        if (next case final value?) 'next': value,
+        if (previous case final value?) 'previous': value,
+      };
 }

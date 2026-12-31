@@ -8,14 +8,18 @@ part of 'databases_database.dart';
 class DatabaseMaintenanceWindow implements SdkJsonModel {
   /// The day of the week on which to apply maintenance updates.
   final String day;
+
   /// The hour in UTC at which maintenance updates will be applied in 24 hour format.
   final String hour;
+
   /// A boolean value indicating whether any maintenance is scheduled to be performed in the next window.
   final bool? pending;
+
   /// A list of strings, each containing information about a pending maintenance update.
   final List<String>? description;
 
-  const DatabaseMaintenanceWindow({required this.day, required this.hour, this.pending, this.description});
+  const DatabaseMaintenanceWindow(
+      {required this.day, required this.hour, this.pending, this.description});
 
   DatabaseMaintenanceWindow Function({
     String day,
@@ -29,25 +33,35 @@ class DatabaseMaintenanceWindow implements SdkJsonModel {
     Object? hour = sdkOmittedValue,
     Object? pending = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => DatabaseMaintenanceWindow(
-    day: identical(day, sdkOmittedValue) ? this.day : day as String,
-    hour: identical(hour, sdkOmittedValue) ? this.hour : hour as String,
-    pending: identical(pending, sdkOmittedValue) ? this.pending : pending as bool?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as List<String>?,
-  );
+  }) =>
+      DatabaseMaintenanceWindow(
+        day: identical(day, sdkOmittedValue) ? this.day : day as String,
+        hour: identical(hour, sdkOmittedValue) ? this.hour : hour as String,
+        pending: identical(pending, sdkOmittedValue)
+            ? this.pending
+            : pending as bool?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as List<String>?,
+      );
 
-  factory DatabaseMaintenanceWindow.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseMaintenanceWindow(
-    day: sdkRequired<String>(json['day'] as String?, 'day'),
-    hour: sdkRequired<String>(json['hour'] as String?, 'hour'),
-    pending: json['pending'] as bool?,
-    description: (json['description'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory DatabaseMaintenanceWindow.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseMaintenanceWindow(
+            day: sdkRequired<String>(json['day'] as String?, 'day'),
+            hour: sdkRequired<String>(json['hour'] as String?, 'hour'),
+            pending: json['pending'] as bool?,
+            description: (json['description'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'day': day,
-    'hour': hour,
-    if (pending case final value?) 'pending': value,
-    if (description case final value?) 'description': value,
-  };
+        'day': day,
+        'hour': hour,
+        if (pending case final value?) 'pending': value,
+        if (description case final value?) 'description': value,
+      };
 }

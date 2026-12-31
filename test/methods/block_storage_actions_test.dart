@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/block_storage_actions.dart' as block_storage_actions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/block_storage_actions.dart'
+    as block_storage_actions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -46,7 +48,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('volumeActionsList answers 401 with its declared error body', () async {
+    test('volumeActionsList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('volumeActions_list', '401');
       await example.expectError(
         401,
@@ -63,20 +66,23 @@ void main() {
       final example = MethodExample('volumeActions_post');
       final actual = await block_storage_actions_methods.volumeActionsPost(
         config,
-        body: VolumeActionsPostBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: VolumeActionsPostBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
         perPage: 2,
         page: 1,
       );
       example.expectAnswer(actual);
     });
 
-    test('volumeActionsPost answers 401 with its declared error body', () async {
+    test('volumeActionsPost answers 401 with its declared error body',
+        () async {
       final example = MethodExample('volumeActions_post', '401');
       await example.expectError(
         401,
         () => block_storage_actions_methods.volumeActionsPost(
           config,
-          body: VolumeActionsPostBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: VolumeActionsPostBody.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
           perPage: 2,
           page: 1,
         ),
@@ -88,21 +94,24 @@ void main() {
       final actual = await block_storage_actions_methods.volumeActionsPostById(
         config,
         volumeId: '7724db7c-e098-11e5-b522-000f53304e51',
-        body: VolumeActionsPostByIdBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: VolumeActionsPostByIdBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
         perPage: 2,
         page: 1,
       );
       example.expectAnswer(actual);
     });
 
-    test('volumeActionsPostById answers 401 with its declared error body', () async {
+    test('volumeActionsPostById answers 401 with its declared error body',
+        () async {
       final example = MethodExample('volumeActions_post_byId', '401');
       await example.expectError(
         401,
         () => block_storage_actions_methods.volumeActionsPostById(
           config,
           volumeId: '7724db7c-e098-11e5-b522-000f53304e51',
-          body: VolumeActionsPostByIdBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: VolumeActionsPostByIdBody.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
           perPage: 2,
           page: 1,
         ),

@@ -14,54 +14,77 @@ class BatchFileCreateRequest implements SdkJsonModel {
 
   BatchFileCreateRequest Function({String fileName}) get copyWith => _copyWith;
 
-  BatchFileCreateRequest _copyWith({Object? fileName = sdkOmittedValue}) => BatchFileCreateRequest(
-    fileName: identical(fileName, sdkOmittedValue) ? this.fileName : fileName as String,
-  );
+  BatchFileCreateRequest _copyWith({Object? fileName = sdkOmittedValue}) =>
+      BatchFileCreateRequest(
+        fileName: identical(fileName, sdkOmittedValue)
+            ? this.fileName
+            : fileName as String,
+      );
 
-  factory BatchFileCreateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BatchFileCreateRequest(
-    fileName: sdkRequired<String>(json['file_name'] as String?, 'file_name'),
-  ), json);
+  factory BatchFileCreateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BatchFileCreateRequest(
+            fileName:
+                sdkRequired<String>(json['file_name'] as String?, 'file_name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_name': fileName,
-  };
+        'file_name': fileName,
+      };
 }
 
 /// Presigned upload URL and `file_id` for a new batch input file.
 class BatchFileCreateResponse implements SdkJsonModel {
   /// Pass this value as `file_id` when creating a batch job.
   final String fileId;
+
   /// Short-lived presigned `PUT` URL (typically valid for ~15 minutes). If it expires before upload, create a new file
   /// intent.
   final String uploadUrl;
+
   /// When `upload_url` expires.
   final String? expiresAt;
 
-  const BatchFileCreateResponse({required this.fileId, required this.uploadUrl, this.expiresAt});
+  const BatchFileCreateResponse(
+      {required this.fileId, required this.uploadUrl, this.expiresAt});
 
-  BatchFileCreateResponse Function({String fileId, String uploadUrl, String? expiresAt}) get copyWith => _copyWith;
+  BatchFileCreateResponse Function(
+      {String fileId,
+      String uploadUrl,
+      String? expiresAt}) get copyWith => _copyWith;
 
   BatchFileCreateResponse _copyWith({
     Object? fileId = sdkOmittedValue,
     Object? uploadUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => BatchFileCreateResponse(
-    fileId: identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
-    uploadUrl: identical(uploadUrl, sdkOmittedValue) ? this.uploadUrl : uploadUrl as String,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      BatchFileCreateResponse(
+        fileId:
+            identical(fileId, sdkOmittedValue) ? this.fileId : fileId as String,
+        uploadUrl: identical(uploadUrl, sdkOmittedValue)
+            ? this.uploadUrl
+            : uploadUrl as String,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory BatchFileCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BatchFileCreateResponse(
-    fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
-    uploadUrl: sdkRequired<String>(json['upload_url'] as String?, 'upload_url'),
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory BatchFileCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BatchFileCreateResponse(
+            fileId: sdkRequired<String>(json['file_id'] as String?, 'file_id'),
+            uploadUrl: sdkRequired<String>(
+                json['upload_url'] as String?, 'upload_url'),
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'file_id': fileId,
-    'upload_url': uploadUrl,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        'file_id': fileId,
+        'upload_url': uploadUrl,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }

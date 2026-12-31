@@ -8,22 +8,31 @@ part of 'databases.dart';
 class PgbouncerAdvancedConfig implements SdkJsonModel {
   /// Run server_reset_query (DISCARD ALL) in all pooling modes.
   final bool? serverResetQueryAlways;
+
   /// List of parameters to ignore when given in startup packet.
-  final List<PgbouncerAdvancedConfigIgnoreStartupParametersItem>? ignoreStartupParameters;
+  final List<PgbouncerAdvancedConfigIgnoreStartupParametersItem>?
+      ignoreStartupParameters;
+
   /// If current server connections are below this number, adds more. Improves behavior when usual load comes suddenly
   /// back after period of total inactivity. The value is effectively capped at the pool size.
   final int? minPoolSize;
+
   /// The pooler closes any unused server connection that has been connected longer than this amount of seconds.
   final int? serverLifetime;
+
   /// Drops server connections if they have been idle more than this many seconds. If 0, timeout is disabled.
   final int? serverIdleTimeout;
+
   /// If non-zero, automatically creates a pool of that size per user when a pool doesn't exist.
   final int? autodbPoolSize;
+
   /// PGBouncer pool mode
   final PgbouncerAdvancedConfigAutodbPoolMode? autodbPoolMode;
+
   /// Only allows a maximum this many server connections per database (regardless of user). If 0, allows unlimited
   /// connections.
   final int? autodbMaxDbConnections;
+
   /// If the automatically-created database pools have been unused this many seconds, they are freed. If 0, timeout is
   /// disabled.
   final int? autodbIdleTimeout;
@@ -42,7 +51,8 @@ class PgbouncerAdvancedConfig implements SdkJsonModel {
 
   PgbouncerAdvancedConfig Function({
     bool? serverResetQueryAlways,
-    List<PgbouncerAdvancedConfigIgnoreStartupParametersItem>? ignoreStartupParameters,
+    List<PgbouncerAdvancedConfigIgnoreStartupParametersItem>?
+        ignoreStartupParameters,
     int? minPoolSize,
     int? serverLifetime,
     int? serverIdleTimeout,
@@ -62,66 +72,95 @@ class PgbouncerAdvancedConfig implements SdkJsonModel {
     Object? autodbPoolMode = sdkOmittedValue,
     Object? autodbMaxDbConnections = sdkOmittedValue,
     Object? autodbIdleTimeout = sdkOmittedValue,
-  }) => PgbouncerAdvancedConfig(
-    serverResetQueryAlways: identical(
-      serverResetQueryAlways,
-      sdkOmittedValue,
-    ) ? this.serverResetQueryAlways : serverResetQueryAlways as bool?,
-    ignoreStartupParameters: identical(
-      ignoreStartupParameters,
-      sdkOmittedValue,
-    )
-      ? this.ignoreStartupParameters
-      : ignoreStartupParameters as List<PgbouncerAdvancedConfigIgnoreStartupParametersItem>?,
-    minPoolSize: identical(minPoolSize, sdkOmittedValue) ? this.minPoolSize : minPoolSize as int?,
-    serverLifetime: identical(serverLifetime, sdkOmittedValue) ? this.serverLifetime : serverLifetime as int?,
-    serverIdleTimeout: identical(
-      serverIdleTimeout,
-      sdkOmittedValue,
-    ) ? this.serverIdleTimeout : serverIdleTimeout as int?,
-    autodbPoolSize: identical(autodbPoolSize, sdkOmittedValue) ? this.autodbPoolSize : autodbPoolSize as int?,
-    autodbPoolMode: identical(
-      autodbPoolMode,
-      sdkOmittedValue,
-    ) ? this.autodbPoolMode : autodbPoolMode as PgbouncerAdvancedConfigAutodbPoolMode?,
-    autodbMaxDbConnections: identical(
-      autodbMaxDbConnections,
-      sdkOmittedValue,
-    ) ? this.autodbMaxDbConnections : autodbMaxDbConnections as int?,
-    autodbIdleTimeout: identical(
-      autodbIdleTimeout,
-      sdkOmittedValue,
-    ) ? this.autodbIdleTimeout : autodbIdleTimeout as int?,
-  );
+  }) =>
+      PgbouncerAdvancedConfig(
+        serverResetQueryAlways: identical(
+          serverResetQueryAlways,
+          sdkOmittedValue,
+        )
+            ? this.serverResetQueryAlways
+            : serverResetQueryAlways as bool?,
+        ignoreStartupParameters: identical(
+          ignoreStartupParameters,
+          sdkOmittedValue,
+        )
+            ? this.ignoreStartupParameters
+            : ignoreStartupParameters
+                as List<PgbouncerAdvancedConfigIgnoreStartupParametersItem>?,
+        minPoolSize: identical(minPoolSize, sdkOmittedValue)
+            ? this.minPoolSize
+            : minPoolSize as int?,
+        serverLifetime: identical(serverLifetime, sdkOmittedValue)
+            ? this.serverLifetime
+            : serverLifetime as int?,
+        serverIdleTimeout: identical(
+          serverIdleTimeout,
+          sdkOmittedValue,
+        )
+            ? this.serverIdleTimeout
+            : serverIdleTimeout as int?,
+        autodbPoolSize: identical(autodbPoolSize, sdkOmittedValue)
+            ? this.autodbPoolSize
+            : autodbPoolSize as int?,
+        autodbPoolMode: identical(
+          autodbPoolMode,
+          sdkOmittedValue,
+        )
+            ? this.autodbPoolMode
+            : autodbPoolMode as PgbouncerAdvancedConfigAutodbPoolMode?,
+        autodbMaxDbConnections: identical(
+          autodbMaxDbConnections,
+          sdkOmittedValue,
+        )
+            ? this.autodbMaxDbConnections
+            : autodbMaxDbConnections as int?,
+        autodbIdleTimeout: identical(
+          autodbIdleTimeout,
+          sdkOmittedValue,
+        )
+            ? this.autodbIdleTimeout
+            : autodbIdleTimeout as int?,
+      );
 
-  factory PgbouncerAdvancedConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PgbouncerAdvancedConfig(
-    serverResetQueryAlways: json['server_reset_query_always'] as bool?,
-    ignoreStartupParameters: (json['ignore_startup_parameters'] as List?)?.map(
-      (e) => PgbouncerAdvancedConfigIgnoreStartupParametersItem.fromJson(e as String)
-    ).toList(),
-    minPoolSize: (json['min_pool_size'] as num?)?.toInt(),
-    serverLifetime: (json['server_lifetime'] as num?)?.toInt(),
-    serverIdleTimeout: (json['server_idle_timeout'] as num?)?.toInt(),
-    autodbPoolSize: (json['autodb_pool_size'] as num?)?.toInt(),
-    autodbPoolMode: json['autodb_pool_mode'] != null
-      ? PgbouncerAdvancedConfigAutodbPoolMode.fromJson(json['autodb_pool_mode'] as String)
-      : null,
-    autodbMaxDbConnections: (json['autodb_max_db_connections'] as num?)?.toInt(),
-    autodbIdleTimeout: (json['autodb_idle_timeout'] as num?)?.toInt(),
-  ), json);
+  factory PgbouncerAdvancedConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PgbouncerAdvancedConfig(
+            serverResetQueryAlways: json['server_reset_query_always'] as bool?,
+            ignoreStartupParameters: (json['ignore_startup_parameters']
+                    as List?)
+                ?.map((e) =>
+                    PgbouncerAdvancedConfigIgnoreStartupParametersItem.fromJson(
+                        e as String))
+                .toList(),
+            minPoolSize: (json['min_pool_size'] as num?)?.toInt(),
+            serverLifetime: (json['server_lifetime'] as num?)?.toInt(),
+            serverIdleTimeout: (json['server_idle_timeout'] as num?)?.toInt(),
+            autodbPoolSize: (json['autodb_pool_size'] as num?)?.toInt(),
+            autodbPoolMode: json['autodb_pool_mode'] != null
+                ? PgbouncerAdvancedConfigAutodbPoolMode.fromJson(
+                    json['autodb_pool_mode'] as String)
+                : null,
+            autodbMaxDbConnections:
+                (json['autodb_max_db_connections'] as num?)?.toInt(),
+            autodbIdleTimeout: (json['autodb_idle_timeout'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (serverResetQueryAlways case final value?) 'server_reset_query_always': value,
-    if (
-      ignoreStartupParameters case final value?
-    ) 'ignore_startup_parameters': value.map((item) => item.toJson()).toList(),
-    if (minPoolSize case final value?) 'min_pool_size': value,
-    if (serverLifetime case final value?) 'server_lifetime': value,
-    if (serverIdleTimeout case final value?) 'server_idle_timeout': value,
-    if (autodbPoolSize case final value?) 'autodb_pool_size': value,
-    if (autodbPoolMode case final value?) 'autodb_pool_mode': value.toJson(),
-    if (autodbMaxDbConnections case final value?) 'autodb_max_db_connections': value,
-    if (autodbIdleTimeout case final value?) 'autodb_idle_timeout': value,
-  };
+        if (serverResetQueryAlways case final value?)
+          'server_reset_query_always': value,
+        if (ignoreStartupParameters case final value?)
+          'ignore_startup_parameters':
+              value.map((item) => item.toJson()).toList(),
+        if (minPoolSize case final value?) 'min_pool_size': value,
+        if (serverLifetime case final value?) 'server_lifetime': value,
+        if (serverIdleTimeout case final value?) 'server_idle_timeout': value,
+        if (autodbPoolSize case final value?) 'autodb_pool_size': value,
+        if (autodbPoolMode case final value?)
+          'autodb_pool_mode': value.toJson(),
+        if (autodbMaxDbConnections case final value?)
+          'autodb_max_db_connections': value,
+        if (autodbIdleTimeout case final value?) 'autodb_idle_timeout': value,
+      };
 }

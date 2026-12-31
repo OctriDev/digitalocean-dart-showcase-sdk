@@ -14,29 +14,45 @@ part of 'insights_traces.dart';
 class TracesOrderBy implements SdkJsonModel {
   /// A reference to a span field, used in filters and `orderBy`.
   final TracesFieldRef field;
+
   /// The sort direction (case-insensitive). Defaults to `desc`.
   final TracesOrderByDirection? direction;
 
   const TracesOrderBy({required this.field, this.direction});
 
-  TracesOrderBy Function({TracesFieldRef field, TracesOrderByDirection? direction}) get copyWith => _copyWith;
+  TracesOrderBy Function(
+      {TracesFieldRef field,
+      TracesOrderByDirection? direction}) get copyWith => _copyWith;
 
-  TracesOrderBy _copyWith({Object? field = sdkOmittedValue, Object? direction = sdkOmittedValue}) => TracesOrderBy(
-    field: identical(field, sdkOmittedValue) ? this.field : field as TracesFieldRef,
-    direction: identical(direction, sdkOmittedValue) ? this.direction : direction as TracesOrderByDirection?,
-  );
+  TracesOrderBy _copyWith(
+          {Object? field = sdkOmittedValue,
+          Object? direction = sdkOmittedValue}) =>
+      TracesOrderBy(
+        field: identical(field, sdkOmittedValue)
+            ? this.field
+            : field as TracesFieldRef,
+        direction: identical(direction, sdkOmittedValue)
+            ? this.direction
+            : direction as TracesOrderByDirection?,
+      );
 
-  factory TracesOrderBy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesOrderBy(
-    field: sdkRequired<TracesFieldRef>(
-      json['field'] != null ? TracesFieldRef.fromJson(json['field'] as Map<String, dynamic>) : null,
-      'field',
-    ),
-    direction: json['direction'] != null ? TracesOrderByDirection.fromJson(json['direction'] as String) : null,
-  ), json);
+  factory TracesOrderBy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TracesOrderBy(
+        field: sdkRequired<TracesFieldRef>(
+          json['field'] != null
+              ? TracesFieldRef.fromJson(json['field'] as Map<String, dynamic>)
+              : null,
+          'field',
+        ),
+        direction: json['direction'] != null
+            ? TracesOrderByDirection.fromJson(json['direction'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'field': field.toJson(),
-    if (direction case final value?) 'direction': value.toJson(),
-  };
+        'field': field.toJson(),
+        if (direction case final value?) 'direction': value.toJson(),
+      };
 }

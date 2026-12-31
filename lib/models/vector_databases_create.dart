@@ -8,16 +8,21 @@ part of 'vector_databases.dart';
 class VectordbCreateVectorDBRequest implements SdkJsonModel {
   /// Required. Human-readable name for the database.
   final String? name;
+
   /// Required. ID of the project to create the vector database in.
   final String? projectId;
+
   /// Required. Region slug where the database will be provisioned.
   final String? region;
+
   /// Required. Resource tier: small, medium, or large.
   final String? size;
+
   /// A set of arbitrary tags to organize your vector database
   final List<String>? tags;
 
-  const VectordbCreateVectorDBRequest({this.name, this.projectId, this.region, this.size, this.tags});
+  const VectordbCreateVectorDBRequest(
+      {this.name, this.projectId, this.region, this.size, this.tags});
 
   VectordbCreateVectorDBRequest Function({
     String? name,
@@ -33,31 +38,40 @@ class VectordbCreateVectorDBRequest implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? size = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => VectordbCreateVectorDBRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  }) =>
+      VectordbCreateVectorDBRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
   factory VectordbCreateVectorDBRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbCreateVectorDBRequest(
-    name: json['name'] as String?,
-    projectId: json['project_id'] as String?,
-    region: json['region'] as String?,
-    size: json['size'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          VectordbCreateVectorDBRequest(
+            name: json['name'] as String?,
+            projectId: json['project_id'] as String?,
+            region: json['region'] as String?,
+            size: json['size'] as String?,
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (projectId case final value?) 'project_id': value,
-    if (region case final value?) 'region': value,
-    if (size case final value?) 'size': value,
-    if (tags case final value?) 'tags': value,
-  };
+        if (name case final value?) 'name': value,
+        if (projectId case final value?) 'project_id': value,
+        if (region case final value?) 'region': value,
+        if (size case final value?) 'size': value,
+        if (tags case final value?) 'tags': value,
+      };
 }
 
 /// Typed representation of the `VectordbCreateVectorDBResponse` API schema.
@@ -67,19 +81,29 @@ class VectordbCreateVectorDBResponse implements SdkJsonModel {
 
   const VectordbCreateVectorDBResponse({this.vectorDb});
 
-  VectordbCreateVectorDBResponse Function({VectordbVectorDB? vectorDb}) get copyWith => _copyWith;
+  VectordbCreateVectorDBResponse Function({VectordbVectorDB? vectorDb})
+      get copyWith => _copyWith;
 
-  VectordbCreateVectorDBResponse _copyWith({Object? vectorDb = sdkOmittedValue}) => VectordbCreateVectorDBResponse(
-    vectorDb: identical(vectorDb, sdkOmittedValue) ? this.vectorDb : vectorDb as VectordbVectorDB?,
-  );
+  VectordbCreateVectorDBResponse _copyWith(
+          {Object? vectorDb = sdkOmittedValue}) =>
+      VectordbCreateVectorDBResponse(
+        vectorDb: identical(vectorDb, sdkOmittedValue)
+            ? this.vectorDb
+            : vectorDb as VectordbVectorDB?,
+      );
 
   factory VectordbCreateVectorDBResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbCreateVectorDBResponse(
-    vectorDb: json['vector_db'] != null ? VectordbVectorDB.fromJson(json['vector_db'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          VectordbCreateVectorDBResponse(
+            vectorDb: json['vector_db'] != null
+                ? VectordbVectorDB.fromJson(
+                    json['vector_db'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorDb case final value?) 'vector_db': value.toJson(),
-  };
+        if (vectorDb case final value?) 'vector_db': value.toJson(),
+      };
 }

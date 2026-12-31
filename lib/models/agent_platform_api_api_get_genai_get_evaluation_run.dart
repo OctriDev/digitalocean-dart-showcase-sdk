@@ -11,20 +11,29 @@ class ApiGetEvaluationRunOutput implements SdkJsonModel {
 
   const ApiGetEvaluationRunOutput({this.evaluationRun});
 
-  ApiGetEvaluationRunOutput Function({ApiEvaluationRun? evaluationRun}) get copyWith => _copyWith;
+  ApiGetEvaluationRunOutput Function({ApiEvaluationRun? evaluationRun})
+      get copyWith => _copyWith;
 
-  ApiGetEvaluationRunOutput _copyWith({Object? evaluationRun = sdkOmittedValue}) => ApiGetEvaluationRunOutput(
-    evaluationRun: identical(evaluationRun, sdkOmittedValue) ? this.evaluationRun : evaluationRun as ApiEvaluationRun?,
-  );
+  ApiGetEvaluationRunOutput _copyWith(
+          {Object? evaluationRun = sdkOmittedValue}) =>
+      ApiGetEvaluationRunOutput(
+        evaluationRun: identical(evaluationRun, sdkOmittedValue)
+            ? this.evaluationRun
+            : evaluationRun as ApiEvaluationRun?,
+      );
 
-  factory ApiGetEvaluationRunOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetEvaluationRunOutput(
-    evaluationRun: json['evaluation_run'] != null ? ApiEvaluationRun.fromJson(
-      json['evaluation_run'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiGetEvaluationRunOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetEvaluationRunOutput(
+            evaluationRun: json['evaluation_run'] != null
+                ? ApiEvaluationRun.fromJson(
+                    json['evaluation_run'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluationRun case final value?) 'evaluation_run': value.toJson(),
-  };
+        if (evaluationRun case final value?) 'evaluation_run': value.toJson(),
+      };
 }

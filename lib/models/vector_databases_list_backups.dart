@@ -8,14 +8,18 @@ part of 'vector_databases.dart';
 class VectordbBackup implements SdkJsonModel {
   /// Unique identifier for the backup (e.g., "vectordb-{uuid}-20240101-120000").
   final String? backupId;
+
   /// Timestamp when the backup process completed.
   final String? completedAt;
+
   /// Timestamp when the backup process started.
   final String? startedAt;
+
   /// Status of the backup: SUCCESS.
   final String? status;
 
-  const VectordbBackup({this.backupId, this.completedAt, this.startedAt, this.status});
+  const VectordbBackup(
+      {this.backupId, this.completedAt, this.startedAt, this.status});
 
   VectordbBackup Function({
     String? backupId,
@@ -29,27 +33,38 @@ class VectordbBackup implements SdkJsonModel {
     Object? completedAt = sdkOmittedValue,
     Object? startedAt = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => VectordbBackup(
-    backupId: identical(backupId, sdkOmittedValue) ? this.backupId : backupId as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      VectordbBackup(
+        backupId: identical(backupId, sdkOmittedValue)
+            ? this.backupId
+            : backupId as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory VectordbBackup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VectordbBackup(
-    backupId: json['backup_id'] as String?,
-    completedAt: json['completed_at'] as String?,
-    startedAt: json['started_at'] as String?,
-    status: json['status'] as String?,
-  ), json);
+  factory VectordbBackup.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VectordbBackup(
+        backupId: json['backup_id'] as String?,
+        completedAt: json['completed_at'] as String?,
+        startedAt: json['started_at'] as String?,
+        status: json['status'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (backupId case final value?) 'backup_id': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (status case final value?) 'status': value,
-  };
+        if (backupId case final value?) 'backup_id': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (status case final value?) 'status': value,
+      };
 }
 
 /// Typed representation of the `VectordbListBackupsResponse` API schema.
@@ -59,18 +74,28 @@ class VectordbListBackupsResponse implements SdkJsonModel {
 
   const VectordbListBackupsResponse({this.backups});
 
-  VectordbListBackupsResponse Function({List<VectordbBackup>? backups}) get copyWith => _copyWith;
+  VectordbListBackupsResponse Function({List<VectordbBackup>? backups})
+      get copyWith => _copyWith;
 
-  VectordbListBackupsResponse _copyWith({Object? backups = sdkOmittedValue}) => VectordbListBackupsResponse(
-    backups: identical(backups, sdkOmittedValue) ? this.backups : backups as List<VectordbBackup>?,
-  );
+  VectordbListBackupsResponse _copyWith({Object? backups = sdkOmittedValue}) =>
+      VectordbListBackupsResponse(
+        backups: identical(backups, sdkOmittedValue)
+            ? this.backups
+            : backups as List<VectordbBackup>?,
+      );
 
-  factory VectordbListBackupsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VectordbListBackupsResponse(
-    backups: (json['backups'] as List?)?.map((e) => VectordbBackup.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory VectordbListBackupsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VectordbListBackupsResponse(
+            backups: (json['backups'] as List?)
+                ?.map((e) => VectordbBackup.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (backups case final value?) 'backups': value.map((item) => item.toJson()).toList(),
-  };
+        if (backups case final value?)
+          'backups': value.map((item) => item.toJson()).toList(),
+      };
 }

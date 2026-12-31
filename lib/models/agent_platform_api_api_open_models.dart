@@ -8,16 +8,22 @@ part of 'agent_platform_api_api_open.dart';
 class ApiOpenAIAPIKeyInfo implements SdkJsonModel {
   /// Key creation date
   final String? createdAt;
+
   /// Created by user id from DO
   final String? createdBy;
+
   /// Key deleted date
   final String? deletedAt;
+
   /// Models supported by the openAI api key
   final List<ApiModel>? models;
+
   /// Name
   final String? name;
+
   /// Key last updated date
   final String? updatedAt;
+
   /// Uuid
   final String? uuid;
 
@@ -49,59 +55,84 @@ class ApiOpenAIAPIKeyInfo implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiOpenAIAPIKeyInfo(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-    models: identical(models, sdkOmittedValue) ? this.models : models as List<ApiModel>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiOpenAIAPIKeyInfo(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+        models: identical(models, sdkOmittedValue)
+            ? this.models
+            : models as List<ApiModel>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiOpenAIAPIKeyInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiOpenAIAPIKeyInfo(
-    createdAt: json['created_at'] as String?,
-    createdBy: json['created_by'] as String?,
-    deletedAt: json['deleted_at'] as String?,
-    models: (json['models'] as List?)?.map((e) => ApiModel.fromJson(e as Map<String, dynamic>)).toList(),
-    name: json['name'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiOpenAIAPIKeyInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiOpenAIAPIKeyInfo(
+            createdAt: json['created_at'] as String?,
+            createdBy: json['created_by'] as String?,
+            deletedAt: json['deleted_at'] as String?,
+            models: (json['models'] as List?)
+                ?.map((e) => ApiModel.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            name: json['name'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (createdBy case final value?) 'created_by': value,
-    if (deletedAt case final value?) 'deleted_at': value,
-    if (models case final value?) 'models': value.map((item) => item.toJson()).toList(),
-    if (name case final value?) 'name': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (createdBy case final value?) 'created_by': value,
+        if (deletedAt case final value?) 'deleted_at': value,
+        if (models case final value?)
+          'models': value.map((item) => item.toJson()).toList(),
+        if (name case final value?) 'name': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// Typed representation of the `ApiOpenSearchPlanSize` API schema.
 final class ApiOpenSearchPlanSize {
-
   final String value;
 
   const ApiOpenSearchPlanSize._(this.value);
 
-  factory ApiOpenSearchPlanSize.fromJson(String value) => ApiOpenSearchPlanSize._(value);
+  factory ApiOpenSearchPlanSize.fromJson(String value) =>
+      ApiOpenSearchPlanSize._(value);
 
-  static const openSearchPlanSizeUnspecified = ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_UNSPECIFIED');
-  static const openSearchPlanSizeSmall = ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_SMALL');
-  static const openSearchPlanSizeMedium = ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_MEDIUM');
-  static const openSearchPlanSizeLarge = ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_LARGE');
-  static const openSearchPlanSizeExtraLarge = ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_EXTRA_LARGE');
+  static const openSearchPlanSizeUnspecified =
+      ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_UNSPECIFIED');
+  static const openSearchPlanSizeSmall =
+      ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_SMALL');
+  static const openSearchPlanSizeMedium =
+      ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_MEDIUM');
+  static const openSearchPlanSizeLarge =
+      ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_LARGE');
+  static const openSearchPlanSizeExtraLarge =
+      ApiOpenSearchPlanSize._('OPEN_SEARCH_PLAN_SIZE_EXTRA_LARGE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiOpenSearchPlanSize && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiOpenSearchPlanSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -8,14 +8,19 @@ part of 'add_ons.dart';
 class AddonsDimensionWithPrice implements SdkJsonModel {
   /// Unique identifier for the dimension.
   final int id;
+
   /// Unique string identifier for the dimension, tied to a price.
   final String sku;
+
   /// Slug identifier for the dimension.
   final String slug;
+
   /// Display name for the dimension.
   final String displayName;
+
   /// Name of the feature associated with the dimension.
   final String featureName;
+
   /// A list of volumes associated with the dimension, each with its own price.
   final List<AddonsDimensionVolumeWithPrice> volumes;
 
@@ -44,36 +49,49 @@ class AddonsDimensionWithPrice implements SdkJsonModel {
     Object? displayName = sdkOmittedValue,
     Object? featureName = sdkOmittedValue,
     Object? volumes = sdkOmittedValue,
-  }) => AddonsDimensionWithPrice(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    sku: identical(sku, sdkOmittedValue) ? this.sku : sku as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-    featureName: identical(featureName, sdkOmittedValue) ? this.featureName : featureName as String,
-    volumes: identical(volumes, sdkOmittedValue) ? this.volumes : volumes as List<AddonsDimensionVolumeWithPrice>,
-  );
+  }) =>
+      AddonsDimensionWithPrice(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        sku: identical(sku, sdkOmittedValue) ? this.sku : sku as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String,
+        featureName: identical(featureName, sdkOmittedValue)
+            ? this.featureName
+            : featureName as String,
+        volumes: identical(volumes, sdkOmittedValue)
+            ? this.volumes
+            : volumes as List<AddonsDimensionVolumeWithPrice>,
+      );
 
-  factory AddonsDimensionWithPrice.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsDimensionWithPrice(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    sku: sdkRequired<String>(json['sku'] as String?, 'sku'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-    featureName: sdkRequired<String>(json['feature_name'] as String?, 'feature_name'),
-    volumes: sdkRequired<List<AddonsDimensionVolumeWithPrice>>(
-      (json['volumes'] as List?)?.map(
-        (e) => AddonsDimensionVolumeWithPrice.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'volumes',
-    ),
-  ), json);
+  factory AddonsDimensionWithPrice.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AddonsDimensionWithPrice(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            sku: sdkRequired<String>(json['sku'] as String?, 'sku'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            displayName: sdkRequired<String>(
+                json['display_name'] as String?, 'display_name'),
+            featureName: sdkRequired<String>(
+                json['feature_name'] as String?, 'feature_name'),
+            volumes: sdkRequired<List<AddonsDimensionVolumeWithPrice>>(
+              (json['volumes'] as List?)
+                  ?.map((e) => AddonsDimensionVolumeWithPrice.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'volumes',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'sku': sku,
-    'slug': slug,
-    'display_name': displayName,
-    'feature_name': featureName,
-    'volumes': volumes.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'sku': sku,
+        'slug': slug,
+        'display_name': displayName,
+        'feature_name': featureName,
+        'volumes': volumes.map((item) => item.toJson()).toList(),
+      };
 }

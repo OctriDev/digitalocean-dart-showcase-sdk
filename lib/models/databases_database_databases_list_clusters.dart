@@ -11,20 +11,29 @@ class DatabaseClusters implements SdkJsonModel {
 
   const DatabaseClusters({this.databases});
 
-  DatabaseClusters Function({List<DatabaseClusterRead>? databases}) get copyWith => _copyWith;
+  DatabaseClusters Function({List<DatabaseClusterRead>? databases})
+      get copyWith => _copyWith;
 
-  DatabaseClusters _copyWith({Object? databases = sdkOmittedValue}) => DatabaseClusters(
-    databases: identical(databases, sdkOmittedValue) ? this.databases : databases as List<DatabaseClusterRead>?,
-  );
+  DatabaseClusters _copyWith({Object? databases = sdkOmittedValue}) =>
+      DatabaseClusters(
+        databases: identical(databases, sdkOmittedValue)
+            ? this.databases
+            : databases as List<DatabaseClusterRead>?,
+      );
 
-  factory DatabaseClusters.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseClusters(
-    databases: (json['databases'] as List?)?.map(
-      (e) => DatabaseClusterRead.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory DatabaseClusters.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusters(
+            databases: (json['databases'] as List?)
+                ?.map((e) =>
+                    DatabaseClusterRead.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (databases case final value?) 'databases': value.map((item) => item.toJson()).toList(),
-  };
+        if (databases case final value?)
+          'databases': value.map((item) => item.toJson()).toList(),
+      };
 }

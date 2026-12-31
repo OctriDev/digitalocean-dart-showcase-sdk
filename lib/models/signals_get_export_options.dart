@@ -11,23 +11,30 @@ class ExportOptionsFilters implements SdkJsonModel {
 
   const ExportOptionsFilters({required this.signalType});
 
-  ExportOptionsFilters Function({List<String> signalType}) get copyWith => _copyWith;
+  ExportOptionsFilters Function({List<String> signalType}) get copyWith =>
+      _copyWith;
 
-  ExportOptionsFilters _copyWith({Object? signalType = sdkOmittedValue}) => ExportOptionsFilters(
-    signalType: identical(signalType, sdkOmittedValue) ? this.signalType : signalType as List<String>,
-  );
+  ExportOptionsFilters _copyWith({Object? signalType = sdkOmittedValue}) =>
+      ExportOptionsFilters(
+        signalType: identical(signalType, sdkOmittedValue)
+            ? this.signalType
+            : signalType as List<String>,
+      );
 
-  factory ExportOptionsFilters.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExportOptionsFilters(
-    signalType: sdkRequired<List<String>>(
-      (json['signal_type'] as List?)?.map((e) => e as String).toList(),
-      'signal_type',
-    ),
-  ), json);
+  factory ExportOptionsFilters.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExportOptionsFilters(
+            signalType: sdkRequired<List<String>>(
+              (json['signal_type'] as List?)?.map((e) => e as String).toList(),
+              'signal_type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'signal_type': signalType,
-  };
+        'signal_type': signalType,
+      };
 }
 
 /// Available filter options for creating exports.
@@ -37,21 +44,29 @@ class ExportOptions implements SdkJsonModel {
 
   const ExportOptions({required this.filters});
 
-  ExportOptions Function({ExportOptionsFilters filters}) get copyWith => _copyWith;
+  ExportOptions Function({ExportOptionsFilters filters}) get copyWith =>
+      _copyWith;
 
   ExportOptions _copyWith({Object? filters = sdkOmittedValue}) => ExportOptions(
-    filters: identical(filters, sdkOmittedValue) ? this.filters : filters as ExportOptionsFilters,
-  );
+        filters: identical(filters, sdkOmittedValue)
+            ? this.filters
+            : filters as ExportOptionsFilters,
+      );
 
-  factory ExportOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExportOptions(
-    filters: sdkRequired<ExportOptionsFilters>(
-      json['filters'] != null ? ExportOptionsFilters.fromJson(json['filters'] as Map<String, dynamic>) : null,
-      'filters',
-    ),
-  ), json);
+  factory ExportOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExportOptions(
+        filters: sdkRequired<ExportOptionsFilters>(
+          json['filters'] != null
+              ? ExportOptionsFilters.fromJson(
+                  json['filters'] as Map<String, dynamic>)
+              : null,
+          'filters',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'filters': filters.toJson(),
-  };
+        'filters': filters.toJson(),
+      };
 }

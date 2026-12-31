@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class MicroVmsPublicPreviewNamespace {
   final ClientConfig _config;
   MicroVmsPublicPreviewNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the MicroVMs on your team, send a GET request to `/v2/microvms`. The `region`, `name`, and
   /// `tag_name` filters combine with AND.
   Future<AllMicrovms> microvmsList(
@@ -70,7 +71,8 @@ class MicroVmsPublicPreviewNamespace {
   /// to `/v2/microvms/options`.
   Future<MicrovmOptions> microvmsGetOptions(
       {RequestOptions? requestOptions}) async {
-    return micro_vms_public_preview_methods.microvmsGetOptions(_config, requestOptions: requestOptions);
+    return micro_vms_public_preview_methods.microvmsGetOptions(_config,
+        requestOptions: requestOptions);
   }
 
   /// To list your team's checkpoints, newest first, send a GET request to `/v2/microvms/checkpoints`. To list one
@@ -116,7 +118,8 @@ class MicroVmsPublicPreviewNamespace {
   /// provisioning finishes.
   Future<MicrovmResponse> microvmsGet(
       {required String microvmId, RequestOptions? requestOptions}) async {
-    return micro_vms_public_preview_methods.microvmsGet(_config, microvmId: microvmId, requestOptions: requestOptions);
+    return micro_vms_public_preview_methods.microvmsGet(_config,
+        microvmId: microvmId, requestOptions: requestOptions);
   }
 
   /// To delete a MicroVM and the data on its disk, send a DELETE request to `/v2/microvms/{microvm_id}`. The MicroVM's
@@ -206,5 +209,4 @@ class MicroVmsPublicPreviewNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

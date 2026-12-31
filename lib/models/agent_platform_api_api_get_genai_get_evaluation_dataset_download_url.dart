@@ -8,30 +8,41 @@ part of 'agent_platform_api_api_get.dart';
 class ApiGetEvaluationDatasetDownloadURLOutput implements SdkJsonModel {
   /// The presigned URL to download the dataset file.
   final String? downloadUrl;
+
   /// The time the URL expires at.
   final String? expiresAt;
 
-  const ApiGetEvaluationDatasetDownloadURLOutput({this.downloadUrl, this.expiresAt});
+  const ApiGetEvaluationDatasetDownloadURLOutput(
+      {this.downloadUrl, this.expiresAt});
 
-  ApiGetEvaluationDatasetDownloadURLOutput Function({String? downloadUrl, String? expiresAt}) get copyWith => _copyWith;
+  ApiGetEvaluationDatasetDownloadURLOutput Function(
+      {String? downloadUrl, String? expiresAt}) get copyWith => _copyWith;
 
   ApiGetEvaluationDatasetDownloadURLOutput _copyWith({
     Object? downloadUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => ApiGetEvaluationDatasetDownloadURLOutput(
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      ApiGetEvaluationDatasetDownloadURLOutput(
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory ApiGetEvaluationDatasetDownloadURLOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetEvaluationDatasetDownloadURLOutput(
-    downloadUrl: json['download_url'] as String?,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory ApiGetEvaluationDatasetDownloadURLOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetEvaluationDatasetDownloadURLOutput(
+            downloadUrl: json['download_url'] as String?,
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (downloadUrl case final value?) 'download_url': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (downloadUrl case final value?) 'download_url': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }

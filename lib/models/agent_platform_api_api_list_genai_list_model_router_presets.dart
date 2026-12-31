@@ -8,8 +8,10 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListModelRouterPresetsOutput implements SdkJsonModel {
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// The model router presets
   final List<ApiModelRouterPreset>? presets;
 
@@ -25,23 +27,37 @@ class ApiListModelRouterPresetsOutput implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? presets = sdkOmittedValue,
-  }) => ApiListModelRouterPresetsOutput(
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    presets: identical(presets, sdkOmittedValue) ? this.presets : presets as List<ApiModelRouterPreset>?,
-  );
+  }) =>
+      ApiListModelRouterPresetsOutput(
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        presets: identical(presets, sdkOmittedValue)
+            ? this.presets
+            : presets as List<ApiModelRouterPreset>?,
+      );
 
   factory ApiListModelRouterPresetsOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListModelRouterPresetsOutput(
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    presets: (json['presets'] as List?)?.map((e) => ApiModelRouterPreset.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ApiListModelRouterPresetsOutput(
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            presets: (json['presets'] as List?)
+                ?.map((e) =>
+                    ApiModelRouterPreset.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (presets case final value?) 'presets': value.map((item) => item.toJson()).toList(),
-  };
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (presets case final value?)
+          'presets': value.map((item) => item.toJson()).toList(),
+      };
 }

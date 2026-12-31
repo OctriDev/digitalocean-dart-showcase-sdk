@@ -8,26 +8,35 @@ part of 'droplet_autoscale_pools.dart';
 class CurrentUtilization implements SdkJsonModel {
   /// The average memory utilization of the autoscale pool.
   final double? memory;
+
   /// The average CPU utilization of the autoscale pool.
   final double? cpu;
 
   const CurrentUtilization({this.memory, this.cpu});
 
-  CurrentUtilization Function({double? memory, double? cpu}) get copyWith => _copyWith;
+  CurrentUtilization Function({double? memory, double? cpu}) get copyWith =>
+      _copyWith;
 
-  CurrentUtilization _copyWith({Object? memory = sdkOmittedValue, Object? cpu = sdkOmittedValue}) => CurrentUtilization(
-    memory: identical(memory, sdkOmittedValue) ? this.memory : memory as double?,
-    cpu: identical(cpu, sdkOmittedValue) ? this.cpu : cpu as double?,
-  );
+  CurrentUtilization _copyWith(
+          {Object? memory = sdkOmittedValue, Object? cpu = sdkOmittedValue}) =>
+      CurrentUtilization(
+        memory: identical(memory, sdkOmittedValue)
+            ? this.memory
+            : memory as double?,
+        cpu: identical(cpu, sdkOmittedValue) ? this.cpu : cpu as double?,
+      );
 
-  factory CurrentUtilization.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CurrentUtilization(
-    memory: (json['memory'] as num?)?.toDouble(),
-    cpu: (json['cpu'] as num?)?.toDouble(),
-  ), json);
+  factory CurrentUtilization.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CurrentUtilization(
+            memory: (json['memory'] as num?)?.toDouble(),
+            cpu: (json['cpu'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (memory case final value?) 'memory': value,
-    if (cpu case final value?) 'cpu': value,
-  };
+        if (memory case final value?) 'memory': value,
+        if (cpu case final value?) 'cpu': value,
+      };
 }

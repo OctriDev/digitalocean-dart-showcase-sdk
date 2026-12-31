@@ -9,14 +9,17 @@ part of 'agent_platform_api_api_simulation.dart';
 class ApiSimulationRunResultSummary implements SdkJsonModel {
   /// Per-actor token accounting for a run or episode.
   final ApiSimulationTokenUsage? tokenUsage;
+
   /// Total wall-clock duration across the run, in seconds.
   final String? totalDurationSec;
+
   /// Breakdown of episode outcomes by judge verdict. Reused wherever a
   /// success / failure / inconclusive tally is reported (run row, result summary,
   /// per-scenario rollup).
   final ApiSimulationEpisodeCounts? verdictCounts;
 
-  const ApiSimulationRunResultSummary({this.tokenUsage, this.totalDurationSec, this.verdictCounts});
+  const ApiSimulationRunResultSummary(
+      {this.tokenUsage, this.totalDurationSec, this.verdictCounts});
 
   ApiSimulationRunResultSummary Function({
     ApiSimulationTokenUsage? tokenUsage,
@@ -28,33 +31,44 @@ class ApiSimulationRunResultSummary implements SdkJsonModel {
     Object? tokenUsage = sdkOmittedValue,
     Object? totalDurationSec = sdkOmittedValue,
     Object? verdictCounts = sdkOmittedValue,
-  }) => ApiSimulationRunResultSummary(
-    tokenUsage: identical(tokenUsage, sdkOmittedValue) ? this.tokenUsage : tokenUsage as ApiSimulationTokenUsage?,
-    totalDurationSec: identical(
-      totalDurationSec,
-      sdkOmittedValue,
-    ) ? this.totalDurationSec : totalDurationSec as String?,
-    verdictCounts: identical(
-      verdictCounts,
-      sdkOmittedValue,
-    ) ? this.verdictCounts : verdictCounts as ApiSimulationEpisodeCounts?,
-  );
+  }) =>
+      ApiSimulationRunResultSummary(
+        tokenUsage: identical(tokenUsage, sdkOmittedValue)
+            ? this.tokenUsage
+            : tokenUsage as ApiSimulationTokenUsage?,
+        totalDurationSec: identical(
+          totalDurationSec,
+          sdkOmittedValue,
+        )
+            ? this.totalDurationSec
+            : totalDurationSec as String?,
+        verdictCounts: identical(
+          verdictCounts,
+          sdkOmittedValue,
+        )
+            ? this.verdictCounts
+            : verdictCounts as ApiSimulationEpisodeCounts?,
+      );
 
   factory ApiSimulationRunResultSummary.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiSimulationRunResultSummary(
-    tokenUsage: json['token_usage'] != null ? ApiSimulationTokenUsage.fromJson(
-      json['token_usage'] as Map<String, dynamic>
-    ) : null,
-    totalDurationSec: json['total_duration_sec'] as String?,
-    verdictCounts: json['verdict_counts'] != null ? ApiSimulationEpisodeCounts.fromJson(
-      json['verdict_counts'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiSimulationRunResultSummary(
+            tokenUsage: json['token_usage'] != null
+                ? ApiSimulationTokenUsage.fromJson(
+                    json['token_usage'] as Map<String, dynamic>)
+                : null,
+            totalDurationSec: json['total_duration_sec'] as String?,
+            verdictCounts: json['verdict_counts'] != null
+                ? ApiSimulationEpisodeCounts.fromJson(
+                    json['verdict_counts'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tokenUsage case final value?) 'token_usage': value.toJson(),
-    if (totalDurationSec case final value?) 'total_duration_sec': value,
-    if (verdictCounts case final value?) 'verdict_counts': value.toJson(),
-  };
+        if (tokenUsage case final value?) 'token_usage': value.toJson(),
+        if (totalDurationSec case final value?) 'total_duration_sec': value,
+        if (verdictCounts case final value?) 'verdict_counts': value.toJson(),
+      };
 }

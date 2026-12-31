@@ -8,25 +8,35 @@ part of 'nfs.dart';
 class NfsResponse implements SdkJsonModel {
   /// The unique identifier of the NFS share.
   final String id;
+
   /// The human-readable name of the share.
   final String name;
+
   /// The desired/provisioned size of the share in GiB (Gibibytes). Must be &gt;= 50.
   final int sizeGib;
+
   /// The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
   final String region;
+
   /// The current status of the share. `INACTIVE` means the share exists but is
   /// not attached to any VPC.
   final NfsResponseStatus status;
+
   /// Timestamp for when the NFS share was created.
   final String createdAt;
+
   /// List of VPC IDs that should be able to access the share.
   final List<String>? vpcIds;
+
   /// The performance tier of the share.
   final String? performanceTier;
+
   /// Path at which the share will be available, to be mounted at a target of the user's choice within the client
   final String? mountPath;
+
   /// The host IP of the NFS server that will be accessible from the associated VPC
   final String? host;
+
   /// Access points configured on this share. The default access point is returned first.
   final List<AccessPointResponse>? accessPoints;
 
@@ -70,54 +80,77 @@ class NfsResponse implements SdkJsonModel {
     Object? mountPath = sdkOmittedValue,
     Object? host = sdkOmittedValue,
     Object? accessPoints = sdkOmittedValue,
-  }) => NfsResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    sizeGib: identical(sizeGib, sdkOmittedValue) ? this.sizeGib : sizeGib as int,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as NfsResponseStatus,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    vpcIds: identical(vpcIds, sdkOmittedValue) ? this.vpcIds : vpcIds as List<String>?,
-    performanceTier: identical(performanceTier, sdkOmittedValue) ? this.performanceTier : performanceTier as String?,
-    mountPath: identical(mountPath, sdkOmittedValue) ? this.mountPath : mountPath as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    accessPoints: identical(
-      accessPoints,
-      sdkOmittedValue,
-    ) ? this.accessPoints : accessPoints as List<AccessPointResponse>?,
-  );
+  }) =>
+      NfsResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        sizeGib:
+            identical(sizeGib, sdkOmittedValue) ? this.sizeGib : sizeGib as int,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as NfsResponseStatus,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        vpcIds: identical(vpcIds, sdkOmittedValue)
+            ? this.vpcIds
+            : vpcIds as List<String>?,
+        performanceTier: identical(performanceTier, sdkOmittedValue)
+            ? this.performanceTier
+            : performanceTier as String?,
+        mountPath: identical(mountPath, sdkOmittedValue)
+            ? this.mountPath
+            : mountPath as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        accessPoints: identical(
+          accessPoints,
+          sdkOmittedValue,
+        )
+            ? this.accessPoints
+            : accessPoints as List<AccessPointResponse>?,
+      );
 
-  factory NfsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    sizeGib: sdkRequired<int>((json['size_gib'] as num?)?.toInt(), 'size_gib'),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    status: sdkRequired<NfsResponseStatus>(
-      json['status'] != null ? NfsResponseStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    vpcIds: (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
-    performanceTier: json['performance_tier'] as String?,
-    mountPath: json['mount_path'] as String?,
-    host: json['host'] as String?,
-    accessPoints: (json['access_points'] as List?)?.map(
-      (e) => AccessPointResponse.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory NfsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NfsResponse(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        sizeGib:
+            sdkRequired<int>((json['size_gib'] as num?)?.toInt(), 'size_gib'),
+        region: sdkRequired<String>(json['region'] as String?, 'region'),
+        status: sdkRequired<NfsResponseStatus>(
+          json['status'] != null
+              ? NfsResponseStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        vpcIds: (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
+        performanceTier: json['performance_tier'] as String?,
+        mountPath: json['mount_path'] as String?,
+        host: json['host'] as String?,
+        accessPoints: (json['access_points'] as List?)
+            ?.map(
+                (e) => AccessPointResponse.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'size_gib': sizeGib,
-    'region': region,
-    'status': status.toJson(),
-    'created_at': createdAt,
-    if (vpcIds case final value?) 'vpc_ids': value,
-    if (performanceTier case final value?) 'performance_tier': value,
-    if (mountPath case final value?) 'mount_path': value,
-    if (host case final value?) 'host': value,
-    if (accessPoints case final value?) 'access_points': value.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'name': name,
+        'size_gib': sizeGib,
+        'region': region,
+        'status': status.toJson(),
+        'created_at': createdAt,
+        if (vpcIds case final value?) 'vpc_ids': value,
+        if (performanceTier case final value?) 'performance_tier': value,
+        if (mountPath case final value?) 'mount_path': value,
+        if (host case final value?) 'host': value,
+        if (accessPoints case final value?)
+          'access_points': value.map((item) => item.toJson()).toList(),
+      };
 }

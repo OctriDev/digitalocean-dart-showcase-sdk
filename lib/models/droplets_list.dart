@@ -7,44 +7,64 @@ part of 'droplets.dart';
 /// Typed representation of the `AllDroplets` API schema.
 class AllDroplets implements SdkJsonModel {
   final List<Droplet>? droplets;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllDroplets({this.droplets, this.links, required this.meta});
 
-  AllDroplets Function({List<Droplet>? droplets, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllDroplets Function(
+      {List<Droplet>? droplets,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllDroplets _copyWith({
     Object? droplets = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllDroplets(
-    droplets: identical(droplets, sdkOmittedValue) ? this.droplets : droplets as List<Droplet>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllDroplets(
+        droplets: identical(droplets, sdkOmittedValue)
+            ? this.droplets
+            : droplets as List<Droplet>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllDroplets.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllDroplets(
-    droplets: (json['droplets'] as List?)?.map((e) => Droplet.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllDroplets.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllDroplets(
+        droplets: (json['droplets'] as List?)
+            ?.map((e) => Droplet.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (droplets case final value?) 'droplets': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (droplets case final value?)
+          'droplets': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 final class DropletsListType {
-
   final String value;
 
   const DropletsListType._(this.value);
@@ -56,10 +76,13 @@ final class DropletsListType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DropletsListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DropletsListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -12,7 +12,6 @@ part of 'harness_runtime_agent.dart';
 /// bakes no agent code, so spec.env must supply FRAMEWORK_REPO and FRAMEWORK_REPO_SHA; a Crew kickoff is one-shot and
 /// exposes no HITL surface. CREWAI is additionally gated per team and returns 400 for teams it is not enabled for.
 final class AgentKind {
-
   final String value;
 
   const AgentKind._(this.value);
@@ -33,10 +32,12 @@ final class AgentKind {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AgentKind && other.value == value;
+  @override
+  bool operator ==(Object other) => other is AgentKind && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

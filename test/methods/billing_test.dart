@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/methods/billing.dart' as billing_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -25,9 +26,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingHistoryList answers 401 with its declared error body', () async {
+    test('billingHistoryList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('billingHistory_list', '401');
-      await example.expectError(401, () => billing_methods.billingHistoryList(config));
+      await example.expectError(
+          401, () => billing_methods.billingHistoryList(config));
     });
 
     test('billingInsightsList', () async {
@@ -43,7 +46,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('billingInsightsList answers 401 with its declared error body', () async {
+    test('billingInsightsList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('billingInsights_list', '401');
       await example.expectError(
         401,
@@ -69,7 +73,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('invoicesGetByUuid answers 401 with its declared error body', () async {
+    test('invoicesGetByUuid answers 401 with its declared error body',
+        () async {
       final example = MethodExample('invoices_get_byUUID', '401');
       await example.expectError(
         401,
@@ -91,11 +96,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('invoicesGetCsvByUuid answers 401 with its declared error body', () async {
+    test('invoicesGetCsvByUuid answers 401 with its declared error body',
+        () async {
       final example = MethodExample('invoices_get_csvByUUID', '401');
       await example.expectError(
         401,
-        () => billing_methods.invoicesGetCsvByUuid(config, invoiceUuid: '22737513-0ea7-4206-8ceb-98a575af7681'),
+        () => billing_methods.invoicesGetCsvByUuid(config,
+            invoiceUuid: '22737513-0ea7-4206-8ceb-98a575af7681'),
       );
     });
 
@@ -107,11 +114,13 @@ void main() {
       expect(actual.length, 12);
     });
 
-    test('invoicesGetPdfByUuid answers 401 with its declared error body', () async {
+    test('invoicesGetPdfByUuid answers 401 with its declared error body',
+        () async {
       final example = MethodExample('invoices_get_pdfByUUID', '401');
       await example.expectError(
         401,
-        () => billing_methods.invoicesGetPdfByUuid(config, invoiceUuid: '22737513-0ea7-4206-8ceb-98a575af7681'),
+        () => billing_methods.invoicesGetPdfByUuid(config,
+            invoiceUuid: '22737513-0ea7-4206-8ceb-98a575af7681'),
       );
     });
 
@@ -124,23 +133,27 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('invoicesGetSummaryByUuid answers 401 with its declared error body', () async {
+    test('invoicesGetSummaryByUuid answers 401 with its declared error body',
+        () async {
       final example = MethodExample('invoices_get_summaryByUUID', '401');
       await example.expectError(
         401,
-        () => billing_methods.invoicesGetSummaryByUuid(config, invoiceUuid: '22737513-0ea7-4206-8ceb-98a575af7681'),
+        () => billing_methods.invoicesGetSummaryByUuid(config,
+            invoiceUuid: '22737513-0ea7-4206-8ceb-98a575af7681'),
       );
     });
 
     test('invoicesList', () async {
       final example = MethodExample('invoices_list');
-      final actual = await billing_methods.invoicesList(config, perPage: 2, page: 1);
+      final actual =
+          await billing_methods.invoicesList(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('invoicesList answers 401 with its declared error body', () async {
       final example = MethodExample('invoices_list', '401');
-      await example.expectError(401, () => billing_methods.invoicesList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401, () => billing_methods.invoicesList(config, perPage: 2, page: 1));
     });
 
     test('prepaymentConfigGet', () async {
@@ -149,9 +162,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('prepaymentConfigGet answers 401 with its declared error body', () async {
+    test('prepaymentConfigGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('prepaymentConfig_get', '401');
-      await example.expectError(401, () => billing_methods.prepaymentConfigGet(config));
+      await example.expectError(
+          401, () => billing_methods.prepaymentConfigGet(config));
     });
 
     test('prepaymentStatusGet', () async {
@@ -160,9 +175,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('prepaymentStatusGet answers 401 with its declared error body', () async {
+    test('prepaymentStatusGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('prepaymentStatus_get', '401');
-      await example.expectError(401, () => billing_methods.prepaymentStatusGet(config));
+      await example.expectError(
+          401, () => billing_methods.prepaymentStatusGet(config));
     });
   });
 }

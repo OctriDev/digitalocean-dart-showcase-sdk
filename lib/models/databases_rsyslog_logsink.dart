@@ -8,14 +8,18 @@ part of 'databases.dart';
 class RsyslogLogsink implements SdkJsonModel {
   /// DNS name or IPv4 address of the rsyslog server
   final String server;
+
   /// The internal port on which the rsyslog server is listening
   final int port;
+
   /// Use TLS (as the messages are not filtered and may contain sensitive information, it is highly recommended to set
   /// this to true if the remote server supports it)
   final bool tls;
+
   /// Message format used by the server, this can be either rfc3164 (the old BSD style message format), `rfc5424`
   /// (current syslog message format) or custom
   final RsyslogLogsinkFormat format;
+
   /// Conditional (required if `format` == `custom`).
   /// Syslog log line template for a custom format, supporting limited rsyslog style templating (using `%tag%`).
   /// Supported tags are: `HOSTNAME`, `app-name`, `msg`, `msgid`, `pri`, `procid`, `structured-data`, `timestamp` and
@@ -38,12 +42,16 @@ class RsyslogLogsink implements SdkJsonModel {
   /// - Note: This configuration applies to **non-Mongo clusters only**. For **Mongo clusters**, use the
   ///   `datadog_logsink` integration instead.
   final String? logline;
+
   /// content of the structured data block of rfc5424 message
   final String? sd;
+
   /// PEM encoded CA certificate
   final String? ca;
+
   /// (PEM format) client key if the server requires client authentication
   final String? key;
+
   /// (PEM format) client cert to use
   final String? cert;
 
@@ -81,43 +89,53 @@ class RsyslogLogsink implements SdkJsonModel {
     Object? ca = sdkOmittedValue,
     Object? key = sdkOmittedValue,
     Object? cert = sdkOmittedValue,
-  }) => RsyslogLogsink(
-    server: identical(server, sdkOmittedValue) ? this.server : server as String,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int,
-    tls: identical(tls, sdkOmittedValue) ? this.tls : tls as bool,
-    format: identical(format, sdkOmittedValue) ? this.format : format as RsyslogLogsinkFormat,
-    logline: identical(logline, sdkOmittedValue) ? this.logline : logline as String?,
-    sd: identical(sd, sdkOmittedValue) ? this.sd : sd as String?,
-    ca: identical(ca, sdkOmittedValue) ? this.ca : ca as String?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-    cert: identical(cert, sdkOmittedValue) ? this.cert : cert as String?,
-  );
+  }) =>
+      RsyslogLogsink(
+        server:
+            identical(server, sdkOmittedValue) ? this.server : server as String,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int,
+        tls: identical(tls, sdkOmittedValue) ? this.tls : tls as bool,
+        format: identical(format, sdkOmittedValue)
+            ? this.format
+            : format as RsyslogLogsinkFormat,
+        logline: identical(logline, sdkOmittedValue)
+            ? this.logline
+            : logline as String?,
+        sd: identical(sd, sdkOmittedValue) ? this.sd : sd as String?,
+        ca: identical(ca, sdkOmittedValue) ? this.ca : ca as String?,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+        cert: identical(cert, sdkOmittedValue) ? this.cert : cert as String?,
+      );
 
-  factory RsyslogLogsink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RsyslogLogsink(
-    server: sdkRequired<String>(json['server'] as String?, 'server'),
-    port: sdkRequired<int>((json['port'] as num?)?.toInt(), 'port'),
-    tls: sdkRequired<bool>(json['tls'] as bool?, 'tls'),
-    format: sdkRequired<RsyslogLogsinkFormat>(
-      json['format'] != null ? RsyslogLogsinkFormat.fromJson(json['format'] as String) : null,
-      'format',
-    ),
-    logline: json['logline'] as String?,
-    sd: json['sd'] as String?,
-    ca: json['ca'] as String?,
-    key: json['key'] as String?,
-    cert: json['cert'] as String?,
-  ), json);
+  factory RsyslogLogsink.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RsyslogLogsink(
+        server: sdkRequired<String>(json['server'] as String?, 'server'),
+        port: sdkRequired<int>((json['port'] as num?)?.toInt(), 'port'),
+        tls: sdkRequired<bool>(json['tls'] as bool?, 'tls'),
+        format: sdkRequired<RsyslogLogsinkFormat>(
+          json['format'] != null
+              ? RsyslogLogsinkFormat.fromJson(json['format'] as String)
+              : null,
+          'format',
+        ),
+        logline: json['logline'] as String?,
+        sd: json['sd'] as String?,
+        ca: json['ca'] as String?,
+        key: json['key'] as String?,
+        cert: json['cert'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'server': server,
-    'port': port,
-    'tls': tls,
-    'format': format.toJson(),
-    if (logline case final value?) 'logline': value,
-    if (sd case final value?) 'sd': value,
-    if (ca case final value?) 'ca': value,
-    if (key case final value?) 'key': value,
-    if (cert case final value?) 'cert': value,
-  };
+        'server': server,
+        'port': port,
+        'tls': tls,
+        'format': format.toJson(),
+        if (logline case final value?) 'logline': value,
+        if (sd case final value?) 'sd': value,
+        if (ca case final value?) 'ca': value,
+        if (key case final value?) 'key': value,
+        if (cert case final value?) 'cert': value,
+      };
 }

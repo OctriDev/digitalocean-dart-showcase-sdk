@@ -11,18 +11,26 @@ class ApiDeleteWorkspaceOutput implements SdkJsonModel {
 
   const ApiDeleteWorkspaceOutput({this.workspaceUuid});
 
-  ApiDeleteWorkspaceOutput Function({String? workspaceUuid}) get copyWith => _copyWith;
+  ApiDeleteWorkspaceOutput Function({String? workspaceUuid}) get copyWith =>
+      _copyWith;
 
-  ApiDeleteWorkspaceOutput _copyWith({Object? workspaceUuid = sdkOmittedValue}) => ApiDeleteWorkspaceOutput(
-    workspaceUuid: identical(workspaceUuid, sdkOmittedValue) ? this.workspaceUuid : workspaceUuid as String?,
-  );
+  ApiDeleteWorkspaceOutput _copyWith(
+          {Object? workspaceUuid = sdkOmittedValue}) =>
+      ApiDeleteWorkspaceOutput(
+        workspaceUuid: identical(workspaceUuid, sdkOmittedValue)
+            ? this.workspaceUuid
+            : workspaceUuid as String?,
+      );
 
-  factory ApiDeleteWorkspaceOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiDeleteWorkspaceOutput(
-    workspaceUuid: json['workspace_uuid'] as String?,
-  ), json);
+  factory ApiDeleteWorkspaceOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDeleteWorkspaceOutput(
+            workspaceUuid: json['workspace_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workspaceUuid case final value?) 'workspace_uuid': value,
-  };
+        if (workspaceUuid case final value?) 'workspace_uuid': value,
+      };
 }

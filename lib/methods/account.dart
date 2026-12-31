@@ -11,13 +11,14 @@ Future<AccountResponse> accountGet(ClientConfig config,
   return (await sdkRequest<AccountResponse>('GET', '/v2/account',
           config: config,
           operationId: 'accountGet',
-          fromJsonRaw: (value) => AccountResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AccountResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

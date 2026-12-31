@@ -6,36 +6,40 @@ part of 'inline.dart';
 // Inline operation models
 /// Define whether the timestamp in the message is message create time or log append time.
 final class KafkaAdvancedConfigLogMessageTimestampType {
-
   final String value;
 
   const KafkaAdvancedConfigLogMessageTimestampType._(this.value);
 
   factory KafkaAdvancedConfigLogMessageTimestampType.fromJson(String value) =>
-    KafkaAdvancedConfigLogMessageTimestampType._(value);
+      KafkaAdvancedConfigLogMessageTimestampType._(value);
 
-  static const createtime = KafkaAdvancedConfigLogMessageTimestampType._('CreateTime');
-  static const logappendtime = KafkaAdvancedConfigLogMessageTimestampType._('LogAppendTime');
+  static const createtime =
+      KafkaAdvancedConfigLogMessageTimestampType._('CreateTime');
+  static const logappendtime =
+      KafkaAdvancedConfigLogMessageTimestampType._('LogAppendTime');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is KafkaAdvancedConfigLogMessageTimestampType && other.value == value;
+  bool operator ==(Object other) =>
+      other is KafkaAdvancedConfigLogMessageTimestampType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the schema.
 final class KafkaSchemaSchemaType {
-
   final String value;
 
   const KafkaSchemaSchemaType._(this.value);
 
-  factory KafkaSchemaSchemaType.fromJson(String value) => KafkaSchemaSchemaType._(value);
+  factory KafkaSchemaSchemaType.fromJson(String value) =>
+      KafkaSchemaSchemaType._(value);
 
   static const avro = KafkaSchemaSchemaType._('AVRO');
   static const json = KafkaSchemaSchemaType._('JSON');
@@ -43,22 +47,25 @@ final class KafkaSchemaSchemaType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaSchemaSchemaType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaSchemaSchemaType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the schema.
 final class KafkaSchemaVerboseSchemaType {
-
   final String value;
 
   const KafkaSchemaVerboseSchemaType._(this.value);
 
-  factory KafkaSchemaVerboseSchemaType.fromJson(String value) => KafkaSchemaVerboseSchemaType._(value);
+  factory KafkaSchemaVerboseSchemaType.fromJson(String value) =>
+      KafkaSchemaVerboseSchemaType._(value);
 
   static const avro = KafkaSchemaVerboseSchemaType._('AVRO');
   static const json = KafkaSchemaVerboseSchemaType._('JSON');
@@ -66,22 +73,25 @@ final class KafkaSchemaVerboseSchemaType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaSchemaVerboseSchemaType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaSchemaVerboseSchemaType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the schema.
 final class KafkaSchemaVersionSchemaType {
-
   final String value;
 
   const KafkaSchemaVersionSchemaType._(this.value);
 
-  factory KafkaSchemaVersionSchemaType.fromJson(String value) => KafkaSchemaVersionSchemaType._(value);
+  factory KafkaSchemaVersionSchemaType.fromJson(String value) =>
+      KafkaSchemaVersionSchemaType._(value);
 
   static const avro = KafkaSchemaVersionSchemaType._('AVRO');
   static const json = KafkaSchemaVersionSchemaType._('JSON');
@@ -89,22 +99,25 @@ final class KafkaSchemaVersionSchemaType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaSchemaVersionSchemaType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaSchemaVersionSchemaType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the schema.
 final class KafkaSchemaVersionVerboseSchemaType {
-
   final String value;
 
   const KafkaSchemaVersionVerboseSchemaType._(this.value);
 
-  factory KafkaSchemaVersionVerboseSchemaType.fromJson(String value) => KafkaSchemaVersionVerboseSchemaType._(value);
+  factory KafkaSchemaVersionVerboseSchemaType.fromJson(String value) =>
+      KafkaSchemaVersionVerboseSchemaType._(value);
 
   static const avro = KafkaSchemaVersionVerboseSchemaType._('AVRO');
   static const json = KafkaSchemaVersionVerboseSchemaType._('JSON');
@@ -112,17 +125,19 @@ final class KafkaSchemaVersionVerboseSchemaType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaSchemaVersionVerboseSchemaType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaSchemaVersionVerboseSchemaType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The state of the Kafka topic.
 final class KafkaTopicState {
-
   final String value;
 
   const KafkaTopicState._(this.value);
@@ -136,47 +151,54 @@ final class KafkaTopicState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaTopicState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaTopicState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when
 /// retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest
 /// value for each key.
 final class KafkaTopicConfigCleanupPolicy {
-
   final String value;
 
   const KafkaTopicConfigCleanupPolicy._(this.value);
 
-  factory KafkaTopicConfigCleanupPolicy.fromJson(String value) => KafkaTopicConfigCleanupPolicy._(value);
+  factory KafkaTopicConfigCleanupPolicy.fromJson(String value) =>
+      KafkaTopicConfigCleanupPolicy._(value);
 
   static const delete = KafkaTopicConfigCleanupPolicy._('delete');
   static const compact = KafkaTopicConfigCleanupPolicy._('compact');
-  static const compactDelete = KafkaTopicConfigCleanupPolicy._('compact_delete');
+  static const compactDelete =
+      KafkaTopicConfigCleanupPolicy._('compact_delete');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaTopicConfigCleanupPolicy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaTopicConfigCleanupPolicy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The compression_type specifies the compression type of the topic.
 final class KafkaTopicConfigCompressionType {
-
   final String value;
 
   const KafkaTopicConfigCompressionType._(this.value);
 
-  factory KafkaTopicConfigCompressionType.fromJson(String value) => KafkaTopicConfigCompressionType._(value);
+  factory KafkaTopicConfigCompressionType.fromJson(String value) =>
+      KafkaTopicConfigCompressionType._(value);
 
   static const producer = KafkaTopicConfigCompressionType._('producer');
   static const gzip = KafkaTopicConfigCompressionType._('gzip');
@@ -187,24 +209,27 @@ final class KafkaTopicConfigCompressionType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaTopicConfigCompressionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaTopicConfigCompressionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The message_format_version specifies the message format version used by the broker to append messages to the logs.
 /// The value of this setting is assumed to be 3.0-IV1 if the broker protocol version is 3.0 or higher. By setting a
 /// particular message format version, all existing messages on disk must be smaller or equal to the specified version.
 final class KafkaTopicConfigMessageFormatVersion {
-
   final String value;
 
   const KafkaTopicConfigMessageFormatVersion._(this.value);
 
-  factory KafkaTopicConfigMessageFormatVersion.fromJson(String value) => KafkaTopicConfigMessageFormatVersion._(value);
+  factory KafkaTopicConfigMessageFormatVersion.fromJson(String value) =>
+      KafkaTopicConfigMessageFormatVersion._(value);
 
   static const v080 = KafkaTopicConfigMessageFormatVersion._('0.8.0');
   static const v081 = KafkaTopicConfigMessageFormatVersion._('0.8.1');
@@ -250,33 +275,41 @@ final class KafkaTopicConfigMessageFormatVersion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaTopicConfigMessageFormatVersion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaTopicConfigMessageFormatVersion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The message_timestamp_type specifies whether to use the message create time or log append time as the timestamp on a
 /// message.
 final class KafkaTopicConfigMessageTimestampType {
-
   final String value;
 
   const KafkaTopicConfigMessageTimestampType._(this.value);
 
-  factory KafkaTopicConfigMessageTimestampType.fromJson(String value) => KafkaTopicConfigMessageTimestampType._(value);
+  factory KafkaTopicConfigMessageTimestampType.fromJson(String value) =>
+      KafkaTopicConfigMessageTimestampType._(value);
 
-  static const createTime = KafkaTopicConfigMessageTimestampType._('create_time');
-  static const logAppendTime = KafkaTopicConfigMessageTimestampType._('log_append_time');
+  static const createTime =
+      KafkaTopicConfigMessageTimestampType._('create_time');
+  static const logAppendTime =
+      KafkaTopicConfigMessageTimestampType._('log_append_time');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KafkaTopicConfigMessageTimestampType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KafkaTopicConfigMessageTimestampType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

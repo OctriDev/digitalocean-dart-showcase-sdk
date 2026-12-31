@@ -24,42 +24,73 @@ enum DropletActionType {
 
   static DropletActionType fromJson(String value) {
     switch (value) {
-      case 'enable_backups': return DropletActionType.enableBackups;
-      case 'disable_backups': return DropletActionType.disableBackups;
-      case 'reboot': return DropletActionType.reboot;
-      case 'power_cycle': return DropletActionType.powerCycle;
-      case 'shutdown': return DropletActionType.shutdown;
-      case 'power_off': return DropletActionType.powerOff;
-      case 'power_on': return DropletActionType.powerOn;
-      case 'restore': return DropletActionType.restore;
-      case 'password_reset': return DropletActionType.passwordReset;
-      case 'resize': return DropletActionType.resize;
-      case 'rebuild': return DropletActionType.rebuild;
-      case 'rename': return DropletActionType.rename;
-      case 'change_kernel': return DropletActionType.changeKernel;
-      case 'enable_ipv6': return DropletActionType.enableIpv6;
-      case 'snapshot': return DropletActionType.snapshot;
-      default: throw ArgumentError('Unknown DropletActionType: $value');
+      case 'enable_backups':
+        return DropletActionType.enableBackups;
+      case 'disable_backups':
+        return DropletActionType.disableBackups;
+      case 'reboot':
+        return DropletActionType.reboot;
+      case 'power_cycle':
+        return DropletActionType.powerCycle;
+      case 'shutdown':
+        return DropletActionType.shutdown;
+      case 'power_off':
+        return DropletActionType.powerOff;
+      case 'power_on':
+        return DropletActionType.powerOn;
+      case 'restore':
+        return DropletActionType.restore;
+      case 'password_reset':
+        return DropletActionType.passwordReset;
+      case 'resize':
+        return DropletActionType.resize;
+      case 'rebuild':
+        return DropletActionType.rebuild;
+      case 'rename':
+        return DropletActionType.rename;
+      case 'change_kernel':
+        return DropletActionType.changeKernel;
+      case 'enable_ipv6':
+        return DropletActionType.enableIpv6;
+      case 'snapshot':
+        return DropletActionType.snapshot;
+      default:
+        throw ArgumentError('Unknown DropletActionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case DropletActionType.enableBackups: return 'enable_backups';
-      case DropletActionType.disableBackups: return 'disable_backups';
-      case DropletActionType.reboot: return 'reboot';
-      case DropletActionType.powerCycle: return 'power_cycle';
-      case DropletActionType.shutdown: return 'shutdown';
-      case DropletActionType.powerOff: return 'power_off';
-      case DropletActionType.powerOn: return 'power_on';
-      case DropletActionType.restore: return 'restore';
-      case DropletActionType.passwordReset: return 'password_reset';
-      case DropletActionType.resize: return 'resize';
-      case DropletActionType.rebuild: return 'rebuild';
-      case DropletActionType.rename: return 'rename';
-      case DropletActionType.changeKernel: return 'change_kernel';
-      case DropletActionType.enableIpv6: return 'enable_ipv6';
-      case DropletActionType.snapshot: return 'snapshot';
+      case DropletActionType.enableBackups:
+        return 'enable_backups';
+      case DropletActionType.disableBackups:
+        return 'disable_backups';
+      case DropletActionType.reboot:
+        return 'reboot';
+      case DropletActionType.powerCycle:
+        return 'power_cycle';
+      case DropletActionType.shutdown:
+        return 'shutdown';
+      case DropletActionType.powerOff:
+        return 'power_off';
+      case DropletActionType.powerOn:
+        return 'power_on';
+      case DropletActionType.restore:
+        return 'restore';
+      case DropletActionType.passwordReset:
+        return 'password_reset';
+      case DropletActionType.resize:
+        return 'resize';
+      case DropletActionType.rebuild:
+        return 'rebuild';
+      case DropletActionType.rename:
+        return 'rename';
+      case DropletActionType.changeKernel:
+        return 'change_kernel';
+      case DropletActionType.enableIpv6:
+        return 'enable_ipv6';
+      case DropletActionType.snapshot:
+        return 'snapshot';
     }
   }
 
@@ -69,12 +100,12 @@ enum DropletActionType {
 
 /// The hour of the day that the backup window will start.
 final class DropletBackupPolicyHour {
-
   final int value;
 
   const DropletBackupPolicyHour._(this.value);
 
-  factory DropletBackupPolicyHour.fromJson(int value) => DropletBackupPolicyHour._(value);
+  factory DropletBackupPolicyHour.fromJson(int value) =>
+      DropletBackupPolicyHour._(value);
 
   static const v0 = DropletBackupPolicyHour._(0);
   static const v4 = DropletBackupPolicyHour._(4);
@@ -85,44 +116,50 @@ final class DropletBackupPolicyHour {
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DropletBackupPolicyHour && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DropletBackupPolicyHour && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
 final class DropletBackupPolicyPlan {
-
   final String value;
 
   const DropletBackupPolicyPlan._(this.value);
 
-  factory DropletBackupPolicyPlan.fromJson(String value) => DropletBackupPolicyPlan._(value);
+  factory DropletBackupPolicyPlan.fromJson(String value) =>
+      DropletBackupPolicyPlan._(value);
 
   static const daily = DropletBackupPolicyPlan._('daily');
   static const weekly = DropletBackupPolicyPlan._('weekly');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DropletBackupPolicyPlan && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DropletBackupPolicyPlan && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The day of the week on which the backup will occur.
 final class DropletBackupPolicyWeekday {
-
   final String value;
 
   const DropletBackupPolicyWeekday._(this.value);
 
-  factory DropletBackupPolicyWeekday.fromJson(String value) => DropletBackupPolicyWeekday._(value);
+  factory DropletBackupPolicyWeekday.fromJson(String value) =>
+      DropletBackupPolicyWeekday._(value);
 
   static const sun = DropletBackupPolicyWeekday._('SUN');
   static const mon = DropletBackupPolicyWeekday._('MON');
@@ -134,22 +171,25 @@ final class DropletBackupPolicyWeekday {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DropletBackupPolicyWeekday && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DropletBackupPolicyWeekday && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The hour of the day that the backup window will start.
 final class DropletBackupPolicyRequestHour {
-
   final int value;
 
   const DropletBackupPolicyRequestHour._(this.value);
 
-  factory DropletBackupPolicyRequestHour.fromJson(int value) => DropletBackupPolicyRequestHour._(value);
+  factory DropletBackupPolicyRequestHour.fromJson(int value) =>
+      DropletBackupPolicyRequestHour._(value);
 
   static const v0 = DropletBackupPolicyRequestHour._(0);
   static const v4 = DropletBackupPolicyRequestHour._(4);
@@ -160,44 +200,50 @@ final class DropletBackupPolicyRequestHour {
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DropletBackupPolicyRequestHour && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DropletBackupPolicyRequestHour && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
 final class DropletBackupPolicyRequestPlan {
-
   final String value;
 
   const DropletBackupPolicyRequestPlan._(this.value);
 
-  factory DropletBackupPolicyRequestPlan.fromJson(String value) => DropletBackupPolicyRequestPlan._(value);
+  factory DropletBackupPolicyRequestPlan.fromJson(String value) =>
+      DropletBackupPolicyRequestPlan._(value);
 
   static const daily = DropletBackupPolicyRequestPlan._('daily');
   static const weekly = DropletBackupPolicyRequestPlan._('weekly');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DropletBackupPolicyRequestPlan && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DropletBackupPolicyRequestPlan && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The day of the week on which the backup will occur.
 final class DropletBackupPolicyRequestWeekday {
-
   final String value;
 
   const DropletBackupPolicyRequestWeekday._(this.value);
 
-  factory DropletBackupPolicyRequestWeekday.fromJson(String value) => DropletBackupPolicyRequestWeekday._(value);
+  factory DropletBackupPolicyRequestWeekday.fromJson(String value) =>
+      DropletBackupPolicyRequestWeekday._(value);
 
   static const sun = DropletBackupPolicyRequestWeekday._('SUN');
   static const mon = DropletBackupPolicyRequestWeekday._('MON');
@@ -209,76 +255,88 @@ final class DropletBackupPolicyRequestWeekday {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DropletBackupPolicyRequestWeekday && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DropletBackupPolicyRequestWeekday && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Describes the kind of image. It may be one of `snapshot` or `backup`. This specifies whether an image is a
 /// user-generated Droplet snapshot or automatically created Droplet backup.
 final class DropletSnapshotType {
-
   final String value;
 
   const DropletSnapshotType._(this.value);
 
-  factory DropletSnapshotType.fromJson(String value) => DropletSnapshotType._(value);
+  factory DropletSnapshotType.fromJson(String value) =>
+      DropletSnapshotType._(value);
 
   static const snapshot = DropletSnapshotType._('snapshot');
   static const backup = DropletSnapshotType._('backup');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DropletSnapshotType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DropletSnapshotType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always `embedding`.
 final class EmbeddingDataItemObject {
-
   final String value;
 
   const EmbeddingDataItemObject._(this.value);
 
-  factory EmbeddingDataItemObject.fromJson(String value) => EmbeddingDataItemObject._(value);
+  factory EmbeddingDataItemObject.fromJson(String value) =>
+      EmbeddingDataItemObject._(value);
 
   static const embedding = EmbeddingDataItemObject._('embedding');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EmbeddingDataItemObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EmbeddingDataItemObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How embedding values are returned in each `data[].embedding` field.
 final class EmbeddingsRequestEncodingFormat {
-
   final String value;
 
   const EmbeddingsRequestEncodingFormat._(this.value);
 
-  factory EmbeddingsRequestEncodingFormat.fromJson(String value) => EmbeddingsRequestEncodingFormat._(value);
+  factory EmbeddingsRequestEncodingFormat.fromJson(String value) =>
+      EmbeddingsRequestEncodingFormat._(value);
 
   static const float = EmbeddingsRequestEncodingFormat._('float');
   static const base64 = EmbeddingsRequestEncodingFormat._('base64');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EmbeddingsRequestEncodingFormat && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EmbeddingsRequestEncodingFormat && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

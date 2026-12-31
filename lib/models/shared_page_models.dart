@@ -14,17 +14,23 @@ class PageLinks implements SdkJsonModel {
   PageLinks Function({PageLinksPages? pages}) get copyWith => _copyWith;
 
   PageLinks _copyWith({Object? pages = sdkOmittedValue}) => PageLinks(
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as PageLinksPages?,
-  );
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as PageLinksPages?,
+      );
 
-  factory PageLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PageLinks(
-    pages: json['pages'] != null ? PageLinksPages.fromJson(json['pages']) : null,
-  ), json);
+  factory PageLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PageLinks(
+        pages: json['pages'] != null
+            ? PageLinksPages.fromJson(json['pages'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }
 
 sealed class PageLinksPages extends SdkUnion {
@@ -33,15 +39,25 @@ sealed class PageLinksPages extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = ForwardLinks.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PageLinksPagesForward(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PageLinksPagesForward(value);
+        }
       } catch (_) {}
       try {
         final value = BackwardLinks.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PageLinksPagesBackward(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return PageLinksPagesBackward(value);
+        }
       } catch (_) {}
     }
-    try { return PageLinksPagesForward(ForwardLinks.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return PageLinksPagesBackward(BackwardLinks.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    try {
+      return PageLinksPagesForward(
+          ForwardLinks.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
+    try {
+      return PageLinksPagesBackward(
+          BackwardLinks.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for PageLinksPages");
   }
 }
@@ -49,11 +65,13 @@ sealed class PageLinksPages extends SdkUnion {
 final class PageLinksPagesForward extends PageLinksPages {
   final ForwardLinks value;
   const PageLinksPagesForward(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class PageLinksPagesBackward extends PageLinksPages {
   final BackwardLinks value;
   const PageLinksPagesBackward(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

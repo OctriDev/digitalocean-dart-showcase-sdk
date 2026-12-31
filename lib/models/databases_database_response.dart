@@ -13,16 +13,24 @@ class DatabaseResponse implements SdkJsonModel {
 
   DatabaseResponse Function({Database db}) get copyWith => _copyWith;
 
-  DatabaseResponse _copyWith({Object? db = sdkOmittedValue}) => DatabaseResponse(
-    db: identical(db, sdkOmittedValue) ? this.db : db as Database,
-  );
+  DatabaseResponse _copyWith({Object? db = sdkOmittedValue}) =>
+      DatabaseResponse(
+        db: identical(db, sdkOmittedValue) ? this.db : db as Database,
+      );
 
-  factory DatabaseResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseResponse(
-    db: sdkRequired<Database>(json['db'] != null ? Database.fromJson(json['db'] as Map<String, dynamic>) : null, 'db'),
-  ), json);
+  factory DatabaseResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseResponse(
+            db: sdkRequired<Database>(
+                json['db'] != null
+                    ? Database.fromJson(json['db'] as Map<String, dynamic>)
+                    : null,
+                'db'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'db': db.toJson(),
-  };
+        'db': db.toJson(),
+      };
 }

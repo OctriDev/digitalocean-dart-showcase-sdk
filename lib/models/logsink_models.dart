@@ -8,6 +8,7 @@ part of 'logsink.dart';
 class LogsinkCreate implements SdkJsonModel {
   /// The name of the Logsink
   final String? sinkName;
+
   /// Type of logsink integration.
   /// - Use `datadog` for Datadog integration **only with MongoDB clusters**.
   /// - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding.
@@ -28,38 +29,55 @@ class LogsinkCreate implements SdkJsonModel {
     Object? sinkName = sdkOmittedValue,
     Object? sinkType = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => LogsinkCreate(
-    sinkName: identical(sinkName, sdkOmittedValue) ? this.sinkName : sinkName as String?,
-    sinkType: identical(sinkType, sdkOmittedValue) ? this.sinkType : sinkType as LogsinkBaseSinkType?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as LogsinkCreateConfig?,
-  );
+  }) =>
+      LogsinkCreate(
+        sinkName: identical(sinkName, sdkOmittedValue)
+            ? this.sinkName
+            : sinkName as String?,
+        sinkType: identical(sinkType, sdkOmittedValue)
+            ? this.sinkType
+            : sinkType as LogsinkBaseSinkType?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as LogsinkCreateConfig?,
+      );
 
-  factory LogsinkCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsinkCreate(
-    sinkName: json['sink_name'] as String?,
-    sinkType: json['sink_type'] != null ? LogsinkBaseSinkType.fromJson(json['sink_type'] as String) : null,
-    config: json['config'] != null ? LogsinkCreateConfig.fromJson(json['config']) : null,
-  ), json);
+  factory LogsinkCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LogsinkCreate(
+        sinkName: json['sink_name'] as String?,
+        sinkType: json['sink_type'] != null
+            ? LogsinkBaseSinkType.fromJson(json['sink_type'] as String)
+            : null,
+        config: json['config'] != null
+            ? LogsinkCreateConfig.fromJson(json['config'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sinkName case final value?) 'sink_name': value,
-    if (sinkType case final value?) 'sink_type': value.toJson(),
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (sinkName case final value?) 'sink_name': value,
+        if (sinkType case final value?) 'sink_type': value.toJson(),
+        if (config case final value?) 'config': value.toJson(),
+      };
 }
 
 /// Typed representation of the `LogsinkVerbose` API schema.
 class LogsinkVerbose implements SdkJsonModel {
   /// A unique identifier for Logsink
   final String? sinkId;
+
   /// The name of the Logsink
   final String? sinkName;
+
   /// Optional enumerated value serialized in the `sink_type` wire field.
   final LogsinkBaseVerboseSinkType? sinkType;
+
   /// Required API value serialized in the `config` wire field.
   final LogsinkVerboseConfig? config;
 
-  const LogsinkVerbose({this.sinkId, this.sinkName, this.sinkType, this.config});
+  const LogsinkVerbose(
+      {this.sinkId, this.sinkName, this.sinkType, this.config});
 
   LogsinkVerbose Function({
     String? sinkId,
@@ -73,25 +91,40 @@ class LogsinkVerbose implements SdkJsonModel {
     Object? sinkName = sdkOmittedValue,
     Object? sinkType = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => LogsinkVerbose(
-    sinkId: identical(sinkId, sdkOmittedValue) ? this.sinkId : sinkId as String?,
-    sinkName: identical(sinkName, sdkOmittedValue) ? this.sinkName : sinkName as String?,
-    sinkType: identical(sinkType, sdkOmittedValue) ? this.sinkType : sinkType as LogsinkBaseVerboseSinkType?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as LogsinkVerboseConfig?,
-  );
+  }) =>
+      LogsinkVerbose(
+        sinkId: identical(sinkId, sdkOmittedValue)
+            ? this.sinkId
+            : sinkId as String?,
+        sinkName: identical(sinkName, sdkOmittedValue)
+            ? this.sinkName
+            : sinkName as String?,
+        sinkType: identical(sinkType, sdkOmittedValue)
+            ? this.sinkType
+            : sinkType as LogsinkBaseVerboseSinkType?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as LogsinkVerboseConfig?,
+      );
 
-  factory LogsinkVerbose.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsinkVerbose(
-    sinkId: json['sink_id'] as String?,
-    sinkName: json['sink_name'] as String?,
-    sinkType: json['sink_type'] != null ? LogsinkBaseVerboseSinkType.fromJson(json['sink_type'] as String) : null,
-    config: json['config'] != null ? LogsinkVerboseConfig.fromJson(json['config']) : null,
-  ), json);
+  factory LogsinkVerbose.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LogsinkVerbose(
+        sinkId: json['sink_id'] as String?,
+        sinkName: json['sink_name'] as String?,
+        sinkType: json['sink_type'] != null
+            ? LogsinkBaseVerboseSinkType.fromJson(json['sink_type'] as String)
+            : null,
+        config: json['config'] != null
+            ? LogsinkVerboseConfig.fromJson(json['config'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sinkId case final value?) 'sink_id': value,
-    if (sinkName case final value?) 'sink_name': value,
-    if (sinkType case final value?) 'sink_type': value.toJson(),
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (sinkId case final value?) 'sink_id': value,
+        if (sinkName case final value?) 'sink_name': value,
+        if (sinkType case final value?) 'sink_type': value.toJson(),
+        if (config case final value?) 'config': value.toJson(),
+      };
 }

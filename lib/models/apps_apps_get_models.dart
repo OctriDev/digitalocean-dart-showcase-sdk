@@ -13,18 +13,22 @@ class AppsGetExecResponse implements SdkJsonModel {
 
   AppsGetExecResponse Function({String? url}) get copyWith => _copyWith;
 
-  AppsGetExecResponse _copyWith({Object? url = sdkOmittedValue}) => AppsGetExecResponse(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  AppsGetExecResponse _copyWith({Object? url = sdkOmittedValue}) =>
+      AppsGetExecResponse(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory AppsGetExecResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsGetExecResponse(
-    url: json['url'] as String?,
-  ), json);
+  factory AppsGetExecResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsGetExecResponse(
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-  };
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// Typed representation of the `AppsGetInstanceSizeResponse` API schema.
@@ -34,97 +38,126 @@ class AppsGetInstanceSizeResponse implements SdkJsonModel {
 
   const AppsGetInstanceSizeResponse({this.instanceSize});
 
-  AppsGetInstanceSizeResponse Function({AppsInstanceSize? instanceSize}) get copyWith => _copyWith;
+  AppsGetInstanceSizeResponse Function({AppsInstanceSize? instanceSize})
+      get copyWith => _copyWith;
 
-  AppsGetInstanceSizeResponse _copyWith({Object? instanceSize = sdkOmittedValue}) => AppsGetInstanceSizeResponse(
-    instanceSize: identical(instanceSize, sdkOmittedValue) ? this.instanceSize : instanceSize as AppsInstanceSize?,
-  );
+  AppsGetInstanceSizeResponse _copyWith(
+          {Object? instanceSize = sdkOmittedValue}) =>
+      AppsGetInstanceSizeResponse(
+        instanceSize: identical(instanceSize, sdkOmittedValue)
+            ? this.instanceSize
+            : instanceSize as AppsInstanceSize?,
+      );
 
-  factory AppsGetInstanceSizeResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsGetInstanceSizeResponse(
-    instanceSize: json['instance_size'] != null ? AppsInstanceSize.fromJson(
-      json['instance_size'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppsGetInstanceSizeResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsGetInstanceSizeResponse(
+            instanceSize: json['instance_size'] != null
+                ? AppsInstanceSize.fromJson(
+                    json['instance_size'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (instanceSize case final value?) 'instance_size': value.toJson(),
-  };
+        if (instanceSize case final value?) 'instance_size': value.toJson(),
+      };
 }
 
 final class AppsGetJobInvocationLogsType {
-
   final String value;
 
   const AppsGetJobInvocationLogsType._(this.value);
 
-  factory AppsGetJobInvocationLogsType.fromJson(String value) => AppsGetJobInvocationLogsType._(value);
+  factory AppsGetJobInvocationLogsType.fromJson(String value) =>
+      AppsGetJobInvocationLogsType._(value);
 
   static const jobInvocation = AppsGetJobInvocationLogsType._('JOB_INVOCATION');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsGetJobInvocationLogsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsGetJobInvocationLogsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AppsGetLogsActiveDeploymentType {
-
   final String value;
 
   const AppsGetLogsActiveDeploymentType._(this.value);
 
-  factory AppsGetLogsActiveDeploymentType.fromJson(String value) => AppsGetLogsActiveDeploymentType._(value);
+  factory AppsGetLogsActiveDeploymentType.fromJson(String value) =>
+      AppsGetLogsActiveDeploymentType._(value);
 
   static const unspecified = AppsGetLogsActiveDeploymentType._('UNSPECIFIED');
   static const build = AppsGetLogsActiveDeploymentType._('BUILD');
   static const deploy = AppsGetLogsActiveDeploymentType._('DEPLOY');
   static const run = AppsGetLogsActiveDeploymentType._('RUN');
-  static const runRestarted = AppsGetLogsActiveDeploymentType._('RUN_RESTARTED');
-  static const autoscaleEvent = AppsGetLogsActiveDeploymentType._('AUTOSCALE_EVENT');
+  static const runRestarted =
+      AppsGetLogsActiveDeploymentType._('RUN_RESTARTED');
+  static const autoscaleEvent =
+      AppsGetLogsActiveDeploymentType._('AUTOSCALE_EVENT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsGetLogsActiveDeploymentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsGetLogsActiveDeploymentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `AppsGetLogsResponse` API schema.
 class AppsGetLogsResponse implements SdkJsonModel {
   /// Optional array value serialized in the `historic_urls` wire field.
   final List<String>? historicUrls;
+
   /// A URL of the real-time live logs. This URL may use either the `https://` or `wss://` protocols and will keep
   /// pushing live logs as they become available.
   final String? liveUrl;
 
   const AppsGetLogsResponse({this.historicUrls, this.liveUrl});
 
-  AppsGetLogsResponse Function({List<String>? historicUrls, String? liveUrl}) get copyWith => _copyWith;
+  AppsGetLogsResponse Function({List<String>? historicUrls, String? liveUrl})
+      get copyWith => _copyWith;
 
   AppsGetLogsResponse _copyWith({
     Object? historicUrls = sdkOmittedValue,
     Object? liveUrl = sdkOmittedValue,
-  }) => AppsGetLogsResponse(
-    historicUrls: identical(historicUrls, sdkOmittedValue) ? this.historicUrls : historicUrls as List<String>?,
-    liveUrl: identical(liveUrl, sdkOmittedValue) ? this.liveUrl : liveUrl as String?,
-  );
+  }) =>
+      AppsGetLogsResponse(
+        historicUrls: identical(historicUrls, sdkOmittedValue)
+            ? this.historicUrls
+            : historicUrls as List<String>?,
+        liveUrl: identical(liveUrl, sdkOmittedValue)
+            ? this.liveUrl
+            : liveUrl as String?,
+      );
 
-  factory AppsGetLogsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsGetLogsResponse(
-    historicUrls: (json['historic_urls'] as List?)?.map((e) => e as String).toList(),
-    liveUrl: json['live_url'] as String?,
-  ), json);
+  factory AppsGetLogsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsGetLogsResponse(
+            historicUrls: (json['historic_urls'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            liveUrl: json['live_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (historicUrls case final value?) 'historic_urls': value,
-    if (liveUrl case final value?) 'live_url': value,
-  };
+        if (historicUrls case final value?) 'historic_urls': value,
+        if (liveUrl case final value?) 'live_url': value,
+      };
 }

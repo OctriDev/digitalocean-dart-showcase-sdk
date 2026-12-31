@@ -7,24 +7,31 @@ part of 'serverless_inference_messages.dart';
 sealed class MessagesApiMessageParamContent extends SdkUnion {
   const MessagesApiMessageParamContent();
   factory MessagesApiMessageParamContent.fromJson(Object? json) {
-    if (json is String) { return MessagesApiMessageParamContentString(json); }
-    if (json is List) {
-      return MessagesApiMessageParamContentList(
-        json.map((item) => MessagesRequestContentBlockParam.fromJson(item)).toList()
-      );
+    if (json is String) {
+      return MessagesApiMessageParamContentString(json);
     }
-    throw FormatException("No variant matched for MessagesApiMessageParamContent");
+    if (json is List) {
+      return MessagesApiMessageParamContentList(json
+          .map((item) => MessagesRequestContentBlockParam.fromJson(item))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for MessagesApiMessageParamContent");
   }
 }
 
-final class MessagesApiMessageParamContentString extends MessagesApiMessageParamContent {
+final class MessagesApiMessageParamContentString
+    extends MessagesApiMessageParamContent {
   final String value;
   const MessagesApiMessageParamContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class MessagesApiMessageParamContentList extends MessagesApiMessageParamContent {
+final class MessagesApiMessageParamContentList
+    extends MessagesApiMessageParamContent {
   final List<MessagesRequestContentBlockParam> value;
   const MessagesApiMessageParamContentList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }

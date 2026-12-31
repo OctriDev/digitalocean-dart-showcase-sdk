@@ -5,113 +5,134 @@ part of 'agent_platform_api_genai.dart';
 
 // agent_platform_api_genai domain models
 final class GenaiListSimulationEpisodesSortBy {
-
   final String value;
 
   const GenaiListSimulationEpisodesSortBy._(this.value);
 
-  factory GenaiListSimulationEpisodesSortBy.fromJson(String value) => GenaiListSimulationEpisodesSortBy._(value);
+  factory GenaiListSimulationEpisodesSortBy.fromJson(String value) =>
+      GenaiListSimulationEpisodesSortBy._(value);
 
-  static const simulationEpisodeSortFieldUnspecified = GenaiListSimulationEpisodesSortBy._(
-    'SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED'
-  );
-  static const simulationEpisodeSortFieldScenario = GenaiListSimulationEpisodesSortBy._(
-    'SIMULATION_EPISODE_SORT_FIELD_SCENARIO'
-  );
-  static const simulationEpisodeSortFieldCreatedAt = GenaiListSimulationEpisodesSortBy._(
-    'SIMULATION_EPISODE_SORT_FIELD_CREATED_AT'
-  );
+  static const simulationEpisodeSortFieldUnspecified =
+      GenaiListSimulationEpisodesSortBy._(
+          'SIMULATION_EPISODE_SORT_FIELD_UNSPECIFIED');
+  static const simulationEpisodeSortFieldScenario =
+      GenaiListSimulationEpisodesSortBy._(
+          'SIMULATION_EPISODE_SORT_FIELD_SCENARIO');
+  static const simulationEpisodeSortFieldCreatedAt =
+      GenaiListSimulationEpisodesSortBy._(
+          'SIMULATION_EPISODE_SORT_FIELD_CREATED_AT');
   static const simulationEpisodeSortFieldStatus =
-    GenaiListSimulationEpisodesSortBy._('SIMULATION_EPISODE_SORT_FIELD_STATUS');
+      GenaiListSimulationEpisodesSortBy._(
+          'SIMULATION_EPISODE_SORT_FIELD_STATUS');
   static const simulationEpisodeSortFieldVerdict =
-    GenaiListSimulationEpisodesSortBy._('SIMULATION_EPISODE_SORT_FIELD_VERDICT');
+      GenaiListSimulationEpisodesSortBy._(
+          'SIMULATION_EPISODE_SORT_FIELD_VERDICT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListSimulationEpisodesSortBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListSimulationEpisodesSortBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListSimulationEpisodesSortDirection {
-
   final String value;
 
   const GenaiListSimulationEpisodesSortDirection._(this.value);
 
   factory GenaiListSimulationEpisodesSortDirection.fromJson(String value) =>
-    GenaiListSimulationEpisodesSortDirection._(value);
+      GenaiListSimulationEpisodesSortDirection._(value);
 
-  static const sortDirectionUnspecified = GenaiListSimulationEpisodesSortDirection._('SORT_DIRECTION_UNSPECIFIED');
-  static const sortDirectionAsc = GenaiListSimulationEpisodesSortDirection._('SORT_DIRECTION_ASC');
-  static const sortDirectionDesc = GenaiListSimulationEpisodesSortDirection._('SORT_DIRECTION_DESC');
+  static const sortDirectionUnspecified =
+      GenaiListSimulationEpisodesSortDirection._('SORT_DIRECTION_UNSPECIFIED');
+  static const sortDirectionAsc =
+      GenaiListSimulationEpisodesSortDirection._('SORT_DIRECTION_ASC');
+  static const sortDirectionDesc =
+      GenaiListSimulationEpisodesSortDirection._('SORT_DIRECTION_DESC');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListSimulationEpisodesSortDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListSimulationEpisodesSortDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListSimulationEpisodesStatus {
-
   final String value;
 
   const GenaiListSimulationEpisodesStatus._(this.value);
 
-  factory GenaiListSimulationEpisodesStatus.fromJson(String value) => GenaiListSimulationEpisodesStatus._(value);
+  factory GenaiListSimulationEpisodesStatus.fromJson(String value) =>
+      GenaiListSimulationEpisodesStatus._(value);
 
   static const simulationEpisodeStatusUnspecified =
-    GenaiListSimulationEpisodesStatus._('SIMULATION_EPISODE_STATUS_UNSPECIFIED');
+      GenaiListSimulationEpisodesStatus._(
+          'SIMULATION_EPISODE_STATUS_UNSPECIFIED');
   static const simulationEpisodeStatusRunning =
-    GenaiListSimulationEpisodesStatus._('SIMULATION_EPISODE_STATUS_RUNNING');
+      GenaiListSimulationEpisodesStatus._('SIMULATION_EPISODE_STATUS_RUNNING');
   static const simulationEpisodeStatusFinished =
-    GenaiListSimulationEpisodesStatus._('SIMULATION_EPISODE_STATUS_FINISHED');
-  static const simulationEpisodeStatusFailed = GenaiListSimulationEpisodesStatus._('SIMULATION_EPISODE_STATUS_FAILED');
+      GenaiListSimulationEpisodesStatus._('SIMULATION_EPISODE_STATUS_FINISHED');
+  static const simulationEpisodeStatusFailed =
+      GenaiListSimulationEpisodesStatus._('SIMULATION_EPISODE_STATUS_FAILED');
   static const simulationEpisodeStatusPreparing =
-    GenaiListSimulationEpisodesStatus._('SIMULATION_EPISODE_STATUS_PREPARING');
+      GenaiListSimulationEpisodesStatus._(
+          'SIMULATION_EPISODE_STATUS_PREPARING');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListSimulationEpisodesStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListSimulationEpisodesStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListSimulationEpisodesVerdict {
-
   final String value;
 
   const GenaiListSimulationEpisodesVerdict._(this.value);
 
-  factory GenaiListSimulationEpisodesVerdict.fromJson(String value) => GenaiListSimulationEpisodesVerdict._(value);
+  factory GenaiListSimulationEpisodesVerdict.fromJson(String value) =>
+      GenaiListSimulationEpisodesVerdict._(value);
 
-  static const simulationEpisodeVerdictUnspecified = GenaiListSimulationEpisodesVerdict._(
-    'SIMULATION_EPISODE_VERDICT_UNSPECIFIED'
-  );
+  static const simulationEpisodeVerdictUnspecified =
+      GenaiListSimulationEpisodesVerdict._(
+          'SIMULATION_EPISODE_VERDICT_UNSPECIFIED');
   static const simulationEpisodeVerdictSuccess =
-    GenaiListSimulationEpisodesVerdict._('SIMULATION_EPISODE_VERDICT_SUCCESS');
+      GenaiListSimulationEpisodesVerdict._(
+          'SIMULATION_EPISODE_VERDICT_SUCCESS');
   static const simulationEpisodeVerdictFailure =
-    GenaiListSimulationEpisodesVerdict._('SIMULATION_EPISODE_VERDICT_FAILURE');
-  static const simulationEpisodeVerdictInconclusive = GenaiListSimulationEpisodesVerdict._(
-    'SIMULATION_EPISODE_VERDICT_INCONCLUSIVE'
-  );
+      GenaiListSimulationEpisodesVerdict._(
+          'SIMULATION_EPISODE_VERDICT_FAILURE');
+  static const simulationEpisodeVerdictInconclusive =
+      GenaiListSimulationEpisodesVerdict._(
+          'SIMULATION_EPISODE_VERDICT_INCONCLUSIVE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListSimulationEpisodesVerdict && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListSimulationEpisodesVerdict && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

@@ -13,18 +13,23 @@ class ByoipPrefixGet implements SdkJsonModel {
 
   ByoipPrefixGet Function({ByoipPrefix? byoipPrefix}) get copyWith => _copyWith;
 
-  ByoipPrefixGet _copyWith({Object? byoipPrefix = sdkOmittedValue}) => ByoipPrefixGet(
-    byoipPrefix: identical(byoipPrefix, sdkOmittedValue) ? this.byoipPrefix : byoipPrefix as ByoipPrefix?,
-  );
+  ByoipPrefixGet _copyWith({Object? byoipPrefix = sdkOmittedValue}) =>
+      ByoipPrefixGet(
+        byoipPrefix: identical(byoipPrefix, sdkOmittedValue)
+            ? this.byoipPrefix
+            : byoipPrefix as ByoipPrefix?,
+      );
 
-  factory ByoipPrefixGet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ByoipPrefixGet(
-    byoipPrefix: json['byoip_prefix'] != null ? ByoipPrefix.fromJson(
-      json['byoip_prefix'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ByoipPrefixGet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ByoipPrefixGet(
+        byoipPrefix: json['byoip_prefix'] != null
+            ? ByoipPrefix.fromJson(json['byoip_prefix'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (byoipPrefix case final value?) 'byoip_prefix': value.toJson(),
-  };
+        if (byoipPrefix case final value?) 'byoip_prefix': value.toJson(),
+      };
 }

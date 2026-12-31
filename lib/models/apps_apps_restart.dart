@@ -11,18 +11,26 @@ class AppsRestartRequest implements SdkJsonModel {
 
   const AppsRestartRequest({this.components});
 
-  AppsRestartRequest Function({List<String>? components}) get copyWith => _copyWith;
+  AppsRestartRequest Function({List<String>? components}) get copyWith =>
+      _copyWith;
 
-  AppsRestartRequest _copyWith({Object? components = sdkOmittedValue}) => AppsRestartRequest(
-    components: identical(components, sdkOmittedValue) ? this.components : components as List<String>?,
-  );
+  AppsRestartRequest _copyWith({Object? components = sdkOmittedValue}) =>
+      AppsRestartRequest(
+        components: identical(components, sdkOmittedValue)
+            ? this.components
+            : components as List<String>?,
+      );
 
-  factory AppsRestartRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsRestartRequest(
-    components: (json['components'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory AppsRestartRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsRestartRequest(
+            components:
+                (json['components'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (components case final value?) 'components': value,
-  };
+        if (components case final value?) 'components': value,
+      };
 }

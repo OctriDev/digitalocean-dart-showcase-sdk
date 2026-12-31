@@ -11,20 +11,28 @@ class DatabaseAutoscaleParams implements SdkJsonModel {
 
   const DatabaseAutoscaleParams({this.storage});
 
-  DatabaseAutoscaleParams Function({DatabaseStorageAutoscaleParams? storage}) get copyWith => _copyWith;
+  DatabaseAutoscaleParams Function({DatabaseStorageAutoscaleParams? storage})
+      get copyWith => _copyWith;
 
-  DatabaseAutoscaleParams _copyWith({Object? storage = sdkOmittedValue}) => DatabaseAutoscaleParams(
-    storage: identical(storage, sdkOmittedValue) ? this.storage : storage as DatabaseStorageAutoscaleParams?,
-  );
+  DatabaseAutoscaleParams _copyWith({Object? storage = sdkOmittedValue}) =>
+      DatabaseAutoscaleParams(
+        storage: identical(storage, sdkOmittedValue)
+            ? this.storage
+            : storage as DatabaseStorageAutoscaleParams?,
+      );
 
-  factory DatabaseAutoscaleParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseAutoscaleParams(
-    storage: json['storage'] != null
-      ? DatabaseStorageAutoscaleParams.fromJson(json['storage'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory DatabaseAutoscaleParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseAutoscaleParams(
+            storage: json['storage'] != null
+                ? DatabaseStorageAutoscaleParams.fromJson(
+                    json['storage'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (storage case final value?) 'storage': value.toJson(),
-  };
+        if (storage case final value?) 'storage': value.toJson(),
+      };
 }

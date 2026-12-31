@@ -5,23 +5,26 @@ part of 'signals.dart';
 
 // signals domain models
 final class SignalsUpdateTeamConsentSource {
-
   final String value;
 
   const SignalsUpdateTeamConsentSource._(this.value);
 
-  factory SignalsUpdateTeamConsentSource.fromJson(String value) => SignalsUpdateTeamConsentSource._(value);
+  factory SignalsUpdateTeamConsentSource.fromJson(String value) =>
+      SignalsUpdateTeamConsentSource._(value);
 
   static const inference = SignalsUpdateTeamConsentSource._('inference');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SignalsUpdateTeamConsentSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SignalsUpdateTeamConsentSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Typed representation of the `UpdateTeamConsentResponse` API schema.
@@ -32,21 +35,31 @@ class UpdateTeamConsentResponse implements SdkJsonModel {
 
   const UpdateTeamConsentResponse({required this.consent});
 
-  UpdateTeamConsentResponse Function({ConsentRecord consent}) get copyWith => _copyWith;
+  UpdateTeamConsentResponse Function({ConsentRecord consent}) get copyWith =>
+      _copyWith;
 
-  UpdateTeamConsentResponse _copyWith({Object? consent = sdkOmittedValue}) => UpdateTeamConsentResponse(
-    consent: identical(consent, sdkOmittedValue) ? this.consent : consent as ConsentRecord,
-  );
+  UpdateTeamConsentResponse _copyWith({Object? consent = sdkOmittedValue}) =>
+      UpdateTeamConsentResponse(
+        consent: identical(consent, sdkOmittedValue)
+            ? this.consent
+            : consent as ConsentRecord,
+      );
 
-  factory UpdateTeamConsentResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateTeamConsentResponse(
-    consent: sdkRequired<ConsentRecord>(
-      json['consent'] != null ? ConsentRecord.fromJson(json['consent'] as Map<String, dynamic>) : null,
-      'consent',
-    ),
-  ), json);
+  factory UpdateTeamConsentResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UpdateTeamConsentResponse(
+            consent: sdkRequired<ConsentRecord>(
+              json['consent'] != null
+                  ? ConsentRecord.fromJson(
+                      json['consent'] as Map<String, dynamic>)
+                  : null,
+              'consent',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'consent': consent.toJson(),
-  };
+        'consent': consent.toJson(),
+      };
 }

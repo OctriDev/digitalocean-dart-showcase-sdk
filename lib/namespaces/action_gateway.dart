@@ -6,11 +6,13 @@ part of '../digital_ocean.dart';
 class ActionGatewayNamespace {
   final ClientConfig _config;
   ActionGatewayNamespace(ClientConfig config) : _config = config;
+
   /// Returns the per-minute limits set for the actor and the limits in effect, each the lower of your team's limit and
   /// the actor's override. Returns 404 when the actor has no sessions, connections, or limit overrides.
   Future<GetActorLimitsResponse> actorLimitsGet(
       {required String actorId, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.actorLimitsGet(_config, actorId: actorId, requestOptions: requestOptions);
+    return action_gateway_methods.actorLimitsGet(_config,
+        actorId: actorId, requestOptions: requestOptions);
   }
 
   /// Removes the actor's overrides for the listed categories, which then follow your team's limits again. Clearing a
@@ -98,7 +100,8 @@ class ActionGatewayNamespace {
   /// Returns 404 for an unknown connection or one you cannot see.
   Future<GetConnectionResponse> connectionsGet(
       {required String id, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.connectionsGet(_config, id: id, requestOptions: requestOptions);
+    return action_gateway_methods.connectionsGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Marks the connection revoked and returns it; for an OAuth connection, its stored tokens are deleted first.
@@ -106,7 +109,8 @@ class ActionGatewayNamespace {
   /// connection can delete it; for anyone else it is 404.
   Future<DeleteConnectionResponse> connectionsDelete(
       {required String id, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.connectionsDelete(_config, id: id, requestOptions: requestOptions);
+    return action_gateway_methods.connectionsDelete(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Registers a remote MCP server for your team, using the streamable HTTP transport. The server starts with
@@ -151,13 +155,15 @@ class ActionGatewayNamespace {
   /// Returns every MCP server your team has registered, sorted by `serverRef`.
   Future<ListMcpServersResponse> mcpServersList(
       {RequestOptions? requestOptions}) async {
-    return action_gateway_methods.mcpServersList(_config, requestOptions: requestOptions);
+    return action_gateway_methods.mcpServersList(_config,
+        requestOptions: requestOptions);
   }
 
   /// Returns one of your team's MCP servers, or 404 when your team has none with this `serverRef`.
   Future<McpServerResponse> mcpServersGet(
       {required String serverRef, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.mcpServersGet(_config, serverRef: serverRef, requestOptions: requestOptions);
+    return action_gateway_methods.mcpServersGet(_config,
+        serverRef: serverRef, requestOptions: requestOptions);
   }
 
   /// Updates the description of a registered MCP server, which appears on its catalog card immediately. Supply
@@ -185,7 +191,8 @@ class ActionGatewayNamespace {
   /// deleted server, or 404 when it does not exist.
   Future<McpServerResponse> mcpServersDelete(
       {required String serverRef, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.mcpServersDelete(_config, serverRef: serverRef, requestOptions: requestOptions);
+    return action_gateway_methods.mcpServersDelete(_config,
+        serverRef: serverRef, requestOptions: requestOptions);
   }
 
   /// Connects to the server, lists its tools, and records them. Discovered tools are not callable until you enable
@@ -212,7 +219,8 @@ class ActionGatewayNamespace {
   /// disappeared from the server stay listed.
   Future<ListMcpServerToolsResponse> mcpServersListTools(
       {required String serverRef, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.mcpServersListTools(_config, serverRef: serverRef, requestOptions: requestOptions);
+    return action_gateway_methods.mcpServersListTools(_config,
+        serverRef: serverRef, requestOptions: requestOptions);
   }
 
   /// `enabledToolSlugs` is the complete set to enable; every other tool of the server is disabled. An enabled tool is
@@ -320,14 +328,16 @@ class ActionGatewayNamespace {
   /// view does not exist, was deleted, or belongs to another team.
   Future<OutputViewResponse> outputViewsGet(
       {required String viewId, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.outputViewsGet(_config, viewId: viewId, requestOptions: requestOptions);
+    return action_gateway_methods.outputViewsGet(_config,
+        viewId: viewId, requestOptions: requestOptions);
   }
 
   /// Deletes one of your team's views and returns it with audit.deleted_at set; it can no longer be used. Published
   /// views cannot be deleted. Returns 404 when the view does not exist, is already deleted, or is not your team's.
   Future<OutputViewResponse> outputViewsDelete(
       {required String viewId, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.outputViewsDelete(_config, viewId: viewId, requestOptions: requestOptions);
+    return action_gateway_methods.outputViewsDelete(_config,
+        viewId: viewId, requestOptions: requestOptions);
   }
 
   /// Creates a session owned by your team, with a new session URN, and returns the MCP URL an agent connects to. tools
@@ -414,7 +424,8 @@ class ActionGatewayNamespace {
   /// cannot delete it, so repeating a delete also succeeds. A malformed `session_urn` is rejected with 400.
   Future<Map<String, dynamic>> sessionsDelete(
       {required String sessionUrn, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.sessionsDelete(_config, sessionUrn: sessionUrn, requestOptions: requestOptions);
+    return action_gateway_methods.sessionsDelete(_config,
+        sessionUrn: sessionUrn, requestOptions: requestOptions);
   }
 
   /// A toolbelt is a named set of tools, each pinned to a version, that your team can attach to sessions as
@@ -538,7 +549,8 @@ class ActionGatewayNamespace {
   /// fresh version history. Returns 404 when the toolbelt does not exist or is already deleted.
   Future<ToolbeltUpdateResponse> toolbeltsDelete(
       {required String name, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.toolbeltsDelete(_config, name: name, requestOptions: requestOptions);
+    return action_gateway_methods.toolbeltsDelete(_config,
+        name: name, requestOptions: requestOptions);
   }
 
   /// Returns the distinct providers of the toolbelt's members, each with its member count, sorted by provider ID. List
@@ -592,7 +604,8 @@ class ActionGatewayNamespace {
       {required String name,
       required List<String> tools,
       RequestOptions? requestOptions}) async {
-    return action_gateway_methods.toolbeltsAddTools(_config, name: name, tools: tools, requestOptions: requestOptions);
+    return action_gateway_methods.toolbeltsAddTools(_config,
+        name: name, tools: tools, requestOptions: requestOptions);
   }
 
   /// Removes the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps
@@ -689,7 +702,8 @@ class ActionGatewayNamespace {
   /// separately under `/v2/action-gateway/mcp-servers`.
   Future<ListProvidersResponse> toolsListProviders(
       {RequestOptions? requestOptions}) async {
-    return action_gateway_methods.toolsListProviders(_config, requestOptions: requestOptions);
+    return action_gateway_methods.toolsListProviders(_config,
+        requestOptions: requestOptions);
   }
 
   /// Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description
@@ -776,7 +790,8 @@ class ActionGatewayNamespace {
   /// plus your team's registered MCP servers.
   Future<ListToolkitsResponse> toolsListToolkits(
       {RequestOptions? requestOptions}) async {
-    return action_gateway_methods.toolsListToolkits(_config, requestOptions: requestOptions);
+    return action_gateway_methods.toolsListToolkits(_config,
+        requestOptions: requestOptions);
   }
 
   /// Returns the user IDs known for your team: session `actor_id` values, the `user_id` of connections that are not
@@ -804,7 +819,7 @@ class ActionGatewayNamespace {
   /// and no limit overrides.
   Future<GetUserResponse> usersGet(
       {required String userId, RequestOptions? requestOptions}) async {
-    return action_gateway_methods.usersGet(_config, userId: userId, requestOptions: requestOptions);
+    return action_gateway_methods.usersGet(_config,
+        userId: userId, requestOptions: requestOptions);
   }
-
 }

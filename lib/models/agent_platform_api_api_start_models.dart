@@ -8,10 +8,12 @@ part of 'agent_platform_api_api_start.dart';
 class ApiStartKnowledgeBaseIndexingJobInputPublic implements SdkJsonModel {
   /// List of data source ids to index, if none are provided, all data sources will be indexed
   final List<String>? dataSourceUuids;
+
   /// Knowledge base id
   final String? knowledgeBaseUuid;
 
-  const ApiStartKnowledgeBaseIndexingJobInputPublic({this.dataSourceUuids, this.knowledgeBaseUuid});
+  const ApiStartKnowledgeBaseIndexingJobInputPublic(
+      {this.dataSourceUuids, this.knowledgeBaseUuid});
 
   ApiStartKnowledgeBaseIndexingJobInputPublic Function({
     List<String>? dataSourceUuids,
@@ -21,28 +23,38 @@ class ApiStartKnowledgeBaseIndexingJobInputPublic implements SdkJsonModel {
   ApiStartKnowledgeBaseIndexingJobInputPublic _copyWith({
     Object? dataSourceUuids = sdkOmittedValue,
     Object? knowledgeBaseUuid = sdkOmittedValue,
-  }) => ApiStartKnowledgeBaseIndexingJobInputPublic(
-    dataSourceUuids: identical(
-      dataSourceUuids,
-      sdkOmittedValue,
-    ) ? this.dataSourceUuids : dataSourceUuids as List<String>?,
-    knowledgeBaseUuid: identical(
-      knowledgeBaseUuid,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseUuid : knowledgeBaseUuid as String?,
-  );
+  }) =>
+      ApiStartKnowledgeBaseIndexingJobInputPublic(
+        dataSourceUuids: identical(
+          dataSourceUuids,
+          sdkOmittedValue,
+        )
+            ? this.dataSourceUuids
+            : dataSourceUuids as List<String>?,
+        knowledgeBaseUuid: identical(
+          knowledgeBaseUuid,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseUuid
+            : knowledgeBaseUuid as String?,
+      );
 
-  factory ApiStartKnowledgeBaseIndexingJobInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiStartKnowledgeBaseIndexingJobInputPublic(
-    dataSourceUuids: (json['data_source_uuids'] as List?)?.map((e) => e as String).toList(),
-    knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
-  ), json);
+  factory ApiStartKnowledgeBaseIndexingJobInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiStartKnowledgeBaseIndexingJobInputPublic(
+            dataSourceUuids: (json['data_source_uuids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dataSourceUuids case final value?) 'data_source_uuids': value,
-    if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
-  };
+        if (dataSourceUuids case final value?) 'data_source_uuids': value,
+        if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
+      };
 }
 
 /// StartKnowledgeBaseIndexingJobOutput description
@@ -52,21 +64,28 @@ class ApiStartKnowledgeBaseIndexingJobOutput implements SdkJsonModel {
 
   const ApiStartKnowledgeBaseIndexingJobOutput({this.job});
 
-  ApiStartKnowledgeBaseIndexingJobOutput Function({ApiIndexingJob? job}) get copyWith => _copyWith;
+  ApiStartKnowledgeBaseIndexingJobOutput Function({ApiIndexingJob? job})
+      get copyWith => _copyWith;
 
   ApiStartKnowledgeBaseIndexingJobOutput _copyWith(
-    {Object? job = sdkOmittedValue}
-  ) => ApiStartKnowledgeBaseIndexingJobOutput(
-    job: identical(job, sdkOmittedValue) ? this.job : job as ApiIndexingJob?,
-  );
+          {Object? job = sdkOmittedValue}) =>
+      ApiStartKnowledgeBaseIndexingJobOutput(
+        job:
+            identical(job, sdkOmittedValue) ? this.job : job as ApiIndexingJob?,
+      );
 
-  factory ApiStartKnowledgeBaseIndexingJobOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiStartKnowledgeBaseIndexingJobOutput(
-    job: json['job'] != null ? ApiIndexingJob.fromJson(json['job'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiStartKnowledgeBaseIndexingJobOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiStartKnowledgeBaseIndexingJobOutput(
+            job: json['job'] != null
+                ? ApiIndexingJob.fromJson(json['job'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (job case final value?) 'job': value.toJson(),
-  };
+        if (job case final value?) 'job': value.toJson(),
+      };
 }

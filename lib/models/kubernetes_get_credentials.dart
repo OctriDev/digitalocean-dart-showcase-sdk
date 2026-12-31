@@ -8,8 +8,10 @@ part of 'kubernetes.dart';
 class Credentials implements SdkJsonModel {
   /// The URL used to access the cluster API server.
   final String? server;
+
   /// A base64 encoding of bytes representing the certificate authority data for accessing the cluster.
   final List<int>? certificateAuthorityData;
+
   /// A base64 encoding of bytes representing the x509 client
   /// certificate data for access the cluster. This is only returned for clusters
   /// without support for token-based authentication.
@@ -17,6 +19,7 @@ class Credentials implements SdkJsonModel {
   /// certificate-based authentication. For additional information,
   /// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
   final List<int>? clientCertificateData;
+
   /// A base64 encoding of bytes representing the x509 client key
   /// data for access the cluster. This is only returned for clusters without
   /// support for token-based authentication.
@@ -24,9 +27,11 @@ class Credentials implements SdkJsonModel {
   /// certificate-based authentication. For additional information,
   /// [see here](https://docs.digitalocean.com/products/kubernetes/how-to/connect-to-cluster/#authenticate).
   final List<int>? clientKeyData;
+
   /// An access token used to authenticate with the cluster. This is only returned for clusters with support for
   /// token-based authentication.
   final String? token;
+
   /// A time value given in ISO8601 combined date and time format that represents when the access token expires.
   final String? expiresAt;
 
@@ -55,41 +60,60 @@ class Credentials implements SdkJsonModel {
     Object? clientKeyData = sdkOmittedValue,
     Object? token = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => Credentials(
-    server: identical(server, sdkOmittedValue) ? this.server : server as String?,
-    certificateAuthorityData: identical(
-      certificateAuthorityData,
-      sdkOmittedValue,
-    ) ? this.certificateAuthorityData : certificateAuthorityData as List<int>?,
-    clientCertificateData: identical(
-      clientCertificateData,
-      sdkOmittedValue,
-    ) ? this.clientCertificateData : clientCertificateData as List<int>?,
-    clientKeyData: identical(clientKeyData, sdkOmittedValue) ? this.clientKeyData : clientKeyData as List<int>?,
-    token: identical(token, sdkOmittedValue) ? this.token : token as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      Credentials(
+        server: identical(server, sdkOmittedValue)
+            ? this.server
+            : server as String?,
+        certificateAuthorityData: identical(
+          certificateAuthorityData,
+          sdkOmittedValue,
+        )
+            ? this.certificateAuthorityData
+            : certificateAuthorityData as List<int>?,
+        clientCertificateData: identical(
+          clientCertificateData,
+          sdkOmittedValue,
+        )
+            ? this.clientCertificateData
+            : clientCertificateData as List<int>?,
+        clientKeyData: identical(clientKeyData, sdkOmittedValue)
+            ? this.clientKeyData
+            : clientKeyData as List<int>?,
+        token:
+            identical(token, sdkOmittedValue) ? this.token : token as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory Credentials.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Credentials(
-    server: json['server'] as String?,
-    certificateAuthorityData: json['certificate_authority_data'] != null ? base64Decode(
-      json['certificate_authority_data'] as String
-    ) : null,
-    clientCertificateData: json['client_certificate_data'] != null ? base64Decode(
-      json['client_certificate_data'] as String
-    ) : null,
-    clientKeyData: json['client_key_data'] != null ? base64Decode(json['client_key_data'] as String) : null,
-    token: json['token'] as String?,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory Credentials.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Credentials(
+        server: json['server'] as String?,
+        certificateAuthorityData: json['certificate_authority_data'] != null
+            ? base64Decode(json['certificate_authority_data'] as String)
+            : null,
+        clientCertificateData: json['client_certificate_data'] != null
+            ? base64Decode(json['client_certificate_data'] as String)
+            : null,
+        clientKeyData: json['client_key_data'] != null
+            ? base64Decode(json['client_key_data'] as String)
+            : null,
+        token: json['token'] as String?,
+        expiresAt: json['expires_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (server case final value?) 'server': value,
-    if (certificateAuthorityData case final value?) 'certificate_authority_data': base64Encode(value),
-    if (clientCertificateData case final value?) 'client_certificate_data': base64Encode(value),
-    if (clientKeyData case final value?) 'client_key_data': base64Encode(value),
-    if (token case final value?) 'token': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (server case final value?) 'server': value,
+        if (certificateAuthorityData case final value?)
+          'certificate_authority_data': base64Encode(value),
+        if (clientCertificateData case final value?)
+          'client_certificate_data': base64Encode(value),
+        if (clientKeyData case final value?)
+          'client_key_data': base64Encode(value),
+        if (token case final value?) 'token': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }

@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class NfsNamespace {
   final ClientConfig _config;
   NfsNamespace(ClientConfig config) : _config = config;
+
   /// To create a new NFS share, send a POST request to `/v2/nfs`.
   Future<NfsCreateResponse> create(
       {required String name,
@@ -29,7 +30,8 @@ class NfsNamespace {
   /// shares belonging to the authenticated user.
   Future<NfsListResponse> list(
       {String? region, RequestOptions? requestOptions}) async {
-    return nfs_methods.nfsList(_config, region: region, requestOptions: requestOptions);
+    return nfs_methods.nfsList(_config,
+        region: region, requestOptions: requestOptions);
   }
 
   /// To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will return
@@ -38,7 +40,8 @@ class NfsNamespace {
       {required String nfsId,
       String? region,
       RequestOptions? requestOptions}) async {
-    return nfs_methods.nfsGet(_config, nfsId: nfsId, region: region, requestOptions: requestOptions);
+    return nfs_methods.nfsGet(_config,
+        nfsId: nfsId, region: region, requestOptions: requestOptions);
   }
 
   /// To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will
@@ -47,7 +50,8 @@ class NfsNamespace {
       {required String nfsId,
       String? region,
       RequestOptions? requestOptions}) async {
-    return nfs_methods.nfsDelete(_config, nfsId: nfsId, region: region, requestOptions: requestOptions);
+    return nfs_methods.nfsDelete(_config,
+        nfsId: nfsId, region: region, requestOptions: requestOptions);
   }
 
   /// To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A
@@ -55,7 +59,8 @@ class NfsNamespace {
   /// Optionally, you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
   Future<NfsSnapshotListResponse> listSnapshot(
       {String? region, String? shareId, RequestOptions? requestOptions}) async {
-    return nfs_methods.nfsListSnapshot(_config, region: region, shareId: shareId, requestOptions: requestOptions);
+    return nfs_methods.nfsListSnapshot(_config,
+        region: region, shareId: shareId, requestOptions: requestOptions);
   }
 
   /// To get an NFS snapshot, send a GET request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful
@@ -115,14 +120,16 @@ class NfsNamespace {
       {required String shareId,
       NfsListAccessPointsStatus? status,
       RequestOptions? requestOptions}) async {
-    return nfs_methods.nfsListAccessPoints(_config, shareId: shareId, status: status, requestOptions: requestOptions);
+    return nfs_methods.nfsListAccessPoints(_config,
+        shareId: shareId, status: status, requestOptions: requestOptions);
   }
 
   /// To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful request
   /// will return the NFS access point.
   Future<AccessPointGetResponse> getAccessPoint(
       {required String accessPointId, RequestOptions? requestOptions}) async {
-    return nfs_methods.nfsGetAccessPoint(_config, accessPointId: accessPointId, requestOptions: requestOptions);
+    return nfs_methods.nfsGetAccessPoint(_config,
+        accessPointId: accessPointId, requestOptions: requestOptions);
   }
 
   /// To delete an NFS access point, send a DELETE request to `/v2/nfs/access_points/{access_point_id}`. A successful
@@ -131,7 +138,7 @@ class NfsNamespace {
   /// deleted. Access points already in `ACCESS_POINT_DELETED` or `ACCESS_POINT_FAILED` status return `400 Bad Request`.
   Future<AccessPointActionResponse> deleteAccessPoint(
       {required String accessPointId, RequestOptions? requestOptions}) async {
-    return nfs_methods.nfsDeleteAccessPoint(_config, accessPointId: accessPointId, requestOptions: requestOptions);
+    return nfs_methods.nfsDeleteAccessPoint(_config,
+        accessPointId: accessPointId, requestOptions: requestOptions);
   }
-
 }

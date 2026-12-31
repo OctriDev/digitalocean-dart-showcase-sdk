@@ -8,6 +8,7 @@ part of 'shared.dart';
 class ForwardLinks implements SdkJsonModel {
   /// URI of the last page of the results.
   final String? last;
+
   /// URI of the next page of the results.
   final String? next;
 
@@ -15,19 +16,23 @@ class ForwardLinks implements SdkJsonModel {
 
   ForwardLinks Function({String? last, String? next}) get copyWith => _copyWith;
 
-  ForwardLinks _copyWith({Object? last = sdkOmittedValue, Object? next = sdkOmittedValue}) => ForwardLinks(
-    last: identical(last, sdkOmittedValue) ? this.last : last as String?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-  );
+  ForwardLinks _copyWith(
+          {Object? last = sdkOmittedValue, Object? next = sdkOmittedValue}) =>
+      ForwardLinks(
+        last: identical(last, sdkOmittedValue) ? this.last : last as String?,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+      );
 
-  factory ForwardLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ForwardLinks(
-    last: json['last'] as String?,
-    next: json['next'] as String?,
-  ), json);
+  factory ForwardLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ForwardLinks(
+        last: json['last'] as String?,
+        next: json['next'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (last case final value?) 'last': value,
-    if (next case final value?) 'next': value,
-  };
+        if (last case final value?) 'last': value,
+        if (next case final value?) 'next': value,
+      };
 }

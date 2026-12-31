@@ -11,25 +11,33 @@ class ExistingCluster implements SdkJsonModel {
 
   const ExistingCluster({this.kubernetesCluster});
 
-  ExistingCluster Function({ClusterRead? kubernetesCluster}) get copyWith => _copyWith;
+  ExistingCluster Function({ClusterRead? kubernetesCluster}) get copyWith =>
+      _copyWith;
 
-  ExistingCluster _copyWith({Object? kubernetesCluster = sdkOmittedValue}) => ExistingCluster(
-    kubernetesCluster: identical(
-      kubernetesCluster,
-      sdkOmittedValue,
-    ) ? this.kubernetesCluster : kubernetesCluster as ClusterRead?,
-  );
+  ExistingCluster _copyWith({Object? kubernetesCluster = sdkOmittedValue}) =>
+      ExistingCluster(
+        kubernetesCluster: identical(
+          kubernetesCluster,
+          sdkOmittedValue,
+        )
+            ? this.kubernetesCluster
+            : kubernetesCluster as ClusterRead?,
+      );
 
-  factory ExistingCluster.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingCluster(
-    kubernetesCluster: json['kubernetes_cluster'] != null ? ClusterRead.fromJson(
-      json['kubernetes_cluster'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ExistingCluster.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExistingCluster(
+        kubernetesCluster: json['kubernetes_cluster'] != null
+            ? ClusterRead.fromJson(
+                json['kubernetes_cluster'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (kubernetesCluster case final value?) 'kubernetes_cluster': value.toJson(),
-  };
+        if (kubernetesCluster case final value?)
+          'kubernetes_cluster': value.toJson(),
+      };
 }
 
 /// Typed representation of the `ExistingNodePool` API schema.
@@ -39,18 +47,28 @@ class ExistingNodePool implements SdkJsonModel {
 
   const ExistingNodePool({this.nodePool});
 
-  ExistingNodePool Function({KubernetesNodePool? nodePool}) get copyWith => _copyWith;
+  ExistingNodePool Function({KubernetesNodePool? nodePool}) get copyWith =>
+      _copyWith;
 
-  ExistingNodePool _copyWith({Object? nodePool = sdkOmittedValue}) => ExistingNodePool(
-    nodePool: identical(nodePool, sdkOmittedValue) ? this.nodePool : nodePool as KubernetesNodePool?,
-  );
+  ExistingNodePool _copyWith({Object? nodePool = sdkOmittedValue}) =>
+      ExistingNodePool(
+        nodePool: identical(nodePool, sdkOmittedValue)
+            ? this.nodePool
+            : nodePool as KubernetesNodePool?,
+      );
 
-  factory ExistingNodePool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingNodePool(
-    nodePool: json['node_pool'] != null ? KubernetesNodePool.fromJson(json['node_pool'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingNodePool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExistingNodePool(
+            nodePool: json['node_pool'] != null
+                ? KubernetesNodePool.fromJson(
+                    json['node_pool'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (nodePool case final value?) 'node_pool': value.toJson(),
-  };
+        if (nodePool case final value?) 'node_pool': value.toJson(),
+      };
 }

@@ -24,17 +24,18 @@ Future<ProjectsList> projectsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'projectsList',
-          fromJsonRaw: (value) => ProjectsList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProjectsList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a project, send a POST request to `/v2/projects`.
 ///
@@ -71,17 +72,18 @@ Future<ExistingProject> projectsCreate(ClientConfig config,
             'environment': SdkUtils.optional(environment)
           },
           operationId: 'projectsCreate',
-          fromJsonRaw: (value) => ExistingProject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingProject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To get your default project, send a GET request to `/v2/projects/default`.
 Future<DefaultProject> projectsGetDefault(ClientConfig config,
@@ -89,18 +91,18 @@ Future<DefaultProject> projectsGetDefault(ClientConfig config,
   return (await sdkRequest<DefaultProject>('GET', '/v2/projects/default',
           config: config,
           operationId: 'projectsGetDefault',
-          fromJsonRaw: (value) => DefaultProject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DefaultProject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes must be
 /// sent.
@@ -140,18 +142,19 @@ Future<ExistingProject> projectsUpdateDefault(ClientConfig config,
             'is_default': isDefault
           },
           operationId: 'projectsUpdateDefault',
-          fromJsonRaw: (value) => ExistingProject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingProject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To update only specific attributes of your default project, send a PATCH request to `/v2/projects/default`. At least
 /// one of the following attributes needs to be sent.
@@ -161,18 +164,18 @@ Future<ExistingProject> projectsPatchDefault(ClientConfig config,
           config: config,
           body: body,
           operationId: 'projectsPatchDefault',
-          fromJsonRaw: (value) => ExistingProject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingProject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To get a project, send a GET request to `/v2/projects/$PROJECT_ID`.
 ///
@@ -185,18 +188,18 @@ Future<ExistingProject> projectsGet(ClientConfig config,
           '/v2/projects/${SdkUtils.pathSegment('project_id', projectId)}',
           config: config,
           operationId: 'projectsGet',
-          fromJsonRaw: (value) => ExistingProject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingProject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must be sent.
 ///
@@ -239,18 +242,19 @@ Future<ExistingProject> projectsUpdate(ClientConfig config,
             'is_default': isDefault
           },
           operationId: 'projectsUpdate',
-          fromJsonRaw: (value) => ExistingProject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingProject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least one of
 /// the following attributes needs to be sent.
@@ -267,18 +271,18 @@ Future<ExistingProject> projectsPatch(ClientConfig config,
           config: config,
           body: body,
           operationId: 'projectsPatch',
-          fromJsonRaw: (value) => ExistingProject.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingProject.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a project must not have any
 /// resources assigned to it. Any existing resources must first be reassigned or destroyed, or you will receive a 412
@@ -297,12 +301,12 @@ Future<void> projectsDelete(ClientConfig config,
           operationId: 'projectsDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

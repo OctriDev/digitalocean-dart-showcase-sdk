@@ -8,22 +8,31 @@ part of 'agent_platform_api_api_prompt.dart';
 class ApiPrompt implements SdkJsonModel {
   /// The evaluated trace spans.
   final List<ApiEvaluationTraceSpan>? evaluationTraceSpans;
+
   /// The ground truth for the prompt.
   final String? groundTruth;
+
   /// Optional `string` value serialized in the `input` wire field.
   final String? input;
+
   /// The number of input tokens used in the prompt.
   final String? inputTokens;
+
   /// Optional `string` value serialized in the `output` wire field.
   final String? output;
+
   /// The number of output tokens used in the prompt.
   final String? outputTokens;
+
   /// The list of prompt chunks.
   final List<ApiPromptChunk>? promptChunks;
+
   /// Prompt ID
   final int? promptId;
+
   /// The metric results for the prompt.
   final List<ApiEvaluationMetricResult>? promptLevelMetricResults;
+
   /// The trace id for the prompt.
   final String? traceId;
 
@@ -64,75 +73,110 @@ class ApiPrompt implements SdkJsonModel {
     Object? promptId = sdkOmittedValue,
     Object? promptLevelMetricResults = sdkOmittedValue,
     Object? traceId = sdkOmittedValue,
-  }) => ApiPrompt(
-    evaluationTraceSpans: identical(
-      evaluationTraceSpans,
-      sdkOmittedValue,
-    ) ? this.evaluationTraceSpans : evaluationTraceSpans as List<ApiEvaluationTraceSpan>?,
-    groundTruth: identical(groundTruth, sdkOmittedValue) ? this.groundTruth : groundTruth as String?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as String?,
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String?,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as String?,
-    promptChunks: identical(promptChunks, sdkOmittedValue) ? this.promptChunks : promptChunks as List<ApiPromptChunk>?,
-    promptId: identical(promptId, sdkOmittedValue) ? this.promptId : promptId as int?,
-    promptLevelMetricResults: identical(
-      promptLevelMetricResults,
-      sdkOmittedValue,
-    ) ? this.promptLevelMetricResults : promptLevelMetricResults as List<ApiEvaluationMetricResult>?,
-    traceId: identical(traceId, sdkOmittedValue) ? this.traceId : traceId as String?,
-  );
+  }) =>
+      ApiPrompt(
+        evaluationTraceSpans: identical(
+          evaluationTraceSpans,
+          sdkOmittedValue,
+        )
+            ? this.evaluationTraceSpans
+            : evaluationTraceSpans as List<ApiEvaluationTraceSpan>?,
+        groundTruth: identical(groundTruth, sdkOmittedValue)
+            ? this.groundTruth
+            : groundTruth as String?,
+        input:
+            identical(input, sdkOmittedValue) ? this.input : input as String?,
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as String?,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as String?,
+        promptChunks: identical(promptChunks, sdkOmittedValue)
+            ? this.promptChunks
+            : promptChunks as List<ApiPromptChunk>?,
+        promptId: identical(promptId, sdkOmittedValue)
+            ? this.promptId
+            : promptId as int?,
+        promptLevelMetricResults: identical(
+          promptLevelMetricResults,
+          sdkOmittedValue,
+        )
+            ? this.promptLevelMetricResults
+            : promptLevelMetricResults as List<ApiEvaluationMetricResult>?,
+        traceId: identical(traceId, sdkOmittedValue)
+            ? this.traceId
+            : traceId as String?,
+      );
 
-  factory ApiPrompt.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPrompt(
-    evaluationTraceSpans: (json['evaluation_trace_spans'] as List?)?.map(
-      (e) => ApiEvaluationTraceSpan.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    groundTruth: json['ground_truth'] as String?,
-    input: json['input'] as String?,
-    inputTokens: json['input_tokens'] as String?,
-    output: json['output'] as String?,
-    outputTokens: json['output_tokens'] as String?,
-    promptChunks: (json['prompt_chunks'] as List?)?.map(
-      (e) => ApiPromptChunk.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    promptId: (json['prompt_id'] as num?)?.toInt(),
-    promptLevelMetricResults: (json['prompt_level_metric_results'] as List?)?.map(
-      (e) => ApiEvaluationMetricResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    traceId: json['trace_id'] as String?,
-  ), json);
+  factory ApiPrompt.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiPrompt(
+        evaluationTraceSpans: (json['evaluation_trace_spans'] as List?)
+            ?.map((e) =>
+                ApiEvaluationTraceSpan.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        groundTruth: json['ground_truth'] as String?,
+        input: json['input'] as String?,
+        inputTokens: json['input_tokens'] as String?,
+        output: json['output'] as String?,
+        outputTokens: json['output_tokens'] as String?,
+        promptChunks: (json['prompt_chunks'] as List?)
+            ?.map((e) => ApiPromptChunk.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        promptId: (json['prompt_id'] as num?)?.toInt(),
+        promptLevelMetricResults: (json['prompt_level_metric_results'] as List?)
+            ?.map((e) =>
+                ApiEvaluationMetricResult.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        traceId: json['trace_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluationTraceSpans case final value?) 'evaluation_trace_spans': value.map((item) => item.toJson()).toList(),
-    if (groundTruth case final value?) 'ground_truth': value,
-    if (input case final value?) 'input': value,
-    if (inputTokens case final value?) 'input_tokens': value,
-    if (output case final value?) 'output': value,
-    if (outputTokens case final value?) 'output_tokens': value,
-    if (promptChunks case final value?) 'prompt_chunks': value.map((item) => item.toJson()).toList(),
-    if (promptId case final value?) 'prompt_id': value,
-    if (
-      promptLevelMetricResults case final value?
-    ) 'prompt_level_metric_results': value.map((item) => item.toJson()).toList(),
-    if (traceId case final value?) 'trace_id': value,
-  };
+        if (evaluationTraceSpans case final value?)
+          'evaluation_trace_spans': value.map((item) => item.toJson()).toList(),
+        if (groundTruth case final value?) 'ground_truth': value,
+        if (input case final value?) 'input': value,
+        if (inputTokens case final value?) 'input_tokens': value,
+        if (output case final value?) 'output': value,
+        if (outputTokens case final value?) 'output_tokens': value,
+        if (promptChunks case final value?)
+          'prompt_chunks': value.map((item) => item.toJson()).toList(),
+        if (promptId case final value?) 'prompt_id': value,
+        if (promptLevelMetricResults case final value?)
+          'prompt_level_metric_results':
+              value.map((item) => item.toJson()).toList(),
+        if (traceId case final value?) 'trace_id': value,
+      };
 }
 
 /// Typed representation of the `ApiPromptChunk` API schema.
 class ApiPromptChunk implements SdkJsonModel {
   /// The usage percentage of the chunk.
   final double? chunkUsagePct;
+
   /// Indicates if the chunk was used in the prompt.
   final bool? chunkUsed;
+
   /// The index uuid (Knowledge Base) of the chunk.
   final String? indexUuid;
+
   /// The source name for the chunk, e.g., the file name or document title.
   final String? sourceName;
+
   /// Text content of the chunk.
   final String? text;
 
-  const ApiPromptChunk({this.chunkUsagePct, this.chunkUsed, this.indexUuid, this.sourceName, this.text});
+  const ApiPromptChunk(
+      {this.chunkUsagePct,
+      this.chunkUsed,
+      this.indexUuid,
+      this.sourceName,
+      this.text});
 
   ApiPromptChunk Function({
     double? chunkUsagePct,
@@ -148,28 +192,39 @@ class ApiPromptChunk implements SdkJsonModel {
     Object? indexUuid = sdkOmittedValue,
     Object? sourceName = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => ApiPromptChunk(
-    chunkUsagePct: identical(chunkUsagePct, sdkOmittedValue) ? this.chunkUsagePct : chunkUsagePct as double?,
-    chunkUsed: identical(chunkUsed, sdkOmittedValue) ? this.chunkUsed : chunkUsed as bool?,
-    indexUuid: identical(indexUuid, sdkOmittedValue) ? this.indexUuid : indexUuid as String?,
-    sourceName: identical(sourceName, sdkOmittedValue) ? this.sourceName : sourceName as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-  );
+  }) =>
+      ApiPromptChunk(
+        chunkUsagePct: identical(chunkUsagePct, sdkOmittedValue)
+            ? this.chunkUsagePct
+            : chunkUsagePct as double?,
+        chunkUsed: identical(chunkUsed, sdkOmittedValue)
+            ? this.chunkUsed
+            : chunkUsed as bool?,
+        indexUuid: identical(indexUuid, sdkOmittedValue)
+            ? this.indexUuid
+            : indexUuid as String?,
+        sourceName: identical(sourceName, sdkOmittedValue)
+            ? this.sourceName
+            : sourceName as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+      );
 
-  factory ApiPromptChunk.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPromptChunk(
-    chunkUsagePct: (json['chunk_usage_pct'] as num?)?.toDouble(),
-    chunkUsed: json['chunk_used'] as bool?,
-    indexUuid: json['index_uuid'] as String?,
-    sourceName: json['source_name'] as String?,
-    text: json['text'] as String?,
-  ), json);
+  factory ApiPromptChunk.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiPromptChunk(
+        chunkUsagePct: (json['chunk_usage_pct'] as num?)?.toDouble(),
+        chunkUsed: json['chunk_used'] as bool?,
+        indexUuid: json['index_uuid'] as String?,
+        sourceName: json['source_name'] as String?,
+        text: json['text'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (chunkUsagePct case final value?) 'chunk_usage_pct': value,
-    if (chunkUsed case final value?) 'chunk_used': value,
-    if (indexUuid case final value?) 'index_uuid': value,
-    if (sourceName case final value?) 'source_name': value,
-    if (text case final value?) 'text': value,
-  };
+        if (chunkUsagePct case final value?) 'chunk_usage_pct': value,
+        if (chunkUsed case final value?) 'chunk_used': value,
+        if (indexUuid case final value?) 'index_uuid': value,
+        if (sourceName case final value?) 'source_name': value,
+        if (text case final value?) 'text': value,
+      };
 }

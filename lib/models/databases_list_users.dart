@@ -14,15 +14,22 @@ class Users implements SdkJsonModel {
   Users Function({List<DatabaseUser>? users}) get copyWith => _copyWith;
 
   Users _copyWith({Object? users = sdkOmittedValue}) => Users(
-    users: identical(users, sdkOmittedValue) ? this.users : users as List<DatabaseUser>?,
-  );
+        users: identical(users, sdkOmittedValue)
+            ? this.users
+            : users as List<DatabaseUser>?,
+      );
 
-  factory Users.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Users(
-    users: (json['users'] as List?)?.map((e) => DatabaseUser.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory Users.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Users(
+        users: (json['users'] as List?)
+            ?.map((e) => DatabaseUser.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (users case final value?) 'users': value.map((item) => item.toJson()).toList(),
-  };
+        if (users case final value?)
+          'users': value.map((item) => item.toJson()).toList(),
+      };
 }

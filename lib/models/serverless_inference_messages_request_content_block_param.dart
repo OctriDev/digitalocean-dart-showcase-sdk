@@ -10,77 +10,99 @@ sealed class MessagesRequestContentBlockParam extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = MessagesRequestTextBlockParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesRequestContentBlockParamText(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessagesRequestContentBlockParamText(value);
+        }
       } catch (_) {}
       try {
         final value = MessagesImageBlockParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesRequestContentBlockParamImage(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessagesRequestContentBlockParamImage(value);
+        }
       } catch (_) {}
       try {
         final value = MessagesToolUseBlockParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesRequestContentBlockParamToolUse(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessagesRequestContentBlockParamToolUse(value);
+        }
       } catch (_) {}
       try {
         final value = MessagesToolResultBlockParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesRequestContentBlockParamToolResult(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return MessagesRequestContentBlockParamToolResult(value);
+        }
       } catch (_) {}
     }
     try {
-      return MessagesRequestContentBlockParamText(MessagesRequestTextBlockParam.fromJson(json as Map<String, dynamic>));
+      return MessagesRequestContentBlockParamText(
+          MessagesRequestTextBlockParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return MessagesRequestContentBlockParamImage(MessagesImageBlockParam.fromJson(json as Map<String, dynamic>));
+      return MessagesRequestContentBlockParamImage(
+          MessagesImageBlockParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return MessagesRequestContentBlockParamToolUse(MessagesToolUseBlockParam.fromJson(json as Map<String, dynamic>));
+      return MessagesRequestContentBlockParamToolUse(
+          MessagesToolUseBlockParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
       return MessagesRequestContentBlockParamToolResult(
-        MessagesToolResultBlockParam.fromJson(json as Map<String, dynamic>)
-      );
+          MessagesToolResultBlockParam.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text",
-        "image",
-        "tool_use",
-        "tool_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text",
+          "image",
+          "tool_use",
+          "tool_result",
+        }.contains(json["type"])) {
       return UnknownMessagesRequestContentBlockParam(json);
     }
-    throw FormatException("No variant matched for MessagesRequestContentBlockParam");
+    throw FormatException(
+        "No variant matched for MessagesRequestContentBlockParam");
   }
 }
 
-final class MessagesRequestContentBlockParamText extends MessagesRequestContentBlockParam {
+final class MessagesRequestContentBlockParamText
+    extends MessagesRequestContentBlockParam {
   final MessagesRequestTextBlockParam value;
   const MessagesRequestContentBlockParamText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessagesRequestContentBlockParamImage extends MessagesRequestContentBlockParam {
+final class MessagesRequestContentBlockParamImage
+    extends MessagesRequestContentBlockParam {
   final MessagesImageBlockParam value;
   const MessagesRequestContentBlockParamImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessagesRequestContentBlockParamToolUse extends MessagesRequestContentBlockParam {
+final class MessagesRequestContentBlockParamToolUse
+    extends MessagesRequestContentBlockParam {
   final MessagesToolUseBlockParam value;
   const MessagesRequestContentBlockParamToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessagesRequestContentBlockParamToolResult extends MessagesRequestContentBlockParam {
+final class MessagesRequestContentBlockParamToolResult
+    extends MessagesRequestContentBlockParam {
   final MessagesToolResultBlockParam value;
   const MessagesRequestContentBlockParamToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessagesRequestContentBlockParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownMessagesRequestContentBlockParam extends MessagesRequestContentBlockParam {
+final class UnknownMessagesRequestContentBlockParam
+    extends MessagesRequestContentBlockParam {
   final Map<String, dynamic> raw;
   const UnknownMessagesRequestContentBlockParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

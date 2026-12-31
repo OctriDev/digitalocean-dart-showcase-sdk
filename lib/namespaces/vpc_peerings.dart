@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class VpcPeeringsNamespace {
   final ClientConfig _config;
   VpcPeeringsNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the VPC peerings on your account, send a GET request to `/v2/vpc_peerings`.
   Future<AllVpcPeerings> list(
       {int? perPage,
@@ -28,13 +29,15 @@ class VpcPeeringsNamespace {
       {required String name,
       required List<String> vpcIds,
       RequestOptions? requestOptions}) async {
-    return vpc_peerings_methods.vpcPeeringsCreate(_config, name: name, vpcIds: vpcIds, requestOptions: requestOptions);
+    return vpc_peerings_methods.vpcPeeringsCreate(_config,
+        name: name, vpcIds: vpcIds, requestOptions: requestOptions);
   }
 
   /// To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
   Future<ActiveVpcPeering> get(
       {required String vpcPeeringId, RequestOptions? requestOptions}) async {
-    return vpc_peerings_methods.vpcPeeringsGet(_config, vpcPeeringId: vpcPeeringId, requestOptions: requestOptions);
+    return vpc_peerings_methods.vpcPeeringsGet(_config,
+        vpcPeeringId: vpcPeeringId, requestOptions: requestOptions);
   }
 
   /// To update the name of a VPC peering, send a PATCH request to `/v2/vpc_peerings/$VPC_PEERING_ID` with the new
@@ -54,7 +57,7 @@ class VpcPeeringsNamespace {
   /// To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
   Future<DeletingVpcPeering> delete(
       {required String vpcPeeringId, RequestOptions? requestOptions}) async {
-    return vpc_peerings_methods.vpcPeeringsDelete(_config, vpcPeeringId: vpcPeeringId, requestOptions: requestOptions);
+    return vpc_peerings_methods.vpcPeeringsDelete(_config,
+        vpcPeeringId: vpcPeeringId, requestOptions: requestOptions);
   }
-
 }

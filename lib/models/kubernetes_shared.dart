@@ -9,34 +9,46 @@ part of 'kubernetes.dart';
 class ControlPlaneFirewall implements SdkJsonModel {
   /// Indicates whether the control plane firewall is enabled.
   final bool? enabled;
+
   /// An array of public addresses (IPv4 or CIDR) allowed to access the control plane.
   final List<String>? allowedAddresses;
 
   const ControlPlaneFirewall({this.enabled, this.allowedAddresses});
 
-  ControlPlaneFirewall Function({bool? enabled, List<String>? allowedAddresses}) get copyWith => _copyWith;
+  ControlPlaneFirewall Function({bool? enabled, List<String>? allowedAddresses})
+      get copyWith => _copyWith;
 
   ControlPlaneFirewall _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? allowedAddresses = sdkOmittedValue,
-  }) => ControlPlaneFirewall(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    allowedAddresses: identical(
-      allowedAddresses,
-      sdkOmittedValue,
-    ) ? this.allowedAddresses : allowedAddresses as List<String>?,
-  );
+  }) =>
+      ControlPlaneFirewall(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        allowedAddresses: identical(
+          allowedAddresses,
+          sdkOmittedValue,
+        )
+            ? this.allowedAddresses
+            : allowedAddresses as List<String>?,
+      );
 
-  factory ControlPlaneFirewall.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ControlPlaneFirewall(
-    enabled: json['enabled'] as bool?,
-    allowedAddresses: (json['allowed_addresses'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ControlPlaneFirewall.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ControlPlaneFirewall(
+            enabled: json['enabled'] as bool?,
+            allowedAddresses: (json['allowed_addresses'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    if (allowedAddresses case final value?) 'allowed_addresses': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+        if (allowedAddresses case final value?) 'allowed_addresses': value,
+      };
 }
 
 /// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for the
@@ -49,18 +61,24 @@ class CorednsAutoscaler implements SdkJsonModel {
 
   CorednsAutoscaler Function({bool? enabled}) get copyWith => _copyWith;
 
-  CorednsAutoscaler _copyWith({Object? enabled = sdkOmittedValue}) => CorednsAutoscaler(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  CorednsAutoscaler _copyWith({Object? enabled = sdkOmittedValue}) =>
+      CorednsAutoscaler(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory CorednsAutoscaler.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CorednsAutoscaler(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory CorednsAutoscaler.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CorednsAutoscaler(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
@@ -73,17 +91,21 @@ class NfsCsiPlugin implements SdkJsonModel {
   NfsCsiPlugin Function({bool? enabled}) get copyWith => _copyWith;
 
   NfsCsiPlugin _copyWith({Object? enabled = sdkOmittedValue}) => NfsCsiPlugin(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory NfsCsiPlugin.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsCsiPlugin(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory NfsCsiPlugin.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NfsCsiPlugin(
+        enabled: json['enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes cluster.
@@ -95,18 +117,24 @@ class P2pOciRegistryPlugin implements SdkJsonModel {
 
   P2pOciRegistryPlugin Function({bool? enabled}) get copyWith => _copyWith;
 
-  P2pOciRegistryPlugin _copyWith({Object? enabled = sdkOmittedValue}) => P2pOciRegistryPlugin(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  P2pOciRegistryPlugin _copyWith({Object? enabled = sdkOmittedValue}) =>
+      P2pOciRegistryPlugin(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory P2pOciRegistryPlugin.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(P2pOciRegistryPlugin(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory P2pOciRegistryPlugin.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          P2pOciRegistryPlugin(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
@@ -118,18 +146,24 @@ class RdmaSharedDevPlugin implements SdkJsonModel {
 
   RdmaSharedDevPlugin Function({bool? enabled}) get copyWith => _copyWith;
 
-  RdmaSharedDevPlugin _copyWith({Object? enabled = sdkOmittedValue}) => RdmaSharedDevPlugin(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  RdmaSharedDevPlugin _copyWith({Object? enabled = sdkOmittedValue}) =>
+      RdmaSharedDevPlugin(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory RdmaSharedDevPlugin.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RdmaSharedDevPlugin(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory RdmaSharedDevPlugin.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RdmaSharedDevPlugin(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
@@ -142,62 +176,84 @@ class RoutingAgent implements SdkJsonModel {
   RoutingAgent Function({bool? enabled}) get copyWith => _copyWith;
 
   RoutingAgent _copyWith({Object? enabled = sdkOmittedValue}) => RoutingAgent(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory RoutingAgent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RoutingAgent(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory RoutingAgent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RoutingAgent(
+        enabled: json['enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
 class Sso implements SdkJsonModel {
   /// Indicates whether SSO authentication is enabled for the cluster.
   final bool? enabled;
+
   /// Indicates whether any non-SSO forms of authentication are disallowed.
   /// Can only be set to `true` when `enabled` is
   /// `true`.
   final bool? required_;
+
   /// The OIDC issuer URL for the identity provider. Required when `enabled` is
   /// `true`.
   final String? issuerUrl;
+
   /// The OIDC client ID registered with the identity provider. Required when
   /// `enabled` is `true`.
   final String? clientId;
 
   const Sso({this.enabled, this.required_, this.issuerUrl, this.clientId});
 
-  Sso Function({bool? enabled, bool? required_, String? issuerUrl, String? clientId}) get copyWith => _copyWith;
+  Sso Function(
+      {bool? enabled,
+      bool? required_,
+      String? issuerUrl,
+      String? clientId}) get copyWith => _copyWith;
 
   Sso _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? required_ = sdkOmittedValue,
     Object? issuerUrl = sdkOmittedValue,
     Object? clientId = sdkOmittedValue,
-  }) => Sso(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    issuerUrl: identical(issuerUrl, sdkOmittedValue) ? this.issuerUrl : issuerUrl as String?,
-    clientId: identical(clientId, sdkOmittedValue) ? this.clientId : clientId as String?,
-  );
+  }) =>
+      Sso(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        issuerUrl: identical(issuerUrl, sdkOmittedValue)
+            ? this.issuerUrl
+            : issuerUrl as String?,
+        clientId: identical(clientId, sdkOmittedValue)
+            ? this.clientId
+            : clientId as String?,
+      );
 
-  factory Sso.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Sso(
-    enabled: json['enabled'] as bool?,
-    required_: json['required'] as bool?,
-    issuerUrl: json['issuer_url'] as String?,
-    clientId: json['client_id'] as String?,
-  ), json);
+  factory Sso.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Sso(
+        enabled: json['enabled'] as bool?,
+        required_: json['required'] as bool?,
+        issuerUrl: json['issuer_url'] as String?,
+        clientId: json['client_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    if (required_ case final value?) 'required': value,
-    if (issuerUrl case final value?) 'issuer_url': value,
-    if (clientId case final value?) 'client_id': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+        if (required_ case final value?) 'required': value,
+        if (issuerUrl case final value?) 'issuer_url': value,
+        if (clientId case final value?) 'client_id': value,
+      };
 }

@@ -8,12 +8,15 @@ part of 'action_gateway_connection.dart';
 class ConnectionNetworkVpcDestinationsItem implements SdkJsonModel {
   /// Host name or IP address. It must resolve only to private addresses.
   final String? host;
+
   /// Port, 1 to 65535.
   final int? port;
+
   /// Optional CIDR ranges; when set, every address the host resolves to must fall within one of them.
   final List<String>? allowedIpCidrs;
 
-  const ConnectionNetworkVpcDestinationsItem({this.host, this.port, this.allowedIpCidrs});
+  const ConnectionNetworkVpcDestinationsItem(
+      {this.host, this.port, this.allowedIpCidrs});
 
   ConnectionNetworkVpcDestinationsItem Function({
     String? host,
@@ -25,33 +28,43 @@ class ConnectionNetworkVpcDestinationsItem implements SdkJsonModel {
     Object? host = sdkOmittedValue,
     Object? port = sdkOmittedValue,
     Object? allowedIpCidrs = sdkOmittedValue,
-  }) => ConnectionNetworkVpcDestinationsItem(
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    allowedIpCidrs: identical(allowedIpCidrs, sdkOmittedValue) ? this.allowedIpCidrs : allowedIpCidrs as List<String>?,
-  );
+  }) =>
+      ConnectionNetworkVpcDestinationsItem(
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        allowedIpCidrs: identical(allowedIpCidrs, sdkOmittedValue)
+            ? this.allowedIpCidrs
+            : allowedIpCidrs as List<String>?,
+      );
 
-  factory ConnectionNetworkVpcDestinationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConnectionNetworkVpcDestinationsItem(
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    allowedIpCidrs: (json['allowed_ip_cidrs'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ConnectionNetworkVpcDestinationsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionNetworkVpcDestinationsItem(
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            allowedIpCidrs: (json['allowed_ip_cidrs'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (allowedIpCidrs case final value?) 'allowed_ip_cidrs': value,
-  };
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (allowedIpCidrs case final value?) 'allowed_ip_cidrs': value,
+      };
 }
 
 /// Route through a VPC.
 class ConnectionNetworkVpc implements SdkJsonModel {
   /// UUID of a VPC owned by your team.
   final String? vpcUuid;
+
   /// Region of the VPC. Set by DigitalOcean; do not send it.
   final String? region;
+
   /// Private hosts the connection's calls may reach through the VPC. At least one is required.
   final List<ConnectionNetworkVpcDestinationsItem>? destinations;
 
@@ -67,29 +80,41 @@ class ConnectionNetworkVpc implements SdkJsonModel {
     Object? vpcUuid = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? destinations = sdkOmittedValue,
-  }) => ConnectionNetworkVpc(
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    destinations: identical(
-      destinations,
-      sdkOmittedValue,
-    ) ? this.destinations : destinations as List<ConnectionNetworkVpcDestinationsItem>?,
-  );
+  }) =>
+      ConnectionNetworkVpc(
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        destinations: identical(
+          destinations,
+          sdkOmittedValue,
+        )
+            ? this.destinations
+            : destinations as List<ConnectionNetworkVpcDestinationsItem>?,
+      );
 
-  factory ConnectionNetworkVpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionNetworkVpc(
-    vpcUuid: json['vpc_uuid'] as String?,
-    region: json['region'] as String?,
-    destinations: (json['destinations'] as List?)?.map(
-      (e) => ConnectionNetworkVpcDestinationsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ConnectionNetworkVpc.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionNetworkVpc(
+            vpcUuid: json['vpc_uuid'] as String?,
+            region: json['region'] as String?,
+            destinations: (json['destinations'] as List?)
+                ?.map((e) => ConnectionNetworkVpcDestinationsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-    if (region case final value?) 'region': value,
-    if (destinations case final value?) 'destinations': value.map((item) => item.toJson()).toList(),
-  };
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+        if (region case final value?) 'region': value,
+        if (destinations case final value?)
+          'destinations': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Routes a connection's calls through a private network instead of the public internet.
@@ -99,18 +124,28 @@ class ConnectionNetwork implements SdkJsonModel {
 
   const ConnectionNetwork({this.vpc});
 
-  ConnectionNetwork Function({ConnectionNetworkVpc? vpc}) get copyWith => _copyWith;
+  ConnectionNetwork Function({ConnectionNetworkVpc? vpc}) get copyWith =>
+      _copyWith;
 
-  ConnectionNetwork _copyWith({Object? vpc = sdkOmittedValue}) => ConnectionNetwork(
-    vpc: identical(vpc, sdkOmittedValue) ? this.vpc : vpc as ConnectionNetworkVpc?,
-  );
+  ConnectionNetwork _copyWith({Object? vpc = sdkOmittedValue}) =>
+      ConnectionNetwork(
+        vpc: identical(vpc, sdkOmittedValue)
+            ? this.vpc
+            : vpc as ConnectionNetworkVpc?,
+      );
 
-  factory ConnectionNetwork.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionNetwork(
-    vpc: json['vpc'] != null ? ConnectionNetworkVpc.fromJson(json['vpc'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ConnectionNetwork.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionNetwork(
+            vpc: json['vpc'] != null
+                ? ConnectionNetworkVpc.fromJson(
+                    json['vpc'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpc case final value?) 'vpc': value.toJson(),
-  };
+        if (vpc case final value?) 'vpc': value.toJson(),
+      };
 }

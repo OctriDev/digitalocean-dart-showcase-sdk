@@ -8,19 +8,26 @@ part of 'agent_platform_api_api_evaluation.dart';
 class ApiEvaluationDataset implements SdkJsonModel {
   /// Time created at.
   final String? createdAt;
+
   /// Name of the dataset.
   final String? datasetName;
+
   /// EvaluationDatasetParadigm is the row/content shape of a dataset, orthogonal to the
   /// surface in EvaluationDatasetType (e.g. a model dataset can be single- or multi-turn).
   final ApiEvaluationDatasetParadigm? datasetParadigm;
+
   /// Optional enumerated value serialized in the `dataset_type` wire field.
   final ApiEvaluationDatasetType? datasetType;
+
   /// UUID of the dataset.
   final String? datasetUuid;
+
   /// The size of the dataset uploaded file in bytes.
   final String? fileSize;
+
   /// Does the dataset have a ground truth column?
   final bool? hasGroundTruth;
+
   /// Number of rows in the dataset.
   final int? rowCount;
 
@@ -55,44 +62,67 @@ class ApiEvaluationDataset implements SdkJsonModel {
     Object? fileSize = sdkOmittedValue,
     Object? hasGroundTruth = sdkOmittedValue,
     Object? rowCount = sdkOmittedValue,
-  }) => ApiEvaluationDataset(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    datasetName: identical(datasetName, sdkOmittedValue) ? this.datasetName : datasetName as String?,
-    datasetParadigm: identical(
-      datasetParadigm,
-      sdkOmittedValue,
-    ) ? this.datasetParadigm : datasetParadigm as ApiEvaluationDatasetParadigm?,
-    datasetType: identical(datasetType, sdkOmittedValue) ? this.datasetType : datasetType as ApiEvaluationDatasetType?,
-    datasetUuid: identical(datasetUuid, sdkOmittedValue) ? this.datasetUuid : datasetUuid as String?,
-    fileSize: identical(fileSize, sdkOmittedValue) ? this.fileSize : fileSize as String?,
-    hasGroundTruth: identical(hasGroundTruth, sdkOmittedValue) ? this.hasGroundTruth : hasGroundTruth as bool?,
-    rowCount: identical(rowCount, sdkOmittedValue) ? this.rowCount : rowCount as int?,
-  );
+  }) =>
+      ApiEvaluationDataset(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        datasetName: identical(datasetName, sdkOmittedValue)
+            ? this.datasetName
+            : datasetName as String?,
+        datasetParadigm: identical(
+          datasetParadigm,
+          sdkOmittedValue,
+        )
+            ? this.datasetParadigm
+            : datasetParadigm as ApiEvaluationDatasetParadigm?,
+        datasetType: identical(datasetType, sdkOmittedValue)
+            ? this.datasetType
+            : datasetType as ApiEvaluationDatasetType?,
+        datasetUuid: identical(datasetUuid, sdkOmittedValue)
+            ? this.datasetUuid
+            : datasetUuid as String?,
+        fileSize: identical(fileSize, sdkOmittedValue)
+            ? this.fileSize
+            : fileSize as String?,
+        hasGroundTruth: identical(hasGroundTruth, sdkOmittedValue)
+            ? this.hasGroundTruth
+            : hasGroundTruth as bool?,
+        rowCount: identical(rowCount, sdkOmittedValue)
+            ? this.rowCount
+            : rowCount as int?,
+      );
 
-  factory ApiEvaluationDataset.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiEvaluationDataset(
-    createdAt: json['created_at'] as String?,
-    datasetName: json['dataset_name'] as String?,
-    datasetParadigm: json['dataset_paradigm'] != null
-      ? ApiEvaluationDatasetParadigm.fromJson(json['dataset_paradigm'] as String)
-      : null,
-    datasetType: json['dataset_type'] != null
-      ? ApiEvaluationDatasetType.fromJson(json['dataset_type'] as String)
-      : null,
-    datasetUuid: json['dataset_uuid'] as String?,
-    fileSize: json['file_size'] as String?,
-    hasGroundTruth: json['has_ground_truth'] as bool?,
-    rowCount: (json['row_count'] as num?)?.toInt(),
-  ), json);
+  factory ApiEvaluationDataset.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiEvaluationDataset(
+            createdAt: json['created_at'] as String?,
+            datasetName: json['dataset_name'] as String?,
+            datasetParadigm: json['dataset_paradigm'] != null
+                ? ApiEvaluationDatasetParadigm.fromJson(
+                    json['dataset_paradigm'] as String)
+                : null,
+            datasetType: json['dataset_type'] != null
+                ? ApiEvaluationDatasetType.fromJson(
+                    json['dataset_type'] as String)
+                : null,
+            datasetUuid: json['dataset_uuid'] as String?,
+            fileSize: json['file_size'] as String?,
+            hasGroundTruth: json['has_ground_truth'] as bool?,
+            rowCount: (json['row_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (datasetName case final value?) 'dataset_name': value,
-    if (datasetParadigm case final value?) 'dataset_paradigm': value.toJson(),
-    if (datasetType case final value?) 'dataset_type': value.toJson(),
-    if (datasetUuid case final value?) 'dataset_uuid': value,
-    if (fileSize case final value?) 'file_size': value,
-    if (hasGroundTruth case final value?) 'has_ground_truth': value,
-    if (rowCount case final value?) 'row_count': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (datasetName case final value?) 'dataset_name': value,
+        if (datasetParadigm case final value?)
+          'dataset_paradigm': value.toJson(),
+        if (datasetType case final value?) 'dataset_type': value.toJson(),
+        if (datasetUuid case final value?) 'dataset_uuid': value,
+        if (fileSize case final value?) 'file_size': value,
+        if (hasGroundTruth case final value?) 'has_ground_truth': value,
+        if (rowCount case final value?) 'row_count': value,
+      };
 }

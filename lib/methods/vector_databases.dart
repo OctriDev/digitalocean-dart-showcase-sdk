@@ -19,18 +19,19 @@ Future<VectordbListVectorDBsResponse> vectorDatabasesList(ClientConfig config,
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'vectorDatabasesList',
-          fromJsonRaw: (value) => VectordbListVectorDBsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbListVectorDBsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a vector database, send a POST request to `/v2/vector-databases`. The response body contains a JSON object
 /// with a `vector_db` key holding the newly created database. Its initial `status` is `creating` and changes to
@@ -41,14 +42,14 @@ Future<VectordbListVectorDBsResponse> vectorDatabasesList(ClientConfig config,
 /// [region] Required. Region slug where the database will be provisioned.
 /// [size] Required. Resource tier: small, medium, or large.
 /// [tags] A set of arbitrary tags to organize your vector database
-Future<VectordbCreateVectorDBResponse>
-    vectorDatabasesCreate(ClientConfig config,
-        {String? name,
-        String? projectId,
-        String? region,
-        String? size,
-        List<String>? tags,
-        RequestOptions? requestOptions}) async {
+Future<VectordbCreateVectorDBResponse> vectorDatabasesCreate(
+    ClientConfig config,
+    {String? name,
+    String? projectId,
+    String? region,
+    String? size,
+    List<String>? tags,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<VectordbCreateVectorDBResponse>(
           'POST', '/v2/vector-databases',
           config: config,
@@ -60,18 +61,19 @@ Future<VectordbCreateVectorDBResponse>
             'tags': SdkUtils.optional(tags)
           },
           operationId: 'vectorDatabasesCreate',
-          fromJsonRaw: (value) => VectordbCreateVectorDBResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbCreateVectorDBResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To show information about an existing vector database, send a GET request to `/v2/vector-databases/{id}`. The
 /// response body contains a JSON object with a `vector_db` key holding the standard vector database attributes,
@@ -84,18 +86,18 @@ Future<VectordbGetVectorDBResponse> vectorDatabasesGet(ClientConfig config,
           'GET', '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'vectorDatabasesGet',
-          fromJsonRaw: (value) => VectordbGetVectorDBResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbGetVectorDBResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update an existing vector database, send a PUT request to `/v2/vector-databases/{id}`. The response body contains
 /// a JSON object with a `vector_db` key holding the updated vector database.
@@ -104,13 +106,13 @@ Future<VectordbGetVectorDBResponse> vectorDatabasesGet(ClientConfig config,
 /// [config_] VectorDBConfig holds optional, advanced cluster settings.
 /// [id_2] ID of the vector database.
 /// [projectId] Optional. New project UUID to assign the database to.
-Future<VectordbUpdateVectorDBResponse>
-    vectorDatabasesUpdate(ClientConfig config,
-        {required String id,
-        VectordbVectorDBConfig? config_,
-        String? id_2,
-        String? projectId,
-        RequestOptions? requestOptions}) async {
+Future<VectordbUpdateVectorDBResponse> vectorDatabasesUpdate(
+    ClientConfig config,
+    {required String id,
+    VectordbVectorDBConfig? config_,
+    String? id_2,
+    String? projectId,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<VectordbUpdateVectorDBResponse>(
           'PUT', '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}',
           config: config,
@@ -120,18 +122,19 @@ Future<VectordbUpdateVectorDBResponse>
             'project_id': SdkUtils.optional(projectId)
           },
           operationId: 'vectorDatabasesUpdate',
-          fromJsonRaw: (value) => VectordbUpdateVectorDBResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbUpdateVectorDBResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To delete a vector database, send a DELETE request to `/v2/vector-databases/{id}`. Deleting a vector database is
 /// irreversible and destroys the underlying instance along with its data.
@@ -146,38 +149,39 @@ Future<void> vectorDatabasesDelete(ClientConfig config,
           operationId: 'vectorDatabasesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To list the available backups for a vector database, send a GET request to `/v2/vector-databases/{id}/backups`. Only
 /// backups with a status of `SUCCESS` are returned.
 ///
 /// [id] Required. ID of the vector database.
-Future<VectordbListBackupsResponse> vectorDatabasesListBackups(ClientConfig config,
-    {required String id, RequestOptions? requestOptions}) async {
+Future<VectordbListBackupsResponse> vectorDatabasesListBackups(
+    ClientConfig config,
+    {required String id,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<VectordbListBackupsResponse>('GET',
           '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}/backups',
           config: config,
           operationId: 'vectorDatabasesListBackups',
-          fromJsonRaw: (value) => VectordbListBackupsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbListBackupsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To check the status of a restore operation, send a GET request to
 /// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The response body contains the current status of the
@@ -185,28 +189,29 @@ Future<VectordbListBackupsResponse> vectorDatabasesListBackups(ClientConfig conf
 ///
 /// [id] Required. ID of the vector database.
 /// [backupId] Required. ID of the backup being restored.
-Future<VectordbGetRestoreStatusResponse>
-    vectorDatabasesGetRestoreStatus(ClientConfig config,
-        {required String id,
-        required String backupId,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<VectordbGetRestoreStatusResponse>('GET',
+Future<VectordbGetRestoreStatusResponse> vectorDatabasesGetRestoreStatus(
+    ClientConfig config,
+    {required String id,
+    required String backupId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<VectordbGetRestoreStatusResponse>(
+          'GET',
           '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}/backups'
-'/${SdkUtils.pathSegment('backup_id', backupId)}/restore',
+              '/${SdkUtils.pathSegment('backup_id', backupId)}/restore',
           config: config,
           operationId: 'vectorDatabasesGetRestoreStatus',
-          fromJsonRaw: (value) => VectordbGetRestoreStatusResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbGetRestoreStatusResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To restore a vector database from a backup, send a POST request to
 /// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The restore runs asynchronously; use the restore-status
@@ -216,58 +221,62 @@ Future<VectordbGetRestoreStatusResponse>
 /// [backupId] Required. ID of the backup to restore from.
 /// [backupId_2] Required. ID of the backup to restore from.
 /// [id_2] Required. ID of the vector database.
-Future<VectordbRestoreBackupResponse>
-    vectorDatabasesPostRestoreBackup(ClientConfig config,
-        {required String id,
-        required String backupId,
-        String? backupId_2,
-        String? id_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<VectordbRestoreBackupResponse>('POST',
+Future<VectordbRestoreBackupResponse> vectorDatabasesPostRestoreBackup(
+    ClientConfig config,
+    {required String id,
+    required String backupId,
+    String? backupId_2,
+    String? id_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<VectordbRestoreBackupResponse>(
+          'POST',
           '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}/backups'
-'/${SdkUtils.pathSegment('backup_id', backupId)}/restore',
+              '/${SdkUtils.pathSegment('backup_id', backupId)}/restore',
           config: config,
           body: {
             'backup_id': SdkUtils.optional(backupId_2),
             'id': SdkUtils.optional(id_2)
           },
           operationId: 'vectorDatabasesPostRestoreBackup',
-          fromJsonRaw: (value) => VectordbRestoreBackupResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbRestoreBackupResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the admin credentials for a vector database, send a GET request to
 /// `/v2/vector-databases/{id}/credentials`. The response body contains the `user_id` and `api_token` for the admin user
 /// provisioned on the cluster.
 ///
 /// [id] ID of the vector database.
-Future<VectordbGetVectorDBAdminCredentialsResponse> vectorDatabasesGetCredentials(ClientConfig config,
-    {required String id, RequestOptions? requestOptions}) async {
+Future<VectordbGetVectorDBAdminCredentialsResponse>
+    vectorDatabasesGetCredentials(ClientConfig config,
+        {required String id, RequestOptions? requestOptions}) async {
   return (await sdkRequest<VectordbGetVectorDBAdminCredentialsResponse>('GET',
           '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}/credentials',
           config: config,
           operationId: 'vectorDatabasesGetCredentials',
-          fromJsonRaw: (value) => VectordbGetVectorDBAdminCredentialsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VectordbGetVectorDBAdminCredentialsResponse.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To resize a vector database, send a POST request to `/v2/vector-databases/{id}/resize`. This changes the database's
 /// resource tier. The response body contains a JSON object with the updated vector database.
@@ -275,12 +284,12 @@ Future<VectordbGetVectorDBAdminCredentialsResponse> vectorDatabasesGetCredential
 /// [id] Required. ID of the vector database to resize.
 /// [id_2] Required. ID of the vector database to resize.
 /// [size] Required. Target resource tier: small, medium, or large.
-Future<VectordbResizeVectorDBResponse>
-    vectorDatabasesPostResize(ClientConfig config,
-        {required String id,
-        String? id_2,
-        String? size,
-        RequestOptions? requestOptions}) async {
+Future<VectordbResizeVectorDBResponse> vectorDatabasesPostResize(
+    ClientConfig config,
+    {required String id,
+    String? id_2,
+    String? size,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<VectordbResizeVectorDBResponse>('POST',
           '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}/resize',
           config: config,
@@ -289,18 +298,19 @@ Future<VectordbResizeVectorDBResponse>
             'size': SdkUtils.optional(size)
           },
           operationId: 'vectorDatabasesPostResize',
-          fromJsonRaw: (value) => VectordbResizeVectorDBResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbResizeVectorDBResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To update the tags on a vector database, send a PUT request to `/v2/vector-databases/{id}/tags`. The supplied set of
 /// tags replaces the database's existing tags.
@@ -308,12 +318,12 @@ Future<VectordbResizeVectorDBResponse>
 /// [id] Required. ID of the vector database to update tags for.
 /// [id_2] Required. ID of the vector database to update tags for.
 /// [tags] Tags to set on the vector database. Replaces all existing tags.
-Future<VectordbUpdateVectorDBTagsResponse>
-    vectorDatabasesUpdateTags(ClientConfig config,
-        {required String id,
-        String? id_2,
-        List<String>? tags,
-        RequestOptions? requestOptions}) async {
+Future<VectordbUpdateVectorDBTagsResponse> vectorDatabasesUpdateTags(
+    ClientConfig config,
+    {required String id,
+    String? id_2,
+    List<String>? tags,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<VectordbUpdateVectorDBTagsResponse>(
           'PUT', '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}/tags',
           config: config,
@@ -322,14 +332,16 @@ Future<VectordbUpdateVectorDBTagsResponse>
             'tags': SdkUtils.optional(tags)
           },
           operationId: 'vectorDatabasesUpdateTags',
-          fromJsonRaw: (value) => VectordbUpdateVectorDBTagsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VectordbUpdateVectorDBTagsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

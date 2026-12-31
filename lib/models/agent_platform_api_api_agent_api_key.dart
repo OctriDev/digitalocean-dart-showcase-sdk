@@ -13,16 +13,21 @@ class ApiAgentAPIKey implements SdkJsonModel {
 
   ApiAgentAPIKey Function({String? apiKey}) get copyWith => _copyWith;
 
-  ApiAgentAPIKey _copyWith({Object? apiKey = sdkOmittedValue}) => ApiAgentAPIKey(
-    apiKey: identical(apiKey, sdkOmittedValue) ? this.apiKey : apiKey as String?,
-  );
+  ApiAgentAPIKey _copyWith({Object? apiKey = sdkOmittedValue}) =>
+      ApiAgentAPIKey(
+        apiKey: identical(apiKey, sdkOmittedValue)
+            ? this.apiKey
+            : apiKey as String?,
+      );
 
-  factory ApiAgentAPIKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentAPIKey(
-    apiKey: json['api_key'] as String?,
-  ), json);
+  factory ApiAgentAPIKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiAgentAPIKey(
+        apiKey: json['api_key'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKey case final value?) 'api_key': value,
-  };
+        if (apiKey case final value?) 'api_key': value,
+      };
 }

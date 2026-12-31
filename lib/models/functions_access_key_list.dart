@@ -8,26 +8,38 @@ part of 'functions.dart';
 class AccessKeyList implements SdkJsonModel {
   /// Optional array value serialized in the `access_keys` wire field.
   final List<AccessKey>? accessKeys;
+
   /// Total number of access keys
   final int? count;
 
   const AccessKeyList({this.accessKeys, this.count});
 
-  AccessKeyList Function({List<AccessKey>? accessKeys, int? count}) get copyWith => _copyWith;
+  AccessKeyList Function({List<AccessKey>? accessKeys, int? count})
+      get copyWith => _copyWith;
 
-  AccessKeyList _copyWith({Object? accessKeys = sdkOmittedValue, Object? count = sdkOmittedValue}) => AccessKeyList(
-    accessKeys: identical(accessKeys, sdkOmittedValue) ? this.accessKeys : accessKeys as List<AccessKey>?,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int?,
-  );
+  AccessKeyList _copyWith(
+          {Object? accessKeys = sdkOmittedValue,
+          Object? count = sdkOmittedValue}) =>
+      AccessKeyList(
+        accessKeys: identical(accessKeys, sdkOmittedValue)
+            ? this.accessKeys
+            : accessKeys as List<AccessKey>?,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int?,
+      );
 
-  factory AccessKeyList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessKeyList(
-    accessKeys: (json['access_keys'] as List?)?.map((e) => AccessKey.fromJson(e as Map<String, dynamic>)).toList(),
-    count: (json['count'] as num?)?.toInt(),
-  ), json);
+  factory AccessKeyList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AccessKeyList(
+        accessKeys: (json['access_keys'] as List?)
+            ?.map((e) => AccessKey.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        count: (json['count'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accessKeys case final value?) 'access_keys': value.map((item) => item.toJson()).toList(),
-    if (count case final value?) 'count': value,
-  };
+        if (accessKeys case final value?)
+          'access_keys': value.map((item) => item.toJson()).toList(),
+        if (count case final value?) 'count': value,
+      };
 }

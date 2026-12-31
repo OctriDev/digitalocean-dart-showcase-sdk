@@ -17,15 +17,19 @@ class TagsExisting implements SdkJsonModel {
   TagsExisting Function({Tags? tag}) get copyWith => _copyWith;
 
   TagsExisting _copyWith({Object? tag = sdkOmittedValue}) => TagsExisting(
-    tag: identical(tag, sdkOmittedValue) ? this.tag : tag as Tags?,
-  );
+        tag: identical(tag, sdkOmittedValue) ? this.tag : tag as Tags?,
+      );
 
-  factory TagsExisting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagsExisting(
-    tag: json['tag'] != null ? Tags.fromJson(json['tag'] as Map<String, dynamic>) : null,
-  ), json);
+  factory TagsExisting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagsExisting(
+        tag: json['tag'] != null
+            ? Tags.fromJson(json['tag'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tag case final value?) 'tag': value.toJson(),
-  };
+        if (tag case final value?) 'tag': value.toJson(),
+      };
 }

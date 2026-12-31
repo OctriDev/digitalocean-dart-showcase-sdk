@@ -8,6 +8,7 @@ part of 'account.dart';
 class AccountTeam implements SdkJsonModel {
   /// The unique universal identifier for the current team.
   final String? uuid;
+
   /// The name for the current team.
   final String? name;
 
@@ -15,21 +16,25 @@ class AccountTeam implements SdkJsonModel {
 
   AccountTeam Function({String? uuid, String? name}) get copyWith => _copyWith;
 
-  AccountTeam _copyWith({Object? uuid = sdkOmittedValue, Object? name = sdkOmittedValue}) => AccountTeam(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  AccountTeam _copyWith(
+          {Object? uuid = sdkOmittedValue, Object? name = sdkOmittedValue}) =>
+      AccountTeam(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory AccountTeam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccountTeam(
-    uuid: json['uuid'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory AccountTeam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AccountTeam(
+        uuid: json['uuid'] as String?,
+        name: json['name'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-    if (name case final value?) 'name': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Typed representation of the `Account` API schema.
@@ -37,21 +42,29 @@ class Account implements SdkJsonModel {
   /// The total number of Droplets current user or team may have active at one time.
   /// &lt;br&gt;&lt;br&gt;Requires `droplet:read` scope.
   final int dropletLimit;
+
   /// The total number of Floating IPs the current user or team may have.
   /// &lt;br&gt;&lt;br&gt;Requires `reserved_ip:read` scope.
   final int floatingIpLimit;
+
   /// The email address used by the current user to register for DigitalOcean.
   final String email;
+
   /// The display name for the current user.
   final String? name;
+
   /// The unique universal identifier for the current user.
   final String uuid;
+
   /// If true, the user has verified their account via email. False otherwise.
   final bool emailVerified;
+
   /// This value is one of "active", "warning" or "locked".
   final AccountStatus status;
+
   /// A human-readable message giving more details about the status of the account.
   final String statusMessage;
+
   /// When authorized in a team context, includes information about the current team.
   final AccountTeam? team;
 
@@ -89,45 +102,67 @@ class Account implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? statusMessage = sdkOmittedValue,
     Object? team = sdkOmittedValue,
-  }) => Account(
-    dropletLimit: identical(dropletLimit, sdkOmittedValue) ? this.dropletLimit : dropletLimit as int,
-    floatingIpLimit: identical(floatingIpLimit, sdkOmittedValue) ? this.floatingIpLimit : floatingIpLimit as int,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-    emailVerified: identical(emailVerified, sdkOmittedValue) ? this.emailVerified : emailVerified as bool,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AccountStatus,
-    statusMessage: identical(statusMessage, sdkOmittedValue) ? this.statusMessage : statusMessage as String,
-    team: identical(team, sdkOmittedValue) ? this.team : team as AccountTeam?,
-  );
+  }) =>
+      Account(
+        dropletLimit: identical(dropletLimit, sdkOmittedValue)
+            ? this.dropletLimit
+            : dropletLimit as int,
+        floatingIpLimit: identical(floatingIpLimit, sdkOmittedValue)
+            ? this.floatingIpLimit
+            : floatingIpLimit as int,
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+        emailVerified: identical(emailVerified, sdkOmittedValue)
+            ? this.emailVerified
+            : emailVerified as bool,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AccountStatus,
+        statusMessage: identical(statusMessage, sdkOmittedValue)
+            ? this.statusMessage
+            : statusMessage as String,
+        team:
+            identical(team, sdkOmittedValue) ? this.team : team as AccountTeam?,
+      );
 
-  factory Account.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Account(
-    dropletLimit: sdkRequired<int>((json['droplet_limit'] as num?)?.toInt(), 'droplet_limit'),
-    floatingIpLimit: sdkRequired<int>((json['floating_ip_limit'] as num?)?.toInt(), 'floating_ip_limit'),
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    name: json['name'] as String?,
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-    emailVerified: sdkRequired<bool>(json['email_verified'] as bool?, 'email_verified'),
-    status: sdkRequired<AccountStatus>(
-      json['status'] != null ? AccountStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    statusMessage: sdkRequired<String>(json['status_message'] as String?, 'status_message'),
-    team: json['team'] != null ? AccountTeam.fromJson(json['team'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Account.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Account(
+        dropletLimit: sdkRequired<int>(
+            (json['droplet_limit'] as num?)?.toInt(), 'droplet_limit'),
+        floatingIpLimit: sdkRequired<int>(
+            (json['floating_ip_limit'] as num?)?.toInt(), 'floating_ip_limit'),
+        email: sdkRequired<String>(json['email'] as String?, 'email'),
+        name: json['name'] as String?,
+        uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+        emailVerified: sdkRequired<bool>(
+            json['email_verified'] as bool?, 'email_verified'),
+        status: sdkRequired<AccountStatus>(
+          json['status'] != null
+              ? AccountStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        statusMessage: sdkRequired<String>(
+            json['status_message'] as String?, 'status_message'),
+        team: json['team'] != null
+            ? AccountTeam.fromJson(json['team'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplet_limit': dropletLimit,
-    'floating_ip_limit': floatingIpLimit,
-    'email': email,
-    if (name case final value?) 'name': value,
-    'uuid': uuid,
-    'email_verified': emailVerified,
-    'status': status.toJson(),
-    'status_message': statusMessage,
-    if (team case final value?) 'team': value.toJson(),
-  };
+        'droplet_limit': dropletLimit,
+        'floating_ip_limit': floatingIpLimit,
+        'email': email,
+        if (name case final value?) 'name': value,
+        'uuid': uuid,
+        'email_verified': emailVerified,
+        'status': status.toJson(),
+        'status_message': statusMessage,
+        if (team case final value?) 'team': value.toJson(),
+      };
 }
 
 /// Typed representation of the `AccountResponse` API schema.
@@ -139,16 +174,23 @@ class AccountResponse implements SdkJsonModel {
 
   AccountResponse Function({Account? account}) get copyWith => _copyWith;
 
-  AccountResponse _copyWith({Object? account = sdkOmittedValue}) => AccountResponse(
-    account: identical(account, sdkOmittedValue) ? this.account : account as Account?,
-  );
+  AccountResponse _copyWith({Object? account = sdkOmittedValue}) =>
+      AccountResponse(
+        account: identical(account, sdkOmittedValue)
+            ? this.account
+            : account as Account?,
+      );
 
-  factory AccountResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccountResponse(
-    account: json['account'] != null ? Account.fromJson(json['account'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AccountResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AccountResponse(
+        account: json['account'] != null
+            ? Account.fromJson(json['account'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (account case final value?) 'account': value.toJson(),
-  };
+        if (account case final value?) 'account': value.toJson(),
+      };
 }

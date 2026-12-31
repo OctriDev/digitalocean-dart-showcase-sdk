@@ -11,28 +11,35 @@ class ApiListIndexingJobDataSourcesOutput implements SdkJsonModel {
 
   const ApiListIndexingJobDataSourcesOutput({this.indexedDataSources});
 
-  ApiListIndexingJobDataSourcesOutput Function({
-    List<ApiIndexedDataSource>? indexedDataSources
-  }) get copyWith => _copyWith;
+  ApiListIndexingJobDataSourcesOutput Function(
+          {List<ApiIndexedDataSource>? indexedDataSources})
+      get copyWith => _copyWith;
 
-  ApiListIndexingJobDataSourcesOutput _copyWith({
-    Object? indexedDataSources = sdkOmittedValue
-  }) => ApiListIndexingJobDataSourcesOutput(
-    indexedDataSources: identical(
-      indexedDataSources,
-      sdkOmittedValue,
-    ) ? this.indexedDataSources : indexedDataSources as List<ApiIndexedDataSource>?,
-  );
+  ApiListIndexingJobDataSourcesOutput _copyWith(
+          {Object? indexedDataSources = sdkOmittedValue}) =>
+      ApiListIndexingJobDataSourcesOutput(
+        indexedDataSources: identical(
+          indexedDataSources,
+          sdkOmittedValue,
+        )
+            ? this.indexedDataSources
+            : indexedDataSources as List<ApiIndexedDataSource>?,
+      );
 
-  factory ApiListIndexingJobDataSourcesOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListIndexingJobDataSourcesOutput(
-    indexedDataSources: (json['indexed_data_sources'] as List?)?.map(
-      (e) => ApiIndexedDataSource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiListIndexingJobDataSourcesOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListIndexingJobDataSourcesOutput(
+            indexedDataSources: (json['indexed_data_sources'] as List?)
+                ?.map((e) =>
+                    ApiIndexedDataSource.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (indexedDataSources case final value?) 'indexed_data_sources': value.map((item) => item.toJson()).toList(),
-  };
+        if (indexedDataSources case final value?)
+          'indexed_data_sources': value.map((item) => item.toJson()).toList(),
+      };
 }

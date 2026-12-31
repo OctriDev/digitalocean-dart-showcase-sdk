@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/spaces_keys.dart' as spaces_keys_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/spaces_keys.dart'
+    as spaces_keys_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,7 +16,9 @@ void main() {
       final actual = await spaces_keys_methods.spacesKeyCreate(
         config,
         name: 'read-only-key',
-        grants: [Grant.fromJson({'bucket': 'my-bucket', 'permission': 'read'})],
+        grants: [
+          Grant.fromJson({'bucket': 'my-bucket', 'permission': 'read'})
+        ],
       );
       example.expectAnswer(actual);
     });
@@ -26,32 +30,40 @@ void main() {
         () => spaces_keys_methods.spacesKeyCreate(
           config,
           name: 'read-only-key',
-          grants: [Grant.fromJson({'bucket': 'my-bucket', 'permission': 'read'})],
+          grants: [
+            Grant.fromJson({'bucket': 'my-bucket', 'permission': 'read'})
+          ],
         ),
       );
     });
 
     test('spacesKeyDelete', () async {
-      await spaces_keys_methods.spacesKeyDelete(config, accessKey: 'DOACCESSKEYEXAMPLE');
+      await spaces_keys_methods.spacesKeyDelete(config,
+          accessKey: 'DOACCESSKEYEXAMPLE');
     });
 
     test('spacesKeyDelete answers 401 with its declared error body', () async {
       final example = MethodExample('spacesKey_delete', '401');
       await example.expectError(
         401,
-        () => spaces_keys_methods.spacesKeyDelete(config, accessKey: 'DOACCESSKEYEXAMPLE'),
+        () => spaces_keys_methods.spacesKeyDelete(config,
+            accessKey: 'DOACCESSKEYEXAMPLE'),
       );
     });
 
     test('spacesKeyGet', () async {
       final example = MethodExample('spacesKey_get');
-      final actual = await spaces_keys_methods.spacesKeyGet(config, accessKey: 'DOACCESSKEYEXAMPLE');
+      final actual = await spaces_keys_methods.spacesKeyGet(config,
+          accessKey: 'DOACCESSKEYEXAMPLE');
       example.expectAnswer(actual);
     });
 
     test('spacesKeyGet answers 401 with its declared error body', () async {
       final example = MethodExample('spacesKey_get', '401');
-      await example.expectError(401, () => spaces_keys_methods.spacesKeyGet(config, accessKey: 'DOACCESSKEYEXAMPLE'));
+      await example.expectError(
+          401,
+          () => spaces_keys_methods.spacesKeyGet(config,
+              accessKey: 'DOACCESSKEYEXAMPLE'));
     });
 
     test('spacesKeyList', () async {

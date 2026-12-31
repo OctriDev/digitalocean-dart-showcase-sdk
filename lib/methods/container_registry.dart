@@ -17,18 +17,18 @@ Future<RegistryInfo> registryGet(ClientConfig config,
   return (await sdkRequest<RegistryInfo>('GET', '/v2/registry',
           config: config,
           operationId: 'registryGet',
-          fromJsonRaw: (value) => RegistryInfo.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RegistryInfo.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To create your container
 /// registry, send a POST request to `/v2/registry`. The `name` becomes part of the URL for images stored in the
@@ -60,17 +60,18 @@ Future<RegistryInfo> registryCreate(ClientConfig config,
             'region': SdkUtils.optional(region)
           },
           operationId: 'registryCreate',
-          fromJsonRaw: (value) => RegistryInfo.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RegistryInfo.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete your container
 /// registry, destroying all container image data stored in it, send a DELETE request to `/v2/registry`. This operation
@@ -85,16 +86,15 @@ Future<void> registryDelete(ClientConfig config,
           operationId: 'registryDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A subscription is
 /// automatically created when you configure your container registry. To get information about your subscription, send a
@@ -107,17 +107,17 @@ Future<SubscriptionResponse> registryGetSubscription(ClientConfig config,
           'GET', '/v2/registry/subscription',
           config: config,
           operationId: 'registryGetSubscription',
-          fromJsonRaw: (value) => SubscriptionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubscriptionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** After creating your
 /// registry, you can switch to a different subscription tier to better suit your needs. To do this, send a POST request
@@ -134,18 +134,19 @@ Future<SubscriptionResponse> registryUpdateSubscription(ClientConfig config,
           config: config,
           body: {'tier_slug': SdkUtils.optional(tierSlug)},
           operationId: 'registryUpdateSubscription',
-          fromJsonRaw: (value) => SubscriptionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubscriptionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** In order to access your
 /// container registry with the Docker client or from a Kubernetes cluster, you will need to configure authentication.
@@ -178,17 +179,18 @@ Future<DockerCredentials> registryGetDockerCredentials(ClientConfig config,
           config: config,
           query: {'expiry_seconds': expirySeconds, 'read_write': readWrite},
           operationId: 'registryGetDockerCredentials',
-          fromJsonRaw: (value) => DockerCredentials.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DockerCredentials.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To validate that a
 /// container registry name is available for use, send a POST request to `/v2/registry/validate-name`. If the name is
@@ -216,11 +218,11 @@ Future<void> registryValidateName(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint has been
 /// deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint. To list all repositories in
@@ -243,24 +245,26 @@ Future<AllRepositories> registryListRepositories(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllRepositories>('GET',
+  return (await sdkRequest<AllRepositories>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories',
+              '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositories',
-          fromJsonRaw: (value) => AllRepositories.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllRepositories.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all repositories in
 /// your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
@@ -286,13 +290,15 @@ Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllRepositoriesV2>('GET',
+  return (await sdkRequest<AllRepositoriesV2>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositoriesV2',
+              '/repositoriesV2',
           config: config,
           query: {'per_page': perPage, 'page': page, 'page_token': pageToken},
           operationId: 'registryListRepositoriesV2',
-          fromJsonRaw: (value) => AllRepositoriesV2.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllRepositoriesV2.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -300,11 +306,11 @@ Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all tags in your
 /// container registry repository, send a GET request to
@@ -332,25 +338,27 @@ Future<RepositoryTags> registryListRepositoryTags(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<RepositoryTags>('GET',
+  return (await sdkRequest<RepositoryTags>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags',
+              '/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositoryTags',
-          fromJsonRaw: (value) => RepositoryTags.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryTags.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete a container
 /// repository tag, send a DELETE request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`. Note
@@ -370,25 +378,25 @@ Future<void> registryDeleteRepositoryTag(ClientConfig config,
     required String repositoryName,
     required String repositoryTag,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags'
-'/${SdkUtils.pathSegment('repository_tag', repositoryTag)}',
+              '/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags'
+              '/${SdkUtils.pathSegment('repository_tag', repositoryTag)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'registryDeleteRepositoryTag',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all manifests in
 /// your container registry repository, send a GET request to
@@ -417,25 +425,27 @@ Future<RepositoryManifests> registryListRepositoryManifests(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<RepositoryManifests>('GET',
+  return (await sdkRequest<RepositoryManifests>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests',
+              '/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositoryManifests',
-          fromJsonRaw: (value) => RepositoryManifests.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryManifests.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete a container
 /// repository manifest by digest, send a DELETE request to
@@ -456,25 +466,25 @@ Future<void> registryDeleteRepositoryManifest(ClientConfig config,
     required String repositoryName,
     required String manifestDigest,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests'
-'/${SdkUtils.pathSegment('manifest_digest', manifestDigest)}',
+              '/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests'
+              '/${SdkUtils.pathSegment('manifest_digest', manifestDigest)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'registryDeleteRepositoryManifest',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** Garbage collection enables
 /// users to clear out unreferenced blobs (layer & manifest data) after deleting one or more manifests from a
@@ -494,29 +504,31 @@ Future<void> registryDeleteRepositoryManifest(ClientConfig config,
 /// [type] Type of the garbage collection to run against this registry
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-Future<GarbageCollectionResponse>
-    registryRunGarbageCollection(ClientConfig config,
-        {required String registryName,
-        RegistryRunGcType? type,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GarbageCollectionResponse>('POST',
+Future<GarbageCollectionResponse> registryRunGarbageCollection(
+    ClientConfig config,
+    {required String registryName,
+    RegistryRunGcType? type,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<GarbageCollectionResponse>(
+          'POST',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection',
+              '/garbage-collection',
           config: config,
           body: {'type': SdkUtils.optional(type)},
           operationId: 'registryRunGarbageCollection',
-          fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
 /// the currently-active garbage collection for a registry, send a GET request to
@@ -525,25 +537,28 @@ Future<GarbageCollectionResponse>
 /// [registryName] The name of a container registry.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-Future<GarbageCollectionResponse> registryGetGarbageCollection(ClientConfig config,
-    {required String registryName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GarbageCollectionResponse>('GET',
+Future<GarbageCollectionResponse> registryGetGarbageCollection(
+    ClientConfig config,
+    {required String registryName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<GarbageCollectionResponse>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection',
+              '/garbage-collection',
           config: config,
           operationId: 'registryGetGarbageCollection',
-          fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
 /// past garbage collections for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
@@ -565,24 +580,26 @@ Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<GarbageCollections>('GET',
+  return (await sdkRequest<GarbageCollections>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collections',
+              '/garbage-collections',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListGarbageCollections',
-          fromJsonRaw: (value) => GarbageCollections.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GarbageCollections.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To cancel the
 /// currently-active garbage collection for a registry, send a PUT request to
@@ -594,31 +611,33 @@ Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
 ///   cancelled.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-Future<GarbageCollectionResponse>
-    registryUpdateGarbageCollection(ClientConfig config,
-        {required String registryName,
-        required String garbageCollectionUuid,
-        bool? cancel,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GarbageCollectionResponse>('PUT',
+Future<GarbageCollectionResponse> registryUpdateGarbageCollection(
+    ClientConfig config,
+    {required String registryName,
+    required String garbageCollectionUuid,
+    bool? cancel,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<GarbageCollectionResponse>(
+          'PUT',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection'
-'/${SdkUtils.pathSegment('garbage_collection_uuid', garbageCollectionUuid)}',
+              '/garbage-collection'
+              '/${SdkUtils.pathSegment('garbage_collection_uuid', garbageCollectionUuid)}',
           config: config,
           body: {'cancel': SdkUtils.optional(cancel)},
           operationId: 'registryUpdateGarbageCollection',
-          fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated and may be removed in a future version. There is no alternative.****Note: This
 /// endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint serves to provide
@@ -635,13 +654,14 @@ Future<RegistryOptionsResponse> registryGetOptions(ClientConfig config,
           'GET', '/v2/registry/options',
           config: config,
           operationId: 'registryGetOptions',
-          fromJsonRaw: (value) => RegistryOptionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RegistryOptionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

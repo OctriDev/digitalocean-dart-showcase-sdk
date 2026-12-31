@@ -7,8 +7,12 @@ part of 'add_ons.dart';
 sealed class AddonsFeatureValue extends SdkUnion {
   const AddonsFeatureValue();
   factory AddonsFeatureValue.fromJson(Object? json) {
-    if (json is String) { return AddonsFeatureValueString(json); }
-    if (json is bool) { return AddonsFeatureValueBool(json); }
+    if (json is String) {
+      return AddonsFeatureValueString(json);
+    }
+    if (json is bool) {
+      return AddonsFeatureValueBool(json);
+    }
     throw FormatException("No variant matched for AddonsFeatureValue");
   }
 }
@@ -16,11 +20,13 @@ sealed class AddonsFeatureValue extends SdkUnion {
 final class AddonsFeatureValueString extends AddonsFeatureValue {
   final String value;
   const AddonsFeatureValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class AddonsFeatureValueBool extends AddonsFeatureValue {
   final bool value;
   const AddonsFeatureValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

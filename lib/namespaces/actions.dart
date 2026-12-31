@@ -6,17 +6,19 @@ part of '../digital_ocean.dart';
 class ActionsNamespace {
   final ClientConfig _config;
   ActionsNamespace(ClientConfig config) : _config = config;
+
   /// This will be the entire list of actions taken on your account, so it will be quite large. As with any large
   /// collection returned by the API, the results will be paginated with only 20 on each page by default.
   Future<Actions> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return actions_methods.actionsList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To retrieve a specific action object, send a GET request to `/v2/actions/$ACTION_ID`.
   Future<ActionResponse> get(
       {required int actionId, RequestOptions? requestOptions}) async {
-    return actions_methods.actionsGet(_config, actionId: actionId, requestOptions: requestOptions);
+    return actions_methods.actionsGet(_config,
+        actionId: actionId, requestOptions: requestOptions);
   }
-
 }

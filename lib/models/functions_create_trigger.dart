@@ -8,12 +8,16 @@ part of 'functions.dart';
 class CreateTrigger implements SdkJsonModel {
   /// The trigger's unique name within the namespace.
   final String name;
+
   /// Name of function(action) that exists in the given namespace.
   final String function;
+
   /// One of different type of triggers. Currently only SCHEDULED is supported.
   final String type;
+
   /// Indicates weather the trigger is paused or unpaused.
   final bool isEnabled;
+
   /// Trigger details for SCHEDULED type, where body is optional.
   final ScheduledDetails scheduledDetails;
 
@@ -39,36 +43,46 @@ class CreateTrigger implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? isEnabled = sdkOmittedValue,
     Object? scheduledDetails = sdkOmittedValue,
-  }) => CreateTrigger(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    function: identical(function, sdkOmittedValue) ? this.function : function as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    isEnabled: identical(isEnabled, sdkOmittedValue) ? this.isEnabled : isEnabled as bool,
-    scheduledDetails: identical(
-      scheduledDetails,
-      sdkOmittedValue,
-    ) ? this.scheduledDetails : scheduledDetails as ScheduledDetails,
-  );
+  }) =>
+      CreateTrigger(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        function: identical(function, sdkOmittedValue)
+            ? this.function
+            : function as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        isEnabled: identical(isEnabled, sdkOmittedValue)
+            ? this.isEnabled
+            : isEnabled as bool,
+        scheduledDetails: identical(
+          scheduledDetails,
+          sdkOmittedValue,
+        )
+            ? this.scheduledDetails
+            : scheduledDetails as ScheduledDetails,
+      );
 
-  factory CreateTrigger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTrigger(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    function: sdkRequired<String>(json['function'] as String?, 'function'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    isEnabled: sdkRequired<bool>(json['is_enabled'] as bool?, 'is_enabled'),
-    scheduledDetails: sdkRequired<ScheduledDetails>(
-      json['scheduled_details'] != null ? ScheduledDetails.fromJson(
-        json['scheduled_details'] as Map<String, dynamic>
-      ) : null,
-      'scheduled_details',
-    ),
-  ), json);
+  factory CreateTrigger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CreateTrigger(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        function: sdkRequired<String>(json['function'] as String?, 'function'),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+        isEnabled: sdkRequired<bool>(json['is_enabled'] as bool?, 'is_enabled'),
+        scheduledDetails: sdkRequired<ScheduledDetails>(
+          json['scheduled_details'] != null
+              ? ScheduledDetails.fromJson(
+                  json['scheduled_details'] as Map<String, dynamic>)
+              : null,
+          'scheduled_details',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'function': function,
-    'type': type,
-    'is_enabled': isEnabled,
-    'scheduled_details': scheduledDetails.toJson(),
-  };
+        'name': name,
+        'function': function,
+        'type': type,
+        'is_enabled': isEnabled,
+        'scheduled_details': scheduledDetails.toJson(),
+      };
 }

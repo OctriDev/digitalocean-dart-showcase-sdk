@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/reserved_ips.dart' as reserved_ips_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/reserved_ips.dart'
+    as reserved_ips_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -18,43 +20,58 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reservedIpsCreate answers 401 with its declared error body', () async {
+    test('reservedIpsCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('reservedIPs_create', '401');
       await example.expectError(
         401,
-        () => reserved_ips_methods.reservedIpsCreate(config, body: ReservedIpCreate.fromJson({'droplet_id': 2457247})),
+        () => reserved_ips_methods.reservedIpsCreate(config,
+            body: ReservedIpCreate.fromJson({'droplet_id': 2457247})),
       );
     });
 
     test('reservedIpsDelete', () async {
-      await reserved_ips_methods.reservedIpsDelete(config, reservedIp: '45.55.96.47');
+      await reserved_ips_methods.reservedIpsDelete(config,
+          reservedIp: '45.55.96.47');
     });
 
-    test('reservedIpsDelete answers 401 with its declared error body', () async {
+    test('reservedIpsDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('reservedIPs_delete', '401');
-      await example.expectError(401, () => reserved_ips_methods.reservedIpsDelete(config, reservedIp: '45.55.96.47'));
+      await example.expectError(
+          401,
+          () => reserved_ips_methods.reservedIpsDelete(config,
+              reservedIp: '45.55.96.47'));
     });
 
     test('reservedIpsGet', () async {
       final example = MethodExample('reservedIPs_get');
-      final actual = await reserved_ips_methods.reservedIpsGet(config, reservedIp: '45.55.96.47');
+      final actual = await reserved_ips_methods.reservedIpsGet(config,
+          reservedIp: '45.55.96.47');
       example.expectAnswer(actual);
     });
 
     test('reservedIpsGet answers 401 with its declared error body', () async {
       final example = MethodExample('reservedIPs_get', '401');
-      await example.expectError(401, () => reserved_ips_methods.reservedIpsGet(config, reservedIp: '45.55.96.47'));
+      await example.expectError(
+          401,
+          () => reserved_ips_methods.reservedIpsGet(config,
+              reservedIp: '45.55.96.47'));
     });
 
     test('reservedIpsList', () async {
       final example = MethodExample('reservedIPs_list');
-      final actual = await reserved_ips_methods.reservedIpsList(config, perPage: 2, page: 1);
+      final actual = await reserved_ips_methods.reservedIpsList(config,
+          perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('reservedIpsList answers 401 with its declared error body', () async {
       final example = MethodExample('reservedIPs_list', '401');
-      await example.expectError(401, () => reserved_ips_methods.reservedIpsList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () => reserved_ips_methods.reservedIpsList(config,
+              perPage: 2, page: 1));
     });
   });
 }

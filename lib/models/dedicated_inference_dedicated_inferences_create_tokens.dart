@@ -11,23 +11,27 @@ class DedicatedInferenceTokenCreateRequest implements SdkJsonModel {
 
   const DedicatedInferenceTokenCreateRequest({required this.name});
 
-  DedicatedInferenceTokenCreateRequest Function({String name}) get copyWith => _copyWith;
+  DedicatedInferenceTokenCreateRequest Function({String name}) get copyWith =>
+      _copyWith;
 
   DedicatedInferenceTokenCreateRequest _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => DedicatedInferenceTokenCreateRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      DedicatedInferenceTokenCreateRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory DedicatedInferenceTokenCreateRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceTokenCreateRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory DedicatedInferenceTokenCreateRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceTokenCreateRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 /// Typed representation of the `TokenCreated` API schema.
@@ -37,18 +41,26 @@ class TokenCreated implements SdkJsonModel {
 
   const TokenCreated({this.token});
 
-  TokenCreated Function({DedicatedInferenceAccessToken? token}) get copyWith => _copyWith;
+  TokenCreated Function({DedicatedInferenceAccessToken? token}) get copyWith =>
+      _copyWith;
 
   TokenCreated _copyWith({Object? token = sdkOmittedValue}) => TokenCreated(
-    token: identical(token, sdkOmittedValue) ? this.token : token as DedicatedInferenceAccessToken?,
-  );
+        token: identical(token, sdkOmittedValue)
+            ? this.token
+            : token as DedicatedInferenceAccessToken?,
+      );
 
-  factory TokenCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TokenCreated(
-    token: json['token'] != null ? DedicatedInferenceAccessToken.fromJson(json['token'] as Map<String, dynamic>) : null,
-  ), json);
+  factory TokenCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TokenCreated(
+        token: json['token'] != null
+            ? DedicatedInferenceAccessToken.fromJson(
+                json['token'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (token case final value?) 'token': value.toJson(),
-  };
+        if (token case final value?) 'token': value.toJson(),
+      };
 }

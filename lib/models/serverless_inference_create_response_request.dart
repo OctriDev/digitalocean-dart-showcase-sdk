@@ -12,37 +12,47 @@ class CreateResponseRequestStreamOptions implements SdkJsonModel {
 
   const CreateResponseRequestStreamOptions({this.includeUsage});
 
-  CreateResponseRequestStreamOptions Function({bool? includeUsage}) get copyWith => _copyWith;
+  CreateResponseRequestStreamOptions Function({bool? includeUsage})
+      get copyWith => _copyWith;
 
   CreateResponseRequestStreamOptions _copyWith(
-    {Object? includeUsage = sdkOmittedValue}
-  ) => CreateResponseRequestStreamOptions(
-    includeUsage: identical(includeUsage, sdkOmittedValue) ? this.includeUsage : includeUsage as bool?,
-  );
+          {Object? includeUsage = sdkOmittedValue}) =>
+      CreateResponseRequestStreamOptions(
+        includeUsage: identical(includeUsage, sdkOmittedValue)
+            ? this.includeUsage
+            : includeUsage as bool?,
+      );
 
-  factory CreateResponseRequestStreamOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateResponseRequestStreamOptions(
-    includeUsage: json['include_usage'] as bool?,
-  ), json);
+  factory CreateResponseRequestStreamOptions.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateResponseRequestStreamOptions(
+            includeUsage: json['include_usage'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (includeUsage case final value?) 'include_usage': value,
-  };
+        if (includeUsage case final value?) 'include_usage': value,
+      };
 }
 
 /// Required object value serialized in the `tools[]` wire field.
 class CreateResponseRequestToolsItem implements SdkJsonModel {
   /// The type of the tool.
   final CreateResponseRequestToolsItemType type;
+
   /// The name of the function to be called.
   final String? name;
+
   /// A description of what the function does.
   final String? description;
+
   /// The parameters the function accepts, described as a JSON Schema object.
   final Map<String, Object?>? parameters;
 
-  const CreateResponseRequestToolsItem({required this.type, this.name, this.description, this.parameters});
+  const CreateResponseRequestToolsItem(
+      {required this.type, this.name, this.description, this.parameters});
 
   CreateResponseRequestToolsItem Function({
     CreateResponseRequestToolsItemType type,
@@ -56,66 +66,92 @@ class CreateResponseRequestToolsItem implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? parameters = sdkOmittedValue,
-  }) => CreateResponseRequestToolsItem(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateResponseRequestToolsItemType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as Map<String, Object?>?,
-  );
+  }) =>
+      CreateResponseRequestToolsItem(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateResponseRequestToolsItemType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as Map<String, Object?>?,
+      );
 
   factory CreateResponseRequestToolsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateResponseRequestToolsItem(
-    type: sdkRequired<CreateResponseRequestToolsItemType>(
-      json['type'] != null ? CreateResponseRequestToolsItemType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    parameters: json['parameters'] == null
-      ? null
-      : Map<String, dynamic>.from(json['parameters'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+      sdkKeepRawJson(
+          CreateResponseRequestToolsItem(
+            type: sdkRequired<CreateResponseRequestToolsItemType>(
+              json['type'] != null
+                  ? CreateResponseRequestToolsItemType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            parameters: json['parameters'] == null
+                ? null
+                : Map<String, dynamic>.from(json['parameters'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (parameters case final value?) 'parameters': value,
-  };
+        'type': type.toJson(),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (parameters case final value?) 'parameters': value,
+      };
 }
 
 /// Request body for sending a prompt to a model using the Responses API.
 class CreateResponseRequest implements SdkJsonModel {
   /// The model ID of the model you want to use. Get the model ID using `/v1/models` or on the available models page.
   final String model;
+
   /// The prompt or input content you want the model to respond to. Can be a simple text string or an array of message
   /// objects for conversation context.
   final CreateResponseRequestInput input;
+
   /// The maximum number of tokens to generate in the response.
   final int? maxOutputTokens;
+
   /// A value between 0.0 and 2.0 to control randomness and creativity. Lower values like 0.2 make the output more
   /// focused and deterministic, while higher values like 0.8 make it more random.
   final double? temperature;
+
   /// Set to true to stream partial responses as Server-Sent Events.
   final bool? stream;
+
   /// System-level instructions for the model. This sets the behavior and context for the response generation.
   final String? instructions;
+
   /// An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the
   /// tokens with top_p probability mass.
   final double? topP;
+
   /// Options for streaming response. Only set this when you set stream to true.
   final CreateResponseRequestStreamOptions? streamOptions;
+
   /// A list of tools the model may call.
   final List<CreateResponseRequestToolsItem>? tools;
+
   /// Controls which (if any) tool is called by the model.
   final CreateResponseRequestToolChoice? toolChoice;
+
   /// Up to 4 sequences where the API will stop generating further tokens.
   final List<String>? stop;
+
   /// Set of key-value pairs that can be attached to the request.
   final Map<String, String>? metadata;
+
   /// A unique identifier representing your end-user.
   final String? user;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -166,83 +202,114 @@ class CreateResponseRequest implements SdkJsonModel {
     Object? stop = sdkOmittedValue,
     Object? metadata = sdkOmittedValue,
     Object? user = sdkOmittedValue,
-  }) => CreateResponseRequest(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as CreateResponseRequestInput,
-    maxOutputTokens: identical(maxOutputTokens, sdkOmittedValue) ? this.maxOutputTokens : maxOutputTokens as int?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    stream: identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    streamOptions: identical(
-      streamOptions,
-      sdkOmittedValue,
-    ) ? this.streamOptions : streamOptions as CreateResponseRequestStreamOptions?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<CreateResponseRequestToolsItem>?,
-    toolChoice: identical(
-      toolChoice,
-      sdkOmittedValue,
-    ) ? this.toolChoice : toolChoice as CreateResponseRequestToolChoice?,
-    stop: identical(stop, sdkOmittedValue) ? this.stop : stop as List<String>?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    clear: clear,
-  );
+  }) =>
+      CreateResponseRequest(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as CreateResponseRequestInput,
+        maxOutputTokens: identical(maxOutputTokens, sdkOmittedValue)
+            ? this.maxOutputTokens
+            : maxOutputTokens as int?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        stream:
+            identical(stream, sdkOmittedValue) ? this.stream : stream as bool?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        streamOptions: identical(
+          streamOptions,
+          sdkOmittedValue,
+        )
+            ? this.streamOptions
+            : streamOptions as CreateResponseRequestStreamOptions?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<CreateResponseRequestToolsItem>?,
+        toolChoice: identical(
+          toolChoice,
+          sdkOmittedValue,
+        )
+            ? this.toolChoice
+            : toolChoice as CreateResponseRequestToolChoice?,
+        stop: identical(stop, sdkOmittedValue)
+            ? this.stop
+            : stop as List<String>?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        clear: clear,
+      );
 
-  factory CreateResponseRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateResponseRequest(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    input: sdkRequired<CreateResponseRequestInput>(
-      json['input'] != null ? CreateResponseRequestInput.fromJson(json['input']) : null,
-      'input',
-    ),
-    maxOutputTokens: (json['max_output_tokens'] as num?)?.toInt(),
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    stream: json['stream'] as bool?,
-    instructions: json['instructions'] as String?,
-    topP: (json['top_p'] as num?)?.toDouble(),
-    streamOptions: json['stream_options'] != null ? CreateResponseRequestStreamOptions.fromJson(
-      json['stream_options'] as Map<String, dynamic>
-    ) : null,
-    tools: (json['tools'] as List?)?.map(
-      (e) => CreateResponseRequestToolsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    toolChoice: json['tool_choice'] != null ? CreateResponseRequestToolChoice.fromJson(json['tool_choice']) : null,
-    stop: (json['stop'] as List?)?.map((e) => e as String).toList(),
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    user: json['user'] as String?,
-  ), json);
+  factory CreateResponseRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateResponseRequest(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            input: sdkRequired<CreateResponseRequestInput>(
+              json['input'] != null
+                  ? CreateResponseRequestInput.fromJson(json['input'])
+                  : null,
+              'input',
+            ),
+            maxOutputTokens: (json['max_output_tokens'] as num?)?.toInt(),
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            stream: json['stream'] as bool?,
+            instructions: json['instructions'] as String?,
+            topP: (json['top_p'] as num?)?.toDouble(),
+            streamOptions: json['stream_options'] != null
+                ? CreateResponseRequestStreamOptions.fromJson(
+                    json['stream_options'] as Map<String, dynamic>)
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) => CreateResponseRequestToolsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            toolChoice: json['tool_choice'] != null
+                ? CreateResponseRequestToolChoice.fromJson(json['tool_choice'])
+                : null,
+            stop: (json['stop'] as List?)?.map((e) => e as String).toList(),
+            metadata: json['metadata'] == null
+                ? null
+                : Map<String, dynamic>.from(json['metadata'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            user: json['user'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(
-      clear,
-      const {
-        'max_output_tokens',
-        'temperature',
-        'stream',
-        'instructions',
-        'top_p',
-        'stream_options',
-        'tools',
-        'stop',
-        'metadata',
-        'user',
-      },
-    ),
-    'model': model,
-    'input': input.toJson(),
-    if (maxOutputTokens case final value?) 'max_output_tokens': value,
-    if (temperature case final value?) 'temperature': value,
-    if (stream case final value?) 'stream': value,
-    if (instructions case final value?) 'instructions': value,
-    if (topP case final value?) 'top_p': value,
-    if (streamOptions case final value?) 'stream_options': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (toolChoice case final value?) 'tool_choice': value.toJson(),
-    if (stop case final value?) 'stop': value,
-    if (metadata case final value?) 'metadata': value,
-    if (user case final value?) 'user': value,
-  };
+        ...sdkClearedFields(
+          clear,
+          const {
+            'max_output_tokens',
+            'temperature',
+            'stream',
+            'instructions',
+            'top_p',
+            'stream_options',
+            'tools',
+            'stop',
+            'metadata',
+            'user',
+          },
+        ),
+        'model': model,
+        'input': input.toJson(),
+        if (maxOutputTokens case final value?) 'max_output_tokens': value,
+        if (temperature case final value?) 'temperature': value,
+        if (stream case final value?) 'stream': value,
+        if (instructions case final value?) 'instructions': value,
+        if (topP case final value?) 'top_p': value,
+        if (streamOptions case final value?) 'stream_options': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (toolChoice case final value?) 'tool_choice': value.toJson(),
+        if (stop case final value?) 'stop': value,
+        if (metadata case final value?) 'metadata': value,
+        if (user case final value?) 'user': value,
+      };
 }

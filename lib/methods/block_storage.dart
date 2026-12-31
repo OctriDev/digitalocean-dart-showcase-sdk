@@ -42,17 +42,18 @@ Future<Volumes> volumesList(ClientConfig config,
             'page': page
           },
           operationId: 'volumesList',
-          fromJsonRaw: (value) => Volumes.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Volumes.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// Creates a block storage volume, optionally from a snapshot. Set `filesystem_type` to format the volume
 /// automatically, and provide `snapshot_id` when creating from a snapshot. Pre-formatted volumes auto-mount only on
@@ -68,19 +69,19 @@ Future<Volume> volumesCreate(ClientConfig config,
           config: config,
           body: body,
           operationId: 'volumesCreate',
-          fromJsonRaw: (value) => Volume.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Volume.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// Block storage volumes may also be deleted by name by sending a DELETE request with the volume's **name** and the
 /// **region slug** for the region it is located in as query parameters to `/v2/volumes?name=$VOLUME_NAME&region=nyc1`.
@@ -102,11 +103,11 @@ Future<void> volumesDeleteByName(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To retrieve the details of a snapshot that has been created from a volume, send a GET request to
 /// `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`.
@@ -114,23 +115,24 @@ Future<void> volumesDeleteByName(ClientConfig config,
 /// [snapshotId] The unique identifier for the snapshot.
 Future<VolumeSnapshot> volumeSnapshotsGetById(ClientConfig config,
     {required String snapshotId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<VolumeSnapshot>('GET',
+  return (await sdkRequest<VolumeSnapshot>(
+          'GET',
           '/v2/volumes/snapshots'
-'/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
+              '/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
           config: config,
           operationId: 'volumeSnapshotsGetById',
-          fromJsonRaw: (value) => VolumeSnapshot.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeSnapshot.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a volume snapshot, send a DELETE request to `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`. A status of 204
 /// will be given. This indicates that the request was processed successfully, but that no response body is needed.
@@ -138,23 +140,23 @@ Future<VolumeSnapshot> volumeSnapshotsGetById(ClientConfig config,
 /// [snapshotId] The unique identifier for the snapshot.
 Future<void> volumeSnapshotsDeleteById(ClientConfig config,
     {required String snapshotId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/volumes/snapshots'
-'/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
+              '/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'volumeSnapshotsDeleteById',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To show information about a block storage volume, send a GET request to `/v2/volumes/$VOLUME_ID`.
 ///
@@ -167,18 +169,18 @@ Future<Volume> volumesGet(ClientConfig config,
           'GET', '/v2/volumes/${SdkUtils.pathSegment('volume_id', volumeId)}',
           config: config,
           operationId: 'volumesGet',
-          fromJsonRaw: (value) => Volume.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Volume.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To delete a block storage volume, destroying all data and removing it from your account, send a DELETE request to
 /// `/v2/volumes/$VOLUME_ID`. No response body will be sent back, but the response code will indicate success.
@@ -197,15 +199,14 @@ Future<void> volumesDelete(ClientConfig config,
           operationId: 'volumesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To retrieve the snapshots that have been created from a volume, send a GET request to
 /// `/v2/volumes/$VOLUME_ID/snapshots`.
@@ -231,18 +232,19 @@ Future<VolumeSnapshots> volumeSnapshotsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'volumeSnapshotsList',
-          fromJsonRaw: (value) => VolumeSnapshots.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeSnapshots.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To create a snapshot from a volume, sent a POST request to `/v2/volumes/$VOLUME_ID/snapshots`.
 ///
@@ -263,7 +265,8 @@ Future<VolumeSnapshot> volumeSnapshotsCreate(ClientConfig config,
           config: config,
           body: {'name': name, 'tags': SdkUtils.optional(tags)},
           operationId: 'volumeSnapshotsCreate',
-          fromJsonRaw: (value) => VolumeSnapshot.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeSnapshot.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -271,7 +274,8 @@ Future<VolumeSnapshot> volumeSnapshotsCreate(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

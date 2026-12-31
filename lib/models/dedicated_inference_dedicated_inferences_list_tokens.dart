@@ -7,8 +7,10 @@ part of 'dedicated_inference.dart';
 /// Typed representation of the `TokensList` API schema.
 class TokensList implements SdkJsonModel {
   final List<DedicatedInferenceAccessToken>? tokens;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
@@ -24,27 +26,42 @@ class TokensList implements SdkJsonModel {
     Object? tokens = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => TokensList(
-    tokens: identical(tokens, sdkOmittedValue) ? this.tokens : tokens as List<DedicatedInferenceAccessToken>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      TokensList(
+        tokens: identical(tokens, sdkOmittedValue)
+            ? this.tokens
+            : tokens as List<DedicatedInferenceAccessToken>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory TokensList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TokensList(
-    tokens: (json['tokens'] as List?)?.map(
-      (e) => DedicatedInferenceAccessToken.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory TokensList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TokensList(
+        tokens: (json['tokens'] as List?)
+            ?.map((e) => DedicatedInferenceAccessToken.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tokens case final value?) 'tokens': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (tokens case final value?)
+          'tokens': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

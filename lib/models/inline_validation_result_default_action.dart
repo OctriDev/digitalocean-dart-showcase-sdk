@@ -7,12 +7,12 @@ part of 'inline.dart';
 /// Catch-all disposition AS SHIPPED (after unverified allow→ask downgrade). When defaultActionVerdict is degraded, this
 /// remains the shipped value; see defaultActionRendered for what the agent will actually enforce.
 final class ValidationResultDefaultAction {
-
   final String value;
 
   const ValidationResultDefaultAction._(this.value);
 
-  factory ValidationResultDefaultAction.fromJson(String value) => ValidationResultDefaultAction._(value);
+  factory ValidationResultDefaultAction.fromJson(String value) =>
+      ValidationResultDefaultAction._(value);
 
   static const allow = ValidationResultDefaultAction._('allow');
   static const ask = ValidationResultDefaultAction._('ask');
@@ -20,24 +20,26 @@ final class ValidationResultDefaultAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ValidationResultDefaultAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ValidationResultDefaultAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Disposition the agent will actually enforce as the catch-all: equals defaultAction when exact; the more-restrictive
 /// degrade target (usually ask) when degraded.
 final class ValidationResultDefaultActionRendered {
-
   final String value;
 
   const ValidationResultDefaultActionRendered._(this.value);
 
   factory ValidationResultDefaultActionRendered.fromJson(String value) =>
-    ValidationResultDefaultActionRendered._(value);
+      ValidationResultDefaultActionRendered._(value);
 
   static const allow = ValidationResultDefaultActionRendered._('allow');
   static const ask = ValidationResultDefaultActionRendered._('ask');
@@ -45,63 +47,75 @@ final class ValidationResultDefaultActionRendered {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ValidationResultDefaultActionRendered && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ValidationResultDefaultActionRendered && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// exact — agent can enforce the catch-all as written; degraded — agent cannot enforce the requested defaultAction
 /// (warn-only; shipped value unchanged); omitted when no descriptor was available to classify against.
 final class ValidationResultDefaultActionVerdict {
-
   final String value;
 
   const ValidationResultDefaultActionVerdict._(this.value);
 
-  factory ValidationResultDefaultActionVerdict.fromJson(String value) => ValidationResultDefaultActionVerdict._(value);
+  factory ValidationResultDefaultActionVerdict.fromJson(String value) =>
+      ValidationResultDefaultActionVerdict._(value);
 
   static const exact = ValidationResultDefaultActionVerdict._('exact');
   static const degraded = ValidationResultDefaultActionVerdict._('degraded');
-  static const unsupported = ValidationResultDefaultActionVerdict._('unsupported');
-  static const unverified = ValidationResultDefaultActionVerdict._('unverified');
+  static const unsupported =
+      ValidationResultDefaultActionVerdict._('unsupported');
+  static const unverified =
+      ValidationResultDefaultActionVerdict._('unverified');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ValidationResultDefaultActionVerdict && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ValidationResultDefaultActionVerdict && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined,
 /// all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration
 /// acl-pubsub-default.
 final class ValkeyAdvancedConfigValkeyAclChannelsDefault {
-
   final String value;
 
   const ValkeyAdvancedConfigValkeyAclChannelsDefault._(this.value);
 
   factory ValkeyAdvancedConfigValkeyAclChannelsDefault.fromJson(String value) =>
-    ValkeyAdvancedConfigValkeyAclChannelsDefault._(value);
+      ValkeyAdvancedConfigValkeyAclChannelsDefault._(value);
 
-  static const allchannels = ValkeyAdvancedConfigValkeyAclChannelsDefault._('allchannels');
-  static const resetchannels = ValkeyAdvancedConfigValkeyAclChannelsDefault._('resetchannels');
+  static const allchannels =
+      ValkeyAdvancedConfigValkeyAclChannelsDefault._('allchannels');
+  static const resetchannels =
+      ValkeyAdvancedConfigValkeyAclChannelsDefault._('resetchannels');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ValkeyAdvancedConfigValkeyAclChannelsDefault && other.value == value;
+  bool operator ==(Object other) =>
+      other is ValkeyAdvancedConfigValkeyAclChannelsDefault &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// When persistence is 'rdb', Valkey does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done
@@ -109,25 +123,27 @@ final class ValkeyAdvancedConfigValkeyAclChannelsDefault {
 /// data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service
 /// can't be forked.
 final class ValkeyAdvancedConfigValkeyPersistence {
-
   final String value;
 
   const ValkeyAdvancedConfigValkeyPersistence._(this.value);
 
   factory ValkeyAdvancedConfigValkeyPersistence.fromJson(String value) =>
-    ValkeyAdvancedConfigValkeyPersistence._(value);
+      ValkeyAdvancedConfigValkeyPersistence._(value);
 
   static const off = ValkeyAdvancedConfigValkeyPersistence._('off');
   static const rdb = ValkeyAdvancedConfigValkeyPersistence._('rdb');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ValkeyAdvancedConfigValkeyPersistence && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ValkeyAdvancedConfigValkeyPersistence && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The volume action to initiate.
@@ -138,18 +154,25 @@ enum VolumeActionPostBaseType {
 
   static VolumeActionPostBaseType fromJson(String value) {
     switch (value) {
-      case 'attach': return VolumeActionPostBaseType.attach;
-      case 'detach': return VolumeActionPostBaseType.detach;
-      case 'resize': return VolumeActionPostBaseType.resize;
-      default: throw ArgumentError('Unknown VolumeActionPostBaseType: $value');
+      case 'attach':
+        return VolumeActionPostBaseType.attach;
+      case 'detach':
+        return VolumeActionPostBaseType.detach;
+      case 'resize':
+        return VolumeActionPostBaseType.resize;
+      default:
+        throw ArgumentError('Unknown VolumeActionPostBaseType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case VolumeActionPostBaseType.attach: return 'attach';
-      case VolumeActionPostBaseType.detach: return 'detach';
-      case VolumeActionPostBaseType.resize: return 'resize';
+      case VolumeActionPostBaseType.attach:
+        return 'attach';
+      case VolumeActionPostBaseType.detach:
+        return 'detach';
+      case VolumeActionPostBaseType.resize:
+        return 'resize';
     }
   }
 
@@ -159,12 +182,12 @@ enum VolumeActionPostBaseType {
 
 /// The region in which the VPC NAT gateway is created.
 final class VpcNatGatewayCreateRegion {
-
   final String value;
 
   const VpcNatGatewayCreateRegion._(this.value);
 
-  factory VpcNatGatewayCreateRegion.fromJson(String value) => VpcNatGatewayCreateRegion._(value);
+  factory VpcNatGatewayCreateRegion.fromJson(String value) =>
+      VpcNatGatewayCreateRegion._(value);
 
   static const nyc1 = VpcNatGatewayCreateRegion._('nyc1');
   static const nyc2 = VpcNatGatewayCreateRegion._('nyc2');
@@ -184,43 +207,49 @@ final class VpcNatGatewayCreateRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcNatGatewayCreateRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcNatGatewayCreateRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the VPC NAT gateway.
 final class VpcNatGatewayCreateType {
-
   final String value;
 
   const VpcNatGatewayCreateType._(this.value);
 
-  factory VpcNatGatewayCreateType.fromJson(String value) => VpcNatGatewayCreateType._(value);
+  factory VpcNatGatewayCreateType.fromJson(String value) =>
+      VpcNatGatewayCreateType._(value);
 
   static const public = VpcNatGatewayCreateType._('PUBLIC');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcNatGatewayCreateType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcNatGatewayCreateType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The region in which the VPC NAT gateway is created.
 final class VpcNatGatewayGetRegion {
-
   final String value;
 
   const VpcNatGatewayGetRegion._(this.value);
 
-  factory VpcNatGatewayGetRegion.fromJson(String value) => VpcNatGatewayGetRegion._(value);
+  factory VpcNatGatewayGetRegion.fromJson(String value) =>
+      VpcNatGatewayGetRegion._(value);
 
   static const nyc1 = VpcNatGatewayGetRegion._('nyc1');
   static const nyc2 = VpcNatGatewayGetRegion._('nyc2');
@@ -240,22 +269,25 @@ final class VpcNatGatewayGetRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcNatGatewayGetRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcNatGatewayGetRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current state of the VPC NAT gateway.
 final class VpcNatGatewayGetState {
-
   final String value;
 
   const VpcNatGatewayGetState._(this.value);
 
-  factory VpcNatGatewayGetState.fromJson(String value) => VpcNatGatewayGetState._(value);
+  factory VpcNatGatewayGetState.fromJson(String value) =>
+      VpcNatGatewayGetState._(value);
 
   static const new_ = VpcNatGatewayGetState._('NEW');
   static const provisioning = VpcNatGatewayGetState._('PROVISIONING');
@@ -266,31 +298,37 @@ final class VpcNatGatewayGetState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcNatGatewayGetState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcNatGatewayGetState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the VPC NAT gateway.
 final class VpcNatGatewayGetType {
-
   final String value;
 
   const VpcNatGatewayGetType._(this.value);
 
-  factory VpcNatGatewayGetType.fromJson(String value) => VpcNatGatewayGetType._(value);
+  factory VpcNatGatewayGetType.fromJson(String value) =>
+      VpcNatGatewayGetType._(value);
 
   static const public = VpcNatGatewayGetType._('PUBLIC');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcNatGatewayGetType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcNatGatewayGetType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

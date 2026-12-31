@@ -11,21 +11,29 @@ class ApiDeleteAnthropicAPIKeyOutput implements SdkJsonModel {
 
   const ApiDeleteAnthropicAPIKeyOutput({this.apiKeyInfo});
 
-  ApiDeleteAnthropicAPIKeyOutput Function({ApiAnthropicAPIKeyInfo? apiKeyInfo}) get copyWith => _copyWith;
+  ApiDeleteAnthropicAPIKeyOutput Function({ApiAnthropicAPIKeyInfo? apiKeyInfo})
+      get copyWith => _copyWith;
 
-  ApiDeleteAnthropicAPIKeyOutput _copyWith({Object? apiKeyInfo = sdkOmittedValue}) => ApiDeleteAnthropicAPIKeyOutput(
-    apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue) ? this.apiKeyInfo : apiKeyInfo as ApiAnthropicAPIKeyInfo?,
-  );
+  ApiDeleteAnthropicAPIKeyOutput _copyWith(
+          {Object? apiKeyInfo = sdkOmittedValue}) =>
+      ApiDeleteAnthropicAPIKeyOutput(
+        apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue)
+            ? this.apiKeyInfo
+            : apiKeyInfo as ApiAnthropicAPIKeyInfo?,
+      );
 
   factory ApiDeleteAnthropicAPIKeyOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiDeleteAnthropicAPIKeyOutput(
-    apiKeyInfo: json['api_key_info'] != null ? ApiAnthropicAPIKeyInfo.fromJson(
-      json['api_key_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiDeleteAnthropicAPIKeyOutput(
+            apiKeyInfo: json['api_key_info'] != null
+                ? ApiAnthropicAPIKeyInfo.fromJson(
+                    json['api_key_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
-  };
+        if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
+      };
 }

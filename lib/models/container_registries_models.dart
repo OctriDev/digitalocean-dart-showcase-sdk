@@ -11,20 +11,30 @@ class AllRegistriesInfo implements SdkJsonModel {
 
   const AllRegistriesInfo({this.registries});
 
-  AllRegistriesInfo Function({List<Registry>? registries}) get copyWith => _copyWith;
+  AllRegistriesInfo Function({List<Registry>? registries}) get copyWith =>
+      _copyWith;
 
-  AllRegistriesInfo _copyWith({Object? registries = sdkOmittedValue}) => AllRegistriesInfo(
-    registries: identical(registries, sdkOmittedValue) ? this.registries : registries as List<Registry>?,
-  );
+  AllRegistriesInfo _copyWith({Object? registries = sdkOmittedValue}) =>
+      AllRegistriesInfo(
+        registries: identical(registries, sdkOmittedValue)
+            ? this.registries
+            : registries as List<Registry>?,
+      );
 
-  factory AllRegistriesInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllRegistriesInfo(
-    registries: (json['registries'] as List?)?.map((e) => Registry.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AllRegistriesInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllRegistriesInfo(
+            registries: (json['registries'] as List?)
+                ?.map((e) => Registry.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registries case final value?) 'registries': value.map((item) => item.toJson()).toList(),
-  };
+        if (registries case final value?)
+          'registries': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `Multiregistry` API schema.
@@ -32,12 +42,16 @@ class Multiregistry implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
   final String? name;
+
   /// A time value given in ISO8601 combined date and time format that represents when the registry was created.
   final String? createdAt;
+
   /// Slug of the region where registry data is stored
   final String? region;
+
   /// The amount of storage used in the registry in bytes.
   final int? storageUsageBytes;
+
   /// The time at which the storage usage was updated. Storage usage is calculated asynchronously, and may not
   /// immediately reflect pushes to the registry.
   final String? storageUsageBytesUpdatedAt;
@@ -64,36 +78,49 @@ class Multiregistry implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? storageUsageBytes = sdkOmittedValue,
     Object? storageUsageBytesUpdatedAt = sdkOmittedValue,
-  }) => Multiregistry(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    storageUsageBytes: identical(
-      storageUsageBytes,
-      sdkOmittedValue,
-    ) ? this.storageUsageBytes : storageUsageBytes as int?,
-    storageUsageBytesUpdatedAt: identical(
-      storageUsageBytesUpdatedAt,
-      sdkOmittedValue,
-    ) ? this.storageUsageBytesUpdatedAt : storageUsageBytesUpdatedAt as String?,
-  );
+  }) =>
+      Multiregistry(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        storageUsageBytes: identical(
+          storageUsageBytes,
+          sdkOmittedValue,
+        )
+            ? this.storageUsageBytes
+            : storageUsageBytes as int?,
+        storageUsageBytesUpdatedAt: identical(
+          storageUsageBytesUpdatedAt,
+          sdkOmittedValue,
+        )
+            ? this.storageUsageBytesUpdatedAt
+            : storageUsageBytesUpdatedAt as String?,
+      );
 
-  factory Multiregistry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Multiregistry(
-    name: json['name'] as String?,
-    createdAt: json['created_at'] as String?,
-    region: json['region'] as String?,
-    storageUsageBytes: (json['storage_usage_bytes'] as num?)?.toInt(),
-    storageUsageBytesUpdatedAt: json['storage_usage_bytes_updated_at'] as String?,
-  ), json);
+  factory Multiregistry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Multiregistry(
+        name: json['name'] as String?,
+        createdAt: json['created_at'] as String?,
+        region: json['region'] as String?,
+        storageUsageBytes: (json['storage_usage_bytes'] as num?)?.toInt(),
+        storageUsageBytesUpdatedAt:
+            json['storage_usage_bytes_updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (region case final value?) 'region': value,
-    if (storageUsageBytes case final value?) 'storage_usage_bytes': value,
-    if (storageUsageBytesUpdatedAt case final value?) 'storage_usage_bytes_updated_at': value,
-  };
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (region case final value?) 'region': value,
+        if (storageUsageBytes case final value?) 'storage_usage_bytes': value,
+        if (storageUsageBytesUpdatedAt case final value?)
+          'storage_usage_bytes_updated_at': value,
+      };
 }
 
 /// Typed representation of the `MultiregistryCreate` API schema.
@@ -101,12 +128,15 @@ class MultiregistryCreate implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
   final String name;
+
   /// The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
   final MultiregistryCreateSubscriptionTierSlug? subscriptionTierSlug;
+
   /// Slug of the region where registry data is stored. When not provided, a region will be selected.
   final MultiregistryCreateRegion? region;
 
-  const MultiregistryCreate({required this.name, this.subscriptionTierSlug, this.region});
+  const MultiregistryCreate(
+      {required this.name, this.subscriptionTierSlug, this.region});
 
   MultiregistryCreate Function({
     String name,
@@ -118,29 +148,41 @@ class MultiregistryCreate implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? subscriptionTierSlug = sdkOmittedValue,
     Object? region = sdkOmittedValue,
-  }) => MultiregistryCreate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    subscriptionTierSlug: identical(
-      subscriptionTierSlug,
-      sdkOmittedValue,
-    ) ? this.subscriptionTierSlug : subscriptionTierSlug as MultiregistryCreateSubscriptionTierSlug?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as MultiregistryCreateRegion?,
-  );
+  }) =>
+      MultiregistryCreate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        subscriptionTierSlug: identical(
+          subscriptionTierSlug,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionTierSlug
+            : subscriptionTierSlug as MultiregistryCreateSubscriptionTierSlug?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as MultiregistryCreateRegion?,
+      );
 
-  factory MultiregistryCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MultiregistryCreate(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    subscriptionTierSlug: json['subscription_tier_slug'] != null ? MultiregistryCreateSubscriptionTierSlug.fromJson(
-      json['subscription_tier_slug'] as String
-    ) : null,
-    region: json['region'] != null ? MultiregistryCreateRegion.fromJson(json['region'] as String) : null,
-  ), json);
+  factory MultiregistryCreate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MultiregistryCreate(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            subscriptionTierSlug: json['subscription_tier_slug'] != null
+                ? MultiregistryCreateSubscriptionTierSlug.fromJson(
+                    json['subscription_tier_slug'] as String)
+                : null,
+            region: json['region'] != null
+                ? MultiregistryCreateRegion.fromJson(json['region'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (subscriptionTierSlug case final value?) 'subscription_tier_slug': value.toJson(),
-    if (region case final value?) 'region': value.toJson(),
-  };
+        'name': name,
+        if (subscriptionTierSlug case final value?)
+          'subscription_tier_slug': value.toJson(),
+        if (region case final value?) 'region': value.toJson(),
+      };
 }
 
 /// Typed representation of the `MultiregistryInfo` API schema.
@@ -150,18 +192,28 @@ class MultiregistryInfo implements SdkJsonModel {
 
   const MultiregistryInfo({this.registry});
 
-  MultiregistryInfo Function({Multiregistry? registry}) get copyWith => _copyWith;
+  MultiregistryInfo Function({Multiregistry? registry}) get copyWith =>
+      _copyWith;
 
-  MultiregistryInfo _copyWith({Object? registry = sdkOmittedValue}) => MultiregistryInfo(
-    registry: identical(registry, sdkOmittedValue) ? this.registry : registry as Multiregistry?,
-  );
+  MultiregistryInfo _copyWith({Object? registry = sdkOmittedValue}) =>
+      MultiregistryInfo(
+        registry: identical(registry, sdkOmittedValue)
+            ? this.registry
+            : registry as Multiregistry?,
+      );
 
-  factory MultiregistryInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MultiregistryInfo(
-    registry: json['registry'] != null ? Multiregistry.fromJson(json['registry'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MultiregistryInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MultiregistryInfo(
+            registry: json['registry'] != null
+                ? Multiregistry.fromJson(
+                    json['registry'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registry case final value?) 'registry': value.toJson(),
-  };
+        if (registry case final value?) 'registry': value.toJson(),
+      };
 }

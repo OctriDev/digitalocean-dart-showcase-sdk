@@ -14,27 +14,35 @@ class Databases implements SdkJsonModel {
   Databases Function({List<Database>? dbs}) get copyWith => _copyWith;
 
   Databases _copyWith({Object? dbs = sdkOmittedValue}) => Databases(
-    dbs: identical(dbs, sdkOmittedValue) ? this.dbs : dbs as List<Database>?,
-  );
+        dbs:
+            identical(dbs, sdkOmittedValue) ? this.dbs : dbs as List<Database>?,
+      );
 
-  factory Databases.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Databases(
-    dbs: (json['dbs'] as List?)?.map((e) => Database.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory Databases.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Databases(
+        dbs: (json['dbs'] as List?)
+            ?.map((e) => Database.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dbs case final value?) 'dbs': value.map((item) => item.toJson()).toList(),
-  };
+        if (dbs case final value?)
+          'dbs': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Typed representation of the `DatabasesBasicAuthCredentials` API schema.
 class DatabasesBasicAuthCredentials implements SdkJsonModel {
   /// basic authentication username for metrics HTTP endpoint
   final String? basicAuthUsername;
+
   /// basic authentication password for metrics HTTP endpoint
   final String? basicAuthPassword;
 
-  const DatabasesBasicAuthCredentials({this.basicAuthUsername, this.basicAuthPassword});
+  const DatabasesBasicAuthCredentials(
+      {this.basicAuthUsername, this.basicAuthPassword});
 
   DatabasesBasicAuthCredentials Function({
     String? basicAuthUsername,
@@ -44,26 +52,33 @@ class DatabasesBasicAuthCredentials implements SdkJsonModel {
   DatabasesBasicAuthCredentials _copyWith({
     Object? basicAuthUsername = sdkOmittedValue,
     Object? basicAuthPassword = sdkOmittedValue,
-  }) => DatabasesBasicAuthCredentials(
-    basicAuthUsername: identical(
-      basicAuthUsername,
-      sdkOmittedValue,
-    ) ? this.basicAuthUsername : basicAuthUsername as String?,
-    basicAuthPassword: identical(
-      basicAuthPassword,
-      sdkOmittedValue,
-    ) ? this.basicAuthPassword : basicAuthPassword as String?,
-  );
+  }) =>
+      DatabasesBasicAuthCredentials(
+        basicAuthUsername: identical(
+          basicAuthUsername,
+          sdkOmittedValue,
+        )
+            ? this.basicAuthUsername
+            : basicAuthUsername as String?,
+        basicAuthPassword: identical(
+          basicAuthPassword,
+          sdkOmittedValue,
+        )
+            ? this.basicAuthPassword
+            : basicAuthPassword as String?,
+      );
 
   factory DatabasesBasicAuthCredentials.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesBasicAuthCredentials(
-    basicAuthUsername: json['basic_auth_username'] as String?,
-    basicAuthPassword: json['basic_auth_password'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          DatabasesBasicAuthCredentials(
+            basicAuthUsername: json['basic_auth_username'] as String?,
+            basicAuthPassword: json['basic_auth_password'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (basicAuthUsername case final value?) 'basic_auth_username': value,
-    if (basicAuthPassword case final value?) 'basic_auth_password': value,
-  };
+        if (basicAuthUsername case final value?) 'basic_auth_username': value,
+        if (basicAuthPassword case final value?) 'basic_auth_password': value,
+      };
 }

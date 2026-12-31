@@ -8,10 +8,13 @@ part of 'add_ons.dart';
 class AddonsDimensionVolumeWithPrice implements SdkJsonModel {
   /// Unique identifier for the addon.
   final int id;
+
   /// The minimum volume for the volume pricing tier.
   final int lowVolume;
+
   /// The maximum volume for the volume pricing tier.
   final int maxVolume;
+
   /// The price per unit for the volume tier in US dollars.
   final String pricePerUnit;
 
@@ -34,26 +37,38 @@ class AddonsDimensionVolumeWithPrice implements SdkJsonModel {
     Object? lowVolume = sdkOmittedValue,
     Object? maxVolume = sdkOmittedValue,
     Object? pricePerUnit = sdkOmittedValue,
-  }) => AddonsDimensionVolumeWithPrice(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    lowVolume: identical(lowVolume, sdkOmittedValue) ? this.lowVolume : lowVolume as int,
-    maxVolume: identical(maxVolume, sdkOmittedValue) ? this.maxVolume : maxVolume as int,
-    pricePerUnit: identical(pricePerUnit, sdkOmittedValue) ? this.pricePerUnit : pricePerUnit as String,
-  );
+  }) =>
+      AddonsDimensionVolumeWithPrice(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        lowVolume: identical(lowVolume, sdkOmittedValue)
+            ? this.lowVolume
+            : lowVolume as int,
+        maxVolume: identical(maxVolume, sdkOmittedValue)
+            ? this.maxVolume
+            : maxVolume as int,
+        pricePerUnit: identical(pricePerUnit, sdkOmittedValue)
+            ? this.pricePerUnit
+            : pricePerUnit as String,
+      );
 
   factory AddonsDimensionVolumeWithPrice.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AddonsDimensionVolumeWithPrice(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    lowVolume: sdkRequired<int>((json['low_volume'] as num?)?.toInt(), 'low_volume'),
-    maxVolume: sdkRequired<int>((json['max_volume'] as num?)?.toInt(), 'max_volume'),
-    pricePerUnit: sdkRequired<String>(json['price_per_unit'] as String?, 'price_per_unit'),
-  ), json);
+      sdkKeepRawJson(
+          AddonsDimensionVolumeWithPrice(
+            id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+            lowVolume: sdkRequired<int>(
+                (json['low_volume'] as num?)?.toInt(), 'low_volume'),
+            maxVolume: sdkRequired<int>(
+                (json['max_volume'] as num?)?.toInt(), 'max_volume'),
+            pricePerUnit: sdkRequired<String>(
+                json['price_per_unit'] as String?, 'price_per_unit'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'low_volume': lowVolume,
-    'max_volume': maxVolume,
-    'price_per_unit': pricePerUnit,
-  };
+        'id': id,
+        'low_volume': lowVolume,
+        'max_volume': maxVolume,
+        'price_per_unit': pricePerUnit,
+      };
 }

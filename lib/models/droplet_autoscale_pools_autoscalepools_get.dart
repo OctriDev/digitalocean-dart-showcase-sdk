@@ -11,20 +11,28 @@ class ExistingAutoscalePool implements SdkJsonModel {
 
   const ExistingAutoscalePool({this.autoscalePool});
 
-  ExistingAutoscalePool Function({AutoscalePool? autoscalePool}) get copyWith => _copyWith;
+  ExistingAutoscalePool Function({AutoscalePool? autoscalePool}) get copyWith =>
+      _copyWith;
 
-  ExistingAutoscalePool _copyWith({Object? autoscalePool = sdkOmittedValue}) => ExistingAutoscalePool(
-    autoscalePool: identical(autoscalePool, sdkOmittedValue) ? this.autoscalePool : autoscalePool as AutoscalePool?,
-  );
+  ExistingAutoscalePool _copyWith({Object? autoscalePool = sdkOmittedValue}) =>
+      ExistingAutoscalePool(
+        autoscalePool: identical(autoscalePool, sdkOmittedValue)
+            ? this.autoscalePool
+            : autoscalePool as AutoscalePool?,
+      );
 
-  factory ExistingAutoscalePool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingAutoscalePool(
-    autoscalePool: json['autoscale_pool'] != null ? AutoscalePool.fromJson(
-      json['autoscale_pool'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ExistingAutoscalePool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExistingAutoscalePool(
+            autoscalePool: json['autoscale_pool'] != null
+                ? AutoscalePool.fromJson(
+                    json['autoscale_pool'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (autoscalePool case final value?) 'autoscale_pool': value.toJson(),
-  };
+        if (autoscalePool case final value?) 'autoscale_pool': value.toJson(),
+      };
 }

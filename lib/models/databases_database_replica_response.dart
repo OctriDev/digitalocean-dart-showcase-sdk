@@ -11,18 +11,28 @@ class DatabaseReplicaResponse implements SdkJsonModel {
 
   const DatabaseReplicaResponse({this.replica});
 
-  DatabaseReplicaResponse Function({DatabaseReplicaRead? replica}) get copyWith => _copyWith;
+  DatabaseReplicaResponse Function({DatabaseReplicaRead? replica})
+      get copyWith => _copyWith;
 
-  DatabaseReplicaResponse _copyWith({Object? replica = sdkOmittedValue}) => DatabaseReplicaResponse(
-    replica: identical(replica, sdkOmittedValue) ? this.replica : replica as DatabaseReplicaRead?,
-  );
+  DatabaseReplicaResponse _copyWith({Object? replica = sdkOmittedValue}) =>
+      DatabaseReplicaResponse(
+        replica: identical(replica, sdkOmittedValue)
+            ? this.replica
+            : replica as DatabaseReplicaRead?,
+      );
 
-  factory DatabaseReplicaResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseReplicaResponse(
-    replica: json['replica'] != null ? DatabaseReplicaRead.fromJson(json['replica'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DatabaseReplicaResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseReplicaResponse(
+            replica: json['replica'] != null
+                ? DatabaseReplicaRead.fromJson(
+                    json['replica'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (replica case final value?) 'replica': value.toJson(),
-  };
+        if (replica case final value?) 'replica': value.toJson(),
+      };
 }

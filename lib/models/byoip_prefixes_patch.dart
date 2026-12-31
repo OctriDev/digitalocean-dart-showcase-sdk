@@ -13,18 +13,24 @@ class ByoipPrefixUpdate implements SdkJsonModel {
 
   ByoipPrefixUpdate Function({bool? advertise}) get copyWith => _copyWith;
 
-  ByoipPrefixUpdate _copyWith({Object? advertise = sdkOmittedValue}) => ByoipPrefixUpdate(
-    advertise: identical(advertise, sdkOmittedValue) ? this.advertise : advertise as bool?,
-  );
+  ByoipPrefixUpdate _copyWith({Object? advertise = sdkOmittedValue}) =>
+      ByoipPrefixUpdate(
+        advertise: identical(advertise, sdkOmittedValue)
+            ? this.advertise
+            : advertise as bool?,
+      );
 
-  factory ByoipPrefixUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ByoipPrefixUpdate(
-    advertise: json['advertise'] as bool?,
-  ), json);
+  factory ByoipPrefixUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ByoipPrefixUpdate(
+            advertise: json['advertise'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (advertise case final value?) 'advertise': value,
-  };
+        if (advertise case final value?) 'advertise': value,
+      };
 }
 
 /// Typed representation of the `ByoipPrefixUpdateResponse` API schema.
@@ -34,20 +40,29 @@ class ByoipPrefixUpdateResponse implements SdkJsonModel {
 
   const ByoipPrefixUpdateResponse({this.byoipPrefix});
 
-  ByoipPrefixUpdateResponse Function({ByoipPrefix? byoipPrefix}) get copyWith => _copyWith;
+  ByoipPrefixUpdateResponse Function({ByoipPrefix? byoipPrefix}) get copyWith =>
+      _copyWith;
 
-  ByoipPrefixUpdateResponse _copyWith({Object? byoipPrefix = sdkOmittedValue}) => ByoipPrefixUpdateResponse(
-    byoipPrefix: identical(byoipPrefix, sdkOmittedValue) ? this.byoipPrefix : byoipPrefix as ByoipPrefix?,
-  );
+  ByoipPrefixUpdateResponse _copyWith(
+          {Object? byoipPrefix = sdkOmittedValue}) =>
+      ByoipPrefixUpdateResponse(
+        byoipPrefix: identical(byoipPrefix, sdkOmittedValue)
+            ? this.byoipPrefix
+            : byoipPrefix as ByoipPrefix?,
+      );
 
-  factory ByoipPrefixUpdateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ByoipPrefixUpdateResponse(
-    byoipPrefix: json['byoip_prefix'] != null ? ByoipPrefix.fromJson(
-      json['byoip_prefix'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ByoipPrefixUpdateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ByoipPrefixUpdateResponse(
+            byoipPrefix: json['byoip_prefix'] != null
+                ? ByoipPrefix.fromJson(
+                    json['byoip_prefix'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (byoipPrefix case final value?) 'byoip_prefix': value.toJson(),
-  };
+        if (byoipPrefix case final value?) 'byoip_prefix': value.toJson(),
+      };
 }

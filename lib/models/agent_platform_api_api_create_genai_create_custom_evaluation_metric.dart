@@ -9,12 +9,15 @@ class ApiCreateCustomEvaluationMetricInputPublic implements SdkJsonModel {
   /// Configuration for a custom model-evaluation metric scored by an LLM judge.
   /// Prompt and model response are always included in the judge context.
   final ApiCustomEvaluationMetricConfig? config;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// Optional `string` value serialized in the `metric_name` wire field.
   final String? metricName;
 
-  const ApiCreateCustomEvaluationMetricInputPublic({this.config, this.description, this.metricName});
+  const ApiCreateCustomEvaluationMetricInputPublic(
+      {this.config, this.description, this.metricName});
 
   ApiCreateCustomEvaluationMetricInputPublic Function({
     ApiCustomEvaluationMetricConfig? config,
@@ -26,27 +29,38 @@ class ApiCreateCustomEvaluationMetricInputPublic implements SdkJsonModel {
     Object? config = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? metricName = sdkOmittedValue,
-  }) => ApiCreateCustomEvaluationMetricInputPublic(
-    config: identical(config, sdkOmittedValue) ? this.config : config as ApiCustomEvaluationMetricConfig?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    metricName: identical(metricName, sdkOmittedValue) ? this.metricName : metricName as String?,
-  );
+  }) =>
+      ApiCreateCustomEvaluationMetricInputPublic(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as ApiCustomEvaluationMetricConfig?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        metricName: identical(metricName, sdkOmittedValue)
+            ? this.metricName
+            : metricName as String?,
+      );
 
-  factory ApiCreateCustomEvaluationMetricInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateCustomEvaluationMetricInputPublic(
-    config: json['config'] != null
-      ? ApiCustomEvaluationMetricConfig.fromJson(json['config'] as Map<String, dynamic>)
-      : null,
-    description: json['description'] as String?,
-    metricName: json['metric_name'] as String?,
-  ), json);
+  factory ApiCreateCustomEvaluationMetricInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateCustomEvaluationMetricInputPublic(
+            config: json['config'] != null
+                ? ApiCustomEvaluationMetricConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+            description: json['description'] as String?,
+            metricName: json['metric_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-    if (description case final value?) 'description': value,
-    if (metricName case final value?) 'metric_name': value,
-  };
+        if (config case final value?) 'config': value.toJson(),
+        if (description case final value?) 'description': value,
+        if (metricName case final value?) 'metric_name': value,
+      };
 }
 
 /// Typed representation of the `ApiCreateCustomEvaluationMetricOutput` API schema.
@@ -56,21 +70,30 @@ class ApiCreateCustomEvaluationMetricOutput implements SdkJsonModel {
 
   const ApiCreateCustomEvaluationMetricOutput({this.metric});
 
-  ApiCreateCustomEvaluationMetricOutput Function({ApiEvaluationMetric? metric}) get copyWith => _copyWith;
+  ApiCreateCustomEvaluationMetricOutput Function({ApiEvaluationMetric? metric})
+      get copyWith => _copyWith;
 
   ApiCreateCustomEvaluationMetricOutput _copyWith(
-    {Object? metric = sdkOmittedValue}
-  ) => ApiCreateCustomEvaluationMetricOutput(
-    metric: identical(metric, sdkOmittedValue) ? this.metric : metric as ApiEvaluationMetric?,
-  );
+          {Object? metric = sdkOmittedValue}) =>
+      ApiCreateCustomEvaluationMetricOutput(
+        metric: identical(metric, sdkOmittedValue)
+            ? this.metric
+            : metric as ApiEvaluationMetric?,
+      );
 
-  factory ApiCreateCustomEvaluationMetricOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateCustomEvaluationMetricOutput(
-    metric: json['metric'] != null ? ApiEvaluationMetric.fromJson(json['metric'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiCreateCustomEvaluationMetricOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateCustomEvaluationMetricOutput(
+            metric: json['metric'] != null
+                ? ApiEvaluationMetric.fromJson(
+                    json['metric'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metric case final value?) 'metric': value.toJson(),
-  };
+        if (metric case final value?) 'metric': value.toJson(),
+      };
 }

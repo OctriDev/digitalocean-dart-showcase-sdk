@@ -13,16 +13,20 @@ class ApiDeleteModelRouterOutput implements SdkJsonModel {
 
   ApiDeleteModelRouterOutput Function({String? uuid}) get copyWith => _copyWith;
 
-  ApiDeleteModelRouterOutput _copyWith({Object? uuid = sdkOmittedValue}) => ApiDeleteModelRouterOutput(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  ApiDeleteModelRouterOutput _copyWith({Object? uuid = sdkOmittedValue}) =>
+      ApiDeleteModelRouterOutput(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiDeleteModelRouterOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiDeleteModelRouterOutput(
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiDeleteModelRouterOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDeleteModelRouterOutput(
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+      };
 }

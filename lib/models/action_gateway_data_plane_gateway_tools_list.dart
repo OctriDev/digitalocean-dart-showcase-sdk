@@ -8,13 +8,16 @@ part of 'action_gateway_data_plane.dart';
 class ListSessionToolsResponse implements SdkJsonModel {
   /// The catalog version.
   final String? version;
+
   /// Tools ordered by name.
   final List<SessionTool>? tools;
+
   /// An opaque cursor for the next page of results. Pass it back verbatim as `page_token`. It is empty on the last
   /// page.
   final String? nextPageToken;
 
-  const ListSessionToolsResponse({this.version, this.tools, this.nextPageToken});
+  const ListSessionToolsResponse(
+      {this.version, this.tools, this.nextPageToken});
 
   ListSessionToolsResponse Function({
     String? version,
@@ -26,47 +29,69 @@ class ListSessionToolsResponse implements SdkJsonModel {
     Object? version = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListSessionToolsResponse(
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<SessionTool>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListSessionToolsResponse(
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<SessionTool>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
-  factory ListSessionToolsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListSessionToolsResponse(
-    version: json['version'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => SessionTool.fromJson(e as Map<String, dynamic>)).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+  factory ListSessionToolsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSessionToolsResponse(
+            version: json['version'] as String?,
+            tools: (json['tools'] as List?)
+                ?.map((e) => SessionTool.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (version case final value?) 'version': value,
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (version case final value?) 'version': value,
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 /// A catalog tool the session can call, in MCP tool format plus Action Gateway fields.
 class SessionTool implements SdkJsonModel {
   /// The provider-qualified tool name. Pass it as `tool` to invoke the tool.
   final String? name;
+
   /// Optional `string` value serialized in the `title` wire field.
   final String? title;
+
   /// Optional `string` value serialized in the `description` wire field.
   final String? description;
+
   /// The JSON Schema for the tool's `arguments`.
   final Map<String, Object?>? inputSchema;
+
   /// The JSON Schema for the tool's output, or for the output view bound to the tool in the session.
   final Map<String, Object?>? outputSchema;
+
   /// Advisory hints about a tool's behavior, with the meaning of MCP tool annotations. Do not rely on them for security
   /// decisions.
   final ToolAnnotations? annotations;
+
   /// Additional tool metadata.
   final Map<String, Object?>? meta;
+
   /// The immutable tool version.
   final String? version;
+
   /// Whether the tool can run alongside other calls in one invoke request.
   final bool? parallelizable;
+
   /// Optional `boolean` value serialized in the `streamingSafe` wire field.
   final bool? streamingSafe;
 
@@ -107,51 +132,75 @@ class SessionTool implements SdkJsonModel {
     Object? version = sdkOmittedValue,
     Object? parallelizable = sdkOmittedValue,
     Object? streamingSafe = sdkOmittedValue,
-  }) => SessionTool(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, Object?>?,
-    outputSchema: identical(outputSchema, sdkOmittedValue) ? this.outputSchema : outputSchema as Map<String, Object?>?,
-    annotations: identical(annotations, sdkOmittedValue) ? this.annotations : annotations as ToolAnnotations?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as Map<String, Object?>?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    parallelizable: identical(parallelizable, sdkOmittedValue) ? this.parallelizable : parallelizable as bool?,
-    streamingSafe: identical(streamingSafe, sdkOmittedValue) ? this.streamingSafe : streamingSafe as bool?,
-  );
+  }) =>
+      SessionTool(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, Object?>?,
+        outputSchema: identical(outputSchema, sdkOmittedValue)
+            ? this.outputSchema
+            : outputSchema as Map<String, Object?>?,
+        annotations: identical(annotations, sdkOmittedValue)
+            ? this.annotations
+            : annotations as ToolAnnotations?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as Map<String, Object?>?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        parallelizable: identical(parallelizable, sdkOmittedValue)
+            ? this.parallelizable
+            : parallelizable as bool?,
+        streamingSafe: identical(streamingSafe, sdkOmittedValue)
+            ? this.streamingSafe
+            : streamingSafe as bool?,
+      );
 
-  factory SessionTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionTool(
-    name: json['name'] as String?,
-    title: json['title'] as String?,
-    description: json['description'] as String?,
-    inputSchema: json['inputSchema'] == null
-      ? null
-      : Map<String, dynamic>.from(json['inputSchema'] as Map).map((key, value) => MapEntry(key, value)),
-    outputSchema: json['outputSchema'] == null
-      ? null
-      : Map<String, dynamic>.from(json['outputSchema'] as Map).map((key, value) => MapEntry(key, value)),
-    annotations: json['annotations'] != null ? ToolAnnotations.fromJson(
-      json['annotations'] as Map<String, dynamic>
-    ) : null,
-    meta: json['_meta'] == null
-      ? null
-      : Map<String, dynamic>.from(json['_meta'] as Map).map((key, value) => MapEntry(key, value)),
-    version: json['version'] as String?,
-    parallelizable: json['parallelizable'] as bool?,
-    streamingSafe: json['streamingSafe'] as bool?,
-  ), json);
+  factory SessionTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SessionTool(
+        name: json['name'] as String?,
+        title: json['title'] as String?,
+        description: json['description'] as String?,
+        inputSchema: json['inputSchema'] == null
+            ? null
+            : Map<String, dynamic>.from(json['inputSchema'] as Map)
+                .map((key, value) => MapEntry(key, value)),
+        outputSchema: json['outputSchema'] == null
+            ? null
+            : Map<String, dynamic>.from(json['outputSchema'] as Map)
+                .map((key, value) => MapEntry(key, value)),
+        annotations: json['annotations'] != null
+            ? ToolAnnotations.fromJson(
+                json['annotations'] as Map<String, dynamic>)
+            : null,
+        meta: json['_meta'] == null
+            ? null
+            : Map<String, dynamic>.from(json['_meta'] as Map)
+                .map((key, value) => MapEntry(key, value)),
+        version: json['version'] as String?,
+        parallelizable: json['parallelizable'] as bool?,
+        streamingSafe: json['streamingSafe'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (title case final value?) 'title': value,
-    if (description case final value?) 'description': value,
-    if (inputSchema case final value?) 'inputSchema': value,
-    if (outputSchema case final value?) 'outputSchema': value,
-    if (annotations case final value?) 'annotations': value.toJson(),
-    if (meta case final value?) '_meta': value,
-    if (version case final value?) 'version': value,
-    if (parallelizable case final value?) 'parallelizable': value,
-    if (streamingSafe case final value?) 'streamingSafe': value,
-  };
+        if (name case final value?) 'name': value,
+        if (title case final value?) 'title': value,
+        if (description case final value?) 'description': value,
+        if (inputSchema case final value?) 'inputSchema': value,
+        if (outputSchema case final value?) 'outputSchema': value,
+        if (annotations case final value?) 'annotations': value.toJson(),
+        if (meta case final value?) '_meta': value,
+        if (version case final value?) 'version': value,
+        if (parallelizable case final value?) 'parallelizable': value,
+        if (streamingSafe case final value?) 'streamingSafe': value,
+      };
 }

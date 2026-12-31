@@ -26,17 +26,18 @@ Future<SshKeysAll> sshKeysList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'sshKeysList',
-          fromJsonRaw: (value) => SshKeysAll.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SshKeysAll.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To add a new SSH public key to your DigitalOcean account, send a POST request to `/v2/account/keys`. Set the `name`
 /// attribute to the name you wish to use and the `public_key` attribute to the full public key you are adding.
@@ -54,17 +55,18 @@ Future<SshKeysNew> sshKeysCreate(ClientConfig config,
           config: config,
           body: {'public_key': publicKey, 'name': name},
           operationId: 'sshKeysCreate',
-          fromJsonRaw: (value) => SshKeysNew.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SshKeysNew.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To get information about a key, send a GET request to `/v2/account/keys/$KEY_ID` or
 /// `/v2/account/keys/$KEY_FINGERPRINT`. The response will be a JSON object with the key `ssh_key` and value an ssh_key
@@ -74,23 +76,24 @@ Future<SshKeysNew> sshKeysCreate(ClientConfig config,
 Future<SshKeysExisting> sshKeysGet(ClientConfig config,
     {required SshKeysGetSshKeyIdentifier sshKeyIdentifier,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SshKeysExisting>('GET',
+  return (await sdkRequest<SshKeysExisting>(
+          'GET',
           '/v2/account/keys'
-'/${SdkUtils.pathSegment('ssh_key_identifier', sshKeyIdentifier)}',
+              '/${SdkUtils.pathSegment('ssh_key_identifier', sshKeyIdentifier)}',
           config: config,
           operationId: 'sshKeysGet',
-          fromJsonRaw: (value) => SshKeysExisting.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SshKeysExisting.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
-
 
 /// To update the name of an SSH key, send a PUT request to either `/v2/account/keys/$SSH_KEY_ID` or
 /// `/v2/account/keys/$SSH_KEY_FINGERPRINT`. Set the `name` attribute to the new name you want to use.
@@ -102,24 +105,26 @@ Future<SshKeysExisting> sshKeysUpdate(ClientConfig config,
     {required SshKeysGetSshKeyIdentifier sshKeyIdentifier,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SshKeysExisting>('PUT',
+  return (await sdkRequest<SshKeysExisting>(
+          'PUT',
           '/v2/account/keys'
-'/${SdkUtils.pathSegment('ssh_key_identifier', sshKeyIdentifier)}',
+              '/${SdkUtils.pathSegment('ssh_key_identifier', sshKeyIdentifier)}',
           config: config,
           body: {'name': SdkUtils.optional(name)},
           operationId: 'sshKeysUpdate',
-          fromJsonRaw: (value) => SshKeysExisting.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SshKeysExisting.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
-
 
 /// To destroy a public SSH key that you have in your account, send a DELETE request to `/v2/account/keys/$KEY_ID` or
 /// `/v2/account/keys/$KEY_FINGERPRINT`. A 204 status will be returned, indicating that the action was successful and
@@ -129,19 +134,20 @@ Future<SshKeysExisting> sshKeysUpdate(ClientConfig config,
 Future<void> sshKeysDelete(ClientConfig config,
     {required SshKeysGetSshKeyIdentifier sshKeyIdentifier,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/account/keys'
-'/${SdkUtils.pathSegment('ssh_key_identifier', sshKeyIdentifier)}',
+              '/${SdkUtils.pathSegment('ssh_key_identifier', sshKeyIdentifier)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'sshKeysDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

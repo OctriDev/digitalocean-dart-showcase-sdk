@@ -7,8 +7,10 @@ part of 'inline.dart';
 class InsightsPostPromLabelsRequestBody implements SdkJsonModel {
   /// Optional start timestamp.
   final String? start;
+
   /// Optional end timestamp.
   final String? end;
+
   /// Optional series selectors.
   final List<String>? match;
 
@@ -24,36 +26,46 @@ class InsightsPostPromLabelsRequestBody implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? end = sdkOmittedValue,
     Object? match = sdkOmittedValue,
-  }) => InsightsPostPromLabelsRequestBody(
-    start: identical(start, sdkOmittedValue) ? this.start : start as String?,
-    end: identical(end, sdkOmittedValue) ? this.end : end as String?,
-    match: identical(match, sdkOmittedValue) ? this.match : match as List<String>?,
-  );
+  }) =>
+      InsightsPostPromLabelsRequestBody(
+        start:
+            identical(start, sdkOmittedValue) ? this.start : start as String?,
+        end: identical(end, sdkOmittedValue) ? this.end : end as String?,
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as List<String>?,
+      );
 
-  factory InsightsPostPromLabelsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InsightsPostPromLabelsRequestBody(
-    start: json['start'] as String?,
-    end: json['end'] as String?,
-    match: (json['match[]'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory InsightsPostPromLabelsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InsightsPostPromLabelsRequestBody(
+            start: json['start'] as String?,
+            end: json['end'] as String?,
+            match: (json['match[]'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (start case final value?) 'start': value,
-    if (end case final value?) 'end': value,
-    if (match case final value?) 'match[]': value,
-  };
+        if (start case final value?) 'start': value,
+        if (end case final value?) 'end': value,
+        if (match case final value?) 'match[]': value,
+      };
 }
 
 class InsightsPostPromSeriesRequestBody implements SdkJsonModel {
   /// One or more series selectors.
   final List<String> match;
+
   /// Optional start timestamp.
   final String? start;
+
   /// Optional end timestamp.
   final String? end;
 
-  const InsightsPostPromSeriesRequestBody({required this.match, this.start, this.end});
+  const InsightsPostPromSeriesRequestBody(
+      {required this.match, this.start, this.end});
 
   InsightsPostPromSeriesRequestBody Function({
     List<String> match,
@@ -65,25 +77,34 @@ class InsightsPostPromSeriesRequestBody implements SdkJsonModel {
     Object? match = sdkOmittedValue,
     Object? start = sdkOmittedValue,
     Object? end = sdkOmittedValue,
-  }) => InsightsPostPromSeriesRequestBody(
-    match: identical(match, sdkOmittedValue) ? this.match : match as List<String>,
-    start: identical(start, sdkOmittedValue) ? this.start : start as String?,
-    end: identical(end, sdkOmittedValue) ? this.end : end as String?,
-  );
+  }) =>
+      InsightsPostPromSeriesRequestBody(
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as List<String>,
+        start:
+            identical(start, sdkOmittedValue) ? this.start : start as String?,
+        end: identical(end, sdkOmittedValue) ? this.end : end as String?,
+      );
 
-  factory InsightsPostPromSeriesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InsightsPostPromSeriesRequestBody(
-    match: sdkRequired<List<String>>((json['match[]'] as List?)?.map((e) => e as String).toList(), 'match[]'),
-    start: json['start'] as String?,
-    end: json['end'] as String?,
-  ), json);
+  factory InsightsPostPromSeriesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InsightsPostPromSeriesRequestBody(
+            match: sdkRequired<List<String>>(
+                (json['match[]'] as List?)?.map((e) => e as String).toList(),
+                'match[]'),
+            start: json['start'] as String?,
+            end: json['end'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'match[]': match,
-    if (start case final value?) 'start': value,
-    if (end case final value?) 'end': value,
-  };
+        'match[]': match,
+        if (start case final value?) 'start': value,
+        if (end case final value?) 'end': value,
+      };
 }
 
 class SignalsUpdateTeamConsentRequestBody implements SdkJsonModel {
@@ -92,23 +113,29 @@ class SignalsUpdateTeamConsentRequestBody implements SdkJsonModel {
 
   const SignalsUpdateTeamConsentRequestBody({required this.enabled});
 
-  SignalsUpdateTeamConsentRequestBody Function({bool enabled}) get copyWith => _copyWith;
+  SignalsUpdateTeamConsentRequestBody Function({bool enabled}) get copyWith =>
+      _copyWith;
 
   SignalsUpdateTeamConsentRequestBody _copyWith(
-    {Object? enabled = sdkOmittedValue}
-  ) => SignalsUpdateTeamConsentRequestBody(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+          {Object? enabled = sdkOmittedValue}) =>
+      SignalsUpdateTeamConsentRequestBody(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory SignalsUpdateTeamConsentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SignalsUpdateTeamConsentRequestBody(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory SignalsUpdateTeamConsentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SignalsUpdateTeamConsentRequestBody(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 class SignalsUpdateConsentRequestBody implements SdkJsonModel {
@@ -117,21 +144,28 @@ class SignalsUpdateConsentRequestBody implements SdkJsonModel {
 
   const SignalsUpdateConsentRequestBody({required this.enabled});
 
-  SignalsUpdateConsentRequestBody Function({bool enabled}) get copyWith => _copyWith;
+  SignalsUpdateConsentRequestBody Function({bool enabled}) get copyWith =>
+      _copyWith;
 
-  SignalsUpdateConsentRequestBody _copyWith({Object? enabled = sdkOmittedValue}) => SignalsUpdateConsentRequestBody(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  SignalsUpdateConsentRequestBody _copyWith(
+          {Object? enabled = sdkOmittedValue}) =>
+      SignalsUpdateConsentRequestBody(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
   factory SignalsUpdateConsentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SignalsUpdateConsentRequestBody(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+      sdkKeepRawJson(
+          SignalsUpdateConsentRequestBody(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 class KubernetesUpgradeClusterRequestBody implements SdkJsonModel {
@@ -140,23 +174,29 @@ class KubernetesUpgradeClusterRequestBody implements SdkJsonModel {
 
   const KubernetesUpgradeClusterRequestBody({this.version});
 
-  KubernetesUpgradeClusterRequestBody Function({String? version}) get copyWith => _copyWith;
+  KubernetesUpgradeClusterRequestBody Function({String? version})
+      get copyWith => _copyWith;
 
   KubernetesUpgradeClusterRequestBody _copyWith(
-    {Object? version = sdkOmittedValue}
-  ) => KubernetesUpgradeClusterRequestBody(
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+          {Object? version = sdkOmittedValue}) =>
+      KubernetesUpgradeClusterRequestBody(
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory KubernetesUpgradeClusterRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(KubernetesUpgradeClusterRequestBody(
-    version: json['version'] as String?,
-  ), json);
+  factory KubernetesUpgradeClusterRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KubernetesUpgradeClusterRequestBody(
+            version: json['version'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (version case final value?) 'version': value,
-  };
+        if (version case final value?) 'version': value,
+      };
 }
 
 class KubernetesRecycleNodePoolRequestBody implements SdkJsonModel {
@@ -164,23 +204,29 @@ class KubernetesRecycleNodePoolRequestBody implements SdkJsonModel {
 
   const KubernetesRecycleNodePoolRequestBody({this.nodes});
 
-  KubernetesRecycleNodePoolRequestBody Function({List<String>? nodes}) get copyWith => _copyWith;
+  KubernetesRecycleNodePoolRequestBody Function({List<String>? nodes})
+      get copyWith => _copyWith;
 
   KubernetesRecycleNodePoolRequestBody _copyWith(
-    {Object? nodes = sdkOmittedValue}
-  ) => KubernetesRecycleNodePoolRequestBody(
-    nodes: identical(nodes, sdkOmittedValue) ? this.nodes : nodes as List<String>?,
-  );
+          {Object? nodes = sdkOmittedValue}) =>
+      KubernetesRecycleNodePoolRequestBody(
+        nodes: identical(nodes, sdkOmittedValue)
+            ? this.nodes
+            : nodes as List<String>?,
+      );
 
-  factory KubernetesRecycleNodePoolRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(KubernetesRecycleNodePoolRequestBody(
-    nodes: (json['nodes'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory KubernetesRecycleNodePoolRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KubernetesRecycleNodePoolRequestBody(
+            nodes: (json['nodes'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (nodes case final value?) 'nodes': value,
-  };
+        if (nodes case final value?) 'nodes': value,
+      };
 }
 
 class LoadBalancersAddDropletsRequestBody implements SdkJsonModel {
@@ -189,26 +235,34 @@ class LoadBalancersAddDropletsRequestBody implements SdkJsonModel {
 
   const LoadBalancersAddDropletsRequestBody({required this.dropletIds});
 
-  LoadBalancersAddDropletsRequestBody Function({List<int> dropletIds}) get copyWith => _copyWith;
+  LoadBalancersAddDropletsRequestBody Function({List<int> dropletIds})
+      get copyWith => _copyWith;
 
   LoadBalancersAddDropletsRequestBody _copyWith(
-    {Object? dropletIds = sdkOmittedValue}
-  ) => LoadBalancersAddDropletsRequestBody(
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>,
-  );
+          {Object? dropletIds = sdkOmittedValue}) =>
+      LoadBalancersAddDropletsRequestBody(
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>,
+      );
 
-  factory LoadBalancersAddDropletsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LoadBalancersAddDropletsRequestBody(
-    dropletIds: sdkRequired<List<int>>(
-      (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'droplet_ids',
-    ),
-  ), json);
+  factory LoadBalancersAddDropletsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LoadBalancersAddDropletsRequestBody(
+            dropletIds: sdkRequired<List<int>>(
+              (json['droplet_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'droplet_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplet_ids': dropletIds,
-  };
+        'droplet_ids': dropletIds,
+      };
 }
 
 class LoadBalancersRemoveDropletsRequestBody implements SdkJsonModel {
@@ -217,88 +271,116 @@ class LoadBalancersRemoveDropletsRequestBody implements SdkJsonModel {
 
   const LoadBalancersRemoveDropletsRequestBody({required this.dropletIds});
 
-  LoadBalancersRemoveDropletsRequestBody Function({List<int> dropletIds}) get copyWith => _copyWith;
+  LoadBalancersRemoveDropletsRequestBody Function({List<int> dropletIds})
+      get copyWith => _copyWith;
 
   LoadBalancersRemoveDropletsRequestBody _copyWith(
-    {Object? dropletIds = sdkOmittedValue}
-  ) => LoadBalancersRemoveDropletsRequestBody(
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>,
-  );
+          {Object? dropletIds = sdkOmittedValue}) =>
+      LoadBalancersRemoveDropletsRequestBody(
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>,
+      );
 
-  factory LoadBalancersRemoveDropletsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LoadBalancersRemoveDropletsRequestBody(
-    dropletIds: sdkRequired<List<int>>(
-      (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'droplet_ids',
-    ),
-  ), json);
+  factory LoadBalancersRemoveDropletsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LoadBalancersRemoveDropletsRequestBody(
+            dropletIds: sdkRequired<List<int>>(
+              (json['droplet_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'droplet_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplet_ids': dropletIds,
-  };
+        'droplet_ids': dropletIds,
+      };
 }
 
 class LoadBalancersAddForwardingRulesRequestBody implements SdkJsonModel {
   final List<ForwardingRule> forwardingRules;
 
-  const LoadBalancersAddForwardingRulesRequestBody({required this.forwardingRules});
+  const LoadBalancersAddForwardingRulesRequestBody(
+      {required this.forwardingRules});
 
-  LoadBalancersAddForwardingRulesRequestBody Function({List<ForwardingRule> forwardingRules}) get copyWith => _copyWith;
+  LoadBalancersAddForwardingRulesRequestBody Function(
+      {List<ForwardingRule> forwardingRules}) get copyWith => _copyWith;
 
-  LoadBalancersAddForwardingRulesRequestBody _copyWith({
-    Object? forwardingRules = sdkOmittedValue
-  }) => LoadBalancersAddForwardingRulesRequestBody(
-    forwardingRules: identical(
-      forwardingRules,
-      sdkOmittedValue,
-    ) ? this.forwardingRules : forwardingRules as List<ForwardingRule>,
-  );
+  LoadBalancersAddForwardingRulesRequestBody _copyWith(
+          {Object? forwardingRules = sdkOmittedValue}) =>
+      LoadBalancersAddForwardingRulesRequestBody(
+        forwardingRules: identical(
+          forwardingRules,
+          sdkOmittedValue,
+        )
+            ? this.forwardingRules
+            : forwardingRules as List<ForwardingRule>,
+      );
 
-  factory LoadBalancersAddForwardingRulesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LoadBalancersAddForwardingRulesRequestBody(
-    forwardingRules: sdkRequired<List<ForwardingRule>>(
-      (json['forwarding_rules'] as List?)?.map((e) => ForwardingRule.fromJson(e as Map<String, dynamic>)).toList(),
-      'forwarding_rules',
-    ),
-  ), json);
+  factory LoadBalancersAddForwardingRulesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LoadBalancersAddForwardingRulesRequestBody(
+            forwardingRules: sdkRequired<List<ForwardingRule>>(
+              (json['forwarding_rules'] as List?)
+                  ?.map(
+                      (e) => ForwardingRule.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'forwarding_rules',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'forwarding_rules': forwardingRules.map((item) => item.toJson()).toList(),
-  };
+        'forwarding_rules':
+            forwardingRules.map((item) => item.toJson()).toList(),
+      };
 }
 
 class LoadBalancersRemoveForwardingRulesRequestBody implements SdkJsonModel {
   final List<ForwardingRule> forwardingRules;
 
-  const LoadBalancersRemoveForwardingRulesRequestBody({required this.forwardingRules});
+  const LoadBalancersRemoveForwardingRulesRequestBody(
+      {required this.forwardingRules});
 
   LoadBalancersRemoveForwardingRulesRequestBody Function(
-    {List<ForwardingRule> forwardingRules}
-  ) get copyWith => _copyWith;
+      {List<ForwardingRule> forwardingRules}) get copyWith => _copyWith;
 
-  LoadBalancersRemoveForwardingRulesRequestBody _copyWith({
-    Object? forwardingRules = sdkOmittedValue
-  }) => LoadBalancersRemoveForwardingRulesRequestBody(
-    forwardingRules: identical(
-      forwardingRules,
-      sdkOmittedValue,
-    ) ? this.forwardingRules : forwardingRules as List<ForwardingRule>,
-  );
+  LoadBalancersRemoveForwardingRulesRequestBody _copyWith(
+          {Object? forwardingRules = sdkOmittedValue}) =>
+      LoadBalancersRemoveForwardingRulesRequestBody(
+        forwardingRules: identical(
+          forwardingRules,
+          sdkOmittedValue,
+        )
+            ? this.forwardingRules
+            : forwardingRules as List<ForwardingRule>,
+      );
 
-  factory LoadBalancersRemoveForwardingRulesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LoadBalancersRemoveForwardingRulesRequestBody(
-    forwardingRules: sdkRequired<List<ForwardingRule>>(
-      (json['forwarding_rules'] as List?)?.map((e) => ForwardingRule.fromJson(e as Map<String, dynamic>)).toList(),
-      'forwarding_rules',
-    ),
-  ), json);
+  factory LoadBalancersRemoveForwardingRulesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LoadBalancersRemoveForwardingRulesRequestBody(
+            forwardingRules: sdkRequired<List<ForwardingRule>>(
+              (json['forwarding_rules'] as List?)
+                  ?.map(
+                      (e) => ForwardingRule.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'forwarding_rules',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'forwarding_rules': forwardingRules.map((item) => item.toJson()).toList(),
-  };
+        'forwarding_rules':
+            forwardingRules.map((item) => item.toJson()).toList(),
+      };
 }
 
 class MicrovmCheckpointsCreateRequestBody implements SdkJsonModel {
@@ -307,28 +389,33 @@ class MicrovmCheckpointsCreateRequestBody implements SdkJsonModel {
 
   const MicrovmCheckpointsCreateRequestBody({this.name});
 
-  MicrovmCheckpointsCreateRequestBody Function({String? name}) get copyWith => _copyWith;
+  MicrovmCheckpointsCreateRequestBody Function({String? name}) get copyWith =>
+      _copyWith;
 
   MicrovmCheckpointsCreateRequestBody _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => MicrovmCheckpointsCreateRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      MicrovmCheckpointsCreateRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory MicrovmCheckpointsCreateRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MicrovmCheckpointsCreateRequestBody(
-    name: json['name'] as String?,
-  ), json);
+  factory MicrovmCheckpointsCreateRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MicrovmCheckpointsCreateRequestBody(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 class MonitoringCreateSinkRequestBody implements SdkJsonModel {
   /// A unique identifier for an already-existing destination.
   final String? destinationUuid;
+
   /// List of resources identified by their URNs.
   final List<SinkResource>? resources;
 
@@ -342,20 +429,30 @@ class MonitoringCreateSinkRequestBody implements SdkJsonModel {
   MonitoringCreateSinkRequestBody _copyWith({
     Object? destinationUuid = sdkOmittedValue,
     Object? resources = sdkOmittedValue,
-  }) => MonitoringCreateSinkRequestBody(
-    destinationUuid: identical(destinationUuid, sdkOmittedValue) ? this.destinationUuid : destinationUuid as String?,
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<SinkResource>?,
-  );
+  }) =>
+      MonitoringCreateSinkRequestBody(
+        destinationUuid: identical(destinationUuid, sdkOmittedValue)
+            ? this.destinationUuid
+            : destinationUuid as String?,
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<SinkResource>?,
+      );
 
   factory MonitoringCreateSinkRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MonitoringCreateSinkRequestBody(
-    destinationUuid: json['destination_uuid'] as String?,
-    resources: (json['resources'] as List?)?.map((e) => SinkResource.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          MonitoringCreateSinkRequestBody(
+            destinationUuid: json['destination_uuid'] as String?,
+            resources: (json['resources'] as List?)
+                ?.map((e) => SinkResource.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (destinationUuid case final value?) 'destination_uuid': value,
-    if (resources case final value?) 'resources': value.map((item) => item.toJson()).toList(),
-  };
+        if (destinationUuid case final value?) 'destination_uuid': value,
+        if (resources case final value?)
+          'resources': value.map((item) => item.toJson()).toList(),
+      };
 }

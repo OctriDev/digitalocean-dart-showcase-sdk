@@ -7,8 +7,10 @@ part of 'container_registry.dart';
 /// Typed representation of the `AllRepositories` API schema.
 class AllRepositories implements SdkJsonModel {
   final List<Repository>? repositories;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
@@ -24,27 +26,43 @@ class AllRepositories implements SdkJsonModel {
     Object? repositories = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllRepositories(
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<Repository>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllRepositories(
+        repositories: identical(repositories, sdkOmittedValue)
+            ? this.repositories
+            : repositories as List<Repository>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllRepositories.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllRepositories(
-    repositories: (json['repositories'] as List?)?.map((e) => Repository.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllRepositories.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllRepositories(
+        repositories: (json['repositories'] as List?)
+            ?.map((e) => Repository.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (repositories case final value?) 'repositories': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (repositories case final value?)
+          'repositories': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `RegistryCreate` API schema.
@@ -52,12 +70,15 @@ class RegistryCreate implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
   final String name;
+
   /// The slug of the subscription tier to sign up for. Valid values can be retrieved using the options endpoint.
   final RegistryCreateSubscriptionTierSlug subscriptionTierSlug;
+
   /// Slug of the region where registry data is stored. When not provided, a region will be selected.
   final RegistryCreateRegion? region;
 
-  const RegistryCreate({required this.name, required this.subscriptionTierSlug, this.region});
+  const RegistryCreate(
+      {required this.name, required this.subscriptionTierSlug, this.region});
 
   RegistryCreate Function({
     String name,
@@ -69,32 +90,42 @@ class RegistryCreate implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? subscriptionTierSlug = sdkOmittedValue,
     Object? region = sdkOmittedValue,
-  }) => RegistryCreate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    subscriptionTierSlug: identical(
-      subscriptionTierSlug,
-      sdkOmittedValue,
-    ) ? this.subscriptionTierSlug : subscriptionTierSlug as RegistryCreateSubscriptionTierSlug,
-    region: identical(region, sdkOmittedValue) ? this.region : region as RegistryCreateRegion?,
-  );
+  }) =>
+      RegistryCreate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        subscriptionTierSlug: identical(
+          subscriptionTierSlug,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionTierSlug
+            : subscriptionTierSlug as RegistryCreateSubscriptionTierSlug,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as RegistryCreateRegion?,
+      );
 
-  factory RegistryCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RegistryCreate(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    subscriptionTierSlug: sdkRequired<RegistryCreateSubscriptionTierSlug>(
-      json['subscription_tier_slug'] != null ? RegistryCreateSubscriptionTierSlug.fromJson(
-        json['subscription_tier_slug'] as String
-      ) : null,
-      'subscription_tier_slug',
-    ),
-    region: json['region'] != null ? RegistryCreateRegion.fromJson(json['region'] as String) : null,
-  ), json);
+  factory RegistryCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RegistryCreate(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        subscriptionTierSlug: sdkRequired<RegistryCreateSubscriptionTierSlug>(
+          json['subscription_tier_slug'] != null
+              ? RegistryCreateSubscriptionTierSlug.fromJson(
+                  json['subscription_tier_slug'] as String)
+              : null,
+          'subscription_tier_slug',
+        ),
+        region: json['region'] != null
+            ? RegistryCreateRegion.fromJson(json['region'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'subscription_tier_slug': subscriptionTierSlug.toJson(),
-    if (region case final value?) 'region': value.toJson(),
-  };
+        'name': name,
+        'subscription_tier_slug': subscriptionTierSlug.toJson(),
+        if (region case final value?) 'region': value.toJson(),
+      };
 }
 
 /// Typed representation of the `RegistryInfo` API schema.
@@ -107,17 +138,23 @@ class RegistryInfo implements SdkJsonModel {
   RegistryInfo Function({Registry? registry}) get copyWith => _copyWith;
 
   RegistryInfo _copyWith({Object? registry = sdkOmittedValue}) => RegistryInfo(
-    registry: identical(registry, sdkOmittedValue) ? this.registry : registry as Registry?,
-  );
+        registry: identical(registry, sdkOmittedValue)
+            ? this.registry
+            : registry as Registry?,
+      );
 
-  factory RegistryInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RegistryInfo(
-    registry: json['registry'] != null ? Registry.fromJson(json['registry'] as Map<String, dynamic>) : null,
-  ), json);
+  factory RegistryInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RegistryInfo(
+        registry: json['registry'] != null
+            ? Registry.fromJson(json['registry'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registry case final value?) 'registry': value.toJson(),
-  };
+        if (registry case final value?) 'registry': value.toJson(),
+      };
 }
 
 /// Typed representation of the `RegistryRunGc` API schema.
@@ -130,31 +167,41 @@ class RegistryRunGc implements SdkJsonModel {
   RegistryRunGc Function({RegistryRunGcType? type}) get copyWith => _copyWith;
 
   RegistryRunGc _copyWith({Object? type = sdkOmittedValue}) => RegistryRunGc(
-    type: identical(type, sdkOmittedValue) ? this.type : type as RegistryRunGcType?,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as RegistryRunGcType?,
+      );
 
-  factory RegistryRunGc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RegistryRunGc(
-    type: json['type'] != null ? RegistryRunGcType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory RegistryRunGc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RegistryRunGc(
+        type: json['type'] != null
+            ? RegistryRunGcType.fromJson(json['type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 /// Typed representation of the `Repository` API schema.
 class Repository implements SdkJsonModel {
   /// The name of the container registry.
   final String? registryName;
+
   /// The name of the repository.
   final String? name;
+
   /// Optional object value serialized in the `latest_tag` wire field.
   final RepositoryTag? latestTag;
+
   /// The number of tags in the repository.
   final int? tagCount;
 
-  const Repository({this.registryName, this.name, this.latestTag, this.tagCount});
+  const Repository(
+      {this.registryName, this.name, this.latestTag, this.tagCount});
 
   Repository Function({
     String? registryName,
@@ -168,25 +215,36 @@ class Repository implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? latestTag = sdkOmittedValue,
     Object? tagCount = sdkOmittedValue,
-  }) => Repository(
-    registryName: identical(registryName, sdkOmittedValue) ? this.registryName : registryName as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    latestTag: identical(latestTag, sdkOmittedValue) ? this.latestTag : latestTag as RepositoryTag?,
-    tagCount: identical(tagCount, sdkOmittedValue) ? this.tagCount : tagCount as int?,
-  );
+  }) =>
+      Repository(
+        registryName: identical(registryName, sdkOmittedValue)
+            ? this.registryName
+            : registryName as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        latestTag: identical(latestTag, sdkOmittedValue)
+            ? this.latestTag
+            : latestTag as RepositoryTag?,
+        tagCount: identical(tagCount, sdkOmittedValue)
+            ? this.tagCount
+            : tagCount as int?,
+      );
 
-  factory Repository.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Repository(
-    registryName: json['registry_name'] as String?,
-    name: json['name'] as String?,
-    latestTag: json['latest_tag'] != null ? RepositoryTag.fromJson(json['latest_tag'] as Map<String, dynamic>) : null,
-    tagCount: (json['tag_count'] as num?)?.toInt(),
-  ), json);
+  factory Repository.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Repository(
+        registryName: json['registry_name'] as String?,
+        name: json['name'] as String?,
+        latestTag: json['latest_tag'] != null
+            ? RepositoryTag.fromJson(json['latest_tag'] as Map<String, dynamic>)
+            : null,
+        tagCount: (json['tag_count'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registryName case final value?) 'registry_name': value,
-    if (name case final value?) 'name': value,
-    if (latestTag case final value?) 'latest_tag': value.toJson(),
-    if (tagCount case final value?) 'tag_count': value,
-  };
+        if (registryName case final value?) 'registry_name': value,
+        if (name case final value?) 'name': value,
+        if (latestTag case final value?) 'latest_tag': value.toJson(),
+        if (tagCount case final value?) 'tag_count': value,
+      };
 }

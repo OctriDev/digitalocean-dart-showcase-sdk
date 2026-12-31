@@ -8,31 +8,41 @@ part of 'kubernetes_kubernetes.dart';
 class KubernetesNodePoolRequest implements SdkJsonModel {
   /// The slug identifier for the type of Droplet used as workers in the node pool.
   final String size;
+
   /// A human-readable name for the node pool.
   final String name;
+
   /// The number of Droplet instances in the node pool.
   final int count;
+
   /// An array containing the tags applied to the node pool. All node pools are automatically tagged `k8s`,
   /// `k8s-worker`, and `k8s:$K8S_CLUSTER_ID`. &lt;br&gt;&lt;br&gt;Requires `tag:read` scope.
   final List<String>? tags;
+
   /// An object of key/value mappings specifying labels to apply to all nodes in a pool. Labels will automatically be
   /// applied to all existing nodes and any subsequent nodes added to the pool. Note that when a label is removed, it is
   /// not deleted from the nodes in the pool.
   final Map<String, dynamic>? labels;
+
   /// An array of taints to apply to all nodes in a pool. Taints will automatically be applied to all existing nodes and
   /// any subsequent nodes added to the pool. When a taint is removed, it is deleted from all nodes in the pool.
   final List<KubernetesNodePoolTaint>? taints;
+
   /// A boolean value indicating whether auto-scaling is enabled for this node pool.
   final bool? autoScale;
+
   /// The minimum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
   /// set to `false`.
   final int? minNodes;
+
   /// The maximum number of nodes that this node pool can be auto-scaled to. The value will be `0` if `auto_scale` is
   /// set to `false`.
   final int? maxNodes;
+
   /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning.
   /// Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
   final KubernetesNodePoolGpuPartitionGpuPartitionMode? gpuPartitionMode;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -74,50 +84,77 @@ class KubernetesNodePoolRequest implements SdkJsonModel {
     Object? minNodes = sdkOmittedValue,
     Object? maxNodes = sdkOmittedValue,
     Object? gpuPartitionMode = sdkOmittedValue,
-  }) => KubernetesNodePoolRequest(
-    size: identical(size, sdkOmittedValue) ? this.size : size as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    labels: identical(labels, sdkOmittedValue) ? this.labels : labels as Map<String, dynamic>?,
-    taints: identical(taints, sdkOmittedValue) ? this.taints : taints as List<KubernetesNodePoolTaint>?,
-    autoScale: identical(autoScale, sdkOmittedValue) ? this.autoScale : autoScale as bool?,
-    minNodes: identical(minNodes, sdkOmittedValue) ? this.minNodes : minNodes as int?,
-    maxNodes: identical(maxNodes, sdkOmittedValue) ? this.maxNodes : maxNodes as int?,
-    gpuPartitionMode: identical(
-      gpuPartitionMode,
-      sdkOmittedValue,
-    ) ? this.gpuPartitionMode : gpuPartitionMode as KubernetesNodePoolGpuPartitionGpuPartitionMode?,
-    clear: clear,
-  );
+  }) =>
+      KubernetesNodePoolRequest(
+        size: identical(size, sdkOmittedValue) ? this.size : size as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        labels: identical(labels, sdkOmittedValue)
+            ? this.labels
+            : labels as Map<String, dynamic>?,
+        taints: identical(taints, sdkOmittedValue)
+            ? this.taints
+            : taints as List<KubernetesNodePoolTaint>?,
+        autoScale: identical(autoScale, sdkOmittedValue)
+            ? this.autoScale
+            : autoScale as bool?,
+        minNodes: identical(minNodes, sdkOmittedValue)
+            ? this.minNodes
+            : minNodes as int?,
+        maxNodes: identical(maxNodes, sdkOmittedValue)
+            ? this.maxNodes
+            : maxNodes as int?,
+        gpuPartitionMode: identical(
+          gpuPartitionMode,
+          sdkOmittedValue,
+        )
+            ? this.gpuPartitionMode
+            : gpuPartitionMode
+                as KubernetesNodePoolGpuPartitionGpuPartitionMode?,
+        clear: clear,
+      );
 
-  factory KubernetesNodePoolRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KubernetesNodePoolRequest(
-    size: sdkRequired<String>(json['size'] as String?, 'size'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    labels: json['labels'] == null ? null : json['labels'] as Map<String, dynamic>,
-    taints: (json['taints'] as List?)?.map((e) => KubernetesNodePoolTaint.fromJson(e as Map<String, dynamic>)).toList(),
-    autoScale: json['auto_scale'] as bool?,
-    minNodes: (json['min_nodes'] as num?)?.toInt(),
-    maxNodes: (json['max_nodes'] as num?)?.toInt(),
-    gpuPartitionMode: json['gpu_partition_mode'] != null
-      ? KubernetesNodePoolGpuPartitionGpuPartitionMode.fromJson(json['gpu_partition_mode'] as String)
-      : null,
-  ), json);
+  factory KubernetesNodePoolRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KubernetesNodePoolRequest(
+            size: sdkRequired<String>(json['size'] as String?, 'size'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            count: sdkRequired<int>((json['count'] as num?)?.toInt(), 'count'),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            labels: json['labels'] == null
+                ? null
+                : json['labels'] as Map<String, dynamic>,
+            taints: (json['taints'] as List?)
+                ?.map((e) =>
+                    KubernetesNodePoolTaint.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            autoScale: json['auto_scale'] as bool?,
+            minNodes: (json['min_nodes'] as num?)?.toInt(),
+            maxNodes: (json['max_nodes'] as num?)?.toInt(),
+            gpuPartitionMode: json['gpu_partition_mode'] != null
+                ? KubernetesNodePoolGpuPartitionGpuPartitionMode.fromJson(
+                    json['gpu_partition_mode'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'labels'}),
-    'size': size,
-    'name': name,
-    'count': count,
-    if (tags case final value?) 'tags': value,
-    if (labels case final value?) 'labels': value,
-    if (taints case final value?) 'taints': value.map((item) => item.toJson()).toList(),
-    if (autoScale case final value?) 'auto_scale': value,
-    if (minNodes case final value?) 'min_nodes': value,
-    if (maxNodes case final value?) 'max_nodes': value,
-    if (gpuPartitionMode case final value?) 'gpu_partition_mode': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'labels'}),
+        'size': size,
+        'name': name,
+        'count': count,
+        if (tags case final value?) 'tags': value,
+        if (labels case final value?) 'labels': value,
+        if (taints case final value?)
+          'taints': value.map((item) => item.toJson()).toList(),
+        if (autoScale case final value?) 'auto_scale': value,
+        if (minNodes case final value?) 'min_nodes': value,
+        if (maxNodes case final value?) 'max_nodes': value,
+        if (gpuPartitionMode case final value?)
+          'gpu_partition_mode': value.toJson(),
+      };
 }

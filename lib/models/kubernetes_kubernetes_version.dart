@@ -9,12 +9,15 @@ class KubernetesVersion implements SdkJsonModel {
   /// The slug identifier for an available version of Kubernetes for use when creating or updating a cluster. The string
   /// contains both the upstream version of Kubernetes as well as the DigitalOcean revision.
   final String? slug;
+
   /// The upstream version string for the version of Kubernetes provided by a given slug.
   final String? kubernetesVersion;
+
   /// The features available with the version of Kubernetes provided by a given slug.
   final List<String>? supportedFeatures;
 
-  const KubernetesVersion({this.slug, this.kubernetesVersion, this.supportedFeatures});
+  const KubernetesVersion(
+      {this.slug, this.kubernetesVersion, this.supportedFeatures});
 
   KubernetesVersion Function({
     String? slug,
@@ -26,28 +29,38 @@ class KubernetesVersion implements SdkJsonModel {
     Object? slug = sdkOmittedValue,
     Object? kubernetesVersion = sdkOmittedValue,
     Object? supportedFeatures = sdkOmittedValue,
-  }) => KubernetesVersion(
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    kubernetesVersion: identical(
-      kubernetesVersion,
-      sdkOmittedValue,
-    ) ? this.kubernetesVersion : kubernetesVersion as String?,
-    supportedFeatures: identical(
-      supportedFeatures,
-      sdkOmittedValue,
-    ) ? this.supportedFeatures : supportedFeatures as List<String>?,
-  );
+  }) =>
+      KubernetesVersion(
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        kubernetesVersion: identical(
+          kubernetesVersion,
+          sdkOmittedValue,
+        )
+            ? this.kubernetesVersion
+            : kubernetesVersion as String?,
+        supportedFeatures: identical(
+          supportedFeatures,
+          sdkOmittedValue,
+        )
+            ? this.supportedFeatures
+            : supportedFeatures as List<String>?,
+      );
 
-  factory KubernetesVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KubernetesVersion(
-    slug: json['slug'] as String?,
-    kubernetesVersion: json['kubernetes_version'] as String?,
-    supportedFeatures: (json['supported_features'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory KubernetesVersion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KubernetesVersion(
+            slug: json['slug'] as String?,
+            kubernetesVersion: json['kubernetes_version'] as String?,
+            supportedFeatures: (json['supported_features'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (slug case final value?) 'slug': value,
-    if (kubernetesVersion case final value?) 'kubernetes_version': value,
-    if (supportedFeatures case final value?) 'supported_features': value,
-  };
+        if (slug case final value?) 'slug': value,
+        if (kubernetesVersion case final value?) 'kubernetes_version': value,
+        if (supportedFeatures case final value?) 'supported_features': value,
+      };
 }

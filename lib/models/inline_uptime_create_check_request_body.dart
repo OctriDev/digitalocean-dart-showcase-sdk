@@ -7,12 +7,16 @@ part of 'inline.dart';
 class UptimeCreateCheckRequestBody implements SdkJsonModel {
   /// A human-friendly display name.
   final String name;
+
   /// The type of health check to perform.
   final UptimeCreateCheckRequestBodyType type;
+
   /// The endpoint to perform healthchecks on.
   final String target;
+
   /// An array containing the selected regions to perform healthchecks from.
   final List<UptimeCreateCheckRequestBodyRegionsItem> regions;
+
   /// A boolean value indicating whether the check is enabled/disabled.
   final bool enabled;
 
@@ -38,55 +42,76 @@ class UptimeCreateCheckRequestBody implements SdkJsonModel {
     Object? target = sdkOmittedValue,
     Object? regions = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => UptimeCreateCheckRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as UptimeCreateCheckRequestBodyType,
-    target: identical(target, sdkOmittedValue) ? this.target : target as String,
-    regions: identical(
-      regions,
-      sdkOmittedValue,
-    ) ? this.regions : regions as List<UptimeCreateCheckRequestBodyRegionsItem>,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  }) =>
+      UptimeCreateCheckRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UptimeCreateCheckRequestBodyType,
+        target:
+            identical(target, sdkOmittedValue) ? this.target : target as String,
+        regions: identical(
+          regions,
+          sdkOmittedValue,
+        )
+            ? this.regions
+            : regions as List<UptimeCreateCheckRequestBodyRegionsItem>,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
   factory UptimeCreateCheckRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UptimeCreateCheckRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<UptimeCreateCheckRequestBodyType>(
-      json['type'] != null ? UptimeCreateCheckRequestBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    target: sdkRequired<String>(json['target'] as String?, 'target'),
-    regions: sdkRequired<List<UptimeCreateCheckRequestBodyRegionsItem>>(
-      (json['regions'] as List?)?.map((e) => UptimeCreateCheckRequestBodyRegionsItem.fromJson(e as String)).toList(),
-      'regions',
-    ),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+      sdkKeepRawJson(
+          UptimeCreateCheckRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<UptimeCreateCheckRequestBodyType>(
+              json['type'] != null
+                  ? UptimeCreateCheckRequestBodyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            target: sdkRequired<String>(json['target'] as String?, 'target'),
+            regions: sdkRequired<List<UptimeCreateCheckRequestBodyRegionsItem>>(
+              (json['regions'] as List?)
+                  ?.map((e) => UptimeCreateCheckRequestBodyRegionsItem.fromJson(
+                      e as String))
+                  .toList(),
+              'regions',
+            ),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'type': type.toJson(),
-    'target': target,
-    'regions': regions.map((item) => item.toJson()).toList(),
-    'enabled': enabled,
-  };
+        'name': name,
+        'type': type.toJson(),
+        'target': target,
+        'regions': regions.map((item) => item.toJson()).toList(),
+        'enabled': enabled,
+      };
 }
 
 class UptimeUpdateCheckRequestBody implements SdkJsonModel {
   /// A human-friendly display name.
   final String? name;
+
   /// The type of health check to perform.
   final UptimeUpdateCheckRequestBodyType? type;
+
   /// The endpoint to perform healthchecks on.
   final String? target;
+
   /// An array containing the selected regions to perform healthchecks from.
   final List<UptimeUpdateCheckRequestBodyRegionsItem>? regions;
+
   /// A boolean value indicating whether the check is enabled/disabled.
   final bool? enabled;
 
-  const UptimeUpdateCheckRequestBody({this.name, this.type, this.target, this.regions, this.enabled});
+  const UptimeUpdateCheckRequestBody(
+      {this.name, this.type, this.target, this.regions, this.enabled});
 
   UptimeUpdateCheckRequestBody Function({
     String? name,
@@ -102,50 +127,71 @@ class UptimeUpdateCheckRequestBody implements SdkJsonModel {
     Object? target = sdkOmittedValue,
     Object? regions = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => UptimeUpdateCheckRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as UptimeUpdateCheckRequestBodyType?,
-    target: identical(target, sdkOmittedValue) ? this.target : target as String?,
-    regions: identical(
-      regions,
-      sdkOmittedValue,
-    ) ? this.regions : regions as List<UptimeUpdateCheckRequestBodyRegionsItem>?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+      UptimeUpdateCheckRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UptimeUpdateCheckRequestBodyType?,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as String?,
+        regions: identical(
+          regions,
+          sdkOmittedValue,
+        )
+            ? this.regions
+            : regions as List<UptimeUpdateCheckRequestBodyRegionsItem>?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
   factory UptimeUpdateCheckRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UptimeUpdateCheckRequestBody(
-    name: json['name'] as String?,
-    type: json['type'] != null ? UptimeUpdateCheckRequestBodyType.fromJson(json['type'] as String) : null,
-    target: json['target'] as String?,
-    regions: (json['regions'] as List?)?.map(
-      (e) => UptimeUpdateCheckRequestBodyRegionsItem.fromJson(e as String)
-    ).toList(),
-    enabled: json['enabled'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          UptimeUpdateCheckRequestBody(
+            name: json['name'] as String?,
+            type: json['type'] != null
+                ? UptimeUpdateCheckRequestBodyType.fromJson(
+                    json['type'] as String)
+                : null,
+            target: json['target'] as String?,
+            regions: (json['regions'] as List?)
+                ?.map((e) => UptimeUpdateCheckRequestBodyRegionsItem.fromJson(
+                    e as String))
+                .toList(),
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (target case final value?) 'target': value,
-    if (regions case final value?) 'regions': value.map((item) => item.toJson()).toList(),
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (target case final value?) 'target': value,
+        if (regions case final value?)
+          'regions': value.map((item) => item.toJson()).toList(),
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 class UptimeCreateAlertRequestBody implements SdkJsonModel {
   /// A human-friendly display name.
   final String name;
+
   /// The type of alert.
   final UptimeCreateAlertRequestBodyType type;
+
   /// The threshold at which the alert will enter a trigger state. The specific threshold is dependent on the alert
   /// type.
   final int? threshold;
+
   /// The comparison operator used against the alert's threshold.
   final UptimeCreateAlertRequestBodyComparison? comparison;
+
   /// The notification settings for a trigger alert.
   final Notification notifications;
+
   /// Period of time the threshold must be exceeded to trigger the alert.
   final UptimeCreateAlertRequestBodyPeriod period;
 
@@ -174,62 +220,90 @@ class UptimeCreateAlertRequestBody implements SdkJsonModel {
     Object? comparison = sdkOmittedValue,
     Object? notifications = sdkOmittedValue,
     Object? period = sdkOmittedValue,
-  }) => UptimeCreateAlertRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as UptimeCreateAlertRequestBodyType,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as int?,
-    comparison: identical(
-      comparison,
-      sdkOmittedValue,
-    ) ? this.comparison : comparison as UptimeCreateAlertRequestBodyComparison?,
-    notifications: identical(notifications, sdkOmittedValue) ? this.notifications : notifications as Notification,
-    period: identical(period, sdkOmittedValue) ? this.period : period as UptimeCreateAlertRequestBodyPeriod,
-  );
+  }) =>
+      UptimeCreateAlertRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UptimeCreateAlertRequestBodyType,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as int?,
+        comparison: identical(
+          comparison,
+          sdkOmittedValue,
+        )
+            ? this.comparison
+            : comparison as UptimeCreateAlertRequestBodyComparison?,
+        notifications: identical(notifications, sdkOmittedValue)
+            ? this.notifications
+            : notifications as Notification,
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as UptimeCreateAlertRequestBodyPeriod,
+      );
 
   factory UptimeCreateAlertRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UptimeCreateAlertRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<UptimeCreateAlertRequestBodyType>(
-      json['type'] != null ? UptimeCreateAlertRequestBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    threshold: (json['threshold'] as num?)?.toInt(),
-    comparison: json['comparison'] != null
-      ? UptimeCreateAlertRequestBodyComparison.fromJson(json['comparison'] as String)
-      : null,
-    notifications: sdkRequired<Notification>(
-      json['notifications'] != null ? Notification.fromJson(json['notifications'] as Map<String, dynamic>) : null,
-      'notifications',
-    ),
-    period: sdkRequired<UptimeCreateAlertRequestBodyPeriod>(
-      json['period'] != null ? UptimeCreateAlertRequestBodyPeriod.fromJson(json['period'] as String) : null,
-      'period',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          UptimeCreateAlertRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<UptimeCreateAlertRequestBodyType>(
+              json['type'] != null
+                  ? UptimeCreateAlertRequestBodyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            threshold: (json['threshold'] as num?)?.toInt(),
+            comparison: json['comparison'] != null
+                ? UptimeCreateAlertRequestBodyComparison.fromJson(
+                    json['comparison'] as String)
+                : null,
+            notifications: sdkRequired<Notification>(
+              json['notifications'] != null
+                  ? Notification.fromJson(
+                      json['notifications'] as Map<String, dynamic>)
+                  : null,
+              'notifications',
+            ),
+            period: sdkRequired<UptimeCreateAlertRequestBodyPeriod>(
+              json['period'] != null
+                  ? UptimeCreateAlertRequestBodyPeriod.fromJson(
+                      json['period'] as String)
+                  : null,
+              'period',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'type': type.toJson(),
-    if (threshold case final value?) 'threshold': value,
-    if (comparison case final value?) 'comparison': value.toJson(),
-    'notifications': notifications.toJson(),
-    'period': period.toJson(),
-  };
+        'name': name,
+        'type': type.toJson(),
+        if (threshold case final value?) 'threshold': value,
+        if (comparison case final value?) 'comparison': value.toJson(),
+        'notifications': notifications.toJson(),
+        'period': period.toJson(),
+      };
 }
 
 class UptimeUpdateAlertRequestBody implements SdkJsonModel {
   /// A human-friendly display name.
   final String name;
+
   /// The type of alert.
   final UptimeUpdateAlertRequestBodyType type;
+
   /// The threshold at which the alert will enter a trigger state. The specific threshold is dependent on the alert
   /// type.
   final int? threshold;
+
   /// The comparison operator used against the alert's threshold.
   final UptimeUpdateAlertRequestBodyComparison? comparison;
+
   /// The notification settings for a trigger alert.
   final Notification notifications;
+
   /// Period of time the threshold must be exceeded to trigger the alert.
   final UptimeUpdateAlertRequestBodyPeriod period;
 
@@ -258,46 +332,69 @@ class UptimeUpdateAlertRequestBody implements SdkJsonModel {
     Object? comparison = sdkOmittedValue,
     Object? notifications = sdkOmittedValue,
     Object? period = sdkOmittedValue,
-  }) => UptimeUpdateAlertRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as UptimeUpdateAlertRequestBodyType,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as int?,
-    comparison: identical(
-      comparison,
-      sdkOmittedValue,
-    ) ? this.comparison : comparison as UptimeUpdateAlertRequestBodyComparison?,
-    notifications: identical(notifications, sdkOmittedValue) ? this.notifications : notifications as Notification,
-    period: identical(period, sdkOmittedValue) ? this.period : period as UptimeUpdateAlertRequestBodyPeriod,
-  );
+  }) =>
+      UptimeUpdateAlertRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UptimeUpdateAlertRequestBodyType,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as int?,
+        comparison: identical(
+          comparison,
+          sdkOmittedValue,
+        )
+            ? this.comparison
+            : comparison as UptimeUpdateAlertRequestBodyComparison?,
+        notifications: identical(notifications, sdkOmittedValue)
+            ? this.notifications
+            : notifications as Notification,
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as UptimeUpdateAlertRequestBodyPeriod,
+      );
 
   factory UptimeUpdateAlertRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UptimeUpdateAlertRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<UptimeUpdateAlertRequestBodyType>(
-      json['type'] != null ? UptimeUpdateAlertRequestBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    threshold: (json['threshold'] as num?)?.toInt(),
-    comparison: json['comparison'] != null
-      ? UptimeUpdateAlertRequestBodyComparison.fromJson(json['comparison'] as String)
-      : null,
-    notifications: sdkRequired<Notification>(
-      json['notifications'] != null ? Notification.fromJson(json['notifications'] as Map<String, dynamic>) : null,
-      'notifications',
-    ),
-    period: sdkRequired<UptimeUpdateAlertRequestBodyPeriod>(
-      json['period'] != null ? UptimeUpdateAlertRequestBodyPeriod.fromJson(json['period'] as String) : null,
-      'period',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          UptimeUpdateAlertRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<UptimeUpdateAlertRequestBodyType>(
+              json['type'] != null
+                  ? UptimeUpdateAlertRequestBodyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            threshold: (json['threshold'] as num?)?.toInt(),
+            comparison: json['comparison'] != null
+                ? UptimeUpdateAlertRequestBodyComparison.fromJson(
+                    json['comparison'] as String)
+                : null,
+            notifications: sdkRequired<Notification>(
+              json['notifications'] != null
+                  ? Notification.fromJson(
+                      json['notifications'] as Map<String, dynamic>)
+                  : null,
+              'notifications',
+            ),
+            period: sdkRequired<UptimeUpdateAlertRequestBodyPeriod>(
+              json['period'] != null
+                  ? UptimeUpdateAlertRequestBodyPeriod.fromJson(
+                      json['period'] as String)
+                  : null,
+              'period',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'type': type.toJson(),
-    if (threshold case final value?) 'threshold': value,
-    if (comparison case final value?) 'comparison': value.toJson(),
-    'notifications': notifications.toJson(),
-    'period': period.toJson(),
-  };
+        'name': name,
+        'type': type.toJson(),
+        if (threshold case final value?) 'threshold': value,
+        if (comparison case final value?) 'comparison': value.toJson(),
+        'notifications': notifications.toJson(),
+        'period': period.toJson(),
+      };
 }

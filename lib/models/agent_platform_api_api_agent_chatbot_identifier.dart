@@ -11,21 +11,30 @@ class ApiAgentChatbotIdentifier implements SdkJsonModel {
 
   const ApiAgentChatbotIdentifier({this.agentChatbotIdentifier});
 
-  ApiAgentChatbotIdentifier Function({String? agentChatbotIdentifier}) get copyWith => _copyWith;
+  ApiAgentChatbotIdentifier Function({String? agentChatbotIdentifier})
+      get copyWith => _copyWith;
 
-  ApiAgentChatbotIdentifier _copyWith({Object? agentChatbotIdentifier = sdkOmittedValue}) => ApiAgentChatbotIdentifier(
-    agentChatbotIdentifier: identical(
-      agentChatbotIdentifier,
-      sdkOmittedValue,
-    ) ? this.agentChatbotIdentifier : agentChatbotIdentifier as String?,
-  );
+  ApiAgentChatbotIdentifier _copyWith(
+          {Object? agentChatbotIdentifier = sdkOmittedValue}) =>
+      ApiAgentChatbotIdentifier(
+        agentChatbotIdentifier: identical(
+          agentChatbotIdentifier,
+          sdkOmittedValue,
+        )
+            ? this.agentChatbotIdentifier
+            : agentChatbotIdentifier as String?,
+      );
 
-  factory ApiAgentChatbotIdentifier.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentChatbotIdentifier(
-    agentChatbotIdentifier: json['agent_chatbot_identifier'] as String?,
-  ), json);
+  factory ApiAgentChatbotIdentifier.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAgentChatbotIdentifier(
+            agentChatbotIdentifier: json['agent_chatbot_identifier'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentChatbotIdentifier case final value?) 'agent_chatbot_identifier': value,
-  };
+        if (agentChatbotIdentifier case final value?)
+          'agent_chatbot_identifier': value,
+      };
 }

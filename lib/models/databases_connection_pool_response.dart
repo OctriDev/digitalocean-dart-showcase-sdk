@@ -11,21 +11,31 @@ class ConnectionPoolResponse implements SdkJsonModel {
 
   const ConnectionPoolResponse({required this.pool});
 
-  ConnectionPoolResponse Function({ConnectionPool pool}) get copyWith => _copyWith;
+  ConnectionPoolResponse Function({ConnectionPool pool}) get copyWith =>
+      _copyWith;
 
-  ConnectionPoolResponse _copyWith({Object? pool = sdkOmittedValue}) => ConnectionPoolResponse(
-    pool: identical(pool, sdkOmittedValue) ? this.pool : pool as ConnectionPool,
-  );
+  ConnectionPoolResponse _copyWith({Object? pool = sdkOmittedValue}) =>
+      ConnectionPoolResponse(
+        pool: identical(pool, sdkOmittedValue)
+            ? this.pool
+            : pool as ConnectionPool,
+      );
 
-  factory ConnectionPoolResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionPoolResponse(
-    pool: sdkRequired<ConnectionPool>(
-      json['pool'] != null ? ConnectionPool.fromJson(json['pool'] as Map<String, dynamic>) : null,
-      'pool',
-    ),
-  ), json);
+  factory ConnectionPoolResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionPoolResponse(
+            pool: sdkRequired<ConnectionPool>(
+              json['pool'] != null
+                  ? ConnectionPool.fromJson(
+                      json['pool'] as Map<String, dynamic>)
+                  : null,
+              'pool',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'pool': pool.toJson(),
-  };
+        'pool': pool.toJson(),
+      };
 }

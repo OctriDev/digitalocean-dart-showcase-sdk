@@ -14,20 +14,25 @@ class UserResponse implements SdkJsonModel {
   UserResponse Function({DatabaseUser user}) get copyWith => _copyWith;
 
   UserResponse _copyWith({Object? user = sdkOmittedValue}) => UserResponse(
-    user: identical(user, sdkOmittedValue) ? this.user : user as DatabaseUser,
-  );
+        user:
+            identical(user, sdkOmittedValue) ? this.user : user as DatabaseUser,
+      );
 
-  factory UserResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserResponse(
-    user: sdkRequired<DatabaseUser>(
-      json['user'] != null ? DatabaseUser.fromJson(json['user'] as Map<String, dynamic>) : null,
-      'user',
-    ),
-  ), json);
+  factory UserResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UserResponse(
+        user: sdkRequired<DatabaseUser>(
+          json['user'] != null
+              ? DatabaseUser.fromJson(json['user'] as Map<String, dynamic>)
+              : null,
+          'user',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'user': user.toJson(),
-  };
+        'user': user.toJson(),
+      };
 }
 
 /// MongoDB-specific settings for the user. Configure these when creating a user. Updating MongoDB roles or database
@@ -38,6 +43,7 @@ class UserSettingsMongoUserSettings implements SdkJsonModel {
   /// access to all databases based on the user's role i.e. a user with the role `readOnly` assigned to the `admin`
   /// database will have read access to all databases.
   final List<String>? databases;
+
   /// The role to assign to the user with each role mapping to a MongoDB built-in role. `readOnly` maps to a
   /// [read](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-read) role. `readWrite` maps
   /// to a [readWrite](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-readWrite) role.
@@ -55,28 +61,40 @@ class UserSettingsMongoUserSettings implements SdkJsonModel {
   UserSettingsMongoUserSettings _copyWith({
     Object? databases = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => UserSettingsMongoUserSettings(
-    databases: identical(databases, sdkOmittedValue) ? this.databases : databases as List<String>?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as UserSettingsMongoUserSettingsRole?,
-  );
+  }) =>
+      UserSettingsMongoUserSettings(
+        databases: identical(databases, sdkOmittedValue)
+            ? this.databases
+            : databases as List<String>?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as UserSettingsMongoUserSettingsRole?,
+      );
 
   factory UserSettingsMongoUserSettings.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UserSettingsMongoUserSettings(
-    databases: (json['databases'] as List?)?.map((e) => e as String).toList(),
-    role: json['role'] != null ? UserSettingsMongoUserSettingsRole.fromJson(json['role'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          UserSettingsMongoUserSettings(
+            databases:
+                (json['databases'] as List?)?.map((e) => e as String).toList(),
+            role: json['role'] != null
+                ? UserSettingsMongoUserSettingsRole.fromJson(
+                    json['role'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (databases case final value?) 'databases': value,
-    if (role case final value?) 'role': value.toJson(),
-  };
+        if (databases case final value?) 'databases': value,
+        if (role case final value?) 'role': value.toJson(),
+      };
 }
 
 /// Required object value serialized in the `opensearch_acl[]` wire field.
 class UserSettingsOpensearchAclItem implements SdkJsonModel {
   /// A regex for matching the indexes that this ACL should apply to.
   final String? index;
+
   /// Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to
   /// the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from
   /// performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the
@@ -93,41 +111,51 @@ class UserSettingsOpensearchAclItem implements SdkJsonModel {
   UserSettingsOpensearchAclItem _copyWith({
     Object? index = sdkOmittedValue,
     Object? permission = sdkOmittedValue,
-  }) => UserSettingsOpensearchAclItem(
-    index: identical(index, sdkOmittedValue) ? this.index : index as String?,
-    permission: identical(
-      permission,
-      sdkOmittedValue,
-    ) ? this.permission : permission as UserSettingsOpensearchAclItemPermission?,
-  );
+  }) =>
+      UserSettingsOpensearchAclItem(
+        index:
+            identical(index, sdkOmittedValue) ? this.index : index as String?,
+        permission: identical(
+          permission,
+          sdkOmittedValue,
+        )
+            ? this.permission
+            : permission as UserSettingsOpensearchAclItemPermission?,
+      );
 
   factory UserSettingsOpensearchAclItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UserSettingsOpensearchAclItem(
-    index: json['index'] as String?,
-    permission: json['permission'] != null
-      ? UserSettingsOpensearchAclItemPermission.fromJson(json['permission'] as String)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          UserSettingsOpensearchAclItem(
+            index: json['index'] as String?,
+            permission: json['permission'] != null
+                ? UserSettingsOpensearchAclItemPermission.fromJson(
+                    json['permission'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (index case final value?) 'index': value,
-    if (permission case final value?) 'permission': value.toJson(),
-  };
+        if (index case final value?) 'index': value,
+        if (permission case final value?) 'permission': value.toJson(),
+      };
 }
 
 /// Required object value serialized in the `acl[]` wire field.
 class UserSettingsAclItem implements SdkJsonModel {
   /// An identifier for the ACL. Will be computed after the ACL is created/updated.
   final String? id;
+
   /// A regex for matching the topic(s) that this ACL should apply to.
   final String topic;
+
   /// Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows
   /// for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission.
   /// 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
   final UserSettingsAclItemPermission permission;
 
-  const UserSettingsAclItem({this.id, required this.topic, required this.permission});
+  const UserSettingsAclItem(
+      {this.id, required this.topic, required this.permission});
 
   UserSettingsAclItem Function({
     String? id,
@@ -139,27 +167,36 @@ class UserSettingsAclItem implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? topic = sdkOmittedValue,
     Object? permission = sdkOmittedValue,
-  }) => UserSettingsAclItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    topic: identical(topic, sdkOmittedValue) ? this.topic : topic as String,
-    permission: identical(permission, sdkOmittedValue) ? this.permission : permission as UserSettingsAclItemPermission,
-  );
+  }) =>
+      UserSettingsAclItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        topic: identical(topic, sdkOmittedValue) ? this.topic : topic as String,
+        permission: identical(permission, sdkOmittedValue)
+            ? this.permission
+            : permission as UserSettingsAclItemPermission,
+      );
 
-  factory UserSettingsAclItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserSettingsAclItem(
-    id: json['id'] as String?,
-    topic: sdkRequired<String>(json['topic'] as String?, 'topic'),
-    permission: sdkRequired<UserSettingsAclItemPermission>(
-      json['permission'] != null ? UserSettingsAclItemPermission.fromJson(json['permission'] as String) : null,
-      'permission',
-    ),
-  ), json);
+  factory UserSettingsAclItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserSettingsAclItem(
+            id: json['id'] as String?,
+            topic: sdkRequired<String>(json['topic'] as String?, 'topic'),
+            permission: sdkRequired<UserSettingsAclItemPermission>(
+              json['permission'] != null
+                  ? UserSettingsAclItemPermission.fromJson(
+                      json['permission'] as String)
+                  : null,
+              'permission',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'topic': topic,
-    'permission': permission.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        'topic': topic,
+        'permission': permission.toJson(),
+      };
 }
 
 /// Typed representation of the `UserSettings` API schema.
@@ -169,16 +206,23 @@ class UserSettings implements SdkJsonModel {
   /// `false` and replication privileges are not granted. This option is not
   /// currently supported for other database engines.
   final bool? pgAllowReplication;
+
   /// ACLs (Access Control Lists) specifying permissions on index within a OpenSearch cluster.
   final List<UserSettingsOpensearchAclItem>? opensearchAcl;
+
   /// ACLs (Access Control Lists) specifying permissions on topics within a Kafka cluster.
   final List<UserSettingsAclItem>? acl;
+
   /// MongoDB-specific settings for the user. Configure these when creating a user. Updating MongoDB roles or database
   /// access after creation is not supported; recreate the user to change them. This option is not currently supported
   /// for other database engines.
   final UserSettingsMongoUserSettings? mongoUserSettings;
 
-  const UserSettings({this.pgAllowReplication, this.opensearchAcl, this.acl, this.mongoUserSettings});
+  const UserSettings(
+      {this.pgAllowReplication,
+      this.opensearchAcl,
+      this.acl,
+      this.mongoUserSettings});
 
   UserSettings Function({
     bool? pgAllowReplication,
@@ -192,46 +236,66 @@ class UserSettings implements SdkJsonModel {
     Object? opensearchAcl = sdkOmittedValue,
     Object? acl = sdkOmittedValue,
     Object? mongoUserSettings = sdkOmittedValue,
-  }) => UserSettings(
-    pgAllowReplication: identical(
-      pgAllowReplication,
-      sdkOmittedValue,
-    ) ? this.pgAllowReplication : pgAllowReplication as bool?,
-    opensearchAcl: identical(
-      opensearchAcl,
-      sdkOmittedValue,
-    ) ? this.opensearchAcl : opensearchAcl as List<UserSettingsOpensearchAclItem>?,
-    acl: identical(acl, sdkOmittedValue) ? this.acl : acl as List<UserSettingsAclItem>?,
-    mongoUserSettings: identical(
-      mongoUserSettings,
-      sdkOmittedValue,
-    ) ? this.mongoUserSettings : mongoUserSettings as UserSettingsMongoUserSettings?,
-  );
+  }) =>
+      UserSettings(
+        pgAllowReplication: identical(
+          pgAllowReplication,
+          sdkOmittedValue,
+        )
+            ? this.pgAllowReplication
+            : pgAllowReplication as bool?,
+        opensearchAcl: identical(
+          opensearchAcl,
+          sdkOmittedValue,
+        )
+            ? this.opensearchAcl
+            : opensearchAcl as List<UserSettingsOpensearchAclItem>?,
+        acl: identical(acl, sdkOmittedValue)
+            ? this.acl
+            : acl as List<UserSettingsAclItem>?,
+        mongoUserSettings: identical(
+          mongoUserSettings,
+          sdkOmittedValue,
+        )
+            ? this.mongoUserSettings
+            : mongoUserSettings as UserSettingsMongoUserSettings?,
+      );
 
-  factory UserSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserSettings(
-    pgAllowReplication: json['pg_allow_replication'] as bool?,
-    opensearchAcl: (json['opensearch_acl'] as List?)?.map(
-      (e) => UserSettingsOpensearchAclItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    acl: (json['acl'] as List?)?.map((e) => UserSettingsAclItem.fromJson(e as Map<String, dynamic>)).toList(),
-    mongoUserSettings: json['mongo_user_settings'] != null ? UserSettingsMongoUserSettings.fromJson(
-      json['mongo_user_settings'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory UserSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UserSettings(
+        pgAllowReplication: json['pg_allow_replication'] as bool?,
+        opensearchAcl: (json['opensearch_acl'] as List?)
+            ?.map((e) => UserSettingsOpensearchAclItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        acl: (json['acl'] as List?)
+            ?.map(
+                (e) => UserSettingsAclItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        mongoUserSettings: json['mongo_user_settings'] != null
+            ? UserSettingsMongoUserSettings.fromJson(
+                json['mongo_user_settings'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pgAllowReplication case final value?) 'pg_allow_replication': value,
-    if (opensearchAcl case final value?) 'opensearch_acl': value.map((item) => item.toJson()).toList(),
-    if (acl case final value?) 'acl': value.map((item) => item.toJson()).toList(),
-    if (mongoUserSettings case final value?) 'mongo_user_settings': value.toJson(),
-  };
+        if (pgAllowReplication case final value?) 'pg_allow_replication': value,
+        if (opensearchAcl case final value?)
+          'opensearch_acl': value.map((item) => item.toJson()).toList(),
+        if (acl case final value?)
+          'acl': value.map((item) => item.toJson()).toList(),
+        if (mongoUserSettings case final value?)
+          'mongo_user_settings': value.toJson(),
+      };
 }
 
 /// Required object value serialized in the `opensearch_acl[]` wire field.
 class UserSettingsUpdateOpensearchAclItem implements SdkJsonModel {
   /// A regex for matching the indexes that this ACL should apply to.
   final String? index;
+
   /// Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to
   /// the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from
   /// performing any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the
@@ -248,41 +312,52 @@ class UserSettingsUpdateOpensearchAclItem implements SdkJsonModel {
   UserSettingsUpdateOpensearchAclItem _copyWith({
     Object? index = sdkOmittedValue,
     Object? permission = sdkOmittedValue,
-  }) => UserSettingsUpdateOpensearchAclItem(
-    index: identical(index, sdkOmittedValue) ? this.index : index as String?,
-    permission: identical(
-      permission,
-      sdkOmittedValue,
-    ) ? this.permission : permission as UserSettingsUpdateOpensearchAclItemPermission?,
-  );
+  }) =>
+      UserSettingsUpdateOpensearchAclItem(
+        index:
+            identical(index, sdkOmittedValue) ? this.index : index as String?,
+        permission: identical(
+          permission,
+          sdkOmittedValue,
+        )
+            ? this.permission
+            : permission as UserSettingsUpdateOpensearchAclItemPermission?,
+      );
 
-  factory UserSettingsUpdateOpensearchAclItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UserSettingsUpdateOpensearchAclItem(
-    index: json['index'] as String?,
-    permission: json['permission'] != null
-      ? UserSettingsUpdateOpensearchAclItemPermission.fromJson(json['permission'] as String)
-      : null,
-  ), json);
+  factory UserSettingsUpdateOpensearchAclItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserSettingsUpdateOpensearchAclItem(
+            index: json['index'] as String?,
+            permission: json['permission'] != null
+                ? UserSettingsUpdateOpensearchAclItemPermission.fromJson(
+                    json['permission'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (index case final value?) 'index': value,
-    if (permission case final value?) 'permission': value.toJson(),
-  };
+        if (index case final value?) 'index': value,
+        if (permission case final value?) 'permission': value.toJson(),
+      };
 }
 
 /// Required object value serialized in the `acl[]` wire field.
 class UserSettingsUpdateAclItem implements SdkJsonModel {
   /// An identifier for the ACL. Will be computed after the ACL is created/updated.
   final String? id;
+
   /// A regex for matching the topic(s) that this ACL should apply to.
   final String topic;
+
   /// Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows
   /// for messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission.
   /// 'admin' allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
   final UserSettingsUpdateAclItemPermission permission;
 
-  const UserSettingsUpdateAclItem({this.id, required this.topic, required this.permission});
+  const UserSettingsUpdateAclItem(
+      {this.id, required this.topic, required this.permission});
 
   UserSettingsUpdateAclItem Function({
     String? id,
@@ -294,30 +369,39 @@ class UserSettingsUpdateAclItem implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? topic = sdkOmittedValue,
     Object? permission = sdkOmittedValue,
-  }) => UserSettingsUpdateAclItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    topic: identical(topic, sdkOmittedValue) ? this.topic : topic as String,
-    permission: identical(
-      permission,
-      sdkOmittedValue,
-    ) ? this.permission : permission as UserSettingsUpdateAclItemPermission,
-  );
+  }) =>
+      UserSettingsUpdateAclItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        topic: identical(topic, sdkOmittedValue) ? this.topic : topic as String,
+        permission: identical(
+          permission,
+          sdkOmittedValue,
+        )
+            ? this.permission
+            : permission as UserSettingsUpdateAclItemPermission,
+      );
 
-  factory UserSettingsUpdateAclItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserSettingsUpdateAclItem(
-    id: json['id'] as String?,
-    topic: sdkRequired<String>(json['topic'] as String?, 'topic'),
-    permission: sdkRequired<UserSettingsUpdateAclItemPermission>(
-      json['permission'] != null ? UserSettingsUpdateAclItemPermission.fromJson(json['permission'] as String) : null,
-      'permission',
-    ),
-  ), json);
+  factory UserSettingsUpdateAclItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserSettingsUpdateAclItem(
+            id: json['id'] as String?,
+            topic: sdkRequired<String>(json['topic'] as String?, 'topic'),
+            permission: sdkRequired<UserSettingsUpdateAclItemPermission>(
+              json['permission'] != null
+                  ? UserSettingsUpdateAclItemPermission.fromJson(
+                      json['permission'] as String)
+                  : null,
+              'permission',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'topic': topic,
-    'permission': permission.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        'topic': topic,
+        'permission': permission.toJson(),
+      };
 }
 
 /// User settings that can be updated via the Update a Database User endpoint.
@@ -331,12 +415,15 @@ class UserSettingsUpdate implements SdkJsonModel {
   /// `false` and replication privileges are not granted. This option is not
   /// currently supported for other database engines.
   final bool? pgAllowReplication;
+
   /// ACLs (Access Control Lists) specifying permissions on index within a OpenSearch cluster.
   final List<UserSettingsUpdateOpensearchAclItem>? opensearchAcl;
+
   /// ACLs (Access Control Lists) specifying permissions on topics within a Kafka cluster.
   final List<UserSettingsUpdateAclItem>? acl;
 
-  const UserSettingsUpdate({this.pgAllowReplication, this.opensearchAcl, this.acl});
+  const UserSettingsUpdate(
+      {this.pgAllowReplication, this.opensearchAcl, this.acl});
 
   UserSettingsUpdate Function({
     bool? pgAllowReplication,
@@ -348,30 +435,46 @@ class UserSettingsUpdate implements SdkJsonModel {
     Object? pgAllowReplication = sdkOmittedValue,
     Object? opensearchAcl = sdkOmittedValue,
     Object? acl = sdkOmittedValue,
-  }) => UserSettingsUpdate(
-    pgAllowReplication: identical(
-      pgAllowReplication,
-      sdkOmittedValue,
-    ) ? this.pgAllowReplication : pgAllowReplication as bool?,
-    opensearchAcl: identical(
-      opensearchAcl,
-      sdkOmittedValue,
-    ) ? this.opensearchAcl : opensearchAcl as List<UserSettingsUpdateOpensearchAclItem>?,
-    acl: identical(acl, sdkOmittedValue) ? this.acl : acl as List<UserSettingsUpdateAclItem>?,
-  );
+  }) =>
+      UserSettingsUpdate(
+        pgAllowReplication: identical(
+          pgAllowReplication,
+          sdkOmittedValue,
+        )
+            ? this.pgAllowReplication
+            : pgAllowReplication as bool?,
+        opensearchAcl: identical(
+          opensearchAcl,
+          sdkOmittedValue,
+        )
+            ? this.opensearchAcl
+            : opensearchAcl as List<UserSettingsUpdateOpensearchAclItem>?,
+        acl: identical(acl, sdkOmittedValue)
+            ? this.acl
+            : acl as List<UserSettingsUpdateAclItem>?,
+      );
 
-  factory UserSettingsUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserSettingsUpdate(
-    pgAllowReplication: json['pg_allow_replication'] as bool?,
-    opensearchAcl: (json['opensearch_acl'] as List?)?.map(
-      (e) => UserSettingsUpdateOpensearchAclItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    acl: (json['acl'] as List?)?.map((e) => UserSettingsUpdateAclItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory UserSettingsUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserSettingsUpdate(
+            pgAllowReplication: json['pg_allow_replication'] as bool?,
+            opensearchAcl: (json['opensearch_acl'] as List?)
+                ?.map((e) => UserSettingsUpdateOpensearchAclItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            acl: (json['acl'] as List?)
+                ?.map((e) => UserSettingsUpdateAclItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pgAllowReplication case final value?) 'pg_allow_replication': value,
-    if (opensearchAcl case final value?) 'opensearch_acl': value.map((item) => item.toJson()).toList(),
-    if (acl case final value?) 'acl': value.map((item) => item.toJson()).toList(),
-  };
+        if (pgAllowReplication case final value?) 'pg_allow_replication': value,
+        if (opensearchAcl case final value?)
+          'opensearch_acl': value.map((item) => item.toJson()).toList(),
+        if (acl case final value?)
+          'acl': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -8,30 +8,42 @@ part of 'vector_databases.dart';
 class VectordbListVectorDBsResponse implements SdkJsonModel {
   /// Optional `int64`-formatted value serialized in the `total` wire field.
   final int? total;
+
   /// Optional array value serialized in the `vector_dbs` wire field.
   final List<VectordbVectorDB>? vectorDbs;
 
   const VectordbListVectorDBsResponse({this.total, this.vectorDbs});
 
-  VectordbListVectorDBsResponse Function({int? total, List<VectordbVectorDB>? vectorDbs}) get copyWith => _copyWith;
+  VectordbListVectorDBsResponse Function(
+      {int? total,
+      List<VectordbVectorDB>? vectorDbs}) get copyWith => _copyWith;
 
   VectordbListVectorDBsResponse _copyWith({
     Object? total = sdkOmittedValue,
     Object? vectorDbs = sdkOmittedValue,
-  }) => VectordbListVectorDBsResponse(
-    total: identical(total, sdkOmittedValue) ? this.total : total as int?,
-    vectorDbs: identical(vectorDbs, sdkOmittedValue) ? this.vectorDbs : vectorDbs as List<VectordbVectorDB>?,
-  );
+  }) =>
+      VectordbListVectorDBsResponse(
+        total: identical(total, sdkOmittedValue) ? this.total : total as int?,
+        vectorDbs: identical(vectorDbs, sdkOmittedValue)
+            ? this.vectorDbs
+            : vectorDbs as List<VectordbVectorDB>?,
+      );
 
   factory VectordbListVectorDBsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbListVectorDBsResponse(
-    total: (json['total'] as num?)?.toInt(),
-    vectorDbs: (json['vector_dbs'] as List?)?.map((e) => VectordbVectorDB.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          VectordbListVectorDBsResponse(
+            total: (json['total'] as num?)?.toInt(),
+            vectorDbs: (json['vector_dbs'] as List?)
+                ?.map(
+                    (e) => VectordbVectorDB.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (total case final value?) 'total': value,
-    if (vectorDbs case final value?) 'vector_dbs': value.map((item) => item.toJson()).toList(),
-  };
+        if (total case final value?) 'total': value,
+        if (vectorDbs case final value?)
+          'vector_dbs': value.map((item) => item.toJson()).toList(),
+      };
 }

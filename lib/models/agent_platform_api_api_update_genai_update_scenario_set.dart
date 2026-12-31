@@ -8,13 +8,16 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateScenarioSetInputPublic implements SdkJsonModel {
   /// Optional new name. When set, must be non-empty and at most 255 characters.
   final String? name;
+
   /// UUID of the scenario set to update.
   final String? scenarioSetUuid;
+
   /// Optional inline scenarios to replace the set contents. At least one of
   /// name or scenarios is required.
   final List<ApiScenario>? scenarios;
 
-  const ApiUpdateScenarioSetInputPublic({this.name, this.scenarioSetUuid, this.scenarios});
+  const ApiUpdateScenarioSetInputPublic(
+      {this.name, this.scenarioSetUuid, this.scenarios});
 
   ApiUpdateScenarioSetInputPublic Function({
     String? name,
@@ -26,25 +29,35 @@ class ApiUpdateScenarioSetInputPublic implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? scenarioSetUuid = sdkOmittedValue,
     Object? scenarios = sdkOmittedValue,
-  }) => ApiUpdateScenarioSetInputPublic(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    scenarioSetUuid: identical(scenarioSetUuid, sdkOmittedValue) ? this.scenarioSetUuid : scenarioSetUuid as String?,
-    scenarios: identical(scenarios, sdkOmittedValue) ? this.scenarios : scenarios as List<ApiScenario>?,
-  );
+  }) =>
+      ApiUpdateScenarioSetInputPublic(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        scenarioSetUuid: identical(scenarioSetUuid, sdkOmittedValue)
+            ? this.scenarioSetUuid
+            : scenarioSetUuid as String?,
+        scenarios: identical(scenarios, sdkOmittedValue)
+            ? this.scenarios
+            : scenarios as List<ApiScenario>?,
+      );
 
   factory ApiUpdateScenarioSetInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateScenarioSetInputPublic(
-    name: json['name'] as String?,
-    scenarioSetUuid: json['scenario_set_uuid'] as String?,
-    scenarios: (json['scenarios'] as List?)?.map((e) => ApiScenario.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateScenarioSetInputPublic(
+            name: json['name'] as String?,
+            scenarioSetUuid: json['scenario_set_uuid'] as String?,
+            scenarios: (json['scenarios'] as List?)
+                ?.map((e) => ApiScenario.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (scenarioSetUuid case final value?) 'scenario_set_uuid': value,
-    if (scenarios case final value?) 'scenarios': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (scenarioSetUuid case final value?) 'scenario_set_uuid': value,
+        if (scenarios case final value?)
+          'scenarios': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Output for updating a scenario set.
@@ -54,20 +67,29 @@ class ApiUpdateScenarioSetOutput implements SdkJsonModel {
 
   const ApiUpdateScenarioSetOutput({this.scenarioSet});
 
-  ApiUpdateScenarioSetOutput Function({ApiScenarioSet? scenarioSet}) get copyWith => _copyWith;
+  ApiUpdateScenarioSetOutput Function({ApiScenarioSet? scenarioSet})
+      get copyWith => _copyWith;
 
-  ApiUpdateScenarioSetOutput _copyWith({Object? scenarioSet = sdkOmittedValue}) => ApiUpdateScenarioSetOutput(
-    scenarioSet: identical(scenarioSet, sdkOmittedValue) ? this.scenarioSet : scenarioSet as ApiScenarioSet?,
-  );
+  ApiUpdateScenarioSetOutput _copyWith(
+          {Object? scenarioSet = sdkOmittedValue}) =>
+      ApiUpdateScenarioSetOutput(
+        scenarioSet: identical(scenarioSet, sdkOmittedValue)
+            ? this.scenarioSet
+            : scenarioSet as ApiScenarioSet?,
+      );
 
-  factory ApiUpdateScenarioSetOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiUpdateScenarioSetOutput(
-    scenarioSet: json['scenario_set'] != null ? ApiScenarioSet.fromJson(
-      json['scenario_set'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiUpdateScenarioSetOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateScenarioSetOutput(
+            scenarioSet: json['scenario_set'] != null
+                ? ApiScenarioSet.fromJson(
+                    json['scenario_set'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioSet case final value?) 'scenario_set': value.toJson(),
-  };
+        if (scenarioSet case final value?) 'scenario_set': value.toJson(),
+      };
 }

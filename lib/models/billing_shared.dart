@@ -8,12 +8,16 @@ part of 'billing.dart';
 class PrepaymentStatus implements SdkJsonModel {
   /// Current prepayment balance. Decimal dollars, e.g. `"25.00"`.
   final String? balance;
+
   /// Whether automatic prepayment top-up is enabled.
   final bool? isAutoPrepayEnabled;
+
   /// Whether the prepayment gate is currently blocking usage.
   final bool? blocked;
+
   /// Whether the account is eligible for the prepayment gate experience.
   final bool? eligible;
+
   /// Current account balance including month-to-date usage. Decimal dollars, e.g. `"75.00"`.
   final String? monthToDateBalance;
 
@@ -39,34 +43,50 @@ class PrepaymentStatus implements SdkJsonModel {
     Object? blocked = sdkOmittedValue,
     Object? eligible = sdkOmittedValue,
     Object? monthToDateBalance = sdkOmittedValue,
-  }) => PrepaymentStatus(
-    balance: identical(balance, sdkOmittedValue) ? this.balance : balance as String?,
-    isAutoPrepayEnabled: identical(
-      isAutoPrepayEnabled,
-      sdkOmittedValue,
-    ) ? this.isAutoPrepayEnabled : isAutoPrepayEnabled as bool?,
-    blocked: identical(blocked, sdkOmittedValue) ? this.blocked : blocked as bool?,
-    eligible: identical(eligible, sdkOmittedValue) ? this.eligible : eligible as bool?,
-    monthToDateBalance: identical(
-      monthToDateBalance,
-      sdkOmittedValue,
-    ) ? this.monthToDateBalance : monthToDateBalance as String?,
-  );
+  }) =>
+      PrepaymentStatus(
+        balance: identical(balance, sdkOmittedValue)
+            ? this.balance
+            : balance as String?,
+        isAutoPrepayEnabled: identical(
+          isAutoPrepayEnabled,
+          sdkOmittedValue,
+        )
+            ? this.isAutoPrepayEnabled
+            : isAutoPrepayEnabled as bool?,
+        blocked: identical(blocked, sdkOmittedValue)
+            ? this.blocked
+            : blocked as bool?,
+        eligible: identical(eligible, sdkOmittedValue)
+            ? this.eligible
+            : eligible as bool?,
+        monthToDateBalance: identical(
+          monthToDateBalance,
+          sdkOmittedValue,
+        )
+            ? this.monthToDateBalance
+            : monthToDateBalance as String?,
+      );
 
-  factory PrepaymentStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PrepaymentStatus(
-    balance: json['balance'] as String?,
-    isAutoPrepayEnabled: json['is_auto_prepay_enabled'] as bool?,
-    blocked: json['blocked'] as bool?,
-    eligible: json['eligible'] as bool?,
-    monthToDateBalance: json['month_to_date_balance'] as String?,
-  ), json);
+  factory PrepaymentStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PrepaymentStatus(
+            balance: json['balance'] as String?,
+            isAutoPrepayEnabled: json['is_auto_prepay_enabled'] as bool?,
+            blocked: json['blocked'] as bool?,
+            eligible: json['eligible'] as bool?,
+            monthToDateBalance: json['month_to_date_balance'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (balance case final value?) 'balance': value,
-    if (isAutoPrepayEnabled case final value?) 'is_auto_prepay_enabled': value,
-    if (blocked case final value?) 'blocked': value,
-    if (eligible case final value?) 'eligible': value,
-    if (monthToDateBalance case final value?) 'month_to_date_balance': value,
-  };
+        if (balance case final value?) 'balance': value,
+        if (isAutoPrepayEnabled case final value?)
+          'is_auto_prepay_enabled': value,
+        if (blocked case final value?) 'blocked': value,
+        if (eligible case final value?) 'eligible': value,
+        if (monthToDateBalance case final value?)
+          'month_to_date_balance': value,
+      };
 }

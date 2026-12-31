@@ -11,18 +11,28 @@ class VectordbGetVectorDBResponse implements SdkJsonModel {
 
   const VectordbGetVectorDBResponse({this.vectorDb});
 
-  VectordbGetVectorDBResponse Function({VectordbVectorDB? vectorDb}) get copyWith => _copyWith;
+  VectordbGetVectorDBResponse Function({VectordbVectorDB? vectorDb})
+      get copyWith => _copyWith;
 
-  VectordbGetVectorDBResponse _copyWith({Object? vectorDb = sdkOmittedValue}) => VectordbGetVectorDBResponse(
-    vectorDb: identical(vectorDb, sdkOmittedValue) ? this.vectorDb : vectorDb as VectordbVectorDB?,
-  );
+  VectordbGetVectorDBResponse _copyWith({Object? vectorDb = sdkOmittedValue}) =>
+      VectordbGetVectorDBResponse(
+        vectorDb: identical(vectorDb, sdkOmittedValue)
+            ? this.vectorDb
+            : vectorDb as VectordbVectorDB?,
+      );
 
-  factory VectordbGetVectorDBResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VectordbGetVectorDBResponse(
-    vectorDb: json['vector_db'] != null ? VectordbVectorDB.fromJson(json['vector_db'] as Map<String, dynamic>) : null,
-  ), json);
+  factory VectordbGetVectorDBResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VectordbGetVectorDBResponse(
+            vectorDb: json['vector_db'] != null
+                ? VectordbVectorDB.fromJson(
+                    json['vector_db'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorDb case final value?) 'vector_db': value.toJson(),
-  };
+        if (vectorDb case final value?) 'vector_db': value.toJson(),
+      };
 }

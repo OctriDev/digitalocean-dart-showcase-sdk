@@ -8,6 +8,7 @@ part of 'serverless_inference_messages.dart';
 class MessagesImageBlockParam implements SdkJsonModel {
   /// Required enumerated value serialized in the `type` wire field.
   final MessagesImageBlockParamType type;
+
   /// Image payload (for example base64-encoded bytes).
   final MessagesImageSourceParam source;
 
@@ -21,25 +22,38 @@ class MessagesImageBlockParam implements SdkJsonModel {
   MessagesImageBlockParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? source = sdkOmittedValue,
-  }) => MessagesImageBlockParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesImageBlockParamType,
-    source: identical(source, sdkOmittedValue) ? this.source : source as MessagesImageSourceParam,
-  );
+  }) =>
+      MessagesImageBlockParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesImageBlockParamType,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as MessagesImageSourceParam,
+      );
 
-  factory MessagesImageBlockParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesImageBlockParam(
-    type: sdkRequired<MessagesImageBlockParamType>(
-      json['type'] != null ? MessagesImageBlockParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    source: sdkRequired<MessagesImageSourceParam>(
-      json['source'] != null ? MessagesImageSourceParam.fromJson(json['source'] as Map<String, dynamic>) : null,
-      'source',
-    ),
-  ), json);
+  factory MessagesImageBlockParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesImageBlockParam(
+            type: sdkRequired<MessagesImageBlockParamType>(
+              json['type'] != null
+                  ? MessagesImageBlockParamType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            source: sdkRequired<MessagesImageSourceParam>(
+              json['source'] != null
+                  ? MessagesImageSourceParam.fromJson(
+                      json['source'] as Map<String, dynamic>)
+                  : null,
+              'source',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'source': source.toJson(),
-  };
+        'type': type.toJson(),
+        'source': source.toJson(),
+      };
 }

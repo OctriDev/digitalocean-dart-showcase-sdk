@@ -9,9 +9,11 @@ class StickySessions implements SdkJsonModel {
   /// An attribute indicating how and if requests from a client will be persistently served by the same backend Droplet.
   /// The possible values are `cookies` or `none`.
   final StickySessionsType? type;
+
   /// The name of the cookie sent to the client. This attribute is only returned when using `cookies` for the sticky
   /// sessions type.
   final String? cookieName;
+
   /// The number of seconds until the cookie set by the load balancer expires. This attribute is only returned when
   /// using `cookies` for the sticky sessions type.
   final int? cookieTtlSeconds;
@@ -28,22 +30,33 @@ class StickySessions implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? cookieName = sdkOmittedValue,
     Object? cookieTtlSeconds = sdkOmittedValue,
-  }) => StickySessions(
-    type: identical(type, sdkOmittedValue) ? this.type : type as StickySessionsType?,
-    cookieName: identical(cookieName, sdkOmittedValue) ? this.cookieName : cookieName as String?,
-    cookieTtlSeconds: identical(cookieTtlSeconds, sdkOmittedValue) ? this.cookieTtlSeconds : cookieTtlSeconds as int?,
-  );
+  }) =>
+      StickySessions(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as StickySessionsType?,
+        cookieName: identical(cookieName, sdkOmittedValue)
+            ? this.cookieName
+            : cookieName as String?,
+        cookieTtlSeconds: identical(cookieTtlSeconds, sdkOmittedValue)
+            ? this.cookieTtlSeconds
+            : cookieTtlSeconds as int?,
+      );
 
-  factory StickySessions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StickySessions(
-    type: json['type'] != null ? StickySessionsType.fromJson(json['type'] as String) : null,
-    cookieName: json['cookie_name'] as String?,
-    cookieTtlSeconds: (json['cookie_ttl_seconds'] as num?)?.toInt(),
-  ), json);
+  factory StickySessions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      StickySessions(
+        type: json['type'] != null
+            ? StickySessionsType.fromJson(json['type'] as String)
+            : null,
+        cookieName: json['cookie_name'] as String?,
+        cookieTtlSeconds: (json['cookie_ttl_seconds'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (cookieName case final value?) 'cookie_name': value,
-    if (cookieTtlSeconds case final value?) 'cookie_ttl_seconds': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (cookieName case final value?) 'cookie_name': value,
+        if (cookieTtlSeconds case final value?) 'cookie_ttl_seconds': value,
+      };
 }

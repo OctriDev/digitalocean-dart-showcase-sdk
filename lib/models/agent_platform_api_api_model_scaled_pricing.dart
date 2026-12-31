@@ -11,8 +11,10 @@ class ApiModelScaledPricing implements SdkJsonModel {
   /// start time. Neighboring hours with the same rates are combined, so each
   /// interval represents a distinct price.
   final List<ApiModelPricingInterval>? intervals;
+
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? maxPrices;
+
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? minPrices;
 
@@ -28,24 +30,42 @@ class ApiModelScaledPricing implements SdkJsonModel {
     Object? intervals = sdkOmittedValue,
     Object? maxPrices = sdkOmittedValue,
     Object? minPrices = sdkOmittedValue,
-  }) => ApiModelScaledPricing(
-    intervals: identical(intervals, sdkOmittedValue) ? this.intervals : intervals as List<ApiModelPricingInterval>?,
-    maxPrices: identical(maxPrices, sdkOmittedValue) ? this.maxPrices : maxPrices as ApiModelPricing?,
-    minPrices: identical(minPrices, sdkOmittedValue) ? this.minPrices : minPrices as ApiModelPricing?,
-  );
+  }) =>
+      ApiModelScaledPricing(
+        intervals: identical(intervals, sdkOmittedValue)
+            ? this.intervals
+            : intervals as List<ApiModelPricingInterval>?,
+        maxPrices: identical(maxPrices, sdkOmittedValue)
+            ? this.maxPrices
+            : maxPrices as ApiModelPricing?,
+        minPrices: identical(minPrices, sdkOmittedValue)
+            ? this.minPrices
+            : minPrices as ApiModelPricing?,
+      );
 
-  factory ApiModelScaledPricing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelScaledPricing(
-    intervals: (json['intervals'] as List?)?.map(
-      (e) => ApiModelPricingInterval.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    maxPrices: json['max_prices'] != null ? ApiModelPricing.fromJson(json['max_prices'] as Map<String, dynamic>) : null,
-    minPrices: json['min_prices'] != null ? ApiModelPricing.fromJson(json['min_prices'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiModelScaledPricing.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelScaledPricing(
+            intervals: (json['intervals'] as List?)
+                ?.map((e) =>
+                    ApiModelPricingInterval.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            maxPrices: json['max_prices'] != null
+                ? ApiModelPricing.fromJson(
+                    json['max_prices'] as Map<String, dynamic>)
+                : null,
+            minPrices: json['min_prices'] != null
+                ? ApiModelPricing.fromJson(
+                    json['min_prices'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (intervals case final value?) 'intervals': value.map((item) => item.toJson()).toList(),
-    if (maxPrices case final value?) 'max_prices': value.toJson(),
-    if (minPrices case final value?) 'min_prices': value.toJson(),
-  };
+        if (intervals case final value?)
+          'intervals': value.map((item) => item.toJson()).toList(),
+        if (maxPrices case final value?) 'max_prices': value.toJson(),
+        if (minPrices case final value?) 'min_prices': value.toJson(),
+      };
 }

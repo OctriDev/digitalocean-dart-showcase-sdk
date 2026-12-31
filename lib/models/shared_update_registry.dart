@@ -13,16 +13,20 @@ class UpdateRegistry implements SdkJsonModel {
 
   UpdateRegistry Function({bool? cancel}) get copyWith => _copyWith;
 
-  UpdateRegistry _copyWith({Object? cancel = sdkOmittedValue}) => UpdateRegistry(
-    cancel: identical(cancel, sdkOmittedValue) ? this.cancel : cancel as bool?,
-  );
+  UpdateRegistry _copyWith({Object? cancel = sdkOmittedValue}) =>
+      UpdateRegistry(
+        cancel:
+            identical(cancel, sdkOmittedValue) ? this.cancel : cancel as bool?,
+      );
 
-  factory UpdateRegistry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateRegistry(
-    cancel: json['cancel'] as bool?,
-  ), json);
+  factory UpdateRegistry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UpdateRegistry(
+        cancel: json['cancel'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cancel case final value?) 'cancel': value,
-  };
+        if (cancel case final value?) 'cancel': value,
+      };
 }

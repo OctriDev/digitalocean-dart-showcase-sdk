@@ -8,33 +8,49 @@ part of 'insights_prom.dart';
 class PromQueryData implements SdkJsonModel {
   /// Required enumerated value serialized in the `resultType` wire field.
   final PromQueryDataResultType resultType;
+
   /// Result payload shape depends on `resultType`. `vector` and `matrix` are series arrays. `scalar` and `string` both
   /// use a `[timestamp, value]` sample pair.
   final PromQueryDataResult result;
 
   const PromQueryData({required this.resultType, required this.result});
 
-  PromQueryData Function({PromQueryDataResultType resultType, PromQueryDataResult result}) get copyWith => _copyWith;
+  PromQueryData Function(
+      {PromQueryDataResultType resultType,
+      PromQueryDataResult result}) get copyWith => _copyWith;
 
-  PromQueryData _copyWith({Object? resultType = sdkOmittedValue, Object? result = sdkOmittedValue}) => PromQueryData(
-    resultType: identical(resultType, sdkOmittedValue) ? this.resultType : resultType as PromQueryDataResultType,
-    result: identical(result, sdkOmittedValue) ? this.result : result as PromQueryDataResult,
-  );
+  PromQueryData _copyWith(
+          {Object? resultType = sdkOmittedValue,
+          Object? result = sdkOmittedValue}) =>
+      PromQueryData(
+        resultType: identical(resultType, sdkOmittedValue)
+            ? this.resultType
+            : resultType as PromQueryDataResultType,
+        result: identical(result, sdkOmittedValue)
+            ? this.result
+            : result as PromQueryDataResult,
+      );
 
-  factory PromQueryData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PromQueryData(
-    resultType: sdkRequired<PromQueryDataResultType>(
-      json['resultType'] != null ? PromQueryDataResultType.fromJson(json['resultType'] as String) : null,
-      'resultType',
-    ),
-    result: sdkRequired<PromQueryDataResult>(
-      json['result'] != null ? PromQueryDataResult.fromJson(json['result']) : null,
-      'result',
-    ),
-  ), json);
+  factory PromQueryData.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PromQueryData(
+        resultType: sdkRequired<PromQueryDataResultType>(
+          json['resultType'] != null
+              ? PromQueryDataResultType.fromJson(json['resultType'] as String)
+              : null,
+          'resultType',
+        ),
+        result: sdkRequired<PromQueryDataResult>(
+          json['result'] != null
+              ? PromQueryDataResult.fromJson(json['result'])
+              : null,
+          'result',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'resultType': resultType.toJson(),
-    'result': result.toJson(),
-  };
+        'resultType': resultType.toJson(),
+        'result': result.toJson(),
+      };
 }

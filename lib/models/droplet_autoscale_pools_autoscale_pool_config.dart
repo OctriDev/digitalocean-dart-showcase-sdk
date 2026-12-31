@@ -10,18 +10,24 @@ sealed class AutoscalePoolConfig extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = AutoscalePoolStaticConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AutoscalePoolConfigStatic(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AutoscalePoolConfigStatic(value);
+        }
       } catch (_) {}
       try {
         final value = AutoscalePoolDynamicConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AutoscalePoolConfigDynamic(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return AutoscalePoolConfigDynamic(value);
+        }
       } catch (_) {}
     }
     try {
-      return AutoscalePoolConfigStatic(AutoscalePoolStaticConfig.fromJson(json as Map<String, dynamic>));
+      return AutoscalePoolConfigStatic(
+          AutoscalePoolStaticConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return AutoscalePoolConfigDynamic(AutoscalePoolDynamicConfig.fromJson(json as Map<String, dynamic>));
+      return AutoscalePoolConfigDynamic(
+          AutoscalePoolDynamicConfig.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for AutoscalePoolConfig");
   }
@@ -30,11 +36,13 @@ sealed class AutoscalePoolConfig extends SdkUnion {
 final class AutoscalePoolConfigStatic extends AutoscalePoolConfig {
   final AutoscalePoolStaticConfig value;
   const AutoscalePoolConfigStatic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AutoscalePoolConfigDynamic extends AutoscalePoolConfig {
   final AutoscalePoolDynamicConfig value;
   const AutoscalePoolConfigDynamic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/domain_records.dart' as domain_records_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/domain_records.dart'
+    as domain_records_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,32 +16,38 @@ void main() {
       final actual = await domain_records_methods.domainsCreateRecord(
         config,
         domainName: 'example.com',
-        body: DomainsCreateRecordBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: DomainsCreateRecordBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('domainsCreateRecord answers 401 with its declared error body', () async {
+    test('domainsCreateRecord answers 401 with its declared error body',
+        () async {
       final example = MethodExample('domains_create_record', '401');
       await example.expectError(
         401,
         () => domain_records_methods.domainsCreateRecord(
           config,
           domainName: 'example.com',
-          body: DomainsCreateRecordBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: DomainsCreateRecordBody.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
     test('domainsDeleteRecord', () async {
-      await domain_records_methods.domainsDeleteRecord(config, domainName: 'example.com', domainRecordId: 3352896);
+      await domain_records_methods.domainsDeleteRecord(config,
+          domainName: 'example.com', domainRecordId: 3352896);
     });
 
-    test('domainsDeleteRecord answers 401 with its declared error body', () async {
+    test('domainsDeleteRecord answers 401 with its declared error body',
+        () async {
       final example = MethodExample('domains_delete_record', '401');
       await example.expectError(
         401,
-        () => domain_records_methods.domainsDeleteRecord(config, domainName: 'example.com', domainRecordId: 3352896),
+        () => domain_records_methods.domainsDeleteRecord(config,
+            domainName: 'example.com', domainRecordId: 3352896),
       );
     });
 
@@ -57,7 +65,8 @@ void main() {
       final example = MethodExample('domains_get_record', '401');
       await example.expectError(
         401,
-        () => domain_records_methods.domainsGetRecord(config, domainName: 'example.com', domainRecordId: 3352896),
+        () => domain_records_methods.domainsGetRecord(config,
+            domainName: 'example.com', domainRecordId: 3352896),
       );
     });
 
@@ -74,7 +83,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('domainsListRecords answers 401 with its declared error body', () async {
+    test('domainsListRecords answers 401 with its declared error body',
+        () async {
       final example = MethodExample('domains_list_records', '401');
       await example.expectError(
         401,
@@ -108,7 +118,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('domainsPatchRecord answers 401 with its declared error body', () async {
+    test('domainsPatchRecord answers 401 with its declared error body',
+        () async {
       final example = MethodExample('domains_patch_record', '401');
       await example.expectError(
         401,
@@ -148,7 +159,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('domainsUpdateRecord answers 401 with its declared error body', () async {
+    test('domainsUpdateRecord answers 401 with its declared error body',
+        () async {
       final example = MethodExample('domains_update_record', '401');
       await example.expectError(
         401,

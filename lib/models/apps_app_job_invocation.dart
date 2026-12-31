@@ -8,32 +8,40 @@ part of 'apps_app_job.dart';
 class AppJobInvocationTriggerScheduledSchedule implements SdkJsonModel {
   /// The cron expression defining the schedule
   final String? cron;
+
   /// The time zone for the schedule
   final String? timeZone;
 
   const AppJobInvocationTriggerScheduledSchedule({this.cron, this.timeZone});
 
-  AppJobInvocationTriggerScheduledSchedule Function({String? cron, String? timeZone}) get copyWith => _copyWith;
+  AppJobInvocationTriggerScheduledSchedule Function(
+      {String? cron, String? timeZone}) get copyWith => _copyWith;
 
   AppJobInvocationTriggerScheduledSchedule _copyWith({
     Object? cron = sdkOmittedValue,
     Object? timeZone = sdkOmittedValue,
-  }) => AppJobInvocationTriggerScheduledSchedule(
-    cron: identical(cron, sdkOmittedValue) ? this.cron : cron as String?,
-    timeZone: identical(timeZone, sdkOmittedValue) ? this.timeZone : timeZone as String?,
-  );
+  }) =>
+      AppJobInvocationTriggerScheduledSchedule(
+        cron: identical(cron, sdkOmittedValue) ? this.cron : cron as String?,
+        timeZone: identical(timeZone, sdkOmittedValue)
+            ? this.timeZone
+            : timeZone as String?,
+      );
 
-  factory AppJobInvocationTriggerScheduledSchedule.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppJobInvocationTriggerScheduledSchedule(
-    cron: json['cron'] as String?,
-    timeZone: json['time_zone'] as String?,
-  ), json);
+  factory AppJobInvocationTriggerScheduledSchedule.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppJobInvocationTriggerScheduledSchedule(
+            cron: json['cron'] as String?,
+            timeZone: json['time_zone'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cron case final value?) 'cron': value,
-    if (timeZone case final value?) 'time_zone': value,
-  };
+        if (cron case final value?) 'cron': value,
+        if (timeZone case final value?) 'time_zone': value,
+      };
 }
 
 /// The schedule for the job
@@ -43,66 +51,87 @@ class AppJobInvocationTriggerScheduled implements SdkJsonModel {
 
   const AppJobInvocationTriggerScheduled({this.schedule});
 
-  AppJobInvocationTriggerScheduled Function({
-    AppJobInvocationTriggerScheduledSchedule? schedule
-  }) get copyWith => _copyWith;
+  AppJobInvocationTriggerScheduled Function(
+          {AppJobInvocationTriggerScheduledSchedule? schedule})
+      get copyWith => _copyWith;
 
-  AppJobInvocationTriggerScheduled _copyWith({Object? schedule = sdkOmittedValue}) => AppJobInvocationTriggerScheduled(
-    schedule: identical(
-      schedule,
-      sdkOmittedValue,
-    ) ? this.schedule : schedule as AppJobInvocationTriggerScheduledSchedule?,
-  );
+  AppJobInvocationTriggerScheduled _copyWith(
+          {Object? schedule = sdkOmittedValue}) =>
+      AppJobInvocationTriggerScheduled(
+        schedule: identical(
+          schedule,
+          sdkOmittedValue,
+        )
+            ? this.schedule
+            : schedule as AppJobInvocationTriggerScheduledSchedule?,
+      );
 
-  factory AppJobInvocationTriggerScheduled.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppJobInvocationTriggerScheduled(
-    schedule: json['schedule'] != null ? AppJobInvocationTriggerScheduledSchedule.fromJson(
-      json['schedule'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppJobInvocationTriggerScheduled.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppJobInvocationTriggerScheduled(
+            schedule: json['schedule'] != null
+                ? AppJobInvocationTriggerScheduledSchedule.fromJson(
+                    json['schedule'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (schedule case final value?) 'schedule': value.toJson(),
-  };
+        if (schedule case final value?) 'schedule': value.toJson(),
+      };
 }
 
 /// The user who triggered the job
 class AppJobInvocationTriggerManualUser implements SdkJsonModel {
   /// Optional `string` value serialized in the `uuid` wire field.
   final String? uuid;
+
   /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
+
   /// Optional `string` value serialized in the `full_name` wire field.
   final String? fullName;
 
-  const AppJobInvocationTriggerManualUser({this.uuid, this.email, this.fullName});
+  const AppJobInvocationTriggerManualUser(
+      {this.uuid, this.email, this.fullName});
 
-  AppJobInvocationTriggerManualUser Function({String? uuid, String? email, String? fullName}) get copyWith => _copyWith;
+  AppJobInvocationTriggerManualUser Function(
+      {String? uuid,
+      String? email,
+      String? fullName}) get copyWith => _copyWith;
 
   AppJobInvocationTriggerManualUser _copyWith({
     Object? uuid = sdkOmittedValue,
     Object? email = sdkOmittedValue,
     Object? fullName = sdkOmittedValue,
-  }) => AppJobInvocationTriggerManualUser(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    fullName: identical(fullName, sdkOmittedValue) ? this.fullName : fullName as String?,
-  );
+  }) =>
+      AppJobInvocationTriggerManualUser(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        fullName: identical(fullName, sdkOmittedValue)
+            ? this.fullName
+            : fullName as String?,
+      );
 
-  factory AppJobInvocationTriggerManualUser.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppJobInvocationTriggerManualUser(
-    uuid: json['uuid'] as String?,
-    email: json['email'] as String?,
-    fullName: json['full_name'] as String?,
-  ), json);
+  factory AppJobInvocationTriggerManualUser.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppJobInvocationTriggerManualUser(
+            uuid: json['uuid'] as String?,
+            email: json['email'] as String?,
+            fullName: json['full_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-    if (email case final value?) 'email': value,
-    if (fullName case final value?) 'full_name': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+        if (email case final value?) 'email': value,
+        if (fullName case final value?) 'full_name': value,
+      };
 }
 
 /// Details about the manual trigger, if applicable
@@ -112,31 +141,40 @@ class AppJobInvocationTriggerManual implements SdkJsonModel {
 
   const AppJobInvocationTriggerManual({this.user});
 
-  AppJobInvocationTriggerManual Function({AppJobInvocationTriggerManualUser? user}) get copyWith => _copyWith;
+  AppJobInvocationTriggerManual Function(
+      {AppJobInvocationTriggerManualUser? user}) get copyWith => _copyWith;
 
-  AppJobInvocationTriggerManual _copyWith({Object? user = sdkOmittedValue}) => AppJobInvocationTriggerManual(
-    user: identical(user, sdkOmittedValue) ? this.user : user as AppJobInvocationTriggerManualUser?,
-  );
+  AppJobInvocationTriggerManual _copyWith({Object? user = sdkOmittedValue}) =>
+      AppJobInvocationTriggerManual(
+        user: identical(user, sdkOmittedValue)
+            ? this.user
+            : user as AppJobInvocationTriggerManualUser?,
+      );
 
   factory AppJobInvocationTriggerManual.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppJobInvocationTriggerManual(
-    user: json['user'] != null
-      ? AppJobInvocationTriggerManualUser.fromJson(json['user'] as Map<String, dynamic>)
-      : null,
-  ), json);
+      sdkKeepRawJson(
+          AppJobInvocationTriggerManual(
+            user: json['user'] != null
+                ? AppJobInvocationTriggerManualUser.fromJson(
+                    json['user'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (user case final value?) 'user': value.toJson(),
-  };
+        if (user case final value?) 'user': value.toJson(),
+      };
 }
 
 /// Optional object value serialized in the `trigger` wire field.
 class AppJobInvocationTrigger implements SdkJsonModel {
   /// The type of trigger that initiated the job invocation.
   final AppJobInvocationTriggerType? type;
+
   /// The schedule for the job
   final AppJobInvocationTriggerScheduled? scheduled;
+
   /// Details about the manual trigger, if applicable
   final AppJobInvocationTriggerManual? manual;
 
@@ -152,46 +190,67 @@ class AppJobInvocationTrigger implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? scheduled = sdkOmittedValue,
     Object? manual = sdkOmittedValue,
-  }) => AppJobInvocationTrigger(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AppJobInvocationTriggerType?,
-    scheduled: identical(scheduled, sdkOmittedValue) ? this.scheduled : scheduled as AppJobInvocationTriggerScheduled?,
-    manual: identical(manual, sdkOmittedValue) ? this.manual : manual as AppJobInvocationTriggerManual?,
-  );
+  }) =>
+      AppJobInvocationTrigger(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AppJobInvocationTriggerType?,
+        scheduled: identical(scheduled, sdkOmittedValue)
+            ? this.scheduled
+            : scheduled as AppJobInvocationTriggerScheduled?,
+        manual: identical(manual, sdkOmittedValue)
+            ? this.manual
+            : manual as AppJobInvocationTriggerManual?,
+      );
 
-  factory AppJobInvocationTrigger.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppJobInvocationTrigger(
-    type: json['type'] != null ? AppJobInvocationTriggerType.fromJson(json['type'] as String) : null,
-    scheduled: json['scheduled'] != null ? AppJobInvocationTriggerScheduled.fromJson(
-      json['scheduled'] as Map<String, dynamic>
-    ) : null,
-    manual: json['manual'] != null
-      ? AppJobInvocationTriggerManual.fromJson(json['manual'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory AppJobInvocationTrigger.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppJobInvocationTrigger(
+            type: json['type'] != null
+                ? AppJobInvocationTriggerType.fromJson(json['type'] as String)
+                : null,
+            scheduled: json['scheduled'] != null
+                ? AppJobInvocationTriggerScheduled.fromJson(
+                    json['scheduled'] as Map<String, dynamic>)
+                : null,
+            manual: json['manual'] != null
+                ? AppJobInvocationTriggerManual.fromJson(
+                    json['manual'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (scheduled case final value?) 'scheduled': value.toJson(),
-    if (manual case final value?) 'manual': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (scheduled case final value?) 'scheduled': value.toJson(),
+        if (manual case final value?) 'manual': value.toJson(),
+      };
 }
 
 /// Typed representation of the `AppJobInvocation` API schema.
 class AppJobInvocation implements SdkJsonModel {
   /// Optional `string` value serialized in the `id` wire field.
   final String? id;
+
   /// Optional `string` value serialized in the `job_name` wire field.
   final String? jobName;
+
   /// Optional `string` value serialized in the `deployment_id` wire field.
   final String? deploymentId;
+
   /// The phase of the job invocation
   final AppJobInvocationPhase? phase;
+
   /// Optional object value serialized in the `trigger` wire field.
   final AppJobInvocationTrigger? trigger;
+
   /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
+
   /// Optional `date-time`-formatted value serialized in the `completed_at` wire field.
   final String? completedAt;
 
@@ -226,37 +285,60 @@ class AppJobInvocation implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? startedAt = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
-  }) => AppJobInvocation(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    jobName: identical(jobName, sdkOmittedValue) ? this.jobName : jobName as String?,
-    deploymentId: identical(deploymentId, sdkOmittedValue) ? this.deploymentId : deploymentId as String?,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as AppJobInvocationPhase?,
-    trigger: identical(trigger, sdkOmittedValue) ? this.trigger : trigger as AppJobInvocationTrigger?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-  );
+  }) =>
+      AppJobInvocation(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        jobName: identical(jobName, sdkOmittedValue)
+            ? this.jobName
+            : jobName as String?,
+        deploymentId: identical(deploymentId, sdkOmittedValue)
+            ? this.deploymentId
+            : deploymentId as String?,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as AppJobInvocationPhase?,
+        trigger: identical(trigger, sdkOmittedValue)
+            ? this.trigger
+            : trigger as AppJobInvocationTrigger?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+      );
 
-  factory AppJobInvocation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppJobInvocation(
-    id: json['id'] as String?,
-    jobName: json['job_name'] as String?,
-    deploymentId: json['deployment_id'] as String?,
-    phase: json['phase'] != null ? AppJobInvocationPhase.fromJson(json['phase'] as String) : null,
-    trigger: json['trigger'] != null ? AppJobInvocationTrigger.fromJson(json['trigger'] as Map<String, dynamic>) : null,
-    createdAt: json['created_at'] as String?,
-    startedAt: json['started_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-  ), json);
+  factory AppJobInvocation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppJobInvocation(
+            id: json['id'] as String?,
+            jobName: json['job_name'] as String?,
+            deploymentId: json['deployment_id'] as String?,
+            phase: json['phase'] != null
+                ? AppJobInvocationPhase.fromJson(json['phase'] as String)
+                : null,
+            trigger: json['trigger'] != null
+                ? AppJobInvocationTrigger.fromJson(
+                    json['trigger'] as Map<String, dynamic>)
+                : null,
+            createdAt: json['created_at'] as String?,
+            startedAt: json['started_at'] as String?,
+            completedAt: json['completed_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (jobName case final value?) 'job_name': value,
-    if (deploymentId case final value?) 'deployment_id': value,
-    if (phase case final value?) 'phase': value.toJson(),
-    if (trigger case final value?) 'trigger': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (jobName case final value?) 'job_name': value,
+        if (deploymentId case final value?) 'deployment_id': value,
+        if (phase case final value?) 'phase': value.toJson(),
+        if (trigger case final value?) 'trigger': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+      };
 }

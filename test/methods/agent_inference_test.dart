@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/agent_inference.dart' as agent_inference_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/agent_inference.dart'
+    as agent_inference_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,21 +13,24 @@ void main() {
   groupMethodTests('agent_inference', (config) {
     test('agentInferenceCreateChatCompletion', () async {
       final example = MethodExample('agentInference_create_chat_completion');
-      final actual = await agent_inference_methods.agentInferenceCreateChatCompletion(
+      final actual =
+          await agent_inference_methods.agentInferenceCreateChatCompletion(
         config,
         agent: true,
-        messages: (example.argument('messages') as List).map(
-          (element) => ChatMessage.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        messages: (example.argument('messages') as List)
+            .map((element) =>
+                ChatMessage.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         model: 'llama3-8b-instruct',
         maxTokens: 0,
         maxCompletionTokens: 256,
         frequencyPenalty: 0,
         presencePenalty: 0,
         topLogprobs: 0,
-        tools: (example.argument('tools') as List).map(
-          (element) => ChatCompletionTool.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        tools: (example.argument('tools') as List)
+            .map((element) => ChatCompletionTool.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         toolChoice: ChatCompletionRequestToolChoice.fromJson('none'),
         stream: false,
         stop: ['stop'],
@@ -43,25 +48,30 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('agentInferenceCreateChatCompletion answers 401 with its declared error body', () async {
-      final example = MethodExample('agentInference_create_chat_completion', '401');
+    test(
+        'agentInferenceCreateChatCompletion answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('agentInference_create_chat_completion', '401');
       await example.expectError(
         401,
         () => agent_inference_methods.agentInferenceCreateChatCompletion(
           config,
           agent: true,
-          messages: (example.argument('messages') as List).map(
-            (element) => ChatMessage.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          messages: (example.argument('messages') as List)
+              .map((element) => ChatMessage.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           model: 'llama3-8b-instruct',
           maxTokens: 0,
           maxCompletionTokens: 256,
           frequencyPenalty: 0,
           presencePenalty: 0,
           topLogprobs: 0,
-          tools: (example.argument('tools') as List).map(
-            (element) => ChatCompletionTool.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          tools: (example.argument('tools') as List)
+              .map((element) => ChatCompletionTool.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           toolChoice: ChatCompletionRequestToolChoice.fromJson('none'),
           stream: false,
           stop: ['stop'],
@@ -69,7 +79,8 @@ void main() {
           logprobs: false,
           n: 1,
           streamOptions: null,
-          reasoningEffort: ChatCompletionRequestReasoningEffort.fromJson('none'),
+          reasoningEffort:
+              ChatCompletionRequestReasoningEffort.fromJson('none'),
           seed: 1,
           metadata: {'key': 'key'},
           temperature: 1,
@@ -84,34 +95,39 @@ void main() {
         'agentInference_create_chat_completion',
         'agentInferenceCreateChatCompletionStream',
       );
-      final actual = await agent_inference_methods.agentInferenceCreateChatCompletionStream(
-        config,
-        agent: true,
-        messages: (example.argument('messages') as List).map(
-          (element) => ChatMessage.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        model: 'llama3-8b-instruct',
-        maxTokens: 0,
-        maxCompletionTokens: 256,
-        frequencyPenalty: 0,
-        presencePenalty: 0,
-        topLogprobs: 0,
-        tools: (example.argument('tools') as List).map(
-          (element) => ChatCompletionTool.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        toolChoice: ChatCompletionRequestToolChoice.fromJson('none'),
-        stop: ['stop'],
-        logitBias: null,
-        logprobs: false,
-        n: 1,
-        streamOptions: null,
-        reasoningEffort: ChatCompletionRequestReasoningEffort.fromJson('none'),
-        seed: 1,
-        metadata: {'key': 'key'},
-        temperature: 1,
-        topP: 1,
-        user: 'user-1234',
-      ).first;
+      final actual = await agent_inference_methods
+          .agentInferenceCreateChatCompletionStream(
+            config,
+            agent: true,
+            messages: (example.argument('messages') as List)
+                .map((element) => ChatMessage.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+                .toList(),
+            model: 'llama3-8b-instruct',
+            maxTokens: 0,
+            maxCompletionTokens: 256,
+            frequencyPenalty: 0,
+            presencePenalty: 0,
+            topLogprobs: 0,
+            tools: (example.argument('tools') as List)
+                .map((element) => ChatCompletionTool.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+                .toList(),
+            toolChoice: ChatCompletionRequestToolChoice.fromJson('none'),
+            stop: ['stop'],
+            logitBias: null,
+            logprobs: false,
+            n: 1,
+            streamOptions: null,
+            reasoningEffort:
+                ChatCompletionRequestReasoningEffort.fromJson('none'),
+            seed: 1,
+            metadata: {'key': 'key'},
+            temperature: 1,
+            topP: 1,
+            user: 'user-1234',
+          )
+          .first;
       example.expectAnswer(actual);
     });
   });

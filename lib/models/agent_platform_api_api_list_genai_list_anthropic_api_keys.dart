@@ -8,12 +8,15 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListAnthropicAPIKeysOutput implements SdkJsonModel {
   /// Api key infos
   final List<ApiAnthropicAPIKeyInfo>? apiKeyInfos;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
 
-  const ApiListAnthropicAPIKeysOutput({this.apiKeyInfos, this.links, this.meta});
+  const ApiListAnthropicAPIKeysOutput(
+      {this.apiKeyInfos, this.links, this.meta});
 
   ApiListAnthropicAPIKeysOutput Function({
     List<ApiAnthropicAPIKeyInfo>? apiKeyInfos,
@@ -25,28 +28,40 @@ class ApiListAnthropicAPIKeysOutput implements SdkJsonModel {
     Object? apiKeyInfos = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ApiListAnthropicAPIKeysOutput(
-    apiKeyInfos: identical(
-      apiKeyInfos,
-      sdkOmittedValue,
-    ) ? this.apiKeyInfos : apiKeyInfos as List<ApiAnthropicAPIKeyInfo>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-  );
+  }) =>
+      ApiListAnthropicAPIKeysOutput(
+        apiKeyInfos: identical(
+          apiKeyInfos,
+          sdkOmittedValue,
+        )
+            ? this.apiKeyInfos
+            : apiKeyInfos as List<ApiAnthropicAPIKeyInfo>?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+      );
 
   factory ApiListAnthropicAPIKeysOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListAnthropicAPIKeysOutput(
-    apiKeyInfos: (json['api_key_infos'] as List?)?.map(
-      (e) => ApiAnthropicAPIKeyInfo.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiListAnthropicAPIKeysOutput(
+            apiKeyInfos: (json['api_key_infos'] as List?)
+                ?.map((e) =>
+                    ApiAnthropicAPIKeyInfo.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfos case final value?) 'api_key_infos': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-  };
+        if (apiKeyInfos case final value?)
+          'api_key_infos': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+      };
 }

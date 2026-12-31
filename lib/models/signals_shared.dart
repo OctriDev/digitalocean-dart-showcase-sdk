@@ -9,16 +9,21 @@ part of 'signals.dart';
 class ConsentRecord implements SdkJsonModel {
   /// The unique numeric identifier for the consent record.
   final int id;
+
   /// The team ID that owns this consent record.
   final int teamId;
+
   /// The source this consent applies to. `agent` is per-environment consent for Harness Runtime; `inference` is
   /// team-level consent for Serverless Inference chat completions.
   final ConsentRecordSource source;
+
   /// The unique identifier of the environment. For Harness Runtime, this is the Environment Config ID. Empty for
   /// team-level records (`source: inference`), which are not tied to an environment.
   final String agentId;
+
   /// Whether signals collection is enabled for this source.
   final bool enabled;
+
   /// A time value given in ISO8601 combined date and time format.
   final String updatedAt;
 
@@ -47,36 +52,51 @@ class ConsentRecord implements SdkJsonModel {
     Object? agentId = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ConsentRecord(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    teamId: identical(teamId, sdkOmittedValue) ? this.teamId : teamId as int,
-    source: identical(source, sdkOmittedValue) ? this.source : source as ConsentRecordSource,
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      ConsentRecord(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        teamId:
+            identical(teamId, sdkOmittedValue) ? this.teamId : teamId as int,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as ConsentRecordSource,
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory ConsentRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConsentRecord(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    teamId: sdkRequired<int>((json['team_id'] as num?)?.toInt(), 'team_id'),
-    source: sdkRequired<ConsentRecordSource>(
-      json['source'] != null ? ConsentRecordSource.fromJson(json['source'] as String) : null,
-      'source',
-    ),
-    agentId: sdkRequired<String>(json['agent_id'] as String?, 'agent_id'),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory ConsentRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ConsentRecord(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        teamId: sdkRequired<int>((json['team_id'] as num?)?.toInt(), 'team_id'),
+        source: sdkRequired<ConsentRecordSource>(
+          json['source'] != null
+              ? ConsentRecordSource.fromJson(json['source'] as String)
+              : null,
+          'source',
+        ),
+        agentId: sdkRequired<String>(json['agent_id'] as String?, 'agent_id'),
+        enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'team_id': teamId,
-    'source': source.toJson(),
-    'agent_id': agentId,
-    'enabled': enabled,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'team_id': teamId,
+        'source': source.toJson(),
+        'agent_id': agentId,
+        'enabled': enabled,
+        'updated_at': updatedAt,
+      };
 }
 
 /// A deletion job that permanently removes Signals conversations for one Harness Runtime environment, or Serverless
@@ -84,22 +104,30 @@ class ConsentRecord implements SdkJsonModel {
 class DeletionJob implements SdkJsonModel {
   /// The team that owns the deletion job.
   final int teamId;
+
   /// The unique identifier for the deletion job (ULID).
   final String deletionId;
+
   /// The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime environment. `inference`
   /// deletes Serverless Inference Signals conversations for the whole team.
   final DeletionJobType type;
+
   /// The Harness Runtime Environment Config ID (agent UUID) whose conversations are being deleted. Only present for
   /// `agent` deletions.
   final String? agentId;
+
   /// The current status of the deletion job.
   final DeletionJobStatus status;
+
   /// Error message if the deletion failed, or null otherwise.
   final String? errorMessage;
+
   /// Unix timestamp when the deletion job was created.
   final int createdAt;
+
   /// Unix timestamp when processing started, or null if still queued.
   final int? startedAt;
+
   /// Unix timestamp when the deletion finished, or null if still in progress.
   final int? completedAt;
 
@@ -137,101 +165,150 @@ class DeletionJob implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? startedAt = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
-  }) => DeletionJob(
-    teamId: identical(teamId, sdkOmittedValue) ? this.teamId : teamId as int,
-    deletionId: identical(deletionId, sdkOmittedValue) ? this.deletionId : deletionId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DeletionJobType,
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DeletionJobStatus,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as int?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as int?,
-  );
+  }) =>
+      DeletionJob(
+        teamId:
+            identical(teamId, sdkOmittedValue) ? this.teamId : teamId as int,
+        deletionId: identical(deletionId, sdkOmittedValue)
+            ? this.deletionId
+            : deletionId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DeletionJobType,
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DeletionJobStatus,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as int?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as int?,
+      );
 
-  factory DeletionJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeletionJob(
-    teamId: sdkRequired<int>((json['team_id'] as num?)?.toInt(), 'team_id'),
-    deletionId: sdkRequired<String>(json['deletion_id'] as String?, 'deletion_id'),
-    type: sdkRequired<DeletionJobType>(
-      json['type'] != null ? DeletionJobType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    agentId: json['agent_id'] as String?,
-    status: sdkRequired<DeletionJobStatus>(
-      json['status'] != null ? DeletionJobStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    errorMessage: json['error_message'] as String?,
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    startedAt: (json['started_at'] as num?)?.toInt(),
-    completedAt: (json['completed_at'] as num?)?.toInt(),
-  ), json);
+  factory DeletionJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DeletionJob(
+        teamId: sdkRequired<int>((json['team_id'] as num?)?.toInt(), 'team_id'),
+        deletionId:
+            sdkRequired<String>(json['deletion_id'] as String?, 'deletion_id'),
+        type: sdkRequired<DeletionJobType>(
+          json['type'] != null
+              ? DeletionJobType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        agentId: json['agent_id'] as String?,
+        status: sdkRequired<DeletionJobStatus>(
+          json['status'] != null
+              ? DeletionJobStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        errorMessage: json['error_message'] as String?,
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        startedAt: (json['started_at'] as num?)?.toInt(),
+        completedAt: (json['completed_at'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'team_id': teamId,
-    'deletion_id': deletionId,
-    'type': type.toJson(),
-    if (agentId case final value?) 'agent_id': value,
-    'status': status.toJson(),
-    if (errorMessage case final value?) 'error_message': value,
-    'created_at': createdAt,
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-  };
+        'team_id': teamId,
+        'deletion_id': deletionId,
+        'type': type.toJson(),
+        if (agentId case final value?) 'agent_id': value,
+        'status': status.toJson(),
+        if (errorMessage case final value?) 'error_message': value,
+        'created_at': createdAt,
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+      };
 }
 
 /// The filters applied to this export.
 class ExportJobFilters implements SdkJsonModel {
   /// Signal types included in the export.
   final List<String>? signalType;
+
   /// Specific session IDs included in the export.
   final List<String>? sessionIds;
 
   const ExportJobFilters({this.signalType, this.sessionIds});
 
-  ExportJobFilters Function({List<String>? signalType, List<String>? sessionIds}) get copyWith => _copyWith;
+  ExportJobFilters Function(
+      {List<String>? signalType,
+      List<String>? sessionIds}) get copyWith => _copyWith;
 
   ExportJobFilters _copyWith({
     Object? signalType = sdkOmittedValue,
     Object? sessionIds = sdkOmittedValue,
-  }) => ExportJobFilters(
-    signalType: identical(signalType, sdkOmittedValue) ? this.signalType : signalType as List<String>?,
-    sessionIds: identical(sessionIds, sdkOmittedValue) ? this.sessionIds : sessionIds as List<String>?,
-  );
+  }) =>
+      ExportJobFilters(
+        signalType: identical(signalType, sdkOmittedValue)
+            ? this.signalType
+            : signalType as List<String>?,
+        sessionIds: identical(sessionIds, sdkOmittedValue)
+            ? this.sessionIds
+            : sessionIds as List<String>?,
+      );
 
-  factory ExportJobFilters.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExportJobFilters(
-    signalType: (json['signal_type'] as List?)?.map((e) => e as String).toList(),
-    sessionIds: (json['session_ids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ExportJobFilters.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExportJobFilters(
+            signalType: (json['signal_type'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            sessionIds: (json['session_ids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (signalType case final value?) 'signal_type': value,
-    if (sessionIds case final value?) 'session_ids': value,
-  };
+        if (signalType case final value?) 'signal_type': value,
+        if (sessionIds case final value?) 'session_ids': value,
+      };
 }
 
 /// An export job that produces a downloadable archive of signals data.
 class ExportJob implements SdkJsonModel {
   /// The unique identifier for the export job.
   final String exportId;
+
   /// The scope of the export. `agent` covers one Harness Runtime environment; `inference` covers the team's Serverless
   /// Inference Signals conversations.
   final ExportJobType? type;
+
   /// The environment whose data is being exported. For Harness Runtime, this is the Environment Config ID. Not
   /// meaningful for `inference` exports; use `type` to distinguish the export scope.
   final String agentId;
+
   /// The current status of the export job.
   final ExportJobStatus status;
+
   /// The filters applied to this export.
   final ExportJobFilters? filters;
+
   /// Unix timestamp when the export was created.
   final int createdAt;
+
   /// Unix timestamp when the export completed, or null if still in progress.
   final int? completedAt;
+
   /// Unix timestamp when the export download link expires.
   final int? expiresAt;
+
   /// Error message if the export failed, or null on success.
   final String? errorMessage;
 
@@ -269,43 +346,72 @@ class ExportJob implements SdkJsonModel {
     Object? completedAt = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? errorMessage = sdkOmittedValue,
-  }) => ExportJob(
-    exportId: identical(exportId, sdkOmittedValue) ? this.exportId : exportId as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ExportJobType?,
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ExportJobStatus,
-    filters: identical(filters, sdkOmittedValue) ? this.filters : filters as ExportJobFilters?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as int,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as int?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as int?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-  );
+  }) =>
+      ExportJob(
+        exportId: identical(exportId, sdkOmittedValue)
+            ? this.exportId
+            : exportId as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ExportJobType?,
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ExportJobStatus,
+        filters: identical(filters, sdkOmittedValue)
+            ? this.filters
+            : filters as ExportJobFilters?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as int,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as int?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as int?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+      );
 
-  factory ExportJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExportJob(
-    exportId: sdkRequired<String>(json['export_id'] as String?, 'export_id'),
-    type: json['type'] != null ? ExportJobType.fromJson(json['type'] as String) : null,
-    agentId: sdkRequired<String>(json['agent_id'] as String?, 'agent_id'),
-    status: sdkRequired<ExportJobStatus>(
-      json['status'] != null ? ExportJobStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    filters: json['filters'] != null ? ExportJobFilters.fromJson(json['filters'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<int>((json['created_at'] as num?)?.toInt(), 'created_at'),
-    completedAt: (json['completed_at'] as num?)?.toInt(),
-    expiresAt: (json['expires_at'] as num?)?.toInt(),
-    errorMessage: json['error_message'] as String?,
-  ), json);
+  factory ExportJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExportJob(
+        exportId:
+            sdkRequired<String>(json['export_id'] as String?, 'export_id'),
+        type: json['type'] != null
+            ? ExportJobType.fromJson(json['type'] as String)
+            : null,
+        agentId: sdkRequired<String>(json['agent_id'] as String?, 'agent_id'),
+        status: sdkRequired<ExportJobStatus>(
+          json['status'] != null
+              ? ExportJobStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        filters: json['filters'] != null
+            ? ExportJobFilters.fromJson(json['filters'] as Map<String, dynamic>)
+            : null,
+        createdAt: sdkRequired<int>(
+            (json['created_at'] as num?)?.toInt(), 'created_at'),
+        completedAt: (json['completed_at'] as num?)?.toInt(),
+        expiresAt: (json['expires_at'] as num?)?.toInt(),
+        errorMessage: json['error_message'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'export_id': exportId,
-    if (type case final value?) 'type': value.toJson(),
-    'agent_id': agentId,
-    'status': status.toJson(),
-    if (filters case final value?) 'filters': value.toJson(),
-    'created_at': createdAt,
-    if (completedAt case final value?) 'completed_at': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (errorMessage case final value?) 'error_message': value,
-  };
+        'export_id': exportId,
+        if (type case final value?) 'type': value.toJson(),
+        'agent_id': agentId,
+        'status': status.toJson(),
+        if (filters case final value?) 'filters': value.toJson(),
+        'created_at': createdAt,
+        if (completedAt case final value?) 'completed_at': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (errorMessage case final value?) 'error_message': value,
+      };
 }

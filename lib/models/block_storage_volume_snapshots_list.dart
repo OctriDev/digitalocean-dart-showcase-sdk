@@ -7,8 +7,10 @@ part of 'block_storage.dart';
 /// Typed representation of the `VolumeSnapshots` API schema.
 class VolumeSnapshots implements SdkJsonModel {
   final List<Snapshots>? snapshots;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
@@ -24,25 +26,41 @@ class VolumeSnapshots implements SdkJsonModel {
     Object? snapshots = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => VolumeSnapshots(
-    snapshots: identical(snapshots, sdkOmittedValue) ? this.snapshots : snapshots as List<Snapshots>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      VolumeSnapshots(
+        snapshots: identical(snapshots, sdkOmittedValue)
+            ? this.snapshots
+            : snapshots as List<Snapshots>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory VolumeSnapshots.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeSnapshots(
-    snapshots: (json['snapshots'] as List?)?.map((e) => Snapshots.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory VolumeSnapshots.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VolumeSnapshots(
+        snapshots: (json['snapshots'] as List?)
+            ?.map((e) => Snapshots.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshots case final value?) 'snapshots': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (snapshots case final value?)
+          'snapshots': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

@@ -11,19 +11,23 @@ class ApiCreateModelAPIKeyInputPublic implements SdkJsonModel {
 
   const ApiCreateModelAPIKeyInputPublic({this.name});
 
-  ApiCreateModelAPIKeyInputPublic Function({String? name}) get copyWith => _copyWith;
+  ApiCreateModelAPIKeyInputPublic Function({String? name}) get copyWith =>
+      _copyWith;
 
-  ApiCreateModelAPIKeyInputPublic _copyWith({Object? name = sdkOmittedValue}) => ApiCreateModelAPIKeyInputPublic(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  ApiCreateModelAPIKeyInputPublic _copyWith({Object? name = sdkOmittedValue}) =>
+      ApiCreateModelAPIKeyInputPublic(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory ApiCreateModelAPIKeyInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateModelAPIKeyInputPublic(
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiCreateModelAPIKeyInputPublic(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }

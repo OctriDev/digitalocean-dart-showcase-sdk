@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/vpc_subnets_public_preview.dart' as vpc_subnets_public_preview_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/vpc_subnets_public_preview.dart'
+    as vpc_subnets_public_preview_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -101,7 +103,8 @@ void main() {
 
     test('vpcSubnetsListMembers', () async {
       final example = MethodExample('vpcSubnets_list_members');
-      final actual = await vpc_subnets_public_preview_methods.vpcSubnetsListMembers(
+      final actual =
+          await vpc_subnets_public_preview_methods.vpcSubnetsListMembers(
         config,
         vpcUuid: '997615ce-132d-4bae-9270-9ee21b395e5d',
         subnetUuid: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
@@ -112,7 +115,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vpcSubnetsListMembers answers 401 with its declared error body', () async {
+    test('vpcSubnetsListMembers answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcSubnets_list_members', '401');
       await example.expectError(
         401,

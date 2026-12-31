@@ -8,29 +8,37 @@ part of 'insights_logs.dart';
 class LogsPaginationRequest implements SdkJsonModel {
   /// Maximum number of results to return. Defaults to 100 and is clamped to 1000.
   final int? limit;
+
   /// Opaque cursor from a previous response.
   final String? cursor;
 
   const LogsPaginationRequest({this.limit, this.cursor});
 
-  LogsPaginationRequest Function({int? limit, String? cursor}) get copyWith => _copyWith;
+  LogsPaginationRequest Function({int? limit, String? cursor}) get copyWith =>
+      _copyWith;
 
   LogsPaginationRequest _copyWith({
     Object? limit = sdkOmittedValue,
     Object? cursor = sdkOmittedValue,
-  }) => LogsPaginationRequest(
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-    cursor: identical(cursor, sdkOmittedValue) ? this.cursor : cursor as String?,
-  );
+  }) =>
+      LogsPaginationRequest(
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+        cursor: identical(cursor, sdkOmittedValue)
+            ? this.cursor
+            : cursor as String?,
+      );
 
-  factory LogsPaginationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsPaginationRequest(
-    limit: (json['limit'] as num?)?.toInt(),
-    cursor: json['cursor'] as String?,
-  ), json);
+  factory LogsPaginationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LogsPaginationRequest(
+            limit: (json['limit'] as num?)?.toInt(),
+            cursor: json['cursor'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (limit case final value?) 'limit': value,
-    if (cursor case final value?) 'cursor': value,
-  };
+        if (limit case final value?) 'limit': value,
+        if (cursor case final value?) 'cursor': value,
+      };
 }

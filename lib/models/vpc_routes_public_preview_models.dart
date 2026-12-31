@@ -7,96 +7,145 @@ part of 'vpc_routes_public_preview.dart';
 /// Typed representation of the `AllVpcRoutes` API schema.
 class AllVpcRoutes implements SdkJsonModel {
   final List<Route>? routes;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllVpcRoutes({this.routes, this.links, required this.meta});
 
-  AllVpcRoutes Function({List<Route>? routes, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllVpcRoutes Function(
+      {List<Route>? routes,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllVpcRoutes _copyWith({
     Object? routes = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllVpcRoutes(
-    routes: identical(routes, sdkOmittedValue) ? this.routes : routes as List<Route>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllVpcRoutes(
+        routes: identical(routes, sdkOmittedValue)
+            ? this.routes
+            : routes as List<Route>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllVpcRoutes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllVpcRoutes(
-    routes: (json['routes'] as List?)?.map((e) => Route.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllVpcRoutes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllVpcRoutes(
+        routes: (json['routes'] as List?)
+            ?.map((e) => Route.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (routes case final value?) 'routes': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (routes case final value?)
+          'routes': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `AllVpcSubnetRoutes` API schema.
 class AllVpcSubnetRoutes implements SdkJsonModel {
   final List<Route>? routes;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllVpcSubnetRoutes({this.routes, this.links, required this.meta});
 
-  AllVpcSubnetRoutes Function({List<Route>? routes, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllVpcSubnetRoutes Function(
+      {List<Route>? routes,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllVpcSubnetRoutes _copyWith({
     Object? routes = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllVpcSubnetRoutes(
-    routes: identical(routes, sdkOmittedValue) ? this.routes : routes as List<Route>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllVpcSubnetRoutes(
+        routes: identical(routes, sdkOmittedValue)
+            ? this.routes
+            : routes as List<Route>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllVpcSubnetRoutes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllVpcSubnetRoutes(
-    routes: (json['routes'] as List?)?.map((e) => Route.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllVpcSubnetRoutes.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllVpcSubnetRoutes(
+            routes: (json['routes'] as List?)
+                ?.map((e) => Route.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (routes case final value?) 'routes': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (routes case final value?)
+          'routes': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Typed representation of the `Route` API schema.
 class Route implements SdkJsonModel {
   /// The unique identifier of the route.
   final String id;
+
   /// The route type inferred from how the route is sourced.
   final RouteType type;
+
   /// The destination IPv4 network for the route in CIDR notation.
   final String destinationCidr;
+
   /// The URNs of resources that act as next hops for the route. Supported
   /// next hops are Droplets, using a numeric ID in the format
   /// `do:droplet:&lt;id&gt;`, and VPC NAT Gateways, using a UUID in the format
   /// `do:nat_gateway:&lt;uuid&gt;`.
   final List<String> targetUrns;
+
   /// Whether the caller can update or delete the route.
   final bool? modifiable;
+
   /// The time when the route was created.
   final String? createdAt;
 
@@ -125,42 +174,59 @@ class Route implements SdkJsonModel {
     Object? targetUrns = sdkOmittedValue,
     Object? modifiable = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => Route(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as RouteType,
-    destinationCidr: identical(destinationCidr, sdkOmittedValue) ? this.destinationCidr : destinationCidr as String,
-    targetUrns: identical(targetUrns, sdkOmittedValue) ? this.targetUrns : targetUrns as List<String>,
-    modifiable: identical(modifiable, sdkOmittedValue) ? this.modifiable : modifiable as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      Route(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue) ? this.type : type as RouteType,
+        destinationCidr: identical(destinationCidr, sdkOmittedValue)
+            ? this.destinationCidr
+            : destinationCidr as String,
+        targetUrns: identical(targetUrns, sdkOmittedValue)
+            ? this.targetUrns
+            : targetUrns as List<String>,
+        modifiable: identical(modifiable, sdkOmittedValue)
+            ? this.modifiable
+            : modifiable as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory Route.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Route(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<RouteType>(json['type'] != null ? RouteType.fromJson(json['type'] as String) : null, 'type'),
-    destinationCidr: sdkRequired<String>(json['destination_cidr'] as String?, 'destination_cidr'),
-    targetUrns: sdkRequired<List<String>>(
-      (json['target_urns'] as List?)?.map((e) => e as String).toList(),
-      'target_urns',
-    ),
-    modifiable: json['modifiable'] as bool?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory Route.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Route(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        type: sdkRequired<RouteType>(
+            json['type'] != null
+                ? RouteType.fromJson(json['type'] as String)
+                : null,
+            'type'),
+        destinationCidr: sdkRequired<String>(
+            json['destination_cidr'] as String?, 'destination_cidr'),
+        targetUrns: sdkRequired<List<String>>(
+          (json['target_urns'] as List?)?.map((e) => e as String).toList(),
+          'target_urns',
+        ),
+        modifiable: json['modifiable'] as bool?,
+        createdAt: json['created_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    'destination_cidr': destinationCidr,
-    'target_urns': targetUrns,
-    if (modifiable case final value?) 'modifiable': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        'id': id,
+        'type': type.toJson(),
+        'destination_cidr': destinationCidr,
+        'target_urns': targetUrns,
+        if (modifiable case final value?) 'modifiable': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 /// Typed representation of the `RouteCreate` API schema.
 class RouteCreate implements SdkJsonModel {
   /// A valid IPv4 CIDR accepted by the VPC routing product.
   final String destinationCidr;
+
   /// The URNs of supported next-hop resources. Droplet targets must use a
   /// numeric ID in the format `do:droplet:&lt;id&gt;`. VPC NAT Gateway targets use
   /// a UUID in the format `do:nat_gateway:&lt;uuid&gt;`.
@@ -168,29 +234,38 @@ class RouteCreate implements SdkJsonModel {
 
   const RouteCreate({required this.destinationCidr, required this.targetUrns});
 
-  RouteCreate Function({String destinationCidr, List<String> targetUrns}) get copyWith => _copyWith;
+  RouteCreate Function({String destinationCidr, List<String> targetUrns})
+      get copyWith => _copyWith;
 
   RouteCreate _copyWith({
     Object? destinationCidr = sdkOmittedValue,
     Object? targetUrns = sdkOmittedValue,
-  }) => RouteCreate(
-    destinationCidr: identical(destinationCidr, sdkOmittedValue) ? this.destinationCidr : destinationCidr as String,
-    targetUrns: identical(targetUrns, sdkOmittedValue) ? this.targetUrns : targetUrns as List<String>,
-  );
+  }) =>
+      RouteCreate(
+        destinationCidr: identical(destinationCidr, sdkOmittedValue)
+            ? this.destinationCidr
+            : destinationCidr as String,
+        targetUrns: identical(targetUrns, sdkOmittedValue)
+            ? this.targetUrns
+            : targetUrns as List<String>,
+      );
 
-  factory RouteCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RouteCreate(
-    destinationCidr: sdkRequired<String>(json['destination_cidr'] as String?, 'destination_cidr'),
-    targetUrns: sdkRequired<List<String>>(
-      (json['target_urns'] as List?)?.map((e) => e as String).toList(),
-      'target_urns',
-    ),
-  ), json);
+  factory RouteCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RouteCreate(
+        destinationCidr: sdkRequired<String>(
+            json['destination_cidr'] as String?, 'destination_cidr'),
+        targetUrns: sdkRequired<List<String>>(
+          (json['target_urns'] as List?)?.map((e) => e as String).toList(),
+          'target_urns',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'destination_cidr': destinationCidr,
-    'target_urns': targetUrns,
-  };
+        'destination_cidr': destinationCidr,
+        'target_urns': targetUrns,
+      };
 }
 
 /// Typed representation of the `RouteUpdate` API schema.
@@ -205,20 +280,24 @@ class RouteUpdate implements SdkJsonModel {
   RouteUpdate Function({List<String> targetUrns}) get copyWith => _copyWith;
 
   RouteUpdate _copyWith({Object? targetUrns = sdkOmittedValue}) => RouteUpdate(
-    targetUrns: identical(targetUrns, sdkOmittedValue) ? this.targetUrns : targetUrns as List<String>,
-  );
+        targetUrns: identical(targetUrns, sdkOmittedValue)
+            ? this.targetUrns
+            : targetUrns as List<String>,
+      );
 
-  factory RouteUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RouteUpdate(
-    targetUrns: sdkRequired<List<String>>(
-      (json['target_urns'] as List?)?.map((e) => e as String).toList(),
-      'target_urns',
-    ),
-  ), json);
+  factory RouteUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RouteUpdate(
+        targetUrns: sdkRequired<List<String>>(
+          (json['target_urns'] as List?)?.map((e) => e as String).toList(),
+          'target_urns',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'target_urns': targetUrns,
-  };
+        'target_urns': targetUrns,
+      };
 }
 
 /// Typed representation of the `SingleRoute` API schema.
@@ -231,15 +310,19 @@ class SingleRoute implements SdkJsonModel {
   SingleRoute Function({Route? route}) get copyWith => _copyWith;
 
   SingleRoute _copyWith({Object? route = sdkOmittedValue}) => SingleRoute(
-    route: identical(route, sdkOmittedValue) ? this.route : route as Route?,
-  );
+        route: identical(route, sdkOmittedValue) ? this.route : route as Route?,
+      );
 
-  factory SingleRoute.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SingleRoute(
-    route: json['route'] != null ? Route.fromJson(json['route'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SingleRoute.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SingleRoute(
+        route: json['route'] != null
+            ? Route.fromJson(json['route'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (route case final value?) 'route': value.toJson(),
-  };
+        if (route case final value?) 'route': value.toJson(),
+      };
 }

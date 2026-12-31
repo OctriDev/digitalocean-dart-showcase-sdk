@@ -10,17 +10,23 @@ class ToolSearchResult implements SdkJsonModel {
   /// The provider-qualified, stable tool identifier (`&lt;provider&gt;_&lt;name&gt;`). Treat it as opaque and pass it
   /// back verbatim.
   final String? toolSlug;
+
   /// The unqualified tool name, without the provider prefix.
   final String? name;
+
   /// Human-readable tool title.
   final String? title;
+
   /// What the tool does.
   final String? description;
+
   /// The owning toolkit ID, broken out so a client never has to split `tool_slug`. It is what a client groups results
   /// by.
   final String? provider;
+
   /// Best-effort catalog metadata and is empty for a large share of the catalog. Do not rely on it being present.
   final String? category;
+
   /// The released version number of the tool, for example 3.
   final int? version;
 
@@ -52,34 +58,49 @@ class ToolSearchResult implements SdkJsonModel {
     Object? provider = sdkOmittedValue,
     Object? category = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => ToolSearchResult(
-    toolSlug: identical(toolSlug, sdkOmittedValue) ? this.toolSlug : toolSlug as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String?,
-    category: identical(category, sdkOmittedValue) ? this.category : category as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as int?,
-  );
+  }) =>
+      ToolSearchResult(
+        toolSlug: identical(toolSlug, sdkOmittedValue)
+            ? this.toolSlug
+            : toolSlug as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String?,
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as int?,
+      );
 
-  factory ToolSearchResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolSearchResult(
-    toolSlug: json['tool_slug'] as String?,
-    name: json['name'] as String?,
-    title: json['title'] as String?,
-    description: json['description'] as String?,
-    provider: json['provider'] as String?,
-    category: json['category'] as String?,
-    version: (json['version'] as num?)?.toInt(),
-  ), json);
+  factory ToolSearchResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolSearchResult(
+            toolSlug: json['tool_slug'] as String?,
+            name: json['name'] as String?,
+            title: json['title'] as String?,
+            description: json['description'] as String?,
+            provider: json['provider'] as String?,
+            category: json['category'] as String?,
+            version: (json['version'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (toolSlug case final value?) 'tool_slug': value,
-    if (name case final value?) 'name': value,
-    if (title case final value?) 'title': value,
-    if (description case final value?) 'description': value,
-    if (provider case final value?) 'provider': value,
-    if (category case final value?) 'category': value,
-    if (version case final value?) 'version': value,
-  };
+        if (toolSlug case final value?) 'tool_slug': value,
+        if (name case final value?) 'name': value,
+        if (title case final value?) 'title': value,
+        if (description case final value?) 'description': value,
+        if (provider case final value?) 'provider': value,
+        if (category case final value?) 'category': value,
+        if (version case final value?) 'version': value,
+      };
 }

@@ -13,6 +13,7 @@ class AlertRuleRequest implements SdkJsonModel {
   /// omit `notification_channels` to keep existing bindings; an explicit empty
   /// list is rejected.
   final AlertRuleSpec spec;
+
   /// Desired alert rule status. Allowed values:
   /// - `ALERT_RULE_STATUS_ACTIVE` = active
   /// - `ALERT_RULE_STATUS_PAUSED` = paused
@@ -20,24 +21,39 @@ class AlertRuleRequest implements SdkJsonModel {
 
   const AlertRuleRequest({required this.spec, this.status});
 
-  AlertRuleRequest Function({AlertRuleSpec spec, AlertRuleRequestStatus? status}) get copyWith => _copyWith;
+  AlertRuleRequest Function(
+      {AlertRuleSpec spec,
+      AlertRuleRequestStatus? status}) get copyWith => _copyWith;
 
-  AlertRuleRequest _copyWith({Object? spec = sdkOmittedValue, Object? status = sdkOmittedValue}) => AlertRuleRequest(
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AlertRuleSpec,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AlertRuleRequestStatus?,
-  );
+  AlertRuleRequest _copyWith(
+          {Object? spec = sdkOmittedValue, Object? status = sdkOmittedValue}) =>
+      AlertRuleRequest(
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as AlertRuleSpec,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AlertRuleRequestStatus?,
+      );
 
-  factory AlertRuleRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AlertRuleRequest(
-    spec: sdkRequired<AlertRuleSpec>(
-      json['spec'] != null ? AlertRuleSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-      'spec',
-    ),
-    status: json['status'] != null ? AlertRuleRequestStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory AlertRuleRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AlertRuleRequest(
+            spec: sdkRequired<AlertRuleSpec>(
+              json['spec'] != null
+                  ? AlertRuleSpec.fromJson(json['spec'] as Map<String, dynamic>)
+                  : null,
+              'spec',
+            ),
+            status: json['status'] != null
+                ? AlertRuleRequestStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'spec': spec.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        'spec': spec.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

@@ -14,53 +14,72 @@ class ExecuteCodeRequest implements SdkJsonModel {
 
   ExecuteCodeRequest Function({String code}) get copyWith => _copyWith;
 
-  ExecuteCodeRequest _copyWith({Object? code = sdkOmittedValue}) => ExecuteCodeRequest(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String,
-  );
+  ExecuteCodeRequest _copyWith({Object? code = sdkOmittedValue}) =>
+      ExecuteCodeRequest(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String,
+      );
 
-  factory ExecuteCodeRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExecuteCodeRequest(
-    code: sdkRequired<String>(json['code'] as String?, 'code'),
-  ), json);
+  factory ExecuteCodeRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExecuteCodeRequest(
+            code: sdkRequired<String>(json['code'] as String?, 'code'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'code': code,
-  };
+        'code': code,
+      };
 }
 
 class ExecuteCodeResponseOutput implements SdkJsonModel {
   final String? stdout;
+
   /// Omitted when empty.
   final String? stderr;
+
   /// The process exit code. A nonzero exit code is still a succeeded result.
   final int? exitCode;
 
   const ExecuteCodeResponseOutput({this.stdout, this.stderr, this.exitCode});
 
-  ExecuteCodeResponseOutput Function({String? stdout, String? stderr, int? exitCode}) get copyWith => _copyWith;
+  ExecuteCodeResponseOutput Function(
+      {String? stdout,
+      String? stderr,
+      int? exitCode}) get copyWith => _copyWith;
 
   ExecuteCodeResponseOutput _copyWith({
     Object? stdout = sdkOmittedValue,
     Object? stderr = sdkOmittedValue,
     Object? exitCode = sdkOmittedValue,
-  }) => ExecuteCodeResponseOutput(
-    stdout: identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String?,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String?,
-    exitCode: identical(exitCode, sdkOmittedValue) ? this.exitCode : exitCode as int?,
-  );
+  }) =>
+      ExecuteCodeResponseOutput(
+        stdout: identical(stdout, sdkOmittedValue)
+            ? this.stdout
+            : stdout as String?,
+        stderr: identical(stderr, sdkOmittedValue)
+            ? this.stderr
+            : stderr as String?,
+        exitCode: identical(exitCode, sdkOmittedValue)
+            ? this.exitCode
+            : exitCode as int?,
+      );
 
-  factory ExecuteCodeResponseOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExecuteCodeResponseOutput(
-    stdout: json['stdout'] as String?,
-    stderr: json['stderr'] as String?,
-    exitCode: (json['exit_code'] as num?)?.toInt(),
-  ), json);
+  factory ExecuteCodeResponseOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExecuteCodeResponseOutput(
+            stdout: json['stdout'] as String?,
+            stderr: json['stderr'] as String?,
+            exitCode: (json['exit_code'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (stdout case final value?) 'stdout': value,
-    if (stderr case final value?) 'stderr': value,
-    if (exitCode case final value?) 'exit_code': value,
-  };
+        if (stdout case final value?) 'stdout': value,
+        if (stderr case final value?) 'stderr': value,
+        if (exitCode case final value?) 'exit_code': value,
+      };
 }
 
 /// Typed representation of the `ExecuteCodeResponse` API schema.
@@ -68,10 +87,13 @@ class ExecuteCodeResponse implements SdkJsonModel {
   /// Required enumerated value serialized in the `status` wire field.
   final ToolResultStatus status;
   final ExecuteCodeResponseOutput? output;
+
   /// Describes why a request or tool call failed and whether retrying can help.
   final ErrorEnvelope? error;
+
   /// A unique identifier for this call. Include it when contacting support.
   final String callId;
+
   /// Additional result metadata. Keys include:
   /// - `status`: `requires_approval`, `requires_authorization`, or
   ///   `requires_connection_configuration` when the call stopped before
@@ -85,7 +107,12 @@ class ExecuteCodeResponse implements SdkJsonModel {
   /// - `output_view`: the output view applied to the result.
   final Map<String, Object?>? meta;
 
-  const ExecuteCodeResponse({required this.status, this.output, this.error, required this.callId, this.meta});
+  const ExecuteCodeResponse(
+      {required this.status,
+      this.output,
+      this.error,
+      required this.callId,
+      this.meta});
 
   ExecuteCodeResponse Function({
     ToolResultStatus status,
@@ -101,33 +128,54 @@ class ExecuteCodeResponse implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? callId = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ExecuteCodeResponse(
-    status: identical(status, sdkOmittedValue) ? this.status : status as ToolResultStatus,
-    output: identical(output, sdkOmittedValue) ? this.output : output as ExecuteCodeResponseOutput?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as ErrorEnvelope?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as Map<String, Object?>?,
-  );
+  }) =>
+      ExecuteCodeResponse(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ToolResultStatus,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as ExecuteCodeResponseOutput?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ErrorEnvelope?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as Map<String, Object?>?,
+      );
 
-  factory ExecuteCodeResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExecuteCodeResponse(
-    status: sdkRequired<ToolResultStatus>(
-      json['status'] != null ? ToolResultStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    output: json['output'] != null ? ExecuteCodeResponseOutput.fromJson(json['output'] as Map<String, dynamic>) : null,
-    error: json['error'] != null ? ErrorEnvelope.fromJson(json['error'] as Map<String, dynamic>) : null,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    meta: json['_meta'] == null
-      ? null
-      : Map<String, dynamic>.from(json['_meta'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory ExecuteCodeResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExecuteCodeResponse(
+            status: sdkRequired<ToolResultStatus>(
+              json['status'] != null
+                  ? ToolResultStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            output: json['output'] != null
+                ? ExecuteCodeResponseOutput.fromJson(
+                    json['output'] as Map<String, dynamic>)
+                : null,
+            error: json['error'] != null
+                ? ErrorEnvelope.fromJson(json['error'] as Map<String, dynamic>)
+                : null,
+            callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+            meta: json['_meta'] == null
+                ? null
+                : Map<String, dynamic>.from(json['_meta'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-    if (output case final value?) 'output': value.toJson(),
-    if (error case final value?) 'error': value.toJson(),
-    'call_id': callId,
-    if (meta case final value?) '_meta': value,
-  };
+        'status': status.toJson(),
+        if (output case final value?) 'output': value.toJson(),
+        if (error case final value?) 'error': value.toJson(),
+        'call_id': callId,
+        if (meta case final value?) '_meta': value,
+      };
 }

@@ -9,12 +9,15 @@ class AllDropletBackupPolicies implements SdkJsonModel {
   /// A map where the keys are the Droplet IDs and the values are
   /// objects containing the backup policy information for each Droplet.
   final Map<String, DropletBackupPolicyRecord>? policies;
+
   /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
+
   /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
-  const AllDropletBackupPolicies({this.policies, this.links, required this.meta});
+  const AllDropletBackupPolicies(
+      {this.policies, this.links, required this.meta});
 
   AllDropletBackupPolicies Function({
     Map<String, DropletBackupPolicyRecord>? policies,
@@ -26,30 +29,50 @@ class AllDropletBackupPolicies implements SdkJsonModel {
     Object? policies = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllDropletBackupPolicies(
-    policies: identical(
-      policies,
-      sdkOmittedValue,
-    ) ? this.policies : policies as Map<String, DropletBackupPolicyRecord>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllDropletBackupPolicies(
+        policies: identical(
+          policies,
+          sdkOmittedValue,
+        )
+            ? this.policies
+            : policies as Map<String, DropletBackupPolicyRecord>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllDropletBackupPolicies.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllDropletBackupPolicies(
-    policies: json['policies'] == null ? null : Map<String, dynamic>.from(json['policies'] as Map).map(
-      (key, value) => MapEntry(key, DropletBackupPolicyRecord.fromJson(value as Map<String, dynamic>))
-    ),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllDropletBackupPolicies.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllDropletBackupPolicies(
+            policies: json['policies'] == null
+                ? null
+                : Map<String, dynamic>.from(json['policies'] as Map).map(
+                    (key, value) => MapEntry(
+                        key,
+                        DropletBackupPolicyRecord.fromJson(
+                            value as Map<String, dynamic>))),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (policies case final value?) 'policies': value.map((key, value) => MapEntry(key, value.toJson())),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (policies case final value?)
+          'policies': value.map((key, value) => MapEntry(key, value.toJson())),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

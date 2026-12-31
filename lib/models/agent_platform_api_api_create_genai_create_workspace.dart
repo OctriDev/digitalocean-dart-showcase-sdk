@@ -8,12 +8,15 @@ part of 'agent_platform_api_api_create.dart';
 class ApiCreateWorkspaceInputPublic implements SdkJsonModel {
   /// Ids of the agents(s) to attach to the workspace
   final List<String>? agentUuids;
+
   /// Description of the workspace
   final String? description;
+
   /// Name of the workspace
   final String? name;
 
-  const ApiCreateWorkspaceInputPublic({this.agentUuids, this.description, this.name});
+  const ApiCreateWorkspaceInputPublic(
+      {this.agentUuids, this.description, this.name});
 
   ApiCreateWorkspaceInputPublic Function({
     List<String>? agentUuids,
@@ -25,25 +28,34 @@ class ApiCreateWorkspaceInputPublic implements SdkJsonModel {
     Object? agentUuids = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiCreateWorkspaceInputPublic(
-    agentUuids: identical(agentUuids, sdkOmittedValue) ? this.agentUuids : agentUuids as List<String>?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiCreateWorkspaceInputPublic(
+        agentUuids: identical(agentUuids, sdkOmittedValue)
+            ? this.agentUuids
+            : agentUuids as List<String>?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory ApiCreateWorkspaceInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateWorkspaceInputPublic(
-    agentUuids: (json['agent_uuids'] as List?)?.map((e) => e as String).toList(),
-    description: json['description'] as String?,
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiCreateWorkspaceInputPublic(
+            agentUuids: (json['agent_uuids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            description: json['description'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuids case final value?) 'agent_uuids': value,
-    if (description case final value?) 'description': value,
-    if (name case final value?) 'name': value,
-  };
+        if (agentUuids case final value?) 'agent_uuids': value,
+        if (description case final value?) 'description': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Typed representation of the `ApiCreateWorkspaceOutput` API schema.
@@ -53,18 +65,28 @@ class ApiCreateWorkspaceOutput implements SdkJsonModel {
 
   const ApiCreateWorkspaceOutput({this.workspace});
 
-  ApiCreateWorkspaceOutput Function({ApiWorkspace? workspace}) get copyWith => _copyWith;
+  ApiCreateWorkspaceOutput Function({ApiWorkspace? workspace}) get copyWith =>
+      _copyWith;
 
-  ApiCreateWorkspaceOutput _copyWith({Object? workspace = sdkOmittedValue}) => ApiCreateWorkspaceOutput(
-    workspace: identical(workspace, sdkOmittedValue) ? this.workspace : workspace as ApiWorkspace?,
-  );
+  ApiCreateWorkspaceOutput _copyWith({Object? workspace = sdkOmittedValue}) =>
+      ApiCreateWorkspaceOutput(
+        workspace: identical(workspace, sdkOmittedValue)
+            ? this.workspace
+            : workspace as ApiWorkspace?,
+      );
 
-  factory ApiCreateWorkspaceOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCreateWorkspaceOutput(
-    workspace: json['workspace'] != null ? ApiWorkspace.fromJson(json['workspace'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiCreateWorkspaceOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateWorkspaceOutput(
+            workspace: json['workspace'] != null
+                ? ApiWorkspace.fromJson(
+                    json['workspace'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workspace case final value?) 'workspace': value.toJson(),
-  };
+        if (workspace case final value?) 'workspace': value.toJson(),
+      };
 }

@@ -8,29 +8,41 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelEndpoint implements SdkJsonModel {
   /// Capabilities supported by this endpoint (e.g. input_text, output_text, input_image)
   final List<String>? capabilities;
+
   /// The endpoint path (e.g. /chat/responses)
   final String? endpoint;
 
   const ApiModelEndpoint({this.capabilities, this.endpoint});
 
-  ApiModelEndpoint Function({List<String>? capabilities, String? endpoint}) get copyWith => _copyWith;
+  ApiModelEndpoint Function({List<String>? capabilities, String? endpoint})
+      get copyWith => _copyWith;
 
   ApiModelEndpoint _copyWith({
     Object? capabilities = sdkOmittedValue,
     Object? endpoint = sdkOmittedValue,
-  }) => ApiModelEndpoint(
-    capabilities: identical(capabilities, sdkOmittedValue) ? this.capabilities : capabilities as List<String>?,
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-  );
+  }) =>
+      ApiModelEndpoint(
+        capabilities: identical(capabilities, sdkOmittedValue)
+            ? this.capabilities
+            : capabilities as List<String>?,
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+      );
 
-  factory ApiModelEndpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelEndpoint(
-    capabilities: (json['capabilities'] as List?)?.map((e) => e as String).toList(),
-    endpoint: json['endpoint'] as String?,
-  ), json);
+  factory ApiModelEndpoint.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelEndpoint(
+            capabilities: (json['capabilities'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            endpoint: json['endpoint'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (capabilities case final value?) 'capabilities': value,
-    if (endpoint case final value?) 'endpoint': value,
-  };
+        if (capabilities case final value?) 'capabilities': value,
+        if (endpoint case final value?) 'endpoint': value,
+      };
 }

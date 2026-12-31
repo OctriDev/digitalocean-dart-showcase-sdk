@@ -14,18 +14,24 @@ class NvidiaGpuDevicePlugin implements SdkJsonModel {
 
   NvidiaGpuDevicePlugin Function({bool? enabled}) get copyWith => _copyWith;
 
-  NvidiaGpuDevicePlugin _copyWith({Object? enabled = sdkOmittedValue}) => NvidiaGpuDevicePlugin(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  NvidiaGpuDevicePlugin _copyWith({Object? enabled = sdkOmittedValue}) =>
+      NvidiaGpuDevicePlugin(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory NvidiaGpuDevicePlugin.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NvidiaGpuDevicePlugin(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory NvidiaGpuDevicePlugin.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NvidiaGpuDevicePlugin(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
@@ -38,16 +44,22 @@ class NvidiaGpuDraDriver implements SdkJsonModel {
 
   NvidiaGpuDraDriver Function({bool? enabled}) get copyWith => _copyWith;
 
-  NvidiaGpuDraDriver _copyWith({Object? enabled = sdkOmittedValue}) => NvidiaGpuDraDriver(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  NvidiaGpuDraDriver _copyWith({Object? enabled = sdkOmittedValue}) =>
+      NvidiaGpuDraDriver(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory NvidiaGpuDraDriver.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NvidiaGpuDraDriver(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory NvidiaGpuDraDriver.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NvidiaGpuDraDriver(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }

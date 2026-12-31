@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// Required: allow, ask, or deny.
 final class SessionPolicyRulesItemAction {
-
   final String value;
 
   const SessionPolicyRulesItemAction._(this.value);
 
-  factory SessionPolicyRulesItemAction.fromJson(String value) => SessionPolicyRulesItemAction._(value);
+  factory SessionPolicyRulesItemAction.fromJson(String value) =>
+      SessionPolicyRulesItemAction._(value);
 
   static const allow = SessionPolicyRulesItemAction._('allow');
   static const ask = SessionPolicyRulesItemAction._('ask');
@@ -19,44 +19,50 @@ final class SessionPolicyRulesItemAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SessionPolicyRulesItemAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SessionPolicyRulesItemAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource that the snapshot originated from.
 final class SnapshotsResourceType {
-
   final String value;
 
   const SnapshotsResourceType._(this.value);
 
-  factory SnapshotsResourceType.fromJson(String value) => SnapshotsResourceType._(value);
+  factory SnapshotsResourceType.fromJson(String value) =>
+      SnapshotsResourceType._(value);
 
   static const droplet = SnapshotsResourceType._('droplet');
   static const volume = SnapshotsResourceType._('volume');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SnapshotsResourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SnapshotsResourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The comparison operator for a `condition` node.
 final class SpansFilterExpressionOperator {
-
   final String value;
 
   const SpansFilterExpressionOperator._(this.value);
 
-  factory SpansFilterExpressionOperator.fromJson(String value) => SpansFilterExpressionOperator._(value);
+  factory SpansFilterExpressionOperator.fromJson(String value) =>
+      SpansFilterExpressionOperator._(value);
 
   static const eq = SpansFilterExpressionOperator._('eq');
   static const neq = SpansFilterExpressionOperator._('neq');
@@ -69,22 +75,25 @@ final class SpansFilterExpressionOperator {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SpansFilterExpressionOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SpansFilterExpressionOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The node kind.
 final class SpansFilterExpressionType {
-
   final String value;
 
   const SpansFilterExpressionType._(this.value);
 
-  factory SpansFilterExpressionType.fromJson(String value) => SpansFilterExpressionType._(value);
+  factory SpansFilterExpressionType.fromJson(String value) =>
+      SpansFilterExpressionType._(value);
 
   static const condition = SpansFilterExpressionType._('condition');
   static const and = SpansFilterExpressionType._('and');
@@ -94,45 +103,51 @@ final class SpansFilterExpressionType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SpansFilterExpressionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SpansFilterExpressionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional attribute scope. Use `resource` to match a resource attribute or `attributes` to match a span attribute.
 /// Omit for well-known fields or to search both attribute maps.
 final class SpansFilterFieldScope {
-
   final String value;
 
   const SpansFilterFieldScope._(this.value);
 
-  factory SpansFilterFieldScope.fromJson(String value) => SpansFilterFieldScope._(value);
+  factory SpansFilterFieldScope.fromJson(String value) =>
+      SpansFilterFieldScope._(value);
 
   static const resource = SpansFilterFieldScope._('resource');
   static const attributes = SpansFilterFieldScope._('attributes');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SpansFilterFieldScope && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SpansFilterFieldScope && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The value type.
 final class SpansFilterValueObjectType {
-
   final String value;
 
   const SpansFilterValueObjectType._(this.value);
 
-  factory SpansFilterValueObjectType.fromJson(String value) => SpansFilterValueObjectType._(value);
+  factory SpansFilterValueObjectType.fromJson(String value) =>
+      SpansFilterValueObjectType._(value);
 
   static const string = SpansFilterValueObjectType._('string');
   static const number = SpansFilterValueObjectType._('number');
@@ -141,67 +156,76 @@ final class SpansFilterValueObjectType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SpansFilterValueObjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SpansFilterValueObjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The sort direction. Defaults to `desc` when omitted.
 final class SpansOrderByDirection {
-
   final String value;
 
   const SpansOrderByDirection._(this.value);
 
-  factory SpansOrderByDirection.fromJson(String value) => SpansOrderByDirection._(value);
+  factory SpansOrderByDirection.fromJson(String value) =>
+      SpansOrderByDirection._(value);
 
   static const asc = SpansOrderByDirection._('asc');
   static const desc = SpansOrderByDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SpansOrderByDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SpansOrderByDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// An attribute indicating how and if requests from a client will be persistently served by the same backend Droplet.
 /// The possible values are `cookies` or `none`.
 final class StickySessionsType {
-
   final String value;
 
   const StickySessionsType._(this.value);
 
-  factory StickySessionsType.fromJson(String value) => StickySessionsType._(value);
+  factory StickySessionsType.fromJson(String value) =>
+      StickySessionsType._(value);
 
   static const cookies = StickySessionsType._('cookies');
   static const none = StickySessionsType._('none');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is StickySessionsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is StickySessionsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Server-assigned component that submitted the event.
 final class StreamEventProducer {
-
   final String value;
 
   const StreamEventProducer._(this.value);
 
-  factory StreamEventProducer.fromJson(String value) => StreamEventProducer._(value);
+  factory StreamEventProducer.fromJson(String value) =>
+      StreamEventProducer._(value);
 
   static const agent = StreamEventProducer._('agent');
   static const ohr = StreamEventProducer._('ohr');
@@ -210,17 +234,19 @@ final class StreamEventProducer {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is StreamEventProducer && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is StreamEventProducer && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Canonical SPI event type. The SSE `event:` field carries the same value.
 final class StreamEventType {
-
   final String value;
 
   const StreamEventType._(this.value);
@@ -230,15 +256,19 @@ final class StreamEventType {
   static const runStarted = StreamEventType._('run.started');
   static const runTokenDelta = StreamEventType._('run.token_delta');
   static const runToolCallStarted = StreamEventType._('run.tool_call_started');
-  static const runToolCallCompleted = StreamEventType._('run.tool_call_completed');
-  static const runHumanInputRequested = StreamEventType._('run.human_input_requested');
-  static const runHumanInputReceived = StreamEventType._('run.human_input_received');
+  static const runToolCallCompleted =
+      StreamEventType._('run.tool_call_completed');
+  static const runHumanInputRequested =
+      StreamEventType._('run.human_input_requested');
+  static const runHumanInputReceived =
+      StreamEventType._('run.human_input_received');
   static const runCompleted = StreamEventType._('run.completed');
   static const runFailed = StreamEventType._('run.failed');
   static const runPaused = StreamEventType._('run.paused');
   static const runResumed = StreamEventType._('run.resumed');
   static const sessionUpdated = StreamEventType._('session.updated');
-  static const runStateCheckpointed = StreamEventType._('run.state_checkpointed');
+  static const runStateCheckpointed =
+      StreamEventType._('run.state_checkpointed');
   static const runHandoff = StreamEventType._('run.handoff');
   static const runUsageRecorded = StreamEventType._('run.usage_recorded');
   static const runSandboxAllocated = StreamEventType._('run.sandbox_allocated');
@@ -250,34 +280,42 @@ final class StreamEventType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is StreamEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is StreamEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Required enumerated value serialized in the `eligibility_reasons[]` wire field.
 final class SubscriptionTierExtendedEligibilityReasonsItem {
-
   final String value;
 
   const SubscriptionTierExtendedEligibilityReasonsItem._(this.value);
 
-  factory SubscriptionTierExtendedEligibilityReasonsItem.fromJson(String value) =>
-    SubscriptionTierExtendedEligibilityReasonsItem._(value);
+  factory SubscriptionTierExtendedEligibilityReasonsItem.fromJson(
+          String value) =>
+      SubscriptionTierExtendedEligibilityReasonsItem._(value);
 
-  static const overrepositorylimit = SubscriptionTierExtendedEligibilityReasonsItem._('OverRepositoryLimit');
-  static const overstoragelimit = SubscriptionTierExtendedEligibilityReasonsItem._('OverStorageLimit');
+  static const overrepositorylimit =
+      SubscriptionTierExtendedEligibilityReasonsItem._('OverRepositoryLimit');
+  static const overstoragelimit =
+      SubscriptionTierExtendedEligibilityReasonsItem._('OverStorageLimit');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is SubscriptionTierExtendedEligibilityReasonsItem && other.value == value;
+  bool operator ==(Object other) =>
+      other is SubscriptionTierExtendedEligibilityReasonsItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

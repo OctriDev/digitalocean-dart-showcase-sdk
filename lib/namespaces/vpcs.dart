@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class VpcsNamespace {
   final ClientConfig _config;
   VpcsNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the VPCs on your account, send a GET request to `/v2/vpcs`.
   Future<AllVpcs> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return vpcs_methods.vpcsList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return vpcs_methods.vpcsList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To create a VPC, send a POST request to `/v2/vpcs` specifying the attributes in the table below in the JSON body.
@@ -34,7 +36,8 @@ class VpcsNamespace {
   /// To show information about an existing VPC, send a GET request to `/v2/vpcs/$VPC_ID`.
   Future<ExistingVpc> get(
       {required String vpcId, RequestOptions? requestOptions}) async {
-    return vpcs_methods.vpcsGet(_config, vpcId: vpcId, requestOptions: requestOptions);
+    return vpcs_methods.vpcsGet(_config,
+        vpcId: vpcId, requestOptions: requestOptions);
   }
 
   /// To update information about a VPC, send a PUT request to `/v2/vpcs/$VPC_ID`.
@@ -77,7 +80,8 @@ class VpcsNamespace {
   /// still has members will result in a 403 Forbidden error response.
   Future<void> delete(
       {required String vpcId, RequestOptions? requestOptions}) async {
-    return vpcs_methods.vpcsDelete(_config, vpcId: vpcId, requestOptions: requestOptions);
+    return vpcs_methods.vpcsDelete(_config,
+        vpcId: vpcId, requestOptions: requestOptions);
   }
 
   /// To list all of the resources that are members of a VPC, send a GET request to `/v2/vpcs/$VPC_ID/members`. To only
@@ -146,5 +150,4 @@ class VpcsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

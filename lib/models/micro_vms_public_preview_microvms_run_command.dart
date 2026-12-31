@@ -9,69 +9,95 @@ part of 'micro_vms_public_preview.dart';
 class ExecRequest implements SdkJsonModel {
   /// The command and its arguments.
   final List<String> argv;
+
   /// The working directory to run the command in.
   final String? cwd;
 
   const ExecRequest({required this.argv, this.cwd});
 
-  ExecRequest Function({List<String> argv, String? cwd}) get copyWith => _copyWith;
+  ExecRequest Function({List<String> argv, String? cwd}) get copyWith =>
+      _copyWith;
 
-  ExecRequest _copyWith({Object? argv = sdkOmittedValue, Object? cwd = sdkOmittedValue}) => ExecRequest(
-    argv: identical(argv, sdkOmittedValue) ? this.argv : argv as List<String>,
-    cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String?,
-  );
+  ExecRequest _copyWith(
+          {Object? argv = sdkOmittedValue, Object? cwd = sdkOmittedValue}) =>
+      ExecRequest(
+        argv:
+            identical(argv, sdkOmittedValue) ? this.argv : argv as List<String>,
+        cwd: identical(cwd, sdkOmittedValue) ? this.cwd : cwd as String?,
+      );
 
-  factory ExecRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExecRequest(
-    argv: sdkRequired<List<String>>((json['argv'] as List?)?.map((e) => e as String).toList(), 'argv'),
-    cwd: json['cwd'] as String?,
-  ), json);
+  factory ExecRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExecRequest(
+        argv: sdkRequired<List<String>>(
+            (json['argv'] as List?)?.map((e) => e as String).toList(), 'argv'),
+        cwd: json['cwd'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'argv': argv,
-    if (cwd case final value?) 'cwd': value,
-  };
+        'argv': argv,
+        if (cwd case final value?) 'cwd': value,
+      };
 }
 
 /// The result of a command. The command has 60 seconds to finish. Combined `stdout` and `stderr` are limited to 4 MiB.
 class ExecResponse implements SdkJsonModel {
   /// The command's standard output. Bytes that are not valid UTF-8 are replaced.
   final String? stdout;
+
   /// The command's standard error. Bytes that are not valid UTF-8 are replaced.
   final String? stderr;
+
   /// The command's exit code.
   final int? exitCode;
+
   /// Present and `true` when the output exceeded 4 MiB and was cut off.
   final bool? truncated;
 
   const ExecResponse({this.stdout, this.stderr, this.exitCode, this.truncated});
 
-  ExecResponse Function({String? stdout, String? stderr, int? exitCode, bool? truncated}) get copyWith => _copyWith;
+  ExecResponse Function(
+      {String? stdout,
+      String? stderr,
+      int? exitCode,
+      bool? truncated}) get copyWith => _copyWith;
 
   ExecResponse _copyWith({
     Object? stdout = sdkOmittedValue,
     Object? stderr = sdkOmittedValue,
     Object? exitCode = sdkOmittedValue,
     Object? truncated = sdkOmittedValue,
-  }) => ExecResponse(
-    stdout: identical(stdout, sdkOmittedValue) ? this.stdout : stdout as String?,
-    stderr: identical(stderr, sdkOmittedValue) ? this.stderr : stderr as String?,
-    exitCode: identical(exitCode, sdkOmittedValue) ? this.exitCode : exitCode as int?,
-    truncated: identical(truncated, sdkOmittedValue) ? this.truncated : truncated as bool?,
-  );
+  }) =>
+      ExecResponse(
+        stdout: identical(stdout, sdkOmittedValue)
+            ? this.stdout
+            : stdout as String?,
+        stderr: identical(stderr, sdkOmittedValue)
+            ? this.stderr
+            : stderr as String?,
+        exitCode: identical(exitCode, sdkOmittedValue)
+            ? this.exitCode
+            : exitCode as int?,
+        truncated: identical(truncated, sdkOmittedValue)
+            ? this.truncated
+            : truncated as bool?,
+      );
 
-  factory ExecResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExecResponse(
-    stdout: json['stdout'] as String?,
-    stderr: json['stderr'] as String?,
-    exitCode: (json['exit_code'] as num?)?.toInt(),
-    truncated: json['truncated'] as bool?,
-  ), json);
+  factory ExecResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExecResponse(
+        stdout: json['stdout'] as String?,
+        stderr: json['stderr'] as String?,
+        exitCode: (json['exit_code'] as num?)?.toInt(),
+        truncated: json['truncated'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (stdout case final value?) 'stdout': value,
-    if (stderr case final value?) 'stderr': value,
-    if (exitCode case final value?) 'exit_code': value,
-    if (truncated case final value?) 'truncated': value,
-  };
+        if (stdout case final value?) 'stdout': value,
+        if (stderr case final value?) 'stderr': value,
+        if (exitCode case final value?) 'exit_code': value,
+        if (truncated case final value?) 'truncated': value,
+      };
 }

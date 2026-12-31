@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class VpcNatGatewaysNamespace {
   final ClientConfig _config;
   VpcNatGatewaysNamespace(ClientConfig config) : _config = config;
+
   /// To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will be
   /// a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each contain
   /// the standard VPC NAT gateway attributes.
@@ -62,7 +63,8 @@ class VpcNatGatewaysNamespace {
   /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`.
   Future<VpcNatGateway> get(
       {required String id, RequestOptions? requestOptions}) async {
-    return vpc_nat_gateways_methods.vpcnatgatewaysGet(_config, id: id, requestOptions: requestOptions);
+    return vpc_nat_gateways_methods.vpcnatgatewaysGet(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To update the configuration of an existing VPC NAT Gateway, send a PUT request to
@@ -94,7 +96,7 @@ class VpcNatGatewaysNamespace {
   /// successful response will include a 202 response code and no content.
   Future<void> delete(
       {required String id, RequestOptions? requestOptions}) async {
-    return vpc_nat_gateways_methods.vpcnatgatewaysDelete(_config, id: id, requestOptions: requestOptions);
+    return vpc_nat_gateways_methods.vpcnatgatewaysDelete(_config,
+        id: id, requestOptions: requestOptions);
   }
-
 }

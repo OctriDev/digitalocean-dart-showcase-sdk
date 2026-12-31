@@ -9,13 +9,17 @@ part of 'agent_platform_api_api_custom.dart';
 class ApiCustomEvaluationMetricConfig implements SdkJsonModel {
   /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
+
   /// When set, the custom metric is soft-deleted and must not appear in pickers.
   final String? deletedAt;
+
   /// When true, each row must provide ground truth and it is included in the judge context.
   /// When false, ground truth is not required and is not sent to the judge.
   final bool? requiresGroundTruth;
+
   /// Instructions for the judge model (multi-line).
   final String? scoringPrompt;
+
   /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
@@ -41,82 +45,118 @@ class ApiCustomEvaluationMetricConfig implements SdkJsonModel {
     Object? requiresGroundTruth = sdkOmittedValue,
     Object? scoringPrompt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ApiCustomEvaluationMetricConfig(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-    requiresGroundTruth: identical(
-      requiresGroundTruth,
-      sdkOmittedValue,
-    ) ? this.requiresGroundTruth : requiresGroundTruth as bool?,
-    scoringPrompt: identical(scoringPrompt, sdkOmittedValue) ? this.scoringPrompt : scoringPrompt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      ApiCustomEvaluationMetricConfig(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+        requiresGroundTruth: identical(
+          requiresGroundTruth,
+          sdkOmittedValue,
+        )
+            ? this.requiresGroundTruth
+            : requiresGroundTruth as bool?,
+        scoringPrompt: identical(scoringPrompt, sdkOmittedValue)
+            ? this.scoringPrompt
+            : scoringPrompt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
   factory ApiCustomEvaluationMetricConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCustomEvaluationMetricConfig(
-    createdAt: json['created_at'] as String?,
-    deletedAt: json['deleted_at'] as String?,
-    requiresGroundTruth: json['requires_ground_truth'] as bool?,
-    scoringPrompt: json['scoring_prompt'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiCustomEvaluationMetricConfig(
+            createdAt: json['created_at'] as String?,
+            deletedAt: json['deleted_at'] as String?,
+            requiresGroundTruth: json['requires_ground_truth'] as bool?,
+            scoringPrompt: json['scoring_prompt'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (deletedAt case final value?) 'deleted_at': value,
-    if (requiresGroundTruth case final value?) 'requires_ground_truth': value,
-    if (scoringPrompt case final value?) 'scoring_prompt': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (deletedAt case final value?) 'deleted_at': value,
+        if (requiresGroundTruth case final value?)
+          'requires_ground_truth': value,
+        if (scoringPrompt case final value?) 'scoring_prompt': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Custom model - user-imported model from HuggingFace, Spaces, etc.
 class ApiCustomModel implements SdkJsonModel {
   /// List of active deployments using this model
   final List<CustomModelActiveDeployment>? activeDeployments;
+
   /// Model architecture type (free-form string from config.json)
   final String? architecture;
+
   /// Raw config.json contents from the model repository
   final Map<String, dynamic>? configJson;
+
   /// Maximum context length supported by the model
   final int? contextLength;
+
   /// Estimated monthly cost in dollars for hosting
   final int? costEstimatePerMonth;
+
   /// Timestamp when the model was created
   final String? createdAt;
+
   /// Description of the custom model
   final String? description;
+
   /// User-facing reason the most recent import failed; empty otherwise.
   final String? errorMessage;
+
   /// Number of files in the model
   final int? fileCount;
+
   /// Input modalities supported (e.g., text, image)
   final List<String>? inputModalities;
+
   /// License under which the model is distributed
   final String? license;
+
   /// Name of the custom model
   final String? name;
+
   /// Output modalities supported (e.g., text, image)
   final List<String>? outputModalities;
+
   /// Number of parameters in the model
   final String? parameters;
+
   /// Reference to the original source of the model
   final CustomModelSourceRef? sourceRef;
+
   /// Source from which the model was imported
   final CustomModelSourceType? sourceType;
+
   /// Import and deployment status of the custom model
   final ApiCustomModelStatus? status;
+
   /// Region of the Spaces bucket where model files are stored
   final String? storageRegion;
+
   /// User-defined tags for organizing models
   final CustomModelTags? tags;
+
   /// Team that owns the model
   final String? teamId;
+
   /// Total size of model files in bytes
   final String? totalSizeBytes;
+
   /// Timestamp when the model was last updated
   final String? updatedAt;
+
   /// Unique identifier for the custom model
   final String? uuid;
 
@@ -196,124 +236,196 @@ class ApiCustomModel implements SdkJsonModel {
     Object? totalSizeBytes = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiCustomModel(
-    activeDeployments: identical(
-      activeDeployments,
-      sdkOmittedValue,
-    ) ? this.activeDeployments : activeDeployments as List<CustomModelActiveDeployment>?,
-    architecture: identical(architecture, sdkOmittedValue) ? this.architecture : architecture as String?,
-    configJson: identical(configJson, sdkOmittedValue) ? this.configJson : configJson as Map<String, dynamic>?,
-    contextLength: identical(contextLength, sdkOmittedValue) ? this.contextLength : contextLength as int?,
-    costEstimatePerMonth: identical(
-      costEstimatePerMonth,
-      sdkOmittedValue,
-    ) ? this.costEstimatePerMonth : costEstimatePerMonth as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    fileCount: identical(fileCount, sdkOmittedValue) ? this.fileCount : fileCount as int?,
-    inputModalities: identical(
-      inputModalities,
-      sdkOmittedValue,
-    ) ? this.inputModalities : inputModalities as List<String>?,
-    license: identical(license, sdkOmittedValue) ? this.license : license as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    outputModalities: identical(
-      outputModalities,
-      sdkOmittedValue,
-    ) ? this.outputModalities : outputModalities as List<String>?,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as String?,
-    sourceRef: identical(sourceRef, sdkOmittedValue) ? this.sourceRef : sourceRef as CustomModelSourceRef?,
-    sourceType: identical(sourceType, sdkOmittedValue) ? this.sourceType : sourceType as CustomModelSourceType?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiCustomModelStatus?,
-    storageRegion: identical(storageRegion, sdkOmittedValue) ? this.storageRegion : storageRegion as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as CustomModelTags?,
-    teamId: identical(teamId, sdkOmittedValue) ? this.teamId : teamId as String?,
-    totalSizeBytes: identical(totalSizeBytes, sdkOmittedValue) ? this.totalSizeBytes : totalSizeBytes as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiCustomModel(
+        activeDeployments: identical(
+          activeDeployments,
+          sdkOmittedValue,
+        )
+            ? this.activeDeployments
+            : activeDeployments as List<CustomModelActiveDeployment>?,
+        architecture: identical(architecture, sdkOmittedValue)
+            ? this.architecture
+            : architecture as String?,
+        configJson: identical(configJson, sdkOmittedValue)
+            ? this.configJson
+            : configJson as Map<String, dynamic>?,
+        contextLength: identical(contextLength, sdkOmittedValue)
+            ? this.contextLength
+            : contextLength as int?,
+        costEstimatePerMonth: identical(
+          costEstimatePerMonth,
+          sdkOmittedValue,
+        )
+            ? this.costEstimatePerMonth
+            : costEstimatePerMonth as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        fileCount: identical(fileCount, sdkOmittedValue)
+            ? this.fileCount
+            : fileCount as int?,
+        inputModalities: identical(
+          inputModalities,
+          sdkOmittedValue,
+        )
+            ? this.inputModalities
+            : inputModalities as List<String>?,
+        license: identical(license, sdkOmittedValue)
+            ? this.license
+            : license as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        outputModalities: identical(
+          outputModalities,
+          sdkOmittedValue,
+        )
+            ? this.outputModalities
+            : outputModalities as List<String>?,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as String?,
+        sourceRef: identical(sourceRef, sdkOmittedValue)
+            ? this.sourceRef
+            : sourceRef as CustomModelSourceRef?,
+        sourceType: identical(sourceType, sdkOmittedValue)
+            ? this.sourceType
+            : sourceType as CustomModelSourceType?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiCustomModelStatus?,
+        storageRegion: identical(storageRegion, sdkOmittedValue)
+            ? this.storageRegion
+            : storageRegion as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as CustomModelTags?,
+        teamId: identical(teamId, sdkOmittedValue)
+            ? this.teamId
+            : teamId as String?,
+        totalSizeBytes: identical(totalSizeBytes, sdkOmittedValue)
+            ? this.totalSizeBytes
+            : totalSizeBytes as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiCustomModel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCustomModel(
-    activeDeployments: (json['active_deployments'] as List?)?.map(
-      (e) => CustomModelActiveDeployment.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    architecture: json['architecture'] as String?,
-    configJson: json['config_json'] == null ? null : json['config_json'] as Map<String, dynamic>,
-    contextLength: (json['context_length'] as num?)?.toInt(),
-    costEstimatePerMonth: (json['cost_estimate_per_month'] as num?)?.toInt(),
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    errorMessage: json['error_message'] as String?,
-    fileCount: (json['file_count'] as num?)?.toInt(),
-    inputModalities: (json['input_modalities'] as List?)?.map((e) => e as String).toList(),
-    license: json['license'] as String?,
-    name: json['name'] as String?,
-    outputModalities: (json['output_modalities'] as List?)?.map((e) => e as String).toList(),
-    parameters: json['parameters'] as String?,
-    sourceRef: json['source_ref'] != null ? CustomModelSourceRef.fromJson(
-      json['source_ref'] as Map<String, dynamic>
-    ) : null,
-    sourceType: json['source_type'] != null ? CustomModelSourceType.fromJson(json['source_type'] as String) : null,
-    status: json['status'] != null ? ApiCustomModelStatus.fromJson(json['status'] as String) : null,
-    storageRegion: json['storage_region'] as String?,
-    tags: json['tags'] != null ? CustomModelTags.fromJson(json['tags'] as Map<String, dynamic>) : null,
-    teamId: json['team_id'] as String?,
-    totalSizeBytes: json['total_size_bytes'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiCustomModel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiCustomModel(
+        activeDeployments: (json['active_deployments'] as List?)
+            ?.map((e) =>
+                CustomModelActiveDeployment.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        architecture: json['architecture'] as String?,
+        configJson: json['config_json'] == null
+            ? null
+            : json['config_json'] as Map<String, dynamic>,
+        contextLength: (json['context_length'] as num?)?.toInt(),
+        costEstimatePerMonth:
+            (json['cost_estimate_per_month'] as num?)?.toInt(),
+        createdAt: json['created_at'] as String?,
+        description: json['description'] as String?,
+        errorMessage: json['error_message'] as String?,
+        fileCount: (json['file_count'] as num?)?.toInt(),
+        inputModalities: (json['input_modalities'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        license: json['license'] as String?,
+        name: json['name'] as String?,
+        outputModalities: (json['output_modalities'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        parameters: json['parameters'] as String?,
+        sourceRef: json['source_ref'] != null
+            ? CustomModelSourceRef.fromJson(
+                json['source_ref'] as Map<String, dynamic>)
+            : null,
+        sourceType: json['source_type'] != null
+            ? CustomModelSourceType.fromJson(json['source_type'] as String)
+            : null,
+        status: json['status'] != null
+            ? ApiCustomModelStatus.fromJson(json['status'] as String)
+            : null,
+        storageRegion: json['storage_region'] as String?,
+        tags: json['tags'] != null
+            ? CustomModelTags.fromJson(json['tags'] as Map<String, dynamic>)
+            : null,
+        teamId: json['team_id'] as String?,
+        totalSizeBytes: json['total_size_bytes'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        uuid: json['uuid'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (activeDeployments case final value?) 'active_deployments': value.map((item) => item.toJson()).toList(),
-    if (architecture case final value?) 'architecture': value,
-    if (configJson case final value?) 'config_json': value,
-    if (contextLength case final value?) 'context_length': value,
-    if (costEstimatePerMonth case final value?) 'cost_estimate_per_month': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (description case final value?) 'description': value,
-    if (errorMessage case final value?) 'error_message': value,
-    if (fileCount case final value?) 'file_count': value,
-    if (inputModalities case final value?) 'input_modalities': value,
-    if (license case final value?) 'license': value,
-    if (name case final value?) 'name': value,
-    if (outputModalities case final value?) 'output_modalities': value,
-    if (parameters case final value?) 'parameters': value,
-    if (sourceRef case final value?) 'source_ref': value.toJson(),
-    if (sourceType case final value?) 'source_type': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    if (storageRegion case final value?) 'storage_region': value,
-    if (tags case final value?) 'tags': value.toJson(),
-    if (teamId case final value?) 'team_id': value,
-    if (totalSizeBytes case final value?) 'total_size_bytes': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (activeDeployments case final value?)
+          'active_deployments': value.map((item) => item.toJson()).toList(),
+        if (architecture case final value?) 'architecture': value,
+        if (configJson case final value?) 'config_json': value,
+        if (contextLength case final value?) 'context_length': value,
+        if (costEstimatePerMonth case final value?)
+          'cost_estimate_per_month': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (description case final value?) 'description': value,
+        if (errorMessage case final value?) 'error_message': value,
+        if (fileCount case final value?) 'file_count': value,
+        if (inputModalities case final value?) 'input_modalities': value,
+        if (license case final value?) 'license': value,
+        if (name case final value?) 'name': value,
+        if (outputModalities case final value?) 'output_modalities': value,
+        if (parameters case final value?) 'parameters': value,
+        if (sourceRef case final value?) 'source_ref': value.toJson(),
+        if (sourceType case final value?) 'source_type': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        if (storageRegion case final value?) 'storage_region': value,
+        if (tags case final value?) 'tags': value.toJson(),
+        if (teamId case final value?) 'team_id': value,
+        if (totalSizeBytes case final value?) 'total_size_bytes': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// Import job tracking for a custom model
 class ApiCustomModelImportJob implements SdkJsonModel {
   /// Bytes imported so far
   final String? bytesDone;
+
   /// Total bytes to import
   final String? bytesTotal;
+
   /// Timestamp when the import completed
   final String? completedAt;
+
   /// Timestamp when the job was created
   final String? createdAt;
+
   /// Error message if import failed
   final String? errorMessage;
+
   /// Step at which the error occurred
   final String? errorStep;
+
   /// Number of files imported so far
   final int? filesDone;
+
   /// Total number of files to import
   final int? filesTotal;
+
   /// Timestamp when the import started
   final String? startedAt;
+
   /// Current status of the import job
   final String? status;
+
   /// Unique identifier for the import job
   final String? uuid;
 
@@ -357,58 +469,82 @@ class ApiCustomModelImportJob implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiCustomModelImportJob(
-    bytesDone: identical(bytesDone, sdkOmittedValue) ? this.bytesDone : bytesDone as String?,
-    bytesTotal: identical(bytesTotal, sdkOmittedValue) ? this.bytesTotal : bytesTotal as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-    errorStep: identical(errorStep, sdkOmittedValue) ? this.errorStep : errorStep as String?,
-    filesDone: identical(filesDone, sdkOmittedValue) ? this.filesDone : filesDone as int?,
-    filesTotal: identical(filesTotal, sdkOmittedValue) ? this.filesTotal : filesTotal as int?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiCustomModelImportJob(
+        bytesDone: identical(bytesDone, sdkOmittedValue)
+            ? this.bytesDone
+            : bytesDone as String?,
+        bytesTotal: identical(bytesTotal, sdkOmittedValue)
+            ? this.bytesTotal
+            : bytesTotal as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+        errorStep: identical(errorStep, sdkOmittedValue)
+            ? this.errorStep
+            : errorStep as String?,
+        filesDone: identical(filesDone, sdkOmittedValue)
+            ? this.filesDone
+            : filesDone as int?,
+        filesTotal: identical(filesTotal, sdkOmittedValue)
+            ? this.filesTotal
+            : filesTotal as int?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiCustomModelImportJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCustomModelImportJob(
-    bytesDone: json['bytes_done'] as String?,
-    bytesTotal: json['bytes_total'] as String?,
-    completedAt: json['completed_at'] as String?,
-    createdAt: json['created_at'] as String?,
-    errorMessage: json['error_message'] as String?,
-    errorStep: json['error_step'] as String?,
-    filesDone: (json['files_done'] as num?)?.toInt(),
-    filesTotal: (json['files_total'] as num?)?.toInt(),
-    startedAt: json['started_at'] as String?,
-    status: json['status'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiCustomModelImportJob.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCustomModelImportJob(
+            bytesDone: json['bytes_done'] as String?,
+            bytesTotal: json['bytes_total'] as String?,
+            completedAt: json['completed_at'] as String?,
+            createdAt: json['created_at'] as String?,
+            errorMessage: json['error_message'] as String?,
+            errorStep: json['error_step'] as String?,
+            filesDone: (json['files_done'] as num?)?.toInt(),
+            filesTotal: (json['files_total'] as num?)?.toInt(),
+            startedAt: json['started_at'] as String?,
+            status: json['status'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bytesDone case final value?) 'bytes_done': value,
-    if (bytesTotal case final value?) 'bytes_total': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (errorMessage case final value?) 'error_message': value,
-    if (errorStep case final value?) 'error_step': value,
-    if (filesDone case final value?) 'files_done': value,
-    if (filesTotal case final value?) 'files_total': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (status case final value?) 'status': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (bytesDone case final value?) 'bytes_done': value,
+        if (bytesTotal case final value?) 'bytes_total': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (errorMessage case final value?) 'error_message': value,
+        if (errorStep case final value?) 'error_step': value,
+        if (filesDone case final value?) 'files_done': value,
+        if (filesTotal case final value?) 'files_total': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (status case final value?) 'status': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// Import and deployment status of the custom model
 final class ApiCustomModelStatus {
-
   final String value;
 
   const ApiCustomModelStatus._(this.value);
 
-  factory ApiCustomModelStatus.fromJson(String value) => ApiCustomModelStatus._(value);
+  factory ApiCustomModelStatus.fromJson(String value) =>
+      ApiCustomModelStatus._(value);
 
   static const statusUnspecified = ApiCustomModelStatus._('STATUS_UNSPECIFIED');
   static const statusImporting = ApiCustomModelStatus._('STATUS_IMPORTING');
@@ -418,10 +554,13 @@ final class ApiCustomModelStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiCustomModelStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiCustomModelStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

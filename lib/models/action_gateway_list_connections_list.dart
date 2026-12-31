@@ -8,29 +8,46 @@ part of 'action_gateway_list.dart';
 class ListConnectionsResponse implements SdkJsonModel {
   /// Connections on this page.
   final List<Connection>? connections;
+
   /// Paging applied to this response and the total number of connections.
   final Pagination? pagination;
 
   const ListConnectionsResponse({this.connections, this.pagination});
 
-  ListConnectionsResponse Function({List<Connection>? connections, Pagination? pagination}) get copyWith => _copyWith;
+  ListConnectionsResponse Function(
+      {List<Connection>? connections,
+      Pagination? pagination}) get copyWith => _copyWith;
 
   ListConnectionsResponse _copyWith({
     Object? connections = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => ListConnectionsResponse(
-    connections: identical(connections, sdkOmittedValue) ? this.connections : connections as List<Connection>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as Pagination?,
-  );
+  }) =>
+      ListConnectionsResponse(
+        connections: identical(connections, sdkOmittedValue)
+            ? this.connections
+            : connections as List<Connection>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as Pagination?,
+      );
 
-  factory ListConnectionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListConnectionsResponse(
-    connections: (json['connections'] as List?)?.map((e) => Connection.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ListConnectionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListConnectionsResponse(
+            connections: (json['connections'] as List?)
+                ?.map((e) => Connection.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? Pagination.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (connections case final value?) 'connections': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (connections case final value?)
+          'connections': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

@@ -10,20 +10,28 @@ sealed class VolumeActionsPostBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = VolumeActionPostAttach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumeActionsPostBodyActionAttach(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VolumeActionsPostBodyActionAttach(value);
+        }
       } catch (_) {}
       try {
         final value = VolumeActionPostDetach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumeActionsPostBodyActionDetach(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return VolumeActionsPostBodyActionDetach(value);
+        }
       } catch (_) {}
     }
     try {
-      return VolumeActionsPostBodyActionAttach(VolumeActionPostAttach.fromJson(json as Map<String, dynamic>));
+      return VolumeActionsPostBodyActionAttach(
+          VolumeActionPostAttach.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     try {
-      return VolumeActionsPostBodyActionDetach(VolumeActionPostDetach.fromJson(json as Map<String, dynamic>));
+      return VolumeActionsPostBodyActionDetach(
+          VolumeActionPostDetach.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"attach", "detach"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"attach", "detach"}.contains(json["type"])) {
       return UnknownVolumeActionsPostBody(json);
     }
     throw FormatException("No variant matched for VolumeActionsPostBody");
@@ -33,19 +41,23 @@ sealed class VolumeActionsPostBody extends SdkUnion {
 final class VolumeActionsPostBodyActionAttach extends VolumeActionsPostBody {
   final VolumeActionPostAttach value;
   const VolumeActionsPostBodyActionAttach(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class VolumeActionsPostBodyActionDetach extends VolumeActionsPostBody {
   final VolumeActionPostDetach value;
   const VolumeActionsPostBodyActionDetach(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [VolumeActionsPostBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownVolumeActionsPostBody extends VolumeActionsPostBody {
   final Map<String, dynamic> raw;
   const UnknownVolumeActionsPostBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

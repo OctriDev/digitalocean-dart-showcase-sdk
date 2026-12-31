@@ -15,17 +15,22 @@ class DoSettings implements SdkJsonModel {
   DoSettings Function({List<String>? serviceCnames}) get copyWith => _copyWith;
 
   DoSettings _copyWith({Object? serviceCnames = sdkOmittedValue}) => DoSettings(
-    serviceCnames: identical(serviceCnames, sdkOmittedValue) ? this.serviceCnames : serviceCnames as List<String>?,
-  );
+        serviceCnames: identical(serviceCnames, sdkOmittedValue)
+            ? this.serviceCnames
+            : serviceCnames as List<String>?,
+      );
 
-  factory DoSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DoSettings(
-    serviceCnames: (json['service_cnames'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory DoSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DoSettings(
+        serviceCnames:
+            (json['service_cnames'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (serviceCnames case final value?) 'service_cnames': value,
-  };
+        if (serviceCnames case final value?) 'service_cnames': value,
+      };
 }
 
 /// Typed representation of the `DoSettingsResponse` API schema.
@@ -35,21 +40,31 @@ class DoSettingsResponse implements SdkJsonModel {
 
   const DoSettingsResponse({required this.doSettings});
 
-  DoSettingsResponse Function({DoSettings doSettings}) get copyWith => _copyWith;
+  DoSettingsResponse Function({DoSettings doSettings}) get copyWith =>
+      _copyWith;
 
-  DoSettingsResponse _copyWith({Object? doSettings = sdkOmittedValue}) => DoSettingsResponse(
-    doSettings: identical(doSettings, sdkOmittedValue) ? this.doSettings : doSettings as DoSettings,
-  );
+  DoSettingsResponse _copyWith({Object? doSettings = sdkOmittedValue}) =>
+      DoSettingsResponse(
+        doSettings: identical(doSettings, sdkOmittedValue)
+            ? this.doSettings
+            : doSettings as DoSettings,
+      );
 
-  factory DoSettingsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DoSettingsResponse(
-    doSettings: sdkRequired<DoSettings>(
-      json['do_settings'] != null ? DoSettings.fromJson(json['do_settings'] as Map<String, dynamic>) : null,
-      'do_settings',
-    ),
-  ), json);
+  factory DoSettingsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DoSettingsResponse(
+            doSettings: sdkRequired<DoSettings>(
+              json['do_settings'] != null
+                  ? DoSettings.fromJson(
+                      json['do_settings'] as Map<String, dynamic>)
+                  : null,
+              'do_settings',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'do_settings': doSettings.toJson(),
-  };
+        'do_settings': doSettings.toJson(),
+      };
 }

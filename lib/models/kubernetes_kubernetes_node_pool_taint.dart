@@ -10,10 +10,12 @@ class KubernetesNodePoolTaint implements SdkJsonModel {
   /// value of the `key` field is "special" and the value of the `value` field is "gpu", the key value pair would be
   /// `special=gpu`.
   final String? key;
+
   /// An arbitrary string. The `key` and `value` fields of the `taint` object form a key-value pair. For example, if the
   /// value of the `key` field is "special" and the value of the `value` field is "gpu", the key value pair would be
   /// `special=gpu`.
   final String? value;
+
   /// How the node reacts to pods that it won't tolerate. Available effect values are `NoSchedule`, `PreferNoSchedule`,
   /// and `NoExecute`.
   final KubernetesNodePoolTaintEffect? effect;
@@ -30,22 +32,32 @@ class KubernetesNodePoolTaint implements SdkJsonModel {
     Object? key = sdkOmittedValue,
     Object? value = sdkOmittedValue,
     Object? effect = sdkOmittedValue,
-  }) => KubernetesNodePoolTaint(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String?,
-    effect: identical(effect, sdkOmittedValue) ? this.effect : effect as KubernetesNodePoolTaintEffect?,
-  );
+  }) =>
+      KubernetesNodePoolTaint(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as String?,
+        effect: identical(effect, sdkOmittedValue)
+            ? this.effect
+            : effect as KubernetesNodePoolTaintEffect?,
+      );
 
-  factory KubernetesNodePoolTaint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KubernetesNodePoolTaint(
-    key: json['key'] as String?,
-    value: json['value'] as String?,
-    effect: json['effect'] != null ? KubernetesNodePoolTaintEffect.fromJson(json['effect'] as String) : null,
-  ), json);
+  factory KubernetesNodePoolTaint.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KubernetesNodePoolTaint(
+            key: json['key'] as String?,
+            value: json['value'] as String?,
+            effect: json['effect'] != null
+                ? KubernetesNodePoolTaintEffect.fromJson(
+                    json['effect'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (key case final value?) 'key': value,
-    if (value case final value?) 'value': value,
-    if (effect case final value?) 'effect': value.toJson(),
-  };
+        if (key case final value?) 'key': value,
+        if (value case final value?) 'value': value,
+        if (effect case final value?) 'effect': value.toJson(),
+      };
 }

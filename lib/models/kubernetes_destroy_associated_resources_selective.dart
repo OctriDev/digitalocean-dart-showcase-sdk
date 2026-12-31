@@ -8,12 +8,15 @@ part of 'kubernetes.dart';
 class DestroyAssociatedKubernetesResources implements SdkJsonModel {
   /// A list of IDs for associated load balancers to destroy along with the cluster.
   final List<String>? loadBalancers;
+
   /// A list of IDs for associated volumes to destroy along with the cluster.
   final List<String>? volumes;
+
   /// A list of IDs for associated volume snapshots to destroy along with the cluster.
   final List<String>? volumeSnapshots;
 
-  const DestroyAssociatedKubernetesResources({this.loadBalancers, this.volumes, this.volumeSnapshots});
+  const DestroyAssociatedKubernetesResources(
+      {this.loadBalancers, this.volumes, this.volumeSnapshots});
 
   DestroyAssociatedKubernetesResources Function({
     List<String>? loadBalancers,
@@ -25,26 +28,41 @@ class DestroyAssociatedKubernetesResources implements SdkJsonModel {
     Object? loadBalancers = sdkOmittedValue,
     Object? volumes = sdkOmittedValue,
     Object? volumeSnapshots = sdkOmittedValue,
-  }) => DestroyAssociatedKubernetesResources(
-    loadBalancers: identical(loadBalancers, sdkOmittedValue) ? this.loadBalancers : loadBalancers as List<String>?,
-    volumes: identical(volumes, sdkOmittedValue) ? this.volumes : volumes as List<String>?,
-    volumeSnapshots: identical(
-      volumeSnapshots,
-      sdkOmittedValue,
-    ) ? this.volumeSnapshots : volumeSnapshots as List<String>?,
-  );
+  }) =>
+      DestroyAssociatedKubernetesResources(
+        loadBalancers: identical(loadBalancers, sdkOmittedValue)
+            ? this.loadBalancers
+            : loadBalancers as List<String>?,
+        volumes: identical(volumes, sdkOmittedValue)
+            ? this.volumes
+            : volumes as List<String>?,
+        volumeSnapshots: identical(
+          volumeSnapshots,
+          sdkOmittedValue,
+        )
+            ? this.volumeSnapshots
+            : volumeSnapshots as List<String>?,
+      );
 
-  factory DestroyAssociatedKubernetesResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DestroyAssociatedKubernetesResources(
-    loadBalancers: (json['load_balancers'] as List?)?.map((e) => e as String).toList(),
-    volumes: (json['volumes'] as List?)?.map((e) => e as String).toList(),
-    volumeSnapshots: (json['volume_snapshots'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory DestroyAssociatedKubernetesResources.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DestroyAssociatedKubernetesResources(
+            loadBalancers: (json['load_balancers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            volumes:
+                (json['volumes'] as List?)?.map((e) => e as String).toList(),
+            volumeSnapshots: (json['volume_snapshots'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (loadBalancers case final value?) 'load_balancers': value,
-    if (volumes case final value?) 'volumes': value,
-    if (volumeSnapshots case final value?) 'volume_snapshots': value,
-  };
+        if (loadBalancers case final value?) 'load_balancers': value,
+        if (volumes case final value?) 'volumes': value,
+        if (volumeSnapshots case final value?) 'volume_snapshots': value,
+      };
 }

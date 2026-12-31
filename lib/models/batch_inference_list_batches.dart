@@ -8,16 +8,25 @@ part of 'batch_inference.dart';
 class BatchListResponse implements SdkJsonModel {
   /// The object type, always `list`.
   final BatchListResponseObject object;
+
   /// Batch jobs on this page, ordered newest first.
   final List<Batch> data;
+
   /// ID of the first batch on this page. Null when the page is empty.
   final String? firstId;
+
   /// ID of the last batch on this page. Pass as `after` to fetch the next page.
   final String? lastId;
+
   /// Whether additional batches exist beyond this page.
   final bool hasMore;
 
-  const BatchListResponse({required this.object, required this.data, this.firstId, this.lastId, required this.hasMore});
+  const BatchListResponse(
+      {required this.object,
+      required this.data,
+      this.firstId,
+      this.lastId,
+      required this.hasMore});
 
   BatchListResponse Function({
     BatchListResponseObject object,
@@ -33,45 +42,62 @@ class BatchListResponse implements SdkJsonModel {
     Object? firstId = sdkOmittedValue,
     Object? lastId = sdkOmittedValue,
     Object? hasMore = sdkOmittedValue,
-  }) => BatchListResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as BatchListResponseObject,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<Batch>,
-    firstId: identical(firstId, sdkOmittedValue) ? this.firstId : firstId as String?,
-    lastId: identical(lastId, sdkOmittedValue) ? this.lastId : lastId as String?,
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  }) =>
+      BatchListResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as BatchListResponseObject,
+        data:
+            identical(data, sdkOmittedValue) ? this.data : data as List<Batch>,
+        firstId: identical(firstId, sdkOmittedValue)
+            ? this.firstId
+            : firstId as String?,
+        lastId: identical(lastId, sdkOmittedValue)
+            ? this.lastId
+            : lastId as String?,
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory BatchListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BatchListResponse(
-    object: sdkRequired<BatchListResponseObject>(
-      json['object'] != null ? BatchListResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    data: sdkRequired<List<Batch>>(
-      (json['data'] as List?)?.map((e) => Batch.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    firstId: json['first_id'] as String?,
-    lastId: json['last_id'] as String?,
-    hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
-  ), json);
+  factory BatchListResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BatchListResponse(
+            object: sdkRequired<BatchListResponseObject>(
+              json['object'] != null
+                  ? BatchListResponseObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            data: sdkRequired<List<Batch>>(
+              (json['data'] as List?)
+                  ?.map((e) => Batch.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            firstId: json['first_id'] as String?,
+            lastId: json['last_id'] as String?,
+            hasMore: sdkRequired<bool>(json['has_more'] as bool?, 'has_more'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'data': data.map((item) => item.toJson()).toList(),
-    if (firstId case final value?) 'first_id': value,
-    if (lastId case final value?) 'last_id': value,
-    'has_more': hasMore,
-  };
+        'object': object.toJson(),
+        'data': data.map((item) => item.toJson()).toList(),
+        if (firstId case final value?) 'first_id': value,
+        if (lastId case final value?) 'last_id': value,
+        'has_more': hasMore,
+      };
 }
 
 final class InferenceListBatchesStatus {
-
   final String value;
 
   const InferenceListBatchesStatus._(this.value);
 
-  factory InferenceListBatchesStatus.fromJson(String value) => InferenceListBatchesStatus._(value);
+  factory InferenceListBatchesStatus.fromJson(String value) =>
+      InferenceListBatchesStatus._(value);
 
   static const validating = InferenceListBatchesStatus._('validating');
   static const inProgress = InferenceListBatchesStatus._('in_progress');
@@ -84,10 +110,13 @@ final class InferenceListBatchesStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InferenceListBatchesStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InferenceListBatchesStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
