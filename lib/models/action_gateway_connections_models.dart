@@ -3,7 +3,6 @@
 
 part of 'action_gateway_connections.dart';
 
-// action_gateway_connections domain models
 final class ConnectionsListSort {
 
   final String value;

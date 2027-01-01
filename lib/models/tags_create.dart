@@ -3,8 +3,6 @@
 
 part of 'tags.dart';
 
-// tags domain models
-/// Typed representation of the `ErrorWithRootCauses` API schema.
 class ErrorWithRootCauses implements SdkJsonModel {
   /// A message providing information about the error.
   final String error;
@@ -48,7 +46,6 @@ class ErrorWithRootCauses implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `TagsNew` API schema.
 class TagsNew implements SdkJsonModel {
   /// A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and
   /// Database clusters) in order to better organize or facilitate the lookups and actions on it.

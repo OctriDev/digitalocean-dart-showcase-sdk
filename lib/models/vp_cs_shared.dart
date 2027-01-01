@@ -3,10 +3,7 @@
 
 part of 'vp_cs.dart';
 
-// vp_cs domain models
-/// Typed representation of the `ExistingVpc` API schema.
 class ExistingVpc implements SdkJsonModel {
-  /// Optional object value serialized in the `vpc` wire field.
   final Vpc? vpc;
 
   const ExistingVpc({this.vpc});
@@ -29,7 +26,6 @@ class ExistingVpc implements SdkJsonModel {
 
 // Urn2 = String
 
-/// Typed representation of the `Vpc` API schema.
 class Vpc implements SdkJsonModel {
   /// The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.
   final String? name;
@@ -112,7 +108,6 @@ class Vpc implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcBase` API schema.
 class VpcBase implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the VPC.
   final String? id;
@@ -149,7 +144,6 @@ class VpcBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcCreate` API schema.
 class VpcCreate implements SdkJsonModel {
   /// The slug identifier for the region where the VPC will be created.
   final String? region;
@@ -180,7 +174,6 @@ class VpcCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcDefault` API schema.
 class VpcDefault implements SdkJsonModel {
   /// A boolean value indicating whether or not the VPC is the default network for the region. All applicable resources
   /// are placed into the default VPC network unless otherwise specified during their creation. The `default` field
@@ -207,9 +200,7 @@ class VpcDefault implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcPeeringResponse` API schema.
 class VpcPeeringResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `peering` wire field.
   final VpcPeering? peering;
 
   const VpcPeeringResponse({this.peering});
@@ -230,7 +221,6 @@ class VpcPeeringResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcUpdatable` API schema.
 class VpcUpdatable implements SdkJsonModel {
   /// The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.
   final String? name;

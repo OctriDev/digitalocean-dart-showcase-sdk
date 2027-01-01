@@ -3,10 +3,8 @@
 
 part of 'batch_inference.dart';
 
-// batch_inference domain models
 /// Presigned download URLs for a batch job. URLs are short-lived — download the artifacts soon after fetching them.
 class BatchResultsResponse implements SdkJsonModel {
-  /// Required `uuid`-formatted value serialized in the `batch_id` wire field.
   final String batchId;
   /// When `false`, keep polling batch status and retry later.
   final bool resultAvailable;

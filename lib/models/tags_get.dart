@@ -3,8 +3,6 @@
 
 part of 'tags.dart';
 
-// tags domain models
-/// Typed representation of the `TagsExisting` API schema.
 class TagsExisting implements SdkJsonModel {
   /// A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and
   /// Database clusters) in order to better organize or facilitate the lookups and actions on it.

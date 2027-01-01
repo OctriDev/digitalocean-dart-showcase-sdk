@@ -3,8 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
-/// Required object value serialized in the `error` wire field.
 class MessagesCreateErrorResponseError implements SdkJsonModel {
   /// Machine-readable error code.
   final String type;
@@ -38,9 +36,7 @@ class MessagesCreateErrorResponseError implements SdkJsonModel {
 
 /// Error envelope for some failures from this endpoint.
 class MessagesCreateErrorResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final MessagesCreateErrorResponseType type;
-  /// Required object value serialized in the `error` wire field.
   final MessagesCreateErrorResponseError error;
 
   const MessagesCreateErrorResponse({required this.type, required this.error});

@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// Opaque keyset pagination request. Cursors are only valid when ordering by `timestamp` alone.
 class LogsPaginationRequest implements SdkJsonModel {
   /// Maximum number of results to return. Defaults to 100 and is clamped to 1000.

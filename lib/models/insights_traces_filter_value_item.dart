@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 sealed class TracesFilterValueItem extends SdkUnion {
   const TracesFilterValueItem();
   factory TracesFilterValueItem.fromJson(Object? json) {

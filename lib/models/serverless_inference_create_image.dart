@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_create.dart';
 
-// serverless_inference_create domain models
 /// Request body for image generation.
 class CreateImageRequest implements SdkJsonModel {
   /// A text description of the desired image(s). Supports up to 32,000 characters and provides automatic prompt

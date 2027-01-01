@@ -3,7 +3,6 @@
 
 part of 'webhook_bearer_token.dart';
 
-// webhook_bearer_token domain models
 /// Bearer token authentication for a webhook create or update request. `token`
 /// is write-only: send the full value to set or rotate. Omit `token` on update
 /// to keep the existing token.

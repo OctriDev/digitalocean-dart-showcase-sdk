@@ -3,12 +3,9 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// One row per firing (webhook delivery or cron tick).
 class TriggerExecution implements SdkJsonModel {
-  /// Optional `string` value serialized in the `execution_id` wire field.
   final String? executionId;
-  /// Optional `string` value serialized in the `trigger_id` wire field.
   final String? triggerId;
   /// Per-firing outcome.
   final TriggerExecutionStatus? status;
@@ -19,9 +16,7 @@ class TriggerExecution implements SdkJsonModel {
   /// Client-safe reason when status=failed; absent otherwise. One of a fixed set of messages; do not parse it or match
   /// on substrings. Quote the execution_id when contacting support.
   final String? failureReason;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
   /// The raw webhook body or cron tick metadata. Returned by GetTriggerExecution only; omitted from list items. Cleared
   /// for terminal executions after the payload retention window (default 7 days from creation).

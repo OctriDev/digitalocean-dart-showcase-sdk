@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// Per-firing outcome.
 final class TriggerExecutionStatus {
 

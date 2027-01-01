@@ -3,18 +3,11 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
-/// Typed representation of the `AppAlertProgressStep` API schema.
 class AppAlertProgressStep implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional enumerated value serialized in the `status` wire field.
   final AppAlertProgressStepStatus? status;
-  /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
-  /// Optional `date-time`-formatted value serialized in the `ended_at` wire field.
   final String? endedAt;
-  /// Optional object value serialized in the `reason` wire field.
   final AppAlertProgressStepReason? reason;
 
   const AppAlertProgressStep({this.name, this.status, this.startedAt, this.endedAt, this.reason});

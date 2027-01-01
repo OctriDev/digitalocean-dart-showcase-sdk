@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_webhook.dart';
 
-// harness_runtime_webhook domain models
-/// Typed representation of the `WebhookAcceptedResponse` API schema.
 class WebhookAcceptedResponse implements SdkJsonModel {
   /// The queued (or deduped-existing) execution. Absent when the trigger is paused (202 with empty body).
   final String? executionId;
@@ -55,19 +53,14 @@ class WebhookConfig implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WebhookProvider` API schema.
 class WebhookProvider implements SdkJsonModel {
   /// Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
   final WebhookProviderKey? key;
-  /// Optional `string` value serialized in the `display_name` wire field.
   final String? displayName;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `docs_url` wire field.
   final String? docsUrl;
   /// Per-provider instruction for where the generated secret goes in the external system.
   final String? pasteHint;
-  /// Optional object value serialized in the `signature` wire field.
   final WebhookProviderSignature? signature;
 
   const WebhookProvider({this.key, this.displayName, this.description, this.docsUrl, this.pasteHint, this.signature});
@@ -142,7 +135,6 @@ final class WebhookProviderKey {
 
 }
 
-/// Typed representation of the `WebhookProviderSignature` API schema.
 class WebhookProviderSignature implements SdkJsonModel {
   /// HTTP header the external system sends the signature/token in.
   final String? header;

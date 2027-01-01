@@ -3,7 +3,6 @@
 
 part of 'action_gateway_list.dart';
 
-// action_gateway_list domain models
 /// One page of the tool catalog.
 class ListToolsResponse implements SdkJsonModel {
   /// Catalog version identifier, for example `v1`.

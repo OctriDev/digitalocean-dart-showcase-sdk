@@ -3,12 +3,8 @@
 
 part of 'apps_apps_vpc.dart';
 
-// apps_apps_vpc domain models
-/// Typed representation of the `AppsVpc` API schema.
 class AppsVpc implements SdkJsonModel {
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional array value serialized in the `egress_ips` wire field.
   final List<AppsVpcEgressIp>? egressIps;
 
   const AppsVpc({this.id, this.egressIps});
@@ -32,9 +28,7 @@ class AppsVpc implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsVpcEgressIp` API schema.
 class AppsVpcEgressIp implements SdkJsonModel {
-  /// Optional `string` value serialized in the `ip` wire field.
   final String? ip;
 
   const AppsVpcEgressIp({this.ip});

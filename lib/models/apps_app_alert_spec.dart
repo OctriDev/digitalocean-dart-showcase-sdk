@@ -3,18 +3,13 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
-/// Typed representation of the `AppAlertSpec` API schema.
 class AppAlertSpec implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `rule` wire field.
   final AppAlertSpecRule? rule;
   /// Is the alert disabled?
   final bool? disabled;
-  /// Optional enumerated value serialized in the `operator` wire field.
   final AppAlertSpecOperator? operator_;
   /// Threshold value for alert
   final double? value;
-  /// Optional enumerated value serialized in the `window` wire field.
   final AppAlertSpecWindow? window;
 
   const AppAlertSpec({this.rule, this.disabled, this.operator_, this.value, this.window});

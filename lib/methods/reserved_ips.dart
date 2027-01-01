@@ -35,7 +35,6 @@ Future<ReservedIpList> reservedIpsList(ClientConfig config,
       .data;
 }
 
-
 /// Creates a reserved IP and either assigns it to a Droplet or reserves it to a region. Provide `droplet_id` for a
 /// Droplet assignment, or `region` to reserve the address to a region; `project_id` can optionally associate it with a
 /// project. When you assign the address during creation, the response includes links to the Droplet and the assignment
@@ -61,7 +60,6 @@ Future<ReservedIpCreated> reservedIpsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To show information about a reserved IP, send a GET request to `/v2/reserved_ips/$RESERVED_IP_ADDR`.
 ///
 /// [reservedIp] A reserved IP address.
@@ -82,7 +80,6 @@ Future<ReservedIpResponse> reservedIpsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a reserved IP and remove it from your account, send a DELETE request to
 /// `/v2/reserved_ips/$RESERVED_IP_ADDR`. A successful request will receive a 204 status code with no body in response.

@@ -3,10 +3,7 @@
 
 part of 'kubernetes.dart';
 
-// kubernetes domain models
-/// Typed representation of the `AvailableUpgrades` API schema.
 class AvailableUpgrades implements SdkJsonModel {
-  /// Optional array value serialized in the `available_upgrade_versions` wire field.
   final List<KubernetesVersion>? availableUpgradeVersions;
 
   const AvailableUpgrades({this.availableUpgradeVersions});

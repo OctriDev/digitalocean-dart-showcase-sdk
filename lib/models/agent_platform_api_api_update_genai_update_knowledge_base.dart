@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Information about updating a knowledge base
 class ApiUpdateKnowledgeBaseInputPublic implements SdkJsonModel {
   /// The id of the DigitalOcean database this knowledge base will use, optional.

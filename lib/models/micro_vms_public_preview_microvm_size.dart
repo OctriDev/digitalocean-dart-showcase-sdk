@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or
 /// `16`/`32768`. The size sets the disk, which is returned in responses.
 class MicrovmSize implements SdkJsonModel {

@@ -3,8 +3,6 @@
 
 part of 'droplet.dart';
 
-// droplet domain models
-/// Typed representation of the `DropletActionEnableBackups` API schema.
 class DropletActionEnableBackups implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;
@@ -43,7 +41,6 @@ class DropletActionEnableBackups implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DropletSingleCreate` API schema.
 class DropletSingleCreate implements SdkJsonModel {
   /// The human-readable string you wish to use when displaying the Droplet name. The name, if set to a domain name
   /// managed in the DigitalOcean DNS management system, will configure a PTR record for the Droplet. The name set

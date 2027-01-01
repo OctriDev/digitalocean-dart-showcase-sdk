@@ -3,20 +3,13 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// A tool call recorded on an assistant turn in the trajectory JSON.
 class ApiSimulationTrajectoryToolCall implements SdkJsonModel {
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional object value serialized in the `input_parameters` wire field.
   final Map<String, dynamic>? inputParameters;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `boolean` value serialized in the `ok` wire field.
   final bool? ok;
-  /// Optional object value serialized in the `output` wire field.
   final Map<String, dynamic>? output;
-  /// Optional `string` value serialized in the `tool_call_id` wire field.
   final String? toolCallId;
 
   const ApiSimulationTrajectoryToolCall({

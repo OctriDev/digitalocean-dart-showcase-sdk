@@ -3,10 +3,7 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `ExistingCheck` API schema.
 class ExistingCheck implements SdkJsonModel {
-  /// Optional object value serialized in the `check` wire field.
   final Check? check;
 
   const ExistingCheck({this.check});

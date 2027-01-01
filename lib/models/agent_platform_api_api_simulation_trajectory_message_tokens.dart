@@ -3,12 +3,9 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Token usage for a single assistant message in the trajectory JSON.
 class ApiSimulationTrajectoryMessageTokens implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `input` wire field.
   final int? input;
-  /// Optional `int64`-formatted value serialized in the `output` wire field.
   final int? output;
 
   const ApiSimulationTrajectoryMessageTokens({this.input, this.output});

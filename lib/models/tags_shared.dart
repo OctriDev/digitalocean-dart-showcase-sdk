@@ -3,7 +3,6 @@
 
 part of 'tags.dart';
 
-// tags domain models
 /// An embedded object containing key value pairs of resource type and resource statistics.
 /// It also includes a count of the total number of resources tagged with the current tag as well as a `last_tagged_uri`
 /// attribute set to the last resource tagged with the current tag.
@@ -162,7 +161,6 @@ class TagsMetadata implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `resources[]` wire field.
 class TagsResourceResourcesItem implements SdkJsonModel {
   /// The identifier of a resource.
   final String? resourceId;
@@ -201,7 +199,6 @@ class TagsResourceResourcesItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `TagsResource` API schema.
 class TagsResource implements SdkJsonModel {
   /// An array of objects containing resource_id and resource_type
   /// attributes.

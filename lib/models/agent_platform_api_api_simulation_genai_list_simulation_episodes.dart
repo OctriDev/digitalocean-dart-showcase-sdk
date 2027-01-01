@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Sortable fields for listing simulation episodes.
 ///  - SIMULATION_EPISODE_SORT_FIELD_SCENARIO: Sort by scenario_uuid then episode_index. Default.
 ///  - SIMULATION_EPISODE_SORT_FIELD_CREATED_AT: Sort by creation date.

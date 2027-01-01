@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `RsyslogLogsink` API schema.
 class RsyslogLogsink implements SdkJsonModel {
   /// DNS name or IPv4 address of the rsyslog server
   final String server;

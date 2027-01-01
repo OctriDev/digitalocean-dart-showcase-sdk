@@ -3,8 +3,6 @@
 
 part of 'apps_app_propose.dart';
 
-// apps_app_propose domain models
-/// Typed representation of the `AppProposeRequest` API schema.
 class AppProposeRequest implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpecRequest spec;
@@ -36,7 +34,6 @@ class AppProposeRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppProposeResponse` API schema.
 class AppProposeResponse implements SdkJsonModel {
   /// Indicates whether the app is a static app.
   final bool? appIsStatic;

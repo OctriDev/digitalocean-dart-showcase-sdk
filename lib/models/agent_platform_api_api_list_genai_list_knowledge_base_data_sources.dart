@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// A list of knowledge base data sources
 class ApiListKnowledgeBaseDataSourcesOutput implements SdkJsonModel {
   /// The data sources

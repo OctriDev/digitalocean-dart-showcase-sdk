@@ -3,8 +3,6 @@
 
 part of 'droplet_actions.dart';
 
-// droplet_actions domain models
-/// Typed representation of the `DropletActionResize` API schema.
 class DropletActionResize implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;

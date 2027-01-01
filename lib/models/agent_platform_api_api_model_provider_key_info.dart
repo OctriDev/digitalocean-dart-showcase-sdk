@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
-/// Typed representation of the `ApiModelProviderKeyInfo` API schema.
 class ApiModelProviderKeyInfo implements SdkJsonModel {
   /// API key ID
   final String? apiKeyUuid;
@@ -18,7 +16,6 @@ class ApiModelProviderKeyInfo implements SdkJsonModel {
   final List<ApiModel>? models;
   /// Name of the key
   final String? name;
-  /// Optional enumerated value serialized in the `provider` wire field.
   final ApiModelProvider? provider;
   /// Key last updated date
   final String? updatedAt;

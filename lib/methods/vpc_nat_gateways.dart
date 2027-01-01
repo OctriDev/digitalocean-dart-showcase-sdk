@@ -54,7 +54,6 @@ Future<VpcNatGateways> vpcnatgatewaysList(ClientConfig config,
       .data;
 }
 
-
 /// To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the required attributes. The
 /// response body will contain a JSON object with a key called `vpc_nat_gateway` containing the standard attributes for
 /// the new VPC NAT gateway.
@@ -107,7 +106,6 @@ Future<VpcNatGatewayCreateResponse> vpcnatgatewaysCreate(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an individual VPC NAT gateway, send a GET request to
 /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`.
 ///
@@ -129,7 +127,6 @@ Future<VpcNatGateway> vpcnatgatewaysGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the configuration of an existing VPC NAT Gateway, send a PUT request to
 /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of the VPC NAT Gateway
@@ -174,7 +171,6 @@ Future<VpcNatGatewayUpdateResponse> vpcnatgatewaysUpdate(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To destroy a VPC NAT Gateway, send a DELETE request to the `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint. A
 /// successful response will include a 202 response code and no content.

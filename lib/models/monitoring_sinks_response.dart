@@ -3,10 +3,7 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `SinksResponse` API schema.
 class SinksResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `destination` wire field.
   final Destination? destination;
   /// List of resources identified by their URNs.
   final List<SinkResource>? resources;

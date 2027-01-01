@@ -3,7 +3,6 @@
 
 part of 'action_gateway.dart';
 
-// action_gateway domain models
 /// Returns the created session.
 class CreateSessionResponse implements SdkJsonModel {
   /// The created session.

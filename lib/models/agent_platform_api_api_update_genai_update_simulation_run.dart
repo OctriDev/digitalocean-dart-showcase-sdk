@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Public parameters for updating a simulation run.
 class ApiUpdateSimulationRunInputPublic implements SdkJsonModel {
   /// The new name of the run.

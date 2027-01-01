@@ -3,12 +3,9 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Streamed usage (for example on `message_delta`).
 class MessagesStreamEventUsage implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `output_tokens` wire field.
   final int? outputTokens;
-  /// Optional enumerated value serialized in the `speed` wire field.
   final MessagesStreamEventUsageSpeed? speed;
 
   const MessagesStreamEventUsage({this.outputTokens, this.speed});

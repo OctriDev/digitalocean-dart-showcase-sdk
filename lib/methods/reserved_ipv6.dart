@@ -35,7 +35,6 @@ Future<ReservedIPv6ListResponse> reservedIPv6List(ClientConfig config,
       .data;
 }
 
-
 /// On creation, a reserved IPv6 must be reserved to a region. * To create a new reserved IPv6 reserved to a region,
 /// send a POST request to `/v2/reserved_ipv6` with the `region_slug` attribute.
 ///
@@ -59,7 +58,6 @@ Future<ReservedIpv6CreateResponse> reservedIPv6Create(ClientConfig config,
       .data;
 }
 
-
 /// To show information about a reserved IPv6, send a GET request to `/v2/reserved_ipv6/$RESERVED_IPV6`.
 ///
 /// [reservedIpv6] A reserved IPv6 address.
@@ -67,7 +65,7 @@ Future<ReservedIpv6Response> reservedIPv6Get(ClientConfig config,
     {required String reservedIpv6, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ReservedIpv6Response>('GET',
           '/v2/reserved_ipv6'
-'/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}',
+              '/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}',
           config: config,
           operationId: 'reservedIPv6Get',
           fromJsonRaw: (value) => ReservedIpv6Response.fromJson(value as Map<String, dynamic>),
@@ -82,7 +80,6 @@ Future<ReservedIpv6Response> reservedIPv6Get(ClientConfig config,
       .data;
 }
 
-
 /// To delete a reserved IP and remove it from your account, send a DELETE request to
 /// `/v2/reserved_ipv6/$RESERVED_IPV6`. A successful request will receive a 204 status code with no body in response.
 /// This indicates that the request was processed successfully.
@@ -92,7 +89,7 @@ Future<void> reservedIPv6Delete(ClientConfig config,
     {required String reservedIpv6, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/reserved_ipv6'
-'/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}',
+              '/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'reservedIPv6Delete',

@@ -58,7 +58,6 @@ Future<AllImages> imagesList(ClientConfig config,
       .data;
 }
 
-
 /// To create a new custom image, send a POST request to /v2/images. The body must contain a url attribute pointing to a
 /// Linux virtual machine image to be imported into DigitalOcean. The image must be in the raw, qcow2, vhdx, vdi, or
 /// vmdk format. It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
@@ -78,7 +77,6 @@ Future<NewCustomImage> imagesCreateCustom(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
 ///
@@ -102,7 +100,6 @@ Future<ExistingImage> imagesGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute to the new value you
 /// would like to use. For custom images, the `description` and `distribution` attributes may also be updated.
@@ -145,7 +142,6 @@ Future<UpdatedImage> imagesUpdate(ClientConfig config,
       .data;
 }
 
-
 /// To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`.
 ///
 /// [imageId] A unique number that can be used to identify and reference a
@@ -167,7 +163,6 @@ Future<void> imagesDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either `recipient_email`
 /// or `recipient_uuid` to identify the recipient; the transfer must have exactly one recipient. A `transfer_id` of 0
@@ -191,7 +186,7 @@ Future<ImagesPostAccountTransferCreated>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ImagesPostAccountTransferCreated>('POST',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}'
-'/account_transfer',
+              '/account_transfer',
           config: config,
           body: body,
           operationId: 'imagesPostAccountTransferCreate',
@@ -208,7 +203,6 @@ Future<ImagesPostAccountTransferCreated>
       .data;
 }
 
-
 /// To accept an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer/accept`.
 ///
 /// [imageId] A unique number that can be used to identify and reference a
@@ -219,7 +213,7 @@ Future<void> imagesPostAccountTransferAccept(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}'
-'/account_transfer/accept',
+              '/account_transfer/accept',
           config: config,
           body: body,
           decoder: SdkResponseDecoder.empty,
@@ -236,7 +230,6 @@ Future<void> imagesPostAccountTransferAccept(ClientConfig config,
       .data;
 }
 
-
 /// To cancel an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer/cancel`.
 /// Only the sender of an image account transfer can cancel the transfer. If the transfer is canceled, the image will
 /// remain in the sender's account and will not be transferred to the recipient.
@@ -251,7 +244,7 @@ Future<void> imagesPostAccountTransferCancel(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}'
-'/account_transfer/cancel',
+              '/account_transfer/cancel',
           config: config,
           body: {'transfer_id': transferId},
           decoder: SdkResponseDecoder.empty,
@@ -268,7 +261,6 @@ Future<void> imagesPostAccountTransferCancel(ClientConfig config,
       .data;
 }
 
-
 /// To decline an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer/decline`.
 /// Only the recipient of an image account transfer can decline the transfer. If the transfer is declined, the image
 /// will remain in the sender's account and will not be transferred to the recipient.
@@ -283,7 +275,7 @@ Future<void> imagesPostAccountTransferDecline(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}'
-'/account_transfer/decline',
+              '/account_transfer/decline',
           config: config,
           body: {'transfer_id': transferId},
           decoder: SdkResponseDecoder.empty,

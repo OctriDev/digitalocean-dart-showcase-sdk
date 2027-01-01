@@ -3,7 +3,6 @@
 
 part of 'action_gateway.dart';
 
-// action_gateway domain models
 /// Provider of tools.
 class Toolkit implements SdkJsonModel {
   /// Provider ID. For one of your team's MCP servers it is normally the server's `serverRef`; `provider_kind` tells the

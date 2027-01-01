@@ -3,10 +3,7 @@
 
 part of 'images.dart';
 
-// images domain models
-/// Typed representation of the `ExistingImage` API schema.
 class ExistingImage implements SdkJsonModel {
-  /// Required object value serialized in the `image` wire field.
   final Image image;
 
   const ExistingImage({required this.image});

@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
-/// Typed representation of the `ApiCreateScheduledIndexingInputPublic` API schema.
 class ApiCreateScheduledIndexingInputPublic implements SdkJsonModel {
   /// Days for execution (day is represented same as in a cron expression, e.g. Monday begins with 1 )
   final List<int>? days;
@@ -49,7 +47,6 @@ class ApiCreateScheduledIndexingInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiCreateScheduledIndexingOutput` API schema.
 class ApiCreateScheduledIndexingOutput implements SdkJsonModel {
   /// Metadata for scheduled indexing entries
   final ApiScheduledIndexingInfo? indexingInfo;

@@ -3,8 +3,6 @@
 
 part of 'sdk_1_click_applications.dart';
 
-// 1_click_applications domain models
-/// Typed representation of the `OneClicks` API schema.
 class OneClicks implements SdkJsonModel {
   /// The slug identifier for the 1-Click application.
   final String slug;
@@ -32,9 +30,7 @@ class OneClicks implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `OneClicksAll` API schema.
 class OneClicksAll implements SdkJsonModel {
-  /// Optional array value serialized in the `1_clicks` wire field.
   final List<OneClicks>? v1Clicks;
 
   const OneClicksAll({this.v1Clicks});
@@ -55,7 +51,6 @@ class OneClicksAll implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `OneClicksCreate` API schema.
 class OneClicksCreate implements SdkJsonModel {
   /// An array of 1-Click Application slugs to be installed to the Kubernetes cluster.
   final List<String> addonSlugs;
@@ -89,7 +84,6 @@ class OneClicksCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `OneClicksCreateResponse` API schema.
 class OneClicksCreateResponse implements SdkJsonModel {
   /// A message about the result of the request.
   final String? message;

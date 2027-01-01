@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_scenario.dart';
 
-// agent_platform_api_api_scenario domain models
 /// A single test case in a scenario set.
 class ApiScenario implements SdkJsonModel {
   /// What the user tries to accomplish. Required.

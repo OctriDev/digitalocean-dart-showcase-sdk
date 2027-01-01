@@ -3,8 +3,6 @@
 
 part of 'shared_image.dart';
 
-// shared_image domain models
-/// Typed representation of the `Image` API schema.
 class Image implements SdkJsonModel {
   /// A unique number that can be used to identify and reference a specific image.
   final int? id;

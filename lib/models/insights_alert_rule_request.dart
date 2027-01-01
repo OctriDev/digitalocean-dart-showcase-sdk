@@ -3,7 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
 /// Create or update body for an alert rule. `spec` is required. `status` is
 /// optional; create defaults to `ALERT_RULE_STATUS_ACTIVE`, and update keeps the
 /// existing status when omitted.

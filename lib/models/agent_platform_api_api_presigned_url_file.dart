@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// A single file’s metadata in the request.
 class ApiPresignedUrlFile implements SdkJsonModel {
   /// Local filename

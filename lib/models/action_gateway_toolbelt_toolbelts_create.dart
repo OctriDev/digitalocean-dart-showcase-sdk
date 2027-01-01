@@ -3,7 +3,6 @@
 
 part of 'action_gateway_toolbelt.dart';
 
-// action_gateway_toolbelt domain models
 /// Describes a new toolbelt.
 class ToolbeltCreate implements SdkJsonModel {
   /// Toolbelt name, unique among your team's active toolbelts. Must match `^`[a-z]``[a-z0-9_-]`{0,63}$`; `search` is

@@ -35,7 +35,6 @@ Future<AllDomainsResponse> domainsList(ClientConfig config,
       .data;
 }
 
-
 /// To create a new domain, send a POST request to `/v2/domains`. Set the "name" attribute to the domain name you are
 /// adding. Optionally, you may set the "ip_address" attribute, and an A record will be automatically created pointing
 /// to the apex domain.
@@ -65,7 +64,6 @@ Future<CreateDomainResponse> domainsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To get details about a specific domain, send a GET request to `/v2/domains/$DOMAIN_NAME`.
 ///
 /// [domainName] The name of the domain itself.
@@ -86,7 +84,6 @@ Future<ExistingDomain> domainsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME`.
 ///

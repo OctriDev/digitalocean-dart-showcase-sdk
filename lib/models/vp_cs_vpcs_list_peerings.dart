@@ -3,13 +3,9 @@
 
 part of 'vp_cs.dart';
 
-// vp_cs domain models
-/// Typed representation of the `VpcPeerings` API schema.
 class VpcPeerings implements SdkJsonModel {
   final List<VpcPeering>? peerings;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const VpcPeerings({this.peerings, this.links, required this.meta});

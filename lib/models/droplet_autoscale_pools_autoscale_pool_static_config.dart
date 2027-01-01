@@ -3,8 +3,6 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `AutoscalePoolStaticConfig` API schema.
 class AutoscalePoolStaticConfig implements SdkJsonModel {
   /// Fixed number of instances in an autoscale pool.
   final int targetNumberInstances;

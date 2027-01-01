@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
-/// Typed representation of the `ApiGuardrailType` API schema.
 final class ApiGuardrailType {
 
   final String value;

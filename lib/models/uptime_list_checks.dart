@@ -3,13 +3,9 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `AllChecks` API schema.
 class AllChecks implements SdkJsonModel {
   final List<Check>? checks;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllChecks({this.checks, this.links, required this.meta});

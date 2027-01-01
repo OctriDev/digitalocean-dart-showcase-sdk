@@ -3,7 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
 class DropletsCreateResponseSingleDropletResponseLinks implements SdkJsonModel {
   final List<ActionLink>? actions;
 
@@ -136,25 +135,12 @@ sealed class DropletsCreateResponse extends SdkUnion {
   const DropletsCreateResponse();
   factory DropletsCreateResponse.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DropletsCreateResponseSingleDropletResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletsCreateResponseSingleDroplet(value); }
-      } catch (_) {}
-      try {
-        final value = DropletsCreateResponseMultipleDropletResponse.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletsCreateResponseMultipleDroplet(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<DropletsCreateResponse>(json, [
+        () => DropletsCreateResponseSingleDroplet(DropletsCreateResponseSingleDropletResponse.fromJson(json)),
+        () => DropletsCreateResponseMultipleDroplet(DropletsCreateResponseMultipleDropletResponse.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return DropletsCreateResponseSingleDroplet(
-        DropletsCreateResponseSingleDropletResponse.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return DropletsCreateResponseMultipleDroplet(
-        DropletsCreateResponseMultipleDropletResponse.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for DropletsCreateResponse");
   }
 }

@@ -3,8 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
-/// Typed representation of the `LoadBalancerDropletTag` API schema.
 class LoadBalancerDropletTag implements SdkJsonModel {
   /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
   final String? tag;

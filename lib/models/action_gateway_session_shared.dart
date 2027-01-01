@@ -3,8 +3,6 @@
 
 part of 'action_gateway_session.dart';
 
-// action_gateway_session domain models
-/// Required object value serialized in the `references[]` wire field.
 class SessionToolsReferencesItem implements SdkJsonModel {
   /// Whether name is a tool or a toolbelt.
   final SessionToolsReferencesItemKind? kind;
@@ -262,7 +260,6 @@ class SessionNetwork implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `rules[]` wire field.
 class SessionPolicyRulesItem implements SdkJsonModel {
   /// Required. A tool slug, optionally `&lt;tool_slug&gt;@&lt;version&gt;`, or a toolbelt as
   /// `toolbelt:&lt;name&gt;@&lt;version&gt;`. When the session selects tools, the rule must name one of them.

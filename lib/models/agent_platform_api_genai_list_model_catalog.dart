@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_genai.dart';
 
-// agent_platform_api_genai domain models
 final class GenaiListModelCatalogSortBy {
 
   final String value;

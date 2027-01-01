@@ -3,8 +3,6 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsGitlabSourceSpec` API schema.
 class AppsGitlabSourceSpec implements SdkJsonModel {
   /// The name of the branch to use
   final String? branch;

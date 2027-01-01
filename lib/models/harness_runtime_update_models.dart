@@ -3,12 +3,8 @@
 
 part of 'harness_runtime_update.dart';
 
-// harness_runtime_update domain models
-/// Typed representation of the `UpdateTemplateRequest` API schema.
 class UpdateTemplateRequest implements SdkJsonModel {
-  /// Optional `string` value serialized in the `source_oci_ref` wire field.
   final String? sourceOciRef;
-  /// Optional `string` value serialized in the `base_template` wire field.
   final String? baseTemplate;
 
   const UpdateTemplateRequest({this.sourceOciRef, this.baseTemplate});
@@ -42,7 +38,6 @@ class UpdateTriggerRequest implements SdkJsonModel {
   final String? name;
   /// Trigger lifecycle state. Soft-deleted triggers are never returned (404).
   final TriggerStatus? status;
-  /// Optional `string` value serialized in the `prompt_template` wire field.
   final String? promptTemplate;
   /// Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode and
   /// forbidden otherwise; destinations are stored encrypted and never returned.

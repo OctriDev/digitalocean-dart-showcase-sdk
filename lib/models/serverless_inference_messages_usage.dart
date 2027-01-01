@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Token usage for a non-streaming `POST /v1/messages` response.
 class MessagesUsage implements SdkJsonModel {
   /// Number of input tokens billed for this request.

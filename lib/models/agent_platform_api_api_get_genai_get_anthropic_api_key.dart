@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetAnthropicAPIKeyOutput` API schema.
 class ApiGetAnthropicAPIKeyOutput implements SdkJsonModel {
   /// Anthropic API Key Info
   final ApiAnthropicAPIKeyInfo? apiKeyInfo;

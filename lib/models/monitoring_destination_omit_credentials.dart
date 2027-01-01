@@ -3,8 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `DestinationOmitCredentials` API schema.
 class DestinationOmitCredentials implements SdkJsonModel {
   /// A unique identifier for a destination.
   final String? id;

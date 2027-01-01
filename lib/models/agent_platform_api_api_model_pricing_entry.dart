@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Pricing entry for a specific model.
 class ApiModelPricingEntry implements SdkJsonModel {
   /// Model name (for display purposes).

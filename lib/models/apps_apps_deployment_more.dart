@@ -3,38 +3,22 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeployment` API schema.
 class AppsDeployment implements SdkJsonModel {
-  /// Optional `string` value serialized in the `cause` wire field.
   final String? cause;
-  /// Optional `string` value serialized in the `cloned_from` wire field.
   final String? clonedFrom;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional array value serialized in the `jobs` wire field.
   final List<AppsDeploymentJob>? jobs;
-  /// Optional array value serialized in the `functions` wire field.
   final List<AppsDeploymentFunctions>? functions;
-  /// Optional enumerated value serialized in the `phase` wire field.
   final AppsDeploymentPhase? phase;
-  /// Optional `date-time`-formatted value serialized in the `phase_last_updated_at` wire field.
   final String? phaseLastUpdatedAt;
-  /// Optional object value serialized in the `progress` wire field.
   final AppsDeploymentProgress? progress;
-  /// Optional array value serialized in the `services` wire field.
   final List<AppsDeploymentService>? services;
   /// The desired configuration of an application.
   final AppSpec? spec;
-  /// Optional array value serialized in the `static_sites` wire field.
   final List<AppsDeploymentStaticSite>? staticSites;
-  /// Optional `string` value serialized in the `tier_slug` wire field.
   final String? tierSlug;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional array value serialized in the `workers` wire field.
   final List<AppsDeploymentWorker>? workers;
 
   const AppsDeployment({

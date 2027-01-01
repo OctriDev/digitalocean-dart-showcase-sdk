@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseConnectionRequest` API schema.
 class DatabaseConnectionRequest implements SdkJsonModel {
 
   const DatabaseConnectionRequest();

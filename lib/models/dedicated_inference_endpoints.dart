@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Optional object value serialized in the `endpoints` wire field.
 class DedicatedInferenceEndpoints implements SdkJsonModel {
   /// Public FQDN of the Dedicated Inference instance.
   final String? publicEndpointFqdn;
@@ -58,7 +56,6 @@ class DedicatedInference implements SdkJsonModel {
   final DedicatedInferenceSpec? spec;
   /// Pending deployment when status is provisioning or updating.
   final PendingDeploymentSpec? pendingDeploymentSpec;
-  /// Optional object value serialized in the `endpoints` wire field.
   final DedicatedInferenceEndpoints? endpoints;
   /// When the Dedicated Inference was created.
   final String? createdAt;

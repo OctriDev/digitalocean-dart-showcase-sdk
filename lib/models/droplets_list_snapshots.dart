@@ -3,13 +3,9 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `AllDropletSnapshots` API schema.
 class AllDropletSnapshots implements SdkJsonModel {
   final List<DropletSnapshot>? snapshots;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllDropletSnapshots({this.snapshots, this.links, required this.meta});

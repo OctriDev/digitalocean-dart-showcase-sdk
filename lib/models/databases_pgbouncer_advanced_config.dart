@@ -3,7 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
 /// PGBouncer connection pooling settings
 class PgbouncerAdvancedConfig implements SdkJsonModel {
   /// Run server_reset_query (DISCARD ALL) in all pooling modes.

@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Optional object value serialized in the `size` wire field.
 class DiskInfoSize implements SdkJsonModel {
   /// The amount of space allocated to the disk.
   final int? amount;
@@ -32,12 +30,10 @@ class DiskInfoSize implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DiskInfo` API schema.
 class DiskInfo implements SdkJsonModel {
   /// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a
   /// `scratch` disk for non-persistent data.
   final DiskInfoType? type;
-  /// Optional object value serialized in the `size` wire field.
   final DiskInfoSize? size;
 
   const DiskInfo({this.type, this.size});

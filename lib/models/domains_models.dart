@@ -3,14 +3,10 @@
 
 part of 'domains.dart';
 
-// domains domain models
-/// Typed representation of the `AllDomainsResponse` API schema.
 class AllDomainsResponse implements SdkJsonModel {
   /// Array of volumes.
   final List<Domain> domains;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllDomainsResponse({required this.domains, this.links, required this.meta});
@@ -47,9 +43,7 @@ class AllDomainsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CreateDomainResponse` API schema.
 class CreateDomainResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `domain` wire field.
   final Domain? domain;
 
   const CreateDomainResponse({this.domain});
@@ -70,7 +64,6 @@ class CreateDomainResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Domain` API schema.
 class Domain implements SdkJsonModel {
   /// The name of the domain itself. This should follow the standard domain format of domain.TLD. For instance,
   /// `example.com` is a valid domain name.
@@ -112,7 +105,6 @@ class Domain implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DomainRequest` API schema.
 class DomainRequest implements SdkJsonModel {
   /// The name of the domain itself. This should follow the standard domain format of domain.TLD. For instance,
   /// `example.com` is a valid domain name.
@@ -142,9 +134,7 @@ class DomainRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ExistingDomain` API schema.
 class ExistingDomain implements SdkJsonModel {
-  /// Optional object value serialized in the `domain` wire field.
   final Domain? domain;
 
   const ExistingDomain({this.domain});

@@ -3,14 +3,10 @@
 
 part of 'block_storage.dart';
 
-// block_storage domain models
-/// Typed representation of the `Volumes` API schema.
 class Volumes implements SdkJsonModel {
   /// Array of volumes.
   final List<VolumeFull> volumes;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const Volumes({required this.volumes, this.links, required this.meta});

@@ -3,10 +3,7 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `ExistingDroplet` API schema.
 class ExistingDroplet implements SdkJsonModel {
-  /// Optional object value serialized in the `droplet` wire field.
   final Droplet? droplet;
 
   const ExistingDroplet({this.droplet});

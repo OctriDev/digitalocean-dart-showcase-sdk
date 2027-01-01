@@ -3,7 +3,6 @@
 
 part of 'action_gateway_tool.dart';
 
-// action_gateway_tool domain models
 /// Health of one tool.
 class ToolHealth implements SdkJsonModel {
   /// Catalog tool slug.

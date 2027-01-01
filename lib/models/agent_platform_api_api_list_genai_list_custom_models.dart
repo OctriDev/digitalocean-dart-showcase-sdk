@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// Response containing a list of custom models (public)
 class ApiListCustomModelsOutputPublic implements SdkJsonModel {
   /// Links to other pages

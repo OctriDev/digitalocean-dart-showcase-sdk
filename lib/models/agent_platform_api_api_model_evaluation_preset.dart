@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Model Evaluation Preset - a saved, reusable configuration for model
 /// evaluation runs. Each section (dataset, judge, metrics, candidate, system
 /// prompt) is independent and may be empty; sections the preset omits must be
@@ -53,7 +52,6 @@ class ApiModelEvaluationPreset implements SdkJsonModel {
   /// `dataset_uuid` or `candidate_system_prompt` are always emitted as the
   /// empty string when the section was not saved.
   final List<ApiPresetSaveSection>? savedSections;
-  /// Optional object value serialized in the `star_metric` wire field.
   final ApiStarMetric? starMetric;
 
   const ApiModelEvaluationPreset({

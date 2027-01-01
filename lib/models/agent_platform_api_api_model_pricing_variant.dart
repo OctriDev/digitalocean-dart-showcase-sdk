@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Pricing for one variant of a model: a specific tier and billing mode.
 class ApiModelPricingVariant implements SdkJsonModel {
   /// Currency code for this variant's rates (e.g. `USD`).

@@ -3,10 +3,7 @@
 
 part of 'vpc_nat_gateways.dart';
 
-// vpc_nat_gateways domain models
-/// Typed representation of the `VpcNatGateway` API schema.
 class VpcNatGateway implements SdkJsonModel {
-  /// Optional object value serialized in the `vpc_nat_gateway` wire field.
   final VpcNatGatewayGet? vpcNatGateway;
 
   const VpcNatGateway({this.vpcNatGateway});

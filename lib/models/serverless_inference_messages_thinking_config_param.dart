@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Extended thinking configuration. Executors that do not support thinking may ignore this field.
 class MessagesThinkingConfigParam implements SdkJsonModel {
   /// Thinking mode discriminator (for example enabled or disabled).

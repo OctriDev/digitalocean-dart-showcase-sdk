@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// UpdateOpenAIAPIKeyInputPublic is used to update an existing OpenAI API key for a specific agent.
 class ApiUpdateOpenAIAPIKeyInputPublic implements SdkJsonModel {
   /// OpenAI API key

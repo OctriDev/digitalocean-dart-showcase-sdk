@@ -3,7 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
 /// An object specifying a forwarding rule for a load balancer.
 class ForwardingRule implements SdkJsonModel {
   /// The protocol used for traffic to the load balancer. The possible values are: `http`, `https`, `http2`, `http3`,

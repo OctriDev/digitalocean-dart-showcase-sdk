@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
 /// Response containing a single custom model (public)
 class ApiGetCustomModelOutputPublic implements SdkJsonModel {
   /// Custom model - user-imported model from HuggingFace, Spaces, etc.

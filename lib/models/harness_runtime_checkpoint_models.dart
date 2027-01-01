@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_checkpoint.dart';
 
-// harness_runtime_checkpoint domain models
 /// Checkpoint is a durable capture of a session's live sandbox machine state bound to the event-log cursor at the cut.
 /// READY checkpoints seed forks (ForkSession) and rollback. Internal fields (team_id, the substrate checkpoint id,
 /// event_seq) are never serialized.
@@ -24,7 +23,6 @@ class Checkpoint implements SdkJsonModel {
   final String? eventId;
   /// Size of the captured machine state. 0 until the checkpoint reaches READY.
   final int? sizeBytes;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
   /// Client-safe failure detail; set only when status is FAILED.
   final String? errorMessage;

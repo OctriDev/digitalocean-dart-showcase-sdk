@@ -3,34 +3,20 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
 /// A Agent Guardrail
 class ApiAgentGuardrail implements SdkJsonModel {
-  /// Optional `string` value serialized in the `agent_uuid` wire field.
   final String? agentUuid;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `default_response` wire field.
   final String? defaultResponse;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `guardrail_uuid` wire field.
   final String? guardrailUuid;
-  /// Optional `boolean` value serialized in the `is_attached` wire field.
   final bool? isAttached;
-  /// Optional `boolean` value serialized in the `is_default` wire field.
   final bool? isDefault;
-  /// Optional object value serialized in the `metadata` wire field.
   final Map<String, dynamic>? metadata;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `int32`-formatted value serialized in the `priority` wire field.
   final int? priority;
-  /// Optional enumerated value serialized in the `type` wire field.
   final ApiGuardrailType? type;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional `string` value serialized in the `uuid` wire field.
   final String? uuid;
 
   const ApiAgentGuardrail({

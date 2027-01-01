@@ -49,8 +49,6 @@ Future<ListAgentConfigsResponse> harnessListConfigs(ClientConfig config,
       .data;
 }
 
-
-
 /// Returns lightweight team-scoped config metadata without loading or returning environment-spec JSON. Soft-deleted
 /// configs are excluded.
 ///
@@ -100,7 +98,6 @@ Stream<SdkPage<ListAgentConfigsResponse, AgentConfigSummary>> harnessListConfigs
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Creates an immutable Environment Config for the team from a name and environment-spec YAML. Supply `name` and
 /// `manifest_yaml`; optionally set per-signal Insights telemetry preferences with `insights`. Declare tenant secrets in
@@ -152,7 +149,6 @@ Future<AgentConfigResponse> harnessCreateConfig(ClientConfig config,
       .data;
 }
 
-
 /// Returns one team-scoped Environment Config including the sanitized environment spec and redacted credential slot
 /// metadata. Secret values are never returned.
 ///
@@ -177,7 +173,6 @@ Future<AgentConfigResponse> harnessGetConfig(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Releases the active team-scoped name; the config row is retained (soft delete), so sessions created from it keep a
 /// resolvable config_id.
@@ -205,7 +200,6 @@ Future<void> harnessDeleteConfig(ClientConfig config,
       .data;
 }
 
-
 /// Copies the source config's sanitized manifest to a new UUID. Source and clone are independent (no lineage).
 /// Credential bindings are never copied: if the manifest declares secret slots, supply secrets/oauth_assignments again
 /// (write-only). content_hash matches the source when the manifest is unchanged.
@@ -229,7 +223,7 @@ Future<AgentConfigResponse> harnessCreateConfigClone(ClientConfig config,
 
   return (await sdkRequest<AgentConfigResponse>('POST',
           '/v2/agents/configs/${SdkUtils.pathSegment('config_id', configId)}'
-'/clone',
+              '/clone',
           config: config,
           body: {
             'name': name,
@@ -252,7 +246,6 @@ Future<AgentConfigResponse> harnessCreateConfigClone(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Enumerates the caller's team sessions whose session was created from this durable Environment Config.
 /// Keyset-paginated on an opaque cursor, newest first, same shape and status semantics as GET /v2/agents/sessions.
@@ -280,7 +273,7 @@ Future<DefinitionsListSessionsResponse>
 
   return (await sdkRequest<DefinitionsListSessionsResponse>('GET',
           '/v2/agents/configs/${SdkUtils.pathSegment('config_id', configId)}'
-'/sessions',
+              '/sessions',
           config: config,
           query: {
             'page_size': pageSize,
@@ -300,8 +293,6 @@ Future<DefinitionsListSessionsResponse>
           }))
       .data;
 }
-
-
 
 /// Enumerates the caller's team sessions whose session was created from this durable Environment Config.
 /// Keyset-paginated on an opaque cursor, newest first, same shape and status semantics as GET /v2/agents/sessions.
@@ -370,7 +361,6 @@ Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>> harnessList
   }
 }
 
-
 /// Keyset-paginated on an opaque cursor. Results are scoped to the authenticated team. Destroyed and failed sessions
 /// are omitted by default (matching the Cloud Console); pass `status=SESSION_STATUS_ALL` to list every session
 /// regardless of status, or an explicit status such as `status=SESSION_STATUS_FAILED` or
@@ -434,8 +424,6 @@ Future<DefinitionsListSessionsResponse> harnessListSessions(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Keyset-paginated on an opaque cursor. Results are scoped to the authenticated team. Destroyed and failed sessions
 /// are omitted by default (matching the Cloud Console); pass `status=SESSION_STATUS_ALL` to list every session
@@ -522,7 +510,6 @@ Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>> harnessList
   }
 }
 
-
 /// Creates a Harness Runtime session from a JSON configuration reference or an environment spec supplied as YAML. For
 /// JSON, provide `name` and `config_id`; for YAML, send the environment spec with a supported YAML `Content-Type`.
 /// Sandbox boot continues asynchronously after the session row is allocated.
@@ -542,8 +529,6 @@ Stream<SdkPage<DefinitionsListSessionsResponse, DefinitionsSession>> harnessList
 ///
 /// [name] Session name, independent of the config name. Must satisfy the
 ///   existing environment-spec metadata.name rules and must not be UUID-shaped.
-/// [configId] Required `uuid`-formatted value serialized in the `config_id`
-///   wire field.
 /// [openaiSessionId] OpenAI Agents API session id (sess_…) for adapter:
 ///   codex-agentapi. doctl creates the OpenAI session before calling DO and
 ///   passes the resulting id here; harness-api persists it for correlation.
@@ -608,7 +593,6 @@ Future<DefinitionsCreateSessionResponse>
       .data;
 }
 
-
 /// Validates an environment spec's tool-permission policy against the capabilities of the agent selected by its
 /// template, without creating a session. Send the YAML environment spec and review the per-rule verdicts; `ok` is false
 /// when a strict rule is unsupported or unverified. Use this preflight to check whether CreateSession would accept the
@@ -629,8 +613,6 @@ Future<DefinitionsCreateSessionResponse>
 ///   version key (the endpoint owns the contract); required, with kind and spec,
 ///   when authoring the legacy format.
 /// [kind] Must be "Agent".
-/// [metadata] Optional object value serialized in the `metadata` wire field.
-/// [spec] Optional object value serialized in the `spec` wire field.
 Future<ValidationResult> harnessValidateSessionPolicy(ClientConfig config,
     {AgentManifestApiVersion? apiVersion,
     AgentManifestKind? kind,
@@ -661,7 +643,6 @@ Future<ValidationResult> harnessValidateSessionPolicy(ClientConfig config,
       .data;
 }
 
-
 /// Read-only catalog the UI (and other clients) render as the size picker, instead of hardcoding the list. The set is
 /// the single source of truth shared with create-time validation and the default-size fallback, so every `slug`
 /// returned here is accepted by CreateSession as spec.sandbox.sizeSlug. Sizes are returned smallest-to-largest. Static
@@ -683,7 +664,6 @@ Future<SandboxSizesResponse> harnessListSessionSandboxSizes(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Persistent workspace contents are retained per tenant policy. Returns 204 No Content on success.
 ///
@@ -713,7 +693,6 @@ Future<void> harnessDeleteSession(ClientConfig config,
       .data;
 }
 
-
 /// GetSession returns the current snapshot of a session.
 ///
 /// [sessionId] The session UUID.
@@ -736,7 +715,6 @@ Future<GetSessionResponse> harnessGetSession(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Partial update of session-scoped settings (not the agent manifest / config). The body must include at least one
 /// recognized patchable property; an empty object {} is 400. Only properties listed on PatchSessionRequest are accepted
@@ -774,7 +752,6 @@ Future<GetSessionResponse> harnessUpdateSession(ClientConfig config,
       .data;
 }
 
-
 /// Keyset-paginated on an opaque cursor, like ListSessions.
 ///
 /// [sessionId] The session UUID.
@@ -789,7 +766,7 @@ Future<ListCheckpointsResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ListCheckpointsResponse>('GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints',
+              '/checkpoints',
           config: config,
           query: {'page_size': pageSize, 'page_token': pageToken},
           operationId: 'harnessListSessionCheckpoints',
@@ -807,8 +784,6 @@ Future<ListCheckpointsResponse>
           }))
       .data;
 }
-
-
 
 /// Keyset-paginated on an opaque cursor, like ListSessions.
 ///
@@ -857,7 +832,6 @@ Stream<SdkPage<ListCheckpointsResponse, Checkpoint>> harnessListSessionCheckpoin
   }
 }
 
-
 /// Synchronous: blocks until the capture reaches READY and returns the terminal Checkpoint — clients never see PENDING
 /// on this endpoint and need no poll loop. The checkpoint binds the machine-state capture to the event-log cursor at
 /// the cut, so it can later seed forks (POST .../fork) and rollback. Checkpoints are taken between turns; a session
@@ -873,7 +847,7 @@ Future<CreateCheckpointResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<CreateCheckpointResponse>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints',
+              '/checkpoints',
           config: config,
           body: {'label': SdkUtils.optional(label)},
           operationId: 'harnessCreateSessionCheckpoint',
@@ -894,7 +868,6 @@ Future<CreateCheckpointResponse>
       .data;
 }
 
-
 /// GetCheckpoint returns the current snapshot of a checkpoint.
 ///
 /// [sessionId] The session UUID.
@@ -905,7 +878,7 @@ Future<GetCheckpointResponse> harnessGetSessionCheckpoint(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetCheckpointResponse>('GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
+              '/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
           config: config,
           operationId: 'harnessGetSessionCheckpoint',
           fromJsonRaw: (value) => GetCheckpointResponse.fromJson(value as Map<String, dynamic>),
@@ -922,7 +895,6 @@ Future<GetCheckpointResponse> harnessGetSessionCheckpoint(ClientConfig config,
       .data;
 }
 
-
 /// Idempotent: deleting an already-gone checkpoint still returns 200. Removes the DB row and the substrate checkpoint.
 ///
 /// [sessionId] The session UUID.
@@ -934,7 +906,7 @@ Future<DeleteCheckpointResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<DeleteCheckpointResponse>('DELETE',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
+              '/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
           config: config,
           operationId: 'harnessDeleteSessionCheckpoint',
           fromJsonRaw: (value) => DeleteCheckpointResponse.fromJson(value as Map<String, dynamic>),
@@ -951,7 +923,6 @@ Future<DeleteCheckpointResponse>
       .data;
 }
 
-
 /// In-place restore: boots a fresh sandbox from the checkpoint and atomically swaps the session's sandbox pointer to
 /// it, so the session keeps its same session_id; the old sandbox is then torn down.
 ///
@@ -964,8 +935,8 @@ Future<RollbackToCheckpointResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<RollbackToCheckpointResponse>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}'
-'/rollback',
+              '/checkpoints/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}'
+              '/rollback',
           config: config,
           operationId: 'harnessRevertSessionCheckpoint',
           fromJsonRaw: (value) => RollbackToCheckpointResponse.fromJson(value as Map<String, dynamic>),
@@ -984,7 +955,6 @@ Future<RollbackToCheckpointResponse>
           }))
       .data;
 }
-
 
 /// Each child boots a fresh sandbox from the checkpoint's machine-state capture and is drivable exactly like any other
 /// session (input, HITL), with parent_session_id and fork_id set for lineage. When from_checkpoint_id is omitted, an
@@ -1008,7 +978,7 @@ Future<ForkSessionResponse> harnessCreateSessionFork(ClientConfig config,
 
   return (await sdkRequest<ForkSessionResponse>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/fork',
+              '/fork',
           config: config,
           body: {
             'from_checkpoint_id': SdkUtils.optional(fromCheckpointId),
@@ -1031,7 +1001,6 @@ Future<ForkSessionResponse> harnessCreateSessionFork(ClientConfig config,
           }))
       .data;
 }
-
 
 /// harness-api forwards the decision into the owning microVM via the inbound runtime.v1.OHR.ResolveHITL RPC (dialed
 /// through the guest-fronting proxy), which unblocks the gated agent action. The resolution is also echoed to all
@@ -1057,7 +1026,7 @@ Future<void> harnessPostSessionHitl(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/hitl/${SdkUtils.pathSegment('request_id', requestId)}',
+              '/hitl/${SdkUtils.pathSegment('request_id', requestId)}',
           config: config,
           body: {
             'outcome': outcome,
@@ -1082,7 +1051,6 @@ Future<void> harnessPostSessionHitl(ClientConfig config,
       .data;
 }
 
-
 /// The agent observes it on its next turn and emits subsequent events via StreamSession. The input is forwarded to the
 /// owning microVM's OHR inbound surface, which attributes it to a run and returns the run id.
 ///
@@ -1094,7 +1062,7 @@ Future<SendInputResponse> harnessCreateSessionInput(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<SendInputResponse>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/input',
+              '/input',
           config: config,
           body: {'text': text},
           operationId: 'harnessCreateSessionInput',
@@ -1115,7 +1083,6 @@ Future<SendInputResponse> harnessCreateSessionInput(ClientConfig config,
       .data;
 }
 
-
 /// Supported on microvm-substrate sessions only; dewdrop/docker sessions return 501 Not Implemented. Paused sessions
 /// count against quota. Clients learn state via GetSession/ListSessions; no live session.updated event is emitted.
 ///
@@ -1128,7 +1095,7 @@ Future<void> harnessPostSessionPause(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/pause',
+              '/pause',
           config: config,
           decoder: SdkResponseDecoder.empty,
           extraHeaders: SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
@@ -1149,7 +1116,6 @@ Future<void> harnessPostSessionPause(ClientConfig config,
       .data;
 }
 
-
 /// Only valid for microvm-substrate sessions; dewdrop/docker sessions return 501 Not Implemented. Implicit resume also
 /// occurs when SendInput or ResolveHITL is called on a paused session. Returns synchronously once the sandbox is ready.
 ///
@@ -1162,7 +1128,7 @@ Future<void> harnessPostSessionResume(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/resume',
+              '/resume',
           config: config,
           decoder: SdkResponseDecoder.empty,
           extraHeaders: SdkUtils.serializeHeaders({'X-Device-UUID': xDeviceUuid}),
@@ -1182,7 +1148,6 @@ Future<void> harnessPostSessionResume(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Runs `argv` directly in the guest (no shell). Stdout/stderr are buffered and capped at 1 MiB each; truncation is
 /// indicated via response headers when present. A non-zero exit code is still HTTP 200.
@@ -1206,7 +1171,7 @@ Future<ExecInSandboxResponse> harnessPostSessionSandboxExec(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ExecInSandboxResponse>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/sandbox/exec',
+              '/sandbox/exec',
           config: config,
           body: {
             'argv': argv,
@@ -1232,7 +1197,6 @@ Future<ExecInSandboxResponse> harnessPostSessionSandboxExec(ClientConfig config,
       .data;
 }
 
-
 /// Streams the workspace payload back as `application/octet-stream` using chunked transfer encoding, followed by a
 /// fixed integrity footer. Response body layout: `&lt;payload&gt;` + `&lt;footer&gt;`, where the footer is exactly 73
 /// bytes: `DOWSSHA1` (8 bytes) + 64-char lowercase SHA-256 hex + `\n`. The client MUST strip the trailing 73 bytes
@@ -1256,7 +1220,7 @@ Future<List<int>> harnessGetSessionWorkspaceDownload(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<int>>('GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/download',
+              '/workspace/download',
           config: config,
           query: {'path': path, 'as_archive': asArchive},
           decoder: SdkResponseDecoder.bytes,
@@ -1278,7 +1242,6 @@ Future<List<int>> harnessGetSessionWorkspaceDownload(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates an asynchronous, object-storage-backed transfer for payloads larger than the streaming path supports (&gt;
 /// ~50 MiB). Bulk bytes never traverse harness-api: the client PUTs/GETs presigned DO Spaces URLs directly. Set
@@ -1310,7 +1273,7 @@ Future<WorkspaceTransferCreated>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkspaceTransferCreated>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers',
+              '/workspace/transfers',
           config: config,
           body: {
             'direction': direction,
@@ -1341,7 +1304,6 @@ Future<WorkspaceTransferCreated>
       .data;
 }
 
-
 /// Returns the current transfer state. For a completed download the response also carries a freshly minted presigned
 /// GET `download_url` (its TTL starts at poll time) and the payload `sha256` for client-side verification.
 ///
@@ -1354,8 +1316,8 @@ Future<WorkspaceTransferStatus>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkspaceTransferStatus>('GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers'
-'/${SdkUtils.pathSegment('transfer_id', transferId)}',
+              '/workspace/transfers'
+              '/${SdkUtils.pathSegment('transfer_id', transferId)}',
           config: config,
           operationId: 'harnessGetSessionWorkspaceTransfer',
           fromJsonRaw: (value) => WorkspaceTransferStatus.fromJson(value as Map<String, dynamic>),
@@ -1373,7 +1335,6 @@ Future<WorkspaceTransferStatus>
       .data;
 }
 
-
 /// Aborts an in-flight transfer. Idempotent: cancelling an already-terminal transfer returns `aborted: false` with the
 /// current status. The request body is optional.
 ///
@@ -1388,8 +1349,8 @@ Future<WorkspaceTransferCancelled>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkspaceTransferCancelled>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers'
-'/${SdkUtils.pathSegment('transfer_id', transferId)}/cancel',
+              '/workspace/transfers'
+              '/${SdkUtils.pathSegment('transfer_id', transferId)}/cancel',
           config: config,
           body: {'reason': SdkUtils.optional(reason)},
           operationId: 'harnessCancelSessionWorkspaceTransfer',
@@ -1408,7 +1369,6 @@ Future<WorkspaceTransferCancelled>
       .data;
 }
 
-
 /// Upload only. Call once, after all parts have been uploaded. Completes the multipart upload and starts the
 /// asynchronous import into the workspace. Responds 202; poll the transfer until `completed` or `failed`.
 ///
@@ -1424,8 +1384,8 @@ Future<WorkspaceUploadCommitted>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkspaceUploadCommitted>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers'
-'/${SdkUtils.pathSegment('transfer_id', transferId)}/commit',
+              '/workspace/transfers'
+              '/${SdkUtils.pathSegment('transfer_id', transferId)}/commit',
           config: config,
           body: {'sha256': SdkUtils.optional(sha256)},
           operationId: 'harnessCommitSessionWorkspaceTransfer',
@@ -1446,7 +1406,6 @@ Future<WorkspaceUploadCommitted>
       .data;
 }
 
-
 /// Upload only. Pass one or more 1-based `part_numbers`; the response returns a presigned `upload_url` per part (all
 /// sharing one `expires_at`), so a client can drive parallel part uploads without a round trip per part. PUT each
 /// part's bytes directly to its URL (bypassing harness-api). If URLs expire before the PUT, request them again.
@@ -1462,8 +1421,8 @@ Future<WorkspacePartUploadUrls>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkspacePartUploadUrls>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/transfers'
-'/${SdkUtils.pathSegment('transfer_id', transferId)}/part-upload-urls',
+              '/workspace/transfers'
+              '/${SdkUtils.pathSegment('transfer_id', transferId)}/part-upload-urls',
           config: config,
           body: {'part_numbers': partNumbers},
           operationId: 'harnessCreateSessionWorkspacePartUploadUrls',
@@ -1483,7 +1442,6 @@ Future<WorkspacePartUploadUrls>
           }))
       .data;
 }
-
 
 /// Upload a file or tar archive to a path in a session's sandbox workspace. Send the raw bytes in the request body and
 /// use `is_archive` to have the guest extract a tar stream under the destination path. Include `X-Content-Sha256` to
@@ -1511,7 +1469,7 @@ Future<WorkspaceUploadResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<WorkspaceUploadResponse>('POST',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/workspace/upload',
+              '/workspace/upload',
           config: config,
           query: {'path': path, 'is_archive': isArchive},
           body: body,
@@ -1538,7 +1496,6 @@ Future<WorkspaceUploadResponse>
           }))
       .data;
 }
-
 
 /// Opens a `text/event-stream` of the session's canonical events, served by the MARS data plane (OHP). Each frame is
 /// `event: &lt;type&gt;` plus a `data:` line holding a JSON event envelope; comment lines (`: keepalive`) arrive about
@@ -1585,7 +1542,7 @@ Stream<StreamEvent> harnessGetSessionEvents(
   await for (final event in sdkStream(
     'GET',
     '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/events',
+              '/events',
     query: {
     'replay_only': replayOnly,
     'replay_from': replayFrom,
@@ -1608,7 +1565,11 @@ Stream<StreamEvent> harnessGetSessionEvents(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => StreamEvent.fromJson(event.data as Map<String, dynamic>)));
+    yield sdkEventValue(
+      event,
+      () => sdkDecode(() => StreamEvent.fromJson(event.data as Map<String, dynamic>)),
+      errorFrames: true,
+    );
   }
 }
 /// Upgrades the request to a WebSocket and bridges it to one TCP connection on the session sandbox's guest `port`.
@@ -1630,7 +1591,7 @@ Future<ApiError> harnessGetSessionPortForward(ClientConfig config,
 
   return (await sdkRequest<ApiError>('GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/port-forward/${SdkUtils.pathSegment('port', port)}',
+              '/port-forward/${SdkUtils.pathSegment('port', port)}',
           config: config,
           operationId: 'harnessGetSessionPortForward',
           fromJsonRaw: (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1650,7 +1611,6 @@ Future<ApiError> harnessGetSessionPortForward(ClientConfig config,
       .data;
 }
 
-
 /// Publishes the URL on first call and returns it. Idempotent while the session runs: the same URL is returned until
 /// the session is paused, locked or rolled back, after which the next call returns a new hostname (pause and lock
 /// revoke the URL; rollback moves the session to a new sandbox, so re-fetch after resume, unlock or rollback). The URL
@@ -1664,7 +1624,7 @@ Future<GetIngressUrlResponse> harnessGetSessionIngress(ClientConfig config,
     {required String sessionId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetIngressUrlResponse>('GET',
           '/v2/agents/sessions/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/ingress',
+              '/ingress',
           config: config,
           operationId: 'harnessGetSessionIngress',
           fromJsonRaw: (value) => GetIngressUrlResponse.fromJson(value as Map<String, dynamic>),
@@ -1682,7 +1642,6 @@ Future<GetIngressUrlResponse> harnessGetSessionIngress(ClientConfig config,
           }))
       .data;
 }
-
 
 /// team_id is stamped from the authenticated principal; never accepted from the client.
 ///
@@ -1705,8 +1664,6 @@ Future<ListTemplatesResponse> harnessListTemplates(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// team_id is stamped from the authenticated principal; never accepted from the client.
 ///
@@ -1752,7 +1709,6 @@ Stream<SdkPage<ListTemplatesResponse, SandboxTemplate>> harnessListTemplatesPage
   }
 }
 
-
 /// Creates a team-owned template by rebasing a customer OCI reference onto a base template, then kicks off a build.
 /// Supply `name`, `base_template`, and `source_oci_ref`; `base_template` must identify one of the supported base
 /// templates. The team ID is taken from the authenticated user.
@@ -1760,11 +1716,8 @@ Stream<SdkPage<ListTemplatesResponse, SandboxTemplate>> harnessListTemplatesPage
 /// Creates a team-owned template from a customer OCI ref rebased onto a base template. team_id is stamped from the
 /// authenticated principal.
 ///
-/// [name] Required `string` value serialized in the `name` wire field.
 /// [baseTemplate] Base template key. One of: coding-base, coding-claude-code,
 ///   coding-codex, coding-hermes, coding-opencode, langgraph.
-/// [sourceOciRef] Required `string` value serialized in the `source_oci_ref`
-///   wire field.
 Future<CreateTemplateResponse> harnessCreateTemplate(ClientConfig config,
     {required String name,
     required String baseTemplate,
@@ -1792,7 +1745,6 @@ Future<CreateTemplateResponse> harnessCreateTemplate(ClientConfig config,
       .data;
 }
 
-
 /// GetTemplate returns a team custom template by public id.
 ///
 /// [templateId] The template UUID.
@@ -1802,7 +1754,7 @@ Future<GetTemplateResponse> harnessGetTemplate(ClientConfig config,
 
   return (await sdkRequest<GetTemplateResponse>('GET',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}',
+              '/${SdkUtils.pathSegment('template_id', templateId)}',
           config: config,
           operationId: 'harnessGetTemplate',
           fromJsonRaw: (value) => GetTemplateResponse.fromJson(value as Map<String, dynamic>),
@@ -1817,17 +1769,12 @@ Future<GetTemplateResponse> harnessGetTemplate(ClientConfig config,
       .data;
 }
 
-
 /// Replaces the source configuration of a team template and kicks off a new build. Supply `source_oci_ref`,
 /// `base_template`, or both to update the template; the body fields are optional.
 ///
 /// UpdateTemplate updates a team template's source and kicks a new build.
 ///
 /// [templateId] The template UUID.
-/// [sourceOciRef] Optional `string` value serialized in the `source_oci_ref`
-///   wire field.
-/// [baseTemplate] Optional `string` value serialized in the `base_template`
-///   wire field.
 Future<CreateTemplateResponse> harnessUpdateTemplate(ClientConfig config,
     {required String templateId,
     String? sourceOciRef,
@@ -1837,7 +1784,7 @@ Future<CreateTemplateResponse> harnessUpdateTemplate(ClientConfig config,
 
   return (await sdkRequest<CreateTemplateResponse>('PUT',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}',
+              '/${SdkUtils.pathSegment('template_id', templateId)}',
           config: config,
           body: {
             'source_oci_ref': SdkUtils.optional(sourceOciRef),
@@ -1857,7 +1804,6 @@ Future<CreateTemplateResponse> harnessUpdateTemplate(ClientConfig config,
       .data;
 }
 
-
 /// Deletes a team-owned custom template. Use the template ID to identify the template to remove; global templates
 /// cannot be deleted through this operation.
 ///
@@ -1870,7 +1816,7 @@ Future<DeleteTemplateResponse> harnessDeleteTemplate(ClientConfig config,
 
   return (await sdkRequest<DeleteTemplateResponse>('DELETE',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}',
+              '/${SdkUtils.pathSegment('template_id', templateId)}',
           config: config,
           operationId: 'harnessDeleteTemplate',
           fromJsonRaw: (value) => DeleteTemplateResponse.fromJson(value as Map<String, dynamic>),
@@ -1884,7 +1830,6 @@ Future<DeleteTemplateResponse> harnessDeleteTemplate(ClientConfig config,
           }))
       .data;
 }
-
 
 /// ListTemplateBuilds returns build history for a template.
 ///
@@ -1902,7 +1847,7 @@ Future<ListTemplateBuildsResponse>
 
   return (await sdkRequest<ListTemplateBuildsResponse>('GET',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}/builds',
+              '/${SdkUtils.pathSegment('template_id', templateId)}/builds',
           config: config,
           query: {'page_size': pageSize, 'page_token': pageToken},
           operationId: 'harnessListTemplateBuilds',
@@ -1917,8 +1862,6 @@ Future<ListTemplateBuildsResponse>
           }))
       .data;
 }
-
-
 
 /// ListTemplateBuilds returns build history for a template.
 ///
@@ -1967,7 +1910,6 @@ Stream<SdkPage<ListTemplateBuildsResponse, SandboxTemplateBuild>> harnessListTem
   }
 }
 
-
 /// Retrieves a single build for a template. Use the template and build UUIDs to identify the build and inspect its
 /// status, timestamps, and any reported error.
 ///
@@ -1984,8 +1926,8 @@ Future<GetTemplateBuildResponse> harnessGetTemplateBuild(ClientConfig config,
 
   return (await sdkRequest<GetTemplateBuildResponse>('GET',
           '/v2/agents/templates'
-'/${SdkUtils.pathSegment('template_id', templateId)}/builds'
-'/${SdkUtils.pathSegment('build_id', buildId)}',
+              '/${SdkUtils.pathSegment('template_id', templateId)}/builds'
+              '/${SdkUtils.pathSegment('build_id', buildId)}',
           config: config,
           operationId: 'harnessGetTemplateBuild',
           fromJsonRaw: (value) => GetTemplateBuildResponse.fromJson(value as Map<String, dynamic>),
@@ -1999,7 +1941,6 @@ Future<GetTemplateBuildResponse> harnessGetTemplateBuild(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
 ///
@@ -2039,8 +1980,6 @@ Future<ListTriggersResponse> harnessListTriggers(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
 ///
@@ -2092,7 +2031,6 @@ Stream<SdkPage<ListTriggersResponse, Trigger>> harnessListTriggersPages(
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Validation is synchronous, so a mistake is a 400/409 at creation, not a silent miss at the first fire. Exactly one
 /// of `webhook` / `cron` must be present and match `kind`. kind=cron forbids a `webhook` block and requires a parseable
@@ -2170,7 +2108,6 @@ Future<CreateTriggerResponse> harnessCreateTrigger(ClientConfig config,
       .data;
 }
 
-
 /// Returns the trigger that produced (fresh) or binds (reuse) the given session. Resolves to the row even after the
 /// trigger is soft-deleted.
 ///
@@ -2179,7 +2116,7 @@ Future<GetTriggerResponse> harnessGetTriggerBySession(ClientConfig config,
     {required String sessionId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetTriggerResponse>('GET',
           '/v2/agents/triggers/by-session'
-'/${SdkUtils.pathSegment('session_id', sessionId)}',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}',
           config: config,
           operationId: 'harnessGetTriggerBySession',
           fromJsonRaw: (value) => GetTriggerResponse.fromJson(value as Map<String, dynamic>),
@@ -2193,7 +2130,6 @@ Future<GetTriggerResponse> harnessGetTriggerBySession(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
 /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status` is
@@ -2224,8 +2160,6 @@ Future<ListReusableSessionsResponse> harnessListReusableSessions(ClientConfig co
           }))
       .data;
 }
-
-
 
 /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
 /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status` is
@@ -2274,7 +2208,6 @@ Stream<SdkPage<ListReusableSessionsResponse, ReusableSession>> harnessListReusab
   }
 }
 
-
 /// GetTrigger returns a single trigger by id. Write-only fields (webhook secret, output destination, session_template
 /// env values) are never included.
 ///
@@ -2297,7 +2230,6 @@ Future<GetTriggerResponse> harnessGetTrigger(ClientConfig config,
       .data;
 }
 
-
 /// Updates a trigger's mutable settings, including its name, status, prompt template, output configuration, session
 /// configuration, and schedule. Supply only the fields you want to change; `kind` and `webhook.provider` cannot be
 /// changed, and updating `session_template` replaces the stored template. Re-enabling a trigger does not produce a
@@ -2313,8 +2245,6 @@ Future<GetTriggerResponse> harnessGetTrigger(ClientConfig config,
 /// [name] New team-unique trigger name. Same charset/length rules as create.
 /// [status] Trigger lifecycle state. Soft-deleted triggers are never returned
 ///   (404).
-/// [promptTemplate] Optional `string` value serialized in the `prompt_template`
-///   wire field.
 /// [output] Output-delivery configuration on create/update. Exactly one of
 ///   email / slack is required for the matching mode and forbidden otherwise;
 ///   destinations are stored encrypted and never returned.
@@ -2373,7 +2303,6 @@ Future<GetTriggerResponse> harnessUpdateTrigger(ClientConfig config,
       .data;
 }
 
-
 /// Marks the trigger deleted, fails any pending executions, and purges the webhook secret / cron schedule. A fresh
 /// trigger owns no session; a reuse trigger only UNBINDS - it never destroys the customer's session. Execution history
 /// and by-session lookups continue to resolve to the deleted row. Returns 204 No Content on success.
@@ -2397,7 +2326,6 @@ Future<void> harnessDeleteTrigger(ClientConfig config,
       .data;
 }
 
-
 /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
 ///
 /// [triggerId] The trigger UUID.
@@ -2419,7 +2347,7 @@ Future<ListTriggerExecutionsResponse>
 
   return (await sdkRequest<ListTriggerExecutionsResponse>('GET',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/executions',
+              '/executions',
           config: config,
           query: {
             'page_size': pageSize,
@@ -2438,8 +2366,6 @@ Future<ListTriggerExecutionsResponse>
           }))
       .data;
 }
-
-
 
 /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
 ///
@@ -2504,7 +2430,6 @@ Stream<SdkPage<ListTriggerExecutionsResponse, TriggerExecution>> harnessListTrig
   }
 }
 
-
 /// Returns the full execution row, including the `payload`, `output_text`, and `output_truncated` fields omitted from
 /// list items.
 ///
@@ -2517,7 +2442,7 @@ Future<GetTriggerExecutionResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetTriggerExecutionResponse>('GET',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/executions/${SdkUtils.pathSegment('execution_id', executionId)}',
+              '/executions/${SdkUtils.pathSegment('execution_id', executionId)}',
           config: config,
           operationId: 'harnessGetTriggerExecution',
           fromJsonRaw: (value) => GetTriggerExecutionResponse.fromJson(value as Map<String, dynamic>),
@@ -2531,7 +2456,6 @@ Future<GetTriggerExecutionResponse>
           }))
       .data;
 }
-
 
 /// Fails the execution and frees the trigger's in-flight slot. A fresh-mode session is destroyed outright. A reuse-mode
 /// session is only paused, not stopped - harness has no run-interrupt call, so the agent's turn may still be in flight
@@ -2551,8 +2475,8 @@ Future<GetTriggerExecutionResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetTriggerExecutionResponse>('POST',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/executions/${SdkUtils.pathSegment('execution_id', executionId)}'
-'/cancel',
+              '/executions/${SdkUtils.pathSegment('execution_id', executionId)}'
+              '/cancel',
           config: config,
           query: {'force': force},
           operationId: 'harnessCancelTriggerExecution',
@@ -2568,7 +2492,6 @@ Future<GetTriggerExecutionResponse>
           }))
       .data;
 }
-
 
 /// Webhook triggers only (409 for cron). Issues a new secret (shown once) and moves the old value to the previous slot,
 /// where it keeps verifying deliveries until previous_secret_expires_at. Default grace is 5 minutes when
@@ -2594,7 +2517,7 @@ Future<RotateSecretResponse> harnessPostTriggerRotateSecret(ClientConfig config,
 
   return (await sdkRequest<RotateSecretResponse>('POST',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/rotate-secret',
+              '/rotate-secret',
           config: config,
           query: {'grace_period_seconds': gracePeriodSeconds},
           operationId: 'harnessPostTriggerRotateSecret',
@@ -2611,7 +2534,6 @@ Future<RotateSecretResponse> harnessPostTriggerRotateSecret(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Receives a signed webhook delivery from an external system for a trigger. The caller is the external system, and
 /// each delivery is authenticated with the trigger's provider-specific signature or token. Successful deliveries are
@@ -2635,7 +2557,7 @@ Future<WebhookAcceptedResponse> harnessPostTriggerWebhook(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<WebhookAcceptedResponse>('POST',
           '/v2/agents/triggers/${SdkUtils.pathSegment('trigger_id', triggerId)}'
-'/webhook',
+              '/webhook',
           config: config,
           body: body,
           contentType: 'application/octet-stream',
@@ -2652,7 +2574,6 @@ Future<WebhookAcceptedResponse> harnessPostTriggerWebhook(ClientConfig config,
           }))
       .data;
 }
-
 
 /// A static, code-defined registry (not a database table), webhook-only. Cron triggers have no provider and never call
 /// this. Used to populate the provider dropdown with display name, docs link, paste hint, and the signature scheme.

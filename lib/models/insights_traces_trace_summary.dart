@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// A single trace returned by a traces search. One row per trace, aggregated from its spans. Every field except
 /// `traceId` is omitted when it holds its zero value (for example, `errorCount` is absent when no spans errored).
 class TracesTraceSummary implements SdkJsonModel {

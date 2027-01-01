@@ -3,8 +3,6 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsAppInfo` API schema.
 class AddonsAppInfo implements SdkJsonModel {
   /// The slug identifier for the application associated with the resource.
   final String appSlug;

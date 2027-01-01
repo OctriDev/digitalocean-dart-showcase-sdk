@@ -3,8 +3,6 @@
 
 part of 'databases_kafka.dart';
 
-// databases_kafka domain models
-/// Typed representation of the `KafkaTopicVerbose` API schema.
 class KafkaTopicVerbose implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String? name;
@@ -12,9 +10,7 @@ class KafkaTopicVerbose implements SdkJsonModel {
   final KafkaTopicVerboseState? state;
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
-  /// Optional array value serialized in the `partitions` wire field.
   final List<KafkaTopicPartition>? partitions;
-  /// Optional object value serialized in the `config` wire field.
   final KafkaTopicConfig? config;
 
   const KafkaTopicVerbose({this.name, this.state, this.replicationFactor, this.partitions, this.config});

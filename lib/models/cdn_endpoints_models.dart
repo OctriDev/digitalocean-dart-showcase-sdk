@@ -3,13 +3,9 @@
 
 part of 'cdn_endpoints.dart';
 
-// cdn_endpoints domain models
-/// Typed representation of the `AllCdnEndpoints` API schema.
 class AllCdnEndpoints implements SdkJsonModel {
   final List<CdnEndpoint>? endpoints;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllCdnEndpoints({this.endpoints, this.links, required this.meta});
@@ -47,7 +43,6 @@ class AllCdnEndpoints implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CdnEndpoint` API schema.
 class CdnEndpoint implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a CDN endpoint.
   final String? id;
@@ -126,7 +121,6 @@ class CdnEndpoint implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CdnEndpointRequest` API schema.
 class CdnEndpointRequest implements SdkJsonModel {
   /// The fully qualified domain name (FQDN) for the origin server which provides the content for the CDN. This is
   /// currently restricted to a Space.
@@ -176,9 +170,7 @@ class CdnEndpointRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ExistingEndpoint` API schema.
 class ExistingEndpoint implements SdkJsonModel {
-  /// Optional object value serialized in the `endpoint` wire field.
   final CdnEndpoint? endpoint;
 
   const ExistingEndpoint({this.endpoint});
@@ -199,7 +191,6 @@ class ExistingEndpoint implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PurgeCache` API schema.
 class PurgeCache implements SdkJsonModel {
   /// An array of strings containing the path to the content to be purged from the CDN cache.
   final List<String> files;
@@ -222,7 +213,6 @@ class PurgeCache implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `UpdateEndpoint` API schema.
 class UpdateEndpoint implements SdkJsonModel {
   /// The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
   /// 86400, or 604800. Defaults to 3600 (one hour) when excluded.

@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start from that state.
 class Checkpoint2 implements SdkJsonModel {
   /// The unique ID of the checkpoint.

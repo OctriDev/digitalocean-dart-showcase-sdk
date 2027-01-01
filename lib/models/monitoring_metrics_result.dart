@@ -3,8 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `MetricsResult` API schema.
 class MetricsResult implements SdkJsonModel {
   /// An object containing the metric's labels. These labels are key/value pairs that vary depending on the metric being
   /// queried. For example, load balancer metrics contain a `lb_id` label, while Droplet metrics contain a `host_id`

@@ -3,7 +3,6 @@
 
 part of 'partner_network_connect.dart';
 
-// partner_network_connect domain models
 /// The BGP configuration for the partner attachment.
 class PartnerAttachmentBgp implements SdkJsonModel {
   /// ASN of the local router.
@@ -52,7 +51,6 @@ class PartnerAttachmentBgp implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PartnerAttachment` API schema.
 class PartnerAttachment implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the partner attachment.
   final String? id;
@@ -165,7 +163,6 @@ class PartnerAttachment implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SinglePartnerAttachment` API schema.
 class SinglePartnerAttachment implements SdkJsonModel {
   final PartnerAttachment? partnerAttachment;
 

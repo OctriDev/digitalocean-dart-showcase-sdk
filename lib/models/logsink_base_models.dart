@@ -3,8 +3,6 @@
 
 part of 'logsink_base.dart';
 
-// logsink_base domain models
-/// Typed representation of the `LogsinkBase` API schema.
 class LogsinkBase implements SdkJsonModel {
   /// The name of the Logsink
   final String? sinkName;
@@ -36,13 +34,11 @@ class LogsinkBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `LogsinkBaseVerbose` API schema.
 class LogsinkBaseVerbose implements SdkJsonModel {
   /// A unique identifier for Logsink
   final String? sinkId;
   /// The name of the Logsink
   final String? sinkName;
-  /// Optional enumerated value serialized in the `sink_type` wire field.
   final LogsinkBaseVerboseSinkType? sinkType;
 
   const LogsinkBaseVerbose({this.sinkId, this.sinkName, this.sinkType});

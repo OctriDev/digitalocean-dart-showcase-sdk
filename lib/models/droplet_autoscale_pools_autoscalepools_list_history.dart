@@ -3,8 +3,6 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `History` API schema.
 class History implements SdkJsonModel {
   /// The unique identifier of the history event.
   final String historyEventId;
@@ -93,12 +91,9 @@ class History implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `HistoryEvents` API schema.
 class HistoryEvents implements SdkJsonModel {
   final List<History>? history;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const HistoryEvents({this.history, this.links, required this.meta});

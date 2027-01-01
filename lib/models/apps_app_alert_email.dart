@@ -3,5 +3,4 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
 // AppAlertEmail = String

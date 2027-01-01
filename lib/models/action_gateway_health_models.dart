@@ -3,7 +3,6 @@
 
 part of 'action_gateway_health.dart';
 
-// action_gateway_health domain models
 /// Availability and latency of a tool or provider over a window, aggregated across all customers. Request volumes are
 /// not reported.
 class HealthMetrics implements SdkJsonModel {

@@ -3,13 +3,9 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
-/// Typed representation of the `AllLoadBalancers` API schema.
 class AllLoadBalancers implements SdkJsonModel {
   final List<LoadBalancer>? loadBalancers;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllLoadBalancers({this.loadBalancers, this.links, required this.meta});

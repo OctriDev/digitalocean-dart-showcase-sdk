@@ -3,8 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
-/// Optional API value serialized in the `cors` wire field.
 class AppStaticSiteSpecCors implements SdkJsonModel {
   /// The set of allowed CORS origins.
   final List<AppsStringMatch>? allowOrigins;
@@ -78,19 +76,13 @@ class AppStaticSiteSpecCors implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppStaticSiteSpec` API schema.
 class AppStaticSiteSpec implements SdkJsonModel {
   /// The name. Must be unique across all components within the same app.
   final String name;
-  /// Optional object value serialized in the `git` wire field.
   final AppsGitSourceSpec? git;
-  /// Optional object value serialized in the `github` wire field.
   final AppsGithubSourceSpec? github;
-  /// Optional object value serialized in the `gitlab` wire field.
   final AppsGitlabSourceSpec? gitlab;
-  /// Optional object value serialized in the `bitbucket` wire field.
   final AppsBitbucketSourceSpec? bitbucket;
-  /// Optional object value serialized in the `image` wire field.
   final AppsImageSourceSpec? image;
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
@@ -120,7 +112,6 @@ class AppStaticSiteSpec implements SdkJsonModel {
   /// An optional path to where the built assets will be located, relative to the build context. If not set, App
   /// Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
   final String? outputDir;
-  /// Optional API value serialized in the `cors` wire field.
   final AppsCorsPolicy? cors;
   /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
   final List<AppRouteSpec>? routes;

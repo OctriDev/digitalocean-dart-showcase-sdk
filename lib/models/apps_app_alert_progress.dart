@@ -3,10 +3,7 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
-/// Typed representation of the `AppAlertProgress` API schema.
 class AppAlertProgress implements SdkJsonModel {
-  /// Optional array value serialized in the `steps` wire field.
   final List<AppAlertProgressStep>? steps;
 
   const AppAlertProgress({this.steps});

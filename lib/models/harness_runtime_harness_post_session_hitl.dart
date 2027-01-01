@@ -3,7 +3,6 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
 /// HITLOutcome is the user's decision on a HITL request. DEFER backs off this attempt without treating it as a
 /// rejection.
 final class HitlOutcome {
@@ -52,7 +51,6 @@ final class ResolutionSource {
 
 }
 
-/// Typed representation of the `ResolveHitlRequest` API schema.
 class ResolveHitlRequest implements SdkJsonModel {
   /// HITLOutcome is the user's decision on a HITL request. DEFER backs off this attempt without treating it as a
   /// rejection.

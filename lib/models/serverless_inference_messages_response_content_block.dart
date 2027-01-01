@@ -3,26 +3,16 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 sealed class MessagesResponseContentBlock extends SdkUnion {
   const MessagesResponseContentBlock();
   factory MessagesResponseContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = MessagesResponseTextBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesResponseContentBlockText(value); }
-      } catch (_) {}
-      try {
-        final value = MessagesResponseToolUseBlock.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesResponseContentBlockToolUse(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<MessagesResponseContentBlock>(json, [
+        () => MessagesResponseContentBlockText(MessagesResponseTextBlock.fromJson(json)),
+        () => MessagesResponseContentBlockToolUse(MessagesResponseToolUseBlock.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return MessagesResponseContentBlockText(MessagesResponseTextBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessagesResponseContentBlockToolUse(MessagesResponseToolUseBlock.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"text", "tool_use"}.contains(json["type"])) {
       return UnknownMessagesResponseContentBlock(json);
     }

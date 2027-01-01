@@ -3,8 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
-/// Typed representation of the `MicrovmCreated` API schema.
 class MicrovmCreated implements SdkJsonModel {
   /// A MicroVM. All fields are set at creation. There is no update endpoint.
   final Microvm? microvm;

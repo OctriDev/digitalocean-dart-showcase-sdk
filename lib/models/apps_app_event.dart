@@ -3,7 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
 class AppEventAutoscalingComponentsValue implements SdkJsonModel {
   /// The number of replicas before scaling
   final int? from;
@@ -84,18 +83,14 @@ class AppEventAutoscaling implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppEvent` API schema.
 class AppEvent implements SdkJsonModel {
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
   /// The type of event
   final AppEventType? type;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
   /// For deployment events, this is the same as the deployment's ID. For autoscaling events, this is the deployment
   /// that was autoscaled.
   final String? deploymentId;
-  /// Optional object value serialized in the `deployment` wire field.
   final AppsDeployment? deployment;
   /// Autoscaling event details. Only present for autoscaling events.
   final AppEventAutoscaling? autoscaling;

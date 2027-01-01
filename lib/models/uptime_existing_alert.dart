@@ -3,10 +3,7 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `ExistingAlert` API schema.
 class ExistingAlert implements SdkJsonModel {
-  /// Optional object value serialized in the `alert` wire field.
   final Alert? alert;
 
   const ExistingAlert({this.alert});

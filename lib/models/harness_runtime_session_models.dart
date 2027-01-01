@@ -3,14 +3,11 @@
 
 part of 'harness_runtime_session.dart';
 
-// harness_runtime_session domain models
 /// A publicly routable HTTPS URL to one guest port of the session's sandbox. The hostname is stable while the session
 /// runs; it is revoked on pause and lock, and rollback moves the session to a new sandbox, so re-fetch after resume,
 /// unlock or rollback. Requests must carry the caller's DO token as a Bearer header.
 class SessionIngressUrl implements SdkJsonModel {
-  /// Optional `string` value serialized in the `ingress_url_id` wire field.
   final String? ingressUrlId;
-  /// Optional `string` value serialized in the `session_id` wire field.
   final String? sessionId;
   /// Guest port the URL fronts; 8000 (OpenHands Agent Server) today.
   final int? port;
@@ -19,7 +16,6 @@ class SessionIngressUrl implements SdkJsonModel {
   /// PENDING: route not yet published, URL not servable. READY: servable. There is no failed state; the substrate
   /// retries until READY.
   final IngressUrlState? state;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
 
   const SessionIngressUrl({this.ingressUrlId, this.sessionId, this.port, this.url, this.state, this.createdAt});

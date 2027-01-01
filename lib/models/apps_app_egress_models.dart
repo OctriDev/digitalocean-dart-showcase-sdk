@@ -3,10 +3,8 @@
 
 part of 'apps_app_egress.dart';
 
-// apps_app_egress domain models
 /// Specification for app egress configurations.
 class AppEgressSpec implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `type` wire field.
   final AppEgressTypeSpec? type;
 
   const AppEgressSpec({this.type});
@@ -27,7 +25,6 @@ class AppEgressSpec implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppEgressTypeSpec` API schema.
 final class AppEgressTypeSpec {
 
   final String value;

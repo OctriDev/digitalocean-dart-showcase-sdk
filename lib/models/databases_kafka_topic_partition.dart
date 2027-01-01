@@ -3,8 +3,6 @@
 
 part of 'databases_kafka.dart';
 
-// databases_kafka domain models
-/// Required object value serialized in the `consumer_groups[]` wire field.
 class KafkaTopicPartitionConsumerGroupsItem implements SdkJsonModel {
   /// Name of the consumer group.
   final String? groupName;
@@ -36,7 +34,6 @@ class KafkaTopicPartitionConsumerGroupsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KafkaTopicPartition` API schema.
 class KafkaTopicPartition implements SdkJsonModel {
   /// Size of the topic partition in bytes.
   final int? size;
@@ -46,7 +43,6 @@ class KafkaTopicPartition implements SdkJsonModel {
   final int? inSyncReplicas;
   /// The earliest consumer offset amongst consumer groups.
   final int? earliestOffset;
-  /// Optional array value serialized in the `consumer_groups` wire field.
   final List<KafkaTopicPartitionConsumerGroupsItem>? consumerGroups;
 
   const KafkaTopicPartition({this.size, this.id, this.inSyncReplicas, this.earliestOffset, this.consumerGroups});

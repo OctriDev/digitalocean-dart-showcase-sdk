@@ -3,17 +3,12 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
-/// Typed representation of the `ApiUpdateCustomEvaluationMetricInputPublic` API schema.
 class ApiUpdateCustomEvaluationMetricInputPublic implements SdkJsonModel {
   /// Configuration for a custom model-evaluation metric scored by an LLM judge.
   /// Prompt and model response are always included in the judge context.
   final ApiCustomEvaluationMetricConfig? config;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `metric_name` wire field.
   final String? metricName;
-  /// Optional `string` value serialized in the `metric_uuid` wire field.
   final String? metricUuid;
 
   const ApiUpdateCustomEvaluationMetricInputPublic({this.config, this.description, this.metricName, this.metricUuid});
@@ -56,9 +51,7 @@ class ApiUpdateCustomEvaluationMetricInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiUpdateCustomEvaluationMetricOutput` API schema.
 class ApiUpdateCustomEvaluationMetricOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `metric` wire field.
   final ApiEvaluationMetric? metric;
 
   const ApiUpdateCustomEvaluationMetricOutput({this.metric});

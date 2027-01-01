@@ -3,7 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
 class LoadBalancerUpdateRequestAssignDropletsByTag implements SdkJsonModel {
   /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
   final String tag;
@@ -326,25 +325,16 @@ sealed class LoadBalancerUpdateRequest extends SdkUnion {
   const LoadBalancerUpdateRequest();
   factory LoadBalancerUpdateRequest.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = LoadBalancerUpdateRequestAssignDropletsByID.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LoadBalancerUpdateRequestAssignDropletsByIDModel(value); }
-      } catch (_) {}
-      try {
-        final value = LoadBalancerUpdateRequestAssignDropletsByTag.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LoadBalancerUpdateRequestAssignDropletsByTagModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<LoadBalancerUpdateRequest>(json, [
+        () => LoadBalancerUpdateRequestAssignDropletsByIDModel(
+          LoadBalancerUpdateRequestAssignDropletsByID.fromJson(json)
+        ),
+        () => LoadBalancerUpdateRequestAssignDropletsByTagModel(
+          LoadBalancerUpdateRequestAssignDropletsByTag.fromJson(json)
+        ),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return LoadBalancerUpdateRequestAssignDropletsByIDModel(
-        LoadBalancerUpdateRequestAssignDropletsByID.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return LoadBalancerUpdateRequestAssignDropletsByTagModel(
-        LoadBalancerUpdateRequestAssignDropletsByTag.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for LoadBalancerUpdateRequest");
   }
 }

@@ -3,12 +3,8 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
-/// Typed representation of the `PromQueryRangeResponse` API schema.
 class PromQueryRangeResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final PromQueryRangeResponseStatus status;
-  /// Required object value serialized in the `data` wire field.
   final PromMatrixData data;
 
   const PromQueryRangeResponse({required this.status, required this.data});

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// A pricing variant of a model, such as a faster serving option or a larger
 /// context window.
 ///  - MODEL_PRICING_TIER_STANDARD: Default pricing.

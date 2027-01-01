@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `OnlineMigration` API schema.
 class OnlineMigration implements SdkJsonModel {
   /// The ID of the most recent migration.
   final String? id;

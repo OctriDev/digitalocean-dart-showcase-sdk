@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required enumerated value serialized in the `compare` wire field.
 final class AlertPolicyCompare {
 
   final String value;
@@ -26,7 +25,6 @@ final class AlertPolicyCompare {
 
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 final class AlertPolicyType {
 
   final String value;
@@ -128,7 +126,6 @@ final class AlertPolicyType {
 
 }
 
-/// Required enumerated value serialized in the `window` wire field.
 final class AlertPolicyWindow {
 
   final String value;
@@ -152,7 +149,6 @@ final class AlertPolicyWindow {
 
 }
 
-/// Required enumerated value serialized in the `compare` wire field.
 final class AlertPolicyRequestCompare {
 
   final String value;
@@ -174,7 +170,6 @@ final class AlertPolicyRequestCompare {
 
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 final class AlertPolicyRequestType {
 
   final String value;
@@ -278,7 +273,6 @@ final class AlertPolicyRequestType {
 
 }
 
-/// Required enumerated value serialized in the `window` wire field.
 final class AlertPolicyRequestWindow {
 
   final String value;

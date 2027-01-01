@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// An inclusive query time window. The window must not exceed 7 days.
 class SpansTimeRange implements SdkJsonModel {
   /// A single time bound. Exactly one of `relative` or `absolute` is set.

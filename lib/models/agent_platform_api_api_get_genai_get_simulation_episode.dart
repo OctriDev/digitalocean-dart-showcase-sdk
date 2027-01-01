@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
 /// Output for getting a single episode.
 class ApiGetSimulationEpisodeOutput implements SdkJsonModel {
   /// One independent execution within a simulation run, including its trajectory and verdict.

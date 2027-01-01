@@ -20,7 +20,7 @@ Future<DedicatedInferenceResponse> dedicatedInferencesGet(ClientConfig config,
 
   return (await sdkRequest<DedicatedInferenceResponse>('GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
           config: config,
           operationId: 'dedicatedInferencesGet',
           fromJsonRaw: (value) => DedicatedInferenceResponse.fromJson(value as Map<String, dynamic>),
@@ -34,7 +34,6 @@ Future<DedicatedInferenceResponse> dedicatedInferencesGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Update an existing Dedicated Inference. Send a PATCH request to `/v2/dedicated-inferences/{dedicated_inference_id}`
 /// with updated `spec` and/or `access_tokens`. Status will move to updating and return to active when done.
@@ -54,7 +53,7 @@ Future<DedicatedInferenceUpdateAccepted>
 
   return (await sdkRequest<DedicatedInferenceUpdateAccepted>('PATCH',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
           config: config,
           body: {
             'spec': SdkUtils.optional(spec),
@@ -73,7 +72,6 @@ Future<DedicatedInferenceUpdateAccepted>
       .data;
 }
 
-
 /// Delete an existing Dedicated Inference. Send a DELETE request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}`. The response 202 Accepted indicates the request was accepted
 /// for processing.
@@ -87,7 +85,7 @@ Future<void> dedicatedInferencesDelete(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dedicatedInferencesDelete',
@@ -101,7 +99,6 @@ Future<void> dedicatedInferencesDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// List all Dedicated Inference instances for your team. Send a GET request to `/v2/dedicated-inferences`. You may
 /// filter by region and use page and per_page for pagination.
@@ -138,7 +135,6 @@ Future<AllDedicatedInferences> dedicatedInferencesList(ClientConfig config,
       .data;
 }
 
-
 /// Create a new Dedicated Inference for your team. Send a POST request to `/v2/dedicated-inferences` with a `spec`
 /// object (version, name, region, vpc, enable_public_endpoint, model_deployments) and optional `access_tokens` (e.g.
 /// hugging_face_token for gated models). The response code 202 Accepted indicates the request was accepted for
@@ -170,7 +166,6 @@ Future<DedicatedInferenceProvisioning>
       .data;
 }
 
-
 /// List all accelerators (GPUs) in use by a Dedicated Inference instance. Send a GET request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators`. Optionally filter by slug and use page/per_page
 /// for pagination.
@@ -197,8 +192,8 @@ Future<AcceleratorsList>
 
   return (await sdkRequest<AcceleratorsList>('GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/accelerators',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/accelerators',
           config: config,
           query: {'per_page': perPage, 'page': page, 'slug': slug},
           operationId: 'dedicatedInferencesListAccelerators',
@@ -213,7 +208,6 @@ Future<AcceleratorsList>
           }))
       .data;
 }
-
 
 /// Retrieve a single accelerator by ID for a Dedicated Inference instance. Send a GET request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators/{accelerator_id}`.
@@ -231,9 +225,9 @@ Future<DedicatedInferenceAccelerator>
 
   return (await sdkRequest<DedicatedInferenceAccelerator>('GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/accelerators'
-'/${SdkUtils.pathSegment('accelerator_id', acceleratorId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/accelerators'
+              '/${SdkUtils.pathSegment('accelerator_id', acceleratorId)}',
           config: config,
           operationId: 'dedicatedInferencesGetAccelerator',
           fromJsonRaw: (value) => DedicatedInferenceAccelerator.fromJson(value as Map<String, dynamic>),
@@ -248,7 +242,6 @@ Future<DedicatedInferenceAccelerator>
       .data;
 }
 
-
 /// Get the CA certificate for a Dedicated Inference instance (base64-encoded). Required for private endpoint
 /// connectivity. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/ca`.
 ///
@@ -261,8 +254,8 @@ Future<CaCertificate> dedicatedInferencesGetCa(ClientConfig config,
 
   return (await sdkRequest<CaCertificate>('GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/ca',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/ca',
           config: config,
           operationId: 'dedicatedInferencesGetCa',
           fromJsonRaw: (value) => CaCertificate.fromJson(value as Map<String, dynamic>),
@@ -276,7 +269,6 @@ Future<CaCertificate> dedicatedInferencesGetCa(ClientConfig config,
           }))
       .data;
 }
-
 
 /// List all access tokens for a Dedicated Inference instance. Token values are not returned; only id, name, created_at,
 /// and is_managed. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/tokens`.
@@ -300,8 +292,8 @@ Future<TokensList> dedicatedInferencesListTokens(ClientConfig config,
 
   return (await sdkRequest<TokensList>('GET',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/tokens',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/tokens',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dedicatedInferencesListTokens',
@@ -316,7 +308,6 @@ Future<TokensList> dedicatedInferencesListTokens(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Create a new access token for a Dedicated Inference instance. Send a POST request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}/tokens` with a `name`. The token value is returned only once in
@@ -335,8 +326,8 @@ Future<TokenCreated> dedicatedInferencesCreateTokens(ClientConfig config,
 
   return (await sdkRequest<TokenCreated>('POST',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/tokens',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/tokens',
           config: config,
           body: {'name': name},
           operationId: 'dedicatedInferencesCreateTokens',
@@ -351,7 +342,6 @@ Future<TokenCreated> dedicatedInferencesCreateTokens(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Revoke (delete) an access token for a Dedicated Inference instance. Send a DELETE request to
 /// `/v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}`.
@@ -368,8 +358,8 @@ Future<void> dedicatedInferencesDeleteTokens(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/dedicated-inferences'
-'/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
-'/tokens/${SdkUtils.pathSegment('token_id', tokenId)}',
+              '/${SdkUtils.pathSegment('dedicated_inference_id', dedicatedInferenceId)}'
+              '/tokens/${SdkUtils.pathSegment('token_id', tokenId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dedicatedInferencesDeleteTokens',
@@ -383,7 +373,6 @@ Future<void> dedicatedInferencesDeleteTokens(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Get available Dedicated Inference sizes and pricing for supported GPUs. Send a GET request to
 /// `/v2/dedicated-inferences/sizes`.
@@ -403,7 +392,6 @@ Future<DedicatedInferenceSizesResponse> dedicatedInferencesListSizes(ClientConfi
           }))
       .data;
 }
-
 
 /// Get supported GPU and model configurations for Dedicated Inference. Use this to discover supported GPU slugs and
 /// model slugs (e.g. Hugging Face). Send a GET request to `/v2/dedicated-inferences/gpu-model-config`.

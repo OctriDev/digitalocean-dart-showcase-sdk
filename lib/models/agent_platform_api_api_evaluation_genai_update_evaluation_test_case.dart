@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
-/// Typed representation of the `ApiEvaluationTestCaseMetricList` API schema.
 class ApiEvaluationTestCaseMetricList implements SdkJsonModel {
-  /// Optional array value serialized in the `metric_uuids` wire field.
   final List<String>? metricUuids;
 
   const ApiEvaluationTestCaseMetricList({this.metricUuids});

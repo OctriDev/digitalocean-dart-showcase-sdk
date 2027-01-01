@@ -3,77 +3,23 @@
 
 part of 'droplet_actions.dart';
 
-// droplet_actions domain models
 sealed class DropletActionsPostBody extends SdkUnion {
   const DropletActionsPostBody();
   factory DropletActionsPostBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DropletAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyAction(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionEnableBackupsRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionEnableBackupsRequest(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionChangeBackupPolicy.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionChangeBackupPolicy(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionRestore.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionRestore(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionResize.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionResize(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionRebuild.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionRebuild(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionRename.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionRename(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionChangeKernel.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionChangeKernel(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionSnapshot.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostBodyActionSnapshot(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<DropletActionsPostBody>(json, [
+        () => DropletActionsPostBodyAction(DropletAction.fromJson(json)),
+        () => DropletActionsPostBodyActionEnableBackupsRequest(DropletActionEnableBackupsRequest.fromJson(json)),
+        () => DropletActionsPostBodyActionChangeBackupPolicy(DropletActionChangeBackupPolicy.fromJson(json)),
+        () => DropletActionsPostBodyActionRestore(DropletActionRestore.fromJson(json)),
+        () => DropletActionsPostBodyActionResize(DropletActionResize.fromJson(json)),
+        () => DropletActionsPostBodyActionRebuild(DropletActionRebuild.fromJson(json)),
+        () => DropletActionsPostBodyActionRename(DropletActionRename.fromJson(json)),
+        () => DropletActionsPostBodyActionChangeKernel(DropletActionChangeKernel.fromJson(json)),
+        () => DropletActionsPostBodyActionSnapshot(DropletActionSnapshot.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return DropletActionsPostBodyAction(DropletAction.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return DropletActionsPostBodyActionEnableBackupsRequest(
-        DropletActionEnableBackupsRequest.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return DropletActionsPostBodyActionChangeBackupPolicy(
-        DropletActionChangeBackupPolicy.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return DropletActionsPostBodyActionRestore(DropletActionRestore.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DropletActionsPostBodyActionResize(DropletActionResize.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DropletActionsPostBodyActionRebuild(DropletActionRebuild.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DropletActionsPostBodyActionRename(DropletActionRename.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DropletActionsPostBodyActionChangeKernel(DropletActionChangeKernel.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DropletActionsPostBodyActionSnapshot(DropletActionSnapshot.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "enable_backups",

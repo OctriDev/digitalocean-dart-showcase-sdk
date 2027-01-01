@@ -3,10 +3,7 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseMetricsAuth` API schema.
 class DatabaseMetricsAuth implements SdkJsonModel {
-  /// Optional object value serialized in the `credentials` wire field.
   final DatabaseMetricsCredentials? credentials;
 
   const DatabaseMetricsAuth({this.credentials});
@@ -32,9 +29,7 @@ class DatabaseMetricsAuth implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DatabaseMetricsCredentials` API schema.
 class DatabaseMetricsCredentials implements SdkJsonModel {
-  /// Optional object value serialized in the `credentials` wire field.
   final DatabasesBasicAuthCredentials? credentials;
 
   const DatabaseMetricsCredentials({this.credentials});

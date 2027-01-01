@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `SqlMode` API schema.
 class SqlMode implements SdkJsonModel {
   /// A string specifying the configured SQL modes for the MySQL cluster.
   final String sqlMode;

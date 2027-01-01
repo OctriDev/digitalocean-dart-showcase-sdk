@@ -3,7 +3,6 @@
 
 part of 'action_gateway_tool.dart';
 
-// action_gateway_tool domain models
 /// Summarizes a released tool.
 class Tool implements SdkJsonModel {
   /// Tool name, without the provider prefix.

@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Typed representation of the `DedicatedInferenceTokenCreateRequest` API schema.
 class DedicatedInferenceTokenCreateRequest implements SdkJsonModel {
   /// Name for the new token.
   final String name;
@@ -30,7 +28,6 @@ class DedicatedInferenceTokenCreateRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `TokenCreated` API schema.
 class TokenCreated implements SdkJsonModel {
   /// Access token for authenticating to Dedicated Inference endpoints.
   final DedicatedInferenceAccessToken? token;

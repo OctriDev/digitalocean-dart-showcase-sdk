@@ -3,8 +3,6 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsFeature` API schema.
 class AddonsFeature implements SdkJsonModel {
   /// Unique identifier for the app feature.
   final int id;

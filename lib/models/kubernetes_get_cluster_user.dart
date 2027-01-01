@@ -3,8 +3,6 @@
 
 part of 'kubernetes.dart';
 
-// kubernetes domain models
-/// Optional object value serialized in the `kubernetes_cluster_user` wire field.
 class User2KubernetesClusterUser implements SdkJsonModel {
   /// The username for the cluster admin user.
   final String? username;
@@ -35,9 +33,7 @@ class User2KubernetesClusterUser implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `User2` API schema.
 class User2 implements SdkJsonModel {
-  /// Optional object value serialized in the `kubernetes_cluster_user` wire field.
   final User2KubernetesClusterUser? kubernetesClusterUser;
 
   const User2({this.kubernetesClusterUser});

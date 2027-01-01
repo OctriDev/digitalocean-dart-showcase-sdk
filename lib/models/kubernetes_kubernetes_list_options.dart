@@ -3,14 +3,9 @@
 
 part of 'kubernetes_kubernetes.dart';
 
-// kubernetes_kubernetes domain models
-/// Optional object value serialized in the `options` wire field.
 class KubernetesOptionsOptions implements SdkJsonModel {
-  /// Optional array value serialized in the `regions` wire field.
   final List<KubernetesRegion>? regions;
-  /// Optional array value serialized in the `versions` wire field.
   final List<KubernetesVersion>? versions;
-  /// Optional array value serialized in the `sizes` wire field.
   final List<KubernetesSize>? sizes;
 
   const KubernetesOptionsOptions({this.regions, this.versions, this.sizes});
@@ -45,9 +40,7 @@ class KubernetesOptionsOptions implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KubernetesOptions` API schema.
 class KubernetesOptions implements SdkJsonModel {
-  /// Optional object value serialized in the `options` wire field.
   final KubernetesOptionsOptions? options;
 
   const KubernetesOptions({this.options});
@@ -70,7 +63,6 @@ class KubernetesOptions implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KubernetesRegion` API schema.
 class KubernetesRegion implements SdkJsonModel {
   /// A DigitalOcean region where Kubernetes is available.
   final String? name;
@@ -98,7 +90,6 @@ class KubernetesRegion implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KubernetesSize` API schema.
 class KubernetesSize implements SdkJsonModel {
   /// A Droplet size available for use in a Kubernetes node pool.
   final String? name;

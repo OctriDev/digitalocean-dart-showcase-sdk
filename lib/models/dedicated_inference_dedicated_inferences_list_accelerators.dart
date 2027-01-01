@@ -3,13 +3,9 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Typed representation of the `AcceleratorsList` API schema.
 class AcceleratorsList implements SdkJsonModel {
   final List<DedicatedInferenceAccelerator>? accelerators;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AcceleratorsList({this.accelerators, this.links, required this.meta});

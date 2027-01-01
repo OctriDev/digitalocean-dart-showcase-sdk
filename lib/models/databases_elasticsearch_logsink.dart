@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `ElasticsearchLogsink` API schema.
 class ElasticsearchLogsink implements SdkJsonModel {
   /// Elasticsearch connection URL
   final String url;

@@ -3,7 +3,6 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 /// Specifies the action that will be taken on the NFS share.
 class NfsAction implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).

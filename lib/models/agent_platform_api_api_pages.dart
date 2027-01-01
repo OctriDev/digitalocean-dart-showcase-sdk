@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Information about how to reach other pages
 class ApiPages implements SdkJsonModel {
   /// First page

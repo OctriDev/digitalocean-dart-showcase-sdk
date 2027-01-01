@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Required object value serialized in the `links` wire field.
 class AllDedicatedInferencesLinks implements SdkJsonModel {
   /// Pagination links (first, prev, next, last).
   final Map<String, String>? pages;
@@ -29,7 +27,6 @@ class AllDedicatedInferencesLinks implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `meta` wire field.
 class AllDedicatedInferencesMeta implements SdkJsonModel {
   /// Total number of results.
   final int total;
@@ -52,13 +49,10 @@ class AllDedicatedInferencesMeta implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AllDedicatedInferences` API schema.
 class AllDedicatedInferences implements SdkJsonModel {
   /// Array of Dedicated Inference instances.
   final List<DedicatedInference> dedicatedInferences;
-  /// Required object value serialized in the `links` wire field.
   final AllDedicatedInferencesLinks links;
-  /// Required object value serialized in the `meta` wire field.
   final AllDedicatedInferencesMeta meta;
 
   const AllDedicatedInferences({required this.dedicatedInferences, required this.links, required this.meta});

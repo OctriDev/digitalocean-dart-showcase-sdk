@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `ApiError` API schema.
 class ApiError implements SdkJsonModel {
   /// A short identifier corresponding to the HTTP status code returned. For example, the ID for a response returning a
   /// 404 status code would be "not_found."

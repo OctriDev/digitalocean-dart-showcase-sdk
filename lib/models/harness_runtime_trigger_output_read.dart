@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// Output-delivery configuration as seen on reads. The email address and Slack webhook URL are write-only and never
 /// returned.
 class TriggerOutputRead implements SdkJsonModel {

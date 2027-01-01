@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// Response body for a spans search.
 class SpansSearchResponse implements SdkJsonModel {
   /// Matching spans. Empty when no spans match.

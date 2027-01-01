@@ -24,7 +24,6 @@ Future<AllRegistriesInfo> registriesList(ClientConfig config,
       .data;
 }
 
-
 /// To create your container registry, send a POST request to `/v2/registries`. The `name` becomes part of the URL for
 /// images stored in the registry. For example, if your registry is called `example`, an image in it will have the URL
 /// `registry.digitalocean.com/example/image:tag`.
@@ -64,7 +63,6 @@ Future<MultiregistryInfo> registriesCreate(ClientConfig config,
       .data;
 }
 
-
 /// To get information about any container registry in your account, send a GET request to
 /// `/v2/registries/{registry_name}`.
 ///
@@ -73,7 +71,7 @@ Future<MultiregistryInfo> registriesGet(ClientConfig config,
     {required String registryName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<MultiregistryInfo>('GET',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}',
           config: config,
           operationId: 'registriesGet',
           fromJsonRaw: (value) => MultiregistryInfo.fromJson(value as Map<String, dynamic>),
@@ -88,7 +86,6 @@ Future<MultiregistryInfo> registriesGet(ClientConfig config,
       .data;
 }
 
-
 /// To delete your container registry, destroying all container image data stored in it, send a DELETE request to
 /// `/v2/registries/{registry_name}`.
 ///
@@ -97,7 +94,7 @@ Future<void> registriesDelete(ClientConfig config,
     {required String registryName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'registriesDelete',
@@ -111,7 +108,6 @@ Future<void> registriesDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// In order to access your container registry with the Docker client or from a Kubernetes cluster, you will need to
 /// configure authentication. The necessary JSON configuration can be retrieved by sending a GET request to
@@ -131,8 +127,8 @@ Future<DockerCredentials> registriesGetDockerCredentials(ClientConfig config,
     {required String registryName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<DockerCredentials>('GET',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/docker-credentials',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}'
+              '/docker-credentials',
           config: config,
           operationId: 'registriesGetDockerCredentials',
           fromJsonRaw: (value) => DockerCredentials.fromJson(value as Map<String, dynamic>),
@@ -146,7 +142,6 @@ Future<DockerCredentials> registriesGetDockerCredentials(ClientConfig config,
           }))
       .data;
 }
-
 
 /// A subscription is automatically created when you configure your container registry. To get information about your
 /// subscription, send a GET request to `/v2/registries/subscription`. It is similar to GET `/v2/registry/subscription`.
@@ -166,7 +161,6 @@ Future<SubscriptionResponse> registriesGetSubscription(ClientConfig config,
           }))
       .data;
 }
-
 
 /// After creating your registry, you can switch to a different subscription tier to better suit your needs. To do this,
 /// send a POST request to `/v2/registries/subscription`. It is similar to POST `/v2/registry/subscription`.
@@ -191,7 +185,6 @@ Future<SubscriptionResponse> registriesUpdateSubscription(ClientConfig config,
       .data;
 }
 
-
 /// This endpoint serves to provide additional information as to which option values are available when creating a
 /// container registry. There are multiple subscription tiers available for container registry. Each tier allows a
 /// different number of image repositories to be created in your registry, and has a different amount of storage and
@@ -215,7 +208,6 @@ Future<RegistryOptionsResponse> registriesGetOptions(ClientConfig config,
       .data;
 }
 
-
 /// To get information about the currently-active garbage collection for a registry, send a GET request to
 /// `/v2/registry/$REGISTRY_NAME/garbage-collection`.
 ///
@@ -224,8 +216,8 @@ Future<GarbageCollectionResponse> registriesGetGarbageCollection(ClientConfig co
     {required String registryName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<GarbageCollectionResponse>('GET',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}'
+              '/garbage-collection',
           config: config,
           operationId: 'registriesGetGarbageCollection',
           fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
@@ -239,7 +231,6 @@ Future<GarbageCollectionResponse> registriesGetGarbageCollection(ClientConfig co
           }))
       .data;
 }
-
 
 /// Garbage collection enables users to clear out unreferenced blobs (layer & manifest data) after deleting one or more
 /// manifests from a repository. If there are no unreferenced blobs resulting from the deletion of one or more
@@ -259,8 +250,8 @@ Future<GarbageCollectionResponse> registriesRunGarbageCollection(ClientConfig co
     {required String registryName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<GarbageCollectionResponse>('POST',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}'
+              '/garbage-collection',
           config: config,
           operationId: 'registriesRunGarbageCollection',
           fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
@@ -274,7 +265,6 @@ Future<GarbageCollectionResponse> registriesRunGarbageCollection(ClientConfig co
           }))
       .data;
 }
-
 
 /// To get information about past garbage collections for a registry, send a GET request to
 /// `/v2/registry/$REGISTRY_NAME/garbage-collections`.
@@ -296,8 +286,8 @@ Future<GarbageCollections> registriesListGarbageCollections(ClientConfig config,
 
   return (await sdkRequest<GarbageCollections>('GET',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collections',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}'
+              '/garbage-collections',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registriesListGarbageCollections',
@@ -312,7 +302,6 @@ Future<GarbageCollections> registriesListGarbageCollections(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To cancel the currently-active garbage collection for a registry, send a PUT request to
 /// `/v2/registries/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below. It is
@@ -330,9 +319,9 @@ Future<GarbageCollectionResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<GarbageCollectionResponse>('PUT',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection'
-'/${SdkUtils.pathSegment('garbage_collection_uuid', garbageCollectionUuid)}',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}'
+              '/garbage-collection'
+              '/${SdkUtils.pathSegment('garbage_collection_uuid', garbageCollectionUuid)}',
           config: config,
           body: {'cancel': SdkUtils.optional(cancel)},
           operationId: 'registriesUpdateGarbageCollection',
@@ -347,7 +336,6 @@ Future<GarbageCollectionResponse>
           }))
       .data;
 }
-
 
 /// To list all repositories in your container registry, send a GET request to
 /// `/v2/registries/$REGISTRY_NAME/repositoriesV2`. It is similar to GET `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
@@ -373,8 +361,8 @@ Future<AllRepositoriesV2> registriesListRepositoriesV2(ClientConfig config,
 
   return (await sdkRequest<AllRepositoriesV2>('GET',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositoriesV2',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}'
+              '/repositoriesV2',
           config: config,
           query: {'per_page': perPage, 'page': page, 'page_token': pageToken},
           operationId: 'registriesListRepositoriesV2',
@@ -391,7 +379,6 @@ Future<AllRepositoriesV2> registriesListRepositoriesV2(ClientConfig config,
       .data;
 }
 
-
 /// To delete a container repository including all of its tags, send a DELETE request to
 /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME`. A successful request will receive a 204 status code
 /// with no body in response. This indicates that the request was processed successfully.
@@ -405,8 +392,8 @@ Future<void> registriesDeleteRepository(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'registriesDeleteRepository',
@@ -420,7 +407,6 @@ Future<void> registriesDeleteRepository(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all tags in one of your container registry's repository, send a GET request to
 /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your repository name contains `/`
@@ -448,8 +434,8 @@ Future<RepositoryTags> registriesListRepositoryTags(ClientConfig config,
 
   return (await sdkRequest<RepositoryTags>('GET',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registriesListRepositoryTags',
@@ -464,7 +450,6 @@ Future<RepositoryTags> registriesListRepositoryTags(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a container repository tag in on of our container registries, send a DELETE request to
 /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`. Note that if your repository name contains
@@ -485,9 +470,9 @@ Future<void> registriesDeleteRepositoryTag(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags'
-'/${SdkUtils.pathSegment('repository_tag', repositoryTag)}',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags'
+              '/${SdkUtils.pathSegment('repository_tag', repositoryTag)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'registriesDeleteRepositoryTag',
@@ -501,7 +486,6 @@ Future<void> registriesDeleteRepositoryTag(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all manifests in your container registry repository, send a GET request to
 /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your repository name contains
@@ -531,8 +515,8 @@ Future<RepositoryManifests>
 
   return (await sdkRequest<RepositoryManifests>('GET',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registriesListRepositoryManifests',
@@ -547,7 +531,6 @@ Future<RepositoryManifests>
           }))
       .data;
 }
-
 
 /// To delete a container repository manifest by digest in one of your registries, send a DELETE request to
 /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`. Note that if your repository
@@ -568,9 +551,9 @@ Future<void> registriesDeleteRepositoryManifest(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/registries'
-'/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests'
-'/${SdkUtils.pathSegment('manifest_digest', manifestDigest)}',
+              '/${SdkUtils.pathSegment('registry_name', registryName)}/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests'
+              '/${SdkUtils.pathSegment('manifest_digest', manifestDigest)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'registriesDeleteRepositoryManifest',
@@ -584,7 +567,6 @@ Future<void> registriesDeleteRepositoryManifest(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To validate that a container registry name is available for use, send a POST request to
 /// `/v2/registries/validate-name`. If the name is both formatted correctly and available, the response code will be 204

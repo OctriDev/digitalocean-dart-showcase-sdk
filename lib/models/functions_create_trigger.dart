@@ -3,8 +3,6 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `CreateTrigger` API schema.
 class CreateTrigger implements SdkJsonModel {
   /// The trigger's unique name within the namespace.
   final String name;

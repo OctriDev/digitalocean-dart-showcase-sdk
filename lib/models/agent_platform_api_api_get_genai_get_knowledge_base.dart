@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
 /// The knowledge base
 class ApiGetKnowledgeBaseOutput implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `database_status` wire field.
   final DbaasClusterStatus? databaseStatus;
   /// Knowledgebase Description
   final ApiKnowledgeBase? knowledgeBase;

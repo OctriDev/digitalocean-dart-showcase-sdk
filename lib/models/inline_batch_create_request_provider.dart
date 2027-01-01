@@ -275,7 +275,6 @@ final class ChatCompletionRequestReasoningEffort {
 
 }
 
-/// Optional enumerated value serialized in the `tool_choice` wire field.
 final class ChatCompletionRequestToolChoicePreset {
 
   final String value;

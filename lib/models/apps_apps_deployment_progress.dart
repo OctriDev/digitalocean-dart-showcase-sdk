@@ -3,22 +3,13 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeploymentProgress` API schema.
 class AppsDeploymentProgress implements SdkJsonModel {
-  /// Optional `int32`-formatted value serialized in the `error_steps` wire field.
   final int? errorSteps;
-  /// Optional `int32`-formatted value serialized in the `pending_steps` wire field.
   final int? pendingSteps;
-  /// Optional `int32`-formatted value serialized in the `running_steps` wire field.
   final int? runningSteps;
-  /// Optional array value serialized in the `steps` wire field.
   final List<AppsDeploymentProgressStep>? steps;
-  /// Optional `int32`-formatted value serialized in the `success_steps` wire field.
   final int? successSteps;
-  /// Optional array value serialized in the `summary_steps` wire field.
   final List<AppsDeploymentProgressStep>? summarySteps;
-  /// Optional `int32`-formatted value serialized in the `total_steps` wire field.
   final int? totalSteps;
 
   const AppsDeploymentProgress({

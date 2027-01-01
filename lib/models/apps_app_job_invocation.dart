@@ -3,8 +3,6 @@
 
 part of 'apps_app_job.dart';
 
-// apps_app_job domain models
-/// Optional object value serialized in the `schedule` wire field.
 class AppJobInvocationTriggerScheduledSchedule implements SdkJsonModel {
   /// The cron expression defining the schedule
   final String? cron;
@@ -38,7 +36,6 @@ class AppJobInvocationTriggerScheduledSchedule implements SdkJsonModel {
 
 /// The schedule for the job
 class AppJobInvocationTriggerScheduled implements SdkJsonModel {
-  /// Optional object value serialized in the `schedule` wire field.
   final AppJobInvocationTriggerScheduledSchedule? schedule;
 
   const AppJobInvocationTriggerScheduled({this.schedule});
@@ -69,11 +66,8 @@ class AppJobInvocationTriggerScheduled implements SdkJsonModel {
 
 /// The user who triggered the job
 class AppJobInvocationTriggerManualUser implements SdkJsonModel {
-  /// Optional `string` value serialized in the `uuid` wire field.
   final String? uuid;
-  /// Optional `email`-formatted value serialized in the `email` wire field.
   final String? email;
-  /// Optional `string` value serialized in the `full_name` wire field.
   final String? fullName;
 
   const AppJobInvocationTriggerManualUser({this.uuid, this.email, this.fullName});
@@ -131,7 +125,6 @@ class AppJobInvocationTriggerManual implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `trigger` wire field.
 class AppJobInvocationTrigger implements SdkJsonModel {
   /// The type of trigger that initiated the job invocation.
   final AppJobInvocationTriggerType? type;
@@ -176,23 +169,15 @@ class AppJobInvocationTrigger implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppJobInvocation` API schema.
 class AppJobInvocation implements SdkJsonModel {
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional `string` value serialized in the `job_name` wire field.
   final String? jobName;
-  /// Optional `string` value serialized in the `deployment_id` wire field.
   final String? deploymentId;
   /// The phase of the job invocation
   final AppJobInvocationPhase? phase;
-  /// Optional object value serialized in the `trigger` wire field.
   final AppJobInvocationTrigger? trigger;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
-  /// Optional `date-time`-formatted value serialized in the `completed_at` wire field.
   final String? completedAt;
 
   const AppJobInvocation({

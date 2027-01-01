@@ -169,7 +169,6 @@ Future<ChatCompletionResponse>
       .data;
 }
 
-
 /// Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
 ///
 /// [agent] Must be set to true for agent-based completion behavior.
@@ -305,6 +304,10 @@ Stream<ChatCompletionChunk> agentInferenceCreateChatCompletionStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => ChatCompletionChunk.fromJson(event.data as Map<String, dynamic>)));
+    yield sdkEventValue(
+      event,
+      () => sdkDecode(() => ChatCompletionChunk.fromJson(event.data as Map<String, dynamic>)),
+      errorFrames: true,
+    );
   }
 }

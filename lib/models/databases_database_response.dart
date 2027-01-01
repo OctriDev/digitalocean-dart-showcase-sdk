@@ -3,10 +3,7 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseResponse` API schema.
 class DatabaseResponse implements SdkJsonModel {
-  /// Required object value serialized in the `db` wire field.
   final Database db;
 
   const DatabaseResponse({required this.db});

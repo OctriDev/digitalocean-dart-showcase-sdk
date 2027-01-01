@@ -3,8 +3,6 @@
 
 part of 'kubernetes_associated.dart';
 
-// kubernetes_associated domain models
-/// Typed representation of the `AssociatedKubernetesResource` API schema.
 class AssociatedKubernetesResource implements SdkJsonModel {
   /// The ID of a resource associated with a Kubernetes cluster.
   final String? id;

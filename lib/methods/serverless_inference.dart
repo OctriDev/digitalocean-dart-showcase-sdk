@@ -166,7 +166,6 @@ Future<ChatCompletionResponse>
       .data;
 }
 
-
 /// Creates a model response for the given chat conversation.
 ///
 /// [messages] A list of messages comprising the conversation so far.
@@ -297,7 +296,11 @@ Stream<ChatCompletionChunk> inferenceCreateChatCompletionStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => ChatCompletionChunk.fromJson(event.data as Map<String, dynamic>)));
+    yield sdkEventValue(
+      event,
+      () => sdkDecode(() => ChatCompletionChunk.fromJson(event.data as Map<String, dynamic>)),
+      errorFrames: true,
+    );
   }
 }
 /// Send a structured list of input messages with text and/or image content, and the model will generate the next
@@ -381,7 +384,6 @@ Future<MessagesCreateResponse> inferenceCreateMessages(ClientConfig config,
       .data;
 }
 
-
 /// Send a structured list of input messages with text and/or image content, and the model will generate the next
 /// message in the conversation.
 ///
@@ -457,7 +459,11 @@ Stream<MessagesStreamEvent> inferenceCreateMessagesStream(
     },
   )) {
     if (event.data == '[DONE]') return;
-    yield sdkEventValue(event, () => sdkDecode(() => MessagesStreamEvent.fromJson(event.data as Map<String, dynamic>)));
+    yield sdkEventValue(
+      event,
+      () => sdkDecode(() => MessagesStreamEvent.fromJson(event.data as Map<String, dynamic>)),
+      errorFrames: true,
+    );
   }
 }
 /// Create vector embeddings for one or more text inputs. OpenAI-compatible request and response. Unknown fields in the
@@ -497,7 +503,6 @@ Future<EmbeddingsResponse> inferenceCreateEmbedding(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with automatic
 /// prompt optimization and enhanced visual capabilities.
@@ -582,7 +587,6 @@ Future<ImagesResponse> inferenceCreateImage(ClientConfig config,
       .data;
 }
 
-
 /// Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with automatic
 /// prompt optimization and enhanced visual capabilities.
 ///
@@ -657,6 +661,7 @@ Stream<ImageGenPartialImageEvent> inferenceCreateImageStream(
     yield sdkEventValue(
       event,
       () => sdkDecode(() => ImageGenPartialImageEvent.fromJson(event.data as Map<String, dynamic>)),
+      errorFrames: true,
     );
   }
 }
@@ -677,7 +682,6 @@ Future<ListModelsResponse> inferenceListModels(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat completion
 /// endpoints, System One returns typed answers, a truth-likelihood score, a choice from a fixed set, or a numeric
@@ -711,7 +715,6 @@ Future<SystemoneResponse> inferenceCreateSystemone(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
 /// supported text models.
@@ -795,7 +798,6 @@ Future<CreateResponseResponse> inferenceCreateResponse(ClientConfig config,
       .data;
 }
 
-
 /// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
 /// supported text models.
 ///
@@ -871,6 +873,7 @@ Stream<CreateResponseStreamResponse> inferenceCreateResponseStream(
     yield sdkEventValue(
       event,
       () => sdkDecode(() => CreateResponseStreamResponse.fromJson(event.data as Map<String, dynamic>)),
+      errorFrames: true,
     );
   }
 }
@@ -913,7 +916,6 @@ Future<AsyncInvokeResponse> inferenceCreateAsyncInvoke(ClientConfig config,
       .data;
 }
 
-
 /// Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`, `audio/wav`, and similar) or
 /// a JSON envelope with base64-encoded audio in `data[].b64_json`.
 ///
@@ -954,7 +956,6 @@ Future<SpeechResponse> inferenceCreateSpeech(ClientConfig config,
       .data;
 }
 
-
 /// Start an asynchronous video generation job from a text prompt. Poll `GET /v1/videos/{video_id}` until the job
 /// reaches a terminal status, then download the MP4 with `GET /v1/videos/{video_id}/content` or from `output.url` when
 /// present.
@@ -994,7 +995,6 @@ Future<VideoGeneration> inferenceCreateVideo(ClientConfig config,
       .data;
 }
 
-
 /// Returns the current state of a video generation job. Poll until `status` reaches a terminal value such as
 /// `completed` or `failed`.
 ///
@@ -1016,7 +1016,6 @@ Future<VideoGeneration> inferenceGetVideo(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Downloads the generated MP4 for a completed video generation job.
 ///

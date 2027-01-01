@@ -1427,6 +1427,7 @@ class AgentPlatformApiNamespace {
   /// `/v2/gen-ai/models/api_keys`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<ApiError> genaiCreateModelApiKey(
       {String? name, RequestOptions? requestOptions}) async {
     return agent_platform_api_methods.genaiCreateModelApiKey(_config, name: name, requestOptions: requestOptions);

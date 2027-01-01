@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// Pagination response.
 class TracesPaginationResponse implements SdkJsonModel {
   /// Whether more results matched the query than were returned.

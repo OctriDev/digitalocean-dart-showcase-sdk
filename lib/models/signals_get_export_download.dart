@@ -3,7 +3,6 @@
 
 part of 'signals.dart';
 
-// signals domain models
 /// A pre-signed download URL for a completed export.
 class ExportDownload implements SdkJsonModel {
   /// A temporary pre-signed URL to download the export archive.

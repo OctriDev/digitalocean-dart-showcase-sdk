@@ -51,7 +51,6 @@ Future<AllMicrovms> microvmsList(ClientConfig config,
       .data;
 }
 
-
 /// To create a MicroVM, send a POST request to `/v2/microvms`. `name` and `source` are required. Set `source.oci_ref`
 /// to create the MicroVM from a `linux/amd64` container image, or `source.checkpoint_id` to create it from a
 /// checkpoint. With `oci_ref`, `region` and `size` are also required. A MicroVM created from an image is returned with
@@ -139,7 +138,6 @@ Future<MicrovmCreated> microvmsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To list the default region, sizes, prices, account limits, and features available to your team, send a GET request
 /// to `/v2/microvms/options`.
 Future<MicrovmOptions> microvmsGetOptions(ClientConfig config,
@@ -157,7 +155,6 @@ Future<MicrovmOptions> microvmsGetOptions(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list your team's checkpoints, newest first, send a GET request to `/v2/microvms/checkpoints`. To list one
 /// MicroVM's checkpoints, add the `microvm_id` query parameter.
@@ -195,7 +192,6 @@ Future<AllCheckpoints> microvmCheckpointsList(ClientConfig config,
       .data;
 }
 
-
 /// To show information about a checkpoint, send a GET request to `/v2/microvms/checkpoints/{checkpoint_id}`.
 ///
 /// [checkpointId] The unique ID of the checkpoint.
@@ -205,7 +201,7 @@ Future<CheckpointResponse> microvmCheckpointsGet(ClientConfig config,
 
   return (await sdkRequest<CheckpointResponse>('GET',
           '/v2/microvms/checkpoints'
-'/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
+              '/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
           config: config,
           operationId: 'microvmCheckpointsGet',
           fromJsonRaw: (value) => CheckpointResponse.fromJson(value as Map<String, dynamic>),
@@ -220,7 +216,6 @@ Future<CheckpointResponse> microvmCheckpointsGet(ClientConfig config,
       .data;
 }
 
-
 /// To delete a checkpoint, send a DELETE request to `/v2/microvms/checkpoints/{checkpoint_id}`. You can no longer
 /// create MicroVMs from a deleted checkpoint. The request returns HTTP 400 while the checkpoint is still being
 /// captured. A successful request returns a `204 No Content` status code.
@@ -232,7 +227,7 @@ Future<void> microvmCheckpointsDelete(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/microvms/checkpoints'
-'/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
+              '/${SdkUtils.pathSegment('checkpoint_id', checkpointId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'microvmCheckpointsDelete',
@@ -247,7 +242,6 @@ Future<void> microvmCheckpointsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To show information about a MicroVM, send a GET request to `/v2/microvms/{microvm_id}`. The endpoint is in the
 /// `urls` entry with `default` set to `true`. Its `hostname` is empty and its `status` is `PENDING` until provisioning
@@ -274,7 +268,6 @@ Future<MicrovmResponse> microvmsGet(ClientConfig config,
       .data;
 }
 
-
 /// To delete a MicroVM and the data on its disk, send a DELETE request to `/v2/microvms/{microvm_id}`. The MicroVM's
 /// checkpoints are not deleted. A successful request returns a `204 No Content` status code.
 ///
@@ -298,7 +291,6 @@ Future<void> microvmsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To pause a MicroVM, send a POST request to `/v2/microvms/{microvm_id}/pause`. Pausing suspends the MicroVM's
 /// processes and preserves its memory, files, and processes. A paused MicroVM incurs storage charges only. The request
@@ -327,7 +319,6 @@ Future<MicrovmResponse> microvmsPostPause(ClientConfig config,
       .data;
 }
 
-
 /// To resume a paused MicroVM, send a POST request to `/v2/microvms/{microvm_id}/resume`. The request returns when the
 /// change completes. Resuming a MicroVM that is already running succeeds. The request returns HTTP 400 when the MicroVM
 /// is `creating`, `terminated`, or `failed`.
@@ -353,7 +344,6 @@ Future<MicrovmResponse> microvmsPostResume(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To run a command in a MicroVM's workload container, send a POST request to `/v2/microvms/{microvm_id}/exec`. `argv`
 /// runs directly, not through a shell, with standard input closed. If the MicroVM is paused and auto-resume is on, the
@@ -391,7 +381,6 @@ Future<ExecResponse> microvmsRunCommand(ClientConfig config,
       .data;
 }
 
-
 /// To open an interactive `/bin/sh` console in a MicroVM's workload container, open a WebSocket connection to
 /// `wss://api.digitalocean.com/v2/microvms/{microvm_id}/console`. Send the API token in the `Authorization` header of
 /// the handshake. Browsers cannot set this header, so you cannot open the console from browser JavaScript. The image
@@ -416,7 +405,7 @@ Future<ApiError> microvmsGetConsole(ClientConfig config,
 
   return (await sdkRequest<ApiError>('GET',
           '/v2/microvms/${SdkUtils.pathSegment('microvm_id', microvmId)}'
-'/console',
+              '/console',
           config: config,
           query: {'rows': rows, 'cols': cols},
           operationId: 'microvmsGetConsole',
@@ -433,7 +422,6 @@ Future<ApiError> microvmsGetConsole(ClientConfig config,
       .data;
 }
 
-
 /// To create a checkpoint of a running or paused MicroVM, send a POST request to
 /// `/v2/microvms/{microvm_id}/checkpoints`. The capture runs in the background and does not change the MicroVM's state.
 /// Poll `GET /v2/microvms/checkpoints/{checkpoint_id}` until `status` is `CHECKPOINT_AVAILABLE`.
@@ -449,7 +437,7 @@ Future<CheckpointResponse> microvmCheckpointsCreate(ClientConfig config,
 
   return (await sdkRequest<CheckpointResponse>('POST',
           '/v2/microvms/${SdkUtils.pathSegment('microvm_id', microvmId)}'
-'/checkpoints',
+              '/checkpoints',
           config: config,
           body: {'name': SdkUtils.optional(name)},
           operationId: 'microvmCheckpointsCreate',

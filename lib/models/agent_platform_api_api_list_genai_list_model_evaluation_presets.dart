@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListModelEvaluationPresetsOutput` API schema.
 class ApiListModelEvaluationPresetsOutput implements SdkJsonModel {
   /// List of explicitly saved evaluation presets (reusable configs).
   final List<ApiModelEvaluationPreset>? presets;

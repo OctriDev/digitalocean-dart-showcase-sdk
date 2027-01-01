@@ -3,13 +3,9 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `AllKernels` API schema.
 class AllKernels implements SdkJsonModel {
   final List<Kernel?>? kernels;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllKernels({this.kernels, this.links, required this.meta});

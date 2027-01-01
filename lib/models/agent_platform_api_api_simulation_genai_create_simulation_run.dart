@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Optional configuration that opts a simulation run into an evaluation. When
 /// included on the create-run request, the platform reserves a
 /// model_evaluation_run linked to this simulation run and dispatches the
@@ -14,7 +13,6 @@ class ApiSimulationEvaluationConfig implements SdkJsonModel {
   /// simulation-eligible (multi-turn) metrics; the create request is rejected
   /// if any UUID is unknown or ineligible.
   final List<String>? metricUuids;
-  /// Optional object value serialized in the `star_metric` wire field.
   final ApiStarMetric? starMetric;
 
   const ApiSimulationEvaluationConfig({this.metricUuids, this.starMetric});

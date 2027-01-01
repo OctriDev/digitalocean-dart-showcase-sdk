@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_token.dart';
 
-// agent_platform_api_api_token domain models
 /// Token pricing breakdown for a single model.
 class ApiTokenPricing implements SdkJsonModel {
   /// Cost of input tokens.
@@ -41,19 +40,12 @@ class ApiTokenPricing implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiTokenUsage` API schema.
 class ApiTokenUsage implements SdkJsonModel {
-  /// Optional `uint64`-formatted value serialized in the `total_candidate_input_tokens` wire field.
   final String? totalCandidateInputTokens;
-  /// Optional `uint64`-formatted value serialized in the `total_candidate_output_tokens` wire field.
   final String? totalCandidateOutputTokens;
-  /// Optional `uint64`-formatted value serialized in the `total_candidate_tokens` wire field.
   final String? totalCandidateTokens;
-  /// Optional `uint64`-formatted value serialized in the `total_judge_input_tokens` wire field.
   final String? totalJudgeInputTokens;
-  /// Optional `uint64`-formatted value serialized in the `total_judge_output_tokens` wire field.
   final String? totalJudgeOutputTokens;
-  /// Optional `uint64`-formatted value serialized in the `total_judge_tokens` wire field.
   final String? totalJudgeTokens;
 
   const ApiTokenUsage({

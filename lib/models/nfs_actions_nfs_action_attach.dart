@@ -3,7 +3,6 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 class NfsActionAttachParams implements SdkJsonModel {
   /// The ID of the VPC to which the NFS share will be attached
   final String vpcId;
@@ -26,7 +25,6 @@ class NfsActionAttachParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NfsActionAttach` API schema.
 class NfsActionAttach implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;

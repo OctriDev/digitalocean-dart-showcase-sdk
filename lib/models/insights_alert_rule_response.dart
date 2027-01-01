@@ -3,8 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
-/// Typed representation of the `AlertRuleResponse` API schema.
 class AlertRuleResponse implements SdkJsonModel {
   /// An Insights alert rule.
   final AlertRule alertRule;

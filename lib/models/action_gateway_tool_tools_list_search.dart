@@ -3,7 +3,6 @@
 
 part of 'action_gateway_tool.dart';
 
-// action_gateway_tool domain models
 /// Summarizes one matching tool. Input and output schemas are omitted; the tool catalog (`GET
 /// /v2/action-gateway/tools`) carries them.
 class ToolSearchResult implements SdkJsonModel {

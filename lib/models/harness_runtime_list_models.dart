@@ -3,12 +3,8 @@
 
 part of 'harness_runtime_list.dart';
 
-// harness_runtime_list domain models
-/// Typed representation of the `ListAgentConfigsResponse` API schema.
 class ListAgentConfigsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `configs` wire field.
   final List<AgentConfigSummary>? configs;
-  /// Optional `string` value serialized in the `next_page_token` wire field.
   final String? nextPageToken;
 
   const ListAgentConfigsResponse({this.configs, this.nextPageToken});
@@ -38,7 +34,6 @@ class ListAgentConfigsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListCheckpointsResponse` API schema.
 class ListCheckpointsResponse implements SdkJsonModel {
   /// Newest first.
   final List<Checkpoint>? checkpoints;
@@ -69,9 +64,7 @@ class ListCheckpointsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListReusableSessionsResponse` API schema.
 class ListReusableSessionsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `sessions` wire field.
   final List<ReusableSession>? sessions;
   /// Opaque cursor for the next page. Empty when there are no further pages.
   final String? nextPageToken;
@@ -104,11 +97,8 @@ class ListReusableSessionsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListTemplateBuildsResponse` API schema.
 class ListTemplateBuildsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `builds` wire field.
   final List<SandboxTemplateBuild>? builds;
-  /// Optional `string` value serialized in the `next_page_token` wire field.
   final String? nextPageToken;
 
   const ListTemplateBuildsResponse({this.builds, this.nextPageToken});
@@ -138,11 +128,8 @@ class ListTemplateBuildsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListTemplatesResponse` API schema.
 class ListTemplatesResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `templates` wire field.
   final List<SandboxTemplate>? templates;
-  /// Optional `string` value serialized in the `next_page_token` wire field.
   final String? nextPageToken;
 
   const ListTemplatesResponse({this.templates, this.nextPageToken});
@@ -169,9 +156,7 @@ class ListTemplatesResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListTriggerExecutionsResponse` API schema.
 class ListTriggerExecutionsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `executions` wire field.
   final List<TriggerExecution>? executions;
   /// Opaque cursor for the next page. Empty when there are no further pages.
   final String? nextPageToken;
@@ -206,9 +191,7 @@ class ListTriggerExecutionsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListTriggersResponse` API schema.
 class ListTriggersResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `triggers` wire field.
   final List<Trigger>? triggers;
   /// Opaque cursor for the next page. Empty when there are no further pages.
   final String? nextPageToken;
@@ -237,9 +220,7 @@ class ListTriggersResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListWebhookProvidersResponse` API schema.
 class ListWebhookProvidersResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `providers` wire field.
   final List<WebhookProvider>? providers;
 
   const ListWebhookProvidersResponse({this.providers});

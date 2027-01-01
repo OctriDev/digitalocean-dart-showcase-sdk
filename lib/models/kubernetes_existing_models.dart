@@ -3,10 +3,7 @@
 
 part of 'kubernetes_existing.dart';
 
-// kubernetes_existing domain models
-/// Typed representation of the `ExistingCluster` API schema.
 class ExistingCluster implements SdkJsonModel {
-  /// Optional object value serialized in the `kubernetes_cluster` wire field.
   final ClusterRead? kubernetesCluster;
 
   const ExistingCluster({this.kubernetesCluster});
@@ -32,9 +29,7 @@ class ExistingCluster implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ExistingNodePool` API schema.
 class ExistingNodePool implements SdkJsonModel {
-  /// Optional object value serialized in the `node_pool` wire field.
   final KubernetesNodePool? nodePool;
 
   const ExistingNodePool({this.nodePool});

@@ -3,8 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Typed representation of the `VolumesExt4` API schema.
 class VolumesExt4 implements SdkJsonModel {
   /// The unique identifier for the block storage volume.
   final String? id;

@@ -3,7 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
 /// An object specifying sticky sessions settings for the load balancer.
 class StickySessions implements SdkJsonModel {
   /// An attribute indicating how and if requests from a client will be persistently served by the same backend Droplet.

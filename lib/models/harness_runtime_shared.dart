@@ -3,7 +3,6 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
 /// Present iff kind=cron.
 class CronConfig implements SdkJsonModel {
   /// Cron expression; must parse with the scanner's cron library.

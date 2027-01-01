@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_create.dart';
 
-// serverless_inference_create domain models
 /// Request body to start an asynchronous video generation job.
 class CreateVideoRequest implements SdkJsonModel {
   /// The video generation model to use.

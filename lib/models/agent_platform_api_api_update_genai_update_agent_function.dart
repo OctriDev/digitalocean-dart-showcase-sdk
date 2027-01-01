@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Information about updating an agent function
 class ApiUpdateAgentFunctionInputPublic implements SdkJsonModel {
   /// Agent id

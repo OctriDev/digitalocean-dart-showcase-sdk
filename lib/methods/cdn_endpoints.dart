@@ -35,7 +35,6 @@ Future<AllCdnEndpoints> cdnListEndpoints(ClientConfig config,
       .data;
 }
 
-
 /// To create a new CDN endpoint, send a POST request to `/v2/cdn/endpoints`. The origin attribute must be set to the
 /// fully qualified domain name (FQDN) of a DigitalOcean Space. Optionally, the TTL may be configured by setting the
 /// `ttl` attribute. A custom subdomain may be configured by specifying the `custom_domain` and `certificate_id`
@@ -80,7 +79,6 @@ Future<ExistingEndpoint> cdnCreateEndpoint(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing CDN endpoint, send a GET request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
 ///
 /// [cdnId] A unique identifier for a CDN endpoint.
@@ -103,7 +101,6 @@ Future<ExistingEndpoint> cdnGetEndpoint(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the TTL, certificate ID, or the FQDN of the custom subdomain for an existing CDN endpoint, send a PUT
 /// request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
@@ -148,7 +145,6 @@ Future<ExistingEndpoint> cdnUpdateEndpoints(ClientConfig config,
       .data;
 }
 
-
 /// To delete a specific CDN endpoint, send a DELETE request to `/v2/cdn/endpoints/$ENDPOINT_ID`. A status of 204 will
 /// be given. This indicates that the request was processed successfully, but that no response body is needed.
 ///
@@ -172,7 +168,6 @@ Future<void> cdnDeleteEndpoint(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To purge cached content from a CDN endpoint, send a DELETE request to `/v2/cdn/endpoints/$ENDPOINT_ID/cache`. The
 /// body of the request should include a `files` attribute containing a list of cached file paths to be purged. A path

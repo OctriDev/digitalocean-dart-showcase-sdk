@@ -36,7 +36,6 @@ Future<BatchFileCreateResponse> inferenceCreateBatchFile(ClientConfig config,
       .data;
 }
 
-
 /// Uploads raw JSONL bytes to the presigned URL returned by `POST /v1/batches/files`. Use the returned `upload_url`
 /// verbatim and send the bytes as `application/octet-stream` or omit `Content-Type` to avoid signature mismatches. The
 /// upload must complete before `POST /v1/batches` checks the object with a `HEAD` request.
@@ -66,7 +65,6 @@ Future<void> inferenceUploadBatchFile(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Submits a batch job against a previously uploaded JSONL input file. The upload must have completed before this call;
 /// otherwise the request is rejected. Supply a unique `request_id` to make the submission idempotent — retries with the
@@ -122,7 +120,6 @@ Future<Batch> inferenceCreateBatch(ClientConfig config,
       .data;
 }
 
-
 /// Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and `after` to
 /// page forward using the `last_id` from the previous response.
 ///
@@ -158,8 +155,6 @@ Future<BatchListResponse> inferenceListBatches(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and `after` to
 /// page forward using the `last_id` from the previous response.
@@ -210,7 +205,6 @@ Stream<SdkPage<BatchListResponse, Batch>> inferenceListBatchesPages(
   }
 }
 
-
 /// Returns the current state of a batch job. Poll until `status` reaches a terminal value (`completed`, `failed`,
 /// `expired`, or `cancelled`).
 ///
@@ -235,7 +229,6 @@ Future<Batch> inferenceGetBatch(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns short-lived presigned download URLs for the output (and optional error sidecar) of a completed batch job. If
 /// results are not yet ready, the response sets `result_available: false` or returns `412 Precondition Failed`; in both
@@ -264,7 +257,6 @@ Future<BatchResultsResponse> inferenceGetBatchResults(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Requests cancellation of a batch job. The job transitions to `cancelling` and, once in-flight requests drain, to
 /// `cancelled`. Jobs already in a terminal state (`completed`, `failed`, `expired`, `cancelled`) cannot be cancelled

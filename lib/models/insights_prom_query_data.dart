@@ -3,10 +3,7 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
-/// Typed representation of the `PromQueryData` API schema.
 class PromQueryData implements SdkJsonModel {
-  /// Required enumerated value serialized in the `resultType` wire field.
   final PromQueryDataResultType resultType;
   /// Result payload shape depends on `resultType`. `vector` and `matrix` are series arrays. `scalar` and `string` both
   /// use a `[timestamp, value]` sample pair.

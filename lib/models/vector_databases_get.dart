@@ -3,8 +3,6 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
-/// Typed representation of the `VectordbGetVectorDBResponse` API schema.
 class VectordbGetVectorDBResponse implements SdkJsonModel {
   /// VectorDB represents a provisioned vector database instance.
   final VectordbVectorDB? vectorDb;

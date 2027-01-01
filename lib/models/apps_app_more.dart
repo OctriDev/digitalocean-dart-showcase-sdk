@@ -3,49 +3,32 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
 /// An application's configuration and status.
 class App implements SdkJsonModel {
-  /// Optional object value serialized in the `active_deployment` wire field.
   final AppsDeployment? activeDeployment;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `default_ingress` wire field.
   final String? defaultIngress;
-  /// Optional array value serialized in the `domains` wire field.
   final List<AppsDomain>? domains;
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional object value serialized in the `in_progress_deployment` wire field.
   final AppsDeployment? inProgressDeployment;
-  /// Optional `date-time`-formatted value serialized in the `last_deployment_created_at` wire field.
   final String? lastDeploymentCreatedAt;
-  /// Optional `string` value serialized in the `live_domain` wire field.
   final String? liveDomain;
-  /// Optional `string` value serialized in the `live_url` wire field.
   final String? liveUrl;
-  /// Optional `string` value serialized in the `live_url_base` wire field.
   final String? liveUrlBase;
-  /// Optional `string` value serialized in the `owner_uuid` wire field.
   final String? ownerUuid;
   /// The most recent pending deployment. For CreateApp and UpdateApp transactions this is guaranteed to reflect the
   /// associated deployment.
   final AppsDeployment? pendingDeployment;
   /// Requires `project:read` scope.
   final String? projectId;
-  /// Optional object value serialized in the `region` wire field.
   final AppsRegion? region;
   /// The desired configuration of an application.
   final AppSpec spec;
-  /// Optional `string` value serialized in the `tier_slug` wire field.
   final String? tierSlug;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
   /// The deployment that the app is pinned to.
   final AppsDeployment? pinnedDeployment;
-  /// Optional array value serialized in the `dedicated_ips` wire field.
   final List<AppsDedicatedEgressIp>? dedicatedIps;
-  /// Optional object value serialized in the `vpc` wire field.
   final AppsVpc? vpc;
 
   const App({

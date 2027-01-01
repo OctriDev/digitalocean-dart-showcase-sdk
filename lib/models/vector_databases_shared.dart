@@ -3,12 +3,10 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
 /// VectorDB represents a provisioned vector database instance.
 class VectordbVectorDB implements SdkJsonModel {
   /// VectorDBConfig holds optional, advanced cluster settings.
   final VectordbVectorDBConfig? config;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
   /// VectorDBEndpoints contains the connection endpoints for a vector database instance.
   final VectordbVectorDBEndpoints? endpoints;
@@ -16,7 +14,6 @@ class VectordbVectorDB implements SdkJsonModel {
   /// instance was created directly via CreateVectorDB. Read-only and set by
   /// the platform at fork time; never modifiable through UpdateVectorDB.
   final String? forkedFromId;
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
   /// Backup_id of the most recent restore initiated against this instance.
   /// Empty if no restore has ever been triggered. Lets callers recover the
@@ -24,21 +21,16 @@ class VectordbVectorDB implements SdkJsonModel {
   /// to retain the RestoreBackupResponse themselves. Use it with
   /// GetRestoreStatus to fetch the live status.
   final String? lastRestoreId;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `owner_uuid` wire field.
   final String? ownerUuid;
   /// Project this database belongs to.
   final String? projectId;
-  /// Optional `string` value serialized in the `region` wire field.
   final String? region;
   /// Resource tier: small, medium, or large.
   final String? size;
   /// Lifecycle state: pending, creating, active, errored, or deleting.
   final String? status;
-  /// Optional array value serialized in the `tags` wire field.
   final List<String>? tags;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const VectordbVectorDB({
@@ -149,7 +141,6 @@ class VectordbVectorDB implements SdkJsonModel {
 class VectordbVectorDBConfig implements SdkJsonModel {
   /// Default vector compression for new collections: rq, pq, bq, or sq. Empty means platform default (rq).
   final String? defaultQuantization;
-  /// Optional `boolean` value serialized in the `enable_auto_schema` wire field.
   final bool? enableAutoSchema;
   /// The Vector Database version running on the cluster.
   final String? weaviateVersion;

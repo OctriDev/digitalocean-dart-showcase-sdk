@@ -3,8 +3,6 @@
 
 part of 'byoip_prefixes.dart';
 
-// byoip_prefixes domain models
-/// Required object value serialized in the `validations[]` wire field.
 class ByoipPrefixValidationsItem implements SdkJsonModel {
   /// Name of the validation
   final String? name;
@@ -41,7 +39,6 @@ class ByoipPrefixValidationsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ByoipPrefix` API schema.
 class ByoipPrefix implements SdkJsonModel {
   /// Unique identifier for the BYOIP prefix
   final String? uuid;

@@ -3,8 +3,6 @@
 
 part of 'security.dart';
 
-// security domain models
-/// Typed representation of the `SuppressedResource` API schema.
 class SuppressedResource implements SdkJsonModel {
   /// Unique identifier for the suppressed resource.
   final String? id;

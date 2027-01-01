@@ -3,8 +3,6 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `AccessKey` API schema.
 class AccessKey implements SdkJsonModel {
   /// The access key's unique identifier with prefix 'dof_v1_'.
   final String? id;
@@ -59,9 +57,7 @@ class AccessKey implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NamespaceCreated` API schema.
 class NamespaceCreated implements SdkJsonModel {
-  /// Optional object value serialized in the `namespace` wire field.
   final NamespaceInfo? namespace;
 
   const NamespaceCreated({this.namespace});
@@ -82,7 +78,6 @@ class NamespaceCreated implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NamespaceInfo` API schema.
 class NamespaceInfo implements SdkJsonModel {
   /// The namespace's API hostname. Each function in a namespace is provided an endpoint at the namespace's hostname.
   final String? apiHost;
@@ -170,7 +165,6 @@ class NamespaceInfo implements SdkJsonModel {
 
 /// Optional data to be sent to function while triggering the function.
 class ScheduledDetailsBody implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
 
   const ScheduledDetailsBody({this.name});
@@ -223,7 +217,6 @@ class ScheduledDetails implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `scheduled_runs` wire field.
 class TriggerInfoScheduledRuns implements SdkJsonModel {
   /// Indicates last run time. null value indicates trigger not run yet.
   final String? lastRunAt;
@@ -254,7 +247,6 @@ class TriggerInfoScheduledRuns implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `TriggerInfo` API schema.
 class TriggerInfo implements SdkJsonModel {
   /// A unique string format of UUID with a prefix fn-.
   final String? namespace;
@@ -272,7 +264,6 @@ class TriggerInfo implements SdkJsonModel {
   final String? updatedAt;
   /// Trigger details for SCHEDULED type, where body is optional.
   final ScheduledDetails? scheduledDetails;
-  /// Optional object value serialized in the `scheduled_runs` wire field.
   final TriggerInfoScheduledRuns? scheduledRuns;
 
   const TriggerInfo({
@@ -357,9 +348,7 @@ class TriggerInfo implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `TriggerResponse` API schema.
 class TriggerResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `trigger` wire field.
   final TriggerInfo? trigger;
 
   const TriggerResponse({this.trigger});

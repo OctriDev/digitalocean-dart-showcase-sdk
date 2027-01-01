@@ -3,23 +3,18 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Model Evaluation Run Detail - full view returned when fetching a specific run.
 class ApiModelEvaluationRunDetail implements SdkJsonModel {
   /// Inference configuration for the candidate model during evaluation.
   final ApiCandidateInferenceConfig? candidateInferenceConfig;
-  /// Optional `string` value serialized in the `candidate_model_name` wire field.
   final String? candidateModelName;
   /// Whether the candidate is a served model (serverless platform, a dedicated
   /// deployment, or a model router) or an OHS-hosted agent config.
   final ApiCandidateModelSource? candidateModelSource;
   /// Candidate model being evaluated.
   final String? candidateModelUuid;
-  /// Optional `date-time`-formatted value serialized in the `completed_at` wire field.
   final String? completedAt;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `dataset_name` wire field.
   final String? datasetName;
   /// Dataset used for the evaluation.
   final String? datasetUuid;
@@ -28,13 +23,10 @@ class ApiModelEvaluationRunDetail implements SdkJsonModel {
   final int? epochs;
   /// Error description if the run failed or partially succeeded.
   final String? errorDescription;
-  /// Optional `string` value serialized in the `eval_preset_name` wire field.
   final String? evalPresetName;
-  /// Optional `string` value serialized in the `eval_preset_uuid` wire field.
   final String? evalPresetUuid;
   /// UUID of the evaluation run.
   final String? evalRunUuid;
-  /// Optional `string` value serialized in the `judge_model_name` wire field.
   final String? judgeModelName;
   /// Judge model used to score responses.
   final String? judgeModelUuid;
@@ -49,9 +41,7 @@ class ApiModelEvaluationRunDetail implements SdkJsonModel {
   final ApiModelEvaluationRunProgress? progress;
   /// Aggregated result summary for a completed model evaluation run.
   final ApiModelEvaluationRunResultSummary? resultSummary;
-  /// Optional object value serialized in the `star_metric` wire field.
   final ApiStarMetric? starMetric;
-  /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
   /// Model Evaluation Run Statuses
   final ApiModelEvaluationRunStatus? status;

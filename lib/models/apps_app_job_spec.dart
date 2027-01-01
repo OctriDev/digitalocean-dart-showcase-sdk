@@ -3,20 +3,13 @@
 
 part of 'apps_app_job.dart';
 
-// apps_app_job domain models
-/// Typed representation of the `AppJobSpec` API schema.
 class AppJobSpec implements SdkJsonModel {
   /// The name. Must be unique across all components within the same app.
   final String name;
-  /// Optional object value serialized in the `git` wire field.
   final AppsGitSourceSpec? git;
-  /// Optional object value serialized in the `github` wire field.
   final AppsGithubSourceSpec? github;
-  /// Optional object value serialized in the `gitlab` wire field.
   final AppsGitlabSourceSpec? gitlab;
-  /// Optional object value serialized in the `bitbucket` wire field.
   final AppsBitbucketSourceSpec? bitbucket;
-  /// Optional object value serialized in the `image` wire field.
   final AppsImageSourceSpec? image;
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
@@ -45,7 +38,6 @@ class AppJobSpec implements SdkJsonModel {
   /// - POST_DEPLOY: Indicates a job that runs after an app deployment.
   /// - FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
   final AppJobSpecKind? kind;
-  /// Optional object value serialized in the `termination` wire field.
   final AppJobSpecTermination? termination;
 
   const AppJobSpec({

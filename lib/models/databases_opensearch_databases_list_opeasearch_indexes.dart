@@ -3,8 +3,6 @@
 
 part of 'databases_opensearch.dart';
 
-// databases_opensearch domain models
-/// Typed representation of the `OpensearchIndex` API schema.
 class OpensearchIndex implements SdkJsonModel {
   /// The name of the opensearch index.
   final String? indexName;
@@ -81,7 +79,6 @@ class OpensearchIndex implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `OpensearchIndexBase` API schema.
 class OpensearchIndexBase implements SdkJsonModel {
   /// The name of the opensearch index.
   final String? indexName;
@@ -136,9 +133,7 @@ class OpensearchIndexBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `OpensearchIndexes` API schema.
 class OpensearchIndexes implements SdkJsonModel {
-  /// Optional array value serialized in the `indexes` wire field.
   final List<OpensearchIndex>? indexes;
 
   const OpensearchIndexes({this.indexes});

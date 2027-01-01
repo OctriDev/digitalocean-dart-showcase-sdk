@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Public parameters for creating a scenario set from a Common Scenario & Goal Library entry.
 class ApiCreateScenarioSetFromLibraryInputPublic implements SdkJsonModel {
   /// UUID of the library entry to copy.

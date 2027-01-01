@@ -35,7 +35,6 @@ Future<FloatingIpList> floatingIpsList(ClientConfig config,
       .data;
 }
 
-
 /// Creates a floating IP assigned to a Droplet or reserved to a region. Supply `droplet_id` to assign it to a Droplet,
 /// or supply `region` to reserve it; `project_id` can associate a region-reserved floating IP with a project. A 202
 /// response returns the floating IP object and, when assigning it to a Droplet, links to the Droplet and assignment
@@ -61,7 +60,6 @@ Future<FloatingIpCreated> floatingIpsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To show information about a floating IP, send a GET request to `/v2/floating_ips/$FLOATING_IP_ADDR`.
 ///
 /// [floatingIp] A floating IP address.
@@ -82,7 +80,6 @@ Future<FloatingIpResponse> floatingIpsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a floating IP and remove it from your account, send a DELETE request to
 /// `/v2/floating_ips/$FLOATING_IP_ADDR`. A successful request will receive a 204 status code with no body in response.

@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Typed representation of the `DedicatedInferenceResponse` API schema.
 class DedicatedInferenceResponse implements SdkJsonModel {
   /// A Dedicated Inference instance.
   final DedicatedInference? dedicatedInference;

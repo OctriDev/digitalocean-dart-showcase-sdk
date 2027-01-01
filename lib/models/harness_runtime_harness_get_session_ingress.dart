@@ -3,7 +3,6 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
 /// PENDING: route not yet published, URL not servable. READY: servable. There is no failed state; the substrate retries
 /// until READY.
 final class IngressUrlState {

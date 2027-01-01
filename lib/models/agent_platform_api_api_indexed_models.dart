@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_indexed.dart';
 
-// agent_platform_api_api_indexed domain models
-/// Typed representation of the `ApiIndexedDataSource` API schema.
 class ApiIndexedDataSource implements SdkJsonModel {
   /// Timestamp when data source completed indexing
   final String? completedAt;
@@ -26,7 +24,6 @@ class ApiIndexedDataSource implements SdkJsonModel {
   final String? skippedItemCount;
   /// Timestamp when data source started indexing
   final String? startedAt;
-  /// Optional enumerated value serialized in the `status` wire field.
   final ApiIndexedDataSourceStatus? status;
   /// Total size of files in data source in bytes
   final String? totalBytes;
@@ -152,7 +149,6 @@ class ApiIndexedDataSource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiIndexedDataSourceStatus` API schema.
 final class ApiIndexedDataSourceStatus {
 
   final String value;

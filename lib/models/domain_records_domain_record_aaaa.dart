@@ -3,8 +3,6 @@
 
 part of 'domain_records.dart';
 
-// domain_records domain models
-/// Typed representation of the `DomainRecordAaaa` API schema.
 class DomainRecordAaaa implements SdkJsonModel {
   /// A unique identifier for each domain record.
   final int? id;

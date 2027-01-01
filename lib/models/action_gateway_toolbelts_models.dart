@@ -3,7 +3,6 @@
 
 part of 'action_gateway_toolbelts.dart';
 
-// action_gateway_toolbelts domain models
 final class ToolbeltsListStatus {
 
   final String value;

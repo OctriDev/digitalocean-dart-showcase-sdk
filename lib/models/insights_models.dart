@@ -3,7 +3,6 @@
 
 part of 'insights.dart';
 
-// insights domain models
 /// Email notification channel configuration. Recipients must be verified team
 /// member email addresses.
 class EmailNotificationConfig implements SdkJsonModel {

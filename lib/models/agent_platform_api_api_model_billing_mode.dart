@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Whether rates apply to real-time or batch requests.
 ///  - MODEL_BILLING_MODE_INTERACTIVE: Real-time request pricing.
 ///  - MODEL_BILLING_MODE_BATCH: Discounted pricing for asynchronous batch requests.

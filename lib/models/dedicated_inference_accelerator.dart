@@ -3,7 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
 /// A Dedicated Inference accelerator (GPU) in use by an instance.
 class DedicatedInferenceAccelerator implements SdkJsonModel {
   /// Unique ID of the accelerator.
@@ -16,7 +15,6 @@ class DedicatedInferenceAccelerator implements SdkJsonModel {
   final String? role;
   /// Status of the accelerator.
   final String? status;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
 
   const DedicatedInferenceAccelerator({this.id, this.name, this.slug, this.role, this.status, this.createdAt});

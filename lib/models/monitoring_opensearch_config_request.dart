@@ -3,12 +3,9 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
 /// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
 class OpensearchConfigRequestCredentials implements SdkJsonModel {
-  /// Optional `string` value serialized in the `username` wire field.
   final String? username;
-  /// Optional `string` value serialized in the `password` wire field.
   final String? password;
 
   const OpensearchConfigRequestCredentials({this.username, this.password});
@@ -36,7 +33,6 @@ class OpensearchConfigRequestCredentials implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `OpensearchConfigRequest` API schema.
 class OpensearchConfigRequest implements SdkJsonModel {
   /// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
   final OpensearchConfigRequestCredentials? credentials;

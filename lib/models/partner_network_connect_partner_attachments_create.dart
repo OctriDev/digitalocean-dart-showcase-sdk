@@ -3,7 +3,6 @@
 
 part of 'partner_network_connect.dart';
 
-// partner_network_connect domain models
 /// Optional BGP configurations
 class PartnerAttachmentWritableBgp implements SdkJsonModel {
   /// IP of the DO router
@@ -58,7 +57,6 @@ class PartnerAttachmentWritableBgp implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PartnerAttachmentWritable` API schema.
 class PartnerAttachmentWritable implements SdkJsonModel {
   /// The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and
   /// periods.
@@ -67,7 +65,6 @@ class PartnerAttachmentWritable implements SdkJsonModel {
   final PartnerAttachmentWritableConnectionBandwidthInMbps connectionBandwidthInMbps;
   /// The region to create the partner attachment.
   final PartnerAttachmentWritableRegion region;
-  /// Required `string` value serialized in the `naas_provider` wire field.
   final String naasProvider;
   /// An array of VPCs IDs.
   final List<String> vpcIds;

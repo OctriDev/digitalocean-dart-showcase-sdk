@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
-/// Typed representation of the `ApiDeleteAgentAPIKeyOutput` API schema.
 class ApiDeleteAgentAPIKeyOutput implements SdkJsonModel {
   /// Agent API Key Info
   final ApiAgentAPIKeyInfo? apiKeyInfo;

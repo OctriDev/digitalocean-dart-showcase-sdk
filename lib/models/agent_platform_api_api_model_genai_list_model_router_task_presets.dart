@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Task preset that can be referenced by slug in model router policies.
 class ApiModelRouterTaskPreset implements SdkJsonModel {
   /// Higher-level grouping used by the UI

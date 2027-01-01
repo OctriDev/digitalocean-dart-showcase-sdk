@@ -3,14 +3,11 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
-/// Typed representation of the `PromMatrixSample` API schema.
 class PromMatrixSample implements SdkJsonModel {
   /// Metric labels as key/value pairs. By default, metric names in responses use Prometheus underscored spelling (for
   /// example `do_droplets_cpu_time`), even when the request used a dotted selector (for example
   /// `do.droplets.cpu_time`).
   final Map<String, dynamic> metric;
-  /// Required array value serialized in the `values` wire field.
   final List<List<PromSampleItem>> values;
 
   const PromMatrixSample({required this.metric, required this.values});

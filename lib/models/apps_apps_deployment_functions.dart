@@ -3,10 +3,7 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeploymentFunctions` API schema.
 class AppsDeploymentFunctions implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
   /// The commit hash of the repository that was used to build this functions component.
   final String? sourceCommitHash;

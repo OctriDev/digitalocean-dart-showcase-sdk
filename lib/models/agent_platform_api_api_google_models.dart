@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api_google.dart';
 
-// agent_platform_api_api_google domain models
 /// Google Drive Data Source
 class ApiGoogleDriveDataSource implements SdkJsonModel {
-  /// Optional `string` value serialized in the `folder_id` wire field.
   final String? folderId;
   /// Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/google/tokens
   /// for reference.
@@ -38,7 +36,6 @@ class ApiGoogleDriveDataSource implements SdkJsonModel {
 
 /// Google Drive Data Source for Display
 class ApiGoogleDriveDataSourceDisplay implements SdkJsonModel {
-  /// Optional `string` value serialized in the `folder_id` wire field.
   final String? folderId;
   /// Name of the selected folder if available
   final String? folderName;

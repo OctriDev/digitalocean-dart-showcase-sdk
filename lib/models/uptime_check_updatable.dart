@@ -3,8 +3,6 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `CheckUpdatable` API schema.
 class CheckUpdatable implements SdkJsonModel {
   /// A human-friendly display name.
   final String? name;

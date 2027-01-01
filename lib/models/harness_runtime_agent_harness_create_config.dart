@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_agent.dart';
 
-// harness_runtime_agent domain models
 /// Environment Config create body. Credentials are not request fields: every secret is declared in the environment spec
 /// under secrets (or legacy spec.secrets), with tenantSecret slots carrying plaintext in a write-only value extracted
 /// into Secrets Manager and never returned.

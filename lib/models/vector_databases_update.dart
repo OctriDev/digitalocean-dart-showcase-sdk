@@ -3,8 +3,6 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
-/// Typed representation of the `VectordbUpdateVectorDBRequest` API schema.
 class VectordbUpdateVectorDBRequest implements SdkJsonModel {
   /// VectorDBConfig holds optional, advanced cluster settings.
   final VectordbVectorDBConfig? config;
@@ -46,7 +44,6 @@ class VectordbUpdateVectorDBRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VectordbUpdateVectorDBResponse` API schema.
 class VectordbUpdateVectorDBResponse implements SdkJsonModel {
   /// VectorDB represents a provisioned vector database instance.
   final VectordbVectorDB? vectorDb;

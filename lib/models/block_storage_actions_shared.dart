@@ -3,8 +3,6 @@
 
 part of 'block_storage_actions.dart';
 
-// block_storage_actions domain models
-/// Typed representation of the `VolumeAction` API schema.
 class VolumeAction implements SdkJsonModel {
   /// This is the type of action that the object represents. For example, this could be "transfer" to represent the
   /// state of an image transfer action.
@@ -21,7 +19,6 @@ class VolumeAction implements SdkJsonModel {
   final String? completedAt;
   /// The type of resource that the action is associated with.
   final String? resourceType;
-  /// Optional object value serialized in the `region` wire field.
   final Region? region;
   /// A human-readable string that is used as a unique identifier for each region.
   final String? regionSlug;
@@ -100,7 +97,6 @@ class VolumeAction implements SdkJsonModel {
 
 // VolumeActionDropletId = int
 
-/// Typed representation of the `VolumeActionPostAttach` API schema.
 class VolumeActionPostAttach implements SdkJsonModel {
   /// The volume action to initiate.
   final VolumeActionPostBaseType type;
@@ -162,7 +158,6 @@ class VolumeActionPostAttach implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VolumeActionPostBase` API schema.
 class VolumeActionPostBase implements SdkJsonModel {
   /// The volume action to initiate.
   final VolumeActionPostBaseType type;
@@ -196,7 +191,6 @@ class VolumeActionPostBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VolumeActionPostDetach` API schema.
 class VolumeActionPostDetach implements SdkJsonModel {
   /// The volume action to initiate.
   final VolumeActionPostBaseType type;
@@ -240,9 +234,7 @@ class VolumeActionPostDetach implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VolumeActionResponse` API schema.
 class VolumeActionResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `action` wire field.
   final VolumeAction? action;
 
   const VolumeActionResponse({this.action});

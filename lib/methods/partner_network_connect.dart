@@ -38,7 +38,6 @@ Future<AllPartnerAttachments> partnerAttachmentsList(ClientConfig config,
       .data;
 }
 
-
 /// Creates a partner attachment that connects VPCs through a partner network provider. Supply `name`,
 /// `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`; the name must use alphanumeric characters,
 /// dashes, or periods, and the bandwidth and region must be supported values. A 202 response returns attachment
@@ -51,8 +50,6 @@ Future<AllPartnerAttachments> partnerAttachmentsList(ClientConfig config,
 ///   contain alphanumeric characters, dashes, and periods.
 /// [connectionBandwidthInMbps] Bandwidth (in Mbps) of the connection.
 /// [region] The region to create the partner attachment.
-/// [naasProvider] Required `string` value serialized in the `naas_provider`
-///   wire field.
 /// [vpcIds] An array of VPCs IDs.
 /// [parentUuid] Optional associated partner attachment UUID
 /// [bgp] Optional BGP configurations
@@ -97,7 +94,6 @@ Future<SinglePartnerAttachment> partnerAttachmentsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To get the details of a partner attachment, send a `GET` request to
 /// `/v2/partner_network_connect/attachments/{pa_id}`.
 ///
@@ -106,7 +102,7 @@ Future<SinglePartnerAttachment> partnerAttachmentsGet(ClientConfig config,
     {required String paId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SinglePartnerAttachment>('GET',
           '/v2/partner_network_connect/attachments'
-'/${SdkUtils.pathSegment('pa_id', paId)}',
+              '/${SdkUtils.pathSegment('pa_id', paId)}',
           config: config,
           operationId: 'partnerAttachmentsGet',
           fromJsonRaw: (value) => SinglePartnerAttachment.fromJson(value as Map<String, dynamic>),
@@ -120,7 +116,6 @@ Future<SinglePartnerAttachment> partnerAttachmentsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply the fields you want to
 /// change; attachment names may contain only letters, numbers, dashes, and periods, and `vpc_ids` must contain at least
@@ -137,7 +132,7 @@ Future<SinglePartnerAttachment> partnerAttachmentsPatch(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<SinglePartnerAttachment>('PATCH',
           '/v2/partner_network_connect/attachments'
-'/${SdkUtils.pathSegment('pa_id', paId)}',
+              '/${SdkUtils.pathSegment('pa_id', paId)}',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'partnerAttachmentsPatch',
@@ -153,7 +148,6 @@ Future<SinglePartnerAttachment> partnerAttachmentsPatch(ClientConfig config,
       .data;
 }
 
-
 /// To delete an existing partner attachment, send a `DELETE` request to
 /// `/v2/partner_network_connect/attachments/{pa_id}`.
 ///
@@ -162,7 +156,7 @@ Future<SinglePartnerAttachmentDeleting> partnerAttachmentsDelete(ClientConfig co
     {required String paId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SinglePartnerAttachmentDeleting>('DELETE',
           '/v2/partner_network_connect/attachments'
-'/${SdkUtils.pathSegment('pa_id', paId)}',
+              '/${SdkUtils.pathSegment('pa_id', paId)}',
           config: config,
           operationId: 'partnerAttachmentsDelete',
           fromJsonRaw: (value) => SinglePartnerAttachmentDeleting.fromJson(value as Map<String, dynamic>),
@@ -177,7 +171,6 @@ Future<SinglePartnerAttachmentDeleting> partnerAttachmentsDelete(ClientConfig co
       .data;
 }
 
-
 /// To get the current BGP auth key for a partner attachment, send a `GET` request to
 /// `/v2/partner_network_connect/attachments/{pa_id}/bgp_auth_key`.
 ///
@@ -186,7 +179,7 @@ Future<SinglePartnerAttachmentBgpAuthKey> partnerAttachmentsGetBgpAuthKey(Client
     {required String paId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SinglePartnerAttachmentBgpAuthKey>('GET',
           '/v2/partner_network_connect/attachments'
-'/${SdkUtils.pathSegment('pa_id', paId)}/bgp_auth_key',
+              '/${SdkUtils.pathSegment('pa_id', paId)}/bgp_auth_key',
           config: config,
           operationId: 'partnerAttachmentsGetBgpAuthKey',
           fromJsonRaw: (value) => SinglePartnerAttachmentBgpAuthKey.fromJson(value as Map<String, dynamic>),
@@ -200,7 +193,6 @@ Future<SinglePartnerAttachmentBgpAuthKey> partnerAttachmentsGetBgpAuthKey(Client
           }))
       .data;
 }
-
 
 /// To list all remote routes associated with a partner attachment, send a `GET` request to
 /// `/v2/partner_network_connect/attachments/{pa_id}/remote_routes`.
@@ -223,7 +215,7 @@ Future<AllPartnerAttachmentRemoteRoutes>
 
   return (await sdkRequest<AllPartnerAttachmentRemoteRoutes>('GET',
           '/v2/partner_network_connect/attachments'
-'/${SdkUtils.pathSegment('pa_id', paId)}/remote_routes',
+              '/${SdkUtils.pathSegment('pa_id', paId)}/remote_routes',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'partnerAttachmentsListRemoteRoutes',
@@ -239,7 +231,6 @@ Future<AllPartnerAttachmentRemoteRoutes>
       .data;
 }
 
-
 /// To get the current service key for a partner attachment, send a `GET` request to
 /// `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
 ///
@@ -248,7 +239,7 @@ Future<SinglePartnerAttachmentServiceKey> partnerAttachmentsGetServiceKey(Client
     {required String paId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<SinglePartnerAttachmentServiceKey>('GET',
           '/v2/partner_network_connect/attachments'
-'/${SdkUtils.pathSegment('pa_id', paId)}/service_key',
+              '/${SdkUtils.pathSegment('pa_id', paId)}/service_key',
           config: config,
           operationId: 'partnerAttachmentsGetServiceKey',
           fromJsonRaw: (value) => SinglePartnerAttachmentServiceKey.fromJson(value as Map<String, dynamic>),
@@ -263,7 +254,6 @@ Future<SinglePartnerAttachmentServiceKey> partnerAttachmentsGetServiceKey(Client
       .data;
 }
 
-
 /// This operation generates a new service key for the specified partner attachment. The operation is asynchronous, and
 /// the response is an empty JSON object returned with a 202 status code. To poll for the new service key, send a `GET`
 /// request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
@@ -273,7 +263,7 @@ Future<Map<String, dynamic>> partnerAttachmentsCreateServiceKey(ClientConfig con
     {required String paId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/v2/partner_network_connect/attachments'
-'/${SdkUtils.pathSegment('pa_id', paId)}/service_key',
+              '/${SdkUtils.pathSegment('pa_id', paId)}/service_key',
           config: config,
           operationId: 'partnerAttachmentsCreateServiceKey',
           fromJsonRaw: (value) => value as Map<String, dynamic>,

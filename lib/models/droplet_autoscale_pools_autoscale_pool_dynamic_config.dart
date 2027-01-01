@@ -3,8 +3,6 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `AutoscalePoolDynamicConfig` API schema.
 class AutoscalePoolDynamicConfig implements SdkJsonModel {
   /// The minimum number of Droplets in an autoscale pool.
   final int minInstances;

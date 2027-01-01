@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the window must not
 /// exceed 7 days (`168h`).
 class TracesTimeRange implements SdkJsonModel {

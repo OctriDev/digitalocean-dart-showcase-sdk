@@ -3,7 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
 /// Configuration for a single model deployment.
 class ModelDeploymentSpec implements SdkJsonModel {
   /// Used to identify an existing deployment when updating; empty means create new.

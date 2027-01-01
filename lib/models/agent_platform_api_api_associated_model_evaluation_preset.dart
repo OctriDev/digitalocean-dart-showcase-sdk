@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// AssociatedModelEvaluationPreset identifies a saved model evaluation preset
 /// that references a metric. Returned alongside custom metrics so the dashboard
 /// can warn that deleting the metric will also delete these presets.

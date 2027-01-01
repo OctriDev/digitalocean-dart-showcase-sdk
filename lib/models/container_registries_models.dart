@@ -3,10 +3,7 @@
 
 part of 'container_registries.dart';
 
-// container_registries domain models
-/// Typed representation of the `AllRegistriesInfo` API schema.
 class AllRegistriesInfo implements SdkJsonModel {
-  /// Optional array value serialized in the `registries` wire field.
   final List<Registry>? registries;
 
   const AllRegistriesInfo({this.registries});
@@ -27,7 +24,6 @@ class AllRegistriesInfo implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Multiregistry` API schema.
 class Multiregistry implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
@@ -96,7 +92,6 @@ class Multiregistry implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `MultiregistryCreate` API schema.
 class MultiregistryCreate implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
@@ -143,9 +138,7 @@ class MultiregistryCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `MultiregistryInfo` API schema.
 class MultiregistryInfo implements SdkJsonModel {
-  /// Optional object value serialized in the `registry` wire field.
   final Multiregistry? registry;
 
   const MultiregistryInfo({this.registry});

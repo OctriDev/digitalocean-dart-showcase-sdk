@@ -24,14 +24,13 @@ Future<ListNamespaces> functionsListNamespaces(ClientConfig config,
       .data;
 }
 
-
 /// Creates a new serverless functions namespace in the desired region and associates it with the provided label. A
 /// namespace is a collection of functions and their associated packages, triggers, and project specifications. To
 /// create a namespace, send a POST request to `/v2/functions/namespaces` with the `region` and `label` properties.
 ///
 /// [region] The [datacenter
-///   region](https://docs.digitalocean.com/products/platform/availability-matrix/
-///   #available-datacenters) in which to create the namespace.
+///   region](https://docs.digitalocean.com/products/platform/availability-matrix/#available-datacenters)
+///   in which to create the namespace.
 /// [label] The namespace's unique name.
 Future<NamespaceCreated> functionsCreateNamespace(ClientConfig config,
     {required String region,
@@ -54,7 +53,6 @@ Future<NamespaceCreated> functionsCreateNamespace(ClientConfig config,
       .data;
 }
 
-
 /// Gets the namespace details for the given namespace UUID. To get namespace details, send a GET request to
 /// `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
 ///
@@ -63,7 +61,7 @@ Future<NamespaceCreated> functionsGetNamespace(ClientConfig config,
     {required String namespaceId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<NamespaceCreated>('GET',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}',
           config: config,
           operationId: 'functionsGetNamespace',
           fromJsonRaw: (value) => NamespaceCreated.fromJson(value as Map<String, dynamic>),
@@ -79,7 +77,6 @@ Future<NamespaceCreated> functionsGetNamespace(ClientConfig config,
       .data;
 }
 
-
 /// Deletes the given namespace. When a namespace is deleted all assets, in the namespace are deleted, this includes
 /// packages, functions and triggers. Deleting a namespace is a destructive operation and assets in the namespace are
 /// not recoverable after deletion. Some metadata is retained, such as activations, or soft deleted for reporting
@@ -91,7 +88,7 @@ Future<void> functionsDeleteNamespace(ClientConfig config,
     {required String namespaceId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'functionsDeleteNamespace',
@@ -106,7 +103,6 @@ Future<void> functionsDeleteNamespace(ClientConfig config,
       .data;
 }
 
-
 /// Returns a list of triggers associated with the current user and namespace. To get all triggers, send a GET request
 /// to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
 ///
@@ -115,7 +111,7 @@ Future<ListTriggers> functionsListTriggers(ClientConfig config,
     {required String namespaceId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ListTriggers>('GET',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers',
           config: config,
           operationId: 'functionsListTriggers',
           fromJsonRaw: (value) => ListTriggers.fromJson(value as Map<String, dynamic>),
@@ -129,7 +125,6 @@ Future<ListTriggers> functionsListTriggers(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to
 /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`, `type`, `is_enabled` and
@@ -153,7 +148,7 @@ Future<TriggerResponse> functionsCreateTrigger(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TriggerResponse>('POST',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers',
           config: config,
           body: {
             'name': name,
@@ -177,7 +172,6 @@ Future<TriggerResponse> functionsCreateTrigger(ClientConfig config,
       .data;
 }
 
-
 /// Gets the trigger details. To get the trigger details, send a GET request to
 /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`.
 ///
@@ -189,8 +183,8 @@ Future<TriggerResponse> functionsGetTrigger(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TriggerResponse>('GET',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
-'/${SdkUtils.pathSegment('trigger_name', triggerName)}',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
+              '/${SdkUtils.pathSegment('trigger_name', triggerName)}',
           config: config,
           operationId: 'functionsGetTrigger',
           fromJsonRaw: (value) => TriggerResponse.fromJson(value as Map<String, dynamic>),
@@ -204,7 +198,6 @@ Future<TriggerResponse> functionsGetTrigger(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates the details of the given trigger. To update a trigger, send a PUT request to
 /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the `is_enabled ` or
@@ -223,8 +216,8 @@ Future<TriggerResponse> functionsUpdateTrigger(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TriggerResponse>('PUT',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
-'/${SdkUtils.pathSegment('trigger_name', triggerName)}',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
+              '/${SdkUtils.pathSegment('trigger_name', triggerName)}',
           config: config,
           body: {
             'is_enabled': SdkUtils.optional(isEnabled),
@@ -244,7 +237,6 @@ Future<TriggerResponse> functionsUpdateTrigger(ClientConfig config,
       .data;
 }
 
-
 /// Deletes the given trigger. To delete trigger, send a DELETE request to
 /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion returns a 204 response.
 ///
@@ -256,8 +248,8 @@ Future<void> functionsDeleteTrigger(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
-'/${SdkUtils.pathSegment('trigger_name', triggerName)}',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
+              '/${SdkUtils.pathSegment('trigger_name', triggerName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'functionsDeleteTrigger',
@@ -272,7 +264,6 @@ Future<void> functionsDeleteTrigger(ClientConfig config,
       .data;
 }
 
-
 /// Lists all access keys for a serverless functions namespace. To list access keys, send a GET request to
 /// `/v2/functions/namespaces/{namespace_id}/keys`.
 ///
@@ -281,7 +272,7 @@ Future<AccessKeyList> functionsAccessKeyList(ClientConfig config,
     {required String namespaceId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AccessKeyList>('GET',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys',
           config: config,
           operationId: 'functionsAccessKeyList',
           fromJsonRaw: (value) => AccessKeyList.fromJson(value as Map<String, dynamic>),
@@ -295,7 +286,6 @@ Future<AccessKeyList> functionsAccessKeyList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a new access key for a serverless functions namespace. The access key can be used to authenticate requests
 /// to the namespace's functions. The secret key is only returned once upon creation. To create an access key, send a
@@ -314,7 +304,7 @@ Future<AccessKeyCreate> functionsAccessKeyCreate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AccessKeyCreate>('POST',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys',
           config: config,
           body: {'name': name, 'expires_in': SdkUtils.optional(expiresIn)},
           operationId: 'functionsAccessKeyCreate',
@@ -332,7 +322,6 @@ Future<AccessKeyCreate> functionsAccessKeyCreate(ClientConfig config,
       .data;
 }
 
-
 /// Updates the name of an access key for a serverless functions namespace. To update an access key, send a PUT request
 /// to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
 ///
@@ -346,8 +335,8 @@ Future<AccessKeyUpdate> functionsAccessKeyUpdate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AccessKeyUpdate>('PUT',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys'
-'/${SdkUtils.pathSegment('key_id', keyId)}',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys'
+              '/${SdkUtils.pathSegment('key_id', keyId)}',
           config: config,
           body: {'name': name},
           operationId: 'functionsAccessKeyUpdate',
@@ -365,7 +354,6 @@ Future<AccessKeyUpdate> functionsAccessKeyUpdate(ClientConfig config,
       .data;
 }
 
-
 /// Deletes an access key for a serverless functions namespace. To delete an access key, send a DELETE request to
 /// `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
 ///
@@ -377,8 +365,8 @@ Future<Map<String, dynamic>> functionsAccessKeyDelete(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('DELETE',
           '/v2/functions/namespaces'
-'/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys'
-'/${SdkUtils.pathSegment('key_id', keyId)}',
+              '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys'
+              '/${SdkUtils.pathSegment('key_id', keyId)}',
           config: config,
           operationId: 'functionsAccessKeyDelete',
           fromJsonRaw: (value) => value as Map<String, dynamic>,

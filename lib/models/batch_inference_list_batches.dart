@@ -3,7 +3,6 @@
 
 part of 'batch_inference.dart';
 
-// batch_inference domain models
 /// Cursor-paginated list of batch inference jobs.
 class BatchListResponse implements SdkJsonModel {
   /// The object type, always `list`.

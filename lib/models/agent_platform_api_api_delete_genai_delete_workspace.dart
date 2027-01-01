@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
-/// Typed representation of the `ApiDeleteWorkspaceOutput` API schema.
 class ApiDeleteWorkspaceOutput implements SdkJsonModel {
   /// Workspace
   final String? workspaceUuid;

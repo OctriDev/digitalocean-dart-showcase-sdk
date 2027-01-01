@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// Request body for searching traces. Unknown properties are rejected.
 class TracesSearchRequest implements SdkJsonModel {
   /// An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the window must not

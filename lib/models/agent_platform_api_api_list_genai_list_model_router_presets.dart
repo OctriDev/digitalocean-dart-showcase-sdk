@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// List of model router presets
 class ApiListModelRouterPresetsOutput implements SdkJsonModel {
   /// Links to other pages

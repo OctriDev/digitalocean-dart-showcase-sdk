@@ -3,7 +3,6 @@
 
 part of 'action_gateway_search.dart';
 
-// action_gateway_search domain models
 /// One page of matching providers.
 class SearchProvidersResponse implements SdkJsonModel {
   /// Matching providers sorted by name.

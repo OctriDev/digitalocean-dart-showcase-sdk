@@ -3,10 +3,7 @@
 
 part of 'databases_databases.dart';
 
-// databases_databases domain models
-/// Typed representation of the `Databases` API schema.
 class Databases implements SdkJsonModel {
-  /// Optional array value serialized in the `dbs` wire field.
   final List<Database>? dbs;
 
   const Databases({this.dbs});
@@ -27,7 +24,6 @@ class Databases implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DatabasesBasicAuthCredentials` API schema.
 class DatabasesBasicAuthCredentials implements SdkJsonModel {
   /// basic authentication username for metrics HTTP endpoint
   final String? basicAuthUsername;

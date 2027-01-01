@@ -389,6 +389,7 @@ class KubernetesNamespace {
   /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method instead.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+  @Deprecated('This operation is deprecated and may be removed in a future release.')
   Future<void> recycleNodePool(
       {required String clusterId,
       required String nodePoolId,

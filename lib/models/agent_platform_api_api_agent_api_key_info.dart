@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
 /// Agent API Key Info
 class ApiAgentAPIKeyInfo implements SdkJsonModel {
   /// Creation date
@@ -14,7 +13,6 @@ class ApiAgentAPIKeyInfo implements SdkJsonModel {
   final String? deletedAt;
   /// Name
   final String? name;
-  /// Optional `string` value serialized in the `secret_key` wire field.
   final String? secretKey;
   /// Uuid
   final String? uuid;

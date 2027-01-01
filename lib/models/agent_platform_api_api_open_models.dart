@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_open.dart';
 
-// agent_platform_api_api_open domain models
 /// OpenAI API Key Info
 class ApiOpenAIAPIKeyInfo implements SdkJsonModel {
   /// Key creation date
@@ -81,7 +80,6 @@ class ApiOpenAIAPIKeyInfo implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiOpenSearchPlanSize` API schema.
 final class ApiOpenSearchPlanSize {
 
   final String value;

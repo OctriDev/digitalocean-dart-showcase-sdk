@@ -3,16 +3,10 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Typed representation of the `DedicatedInferenceSize` API schema.
 class DedicatedInferenceSize implements SdkJsonModel {
-  /// Optional `string` value serialized in the `gpu_slug` wire field.
   final String? gpuSlug;
-  /// Optional `string` value serialized in the `price_per_hour` wire field.
   final String? pricePerHour;
-  /// Optional `string` value serialized in the `region` wire field.
   final String? region;
-  /// Optional `string` value serialized in the `currency` wire field.
   final String? currency;
 
   const DedicatedInferenceSize({this.gpuSlug, this.pricePerHour, this.region, this.currency});
@@ -56,7 +50,6 @@ class DedicatedInferenceSize implements SdkJsonModel {
 class DedicatedInferenceSizesResponse implements SdkJsonModel {
   /// Regions where Dedicated Inference is available.
   final List<String>? enabledRegions;
-  /// Optional array value serialized in the `sizes` wire field.
   final List<DedicatedInferenceSize>? sizes;
 
   const DedicatedInferenceSizesResponse({this.enabledRegions, this.sizes});

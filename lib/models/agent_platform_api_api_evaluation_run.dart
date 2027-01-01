@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
-/// Typed representation of the `ApiEvaluationRun` API schema.
 class ApiEvaluationRun implements SdkJsonModel {
   /// Whether agent is deleted
   final bool? agentDeleted;
@@ -18,9 +16,7 @@ class ApiEvaluationRun implements SdkJsonModel {
   final String? agentVersionHash;
   /// Agent workspace uuid
   final String? agentWorkspaceUuid;
-  /// Optional `string` value serialized in the `created_by_user_email` wire field.
   final String? createdByUserEmail;
-  /// Optional `uint64`-formatted value serialized in the `created_by_user_id` wire field.
   final String? createdByUserId;
   /// The error description
   final String? errorDescription;
@@ -34,11 +30,9 @@ class ApiEvaluationRun implements SdkJsonModel {
   final bool? passStatus;
   /// Run queued time.
   final String? queuedAt;
-  /// Optional array value serialized in the `run_level_metric_results` wire field.
   final List<ApiEvaluationMetricResult>? runLevelMetricResults;
   /// Run name.
   final String? runName;
-  /// Optional object value serialized in the `star_metric_result` wire field.
   final ApiEvaluationMetricResult? starMetricResult;
   /// Run start time.
   final String? startedAt;

@@ -3,8 +3,6 @@
 
 part of 'databases_mysql.dart';
 
-// databases_mysql domain models
-/// Typed representation of the `MysqlAdvancedConfig` API schema.
 class MysqlAdvancedConfig implements SdkJsonModel {
   /// The hour of day (in UTC) when backup for the service starts. New backup only starts if previous backup has already
   /// completed.

@@ -3,10 +3,7 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `PrepaymentStatusResponse` API schema.
 class PrepaymentStatusResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `status` wire field.
   final PrepaymentStatus? status;
 
   const PrepaymentStatusResponse({this.status});

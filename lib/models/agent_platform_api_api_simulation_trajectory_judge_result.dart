@@ -3,12 +3,9 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Judge output embedded in the trajectory JSON.
 class ApiSimulationTrajectoryJudgeResult implements SdkJsonModel {
-  /// Optional array value serialized in the `criteria_pass_fail` wire field.
   final List<ApiSimulationTrajectoryJudgeCriterion>? criteriaPassFail;
-  /// Optional `string` value serialized in the `reasoning` wire field.
   final String? reasoning;
   /// The judge's verdict for an episode.
   ///  - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the scenario's stopping criteria.

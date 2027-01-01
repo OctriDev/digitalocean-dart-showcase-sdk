@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Breakdown of episode outcomes by judge verdict. Reused wherever a
 /// success / failure / inconclusive tally is reported (run row, result summary,
 /// per-scenario rollup).

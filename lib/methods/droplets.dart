@@ -59,7 +59,6 @@ Future<AllDroplets> dropletsList(ClientConfig config,
       .data;
 }
 
-
 /// Creates one or more Droplets using the supplied configuration. Include `size` and `image`, and provide either `name`
 /// for one Droplet or `names` for multiple Droplets; `names` supports up to ten Droplets per request. The 202 response
 /// means the request was accepted for processing, not that creation is complete; use the returned `actions` links to
@@ -95,7 +94,6 @@ Future<DropletsCreateResponse> dropletsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name of the
 /// tag in your DELETE request. For example, `/v2/droplets?tag_name=$TAG_NAME`. This endpoint requires `tag:read` scope.
 /// A successful request will receive a 204 status code with no body in response. This indicates that the request was
@@ -120,7 +118,6 @@ Future<void> dropletsDestroyByTag(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an individual Droplet, send a GET request to `/v2/droplets/$DROPLET_ID`.
 ///
 /// [dropletId] A unique identifier for a Droplet instance.
@@ -143,7 +140,6 @@ Future<ExistingDroplet> dropletsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a Droplet, send a DELETE request to `/v2/droplets/$DROPLET_ID`. A successful request will receive a 204
 /// status code with no body in response. This indicates that the request was processed successfully.
@@ -169,7 +165,6 @@ Future<void> dropletsDestroy(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve any backups associated with a Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/backups`. You
 /// will get back a JSON object that has a `backups` key. This will be set to an array of backup objects, each of which
 /// contain the standard Droplet backup attributes.
@@ -192,7 +187,7 @@ Future<AllDropletBackups> dropletsListBackups(ClientConfig config,
 
   return (await sdkRequest<AllDropletBackups>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/backups',
+              '/backups',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletsListBackups',
@@ -208,7 +203,6 @@ Future<AllDropletBackups> dropletsListBackups(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an individual Droplet's backup policy, send a GET request to
 /// `/v2/droplets/$DROPLET_ID/backups/policy`.
 ///
@@ -219,7 +213,7 @@ Future<DropletBackupPolicyResponse> dropletsGetBackupPolicy(ClientConfig config,
 
   return (await sdkRequest<DropletBackupPolicyResponse>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/backups/policy',
+              '/backups/policy',
           config: config,
           operationId: 'dropletsGetBackupPolicy',
           fromJsonRaw: (value) => DropletBackupPolicyResponse.fromJson(value as Map<String, dynamic>),
@@ -233,7 +227,6 @@ Future<DropletBackupPolicyResponse> dropletsGetBackupPolicy(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list information about the backup policies for all Droplets in the account, send a GET request to
 /// `/v2/droplets/backups/policies`.
@@ -266,7 +259,6 @@ Future<AllDropletBackupPolicies> listAllBackupPolicies(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a list of all supported Droplet backup policies, send a GET request to
 /// `/v2/droplets/backups/supported_policies`.
 Future<DropletsSupportedBackupPolicies> dropletsListSupportedBackupPolicies(ClientConfig config,
@@ -286,7 +278,6 @@ Future<DropletsSupportedBackupPolicies> dropletsListSupportedBackupPolicies(Clie
           }))
       .data;
 }
-
 
 /// To retrieve the snapshots that have been created from a Droplet, send a GET request to
 /// `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots` key. This will be set
@@ -310,7 +301,7 @@ Future<AllDropletSnapshots> dropletsListSnapshots(ClientConfig config,
 
   return (await sdkRequest<AllDropletSnapshots>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/snapshots',
+              '/snapshots',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletsListSnapshots',
@@ -325,7 +316,6 @@ Future<AllDropletSnapshots> dropletsListSnapshots(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve a list of all kernels available to a Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/kernels`
 /// The response will be a JSON object that has a key called `kernels`. This will be set to an array of `kernel`
@@ -349,7 +339,7 @@ Future<AllKernels> dropletsListKernels(ClientConfig config,
 
   return (await sdkRequest<AllKernels>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/kernels',
+              '/kernels',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletsListKernels',
@@ -364,7 +354,6 @@ Future<AllKernels> dropletsListKernels(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve a list of all firewalls available to a Droplet, send a GET request to
 /// `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called `firewalls`. This will
@@ -388,7 +377,7 @@ Future<AllFirewalls> dropletsListFirewalls(ClientConfig config,
 
   return (await sdkRequest<AllFirewalls>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/firewalls',
+              '/firewalls',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletsListFirewalls',
@@ -404,7 +393,6 @@ Future<AllFirewalls> dropletsListFirewalls(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on the same physical hardware) for a
 /// specific Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/neighbors`. The results will be returned as a JSON
 /// object with a key of `droplets`. This will be set to an array containing objects representing any other Droplets
@@ -418,7 +406,7 @@ Future<NeighborDroplets> dropletsListNeighbors(ClientConfig config,
 
   return (await sdkRequest<NeighborDroplets>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/neighbors',
+              '/neighbors',
           config: config,
           operationId: 'dropletsListNeighbors',
           fromJsonRaw: (value) => NeighborDroplets.fromJson(value as Map<String, dynamic>),
@@ -433,7 +421,6 @@ Future<NeighborDroplets> dropletsListNeighbors(ClientConfig config,
       .data;
 }
 
-
 /// To list the associated billable resources that can be destroyed along with a Droplet, send a GET request to the
 /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint. This endpoint will only return resources that
 /// you are authorized to see. For example, to see associated Reserved IPs, include the `reserved_ip:read` scope. The
@@ -447,7 +434,7 @@ Future<AssociatedResourcesList> dropletsListAssociatedResources(ClientConfig con
 
   return (await sdkRequest<AssociatedResourcesList>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources',
+              '/destroy_with_associated_resources',
           config: config,
           operationId: 'dropletsListAssociatedResources',
           fromJsonRaw: (value) => AssociatedResourcesList.fromJson(value as Map<String, dynamic>),
@@ -461,7 +448,6 @@ Future<AssociatedResourcesList> dropletsListAssociatedResources(ClientConfig con
           }))
       .data;
 }
-
 
 /// To destroy a Droplet along with a sub-set of its associated resources, send a DELETE request to the
 /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective` endpoint. The JSON body of the request should
@@ -495,7 +481,7 @@ Future<void>
 
   return (await sdkRequest<void>('DELETE',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources/selective',
+              '/destroy_with_associated_resources/selective',
           config: config,
           body: {
             'floating_ips': SdkUtils.optional(floatingIps),
@@ -517,7 +503,6 @@ Future<void>
       .data;
 }
 
-
 /// To destroy a Droplet along with all of its associated resources, send a DELETE request to the
 /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous` endpoint. The headers of this request must
 /// include an `X-Dangerous` key set to `true`. To preview which resources will be destroyed, first query the Droplet's
@@ -537,7 +522,7 @@ Future<void>
 
   return (await sdkRequest<void>('DELETE',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources/dangerous',
+              '/destroy_with_associated_resources/dangerous',
           config: config,
           decoder: SdkResponseDecoder.empty,
           extraHeaders: SdkUtils.serializeHeaders({'X-Dangerous': xDangerous}),
@@ -553,7 +538,6 @@ Future<void>
       .data;
 }
 
-
 /// To check on the status of a request to destroy a Droplet with its associated resources, send a GET request to the
 /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status` endpoint.
 ///
@@ -564,7 +548,7 @@ Future<AssociatedResourceStatus> dropletsGetDestroyAssociatedResourcesStatus(Cli
 
   return (await sdkRequest<AssociatedResourceStatus>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources/status',
+              '/destroy_with_associated_resources/status',
           config: config,
           operationId: 'dropletsGetDestroyAssociatedResourcesStatus',
           fromJsonRaw: (value) => AssociatedResourceStatus.fromJson(value as Map<String, dynamic>),
@@ -579,7 +563,6 @@ Future<AssociatedResourceStatus> dropletsGetDestroyAssociatedResourcesStatus(Cli
       .data;
 }
 
-
 /// If the status of a request to destroy a Droplet with its associated resources reported any errors, it can be retried
 /// by sending a POST request to the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/retry` endpoint. Only
 /// one destroy can be active at a time per Droplet. If a retry is issued while another destroy is in progress for the
@@ -592,7 +575,7 @@ Future<void> dropletsDestroyRetryWithAssociatedResources(ClientConfig config,
 
   return (await sdkRequest<void>('POST',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/destroy_with_associated_resources/retry',
+              '/destroy_with_associated_resources/retry',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'dropletsDestroyRetryWithAssociatedResources',
@@ -607,7 +590,6 @@ Future<void> dropletsDestroyRetryWithAssociatedResources(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve a list of all Droplets that are co-located on the same physical hardware, send a GET request to
 /// `/v2/reports/droplet_neighbors_ids`. The results will be returned as a JSON object with a key of `neighbor_ids`.

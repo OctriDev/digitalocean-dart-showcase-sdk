@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `MongoAdvancedConfig` API schema.
 class MongoAdvancedConfig implements SdkJsonModel {
   /// Specifies the default consistency behavior of reads from the database. Data that is returned from the query with
   /// may or may not have been acknowledged by all nodes in the replicaset depending on this value. Learn more

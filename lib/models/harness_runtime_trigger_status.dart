@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// Trigger lifecycle state. Soft-deleted triggers are never returned (404).
 final class TriggerStatus {
 

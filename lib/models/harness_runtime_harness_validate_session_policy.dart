@@ -3,18 +3,13 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
 /// A rule after resolution (∩ tenant ∩ platform), carrying a stable id for audit correlation.
 class ResolvedRule implements SdkJsonModel {
   /// Stable rule id assigned during resolution; correlates with the PolicyDenied event's matched rule.
   final String? id;
-  /// Optional `string` value serialized in the `tool` wire field.
   final String? tool;
-  /// Optional object value serialized in the `match` wire field.
   final Map<String, String>? match;
-  /// Optional enumerated value serialized in the `action` wire field.
   final ResolvedRuleAction? action;
-  /// Optional enumerated value serialized in the `enforcement` wire field.
   final ResolvedRuleEnforcement? enforcement;
 
   const ResolvedRule({this.id, this.tool, this.match, this.action, this.enforcement});
@@ -122,9 +117,7 @@ class RuleVerdict implements SdkJsonModel {
 /// Response of POST /v2/agents/sessions/policy/validate: per-rule verdicts for the (agent, version). The same shape is
 /// persisted per session in session_policies.verdicts.
 class ValidationResult implements SdkJsonModel {
-  /// Optional `string` value serialized in the `agent` wire field.
   final String? agent;
-  /// Optional `string` value serialized in the `version` wire field.
   final String? version;
   /// False when any strict rule is unsupported or unverified — i.e. CreateSession would reject this policy for this
   /// (agent, version).
@@ -140,7 +133,6 @@ class ValidationResult implements SdkJsonModel {
   final ValidationResultDefaultActionRendered? defaultActionRendered;
   /// Human-readable explanation when defaultActionVerdict is degraded.
   final String? defaultActionReason;
-  /// Optional array value serialized in the `verdicts` wire field.
   final List<RuleVerdict>? verdicts;
 
   const ValidationResult({

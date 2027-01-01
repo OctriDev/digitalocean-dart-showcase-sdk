@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
 /// Output containing the parsed trajectory JSON.
 class ApiGetSimulationEpisodeTrajectoryOutput implements SdkJsonModel {
   /// Turn-by-turn trajectory for one episode. Poll this resource while the episode is running to watch live progress.

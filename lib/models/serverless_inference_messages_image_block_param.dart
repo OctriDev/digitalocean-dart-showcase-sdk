@@ -3,10 +3,8 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Image content block in a request message.
 class MessagesImageBlockParam implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final MessagesImageBlockParamType type;
   /// Image payload (for example base64-encoded bytes).
   final MessagesImageSourceParam source;

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
 /// Response containing delete operation status (public)
 class ApiDeleteCustomModelOutputPublic implements SdkJsonModel {
   /// Error message if deletion failed

@@ -3,7 +3,6 @@
 
 part of 'databases_eviction.dart';
 
-// databases_eviction domain models
 /// A string specifying the desired eviction policy for a Caching or Valkey cluster.
 /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.
 /// - `allkeys_lru:` Evict any key, least recently used (LRU) first.
@@ -36,7 +35,6 @@ final class EvictionPolicyModel {
 
 }
 
-/// Typed representation of the `EvictionPolicyResponse` API schema.
 class EvictionPolicyResponse implements SdkJsonModel {
   /// A string specifying the desired eviction policy for a Caching or Valkey cluster.
   /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.

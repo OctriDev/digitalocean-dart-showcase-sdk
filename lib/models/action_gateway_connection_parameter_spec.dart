@@ -3,7 +3,6 @@
 
 part of 'action_gateway_connection.dart';
 
-// action_gateway_connection domain models
 /// Describes one non-sensitive value collected while configuring a provider connection. Clients can render these
 /// specifications generically.
 class ConnectionParameterSpec implements SdkJsonModel {

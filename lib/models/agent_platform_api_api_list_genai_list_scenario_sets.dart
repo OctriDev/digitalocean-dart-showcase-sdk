@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// Output for listing scenario sets.
 class ApiListScenarioSetsOutput implements SdkJsonModel {
   /// Sort-by values available for this list request.

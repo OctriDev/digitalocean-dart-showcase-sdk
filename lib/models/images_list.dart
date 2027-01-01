@@ -3,13 +3,9 @@
 
 part of 'images.dart';
 
-// images domain models
-/// Typed representation of the `AllImages` API schema.
 class AllImages implements SdkJsonModel {
   final List<Image> images;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllImages({required this.images, this.links, required this.meta});

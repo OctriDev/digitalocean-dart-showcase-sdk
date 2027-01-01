@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// A MicroVMs API error response.
 class MicrovmError implements SdkJsonModel {
   /// A service-defined error code.

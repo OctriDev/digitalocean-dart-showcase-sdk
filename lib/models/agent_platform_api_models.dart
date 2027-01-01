@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api.dart';
 
-// agent_platform_api domain models
-/// Typed representation of the `DbaasClusterStatus` API schema.
 final class DbaasClusterStatus {
 
   final String value;

@@ -50,8 +50,6 @@ Future<ListSessionToolsResponse> gatewayToolsList(ClientConfig config,
       .data;
 }
 
-
-
 /// Lists the catalog tools that a session can call, ordered by name. The list applies the session's `tools` selection
 /// and omits tools that its policy always denies. Each page includes an `ETag` header. Send it in `If-None-Match` to
 /// receive `304 Not Modified` while the page is unchanged.
@@ -108,7 +106,6 @@ Stream<SdkPage<ListSessionToolsResponse, SessionTool>> gatewayToolsListPages(
   }
 }
 
-
 /// Finds the catalog tools that fit one or more use cases. This is the REST form of the `action_search` MCP tool. Each
 /// query is searched independently and returns its own result group, so you can see which tools serve which goal.
 /// Results include each tool's `inputSchema`, so you can call a tool with `POST /tools/invoke` without another lookup.
@@ -163,7 +160,6 @@ Future<DataPlaneSearchToolsResponse> gatewayToolsListSearch(ClientConfig config,
       .data;
 }
 
-
 /// Runs 1 to 10 tool calls in parallel and returns one result per call, in request order. This is the REST form of the
 /// `action_invoke` MCP tool. Each call is checked against the session's tool selection and policy, uses the session
 /// actor's connections, and applies any output view bound to the tool in the session. A well-formed request returns
@@ -208,7 +204,6 @@ Future<InvokeToolsResponse> gatewayToolsRun(ClientConfig config,
       .data;
 }
 
-
 /// Runs Python code in an ephemeral sandbox and returns its `stdout`, `stderr`, and `exit_code`. This is the REST form
 /// of the `action_code` MCP tool. Use it for computation, parsing, and data processing, or to chain several catalog
 /// tools in one request. The sandbox provides `invoke_digitalocean_tool(name, arguments)`, which calls a catalog tool
@@ -251,7 +246,6 @@ Future<ExecuteCodeResponse> gatewayCodeRun(ClientConfig config,
       .data;
 }
 
-
 /// Approves or denies a tool call that is waiting for approval. A tool result returns `_meta.status` set to
 /// `requires_approval` when the session policy sets `ask` for the call, and its `_meta.decide` gives this request's
 /// path. Send the decision with the session owner's token. Approval is a separate control request, not a tool, so an
@@ -276,7 +270,7 @@ Future<ApprovalDecisionResponse>
 
   return (await sdkRequest<ApprovalDecisionResponse>('POST',
           '/approvals/session/${SdkUtils.pathSegment('session_id', sessionId)}'
-'/${SdkUtils.pathSegment('approval_id', approvalId)}',
+              '/${SdkUtils.pathSegment('approval_id', approvalId)}',
           config: config,
           body: {'decision': decision},
           operationId: 'gatewaySessionApprovalsUpdate',
@@ -295,7 +289,6 @@ Future<ApprovalDecisionResponse>
           }))
       .data;
 }
-
 
 /// Approves or denies a tool call that is waiting for approval, identifying the session with the `X-Session-Id` header.
 /// It behaves the same as `POST /approvals/session/{session_id}/{approval_id}`, which is the path returned in a

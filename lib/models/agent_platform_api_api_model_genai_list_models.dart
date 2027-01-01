@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// A machine learning model stored on the GenAI platform
 class ApiModelPublic implements SdkJsonModel {
   /// Agreement Description
@@ -44,7 +43,6 @@ class ApiModelPublic implements SdkJsonModel {
   final String? parentUuid;
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? pricing;
-  /// Optional enumerated value serialized in the `provider` wire field.
   final ApiModelProvider? provider;
   /// Available reasoning efforts for this model
   final List<String>? reasoningEfforts;

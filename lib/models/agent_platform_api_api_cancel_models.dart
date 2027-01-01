@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_cancel.dart';
 
-// agent_platform_api_api_cancel domain models
 /// CancelKnowledgeBaseIndexingJobInputPublic description
 class ApiCancelKnowledgeBaseIndexingJobInputPublic implements SdkJsonModel {
   /// A unique identifier for an indexing job.
@@ -56,7 +55,6 @@ class ApiCancelKnowledgeBaseIndexingJobOutput implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiCancelModelEvaluationRunInputPublic` API schema.
 class ApiCancelModelEvaluationRunInputPublic implements SdkJsonModel {
   /// UUID of the model evaluation run to cancel. Returned by `CreateModelEvaluationRun`
   /// and listed via `ListModelEvaluationRuns`. The run must be in a non-terminal status
@@ -85,7 +83,6 @@ class ApiCancelModelEvaluationRunInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiCancelModelEvaluationRunOutput` API schema.
 class ApiCancelModelEvaluationRunOutput implements SdkJsonModel {
   /// Model Evaluation Run Summary - lightweight view used in run history list.
   final ApiModelEvaluationRunSummary? run;

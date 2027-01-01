@@ -3,8 +3,6 @@
 
 part of 'kubernetes_kubernetes.dart';
 
-// kubernetes_kubernetes domain models
-/// Typed representation of the `KubernetesNodePoolTaint` API schema.
 class KubernetesNodePoolTaint implements SdkJsonModel {
   /// An arbitrary string. The `key` and `value` fields of the `taint` object form a key-value pair. For example, if the
   /// value of the `key` field is "special" and the value of the `value` field is "gpu", the key value pair would be

@@ -3,8 +3,6 @@
 
 part of 'shared_snapshots.dart';
 
-// shared_snapshots domain models
-/// Typed representation of the `Snapshots` API schema.
 class Snapshots implements SdkJsonModel {
   /// The unique identifier for the snapshot.
   final String id;
@@ -101,7 +99,6 @@ class Snapshots implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SnapshotsBase` API schema.
 class SnapshotsBase implements SdkJsonModel {
   /// A human-readable name for the snapshot.
   final String name;

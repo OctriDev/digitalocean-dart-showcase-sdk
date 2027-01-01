@@ -3,24 +3,15 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsRegion` API schema.
 class AppsRegion implements SdkJsonModel {
-  /// Optional `string` value serialized in the `continent` wire field.
   final String? continent;
-  /// Optional array value serialized in the `data_centers` wire field.
   final List<String>? dataCenters;
   /// Whether or not the region is presented as the default.
   final bool? default_;
-  /// Optional `boolean` value serialized in the `disabled` wire field.
   final bool? disabled;
-  /// Optional `string` value serialized in the `flag` wire field.
   final String? flag;
-  /// Optional `string` value serialized in the `label` wire field.
   final String? label;
-  /// Optional `string` value serialized in the `reason` wire field.
   final String? reason;
-  /// Optional `string` value serialized in the `slug` wire field.
   final String? slug;
 
   const AppsRegion({

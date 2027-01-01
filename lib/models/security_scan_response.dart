@@ -3,10 +3,7 @@
 
 part of 'security.dart';
 
-// security domain models
-/// Typed representation of the `ScanResponse` API schema.
 class ScanResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `scan` wire field.
   final Scan? scan;
 
   const ScanResponse({this.scan});

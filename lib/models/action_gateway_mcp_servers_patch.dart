@@ -3,7 +3,6 @@
 
 part of 'action_gateway_mcp.dart';
 
-// action_gateway_mcp domain models
 /// Carries the editable fields of a registered server.
 class McpServerUpdate implements SdkJsonModel {
   /// Replaces the stored description; empty clears it. At most 1024 characters.

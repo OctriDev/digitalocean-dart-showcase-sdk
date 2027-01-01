@@ -3,10 +3,7 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `Sinks` API schema.
 class Sinks implements SdkJsonModel {
-  /// Optional object value serialized in the `sink` wire field.
   final SinksResponse? sink;
 
   const Sinks({this.sink});

@@ -3,26 +3,15 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `AlertPolicyRequest` API schema.
 class AlertPolicyRequest implements SdkJsonModel {
-  /// Required object value serialized in the `alerts` wire field.
   final Alerts alerts;
-  /// Required enumerated value serialized in the `compare` wire field.
   final AlertPolicyRequestCompare compare;
-  /// Required `string` value serialized in the `description` wire field.
   final String description;
-  /// Required `boolean` value serialized in the `enabled` wire field.
   final bool enabled;
-  /// Required array value serialized in the `entities` wire field.
   final List<String> entities;
-  /// Required array value serialized in the `tags` wire field.
   final List<String> tags;
-  /// Required enumerated value serialized in the `type` wire field.
   final AlertPolicyRequestType type;
-  /// Required `float`-formatted value serialized in the `value` wire field.
   final double value;
-  /// Required enumerated value serialized in the `window` wire field.
   final AlertPolicyRequestWindow window;
 
   const AlertPolicyRequest({

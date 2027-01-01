@@ -3,13 +3,9 @@
 
 part of 'regions.dart';
 
-// regions domain models
-/// Typed representation of the `AllRegions` API schema.
 class AllRegions implements SdkJsonModel {
   final List<Region> regions;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllRegions({required this.regions, this.links, required this.meta});

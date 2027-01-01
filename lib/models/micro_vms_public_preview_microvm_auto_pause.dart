@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`. Sending `enabled` set to
 /// `false` is rejected.
 class MicrovmAutoPause implements SdkJsonModel {

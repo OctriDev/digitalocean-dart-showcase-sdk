@@ -3,10 +3,7 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseLayoutOption` API schema.
 class DatabaseLayoutOption implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `num_nodes` wire field.
   final int? numNodes;
   /// An array of objects containing the slugs available with various node counts
   final List<String>? sizes;
@@ -37,7 +34,6 @@ class DatabaseLayoutOption implements SdkJsonModel {
 
 // DatabaseVersionAvailabilities = List<DatabaseVersionAvailability>
 
-/// Typed representation of the `DatabaseVersionAvailability` API schema.
 class DatabaseVersionAvailability implements SdkJsonModel {
   /// A timestamp referring to the date when the particular version will no longer be supported. If null, the version
   /// does not have an end of life timeline.

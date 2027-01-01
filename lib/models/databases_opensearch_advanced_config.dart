@@ -3,8 +3,6 @@
 
 part of 'databases_opensearch.dart';
 
-// databases_opensearch domain models
-/// Typed representation of the `OpensearchAdvancedConfig` API schema.
 class OpensearchAdvancedConfig implements SdkJsonModel {
   /// Maximum content length for HTTP requests to the OpenSearch HTTP API, in bytes.
   final int? httpMaxContentLengthBytes;

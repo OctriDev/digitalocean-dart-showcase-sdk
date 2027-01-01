@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `PrepaymentConfig` API schema.
 class PrepaymentConfig implements SdkJsonModel {
   /// Maximum spend allowed before the prepayment gate blocks usage. Decimal dollars, e.g. `"100.00"`.
   final String? spendLimit;
@@ -76,11 +74,8 @@ class PrepaymentConfig implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PrepaymentConfigResponse` API schema.
 class PrepaymentConfigResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `config` wire field.
   final PrepaymentConfig? config;
-  /// Optional object value serialized in the `status` wire field.
   final PrepaymentStatus? status;
 
   const PrepaymentConfigResponse({this.config, this.status});

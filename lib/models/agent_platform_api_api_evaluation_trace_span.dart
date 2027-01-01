@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
 /// Represents a span within an evaluatioin trace (e.g., LLM call, tool call, etc.)
 class ApiEvaluationTraceSpan implements SdkJsonModel {
   /// When the span was created

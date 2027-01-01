@@ -3,8 +3,6 @@
 
 part of 'block_storage.dart';
 
-// block_storage domain models
-/// Typed representation of the `VolumesXfs` API schema.
 class VolumesXfs implements SdkJsonModel {
   /// The unique identifier for the block storage volume.
   final String? id;

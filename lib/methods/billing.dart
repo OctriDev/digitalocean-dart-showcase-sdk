@@ -25,7 +25,6 @@ Future<Balance> balanceGet(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET request
 /// to `/v2/customers/my/prepayment_config`.
 Future<PrepaymentConfigResponse> prepaymentConfigGet(ClientConfig config,
@@ -45,7 +44,6 @@ Future<PrepaymentConfigResponse> prepaymentConfigGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
 /// `/v2/customers/my/prepayment_status`.
@@ -67,7 +65,6 @@ Future<PrepaymentStatusResponse> prepaymentStatusGet(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
 Future<BillingHistoryResponse> billingHistoryList(ClientConfig config,
     {RequestOptions? requestOptions}) async {
@@ -86,7 +83,6 @@ Future<BillingHistoryResponse> billingHistoryList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
 ///
@@ -116,7 +112,6 @@ Future<Invoices> invoicesList(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
 ///
 /// [invoiceUuid] UUID of the invoice
@@ -136,7 +131,7 @@ Future<Invoice> invoicesGetByUuid(ClientConfig config,
 
   return (await sdkRequest<Invoice>('GET',
           '/v2/customers/my/invoices'
-'/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}',
+              '/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'invoicesGetByUuid',
@@ -152,7 +147,6 @@ Future<Invoice> invoicesGetByUuid(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
 ///
 /// [invoiceUuid] UUID of the invoice
@@ -160,7 +154,7 @@ Future<String> invoicesGetCsvByUuid(ClientConfig config,
     {required String invoiceUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<String>('GET',
           '/v2/customers/my/invoices'
-'/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/csv',
+              '/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/csv',
           config: config,
           decoder: SdkResponseDecoder.text,
           operationId: 'invoicesGetCsvByUuid',
@@ -175,7 +169,6 @@ Future<String> invoicesGetCsvByUuid(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
 ///
 /// [invoiceUuid] UUID of the invoice
@@ -183,7 +176,7 @@ Future<List<int>> invoicesGetPdfByUuid(ClientConfig config,
     {required String invoiceUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<List<int>>('GET',
           '/v2/customers/my/invoices'
-'/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/pdf',
+              '/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/pdf',
           config: config,
           decoder: SdkResponseDecoder.bytes,
           operationId: 'invoicesGetPdfByUuid',
@@ -198,7 +191,6 @@ Future<List<int>> invoicesGetPdfByUuid(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
 ///
 /// [invoiceUuid] UUID of the invoice
@@ -206,7 +198,7 @@ Future<InvoiceSummary> invoicesGetSummaryByUuid(ClientConfig config,
     {required String invoiceUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<InvoiceSummary>('GET',
           '/v2/customers/my/invoices'
-'/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/summary',
+              '/${SdkUtils.pathSegment('invoice_uuid', invoiceUuid)}/summary',
           config: config,
           operationId: 'invoicesGetSummaryByUuid',
           fromJsonRaw: (value) => InvoiceSummary.fromJson(value as Map<String, dynamic>),
@@ -220,7 +212,6 @@ Future<InvoiceSummary> invoicesGetSummaryByUuid(ClientConfig config,
           }))
       .data;
 }
-
 
 /// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including total
 /// amount, region, SKU, and description for a specified date range. It is important to note that the daily resource
@@ -252,8 +243,8 @@ Future<BillingInsights> billingInsightsList(ClientConfig config,
 
   return (await sdkRequest<BillingInsights>('GET',
           '/v2/billing/${SdkUtils.pathSegment('account_urn', accountUrn)}'
-'/insights/${SdkUtils.pathSegment('start_date', startDate)}'
-'/${SdkUtils.pathSegment('end_date', endDate)}',
+              '/insights/${SdkUtils.pathSegment('start_date', startDate)}'
+              '/${SdkUtils.pathSegment('end_date', endDate)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'billingInsightsList',
@@ -268,8 +259,6 @@ Future<BillingInsights> billingInsightsList(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including total
 /// amount, region, SKU, and description for a specified date range. It is important to note that the daily resource

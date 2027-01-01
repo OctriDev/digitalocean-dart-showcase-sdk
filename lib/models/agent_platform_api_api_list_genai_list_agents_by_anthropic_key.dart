@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// List of Agents that linked to a specific Anthropic Key
 class ApiListAgentsByAnthropicKeyOutput implements SdkJsonModel {
-  /// Optional array value serialized in the `agents` wire field.
   final List<ApiAgent>? agents;
   /// Links to other pages
   final ApiLinks? links;

@@ -3,14 +3,10 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Typed representation of the `PartnerAttachmentServiceKey` API schema.
 class PartnerAttachmentServiceKey implements SdkJsonModel {
-  /// Optional `string` value serialized in the `value` wire field.
   final String? value;
   /// A time value given in the ISO 8601 combined date and time format.
   final String? createdAt;
-  /// Optional `string` value serialized in the `state` wire field.
   final String? state;
 
   const PartnerAttachmentServiceKey({this.value, this.createdAt, this.state});

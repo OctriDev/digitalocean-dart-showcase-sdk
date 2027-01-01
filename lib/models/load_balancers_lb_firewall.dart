@@ -3,7 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
 /// An object specifying allow and deny rules to control traffic to the load balancer.
 class LbFirewall implements SdkJsonModel {
   /// the rules for denying traffic to the load balancer (in the form 'ip:1.2.3.4' or 'cidr:1.2.0.0/16')

@@ -3,8 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `DropletCreate` API schema.
 class DropletCreate implements SdkJsonModel {
   /// The slug identifier for the region that you wish to deploy the Droplet in. If the specific datacenter is not not
   /// important, a slug prefix (e.g. `nyc`) can be used to deploy the Droplet in any of the that region's locations

@@ -3,7 +3,6 @@
 
 part of 'action_gateway_mcp.dart';
 
-// action_gateway_mcp domain models
 /// Complete set of a server's tools to enable.
 class McpServerToolsUpdate implements SdkJsonModel {
   /// The complete set of tool slugs (`&lt;server_ref&gt;_&lt;name&gt;`) to enable; every other tool of the server is

@@ -3,14 +3,9 @@
 
 part of 'shared_firewall.dart';
 
-// shared_firewall domain models
-/// Required object value serialized in the `pending_changes[]` wire field.
 class FirewallPendingChangesItem implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `droplet_id` wire field.
   final int? dropletId;
-  /// Optional `boolean` value serialized in the `removing` wire field.
   final bool? removing;
-  /// Optional `string` value serialized in the `status` wire field.
   final String? status;
 
   const FirewallPendingChangesItem({this.dropletId, this.removing, this.status});
@@ -41,7 +36,6 @@ class FirewallPendingChangesItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Firewall` API schema.
 class Firewall implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a firewall.
   final String? id;
@@ -59,11 +53,8 @@ class Firewall implements SdkJsonModel {
   /// An array containing the IDs of the Droplets assigned to the firewall. &lt;br&gt;&lt;br&gt;Requires `droplet:read`
   /// scope.
   final List<int>? dropletIds;
-  /// Optional API value serialized in the `tags` wire field.
   final List<String>? tags;
-  /// Optional array value serialized in the `inbound_rules` wire field.
   final List<FirewallRulesInboundRulesItem>? inboundRules;
-  /// Optional array value serialized in the `outbound_rules` wire field.
   final List<FirewallRulesOutboundRulesItem>? outboundRules;
 
   const Firewall({
@@ -153,7 +144,6 @@ class Firewall implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `inbound_rules[]` wire field.
 class FirewallRulesInboundRulesItem implements SdkJsonModel {
   /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
   final FirewallRulesInboundRulesItemProtocol protocol;
@@ -215,7 +205,6 @@ class FirewallRulesInboundRulesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `outbound_rules[]` wire field.
 class FirewallRulesOutboundRulesItem implements SdkJsonModel {
   /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
   final FirewallRulesOutboundRulesItemProtocol protocol;
@@ -277,11 +266,8 @@ class FirewallRulesOutboundRulesItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FirewallRules` API schema.
 class FirewallRules implements SdkJsonModel {
-  /// Optional array value serialized in the `inbound_rules` wire field.
   final List<FirewallRulesInboundRulesItem>? inboundRules;
-  /// Optional array value serialized in the `outbound_rules` wire field.
   final List<FirewallRulesOutboundRulesItem>? outboundRules;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -325,7 +311,6 @@ class FirewallRules implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FirewallRuleTarget` API schema.
 class FirewallRuleTarget implements SdkJsonModel {
   /// An array of strings containing the IPv4 addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which the
   /// firewall will allow traffic.
@@ -336,7 +321,6 @@ class FirewallRuleTarget implements SdkJsonModel {
   final List<String>? loadBalancerUids;
   /// An array containing the IDs of the Kubernetes clusters to which the firewall will allow traffic.
   final List<String>? kubernetesIds;
-  /// Optional API value serialized in the `tags` wire field.
   final List<String>? tags;
 
   const FirewallRuleTarget({this.addresses, this.dropletIds, this.loadBalancerUids, this.kubernetesIds, this.tags});

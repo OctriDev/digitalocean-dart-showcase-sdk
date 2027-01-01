@@ -36,7 +36,6 @@ Future<Actions> actionsList(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a specific action object, send a GET request to `/v2/actions/$ACTION_ID`.
 ///
 /// [actionId] A unique numeric ID that can be used to identify and reference an

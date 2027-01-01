@@ -3,18 +3,14 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
-/// Typed representation of the `ApiUpdateEvaluationTestCaseInputPublic` API schema.
 class ApiUpdateEvaluationTestCaseInputPublic implements SdkJsonModel {
   /// Dataset against which the test‑case is executed.
   final String? datasetUuid;
   /// Description of the test case.
   final String? description;
-  /// Optional object value serialized in the `metrics` wire field.
   final ApiEvaluationTestCaseMetricList? metrics;
   /// Name of the test case.
   final String? name;
-  /// Optional object value serialized in the `star_metric` wire field.
   final ApiStarMetric? starMetric;
   /// Test-case UUID to update
   final String? testCaseUuid;
@@ -78,9 +74,7 @@ class ApiUpdateEvaluationTestCaseInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiUpdateEvaluationTestCaseOutput` API schema.
 class ApiUpdateEvaluationTestCaseOutput implements SdkJsonModel {
-  /// Optional `string` value serialized in the `test_case_uuid` wire field.
   final String? testCaseUuid;
   /// The new verson of the test case.
   final int? version;

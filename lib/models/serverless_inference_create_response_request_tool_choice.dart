@@ -3,8 +3,6 @@
 
 part of 'serverless_inference_create.dart';
 
-// serverless_inference_create domain models
-/// Required object value serialized in the `function` wire field.
 class CreateResponseRequestToolChoiceFunctionFunction implements SdkJsonModel {
   /// The name of the function to call.
   final String name;
@@ -30,11 +28,8 @@ class CreateResponseRequestToolChoiceFunctionFunction implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `tool_choice` wire field.
 class CreateResponseRequestToolChoiceFunction implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final CreateResponseRequestToolChoiceFunctionType type;
-  /// Required object value serialized in the `function` wire field.
   final CreateResponseRequestToolChoiceFunctionFunction function;
 
   const CreateResponseRequestToolChoiceFunction({required this.type, required this.function});

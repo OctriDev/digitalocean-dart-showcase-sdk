@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_agent.dart';
 
-// harness_runtime_agent domain models
-/// Typed representation of the `AgentConfigResponse` API schema.
 class AgentConfigResponse implements SdkJsonModel {
   /// Immutable team-scoped Environment Config: one sanitized manifest per config. There is no update; clone to a new
   /// config to change content.

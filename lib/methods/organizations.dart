@@ -36,7 +36,6 @@ Future<CreateTeamResponse> organizationsCreateTeam(ClientConfig config,
       .data;
 }
 
-
 /// To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This endpoint must be called
 /// in an organization context.
 Future<ListTeams> organizationsListTeams(ClientConfig config,

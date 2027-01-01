@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_fork.dart';
 
-// harness_runtime_fork domain models
-/// Typed representation of the `ForkSessionRequest` API schema.
 class ForkSessionRequest implements SdkJsonModel {
   /// Checkpoint to fork from; must be READY. Omitted/empty means capture an implicit checkpoint of the session "now"
   /// first and fork from that.
@@ -39,7 +37,6 @@ class ForkSessionRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ForkSessionResponse` API schema.
 class ForkSessionResponse implements SdkJsonModel {
   /// The created child sessions, each a full Session with parent_session_id and fork_id set (PROVISIONING -&gt; READY)
   /// and drivable exactly like any other session.

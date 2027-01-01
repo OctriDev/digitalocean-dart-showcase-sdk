@@ -3,22 +3,15 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// A Chatbot
 class ApiChatbot implements SdkJsonModel {
-  /// Optional array value serialized in the `allowed_domains` wire field.
   final List<String>? allowedDomains;
-  /// Optional `string` value serialized in the `button_background_color` wire field.
   final String? buttonBackgroundColor;
-  /// Optional `string` value serialized in the `logo` wire field.
   final String? logo;
   /// Name of chatbot
   final String? name;
-  /// Optional `string` value serialized in the `primary_color` wire field.
   final String? primaryColor;
-  /// Optional `string` value serialized in the `secondary_color` wire field.
   final String? secondaryColor;
-  /// Optional `string` value serialized in the `starting_message` wire field.
   final String? startingMessage;
 
   const ApiChatbot({

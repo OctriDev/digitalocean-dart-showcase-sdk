@@ -3,14 +3,11 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Data to create a knowledge base data source
 class ApiCreateKnowledgeBaseDataSourceInputPublic implements SdkJsonModel {
   /// AWS S3 Data Source
   final ApiAWSDataSource? awsDataSource;
-  /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
   final ApiChunkingAlgorithm? chunkingAlgorithm;
-  /// Optional object value serialized in the `chunking_options` wire field.
   final ApiChunkingOptions? chunkingOptions;
   /// Knowledge base id
   final String? knowledgeBaseUuid;

@@ -3,7 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
 /// An object specifying CDN configurations for a Global load balancer.
 class GlbSettingsCdn implements SdkJsonModel {
   /// A boolean flag to enable CDN caching.

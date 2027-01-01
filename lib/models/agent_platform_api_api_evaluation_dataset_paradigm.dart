@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
 /// EvaluationDatasetParadigm is the row/content shape of a dataset, orthogonal to the
 /// surface in EvaluationDatasetType (e.g. a model dataset can be single- or multi-turn).
 final class ApiEvaluationDatasetParadigm {

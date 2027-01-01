@@ -3,16 +3,13 @@
 
 part of 'agent_platform_api_api_knowledge.dart';
 
-// agent_platform_api_api_knowledge domain models
 /// Knowledgebase Description
 class ApiKnowledgeBase implements SdkJsonModel {
   /// Time when the knowledge base was added to the agent
   final String? addedToAgentAt;
   /// Creation date / time
   final String? createdAt;
-  /// Optional `string` value serialized in the `database_id` wire field.
   final String? databaseId;
-  /// Optional `string` value serialized in the `embedding_model_uuid` wire field.
   final String? embeddingModelUuid;
   /// Whether the knowledge base is public or not
   final bool? isPublic;
@@ -20,7 +17,6 @@ class ApiKnowledgeBase implements SdkJsonModel {
   final ApiIndexingJob? lastIndexingJob;
   /// Name of knowledge base
   final String? name;
-  /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
   /// Region code
   final String? region;
@@ -156,9 +152,7 @@ class ApiKnowledgeBaseDataSource implements SdkJsonModel {
   final ApiAWSDataSourceDisplay? awsDataSource;
   /// Name of storage bucket - Deprecated, moved to data_source_details
   final String? bucketName;
-  /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
   final ApiChunkingAlgorithm? chunkingAlgorithm;
-  /// Optional object value serialized in the `chunking_options` wire field.
   final ApiChunkingOptions? chunkingOptions;
   /// Creation date / time
   final String? createdAt;
@@ -170,7 +164,6 @@ class ApiKnowledgeBaseDataSource implements SdkJsonModel {
   final ApiGoogleDriveDataSourceDisplay? googleDriveDataSource;
   /// Path of folder or object in bucket - Deprecated, moved to data_source_details
   final String? itemPath;
-  /// Optional object value serialized in the `last_datasource_indexing_job` wire field.
   final ApiIndexedDataSource? lastDatasourceIndexingJob;
   /// Region code - Deprecated, moved to data_source_details
   final String? region;

@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
-/// Typed representation of the `ApiKBDataSource` API schema.
 class ApiKBDataSource implements SdkJsonModel {
   /// AWS S3 Data Source
   final ApiAWSDataSource? awsDataSource;
@@ -12,9 +10,7 @@ class ApiKBDataSource implements SdkJsonModel {
   final String? bucketName;
   /// Deprecated, moved to data_source_details
   final String? bucketRegion;
-  /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
   final ApiChunkingAlgorithm? chunkingAlgorithm;
-  /// Optional object value serialized in the `chunking_options` wire field.
   final ApiChunkingOptions? chunkingOptions;
   /// Dropbox Data Source
   final ApiDropboxDataSource? dropboxDataSource;
@@ -22,7 +18,6 @@ class ApiKBDataSource implements SdkJsonModel {
   final ApiFileUploadDataSource? fileUploadDataSource;
   /// Google Drive Data Source
   final ApiGoogleDriveDataSource? googleDriveDataSource;
-  /// Optional `string` value serialized in the `item_path` wire field.
   final String? itemPath;
   /// Spaces Bucket Data Source
   final ApiSpacesDataSource? spacesDataSource;

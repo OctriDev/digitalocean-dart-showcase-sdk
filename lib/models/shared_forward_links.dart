@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `ForwardLinks` API schema.
 class ForwardLinks implements SdkJsonModel {
   /// URI of the last page of the results.
   final String? last;

@@ -3,7 +3,6 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 class NfsActionResizeParams implements SdkJsonModel {
   /// The new size for the NFS share.
   final int sizeGib;
@@ -26,7 +25,6 @@ class NfsActionResizeParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NfsActionResize` API schema.
 class NfsActionResize implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;

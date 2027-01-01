@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_exec.dart';
 
-// harness_runtime_exec domain models
-/// Typed representation of the `ExecInSandboxRequest` API schema.
 class ExecInSandboxRequest implements SdkJsonModel {
   /// Program and arguments. Required and non-empty; run directly, with no shell interpretation.
   final List<String> argv;
@@ -54,7 +52,6 @@ class ExecInSandboxRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ExecInSandboxResponse` API schema.
 class ExecInSandboxResponse implements SdkJsonModel {
   /// The guest process's exit code. Non-zero is still a 200 response.
   final int? exitCode;

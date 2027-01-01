@@ -3,8 +3,6 @@
 
 part of 'database.dart';
 
-// database domain models
-/// Typed representation of the `DatabaseVersionOptions` API schema.
 class DatabaseVersionOptions implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? versions;

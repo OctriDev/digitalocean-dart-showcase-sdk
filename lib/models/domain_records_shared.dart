@@ -3,8 +3,6 @@
 
 part of 'domain_records.dart';
 
-// domain_records domain models
-/// Typed representation of the `DomainRecord` API schema.
 class DomainRecord implements SdkJsonModel {
   /// A unique identifier for each domain record.
   final int? id;
@@ -113,7 +111,6 @@ class DomainRecord implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DomainRecordRequest` API schema.
 class DomainRecordRequest implements SdkJsonModel {
   /// The type of the DNS record. For example: A, CNAME, TXT, ...
   final String type;
@@ -214,9 +211,7 @@ class DomainRecordRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DomainRecordResponse` API schema.
 class DomainRecordResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `domain_record` wire field.
   final DomainRecord? domainRecord;
 
   const DomainRecordResponse({this.domainRecord});

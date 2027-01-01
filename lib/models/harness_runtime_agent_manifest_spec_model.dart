@@ -3,14 +3,10 @@
 
 part of 'harness_runtime_agent.dart';
 
-// harness_runtime_agent domain models
 /// Accepted, not yet enforced (returns a warning). Model routing (Plano); catalog-validated when enforcement lands.
 class AgentManifestSpecModel implements SdkJsonModel {
-  /// Optional `string` value serialized in the `default` wire field.
   final String? default_;
-  /// Optional `string` value serialized in the `routing` wire field.
   final String? routing;
-  /// Optional `string` value serialized in the `profile` wire field.
   final String? profile;
 
   const AgentManifestSpecModel({this.default_, this.routing, this.profile});
@@ -158,9 +154,7 @@ class AgentManifestSpecToolsMcpServersItem implements SdkJsonModel {
 
 /// Accepted, not yet enforced (returns a warning). Exactly one of mcpServers or bundle.
 class AgentManifestSpecTools implements SdkJsonModel {
-  /// Optional array value serialized in the `mcpServers` wire field.
   final List<AgentManifestSpecToolsMcpServersItem>? mcpServers;
-  /// Optional `string` value serialized in the `bundle` wire field.
   final String? bundle;
 
   const AgentManifestSpecTools({this.mcpServers, this.bundle});
@@ -197,9 +191,7 @@ class AgentManifestSpecTools implements SdkJsonModel {
 
 /// Accepted, not yet enforced (returns a warning).
 class AgentManifestSpecMemory implements SdkJsonModel {
-  /// Required `string` value serialized in the `backend` wire field.
   final String backend;
-  /// Optional enumerated value serialized in the `scope` wire field.
   final AgentManifestSpecMemoryScope? scope;
 
   const AgentManifestSpecMemory({required this.backend, this.scope});
@@ -228,13 +220,9 @@ class AgentManifestSpecMemory implements SdkJsonModel {
 
 /// Accepted, not yet enforced (returns a warning). Advisory per-run ceilings, clamped server-side to tenant policy.
 class AgentManifestSpecDefaultsBudget implements SdkJsonModel {
-  /// Optional `number` value serialized in the `maxCostUSD` wire field.
   final double? maxCostUsd;
-  /// Optional `integer` value serialized in the `maxSteps` wire field.
   final int? maxSteps;
-  /// Optional `int64`-formatted value serialized in the `maxWallClockSeconds` wire field.
   final int? maxWallClockSeconds;
-  /// Optional enumerated value serialized in the `onBreach` wire field.
   final AgentManifestSpecDefaultsBudgetOnBreach? onBreach;
 
   const AgentManifestSpecDefaultsBudget({this.maxCostUsd, this.maxSteps, this.maxWallClockSeconds, this.onBreach});
@@ -283,7 +271,6 @@ class AgentManifestSpecDefaultsBudget implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `defaults` wire field.
 class AgentManifestSpecDefaults implements SdkJsonModel {
   /// Accepted, not yet enforced (returns a warning). Advisory per-run ceilings, clamped server-side to tenant policy.
   final AgentManifestSpecDefaultsBudget? budget;
@@ -308,9 +295,7 @@ class AgentManifestSpecDefaults implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `scaleToZero` wire field.
 class AgentManifestSpecServingScaleToZero implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `idleSeconds` wire field.
   final int? idleSeconds;
 
   const AgentManifestSpecServingScaleToZero({this.idleSeconds});
@@ -336,13 +321,9 @@ class AgentManifestSpecServingScaleToZero implements SdkJsonModel {
 
 /// Present only when spec.mode is "served" (autoscaled fleet).
 class AgentManifestSpecServing implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `minReplicas` wire field.
   final int? minReplicas;
-  /// Optional `integer` value serialized in the `maxReplicas` wire field.
   final int? maxReplicas;
-  /// Optional `integer` value serialized in the `targetConcurrency` wire field.
   final int? targetConcurrency;
-  /// Optional object value serialized in the `scaleToZero` wire field.
   final AgentManifestSpecServingScaleToZero? scaleToZero;
 
   const AgentManifestSpecServing({this.minReplicas, this.maxReplicas, this.targetConcurrency, this.scaleToZero});

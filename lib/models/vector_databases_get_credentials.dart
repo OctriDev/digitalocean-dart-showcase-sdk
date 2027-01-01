@@ -3,8 +3,6 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
-/// Typed representation of the `VectordbGetVectorDBAdminCredentialsResponse` API schema.
 class VectordbGetVectorDBAdminCredentialsResponse implements SdkJsonModel {
   /// API token for that user.
   final String? apiToken;

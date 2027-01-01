@@ -3,10 +3,7 @@
 
 part of 'shared_subscription.dart';
 
-// shared_subscription domain models
-/// Typed representation of the `Subscription` API schema.
 class Subscription implements SdkJsonModel {
-  /// Optional object value serialized in the `tier` wire field.
   final SubscriptionTierBase? tier;
   /// The time at which the subscription was created.
   final String? createdAt;
@@ -41,9 +38,7 @@ class Subscription implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SubscriptionResponse` API schema.
 class SubscriptionResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `subscription` wire field.
   final Subscription? subscription;
 
   const SubscriptionResponse({this.subscription});
@@ -66,7 +61,6 @@ class SubscriptionResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SubscriptionTierBase` API schema.
 class SubscriptionTierBase implements SdkJsonModel {
   /// The name of the subscription tier.
   final String? name;

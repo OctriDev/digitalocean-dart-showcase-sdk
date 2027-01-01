@@ -3,36 +3,20 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsInstanceSize` API schema.
 class AppsInstanceSize implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `bandwidth_allowance_gib` wire field.
   final String? bandwidthAllowanceGib;
-  /// Optional enumerated value serialized in the `cpu_type` wire field.
   final InstanceSizeCpuType? cpuType;
-  /// Optional `int64`-formatted value serialized in the `cpus` wire field.
   final String? cpus;
-  /// Optional `boolean` value serialized in the `deprecation_intent` wire field.
   final bool? deprecationIntent;
-  /// Optional `int64`-formatted value serialized in the `memory_bytes` wire field.
   final String? memoryBytes;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `boolean` value serialized in the `scalable` wire field.
   final bool? scalable;
-  /// Optional `boolean` value serialized in the `single_instance_only` wire field.
   final bool? singleInstanceOnly;
-  /// Optional `string` value serialized in the `slug` wire field.
   final String? slug;
-  /// Optional `string` value serialized in the `tier_downgrade_to` wire field.
   final String? tierDowngradeTo;
-  /// Optional `string` value serialized in the `tier_slug` wire field.
   final String? tierSlug;
-  /// Optional `string` value serialized in the `tier_upgrade_to` wire field.
   final String? tierUpgradeTo;
-  /// Optional `string` value serialized in the `usd_per_month` wire field.
   final String? usdPerMonth;
-  /// Optional `string` value serialized in the `usd_per_second` wire field.
   final String? usdPerSecond;
 
   const AppsInstanceSize({

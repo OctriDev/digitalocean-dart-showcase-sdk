@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetWorkspaceOutput` API schema.
 class ApiGetWorkspaceOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `workspace` wire field.
   final ApiWorkspace? workspace;
 
   const ApiGetWorkspaceOutput({this.workspace});

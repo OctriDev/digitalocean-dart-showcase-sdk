@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
 /// DeleteOpenAIAPIKeyOutput is used to return the deleted OpenAI API key.
 class ApiDeleteOpenAIAPIKeyOutput implements SdkJsonModel {
   /// OpenAI API Key Info

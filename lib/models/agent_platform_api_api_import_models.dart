@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_import.dart';
 
-// agent_platform_api_api_import domain models
 /// Request to import a custom model (public)
 class ApiImportCustomModelInputPublic implements SdkJsonModel {
   /// Whether the caller accepts storage of their HuggingFace token for gated model access
@@ -103,7 +102,6 @@ class ApiImportCustomModelInputPublic implements SdkJsonModel {
 
 /// Response containing imported model details (public)
 class ApiImportCustomModelOutputPublic implements SdkJsonModel {
-  /// Optional `string` value serialized in the `error` wire field.
   final String? error;
   /// Import job tracking for a custom model
   final ApiCustomModelImportJob? importJob;

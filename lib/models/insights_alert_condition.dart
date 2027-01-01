@@ -3,7 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
 /// Evaluation condition for the alert rule.
 class AlertCondition implements SdkJsonModel {
   /// Time window over which the metric is evaluated. Allowed values:

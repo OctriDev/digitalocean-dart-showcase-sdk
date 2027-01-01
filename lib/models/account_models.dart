@@ -3,7 +3,6 @@
 
 part of 'account.dart';
 
-// account domain models
 /// When authorized in a team context, includes information about the current team.
 class AccountTeam implements SdkJsonModel {
   /// The unique universal identifier for the current team.
@@ -32,7 +31,6 @@ class AccountTeam implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Account` API schema.
 class Account implements SdkJsonModel {
   /// The total number of Droplets current user or team may have active at one time.
   /// &lt;br&gt;&lt;br&gt;Requires `droplet:read` scope.
@@ -130,9 +128,7 @@ class Account implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AccountResponse` API schema.
 class AccountResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `account` wire field.
   final Account? account;
 
   const AccountResponse({this.account});

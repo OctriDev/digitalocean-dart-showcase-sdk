@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
 /// Distinguishes platform catalog metrics from user-defined LLM-as-judge metrics.
 final class ApiEvaluationMetricSource {
 

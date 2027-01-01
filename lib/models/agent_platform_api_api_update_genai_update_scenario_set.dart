@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Public parameters for updating a scenario set.
 class ApiUpdateScenarioSetInputPublic implements SdkJsonModel {
   /// Optional new name. When set, must be non-empty and at most 255 characters.

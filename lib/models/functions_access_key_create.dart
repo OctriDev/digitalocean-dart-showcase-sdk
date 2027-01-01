@@ -3,10 +3,7 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `AccessKeyCreate` API schema.
 class AccessKeyCreate implements SdkJsonModel {
-  /// Optional API value serialized in the `access_key` wire field.
   final AccessKeyCreateResponse? accessKey;
 
   const AccessKeyCreate({this.accessKey});
@@ -29,7 +26,6 @@ class AccessKeyCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AccessKeyCreateRequest` API schema.
 class AccessKeyCreateRequest implements SdkJsonModel {
   /// The access key's name.
   final String name;
@@ -61,7 +57,6 @@ class AccessKeyCreateRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AccessKeyCreateResponse` API schema.
 class AccessKeyCreateResponse implements SdkJsonModel {
   /// The secret key used to authenticate. This is only returned once upon creation. Make sure to copy and securely
   /// store it.

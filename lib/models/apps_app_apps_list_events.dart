@@ -3,11 +3,8 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
-/// Typed representation of the `AppEvents` API schema.
 class AppEvents implements SdkJsonModel {
   final List<AppEvent>? events;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
 
   const AppEvents({this.events, this.links});

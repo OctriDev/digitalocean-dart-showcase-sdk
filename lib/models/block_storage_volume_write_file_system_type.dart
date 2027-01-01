@@ -3,8 +3,6 @@
 
 part of 'block_storage.dart';
 
-// block_storage domain models
-/// Typed representation of the `VolumeWriteFileSystemType` API schema.
 class VolumeWriteFileSystemType implements SdkJsonModel {
   /// The name of the filesystem type to be used on the volume. When provided, the volume will automatically be
   /// formatted to the specified filesystem type. Currently, the available options are `ext4` and `xfs`. Pre-formatted

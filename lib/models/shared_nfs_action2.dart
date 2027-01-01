@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// The action that was submitted.
 class NfsAction2 implements SdkJsonModel {
   /// The unique identifier of the action.

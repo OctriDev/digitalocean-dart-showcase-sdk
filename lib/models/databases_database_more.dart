@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `Database` API schema.
 class Database implements SdkJsonModel {
   /// The name of the database.
   final String name;

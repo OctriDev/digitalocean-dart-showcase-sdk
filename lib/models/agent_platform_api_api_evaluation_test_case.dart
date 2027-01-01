@@ -3,44 +3,24 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
-/// Typed representation of the `ApiEvaluationTestCase` API schema.
 class ApiEvaluationTestCase implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `archived_at` wire field.
   final String? archivedAt;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `string` value serialized in the `created_by_user_email` wire field.
   final String? createdByUserEmail;
-  /// Optional `uint64`-formatted value serialized in the `created_by_user_id` wire field.
   final String? createdByUserId;
-  /// Optional object value serialized in the `dataset` wire field.
   final ApiEvaluationDataset? dataset;
-  /// Optional `string` value serialized in the `dataset_name` wire field.
   final String? datasetName;
-  /// Optional `string` value serialized in the `dataset_uuid` wire field.
   final String? datasetUuid;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `int32`-formatted value serialized in the `latest_version_number_of_runs` wire field.
   final int? latestVersionNumberOfRuns;
-  /// Optional array value serialized in the `metrics` wire field.
   final List<ApiEvaluationMetric>? metrics;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional object value serialized in the `star_metric` wire field.
   final ApiStarMetric? starMetric;
-  /// Optional `string` value serialized in the `test_case_uuid` wire field.
   final String? testCaseUuid;
-  /// Optional `int32`-formatted value serialized in the `total_runs` wire field.
   final int? totalRuns;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
-  /// Optional `string` value serialized in the `updated_by_user_email` wire field.
   final String? updatedByUserEmail;
-  /// Optional `uint64`-formatted value serialized in the `updated_by_user_id` wire field.
   final String? updatedByUserId;
-  /// Optional `int64`-formatted value serialized in the `version` wire field.
   final int? version;
 
   const ApiEvaluationTestCase({

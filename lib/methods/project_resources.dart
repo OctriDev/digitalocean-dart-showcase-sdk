@@ -29,7 +29,7 @@ Future<ResourcesList> projectsListResources(ClientConfig config,
 
   return (await sdkRequest<ResourcesList>('GET',
           '/v2/projects/${SdkUtils.pathSegment('project_id', projectId)}'
-'/resources',
+              '/resources',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'projectsListResources',
@@ -44,7 +44,6 @@ Future<ResourcesList> projectsListResources(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To assign resources to a project, send a POST request to `/v2/projects/$PROJECT_ID/resources`. You must have both
 /// `project:assign_resource` and `&lt;resource&gt;:read` scopes to assign new resources. For example, to assign a
@@ -62,7 +61,7 @@ Future<AssignedResourcesList> projectsAssignResources(ClientConfig config,
 
   return (await sdkRequest<AssignedResourcesList>('POST',
           '/v2/projects/${SdkUtils.pathSegment('project_id', projectId)}'
-'/resources',
+              '/resources',
           config: config,
           body: {'resources': SdkUtils.optional(resources)},
           operationId: 'projectsAssignResources',
@@ -77,7 +76,6 @@ Future<AssignedResourcesList> projectsAssignResources(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all your resources in your default project, send a GET request to `/v2/projects/default/resources`. Only
 /// resources that you are authorized to see will be returned. For example, to see Droplets in a project, include the
@@ -99,7 +97,6 @@ Future<ResourcesList> projectsListResourcesDefault(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To assign resources to your default project, send a POST request to `/v2/projects/default/resources`. You must have
 /// both `project:assign_resource` and `&lt;resource&gt;:read` scopes to assign new resources. For example, to assign a

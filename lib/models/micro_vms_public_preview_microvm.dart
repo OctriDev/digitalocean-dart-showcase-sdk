@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// A MicroVM. All fields are set at creation. There is no update endpoint.
 class Microvm implements SdkJsonModel {
   /// The unique ID of the MicroVM.

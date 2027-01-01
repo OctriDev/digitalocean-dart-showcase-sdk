@@ -3,10 +3,7 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
-/// Optional object value serialized in the `string_array_value` wire field.
 class LogsFilterValueStringArrayValue implements SdkJsonModel {
-  /// Required array value serialized in the `values` wire field.
   final List<String> values;
 
   const LogsFilterValueStringArrayValue({required this.values});
@@ -28,9 +25,7 @@ class LogsFilterValueStringArrayValue implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `number_array_value` wire field.
 class LogsFilterValueNumberArrayValue implements SdkJsonModel {
-  /// Required array value serialized in the `values` wire field.
   final List<double> values;
 
   const LogsFilterValueNumberArrayValue({required this.values});
@@ -54,15 +49,10 @@ class LogsFilterValueNumberArrayValue implements SdkJsonModel {
 
 /// A typed literal or list value for a filter condition. Exactly one kind is set per message.
 class LogsFilterValue implements SdkJsonModel {
-  /// Optional `string` value serialized in the `string_value` wire field.
   final String? stringValue;
-  /// Optional `number` value serialized in the `number_value` wire field.
   final double? numberValue;
-  /// Optional `boolean` value serialized in the `bool_value` wire field.
   final bool? boolValue;
-  /// Optional object value serialized in the `string_array_value` wire field.
   final LogsFilterValueStringArrayValue? stringArrayValue;
-  /// Optional object value serialized in the `number_array_value` wire field.
   final LogsFilterValueNumberArrayValue? numberArrayValue;
 
   const LogsFilterValue({

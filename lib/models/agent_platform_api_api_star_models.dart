@@ -3,12 +3,8 @@
 
 part of 'agent_platform_api_api_star.dart';
 
-// agent_platform_api_api_star domain models
-/// Typed representation of the `ApiStarMetric` API schema.
 class ApiStarMetric implements SdkJsonModel {
-  /// Optional `string` value serialized in the `metric_uuid` wire field.
   final String? metricUuid;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
   /// The success threshold for the star metric.
   /// This is a value that the metric must reach to be considered successful.
@@ -62,11 +58,8 @@ class ApiStarMetric implements SdkJsonModel {
 
 /// Star metric summary with identifying details and threshold.
 class ApiStarMetricSummary implements SdkJsonModel {
-  /// Optional `string` value serialized in the `metric_name` wire field.
   final String? metricName;
-  /// Optional `string` value serialized in the `metric_uuid` wire field.
   final String? metricUuid;
-  /// Optional `float`-formatted value serialized in the `threshold` wire field.
   final double? threshold;
 
   const ApiStarMetricSummary({this.metricName, this.metricUuid, this.threshold});

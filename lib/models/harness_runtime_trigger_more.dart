@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// A single automation bound to exactly one agent/session (agent == session in v1). The nested block present depends on
 /// `kind` (webhook xor cron) and `session_mode` (fresh =&gt; session_template; reuse =&gt; bound_session_id).
 /// `agent_kind` is read-only and derived; the webhook secret, the output email address / Slack webhook URL, and any env
@@ -45,9 +44,7 @@ class Trigger implements SdkJsonModel {
   final WebhookConfig? webhook;
   /// Present iff kind=cron.
   final CronConfig? cron;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const Trigger({

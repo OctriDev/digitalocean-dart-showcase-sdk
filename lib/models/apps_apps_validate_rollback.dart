@@ -3,8 +3,6 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsValidateRollback` API schema.
 class AppsValidateRollback implements SdkJsonModel {
   /// Indicates whether the app can be rolled back to the specified deployment.
   final bool? valid;

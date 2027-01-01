@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_agent.dart';
 
-// harness_runtime_agent domain models
 /// Clone body: required new name plus write-only credentials for any declared slots. No lineage field.
 class AgentConfigCloneRequest implements SdkJsonModel {
   /// New config name, unique among the team's active configs.

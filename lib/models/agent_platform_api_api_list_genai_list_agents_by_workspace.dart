@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListAgentsByWorkspaceOutput` API schema.
 class ApiListAgentsByWorkspaceOutput implements SdkJsonModel {
-  /// Optional array value serialized in the `agents` wire field.
   final List<ApiAgent>? agents;
   /// Links to other pages
   final ApiLinks? links;

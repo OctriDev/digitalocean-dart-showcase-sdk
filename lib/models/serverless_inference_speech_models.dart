@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_speech.dart';
 
-// serverless_inference_speech domain models
 /// A single audio payload in a JSON speech response envelope.
 class SpeechAudioItem implements SdkJsonModel {
   /// Base64-encoded audio bytes.

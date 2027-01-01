@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 sealed class SpansFilterValueObjectValue extends SdkUnion {
   const SpansFilterValueObjectValue();
   factory SpansFilterValueObjectValue.fromJson(Object? json) {

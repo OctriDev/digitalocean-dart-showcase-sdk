@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
-/// Typed representation of the `ApiUpdateModelEvaluationRunInputPublic` API schema.
 class ApiUpdateModelEvaluationRunInputPublic implements SdkJsonModel {
   /// UUID of the model evaluation run to update. Returned by `CreateModelEvaluationRun`
   /// and listed via `ListModelEvaluationRuns`.
@@ -37,7 +35,6 @@ class ApiUpdateModelEvaluationRunInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiUpdateModelEvaluationRunOutput` API schema.
 class ApiUpdateModelEvaluationRunOutput implements SdkJsonModel {
   /// Model Evaluation Run Summary - lightweight view used in run history list.
   final ApiModelEvaluationRunSummary? run;

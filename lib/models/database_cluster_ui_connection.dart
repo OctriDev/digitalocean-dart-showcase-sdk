@@ -3,7 +3,6 @@
 
 part of 'database_cluster.dart';
 
-// database_cluster domain models
 /// The connection details for OpenSearch dashboard.
 class DatabaseClusterUiConnection implements SdkJsonModel {
   /// This is provided as a convenience and should be able to be constructed by the other attributes.
@@ -131,7 +130,6 @@ class DatabaseClusterSchemaRegistryConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `connection` wire field.
 class DatabaseClusterConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -202,7 +200,6 @@ class DatabaseClusterConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `private_connection` wire field.
 class DatabaseClusterPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -282,7 +279,6 @@ class DatabaseClusterPrivateConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `standby_connection` wire field.
 class DatabaseClusterStandbyConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.

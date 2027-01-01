@@ -3,14 +3,12 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// ModelEvaluationEpochAttempt is one epoch's attempt at a dataset row,
 /// nested under ModelEvaluationResult.epoch_results for multi-epoch runs.
 /// Carries only the fields that vary per pass — row-identifying fields
 /// (input/ground_truth/row_number) and candidate_model_name/uuid live once
 /// on the parent ModelEvaluationResult and aren't repeated here.
 class ApiModelEvaluationEpochAttempt implements SdkJsonModel {
-  /// Optional `string` value serialized in the `candidate_routed_task` wire field.
   final String? candidateRoutedTask;
   /// Per-metric scores and judge reasoning for this specific pass.
   final List<ApiEvaluationMetricResult>? metricResults;

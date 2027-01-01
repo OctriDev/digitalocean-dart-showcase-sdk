@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
-/// Typed representation of the `ApiCreateModelEvaluationRunInputPublic` API schema.
 class ApiCreateModelEvaluationRunInputPublic implements SdkJsonModel {
   /// Inference configuration for the candidate model during evaluation.
   final ApiCandidateInferenceConfig? candidateInferenceConfig;
@@ -25,15 +23,12 @@ class ApiCreateModelEvaluationRunInputPublic implements SdkJsonModel {
   /// each extra epoch roughly multiplies wall-clock run time. Not persisted
   /// on presets.
   final int? epochs;
-  /// Optional `string` value serialized in the `eval_preset_uuid` wire field.
   final String? evalPresetUuid;
   /// UUID of the judge model used to score responses.
   final String? judgeModelUuid;
   /// UUIDs of metrics to evaluate (selected from ListModelEvaluationMetrics).
   final List<String>? metricUuids;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `preset_name` wire field.
   final String? presetName;
   /// Which sections of this run's resolved configuration to persist as a
   /// reusable preset. Each selected section saves only its own fields; the
@@ -50,7 +45,6 @@ class ApiCreateModelEvaluationRunInputPublic implements SdkJsonModel {
   final bool? saveAsPreset;
   /// Source of the run creation (api, sdk, cli).
   final String? source;
-  /// Optional object value serialized in the `star_metric` wire field.
   final ApiStarMetric? starMetric;
 
   const ApiCreateModelEvaluationRunInputPublic({
@@ -185,7 +179,6 @@ class ApiCreateModelEvaluationRunInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiCreateModelEvaluationRunOutput` API schema.
 class ApiCreateModelEvaluationRunOutput implements SdkJsonModel {
   /// UUID of the created evaluation run.
   final String? evalRunUuid;

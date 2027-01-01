@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `ValidateRegistry` API schema.
 class ValidateRegistry implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.

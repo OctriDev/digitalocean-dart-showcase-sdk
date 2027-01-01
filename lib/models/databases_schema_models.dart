@@ -3,8 +3,6 @@
 
 part of 'databases_schema.dart';
 
-// databases_schema domain models
-/// Typed representation of the `SchemaRegistryConnection` API schema.
 class SchemaRegistryConnection implements SdkJsonModel {
   /// This is provided as a convenience and should be able to be constructed by the other attributes.
   final String? uri;
@@ -67,7 +65,6 @@ class SchemaRegistryConnection implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SchemaRegistryConnectionRequest` API schema.
 class SchemaRegistryConnectionRequest implements SdkJsonModel {
 
   const SchemaRegistryConnectionRequest();

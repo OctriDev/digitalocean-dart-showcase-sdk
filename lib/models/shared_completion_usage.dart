@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Breakdown of prompt tokens written to cache.
 class CompletionUsageCacheCreation implements SdkJsonModel {
   /// Number of prompt tokens written to 5m cache.

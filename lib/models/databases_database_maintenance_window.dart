@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseMaintenanceWindow` API schema.
 class DatabaseMaintenanceWindow implements SdkJsonModel {
   /// The day of the week on which to apply maintenance updates.
   final String day;

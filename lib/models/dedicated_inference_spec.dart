@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Required object value serialized in the `vpc` wire field.
 class DedicatedInferenceSpecVpc implements SdkJsonModel {
   /// VPC UUID for the Dedicated Inference.
   final String uuid;
@@ -35,7 +33,6 @@ class DedicatedInferenceSpec implements SdkJsonModel {
   final String name;
   /// DigitalOcean region where the Dedicated Inference is hosted.
   final DedicatedInferenceSpecRegion region;
-  /// Required object value serialized in the `vpc` wire field.
   final DedicatedInferenceSpecVpc vpc;
   /// Whether to expose a public LLM endpoint.
   final bool enablePublicEndpoint;

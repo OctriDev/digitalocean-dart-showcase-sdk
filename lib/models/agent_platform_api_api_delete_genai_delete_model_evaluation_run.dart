@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
-/// Typed representation of the `ApiDeleteModelEvaluationRunOutputPublic` API schema.
 class ApiDeleteModelEvaluationRunOutputPublic implements SdkJsonModel {
   /// Error message if deletion failed
   final String? error;

@@ -3,7 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
 sealed class DropletCreateSshKeysItem extends SdkUnion {
   const DropletCreateSshKeysItem();
   factory DropletCreateSshKeysItem.fromJson(Object? json) {

@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// The name of a custom image's distribution. Currently, the valid values are `Arch Linux`, `CentOS`, `CoreOS`,
 /// `Debian`, `Fedora`, `Fedora Atomic`, `FreeBSD`, `Gentoo`, `openSUSE`, `RancherOS`, `Rocky Linux`, `Ubuntu`, and
 /// `Unknown`. Any other value will be accepted but ignored, and `Unknown` will be used in its place.

@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Represents a span within a trace (e.g., LLM call, tool call, etc.)
 class ApiTraceSpan implements SdkJsonModel {
-  /// Optional object value serialized in the `agent` wire field.
   final ApiAgentSpan? agent;
   /// When the span was created
   final String? createdAt;

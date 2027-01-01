@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Lifecycle status of a single episode.
 ///  - SIMULATION_EPISODE_STATUS_RUNNING: The episode is executing and a trajectory is available to retrieve.
 ///  - SIMULATION_EPISODE_STATUS_FINISHED: The episode reached a stop condition and produced a verdict.

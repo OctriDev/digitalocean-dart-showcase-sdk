@@ -3,13 +3,9 @@
 
 part of 'block_storage.dart';
 
-// block_storage domain models
-/// Typed representation of the `VolumeSnapshots` API schema.
 class VolumeSnapshots implements SdkJsonModel {
   final List<Snapshots>? snapshots;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const VolumeSnapshots({this.snapshots, this.links, required this.meta});

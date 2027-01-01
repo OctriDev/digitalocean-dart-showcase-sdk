@@ -3,7 +3,6 @@
 
 part of 'kubernetes_node.dart';
 
-// kubernetes_node domain models
 /// An object containing a `state` attribute whose value is set to a string indicating the current status of the node.
 class NodeStatus implements SdkJsonModel {
   /// A string indicating the current status of the node.
@@ -27,7 +26,6 @@ class NodeStatus implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Node` API schema.
 class Node implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the node.
   final String? id;
@@ -89,9 +87,7 @@ class Node implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NodePoolCreate` API schema.
 class NodePoolCreate implements SdkJsonModel {
-  /// Optional object value serialized in the `node_pool` wire field.
   final KubernetesNodePool? nodePool;
 
   const NodePoolCreate({this.nodePool});
@@ -112,9 +108,7 @@ class NodePoolCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NodePoolUpdate` API schema.
 class NodePoolUpdate implements SdkJsonModel {
-  /// Optional object value serialized in the `node_pool` wire field.
   final KubernetesNodePool? nodePool;
 
   const NodePoolUpdate({this.nodePool});

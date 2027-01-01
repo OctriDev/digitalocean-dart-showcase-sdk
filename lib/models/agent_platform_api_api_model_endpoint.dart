@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// An available endpoint for a model and its capabilities
 class ApiModelEndpoint implements SdkJsonModel {
   /// Capabilities supported by this endpoint (e.g. input_text, output_text, input_image)

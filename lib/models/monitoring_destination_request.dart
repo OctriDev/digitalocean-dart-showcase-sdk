@@ -3,15 +3,12 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `DestinationRequest` API schema.
 class DestinationRequest implements SdkJsonModel {
   /// destination name
   final String? name;
   /// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
   /// cluster or `opensearch_ext` for an externally managed one.
   final DestinationRequestType type;
-  /// Required object value serialized in the `config` wire field.
   final OpensearchConfigRequest config;
 
   const DestinationRequest({this.name, required this.type, required this.config});

@@ -3,20 +3,13 @@
 
 part of 'apps_app_worker.dart';
 
-// apps_app_worker domain models
-/// Typed representation of the `AppWorkerSpec` API schema.
 class AppWorkerSpec implements SdkJsonModel {
   /// The name. Must be unique across all components within the same app.
   final String name;
-  /// Optional object value serialized in the `git` wire field.
   final AppsGitSourceSpec? git;
-  /// Optional object value serialized in the `github` wire field.
   final AppsGithubSourceSpec? github;
-  /// Optional object value serialized in the `gitlab` wire field.
   final AppsGitlabSourceSpec? gitlab;
-  /// Optional object value serialized in the `bitbucket` wire field.
   final AppsBitbucketSourceSpec? bitbucket;
-  /// Optional object value serialized in the `image` wire field.
   final AppsImageSourceSpec? image;
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
@@ -42,9 +35,7 @@ class AppWorkerSpec implements SdkJsonModel {
   final AppComponentInstanceBaseInstanceSizeSlug? instanceSizeSlug;
   /// Configuration for automatically scaling this component based on metrics.
   final AppAutoscalingSpec? autoscaling;
-  /// Optional object value serialized in the `termination` wire field.
   final AppWorkerSpecTermination? termination;
-  /// Optional object value serialized in the `liveness_health_check` wire field.
   final AppHealthCheckSpec? livenessHealthCheck;
 
   const AppWorkerSpec({
@@ -194,7 +185,6 @@ class AppWorkerSpec implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppWorkerSpecTermination` API schema.
 class AppWorkerSpecTermination implements SdkJsonModel {
   /// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes
   /// immediate shutdown. (Default 120)

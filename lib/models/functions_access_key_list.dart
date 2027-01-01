@@ -3,10 +3,7 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `AccessKeyList` API schema.
 class AccessKeyList implements SdkJsonModel {
-  /// Optional array value serialized in the `access_keys` wire field.
   final List<AccessKey>? accessKeys;
   /// Total number of access keys
   final int? count;

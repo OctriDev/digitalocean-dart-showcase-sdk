@@ -20,7 +20,7 @@ Future<ReservedIpv6Action> reservedIPv6ActionsPost(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ReservedIpv6Action>('POST',
           '/v2/reserved_ipv6'
-'/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}/actions',
+              '/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}/actions',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reservedIPv6ActionsPost',

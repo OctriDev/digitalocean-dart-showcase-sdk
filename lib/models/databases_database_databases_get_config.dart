@@ -3,10 +3,7 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseConfigResponse` API schema.
 class DatabaseConfigResponse implements SdkJsonModel {
-  /// Required API value serialized in the `config` wire field.
   final DatabaseConfigResponseConfig config;
 
   const DatabaseConfigResponse({required this.config});
@@ -34,60 +31,17 @@ sealed class DatabaseConfigResponseConfig extends SdkUnion {
   const DatabaseConfigResponseConfig();
   factory DatabaseConfigResponseConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = MysqlAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigResponseConfigMysqlAdvanced(value); }
-      } catch (_) {}
-      try {
-        final value = PostgresAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigResponseConfigPostgresAdvanced(value); }
-      } catch (_) {}
-      try {
-        final value = RedisAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigResponseConfigRedisAdvanced(value); }
-      } catch (_) {}
-      try {
-        final value = ValkeyAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigResponseConfigValkeyAdvanced(value); }
-      } catch (_) {}
-      try {
-        final value = KafkaAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigResponseConfigKafkaAdvanced(value); }
-      } catch (_) {}
-      try {
-        final value = OpensearchAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigResponseConfigOpensearchAdvanced(value); }
-      } catch (_) {}
-      try {
-        final value = MongoAdvancedConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DatabaseConfigResponseConfigMongoAdvanced(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<DatabaseConfigResponseConfig>(json, [
+        () => DatabaseConfigResponseConfigMysqlAdvanced(MysqlAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigResponseConfigPostgresAdvanced(PostgresAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigResponseConfigRedisAdvanced(RedisAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigResponseConfigValkeyAdvanced(ValkeyAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigResponseConfigKafkaAdvanced(KafkaAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigResponseConfigOpensearchAdvanced(OpensearchAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigResponseConfigMongoAdvanced(MongoAdvancedConfig.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return DatabaseConfigResponseConfigMysqlAdvanced(MysqlAdvancedConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DatabaseConfigResponseConfigPostgresAdvanced(
-        PostgresAdvancedConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return DatabaseConfigResponseConfigRedisAdvanced(RedisAdvancedConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DatabaseConfigResponseConfigValkeyAdvanced(ValkeyAdvancedConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DatabaseConfigResponseConfigKafkaAdvanced(KafkaAdvancedConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DatabaseConfigResponseConfigOpensearchAdvanced(
-        OpensearchAdvancedConfig.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return DatabaseConfigResponseConfigMongoAdvanced(MongoAdvancedConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for DatabaseConfigResponseConfig");
   }
 }

@@ -3,10 +3,7 @@
 
 part of 'harness_runtime_workspace.dart';
 
-// harness_runtime_workspace domain models
-/// Typed representation of the `WorkspacePartUploadUrl` API schema.
 class WorkspacePartUploadUrl implements SdkJsonModel {
-  /// Optional `int32`-formatted value serialized in the `part_number` wire field.
   final int? partNumber;
   /// Presigned PUT URL for this part. PUT the part bytes here directly.
   final String? uploadUrl;
@@ -35,9 +32,7 @@ class WorkspacePartUploadUrl implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WorkspacePartUploadUrls` API schema.
 class WorkspacePartUploadUrls implements SdkJsonModel {
-  /// Optional `string` value serialized in the `transfer_id` wire field.
   final String? transferId;
   /// One presigned PUT URL per requested part number, in request order.
   final List<WorkspacePartUploadUrl>? partUrls;
@@ -76,13 +71,10 @@ class WorkspacePartUploadUrls implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WorkspaceTransferCancelled` API schema.
 class WorkspaceTransferCancelled implements SdkJsonModel {
-  /// Optional `string` value serialized in the `transfer_id` wire field.
   final String? transferId;
   /// True if this call transitioned an active transfer to terminal; false if it was already terminal.
   final bool? aborted;
-  /// Optional enumerated value serialized in the `status` wire field.
   final WorkspaceTransferCancelledStatus? status;
 
   const WorkspaceTransferCancelled({this.transferId, this.aborted, this.status});
@@ -122,9 +114,7 @@ class WorkspaceTransferCancelled implements SdkJsonModel {
 class WorkspaceTransferCreated implements SdkJsonModel {
   /// Opaque id used on all subsequent calls.
   final String? transferId;
-  /// Optional enumerated value serialized in the `direction` wire field.
   final WorkspaceTransferCreatedDirection? direction;
-  /// Optional enumerated value serialized in the `status` wire field.
   final WorkspaceTransferCreatedStatus? status;
   /// Upload only. Multipart upload id (informational).
   final String? uploadId;
@@ -189,15 +179,10 @@ class WorkspaceTransferCreated implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WorkspaceTransferStatus` API schema.
 class WorkspaceTransferStatus implements SdkJsonModel {
-  /// Optional `string` value serialized in the `transfer_id` wire field.
   final String? transferId;
-  /// Optional enumerated value serialized in the `direction` wire field.
   final WorkspaceTransferStatusDirection? direction;
-  /// Optional enumerated value serialized in the `status` wire field.
   final WorkspaceTransferStatusStatus? status;
-  /// Optional `int64`-formatted value serialized in the `bytes_written` wire field.
   final int? bytesWritten;
   /// Lowercase hex SHA-256 of the payload, when known. Verify the downloaded object against this.
   final String? sha256;
@@ -276,11 +261,8 @@ class WorkspaceTransferStatus implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WorkspaceUploadCommitted` API schema.
 class WorkspaceUploadCommitted implements SdkJsonModel {
-  /// Optional `string` value serialized in the `transfer_id` wire field.
   final String? transferId;
-  /// Optional enumerated value serialized in the `status` wire field.
   final WorkspaceUploadCommittedStatus? status;
   /// Size of the completed staging object, when known.
   final int? sizeBytes;
@@ -317,7 +299,6 @@ class WorkspaceUploadCommitted implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `WorkspaceUploadResponse` API schema.
 class WorkspaceUploadResponse implements SdkJsonModel {
   /// Absolute guest path the payload was written to.
   final String? path;

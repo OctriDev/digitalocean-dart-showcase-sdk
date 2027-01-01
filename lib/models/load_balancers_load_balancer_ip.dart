@@ -3,8 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
-/// Typed representation of the `LoadBalancerIp` API schema.
 class LoadBalancerIp implements SdkJsonModel {
   /// An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes. The
   /// address must be an unassigned BYOIP address on your account in the same region as the load balancer. If omitted,

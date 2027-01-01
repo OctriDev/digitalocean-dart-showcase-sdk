@@ -3,10 +3,7 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsGet` API schema.
 class AddonsGet implements SdkJsonModel {
-  /// Optional object value serialized in the `resource` wire field.
   final AddonsResource? resource;
 
   const AddonsGet({this.resource});

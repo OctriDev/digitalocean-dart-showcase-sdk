@@ -3,8 +3,6 @@
 
 part of 'shared_vpc.dart';
 
-// shared_vpc domain models
-/// Typed representation of the `VpcMember` API schema.
 class VpcMember implements SdkJsonModel {
   /// The name of the resource.
   final String? name;
@@ -41,7 +39,6 @@ class VpcMember implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcPeering` API schema.
 class VpcPeering implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the VPC peering.
   final String? id;
@@ -97,7 +94,6 @@ class VpcPeering implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcPeeringBase` API schema.
 class VpcPeeringBase implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the VPC peering.
   final String? id;
@@ -134,7 +130,6 @@ class VpcPeeringBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcPeeringCreate` API schema.
 class VpcPeeringCreate implements SdkJsonModel {
   /// An array of the two peered VPCs IDs.
   final List<String>? vpcIds;
@@ -157,7 +152,6 @@ class VpcPeeringCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcPeeringUpdatable` API schema.
 class VpcPeeringUpdatable implements SdkJsonModel {
   /// The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and
   /// dashes.

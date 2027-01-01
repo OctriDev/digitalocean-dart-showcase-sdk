@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// The complete set of prices for a model, covering every available variant.
 class ApiModelPricingDetail implements SdkJsonModel {
   /// Each available pricing variant for the model.

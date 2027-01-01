@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// none = nothing pushed; the result stays in run history for self-serve. email = the collected run output is emailed
 /// to a configured address. slack = the collected run output is posted to a Slack incoming webhook URL (channel fixed
 /// by the webhook at install time).

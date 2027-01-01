@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
 /// Gets the full results of an evaluation run with all prompts.
 class ApiGetEvaluationRunResultsOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `evaluation_run` wire field.
   final ApiEvaluationRun? evaluationRun;
   /// Links to other pages
   final ApiLinks? links;

@@ -3,10 +3,7 @@
 
 part of 'droplet_actions.dart';
 
-// droplet_actions domain models
-/// Typed representation of the `DropletActionResponse` API schema.
 class DropletActionResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `action` wire field.
   final Action? action;
 
   const DropletActionResponse({this.action});

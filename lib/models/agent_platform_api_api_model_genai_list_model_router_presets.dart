@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Model router preset used to prefill new router configurations.
 class ApiModelRouterPreset implements SdkJsonModel {
-  /// Optional object value serialized in the `config` wire field.
   final ApiModelRouterConfig? config;
   /// Display name for UI surfaces
   final String? displayName;

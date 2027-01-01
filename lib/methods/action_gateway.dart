@@ -18,7 +18,7 @@ Future<GetActorLimitsResponse> actorLimitsGet(ClientConfig config,
 
   return (await sdkRequest<GetActorLimitsResponse>('GET',
           '/v2/action-gateway/actors'
-'/${SdkUtils.pathSegment('actor_id', actorId)}/limits',
+              '/${SdkUtils.pathSegment('actor_id', actorId)}/limits',
           config: config,
           operationId: 'actorLimitsGet',
           fromJsonRaw: (value) => GetActorLimitsResponse.fromJson(value as Map<String, dynamic>),
@@ -33,7 +33,6 @@ Future<GetActorLimitsResponse> actorLimitsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes the actor's overrides for the listed categories, which then follow your team's limits again. Clearing a
 /// category without an override succeeds.
@@ -50,7 +49,7 @@ Future<Map<String, dynamic>> actorLimitsDelete(ClientConfig config,
 
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/v2/action-gateway/actors'
-'/${SdkUtils.pathSegment('actor_id', actorId)}/limits:clear',
+              '/${SdkUtils.pathSegment('actor_id', actorId)}/limits:clear',
           config: config,
           body: {'categories': categories},
           operationId: 'actorLimitsDelete',
@@ -66,7 +65,6 @@ Future<Map<String, dynamic>> actorLimitsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Sets per-minute limits for the listed categories and leaves the others unchanged. A limit may not exceed your team's
 /// current limit for the category (400 otherwise), and 0 blocks every call in the category. The actor does not need to
@@ -84,7 +82,7 @@ Future<Map<String, dynamic>> actorLimitsUpdate(ClientConfig config,
 
   return (await sdkRequest<Map<String, dynamic>>('POST',
           '/v2/action-gateway/actors'
-'/${SdkUtils.pathSegment('actor_id', actorId)}/limits:set',
+              '/${SdkUtils.pathSegment('actor_id', actorId)}/limits:set',
           config: config,
           body: {'overrides': overrides},
           operationId: 'actorLimitsUpdate',
@@ -100,7 +98,6 @@ Future<Map<String, dynamic>> actorLimitsUpdate(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Connects one of your users, identified by `user_id`, to a provider so tools can act on their account. An OAuth
 /// connection starts pending, and authorization carries the URL to send the user to; read the connection until it is
@@ -158,7 +155,6 @@ Future<ConnectionResponse> connectionsCreate(ClientConfig config,
       .data;
 }
 
-
 /// Returns the connections you can see, excluding revoked ones. Offset-paged with page and `per_page`; filter by
 /// provider, `user_id`, and status.
 ///
@@ -213,7 +209,6 @@ Future<ListConnectionsResponse> connectionsList(ClientConfig config,
       .data;
 }
 
-
 /// Returns the connection and, while it is pending, the authorization the user still has to complete. Reading a pending
 /// connection picks up a completed authorization, and marks the connection expired once its link has lapsed. Returns
 /// 404 for an unknown connection or one you cannot see.
@@ -237,7 +232,6 @@ Future<GetConnectionResponse> connectionsGet(ClientConfig config,
       .data;
 }
 
-
 /// Marks the connection revoked and returns it; for an OAuth connection, its stored tokens are deleted first. Creating
 /// a connection for the same provider and `user_id` later reuses the same ID. Only the user who created the connection
 /// can delete it; for anyone else it is 404.
@@ -260,7 +254,6 @@ Future<DeleteConnectionResponse> connectionsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Registers a remote MCP server for your team, using the streamable HTTP transport. The server starts with
 /// `syncStatus` pending and no tools: discover its tools with `POST .../mcp-servers/{server_ref}/resync`, then choose
@@ -358,7 +351,6 @@ Future<McpServerResponse> mcpServersCreate(ClientConfig config,
       .data;
 }
 
-
 /// Returns every MCP server your team has registered, sorted by `serverRef`.
 Future<ListMcpServersResponse> mcpServersList(ClientConfig config,
     {RequestOptions? requestOptions}) async {
@@ -377,7 +369,6 @@ Future<ListMcpServersResponse> mcpServersList(ClientConfig config,
       .data;
 }
 
-
 /// Returns one of your team's MCP servers, or 404 when your team has none with this `serverRef`.
 ///
 /// [serverRef] Server identifier (`serverRef`) of one of your team's MCP
@@ -386,7 +377,7 @@ Future<McpServerResponse> mcpServersGet(ClientConfig config,
     {required String serverRef, RequestOptions? requestOptions}) async {
   return (await sdkRequest<McpServerResponse>('GET',
           '/v2/action-gateway/mcp-servers'
-'/${SdkUtils.pathSegment('server_ref', serverRef)}',
+              '/${SdkUtils.pathSegment('server_ref', serverRef)}',
           config: config,
           operationId: 'mcpServersGet',
           fromJsonRaw: (value) => McpServerResponse.fromJson(value as Map<String, dynamic>),
@@ -400,7 +391,6 @@ Future<McpServerResponse> mcpServersGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Updates the description of a registered MCP server, which appears on its catalog card immediately. Supply
 /// `description` to replace the stored text, or an empty value to clear it; the description can contain at most 1024
@@ -424,7 +414,7 @@ Future<McpServerResponse> mcpServersPatch(ClientConfig config,
 
   return (await sdkRequest<McpServerResponse>('PATCH',
           '/v2/action-gateway/mcp-servers'
-'/${SdkUtils.pathSegment('server_ref', serverRef)}',
+              '/${SdkUtils.pathSegment('server_ref', serverRef)}',
           config: config,
           body: {'description': SdkUtils.optional(description)},
           operationId: 'mcpServersPatch',
@@ -441,7 +431,6 @@ Future<McpServerResponse> mcpServersPatch(ClientConfig config,
       .data;
 }
 
-
 /// Disables all of the server's tools, removes them from your team's catalog, and deletes the server. An `api_key`
 /// supplied at registration is deleted; a `credentialRef` you supplied is left untouched. For a server registered with
 /// `credentialRefSource` connection, every user connection made through its OAuth client is revoked. Returns the
@@ -453,7 +442,7 @@ Future<McpServerResponse> mcpServersDelete(ClientConfig config,
     {required String serverRef, RequestOptions? requestOptions}) async {
   return (await sdkRequest<McpServerResponse>('DELETE',
           '/v2/action-gateway/mcp-servers'
-'/${SdkUtils.pathSegment('server_ref', serverRef)}',
+              '/${SdkUtils.pathSegment('server_ref', serverRef)}',
           config: config,
           operationId: 'mcpServersDelete',
           fromJsonRaw: (value) => McpServerResponse.fromJson(value as Map<String, dynamic>),
@@ -467,7 +456,6 @@ Future<McpServerResponse> mcpServersDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Connects to the server, lists its tools, and records them. Discovered tools are not callable until you enable them.
 /// When discovery finishes in time, returns 200 with the server and its tools; a discovery failure is reported in
@@ -489,7 +477,7 @@ Future<ResyncMcpServerResponse> mcpServersRunResync(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ResyncMcpServerResponse>('POST',
           '/v2/action-gateway/mcp-servers'
-'/${SdkUtils.pathSegment('server_ref', serverRef)}/resync',
+              '/${SdkUtils.pathSegment('server_ref', serverRef)}/resync',
           config: config,
           body: {'user_id': SdkUtils.optional(userId)},
           operationId: 'mcpServersRunResync',
@@ -506,7 +494,6 @@ Future<ResyncMcpServerResponse> mcpServersRunResync(ClientConfig config,
       .data;
 }
 
-
 /// Returns every tool discovered on the server, sorted by name, with whether each is enabled. Tools that have since
 /// disappeared from the server stay listed.
 ///
@@ -516,7 +503,7 @@ Future<ListMcpServerToolsResponse> mcpServersListTools(ClientConfig config,
     {required String serverRef, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ListMcpServerToolsResponse>('GET',
           '/v2/action-gateway/mcp-servers'
-'/${SdkUtils.pathSegment('server_ref', serverRef)}/tools',
+              '/${SdkUtils.pathSegment('server_ref', serverRef)}/tools',
           config: config,
           operationId: 'mcpServersListTools',
           fromJsonRaw: (value) => ListMcpServerToolsResponse.fromJson(value as Map<String, dynamic>),
@@ -530,7 +517,6 @@ Future<ListMcpServerToolsResponse> mcpServersListTools(ClientConfig config,
           }))
       .data;
 }
-
 
 /// `enabledToolSlugs` is the complete set to enable; every other tool of the server is disabled. An enabled tool is
 /// added to your team's catalog at its latest discovered version, and a disabled one is removed from it. Repeating the
@@ -555,7 +541,7 @@ Future<ListMcpServerToolsResponse> mcpServersUpdateTools(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ListMcpServerToolsResponse>('PUT',
           '/v2/action-gateway/mcp-servers'
-'/${SdkUtils.pathSegment('server_ref', serverRef)}/tools',
+              '/${SdkUtils.pathSegment('server_ref', serverRef)}/tools',
           config: config,
           body: {
             'enabledToolSlugs': enabledToolSlugs,
@@ -574,7 +560,6 @@ Future<ListMcpServerToolsResponse> mcpServersUpdateTools(ClientConfig config,
           }))
       .data;
 }
-
 
 /// An output view is a named projection of one tool version's output: tool calls that use it return only the listed
 /// fields, and its `output_schema` describes the result. The view is bound to the tool version your catalog currently
@@ -634,7 +619,6 @@ Future<OutputViewResponse> outputViewsCreate(ClientConfig config,
       .data;
 }
 
-
 /// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
 /// Cursor-paged with `page_size` and `page_token`; no total is reported.
 ///
@@ -679,8 +663,6 @@ Future<ListOutputViewsResponse> outputViewsList(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
 /// Cursor-paged with `page_size` and `page_token`; no total is reported.
@@ -737,7 +719,6 @@ Stream<SdkPage<ListOutputViewsResponse, OutputView>> outputViewsListPages(
   }
 }
 
-
 /// Validates a projection exactly as create does and returns the view it would produce, including `output_schema`,
 /// without storing anything. name and description are optional here; name uniqueness and the per-tool-version limit are
 /// not checked.
@@ -778,7 +759,6 @@ Future<OutputViewResponse> outputViewsValidate(ClientConfig config,
       .data;
 }
 
-
 /// Returns one of your team's views, or a published view on a tool version your catalog exposes. Returns 404 when the
 /// view does not exist, was deleted, or belongs to another team.
 ///
@@ -787,7 +767,7 @@ Future<OutputViewResponse> outputViewsGet(ClientConfig config,
     {required String viewId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<OutputViewResponse>('GET',
           '/v2/action-gateway/output-views'
-'/${SdkUtils.pathSegment('view_id', viewId)}',
+              '/${SdkUtils.pathSegment('view_id', viewId)}',
           config: config,
           operationId: 'outputViewsGet',
           fromJsonRaw: (value) => OutputViewResponse.fromJson(value as Map<String, dynamic>),
@@ -802,7 +782,6 @@ Future<OutputViewResponse> outputViewsGet(ClientConfig config,
       .data;
 }
 
-
 /// Deletes one of your team's views and returns it with audit.deleted_at set; it can no longer be used. Published views
 /// cannot be deleted. Returns 404 when the view does not exist, is already deleted, or is not your team's.
 ///
@@ -811,7 +790,7 @@ Future<OutputViewResponse> outputViewsDelete(ClientConfig config,
     {required String viewId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<OutputViewResponse>('DELETE',
           '/v2/action-gateway/output-views'
-'/${SdkUtils.pathSegment('view_id', viewId)}',
+              '/${SdkUtils.pathSegment('view_id', viewId)}',
           config: config,
           operationId: 'outputViewsDelete',
           fromJsonRaw: (value) => OutputViewResponse.fromJson(value as Map<String, dynamic>),
@@ -825,7 +804,6 @@ Future<OutputViewResponse> outputViewsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a session owned by your team, with a new session URN, and returns the MCP URL an agent connects to. tools
 /// selects the tools and toolbelts the session exposes, and policy decides which calls run, need approval, or are
@@ -889,7 +867,6 @@ Future<CreateSessionResponse> sessionsCreate(ClientConfig config,
       .data;
 }
 
-
 /// Returns the sessions you can see, newest first. Offset-paged with page and `per_page`; `end_user_id` filters to one
 /// actor.
 ///
@@ -923,7 +900,6 @@ Future<ListSessionsResponse> sessionsList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
 /// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total is
@@ -972,8 +948,6 @@ Future<SearchSessionsResponse> sessionsListSearch(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
 /// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total is
@@ -1034,7 +1008,6 @@ Stream<SdkPage<SearchSessionsResponse, Session>> sessionsListSearchPages(
   }
 }
 
-
 /// Deletes the session and its policy. Succeeds without deleting anything when the session does not exist or you cannot
 /// delete it, so repeating a delete also succeeds. A malformed `session_urn` is rejected with 400.
 ///
@@ -1044,7 +1017,7 @@ Future<Map<String, dynamic>> sessionsDelete(ClientConfig config,
     {required String sessionUrn, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('DELETE',
           '/v2/action-gateway/sessions'
-'/${SdkUtils.pathSegment('session_urn', sessionUrn)}',
+              '/${SdkUtils.pathSegment('session_urn', sessionUrn)}',
           config: config,
           operationId: 'sessionsDelete',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -1059,7 +1032,6 @@ Future<Map<String, dynamic>> sessionsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// A toolbelt is a named set of tools, each pinned to a version, that your team can attach to sessions as
 /// `toolbelt:&lt;name&gt;@&lt;version&gt;`. The first version is 1 unless version is set. Returns 409 if an active
@@ -1124,7 +1096,6 @@ Future<ToolbeltResponse> toolbeltsCreate(ClientConfig config,
       .data;
 }
 
-
 /// Returns your team's toolbelts, one entry per name describing its latest version, sorted by name. Offset-paged with
 /// page and `per_page`; pagination reports the total.
 ///
@@ -1159,7 +1130,6 @@ Future<ToolbeltsResponse> toolbeltsList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively, sorted by
 /// name. Cursor-paged with `page_size` and `page_token`; no total is reported.
@@ -1202,8 +1172,6 @@ Future<SearchToolbeltsResponse> toolbeltsListSearch(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively, sorted by
 /// name. Cursor-paged with `page_size` and `page_token`; no total is reported.
@@ -1258,7 +1226,6 @@ Stream<SdkPage<SearchToolbeltsResponse, ToolbeltSummary>> toolbeltsListSearchPag
   }
 }
 
-
 /// Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page of
 /// its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
 ///
@@ -1310,8 +1277,6 @@ Future<GetToolbeltResponse> toolbeltsGet(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page of
 /// its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
@@ -1386,7 +1351,6 @@ Stream<SdkPage<GetToolbeltResponse, ToolbeltToolDetail>> toolbeltsGetPages(
   }
 }
 
-
 /// Marks the toolbelt deleted and returns its latest version with status deprecated. Its versions stay readable by
 /// explicit version until the name is reused. The name is free to reuse immediately; a new toolbelt with it starts a
 /// fresh version history. Returns 404 when the toolbelt does not exist or is already deleted.
@@ -1411,7 +1375,6 @@ Future<ToolbeltUpdateResponse> toolbeltsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns the distinct providers of the toolbelt's members, each with its member count, sorted by provider ID. List
 /// one provider's members with `GET .../toolbelts/{name}/providers/{provider}/tools`.
@@ -1443,7 +1406,7 @@ Future<ListToolbeltProvidersResponse>
 
   return (await sdkRequest<ListToolbeltProvidersResponse>('GET',
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}'
-'/providers',
+              '/providers',
           config: config,
           query: {
             'version': version,
@@ -1464,7 +1427,6 @@ Future<ListToolbeltProvidersResponse>
           }))
       .data;
 }
-
 
 /// Returns a page of catalog metadata for the toolbelt's members from the named provider, sorted by tool slug. An
 /// unknown provider returns an empty page.
@@ -1499,7 +1461,7 @@ Future<ListToolbeltProviderToolsResponse>
 
   return (await sdkRequest<ListToolbeltProviderToolsResponse>('GET',
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}'
-'/providers/${SdkUtils.pathSegment('provider', provider)}/tools',
+              '/providers/${SdkUtils.pathSegment('provider', provider)}/tools',
           config: config,
           query: {
             'version': version,
@@ -1521,7 +1483,6 @@ Future<ListToolbeltProviderToolsResponse>
       .data;
 }
 
-
 /// Adds the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps the
 /// display name and description. Tools already in the toolbelt are left as they are, so a request that adds nothing new
 /// returns the current version unchanged. Returns 400 when a tool is not an active catalog tool, when a pin differs
@@ -1541,7 +1502,7 @@ Future<ToolbeltUpdateResponse> toolbeltsAddTools(ClientConfig config,
 
   return (await sdkRequest<ToolbeltUpdateResponse>('POST',
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}'
-'/tools/add',
+              '/tools/add',
           config: config,
           body: {'tools': tools},
           operationId: 'toolbeltsAddTools',
@@ -1557,7 +1518,6 @@ Future<ToolbeltUpdateResponse> toolbeltsAddTools(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps
 /// the display name and description. Tools that are not members are ignored, and removing every tool is allowed;
@@ -1577,7 +1537,7 @@ Future<ToolbeltUpdateResponse> toolbeltsDeleteTools(ClientConfig config,
 
   return (await sdkRequest<ToolbeltUpdateResponse>('POST',
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}'
-'/tools/remove',
+              '/tools/remove',
           config: config,
           body: {'tools': tools},
           operationId: 'toolbeltsDeleteTools',
@@ -1593,7 +1553,6 @@ Future<ToolbeltUpdateResponse> toolbeltsDeleteTools(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns one page of the tools your team can use: released catalog tools plus the enabled tools of your team's MCP
 /// servers. definitions[i] describes tools[i]. Offset-paged with page and `per_page`; an unknown `toolkitId` returns an
@@ -1632,7 +1591,6 @@ Future<ListToolsResponse> toolsList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns availability and latency for each catalog tool over the requested window, sorted by provider and then tool
 /// slug. A tool with no calls in the window is listed with `data_status` `HEALTH_DATA_STATUS_NO_DATA`. Metrics are
@@ -1684,7 +1642,6 @@ Future<ListToolHealthResponse> toolsListHealth(ClientConfig config,
       .data;
 }
 
-
 /// Returns availability and latency for each catalog provider over the requested window, sorted by provider ID. Metrics
 /// are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers are not
 /// included. Offset-paged with page and `per_page`.
@@ -1734,7 +1691,6 @@ Future<ListProviderHealthResponse> toolsListHealthProviders(ClientConfig config,
       .data;
 }
 
-
 /// Returns availability and latency for one catalog tool over the requested window, optionally with a history series.
 /// Metrics are aggregated across all customers; request volumes are not reported. Returns 404 when `tool_slug` is not a
 /// catalog tool.
@@ -1755,7 +1711,7 @@ Future<GetToolHealthResponse> toolsGetHealth(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetToolHealthResponse>('GET',
           '/v2/action-gateway/tools/health/tools'
-'/${SdkUtils.pathSegment('tool_slug', toolSlug)}',
+              '/${SdkUtils.pathSegment('tool_slug', toolSlug)}',
           config: config,
           query: {'window': window, 'include_history': includeHistory},
           operationId: 'toolsGetHealth',
@@ -1771,7 +1727,6 @@ Future<GetToolHealthResponse> toolsGetHealth(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns the active catalog providers with at least one released tool, sorted by display name, with the credential
 /// kinds each accepts and the parameters a connection or team credential needs. Your team's MCP servers are listed
@@ -1792,7 +1747,6 @@ Future<ListProvidersResponse> toolsListProviders(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description contains
 /// query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
@@ -1834,8 +1788,6 @@ Future<SearchProvidersResponse> toolsListSearchProviders(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description contains
 /// query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
@@ -1888,7 +1840,6 @@ Stream<SdkPage<SearchProvidersResponse, ProviderSummary>> toolsListSearchProvide
     sdkCursor = sdkNext;
   }
 }
-
 
 /// Returns the tools your team can use that match query, optionally restricted to some providers or to the members of
 /// one of your toolbelts. Results are ranked across the whole result set: exact tool name matches first, then name or
@@ -1944,8 +1895,6 @@ Future<SearchToolsResponse> toolsListSearch(ClientConfig config,
           }))
       .data;
 }
-
-
 
 /// Returns the tools your team can use that match query, optionally restricted to some providers or to the members of
 /// one of your toolbelts. Results are ranked across the whole result set: exact tool name matches first, then name or
@@ -2026,7 +1975,6 @@ Stream<SdkPage<SearchToolsResponse, ToolSearchResult>> toolsListSearchPages(
   }
 }
 
-
 /// Returns the providers (toolkits) whose tools your team can use: catalog providers with at least one released tool,
 /// plus your team's registered MCP servers.
 Future<ListToolkitsResponse> toolsListToolkits(ClientConfig config,
@@ -2045,7 +1993,6 @@ Future<ListToolkitsResponse> toolsListToolkits(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns the user IDs known for your team: session `actor_id` values, the `user_id` of connections that are not
 /// revoked, and actors with limit overrides. Only sessions and connections you can see count. Offset-paged with page
@@ -2093,7 +2040,6 @@ Future<ListUsersResponse> usersList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Returns the sessions and non-revoked connections of one user ID. Returns 404 when the user has none you can see and
 /// no limit overrides.

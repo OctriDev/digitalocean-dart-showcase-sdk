@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Typed representation of the `DedicatedInferenceUpdateAccepted` API schema.
 class DedicatedInferenceUpdateAccepted implements SdkJsonModel {
   /// A Dedicated Inference instance.
   final DedicatedInference? dedicatedInference;
@@ -64,7 +62,6 @@ class DedicatedInferenceUpdateRequestRequestAccessTokens implements SdkJsonModel
   };
 }
 
-/// Typed representation of the `DedicatedInferenceUpdateRequestRequest` API schema.
 class DedicatedInferenceUpdateRequestRequest implements SdkJsonModel {
   /// Structured configuration for a Dedicated Inference deployment.
   final DedicatedInferenceSpecRequest? spec;

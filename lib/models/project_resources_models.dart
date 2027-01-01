@@ -3,8 +3,6 @@
 
 part of 'project_resources.dart';
 
-// project_resources domain models
-/// Typed representation of the `AssignedResourcesList` API schema.
 class AssignedResourcesList implements SdkJsonModel {
   /// All resources, including the ones added in the request, that are assigned to the project. Only resources that you
   /// are authorized to see will be returned.
@@ -28,7 +26,6 @@ class AssignedResourcesList implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ProjectAssignment` API schema.
 class ProjectAssignment implements SdkJsonModel {
   /// A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to see
   /// will be returned.
@@ -75,7 +72,6 @@ class ResourceLinks implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Resource` API schema.
 class Resource implements SdkJsonModel {
   /// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
   final String? urn;
@@ -123,13 +119,10 @@ class Resource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ResourcesList` API schema.
 class ResourcesList implements SdkJsonModel {
   /// The resources that are assigned to this project. Only resources that you are authorized to see will be returned.
   final List<Resource>? resources;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const ResourcesList({this.resources, this.links, required this.meta});

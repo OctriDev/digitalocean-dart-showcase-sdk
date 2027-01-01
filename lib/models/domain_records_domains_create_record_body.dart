@@ -3,71 +3,23 @@
 
 part of 'domain_records.dart';
 
-// domain_records domain models
 sealed class DomainsCreateRecordBody extends SdkUnion {
   const DomainsCreateRecordBody();
   factory DomainsCreateRecordBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DomainRecordARequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainARequest(value); }
-      } catch (_) {}
-      try {
-        final value = DomainRecordAaaa.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainAaaa(value); }
-      } catch (_) {}
-      try {
-        final value = DomainRecordCaa.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainCaa(value); }
-      } catch (_) {}
-      try {
-        final value = DomainRecordCname.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainCname(value); }
-      } catch (_) {}
-      try {
-        final value = DomainRecordMx.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainMx(value); }
-      } catch (_) {}
-      try {
-        final value = DomainRecordNs.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainNs(value); }
-      } catch (_) {}
-      try {
-        final value = DomainRecordSoa.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainSoa(value); }
-      } catch (_) {}
-      try {
-        final value = DomainRecordSrv.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainSrv(value); }
-      } catch (_) {}
-      try {
-        final value = DomainRecordTxt.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DomainsCreateRecordBodyDomainTxt(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<DomainsCreateRecordBody>(json, [
+        () => DomainsCreateRecordBodyDomainARequest(DomainRecordARequest.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainAaaa(DomainRecordAaaa.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainCaa(DomainRecordCaa.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainCname(DomainRecordCname.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainMx(DomainRecordMx.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainNs(DomainRecordNs.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainSoa(DomainRecordSoa.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainSrv(DomainRecordSrv.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainTxt(DomainRecordTxt.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return DomainsCreateRecordBodyDomainARequest(DomainRecordARequest.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DomainsCreateRecordBodyDomainAaaa(DomainRecordAaaa.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DomainsCreateRecordBodyDomainCaa(DomainRecordCaa.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DomainsCreateRecordBodyDomainCname(DomainRecordCname.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return DomainsCreateRecordBodyDomainMx(DomainRecordMx.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return DomainsCreateRecordBodyDomainNs(DomainRecordNs.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return DomainsCreateRecordBodyDomainSoa(DomainRecordSoa.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DomainsCreateRecordBodyDomainSrv(DomainRecordSrv.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DomainsCreateRecordBodyDomainTxt(DomainRecordTxt.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "A",

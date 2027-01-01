@@ -3,8 +3,6 @@
 
 part of 'databases_mysql.dart';
 
-// databases_mysql domain models
-/// Typed representation of the `MysqlSettings` API schema.
 class MysqlSettings implements SdkJsonModel {
   /// A string specifying the authentication method to be used for connections
   /// to the MySQL user account. The valid values are `mysql_native_password`

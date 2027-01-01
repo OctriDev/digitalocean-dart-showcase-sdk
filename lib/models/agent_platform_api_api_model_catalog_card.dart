@@ -3,16 +3,13 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Detail view for GetModelCatalogCard
 class ApiModelCatalogCard implements SdkJsonModel {
-  /// Optional array value serialized in the `availability` wire field.
   final List<String>? availability;
   /// Badges for models
   final List<String>? badges;
   /// Benchmark scores for this model, stored as arbitrary JSON
   final Map<String, dynamic>? benchmarkScore;
-  /// Optional array value serialized in the `capabilities` wire field.
   final List<String>? capabilities;
   /// Code examples for using the model
   final ApiCodeSnippets? codeSnippets;
@@ -34,19 +31,14 @@ class ApiModelCatalogCard implements SdkJsonModel {
   final ApiModelModalities? modalities;
   /// Model identifier used for API calls (e.g., "llama3.1-70b-instruct")
   final String? modelId;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `float`-formatted value serialized in the `parameter_count` wire field.
   final double? parameterCount;
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? pricing;
   /// The complete set of prices for a model, covering every available variant.
   final ApiModelPricingDetail? pricingDetail;
-  /// Optional enumerated value serialized in the `provider` wire field.
   final ApiModelProvider? provider;
-  /// Optional `string` value serialized in the `short_description` wire field.
   final String? shortDescription;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
 
   const ApiModelCatalogCard({

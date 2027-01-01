@@ -3,14 +3,12 @@
 
 part of 'agent_platform_api_api_deployment.dart';
 
-// agent_platform_api_api_deployment domain models
 /// Description of deployment
 class ApiDeployment implements SdkJsonModel {
   /// Creation date / time
   final String? createdAt;
   /// Name
   final String? name;
-  /// Optional enumerated value serialized in the `status` wire field.
   final ApiDeploymentStatus? status;
   /// Last modified
   final String? updatedAt;
@@ -78,7 +76,6 @@ class ApiDeployment implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiDeploymentStatus` API schema.
 final class ApiDeploymentStatus {
 
   final String value;

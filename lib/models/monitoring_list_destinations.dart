@@ -3,10 +3,7 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `MonitoringListDestinations` API schema.
 class MonitoringListDestinations implements SdkJsonModel {
-  /// Optional array value serialized in the `destinations` wire field.
   final List<DestinationOmitCredentials>? destinations;
 
   const MonitoringListDestinations({this.destinations});

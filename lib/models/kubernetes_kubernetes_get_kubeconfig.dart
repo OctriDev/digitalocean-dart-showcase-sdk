@@ -3,7 +3,6 @@
 
 part of 'kubernetes_kubernetes.dart';
 
-// kubernetes_kubernetes domain models
 final class KubernetesGetKubeconfigType {
 
   final String value;

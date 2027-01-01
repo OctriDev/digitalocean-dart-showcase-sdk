@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_agent.dart';
 
-// harness_runtime_agent domain models
-/// Required object value serialized in the `skills[]` wire field.
 class AgentManifestSpecSkillsItem implements SdkJsonModel {
   /// Unique across the list; 1-64 chars of lowercase letters, digits, and single hyphen separators - no consecutive
   /// hyphens, per the Agent Skills spec (safe as a directory name at materialization).
@@ -78,15 +76,10 @@ class AgentManifestSpecSkillsItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `secrets[]` wire field.
 class AgentManifestSpecSecretsItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Required enumerated value serialized in the `source` wire field.
   final AgentManifestSpecSecretsItemSource source;
-  /// Optional `string` value serialized in the `provider` wire field.
   final String? provider;
-  /// Optional `string` value serialized in the `ref` wire field.
   final String? ref;
   /// Write-only tenantSecret plaintext; never persisted or returned.
   final String? value;
@@ -152,7 +145,6 @@ class AgentManifestSpecSecretsItem implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `spec` wire field.
 class AgentManifestSpec implements SdkJsonModel {
   /// Customer-declared tool-execution permission policy (spec.permissions). REQUEST only: the policy engine resolves it
   /// (∩ tenant ∩ platform) into the canonical policy and validates it against the (agent, version) capability
@@ -170,7 +162,6 @@ class AgentManifestSpec implements SdkJsonModel {
   final AgentManifestSpecRuntime runtime;
   /// Repositories the session works against.
   final AgentManifestSpecWorkspace? workspace;
-  /// Optional object value serialized in the `sandbox` wire field.
   final AgentManifestSpecSandbox? sandbox;
   /// Accepted, not yet enforced (returns a warning). Model routing (Plano); catalog-validated when enforcement lands.
   final AgentManifestSpecModel? model;
@@ -193,7 +184,6 @@ class AgentManifestSpec implements SdkJsonModel {
   /// and is accepted but not yet enforced. ref is legacy and ignored. env false keeps the resolved value out of the
   /// guest environment (mount-only slots).
   final List<AgentManifestSpecSecretsItem>? secrets;
-  /// Optional object value serialized in the `defaults` wire field.
   final AgentManifestSpecDefaults? defaults;
   /// Present only when spec.mode is "served" (autoscaled fleet).
   final AgentManifestSpecServing? serving;
@@ -326,9 +316,7 @@ class AgentManifest implements SdkJsonModel {
   final AgentManifestApiVersion? apiVersion;
   /// Must be "Agent".
   final AgentManifestKind? kind;
-  /// Optional object value serialized in the `metadata` wire field.
   final AgentManifestMetadata? metadata;
-  /// Optional object value serialized in the `spec` wire field.
   final AgentManifestSpec? spec;
 
   const AgentManifest({this.apiVersion, this.kind, this.metadata, this.spec});

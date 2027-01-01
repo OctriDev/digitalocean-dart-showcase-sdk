@@ -3,10 +3,7 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `AccessKeyUpdate` API schema.
 class AccessKeyUpdate implements SdkJsonModel {
-  /// Optional object value serialized in the `access_key` wire field.
   final AccessKey? accessKey;
 
   const AccessKeyUpdate({this.accessKey});

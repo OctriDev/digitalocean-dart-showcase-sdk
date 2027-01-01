@@ -3,10 +3,7 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeploymentResponse` API schema.
 class AppsDeploymentResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `deployment` wire field.
   final AppsDeployment? deployment;
 
   const AppsDeploymentResponse({this.deployment});

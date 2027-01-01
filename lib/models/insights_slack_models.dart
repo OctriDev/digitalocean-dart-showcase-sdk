@@ -3,7 +3,6 @@
 
 part of 'insights_slack.dart';
 
-// insights_slack domain models
 /// Slack notification channel configuration for create and update requests.
 /// `webhook_url` is write-only: send the full value to set or rotate. Omit
 /// `webhook_url` on update to keep the existing secret.

@@ -3,12 +3,10 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Tool span
 class ApiToolSpan implements SdkJsonModel {
   /// Common optional fields shared by all span types
   final ApiSpanCommon? common;
-  /// Optional `string` value serialized in the `tool_call_id` wire field.
   final String? toolCallId;
 
   const ApiToolSpan({this.common, this.toolCallId});

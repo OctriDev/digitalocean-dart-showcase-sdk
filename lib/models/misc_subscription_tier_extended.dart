@@ -3,8 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Typed representation of the `SubscriptionTierExtended` API schema.
 class SubscriptionTierExtended implements SdkJsonModel {
   /// A boolean indicating whether your account it eligible to use a certain subscription tier.
   final bool? eligible;

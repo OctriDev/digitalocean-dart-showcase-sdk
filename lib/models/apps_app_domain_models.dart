@@ -3,8 +3,6 @@
 
 part of 'apps_app_domain.dart';
 
-// apps_app_domain domain models
-/// Typed representation of the `AppDomainSpec` API schema.
 class AppDomainSpec implements SdkJsonModel {
   /// The hostname for the domain
   final String domain;
@@ -73,11 +71,8 @@ class AppDomainSpec implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppDomainValidation` API schema.
 class AppDomainValidation implements SdkJsonModel {
-  /// Optional `string` value serialized in the `txt_name` wire field.
   final String? txtName;
-  /// Optional `string` value serialized in the `txt_value` wire field.
   final String? txtValue;
 
   const AppDomainValidation({this.txtName, this.txtValue});

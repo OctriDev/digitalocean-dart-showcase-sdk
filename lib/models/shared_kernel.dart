@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// **Note**: All Droplets created after March 2017 use internal kernels by default.
 /// These Droplets will have this attribute set to `null`.
 /// The current [kernel](https://docs.digitalocean.com/products/droplets/how-to/kernel/)

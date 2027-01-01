@@ -3,13 +3,9 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `Invoice` API schema.
 class Invoice implements SdkJsonModel {
   final List<InvoiceItem>? invoiceItems;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const Invoice({this.invoiceItems, this.links, required this.meta});
@@ -45,7 +41,6 @@ class Invoice implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `InvoiceItem` API schema.
 class InvoiceItem implements SdkJsonModel {
   /// Name of the product being billed in the invoice item.
   final String? product;

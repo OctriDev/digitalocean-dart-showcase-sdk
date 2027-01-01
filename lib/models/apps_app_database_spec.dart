@@ -3,8 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
-/// Typed representation of the `AppDatabaseSpec` API schema.
 class AppDatabaseSpec implements SdkJsonModel {
   /// The name of the underlying DigitalOcean DBaaS cluster. This is required for production databases. For dev
   /// databases, if cluster_name is not set, a new cluster will be provisioned.

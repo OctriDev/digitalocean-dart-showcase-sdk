@@ -3,7 +3,6 @@
 
 part of 'organizations.dart';
 
-// organizations domain models
 /// The team resource returned when a team is created in an organization.
 class CreateTeam implements SdkJsonModel {
   /// A unique universal identifier for the newly created team.
@@ -32,7 +31,6 @@ class CreateTeam implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CreateTeamRequest` API schema.
 class CreateTeamRequest implements SdkJsonModel {
   /// The human-readable name for the team to create.
   final String name;
@@ -66,7 +64,6 @@ class CreateTeamRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CreateTeamResponse` API schema.
 class CreateTeamResponse implements SdkJsonModel {
   /// The team resource returned when a team is created in an organization.
   final CreateTeam team;
@@ -108,9 +105,7 @@ class CreateTeamResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListTeams` API schema.
 class ListTeams implements SdkJsonModel {
-  /// Required array value serialized in the `teams` wire field.
   final List<OrganizationTeam> teams;
 
   const ListTeams({required this.teams});

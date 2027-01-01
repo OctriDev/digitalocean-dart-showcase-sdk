@@ -3,8 +3,6 @@
 
 part of 'databases_opensearch.dart';
 
-// databases_opensearch domain models
-/// Typed representation of the `OpensearchConnectionRequest` API schema.
 class OpensearchConnectionRequest implements SdkJsonModel {
 
   const OpensearchConnectionRequest();

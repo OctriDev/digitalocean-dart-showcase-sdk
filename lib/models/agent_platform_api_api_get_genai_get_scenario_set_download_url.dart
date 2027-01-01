@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
 /// Output containing a presigned download URL for a scenario set.
 class ApiGetScenarioSetDownloadURLOutput implements SdkJsonModel {
   /// The presigned URL to download the scenario set file.

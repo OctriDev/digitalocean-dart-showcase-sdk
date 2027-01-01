@@ -3,8 +3,6 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsAppMetadata` API schema.
 class AddonsAppMetadata implements SdkJsonModel {
   /// Unique identifier for the addon metadata item.
   final int id;
@@ -16,7 +14,6 @@ class AddonsAppMetadata implements SdkJsonModel {
   final String description;
   /// The data type of the metadata value.
   final AddonsAppMetadataType type;
-  /// Optional array value serialized in the `options` wire field.
   final List<String>? options;
 
   const AddonsAppMetadata({
@@ -76,9 +73,7 @@ class AddonsAppMetadata implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AddonsGetAppMetadata` API schema.
 class AddonsGetAppMetadata implements SdkJsonModel {
-  /// Optional array value serialized in the `metadata` wire field.
   final List<AddonsAppMetadata>? metadata;
 
   const AddonsGetAppMetadata({this.metadata});

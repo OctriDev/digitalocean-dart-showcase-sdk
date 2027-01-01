@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Model Evaluation Run Summary - lightweight view used in run history list.
 class ApiModelEvaluationRunSummary implements SdkJsonModel {
   /// Name of the candidate model being evaluated.
@@ -21,7 +20,6 @@ class ApiModelEvaluationRunSummary implements SdkJsonModel {
   final String? datasetUuid;
   /// UUID of the evaluation run.
   final String? evalRunUuid;
-  /// Optional `string` value serialized in the `judge_model_name` wire field.
   final String? judgeModelName;
   /// Judge model used to score responses.
   final String? judgeModelUuid;

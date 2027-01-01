@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseSchemaRegistrySubjectConfig` API schema.
 class DatabaseSchemaRegistrySubjectConfig implements SdkJsonModel {
   /// The name of the schema subject.
   final String subjectName;

@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// A node in a traces filter tree. Every node is the same flat object; `type` selects which other properties apply:
 /// - `condition` (default when `type` is omitted): compares `field` to `value` using `operator`.
 /// - `and` / `or`: combines the nodes in `expressions` (1 to 32 children).

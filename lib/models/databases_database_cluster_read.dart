@@ -3,7 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
 /// The connection details for OpenSearch dashboard.
 class DatabaseClusterReadUiConnection implements SdkJsonModel {
   /// This is provided as a convenience and should be able to be constructed by the other attributes.
@@ -139,7 +138,6 @@ class DatabaseClusterReadSchemaRegistryConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `connection` wire field.
 class DatabaseClusterReadConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -219,7 +217,6 @@ class DatabaseClusterReadConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `private_connection` wire field.
 class DatabaseClusterReadPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -299,7 +296,6 @@ class DatabaseClusterReadPrivateConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `standby_connection` wire field.
 class DatabaseClusterReadStandbyConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.

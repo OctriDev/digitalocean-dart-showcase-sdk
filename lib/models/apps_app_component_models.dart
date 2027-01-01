@@ -3,20 +3,13 @@
 
 part of 'apps_app_component.dart';
 
-// apps_app_component domain models
-/// Typed representation of the `AppComponentBase` API schema.
 class AppComponentBase implements SdkJsonModel {
   /// The name. Must be unique across all components within the same app.
   final String? name;
-  /// Optional object value serialized in the `git` wire field.
   final AppsGitSourceSpec? git;
-  /// Optional object value serialized in the `github` wire field.
   final AppsGithubSourceSpec? github;
-  /// Optional object value serialized in the `gitlab` wire field.
   final AppsGitlabSourceSpec? gitlab;
-  /// Optional object value serialized in the `bitbucket` wire field.
   final AppsBitbucketSourceSpec? bitbucket;
-  /// Optional object value serialized in the `image` wire field.
   final AppsImageSourceSpec? image;
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
@@ -139,19 +132,12 @@ class AppComponentBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppComponentHealth` API schema.
 class AppComponentHealth implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `double`-formatted value serialized in the `cpu_usage_percent` wire field.
   final double? cpuUsagePercent;
-  /// Optional `double`-formatted value serialized in the `memory_usage_percent` wire field.
   final double? memoryUsagePercent;
-  /// Optional `int64`-formatted value serialized in the `replicas_desired` wire field.
   final int? replicasDesired;
-  /// Optional `int64`-formatted value serialized in the `replicas_ready` wire field.
   final int? replicasReady;
-  /// Optional enumerated value serialized in the `state` wire field.
   final AppComponentHealthState? state;
 
   const AppComponentHealth({
@@ -211,7 +197,6 @@ class AppComponentHealth implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppComponentInstanceBase` API schema.
 class AppComponentInstanceBase implements SdkJsonModel {
   /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is
   /// used.

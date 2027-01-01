@@ -53,7 +53,6 @@ Future<Volumes> volumesList(ClientConfig config,
       .data;
 }
 
-
 /// Creates a block storage volume, optionally from a snapshot. Set `filesystem_type` to format the volume
 /// automatically, and provide `snapshot_id` when creating from a snapshot. Pre-formatted volumes auto-mount only on
 /// supported Droplets created on or after April 26, 2018; attaching them to unsupported Droplets is not recommended.
@@ -81,7 +80,6 @@ Future<Volume> volumesCreate(ClientConfig config,
       .data;
 }
 
-
 /// Block storage volumes may also be deleted by name by sending a DELETE request with the volume's **name** and the
 /// **region slug** for the region it is located in as query parameters to `/v2/volumes?name=$VOLUME_NAME&region=nyc1`.
 /// No response body will be sent back, but the response code will indicate success. Specifically, the response code
@@ -107,7 +105,6 @@ Future<void> volumesDeleteByName(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the details of a snapshot that has been created from a volume, send a GET request to
 /// `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`.
 ///
@@ -116,7 +113,7 @@ Future<VolumeSnapshot> volumeSnapshotsGetById(ClientConfig config,
     {required String snapshotId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<VolumeSnapshot>('GET',
           '/v2/volumes/snapshots'
-'/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
+              '/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
           config: config,
           operationId: 'volumeSnapshotsGetById',
           fromJsonRaw: (value) => VolumeSnapshot.fromJson(value as Map<String, dynamic>),
@@ -131,7 +128,6 @@ Future<VolumeSnapshot> volumeSnapshotsGetById(ClientConfig config,
       .data;
 }
 
-
 /// To delete a volume snapshot, send a DELETE request to `/v2/volumes/snapshots/$VOLUME_SNAPSHOT_ID`. A status of 204
 /// will be given. This indicates that the request was processed successfully, but that no response body is needed.
 ///
@@ -140,7 +136,7 @@ Future<void> volumeSnapshotsDeleteById(ClientConfig config,
     {required String snapshotId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/volumes/snapshots'
-'/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
+              '/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'volumeSnapshotsDeleteById',
@@ -154,7 +150,6 @@ Future<void> volumeSnapshotsDeleteById(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To show information about a block storage volume, send a GET request to `/v2/volumes/$VOLUME_ID`.
 ///
@@ -178,7 +173,6 @@ Future<Volume> volumesGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a block storage volume, destroying all data and removing it from your account, send a DELETE request to
 /// `/v2/volumes/$VOLUME_ID`. No response body will be sent back, but the response code will indicate success.
@@ -205,7 +199,6 @@ Future<void> volumesDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve the snapshots that have been created from a volume, send a GET request to
 /// `/v2/volumes/$VOLUME_ID/snapshots`.
@@ -242,7 +235,6 @@ Future<VolumeSnapshots> volumeSnapshotsList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create a snapshot from a volume, sent a POST request to `/v2/volumes/$VOLUME_ID/snapshots`.
 ///

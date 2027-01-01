@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api_dropbox.dart';
 
-// agent_platform_api_api_dropbox domain models
 /// Dropbox Data Source
 class ApiDropboxDataSource implements SdkJsonModel {
-  /// Optional `string` value serialized in the `folder` wire field.
   final String? folder;
   /// Refresh token. you can obrain a refresh token by following the oauth2 flow. see /v2/gen-ai/oauth2/dropbox/tokens
   /// for reference.
@@ -38,7 +36,6 @@ class ApiDropboxDataSource implements SdkJsonModel {
 
 /// Dropbox Data Source for Display
 class ApiDropboxDataSourceDisplay implements SdkJsonModel {
-  /// Optional `string` value serialized in the `folder` wire field.
   final String? folder;
 
   const ApiDropboxDataSourceDisplay({this.folder});

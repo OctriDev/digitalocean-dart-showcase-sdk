@@ -3,8 +3,6 @@
 
 part of 'action_gateway_data_plane.dart';
 
-// action_gateway_data_plane domain models
-/// Typed representation of the `ApprovalDecision` API schema.
 class ApprovalDecision implements SdkJsonModel {
   /// Whether to let the pending call run.
   final ApprovalDecisionDecision decision;
@@ -30,11 +28,9 @@ class ApprovalDecision implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApprovalDecisionResponse` API schema.
 class ApprovalDecisionResponse implements SdkJsonModel {
   /// The approval ID.
   final String? id;
-  /// Optional enumerated value serialized in the `status` wire field.
   final ApprovalDecisionResponseStatus? status;
   /// Repeat an approved call with the same arguments before this time.
   final String? expiresAt;
@@ -128,17 +124,12 @@ sealed class Forbidden extends SdkUnion {
   const Forbidden();
   factory Forbidden.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ToolResultError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ForbiddenToolResultError(value); }
-      } catch (_) {}
-      try {
-        final value = ApiError.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ForbiddenApiError(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<Forbidden>(json, [
+        () => ForbiddenToolResultError(ToolResultError.fromJson(json)),
+        () => ForbiddenApiError(ApiError.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return ForbiddenToolResultError(ToolResultError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return ForbiddenApiError(ApiError.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     throw FormatException("No variant matched for Forbidden");
   }
 }
@@ -158,7 +149,6 @@ final class ForbiddenApiError extends Forbidden {
 /// The result of one tool call. Check `status` before reading `output`. A call that needs approval, authorization, or
 /// connection setup fails with a `_meta.status` that names the step to complete.
 class ToolResult implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final ToolResultStatus status;
   /// The tool's JSON output. Present when `status` is `succeeded`. Its shape is the tool's output schema, or the output
   /// view bound to the tool in the session.
@@ -231,7 +221,6 @@ class ToolResult implements SdkJsonModel {
 
 /// A failed request. The body has the same shape as a failed tool result.
 class ToolResultError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final ToolResultErrorStatus status;
   /// Describes why a request or tool call failed and whether retrying can help.
   final ErrorEnvelope error;

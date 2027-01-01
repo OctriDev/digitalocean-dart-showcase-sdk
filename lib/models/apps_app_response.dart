@@ -3,8 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
-/// Typed representation of the `AppResponse` API schema.
 class AppResponse implements SdkJsonModel {
   /// An application's configuration and status.
   final App? app;

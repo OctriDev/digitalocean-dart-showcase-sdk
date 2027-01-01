@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Typed representation of the `AcceleratorConfigSpec` API schema.
 class AcceleratorConfigSpec implements SdkJsonModel {
   /// Number of accelerator instances.
   final int scale;

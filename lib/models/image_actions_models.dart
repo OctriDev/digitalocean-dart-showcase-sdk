@@ -3,13 +3,9 @@
 
 part of 'image_actions.dart';
 
-// image_actions domain models
-/// Typed representation of the `GetImageActionsResponse` API schema.
 class GetImageActionsResponse implements SdkJsonModel {
   final List<Action>? actions;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const GetImageActionsResponse({this.actions, this.links, required this.meta});
@@ -47,7 +43,6 @@ class GetImageActionsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ImageActionBase` API schema.
 class ImageActionBase implements SdkJsonModel {
   /// The action to be taken on the image. Can be either `convert` or `transfer`.
   final ImageActionBaseType type;
@@ -77,19 +72,12 @@ sealed class ImageActionsPostBody extends SdkUnion {
   const ImageActionsPostBody();
   factory ImageActionsPostBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ImageActionBase.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ImageActionsPostBodyActionBase(value); }
-      } catch (_) {}
-      try {
-        final value = ImageActionTransfer.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ImageActionsPostBodyActionTransfer(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ImageActionsPostBody>(json, [
+        () => ImageActionsPostBodyActionBase(ImageActionBase.fromJson(json)),
+        () => ImageActionsPostBodyActionTransfer(ImageActionTransfer.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return ImageActionsPostBodyActionBase(ImageActionBase.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return ImageActionsPostBodyActionTransfer(ImageActionTransfer.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"convert", "transfer"}.contains(json["type"])
     ) {
@@ -119,7 +107,6 @@ final class UnknownImageActionsPostBody extends ImageActionsPostBody {
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `ImageActionTransfer` API schema.
 class ImageActionTransfer implements SdkJsonModel {
   /// The action to be taken on the image. Can be either `convert` or `transfer`.
   final ImageActionBaseType type;

@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `BackwardLinks` API schema.
 class BackwardLinks implements SdkJsonModel {
   /// URI of the first page of the results.
   final String? first;

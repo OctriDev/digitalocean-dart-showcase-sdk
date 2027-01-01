@@ -3,10 +3,8 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// A text block in an assistant message in the response.
 class MessagesResponseTextBlock implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final MessagesResponseTextBlockType type;
   /// Generated text for this block.
   final String text;

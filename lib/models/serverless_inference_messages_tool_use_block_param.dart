@@ -3,14 +3,10 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Tool invocation block in a request message (from the model or a prior turn).
 class MessagesToolUseBlockParam implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final MessagesToolUseBlockParamType type;
-  /// Required `string` value serialized in the `id` wire field.
   final String id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// JSON object matching the tool's `input_schema`.
   final Map<String, Object?> input;

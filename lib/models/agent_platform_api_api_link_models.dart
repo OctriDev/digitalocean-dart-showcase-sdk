@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_link.dart';
 
-// agent_platform_api_api_link domain models
 /// Information for a agent function link
 class ApiLinkAgentFunctionInputPublic implements SdkJsonModel {
   /// Agent id
@@ -169,7 +168,6 @@ class ApiLinkAgentGuardrailsInputPublic implements SdkJsonModel {
 class ApiLinkAgentInputPublic implements SdkJsonModel {
   /// Routed agent id
   final String? childAgentUuid;
-  /// Optional `string` value serialized in the `if_case` wire field.
   final String? ifCase;
   /// A unique identifier for the parent agent.
   final String? parentAgentUuid;

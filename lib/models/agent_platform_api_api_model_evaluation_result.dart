@@ -3,14 +3,10 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Result for a single prompt in a model evaluation run.
 class ApiModelEvaluationResult implements SdkJsonModel {
-  /// Optional `string` value serialized in the `candidate_model_name` wire field.
   final String? candidateModelName;
-  /// Optional `string` value serialized in the `candidate_model_uuid` wire field.
   final String? candidateModelUuid;
-  /// Optional `string` value serialized in the `candidate_routed_task` wire field.
   final String? candidateRoutedTask;
   /// Which pass over this dataset row produced this result, 1-indexed (1 =
   /// first pass). Always 0 (and omitted from JSON) when the run's epochs is 1
@@ -26,7 +22,6 @@ class ApiModelEvaluationResult implements SdkJsonModel {
   /// epoch 1, so single-epoch clients reading only those fields see no
   /// difference when epochs &gt; 1.
   final Map<String, ApiModelEvaluationEpochAttempt>? epochResults;
-  /// Optional `string` value serialized in the `ground_truth` wire field.
   final String? groundTruth;
   /// The input query sent to the candidate model.
   final String? input;

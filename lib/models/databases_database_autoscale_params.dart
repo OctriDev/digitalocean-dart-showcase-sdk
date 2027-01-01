@@ -3,7 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
 /// Contains all autoscaling configuration for a database cluster
 class DatabaseAutoscaleParams implements SdkJsonModel {
   /// Storage autoscaling configuration

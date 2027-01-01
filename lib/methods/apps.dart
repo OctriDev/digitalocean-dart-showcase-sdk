@@ -45,7 +45,6 @@ Future<AppsResponse> appsList(ClientConfig config,
       .data;
 }
 
-
 /// Create a new app by submitting an app specification. For documentation on app specifications (`AppSpec` objects),
 /// please refer to [the product
 /// documentation](https://docs.digitalocean.com/products/app-platform/reference/app-spec/).
@@ -78,7 +77,6 @@ Future<AppResponse> appsCreate(ClientConfig config,
       .data;
 }
 
-
 /// Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app deleted. If
 /// needed, be sure to back up your app specification so that you may re-create it at a later time.
 ///
@@ -100,7 +98,6 @@ Future<AppsDeleteAppResponse> appsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve details about an existing app by either its ID or name. To retrieve an app by its name, do not include an
 /// ID in the request path. Information about the current active deployment as well as any in progress ones will also be
@@ -126,7 +123,6 @@ Future<AppResponse> appsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Update an existing app by submitting a new app specification. For documentation on app specifications (`AppSpec`
 /// objects), please refer to [the product
@@ -164,7 +160,6 @@ Future<AppResponse> appsUpdate(ClientConfig config,
       .data;
 }
 
-
 /// Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
 /// `components` to limit the restart; omit it to restart all components. A successful response includes the resulting
 /// deployment object.
@@ -172,7 +167,6 @@ Future<AppResponse> appsUpdate(ClientConfig config,
 /// Perform a rolling restart of all or specific components in an app.
 ///
 /// [appId] The app ID
-/// [components] Optional array value serialized in the `components` wire field.
 Future<AppsDeploymentResponse> appsRestart(ClientConfig config,
     {required String appId,
     List<String>? components,
@@ -193,7 +187,6 @@ Future<AppsDeploymentResponse> appsRestart(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve the logs of the active deployment if one exists. The response will include links to either real-time logs
 /// of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will return
@@ -219,7 +212,7 @@ Future<AppsGetLogsResponse> appsGetLogsActiveDeployment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsGetLogsResponse>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/components'
-'/${SdkUtils.pathSegment('component_name', componentName)}/logs',
+              '/${SdkUtils.pathSegment('component_name', componentName)}/logs',
           config: config,
           query: {
             'type': type,
@@ -239,7 +232,6 @@ Future<AppsGetLogsResponse> appsGetLogsActiveDeployment(ClientConfig config,
       .data;
 }
 
-
 /// Returns a websocket URL that allows sending/receiving console input and output to a component of the active
 /// deployment if one exists.
 ///
@@ -254,7 +246,7 @@ Future<AppsGetExecResponse> appsGetExecActiveDeployment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsGetExecResponse>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/components'
-'/${SdkUtils.pathSegment('component_name', componentName)}/exec',
+              '/${SdkUtils.pathSegment('component_name', componentName)}/exec',
           config: config,
           query: {'instance_name': instanceName},
           operationId: 'appsGetExecActiveDeployment',
@@ -269,7 +261,6 @@ Future<AppsGetExecResponse> appsGetExecActiveDeployment(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve the list of running instances for a given application, including instance names and component types. Please
 /// note that these instances are ephemeral and may change over time. It is recommended not to make persistent changes
@@ -293,7 +284,6 @@ Future<AppInstances> appsGetInstances(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
 /// results.
@@ -344,7 +334,6 @@ Future<AppsDeploymentsResponse> appsListDeployments(ClientConfig config,
       .data;
 }
 
-
 /// Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
 /// deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
 /// response includes the deployment record and its current phase.
@@ -353,8 +342,6 @@ Future<AppsDeploymentsResponse> appsListDeployments(ClientConfig config,
 /// app.
 ///
 /// [appId] The app ID
-/// [forceBuild] Optional `boolean` value serialized in the `force_build` wire
-///   field.
 Future<AppsDeploymentResponse> appsCreateDeployment(ClientConfig config,
     {required String appId,
     bool? forceBuild,
@@ -376,7 +363,6 @@ Future<AppsDeploymentResponse> appsCreateDeployment(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and inspect
 /// its phase and progress to check its current state.
 ///
@@ -390,7 +376,7 @@ Future<AppsDeploymentResponse> appsGetDeployment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsDeploymentResponse>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}',
           config: config,
           operationId: 'appsGetDeployment',
           fromJsonRaw: (value) => AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
@@ -405,7 +391,6 @@ Future<AppsDeploymentResponse> appsGetDeployment(ClientConfig config,
       .data;
 }
 
-
 /// Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
 /// deployment to stop. The response contains the deployment after it has been cancelled.
 ///
@@ -419,7 +404,7 @@ Future<AppsDeploymentResponse> appsCancelDeployment(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsDeploymentResponse>('POST',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}/cancel',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/cancel',
           config: config,
           operationId: 'appsCancelDeployment',
           fromJsonRaw: (value) => AppsDeploymentResponse.fromJson(value as Map<String, dynamic>),
@@ -433,7 +418,6 @@ Future<AppsDeploymentResponse> appsCancelDeployment(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either real-time
 /// logs of an in-progress or active deployment or archived logs of a past deployment.
@@ -459,8 +443,8 @@ Future<AppsGetLogsResponse> appsGetLogs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsGetLogsResponse>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}/components'
-'/${SdkUtils.pathSegment('component_name', componentName)}/logs',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/components'
+              '/${SdkUtils.pathSegment('component_name', componentName)}/logs',
           config: config,
           query: {
             'type': type,
@@ -479,7 +463,6 @@ Future<AppsGetLogsResponse> appsGetLogs(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be
 /// limited to only that component. The response will include links to either real-time logs of an in-progress or active
@@ -503,7 +486,7 @@ Future<AppsGetLogsResponse> appsGetLogsAggregate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsGetLogsResponse>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}/logs',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/logs',
           config: config,
           query: {
             'type': type,
@@ -523,7 +506,6 @@ Future<AppsGetLogsResponse> appsGetLogsAggregate(ClientConfig config,
       .data;
 }
 
-
 /// Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
 /// deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
 /// specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent changes
@@ -542,8 +524,8 @@ Future<AppsGetExecResponse> appsGetExec(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsGetExecResponse>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/deployments'
-'/${SdkUtils.pathSegment('deployment_id', deploymentId)}/components'
-'/${SdkUtils.pathSegment('component_name', componentName)}/exec',
+              '/${SdkUtils.pathSegment('deployment_id', deploymentId)}/components'
+              '/${SdkUtils.pathSegment('component_name', componentName)}/exec',
           config: config,
           query: {'instance_name': instanceName},
           operationId: 'appsGetExec',
@@ -558,7 +540,6 @@ Future<AppsGetExecResponse> appsGetExec(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve the logs of the active deployment if one exists. The response will include links to either real-time logs
 /// of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will return
@@ -600,7 +581,6 @@ Future<AppsGetLogsResponse>
           }))
       .data;
 }
-
 
 /// Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
 /// `per_page` to paginate the results.
@@ -648,7 +628,6 @@ Future<AppJobInvocations> appsListJobInvocations(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the invocation and optionally
 /// provide `job_name` to specify the job associated with it.
 ///
@@ -664,7 +643,7 @@ Future<AppJobInvocation> appsGetJobInvocation(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppJobInvocation>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/job-invocations'
-'/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}',
+              '/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}',
           config: config,
           query: {'job_name': jobName},
           operationId: 'appsGetJobInvocation',
@@ -679,7 +658,6 @@ Future<AppJobInvocation> appsGetJobInvocation(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to identify the invocation, and
 /// provide `job_name` to identify the associated job when needed. The response includes the invocation's phase and
@@ -697,8 +675,8 @@ Future<AppJobInvocation> appsCancelJobInvocation(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppJobInvocation>('POST',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/job-invocations'
-'/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}'
-'/cancel',
+              '/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}'
+              '/cancel',
           config: config,
           query: {'job_name': jobName},
           operationId: 'appsCancelJobInvocation',
@@ -713,7 +691,6 @@ Future<AppJobInvocation> appsCancelJobInvocation(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be
 /// limited to only that component. If deployment is omitted the active deployment will be selected (if available). The
@@ -741,8 +718,8 @@ Future<AppsGetLogsResponse> appsGetJobInvocationLogs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsGetLogsResponse>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/jobs'
-'/${SdkUtils.pathSegment('job_name', jobName)}/invocations'
-'/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}/logs',
+              '/${SdkUtils.pathSegment('job_name', jobName)}/invocations'
+              '/${SdkUtils.pathSegment('job_invocation_id', jobInvocationId)}/logs',
           config: config,
           query: {
             'type': type,
@@ -763,7 +740,6 @@ Future<AppsGetLogsResponse> appsGetJobInvocationLogs(ClientConfig config,
           }))
       .data;
 }
-
 
 /// List all events for an app, including deployments and autoscaling events.
 ///
@@ -801,7 +777,6 @@ Future<AppEvents> appsListEvents(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details you
 /// need.
 ///
@@ -815,7 +790,7 @@ Future<GetEvent> appsGetEvent(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<GetEvent>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/events'
-'/${SdkUtils.pathSegment('event_id', eventId)}',
+              '/${SdkUtils.pathSegment('event_id', eventId)}',
           config: config,
           operationId: 'appsGetEvent',
           fromJsonRaw: (value) => GetEvent.fromJson(value as Map<String, dynamic>),
@@ -830,7 +805,6 @@ Future<GetEvent> appsGetEvent(ClientConfig config,
       .data;
 }
 
-
 /// Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event to
 /// cancel. The response includes the event details after the cancellation request.
 ///
@@ -844,7 +818,7 @@ Future<CancelEvent> appsCancelEvent(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<CancelEvent>('POST',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/events'
-'/${SdkUtils.pathSegment('event_id', eventId)}/cancel',
+              '/${SdkUtils.pathSegment('event_id', eventId)}/cancel',
           config: config,
           operationId: 'appsCancelEvent',
           fromJsonRaw: (value) => CancelEvent.fromJson(value as Map<String, dynamic>),
@@ -858,7 +832,6 @@ Future<CancelEvent> appsCancelEvent(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve the logs of an autoscaling event for an app.
 ///
@@ -880,7 +853,7 @@ Future<AppsGetLogsResponse> appsGetEventLogs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsGetLogsResponse>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/events'
-'/${SdkUtils.pathSegment('event_id', eventId)}/logs',
+              '/${SdkUtils.pathSegment('event_id', eventId)}/logs',
           config: config,
           query: {
             'type': type,
@@ -900,7 +873,6 @@ Future<AppsGetLogsResponse> appsGetEventLogs(ClientConfig config,
       .data;
 }
 
-
 /// List all instance sizes for `service`, `worker`, and `job` components.
 Future<AppsListInstanceSizesResponse> appsListInstanceSizes(ClientConfig config,
     {RequestOptions? requestOptions}) async {
@@ -918,7 +890,6 @@ Future<AppsListInstanceSizesResponse> appsListInstanceSizes(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
 ///
@@ -941,7 +912,6 @@ Future<AppsGetInstanceSizeResponse> appsGetInstanceSize(ClientConfig config,
       .data;
 }
 
-
 /// Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose a
 /// region when configuring an app.
 ///
@@ -961,7 +931,6 @@ Future<AppsListRegionsResponse> appsListRegions(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To propose and validate a spec for a new or existing app, send a POST request to the `/v2/apps/propose` endpoint.
 /// The request returns some information about the proposed app, including app cost and upgrade cost. If an existing app
@@ -990,7 +959,6 @@ Future<AppProposeResponse> appsValidateAppSpec(ClientConfig config,
       .data;
 }
 
-
 /// List alerts associated to the app and any components. This includes configuration information about the alerts
 /// including emails, slack webhooks, and triggering events or conditions.
 ///
@@ -1013,7 +981,6 @@ Future<AppsListAlertsResponse> appsListAlerts(ClientConfig config,
       .data;
 }
 
-
 /// Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
 /// `slack_webhooks`, or both; each email address must be associated with a user who has access to the app. The response
 /// includes the updated alert object.
@@ -1023,9 +990,6 @@ Future<AppsListAlertsResponse> appsListAlerts(ClientConfig config,
 ///
 /// [appId] The app ID
 /// [alertId] The alert ID
-/// [emails] Optional array value serialized in the `emails` wire field.
-/// [slackWebhooks] Optional array value serialized in the `slack_webhooks` wire
-///   field.
 Future<AppsAlertResponse> appsAssignAlertDestinations(ClientConfig config,
     {required String appId,
     required String alertId,
@@ -1034,7 +998,7 @@ Future<AppsAlertResponse> appsAssignAlertDestinations(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AppsAlertResponse>('POST',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/alerts'
-'/${SdkUtils.pathSegment('alert_id', alertId)}/destinations',
+              '/${SdkUtils.pathSegment('alert_id', alertId)}/destinations',
           config: config,
           body: {
             'emails': SdkUtils.optional(emails),
@@ -1052,7 +1016,6 @@ Future<AppsAlertResponse> appsAssignAlertDestinations(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Rollback an app to a previous deployment. A new deployment will be created to perform the rollback. The app will be
 /// pinned to the rollback deployment preventing any new deployments from being created, either manually or through Auto
@@ -1092,7 +1055,6 @@ Future<AppsDeploymentResponse> appsCreateRollback(ClientConfig config,
       .data;
 }
 
-
 /// Check whether an app can be rolled back to a specific deployment. This endpoint can also be used to check if there
 /// are any warnings or validation conditions that will cause the rollback to proceed under unideal circumstances. For
 /// example, if a component must be rebuilt as part of the rollback causing it to take longer than usual.
@@ -1130,7 +1092,6 @@ Future<AppsValidateRollback> appsValidateRollback(ClientConfig config,
       .data;
 }
 
-
 /// Commit an app rollback. This action permanently applies the rollback and unpins the app to resume new deployments.
 ///
 /// [appId] The app ID
@@ -1151,7 +1112,6 @@ Future<void> appsCommitRollback(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Revert an app rollback. This action reverts the active rollback by creating a new deployment from the latest app
 /// spec prior to the rollback and unpins the app to resume new deployments.
@@ -1175,7 +1135,6 @@ Future<AppsDeploymentResponse> appsRevertRollback(ClientConfig config,
       .data;
 }
 
-
 /// Retrieve daily bandwidth usage metrics for a single app.
 ///
 /// [appId] The app ID
@@ -1192,7 +1151,7 @@ Future<AppMetricsBandwidthUsage>
 
   return (await sdkRequest<AppMetricsBandwidthUsage>('GET',
           '/v2/apps/${SdkUtils.pathSegment('app_id', appId)}/metrics'
-'/bandwidth_daily',
+              '/bandwidth_daily',
           config: config,
           query: {'date': date},
           operationId: 'appsGetMetricsBandwidthDaily',
@@ -1207,7 +1166,6 @@ Future<AppMetricsBandwidthUsage>
           }))
       .data;
 }
-
 
 /// Retrieve daily bandwidth usage metrics for multiple apps.
 ///
@@ -1240,7 +1198,6 @@ Future<AppMetricsBandwidthUsage>
           }))
       .data;
 }
-
 
 /// Retrieve information like health status, cpu and memory utilization of app components.
 ///

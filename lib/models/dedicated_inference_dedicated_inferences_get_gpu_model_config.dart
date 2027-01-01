@@ -3,14 +3,9 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Typed representation of the `DedicatedInferenceGpuModelConfig` API schema.
 class DedicatedInferenceGpuModelConfig implements SdkJsonModel {
-  /// Optional array value serialized in the `gpu_slugs` wire field.
   final List<String>? gpuSlugs;
-  /// Optional `string` value serialized in the `model_slug` wire field.
   final String? modelSlug;
-  /// Optional `string` value serialized in the `model_name` wire field.
   final String? modelName;
   /// Whether the model requires gated access (e.g. Hugging Face token).
   final bool? isGatedModel;
@@ -55,7 +50,6 @@ class DedicatedInferenceGpuModelConfig implements SdkJsonModel {
 
 /// Supported GPU and model configurations for Dedicated Inference.
 class DedicatedInferenceGpuModelConfigsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `gpu_model_configs` wire field.
   final List<DedicatedInferenceGpuModelConfig>? gpuModelConfigs;
 
   const DedicatedInferenceGpuModelConfigsResponse({this.gpuModelConfigs});

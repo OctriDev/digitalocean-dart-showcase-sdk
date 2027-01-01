@@ -29,7 +29,7 @@ Future<AllDropletActions> dropletActionsList(ClientConfig config,
 
   return (await sdkRequest<AllDropletActions>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/actions',
+              '/actions',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletActionsList',
@@ -44,7 +44,6 @@ Future<AllDropletActions> dropletActionsList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Triggers an action on a specific Droplet, such as rebooting it, changing its size, or creating a snapshot. Supply
 /// the action `type` and any additional fields required for that action; restoring a Droplet requires a backup image of
@@ -81,7 +80,7 @@ Future<DropletActionResponse> dropletActionsPost(ClientConfig config,
 
   return (await sdkRequest<DropletActionResponse>('POST',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/actions',
+              '/actions',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'dropletActionsPost',
@@ -96,7 +95,6 @@ Future<DropletActionResponse> dropletActionsPost(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Triggers a supported action on Droplets that match a tag. Set the action `type` in the request body; bulk actions
 /// support power, shutdown, IPv6, backup, and snapshot operations, with IPv6 enablement requiring the Droplet to be
@@ -131,7 +129,6 @@ Future<DropletActionsResponse> dropletActionsPostByTag(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a Droplet action, send a GET request to `/v2/droplets/$DROPLET_ID/actions/$ACTION_ID`. The response will
 /// be a JSON object with a key called `action`. The value will be a Droplet action object.
 ///
@@ -147,7 +144,7 @@ Future<ActionResponse> dropletActionsGet(ClientConfig config,
 
   return (await sdkRequest<ActionResponse>('GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
-'/actions/${SdkUtils.pathSegment('action_id', actionId)}',
+              '/actions/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           operationId: 'dropletActionsGet',
           fromJsonRaw: (value) => ActionResponse.fromJson(value as Map<String, dynamic>),

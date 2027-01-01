@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListEvaluationTestCasesByWorkspaceOutput` API schema.
 class ApiListEvaluationTestCasesByWorkspaceOutput implements SdkJsonModel {
-  /// Optional array value serialized in the `evaluation_test_cases` wire field.
   final List<ApiEvaluationTestCase>? evaluationTestCases;
 
   const ApiListEvaluationTestCasesByWorkspaceOutput({this.evaluationTestCases});

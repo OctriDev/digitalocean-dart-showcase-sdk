@@ -3,11 +3,8 @@
 
 part of 'apps_app_job.dart';
 
-// apps_app_job domain models
-/// Typed representation of the `AppJobInvocations` API schema.
 class AppJobInvocations implements SdkJsonModel {
   final List<AppJobInvocation>? jobInvocations;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
 
   const AppJobInvocations({this.jobInvocations, this.links});

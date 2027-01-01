@@ -3,8 +3,6 @@
 
 part of 'databases_kafka.dart';
 
-// databases_kafka domain models
-/// Typed representation of the `KafkaTopic` API schema.
 class KafkaTopic implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String? name;
@@ -55,7 +53,6 @@ class KafkaTopic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KafkaTopicBase` API schema.
 class KafkaTopicBase implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String? name;
@@ -95,9 +92,7 @@ class KafkaTopicBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KafkaTopics` API schema.
 class KafkaTopics implements SdkJsonModel {
-  /// Optional array value serialized in the `topics` wire field.
   final List<KafkaTopic>? topics;
 
   const KafkaTopics({this.topics});

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// CreateAnthropicAPIKeyInputPublic is used to create a new Anthropic API key for a specific agent.
 class ApiCreateAnthropicAPIKeyInputPublic implements SdkJsonModel {
   /// Anthropic API key

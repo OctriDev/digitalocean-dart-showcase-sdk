@@ -3,8 +3,6 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `CreateNamespace` API schema.
 class CreateNamespace implements SdkJsonModel {
   /// The [datacenter
   /// region](https://docs.digitalocean.com/products/platform/availability-matrix/#available-datacenters) in which to

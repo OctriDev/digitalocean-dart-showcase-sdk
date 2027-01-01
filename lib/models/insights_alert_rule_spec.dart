@@ -3,7 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
 /// Spec for an Insights alert rule. On create, `name`, `query`, `thresholds`,
 /// and at least one `notification_channels` binding are required. On update,
 /// omit `notification_channels` to keep existing bindings; an explicit empty

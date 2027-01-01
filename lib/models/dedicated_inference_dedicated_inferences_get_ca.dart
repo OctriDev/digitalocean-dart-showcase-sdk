@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Typed representation of the `CaCertificate` API schema.
 class CaCertificate implements SdkJsonModel {
   /// Base64-encoded CA certificate.
   final String cert;

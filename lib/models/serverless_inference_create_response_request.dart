@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_create.dart';
 
-// serverless_inference_create domain models
 /// Options for streaming response. Only set this when you set stream to true.
 class CreateResponseRequestStreamOptions implements SdkJsonModel {
   /// If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for the
@@ -31,7 +30,6 @@ class CreateResponseRequestStreamOptions implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tools[]` wire field.
 class CreateResponseRequestToolsItem implements SdkJsonModel {
   /// The type of the tool.
   final CreateResponseRequestToolsItemType type;

@@ -3,10 +3,7 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `DropletBackupPolicyResponse` API schema.
 class DropletBackupPolicyResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `policy` wire field.
   final DropletBackupPolicyRecord? policy;
 
   const DropletBackupPolicyResponse({this.policy});

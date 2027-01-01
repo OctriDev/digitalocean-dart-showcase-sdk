@@ -3,7 +3,6 @@
 
 part of 'action_gateway.dart';
 
-// action_gateway domain models
 /// Sets an actor's overrides.
 class SetActorLimits implements SdkJsonModel {
   /// Required. Limits to set, at most one per category.

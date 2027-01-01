@@ -3,8 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Typed representation of the `FirewallRuleBase` API schema.
 class FirewallRuleBase implements SdkJsonModel {
   /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
   final FirewallRuleBaseProtocol protocol;

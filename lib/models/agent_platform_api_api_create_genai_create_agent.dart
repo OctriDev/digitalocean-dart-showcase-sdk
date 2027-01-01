@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Parameters for Agent Creation
 class ApiCreateAgentInputPublic implements SdkJsonModel {
   /// Optional Anthropic API key ID to use with Anthropic models
@@ -18,9 +17,7 @@ class ApiCreateAgentInputPublic implements SdkJsonModel {
   final List<String>? knowledgeBaseUuid;
   /// MCP (Model Context Protocol) servers to attach to the agent
   final List<ApiMcpServer>? mcpServers;
-  /// Optional `string` value serialized in the `model_provider_key_uuid` wire field.
   final String? modelProviderKeyUuid;
-  /// Optional `string` value serialized in the `model_router_uuid` wire field.
   final String? modelRouterUuid;
   /// Identifier for the foundation model.
   final String? modelUuid;
@@ -30,15 +27,12 @@ class ApiCreateAgentInputPublic implements SdkJsonModel {
   final String? openAiKeyUuid;
   /// The id of the DigitalOcean project this agent will belong to
   final String? projectId;
-  /// Optional `string` value serialized in the `reasoning_effort` wire field.
   final String? reasoningEffort;
   /// The DigitalOcean region to deploy your agent in
   final String? region;
-  /// Optional `string` value serialized in the `router_preset_slug` wire field.
   final String? routerPresetSlug;
   /// Agent tag to organize related resources
   final List<String>? tags;
-  /// Optional `int64`-formatted value serialized in the `thinking_token_budget` wire field.
   final int? thinkingTokenBudget;
   /// Whether the agent can use the built-in web_fetch tool to retrieve content from public web pages.
   final bool? webFetchEnabled;

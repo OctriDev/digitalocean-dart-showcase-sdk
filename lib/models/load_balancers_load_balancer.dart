@@ -3,8 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
-/// Typed representation of the `LoadBalancer` API schema.
 class LoadBalancer implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a load balancer.
   final String? id;

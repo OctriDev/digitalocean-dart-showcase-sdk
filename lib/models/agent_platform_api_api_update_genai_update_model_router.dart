@@ -3,12 +3,10 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Information about updating a model router
 class ApiUpdateModelRouterInputPublic implements SdkJsonModel {
   /// Model router description
   final String? description;
-  /// Optional array value serialized in the `fallback_models` wire field.
   final List<Map<String, dynamic>>? fallbackModels;
   /// Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens
   final String? name;

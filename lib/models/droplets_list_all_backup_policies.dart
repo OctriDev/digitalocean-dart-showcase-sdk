@@ -3,15 +3,11 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `AllDropletBackupPolicies` API schema.
 class AllDropletBackupPolicies implements SdkJsonModel {
   /// A map where the keys are the Droplet IDs and the values are
   /// objects containing the backup policy information for each Droplet.
   final Map<String, DropletBackupPolicyRecord>? policies;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllDropletBackupPolicies({this.policies, this.links, required this.meta});

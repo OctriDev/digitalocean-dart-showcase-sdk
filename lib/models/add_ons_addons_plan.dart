@@ -3,8 +3,6 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsPlan` API schema.
 class AddonsPlan implements SdkJsonModel {
   /// ID of a given plan.
   final int id;

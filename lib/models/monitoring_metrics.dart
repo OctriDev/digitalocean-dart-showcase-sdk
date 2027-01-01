@@ -3,12 +3,8 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `Metrics` API schema.
 class Metrics implements SdkJsonModel {
-  /// Required object value serialized in the `data` wire field.
   final MetricsData data;
-  /// Required enumerated value serialized in the `status` wire field.
   final MetricsStatus status;
 
   const Metrics({required this.data, required this.status});

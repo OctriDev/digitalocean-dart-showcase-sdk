@@ -190,7 +190,6 @@ final class ApprovalDecisionDecision {
 
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 final class ApprovalDecisionResponseStatus {
 
   final String value;

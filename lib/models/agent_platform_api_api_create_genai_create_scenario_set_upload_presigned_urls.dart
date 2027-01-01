@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Public parameters for requesting scenario set upload presigned URLs.
 class ApiCreateScenarioSetUploadPresignedUrlsInputPublic implements SdkJsonModel {
   /// A list of files to generate presigned URLs for.

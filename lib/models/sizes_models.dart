@@ -3,13 +3,9 @@
 
 part of 'sizes.dart';
 
-// sizes domain models
-/// Typed representation of the `AllSizes` API schema.
 class AllSizes implements SdkJsonModel {
   final List<Size> sizes;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllSizes({required this.sizes, this.links, required this.meta});

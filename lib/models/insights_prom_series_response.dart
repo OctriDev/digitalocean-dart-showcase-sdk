@@ -3,12 +3,8 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
-/// Typed representation of the `PromSeriesResponse` API schema.
 class PromSeriesResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final PromSeriesResponseStatus status;
-  /// Required array value serialized in the `data` wire field.
   final List<Map<String, dynamic>> data;
 
   const PromSeriesResponse({required this.status, required this.data});

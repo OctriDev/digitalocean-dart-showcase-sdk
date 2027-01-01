@@ -3,8 +3,6 @@
 
 part of 'databases_kafka.dart';
 
-// databases_kafka domain models
-/// Typed representation of the `KafkaTopicConfig` API schema.
 class KafkaTopicConfig implements SdkJsonModel {
   /// The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when
   /// retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the latest

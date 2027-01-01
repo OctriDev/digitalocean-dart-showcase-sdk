@@ -3,7 +3,6 @@
 
 part of 'action_gateway_list.dart';
 
-// action_gateway_list domain models
 /// Lists an MCP server's discovered tools.
 class ListMcpServerToolsResponse implements SdkJsonModel {
   /// Tools sorted by name.

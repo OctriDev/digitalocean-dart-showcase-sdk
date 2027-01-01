@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// A boolean filter tree for spans search. Set `type` to select the node kind: `condition` compares a single field,
 /// `and`/`or`/`not` combine child expressions, and `text_search` matches a substring across the span name, service
 /// name, and status message.

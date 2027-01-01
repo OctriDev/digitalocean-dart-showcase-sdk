@@ -3,8 +3,6 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `UpdateTrigger` API schema.
 class UpdateTrigger implements SdkJsonModel {
   /// Indicates weather the trigger is paused or unpaused.
   final bool? isEnabled;

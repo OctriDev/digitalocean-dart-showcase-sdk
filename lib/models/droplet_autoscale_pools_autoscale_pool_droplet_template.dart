@@ -3,8 +3,6 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `AutoscalePoolDropletTemplate` API schema.
 class AutoscalePoolDropletTemplate implements SdkJsonModel {
   /// The name(s) to be applied to all Droplets in the autoscale pool.
   final String? name;

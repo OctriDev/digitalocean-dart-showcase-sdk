@@ -3,8 +3,6 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
-/// Typed representation of the `VectordbUpdateVectorDBTagsRequest` API schema.
 class VectordbUpdateVectorDBTagsRequest implements SdkJsonModel {
   /// Required. ID of the vector database to update tags for.
   final String? id;
@@ -36,7 +34,6 @@ class VectordbUpdateVectorDBTagsRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VectordbUpdateVectorDBTagsResponse` API schema.
 class VectordbUpdateVectorDBTagsResponse implements SdkJsonModel {
   /// VectorDB represents a provisioned vector database instance.
   final VectordbVectorDB? vectorDb;

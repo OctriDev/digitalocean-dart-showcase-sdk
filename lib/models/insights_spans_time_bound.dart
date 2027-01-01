@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// A single time bound. Exactly one of `relative` or `absolute` is set.
 class SpansTimeBound implements SdkJsonModel {
   /// A relative time. Use `now` for the current time, a bare duration such as `1h` or `7d` to look back from now, or an

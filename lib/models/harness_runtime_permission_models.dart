@@ -3,10 +3,8 @@
 
 part of 'harness_runtime_permission.dart';
 
-// harness_runtime_permission domain models
 /// Filesystem boundary, enforced by the microVM (read-only root + bind-mounted writable roots) for every agent.
 class PermissionFilesystem implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `mode` wire field.
   final PermissionFilesystemMode? mode;
   /// Additional writable paths beyond the workspace. Values must not contain shell-style ${VAR}/$VAR expansions.
   final List<String>? allowWrite;
@@ -38,9 +36,7 @@ class PermissionFilesystem implements SdkJsonModel {
 /// Network boundary. Narrows (subtract-only) spec.sandbox.egress; link-local/internal addresses stay blocked by the
 /// broader egress policy.
 class PermissionNetwork implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `default` wire field.
   final PermissionNetworkDefault? default_;
-  /// Optional array value serialized in the `allow` wire field.
   final List<String>? allow;
 
   const PermissionNetwork({this.default_, this.allow});
@@ -67,14 +63,12 @@ class PermissionNetwork implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PermissionRule` API schema.
 class PermissionRule implements SdkJsonModel {
   /// Tool taxonomy this rule matches (e.g. bash, file.read, file.write, web.fetch, git.*, mcp).
   final String tool;
   /// Optional keys narrowing the rule (e.g. {"command": "npm run deploy"} for bash). Values are globs and must not
   /// contain shell-style ${VAR}/$VAR expansions.
   final Map<String, String>? match;
-  /// Required enumerated value serialized in the `action` wire field.
   final PermissionRuleAction action;
   /// What happens when the agent cannot enforce the rule exactly. "strict" rejects the session; "best-effort" degrades
   /// to the closest more-restrictive form and warns (never widens). Defaults to strict for deny rules, best-effort

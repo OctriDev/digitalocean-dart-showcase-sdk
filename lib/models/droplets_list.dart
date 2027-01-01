@@ -3,13 +3,9 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `AllDroplets` API schema.
 class AllDroplets implements SdkJsonModel {
   final List<Droplet>? droplets;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllDroplets({this.droplets, this.links, required this.meta});

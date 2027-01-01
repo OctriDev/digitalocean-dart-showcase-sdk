@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Links to other pages
 class ApiLinks implements SdkJsonModel {
   /// Information about how to reach other pages

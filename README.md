@@ -45,7 +45,7 @@ Keep credentials outside source control. The quickstart reads them from the envi
 ## Client behavior
 
 - Base URL: `https://api.digitalocean.com`.
-- Transport: dart:io HttpClient.
+- Transport: dart:io HttpClient. It does not run in a browser, so not in Flutter for the web either.
 - Timeout: 30,000 ms per attempt.
 - Retries: up to 3 attempts for status codes `408`, `425`, `429`, `500`, `502`, `503`, `504`, with 500–8,000 ms backoff. Only `GET`, `HEAD`, `PUT`, `DELETE` and `OPTIONS` requests retry on every listed status; other methods, such as `POST` and `PATCH`, retry only on `429` and `503`.
 - Idempotency: enabled for `POST`, `PATCH` using `Idempotency-Key`.
@@ -55,7 +55,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -72,7 +72,7 @@ await for (final item in client.actionGateway.outputViewsListPaginated()) {
 Each event arrives as it is sent. Leaving the loop ends the request.
 
 ```dart
-await for (final event in client.harnessRuntime.harnessGetSessionEvents(sessionId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890')) {
+await for (final event in client.serverlessInference.inferenceCreateImageStream(prompt: 'A cute baby sea otter floating on its back in calm blue water', model: 'openai-gpt-image-1', n: 1)) {
   print(event.toJson());
 }
 ```
@@ -152,14 +152,12 @@ Pagination follows the cursor, offset, page-number, or next-URL contract declare
 
 Wrap any call in `withRawResponse` to read the response it came from: status,
 headers, request id, and the body as received, beside the decoded `data`.
-With a `pets` resource, for example:
 
 ```dart
-final response = await withRawResponse(() => client.pets.list());
+final response = await withRawResponse(() => client.actionGateway.actorLimitsGet(actorId: 'alice'));
 print(response.statusCode);
 print(response.headers['content-type']);
 print(response.body);
-final pets = response.data;
 ```
 
 Every model also keeps the body it was decoded from. `toJson()` returns the

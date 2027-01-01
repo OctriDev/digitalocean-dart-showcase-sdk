@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Optional object value serialized in the `vram` wire field.
 class GpuInfoVram implements SdkJsonModel {
   /// The amount of VRAM allocated to the GPU.
   final int? amount;
@@ -38,7 +36,6 @@ class GpuInfo implements SdkJsonModel {
   final int? count;
   /// The model of the GPU.
   final String? model;
-  /// Optional object value serialized in the `vram` wire field.
   final GpuInfoVram? vram;
 
   const GpuInfo({this.count, this.model, this.vram});

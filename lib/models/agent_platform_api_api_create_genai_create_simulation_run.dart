@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Public parameters for creating a simulation run.
 class ApiCreateSimulationRunInputPublic implements SdkJsonModel {
   /// Configuration of the candidate agent under test for a simulation run.

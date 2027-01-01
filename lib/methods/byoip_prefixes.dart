@@ -36,7 +36,6 @@ Future<ByoipPrefixCreateResponse> byoipPrefixesCreate(ClientConfig config,
       .data;
 }
 
-
 /// To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list of
 /// all BYOIP prefixes associated with the account.
 ///
@@ -66,7 +65,6 @@ Future<ByoipPrefixList> byoipPrefixesList(ClientConfig config,
       .data;
 }
 
-
 /// To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response will
 /// return the details of the specified BYOIP prefix.
 ///
@@ -77,7 +75,7 @@ Future<ByoipPrefixGet> byoipPrefixesGet(ClientConfig config,
 
   return (await sdkRequest<ByoipPrefixGet>('GET',
           '/v2/byoip_prefixes'
-'/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
+              '/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
           config: config,
           operationId: 'byoipPrefixesGet',
           fromJsonRaw: (value) => ByoipPrefixGet.fromJson(value as Map<String, dynamic>),
@@ -93,7 +91,6 @@ Future<ByoipPrefixGet> byoipPrefixesGet(ClientConfig config,
       .data;
 }
 
-
 /// To delete a BYOIP prefix and remove it from your account, send a DELETE request to
 /// `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code with no body in
 /// response. This indicates that the request was accepted and the prefix is being deleted.
@@ -105,7 +102,7 @@ Future<void> byoipPrefixesDelete(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/byoip_prefixes'
-'/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
+              '/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'byoipPrefixesDelete',
@@ -121,7 +118,6 @@ Future<void> byoipPrefixesDelete(ClientConfig config,
       .data;
 }
 
-
 /// To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. Currently, you can update
 /// the advertisement status of the prefix. The response will include the updated details of the prefix.
 ///
@@ -135,7 +131,7 @@ Future<ByoipPrefixUpdateResponse> byoipPrefixesPatch(ClientConfig config,
 
   return (await sdkRequest<ByoipPrefixUpdateResponse>('PATCH',
           '/v2/byoip_prefixes'
-'/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
+              '/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}',
           config: config,
           body: {'advertise': SdkUtils.optional(advertise)},
           operationId: 'byoipPrefixesPatch',
@@ -151,7 +147,6 @@ Future<ByoipPrefixUpdateResponse> byoipPrefixesPatch(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list resources associated with BYOIP prefixes, send a GET request to
 /// `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated with
@@ -175,7 +170,7 @@ Future<ByoipPrefixListResources> byoipPrefixesListResources(ClientConfig config,
 
   return (await sdkRequest<ByoipPrefixListResources>('GET',
           '/v2/byoip_prefixes'
-'/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}/ips',
+              '/${SdkUtils.pathSegment('byoip_prefix_uuid', byoipPrefixUuid)}/ips',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'byoipPrefixesListResources',

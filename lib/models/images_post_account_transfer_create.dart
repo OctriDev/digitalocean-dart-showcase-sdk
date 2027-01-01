@@ -3,7 +3,6 @@
 
 part of 'images.dart';
 
-// images domain models
 class ImagesPostAccountTransferCreateTransferToEmail implements SdkJsonModel {
   /// The email address of the user account that the image will be transferred to.
   final String recipientEmail;
@@ -58,25 +57,12 @@ sealed class ImagesPostAccountTransferCreate extends SdkUnion {
   const ImagesPostAccountTransferCreate();
   factory ImagesPostAccountTransferCreate.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ImagesPostAccountTransferCreateTransferToEmail.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ImagesPostAccountTransferCreateToEmail(value); }
-      } catch (_) {}
-      try {
-        final value = ImagesPostAccountTransferCreateTransferToTeam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ImagesPostAccountTransferCreateToTeam(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ImagesPostAccountTransferCreate>(json, [
+        () => ImagesPostAccountTransferCreateToEmail(ImagesPostAccountTransferCreateTransferToEmail.fromJson(json)),
+        () => ImagesPostAccountTransferCreateToTeam(ImagesPostAccountTransferCreateTransferToTeam.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ImagesPostAccountTransferCreateToEmail(
-        ImagesPostAccountTransferCreateTransferToEmail.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ImagesPostAccountTransferCreateToTeam(
-        ImagesPostAccountTransferCreateTransferToTeam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for ImagesPostAccountTransferCreate");
   }
 }
@@ -93,7 +79,6 @@ final class ImagesPostAccountTransferCreateToTeam extends ImagesPostAccountTrans
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `ImagesPostAccountTransferCreated` API schema.
 class ImagesPostAccountTransferCreated implements SdkJsonModel {
   /// A unique number that used to identify and reference an image account transfer.
   final int? transferId;

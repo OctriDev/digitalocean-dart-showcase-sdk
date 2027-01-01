@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_systemone.dart';
 
-// serverless_inference_systemone domain models
 /// The evaluated answer for a single question. The fields that are populated depend on the corresponding question's
 /// `type`.
 class SystemoneAnswer implements SdkJsonModel {

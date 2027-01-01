@@ -3,7 +3,6 @@
 
 part of 'action_gateway_mcp.dart';
 
-// action_gateway_mcp domain models
 /// Selects the server to discover.
 class McpServerResync implements SdkJsonModel {
   /// Required for a server registered with `credentialRefSource` connection: discovery reaches the server as this user,

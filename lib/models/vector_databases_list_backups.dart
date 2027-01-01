@@ -3,7 +3,6 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
 /// Backup represents a single backup of a vector database.
 class VectordbBackup implements SdkJsonModel {
   /// Unique identifier for the backup (e.g., "vectordb-{uuid}-20240101-120000").
@@ -52,7 +51,6 @@ class VectordbBackup implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VectordbListBackupsResponse` API schema.
 class VectordbListBackupsResponse implements SdkJsonModel {
   /// List of available backups.
   final List<VectordbBackup>? backups;

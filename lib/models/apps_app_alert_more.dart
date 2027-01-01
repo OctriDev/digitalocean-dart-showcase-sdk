@@ -3,22 +3,13 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
-/// Typed representation of the `AppAlert` API schema.
 class AppAlert implements SdkJsonModel {
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional `string` value serialized in the `component_name` wire field.
   final String? componentName;
-  /// Optional object value serialized in the `spec` wire field.
   final AppAlertSpec? spec;
-  /// Optional array value serialized in the `emails` wire field.
   final List<String>? emails;
-  /// Optional array value serialized in the `slack_webhooks` wire field.
   final List<AppAlertSlackWebhook>? slackWebhooks;
-  /// Optional enumerated value serialized in the `phase` wire field.
   final AppAlertPhase? phase;
-  /// Optional object value serialized in the `progress` wire field.
   final AppAlertProgress? progress;
 
   const AppAlert({this.id, this.componentName, this.spec, this.emails, this.slackWebhooks, this.phase, this.progress});

@@ -3,10 +3,7 @@
 
 part of 'byoip_prefixes.dart';
 
-// byoip_prefixes domain models
-/// Typed representation of the `ByoipPrefixGet` API schema.
 class ByoipPrefixGet implements SdkJsonModel {
-  /// Optional object value serialized in the `byoip_prefix` wire field.
   final ByoipPrefix? byoipPrefix;
 
   const ByoipPrefixGet({this.byoipPrefix});

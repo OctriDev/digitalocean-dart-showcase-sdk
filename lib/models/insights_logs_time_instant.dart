@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// A single point in time. Exactly one value form is set per message.
 class LogsTimeInstant implements SdkJsonModel {
   /// An absolute timestamp. Accepts RFC3339/RFC3339Nano strings or Unix seconds/nanoseconds as decimal strings.

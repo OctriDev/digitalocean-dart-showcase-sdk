@@ -3,8 +3,6 @@
 
 part of 'domain_records.dart';
 
-// domain_records domain models
-/// Typed representation of the `DomainRecordARequest` API schema.
 class DomainRecordARequest implements SdkJsonModel {
   /// The type of the DNS record. For example: A, CNAME, TXT, ...
   final String type;

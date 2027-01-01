@@ -3,10 +3,7 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsRestartRequest` API schema.
 class AppsRestartRequest implements SdkJsonModel {
-  /// Optional array value serialized in the `components` wire field.
   final List<String>? components;
 
   const AppsRestartRequest({this.components});

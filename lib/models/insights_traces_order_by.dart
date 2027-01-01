@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// A sort clause for traces search results. Supported `field.name` values (case-insensitive) are `started` (aliases
 /// `startTime`, `start_time`, `timestamp`), `durationNs` (`duration`), `serviceName` (`service.name`, `service_name`),
 /// `traceId` (`trace.id`, `trace_id`), `errorCount` (`error_count`), `spanCount` (`span_count`), and `status`. Any

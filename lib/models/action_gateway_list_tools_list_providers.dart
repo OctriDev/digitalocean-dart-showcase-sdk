@@ -3,7 +3,6 @@
 
 part of 'action_gateway_list.dart';
 
-// action_gateway_list domain models
 /// Lists the catalog providers.
 class ListProvidersResponse implements SdkJsonModel {
   /// Providers sorted by display name.

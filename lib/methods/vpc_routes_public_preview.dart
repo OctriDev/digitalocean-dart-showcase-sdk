@@ -43,7 +43,6 @@ Future<AllVpcRoutes> vpcRoutesList(ClientConfig config,
       .data;
 }
 
-
 /// To list routes for a VPC subnet, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. The
 /// response includes VPC-scoped routes propagated into the subnet and subnet-scoped routes.
 ///
@@ -68,7 +67,7 @@ Future<AllVpcSubnetRoutes> vpcSubnetRoutesList(ClientConfig config,
 
   return (await sdkRequest<AllVpcSubnetRoutes>('GET',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
-'/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes',
+              '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'vpcSubnetRoutesList',
@@ -83,7 +82,6 @@ Future<AllVpcSubnetRoutes> vpcSubnetRoutesList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To add a static route to a VPC subnet, send a POST request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. This
 /// route is additional to the routes the VPC already propagates to the subnet. The server assigns the route's `id` and
@@ -107,7 +105,7 @@ Future<SingleRoute> vpcSubnetRoutesCreate(ClientConfig config,
 
   return (await sdkRequest<SingleRoute>('POST',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
-'/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes',
+              '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes',
           config: config,
           body: {
             'destination_cidr': destinationCidr,
@@ -127,7 +125,6 @@ Future<SingleRoute> vpcSubnetRoutesCreate(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the next hop for a user-defined VPC subnet route, send a PATCH request to
 /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. The `destination_cidr` cannot be changed. Droplet
@@ -151,8 +148,8 @@ Future<SingleRoute> vpcSubnetRoutesUpdate(ClientConfig config,
 
   return (await sdkRequest<SingleRoute>('PATCH',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
-'/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes'
-'/${SdkUtils.pathSegment('route_uuid', routeUuid)}',
+              '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes'
+              '/${SdkUtils.pathSegment('route_uuid', routeUuid)}',
           config: config,
           body: {'target_urns': targetUrns},
           operationId: 'vpcSubnetRoutesUpdate',
@@ -169,7 +166,6 @@ Future<SingleRoute> vpcSubnetRoutesUpdate(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a user-defined VPC subnet route, send a DELETE request to
 /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. Managed routes cannot be deleted. A successful request
@@ -189,8 +185,8 @@ Future<void> vpcSubnetRoutesDelete(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
-'/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes'
-'/${SdkUtils.pathSegment('route_uuid', routeUuid)}',
+              '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes'
+              '/${SdkUtils.pathSegment('route_uuid', routeUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'vpcSubnetRoutesDelete',

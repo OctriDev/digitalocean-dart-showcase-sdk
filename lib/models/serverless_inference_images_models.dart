@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_images.dart';
 
-// serverless_inference_images domain models
 /// The response from the image generation endpoint.
 class ImagesResponse implements SdkJsonModel {
   /// The Unix timestamp (in seconds) of when the images were created.

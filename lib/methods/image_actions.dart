@@ -29,7 +29,6 @@ Future<GetImageActionsResponse> imageActionsList(ClientConfig config,
       .data;
 }
 
-
 /// Triggers an action on an image to convert it to a snapshot or transfer it to another region. Set `type` to `convert`
 /// or `transfer`, and provide `region` when transferring. The 201 response includes an action object you can use to
 /// track the action's status.
@@ -63,7 +62,6 @@ Future<Action> imageActionsPost(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the status of an image action, send a GET request to `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
 ///
 /// [imageId] A unique number that can be used to identify and reference a
@@ -78,7 +76,7 @@ Future<Action> imageActionsGet(ClientConfig config,
 
   return (await sdkRequest<Action>('GET',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}/actions'
-'/${SdkUtils.pathSegment('action_id', actionId)}',
+              '/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           operationId: 'imageActionsGet',
           fromJsonRaw: (value) => Action.fromJson(value as Map<String, dynamic>),

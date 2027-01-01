@@ -3,8 +3,6 @@
 
 part of 'signals.dart';
 
-// signals domain models
-/// Optional object value serialized in the `page_info` wire field.
 class ListExportsResponsePageInfo implements SdkJsonModel {
   /// Whether there are more results after this page.
   final bool? hasNextPage;
@@ -27,7 +25,6 @@ class ListExportsResponsePageInfo implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `edges[]` wire field.
 class ListExportsResponseEdgesItem implements SdkJsonModel {
   /// An opaque cursor for pagination.
   final String? cursor;
@@ -59,11 +56,8 @@ class ListExportsResponseEdgesItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListExportsResponse` API schema.
 class ListExportsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `edges` wire field.
   final List<ListExportsResponseEdgesItem>? edges;
-  /// Optional object value serialized in the `page_info` wire field.
   final ListExportsResponsePageInfo? pageInfo;
 
   const ListExportsResponse({this.edges, this.pageInfo});

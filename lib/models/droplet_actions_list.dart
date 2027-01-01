@@ -3,13 +3,9 @@
 
 part of 'droplet_actions.dart';
 
-// droplet_actions domain models
-/// Typed representation of the `AllDropletActions` API schema.
 class AllDropletActions implements SdkJsonModel {
   final List<Action>? actions;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllDropletActions({this.actions, this.links, required this.meta});

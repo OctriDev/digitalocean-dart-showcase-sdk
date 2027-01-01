@@ -3,8 +3,6 @@
 
 part of 'reserved_ipv6.dart';
 
-// reserved_ipv6 domain models
-/// Typed representation of the `ReservedIpv6` API schema.
 class ReservedIpv6 implements SdkJsonModel {
   /// The public IP address of the reserved IPv6. It also serves as its identifier.
   final String? ip;
@@ -12,7 +10,6 @@ class ReservedIpv6 implements SdkJsonModel {
   final String? reservedAt;
   /// The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be returned.
   final String? regionSlug;
-  /// Optional API value serialized in the `droplet` wire field.
   final ReservedIpv6Droplet? droplet;
 
   const ReservedIpv6({this.ip, this.reservedAt, this.regionSlug, this.droplet});
@@ -52,7 +49,6 @@ class ReservedIpv6 implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpv6Create` API schema.
 class ReservedIpv6Create implements SdkJsonModel {
   /// The slug identifier for the region the reserved IPv6 will be reserved to.
   final String regionSlug;
@@ -75,13 +71,11 @@ class ReservedIpv6Create implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `reserved_ipv6` wire field.
 class ReservedIpv6CreateResponseReservedIpv6 implements SdkJsonModel {
   /// The public IP address of the reserved IPv6. It also serves as its identifier.
   final String? ip;
   /// The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be returned.
   final String? regionSlug;
-  /// Optional `date-time`-formatted value serialized in the `reserved_at` wire field.
   final String? reservedAt;
 
   const ReservedIpv6CreateResponseReservedIpv6({this.ip, this.regionSlug, this.reservedAt});
@@ -117,9 +111,7 @@ class ReservedIpv6CreateResponseReservedIpv6 implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpv6CreateResponse` API schema.
 class ReservedIpv6CreateResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `reserved_ipv6` wire field.
   final ReservedIpv6CreateResponseReservedIpv6? reservedIpv6;
 
   const ReservedIpv6CreateResponse({this.reservedIpv6});
@@ -172,13 +164,11 @@ final class ReservedIpv6DropletDroplet extends ReservedIpv6Droplet {
   @override Object? toJson() => value.toJson();
 }
 
-/// Required object value serialized in the `reserved_ipv6s[]` wire field.
 class ReservedIpv6ListReservedIpv6sItem implements SdkJsonModel {
   /// The public IP address of the reserved IPv6. It also serves as its identifier.
   final String? ip;
   /// The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be returned.
   final String? regionSlug;
-  /// Optional `date-time`-formatted value serialized in the `reserved_at` wire field.
   final String? reservedAt;
   /// Requires `droplet:read` scope.
   final ReservedIpv6ListReservedIpv6sItemDroplet? droplet;
@@ -221,9 +211,7 @@ class ReservedIpv6ListReservedIpv6sItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpv6List` API schema.
 class ReservedIpv6List implements SdkJsonModel {
-  /// Optional array value serialized in the `reserved_ipv6s` wire field.
   final List<ReservedIpv6ListReservedIpv6sItem>? reservedIpv6s;
 
   const ReservedIpv6List({this.reservedIpv6s});
@@ -278,13 +266,9 @@ final class ReservedIpv6ListReservedIpv6sItemDropletDroplet extends ReservedIpv6
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `ReservedIPv6ListResponse` API schema.
 class ReservedIPv6ListResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `reserved_ipv6s` wire field.
   final List<ReservedIpv6ListReservedIpv6sItem>? reservedIpv6s;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const ReservedIPv6ListResponse({this.reservedIpv6s, this.links, required this.meta});
@@ -327,9 +311,7 @@ class ReservedIPv6ListResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpv6Response` API schema.
 class ReservedIpv6Response implements SdkJsonModel {
-  /// Optional object value serialized in the `reserved_ipv6` wire field.
   final ReservedIpv6? reservedIpv6;
 
   const ReservedIpv6Response({this.reservedIpv6});

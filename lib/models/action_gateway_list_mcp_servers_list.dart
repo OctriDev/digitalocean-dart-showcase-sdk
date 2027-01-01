@@ -3,7 +3,6 @@
 
 part of 'action_gateway_list.dart';
 
-// action_gateway_list domain models
 /// Lists your team's MCP servers.
 class ListMcpServersResponse implements SdkJsonModel {
   /// Servers sorted by `serverRef`.

@@ -36,7 +36,6 @@ Future<Scans> securityListScans(ClientConfig config,
       .data;
 }
 
-
 /// To create a CSPM scan, send a POST request to `/v2/security/scans`.
 Future<ScanResponse> securityCreateScan(ClientConfig config,
     {RequestOptions? requestOptions}) async {
@@ -55,7 +54,6 @@ Future<ScanResponse> securityCreateScan(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To get a CSPM scan by ID, send a GET request to `/v2/security/scans/{scan_id}`.
 ///
@@ -101,7 +99,6 @@ Future<ScanResponse> securityGetScan(ClientConfig config,
       .data;
 }
 
-
 /// To get the latest CSPM scan, send a GET request to `/v2/security/scans/latest`.
 ///
 /// [perPage] Number of items returned per page
@@ -142,7 +139,6 @@ Future<ScanResponse> securityGetLatestScan(ClientConfig config,
       .data;
 }
 
-
 /// To mark a scan finding as a false positive, send a POST request to `/v2/security/scans/rules` to create a new scan
 /// rule.
 ///
@@ -165,7 +161,6 @@ Future<void> securityCreateScanRule(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To get affected resources for a scan finding, send a GET request to
 /// `/v2/security/scans/{scan_id}/findings/{finding_uuid}/affected_resources`.
@@ -192,8 +187,8 @@ Future<AffectedResources>
 
   return (await sdkRequest<AffectedResources>('GET',
           '/v2/security/scans/${SdkUtils.pathSegment('scan_id', scanId)}'
-'/findings/${SdkUtils.pathSegment('finding_uuid', findingUuid)}'
-'/affected_resources',
+              '/findings/${SdkUtils.pathSegment('finding_uuid', findingUuid)}'
+              '/affected_resources',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'securityListScanFindingAffectedResources',
@@ -208,7 +203,6 @@ Future<AffectedResources>
           }))
       .data;
 }
-
 
 /// To list CSPM scan settings, send a GET request to `/v2/security/settings`.
 ///
@@ -239,7 +233,6 @@ Future<Settings> securityListSettings(ClientConfig config,
       .data;
 }
 
-
 /// To update CSPM plan coverage, send a PUT request to `/v2/security/settings/plan`.
 ///
 /// [tierCoverage] Scan coverage for each available plan tier.
@@ -262,7 +255,6 @@ Future<TierCoverage> securityUpdateSettingsPlan(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To suppress scan findings, send a POST request to `/v2/security/settings/suppressions`.
 ///
@@ -293,7 +285,6 @@ Future<SuppressedResourceRoot> securityCreateSuppression(ClientConfig config,
       .data;
 }
 
-
 /// To remove a suppression, send a DELETE request to `/v2/security/settings/suppressions/{suppression_uuid}`.
 ///
 /// [suppressionUuid] The suppression UUID to remove.
@@ -303,7 +294,7 @@ Future<void> securityDeleteSuppression(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/security/settings/suppressions'
-'/${SdkUtils.pathSegment('suppression_uuid', suppressionUuid)}',
+              '/${SdkUtils.pathSegment('suppression_uuid', suppressionUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'securityDeleteSuppression',

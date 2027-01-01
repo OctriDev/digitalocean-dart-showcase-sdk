@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseBackup` API schema.
 class DatabaseBackup implements SdkJsonModel {
   /// The name of an existing database cluster from which the backup will be restored.
   final String databaseName;

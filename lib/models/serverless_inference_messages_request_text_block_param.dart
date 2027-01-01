@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// A text content block in a request message.
 class MessagesRequestTextBlockParam implements SdkJsonModel {
   /// Block type identifier.

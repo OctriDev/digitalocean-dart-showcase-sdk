@@ -3,7 +3,6 @@
 
 part of 'security.dart';
 
-// security domain models
 final class SecurityGetScanSeverity {
 
   final String value;

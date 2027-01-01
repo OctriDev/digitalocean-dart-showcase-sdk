@@ -3,8 +3,6 @@
 
 part of 'signals.dart';
 
-// signals domain models
-/// Required object value serialized in the `filters` wire field.
 class ExportOptionsFilters implements SdkJsonModel {
   /// The list of valid signal type values that can be used when creating an export.
   final List<String> signalType;
@@ -32,7 +30,6 @@ class ExportOptionsFilters implements SdkJsonModel {
 
 /// Available filter options for creating exports.
 class ExportOptions implements SdkJsonModel {
-  /// Required object value serialized in the `filters` wire field.
   final ExportOptionsFilters filters;
 
   const ExportOptions({required this.filters});

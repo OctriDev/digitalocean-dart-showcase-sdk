@@ -3,7 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
 /// TimescaleDB extension configuration values
 class TimescaledbAdvancedConfig implements SdkJsonModel {
   /// The number of background workers for timescaledb operations. Set to the sum of your number of databases and the

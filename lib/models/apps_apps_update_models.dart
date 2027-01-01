@@ -3,8 +3,6 @@
 
 part of 'apps_apps_update.dart';
 
-// apps_apps_update domain models
-/// Typed representation of the `AppsUpdateAppRequest` API schema.
 class AppsUpdateAppRequest implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpec spec;
@@ -43,7 +41,6 @@ class AppsUpdateAppRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsUpdateAppRequestRequest` API schema.
 class AppsUpdateAppRequestRequest implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpecRequest spec;

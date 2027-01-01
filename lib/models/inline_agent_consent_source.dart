@@ -69,7 +69,6 @@ final class AgentManifestKind {
 
 }
 
-/// Optional enumerated value serialized in the `onBreach` wire field.
 final class AgentManifestSpecDefaultsBudgetOnBreach {
 
   final String value;
@@ -93,7 +92,6 @@ final class AgentManifestSpecDefaultsBudgetOnBreach {
 
 }
 
-/// Optional enumerated value serialized in the `scope` wire field.
 final class AgentManifestSpecMemoryScope {
 
   final String value;
@@ -140,7 +138,6 @@ final class AgentManifestSpecMode {
 
 }
 
-/// Required enumerated value serialized in the `adapter` wire field.
 final class AgentManifestSpecRuntimeAdapter {
 
   final String value;
@@ -173,7 +170,6 @@ final class AgentManifestSpecRuntimeAdapter {
 
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 final class AgentManifestSpecSandboxMountsItemType {
 
   final String value;
@@ -195,7 +191,6 @@ final class AgentManifestSpecSandboxMountsItemType {
 
 }
 
-/// Required enumerated value serialized in the `source` wire field.
 final class AgentManifestSpecSecretsItemSource {
 
   final String value;

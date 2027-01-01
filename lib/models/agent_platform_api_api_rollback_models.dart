@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_rollback.dart';
 
-// agent_platform_api_api_rollback domain models
-/// Typed representation of the `ApiRollbackToAgentVersionInputPublic` API schema.
 class ApiRollbackToAgentVersionInputPublic implements SdkJsonModel {
   /// Agent unique identifier
   final String? uuid;
@@ -36,7 +34,6 @@ class ApiRollbackToAgentVersionInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiRollbackToAgentVersionOutput` API schema.
 class ApiRollbackToAgentVersionOutput implements SdkJsonModel {
   /// An alternative way to provide auth information. for internal use only.
   final ApiAuditHeader? auditHeader;

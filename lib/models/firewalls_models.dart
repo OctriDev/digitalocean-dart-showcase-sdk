@@ -3,10 +3,7 @@
 
 part of 'firewalls.dart';
 
-// firewalls domain models
-/// Typed representation of the `CreateFirewallResponse` API schema.
 class CreateFirewallResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `firewall` wire field.
   final Firewall? firewall;
 
   const CreateFirewallResponse({this.firewall});
@@ -27,7 +24,6 @@ class CreateFirewallResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FirewallRequest` API schema.
 class FirewallRequest implements SdkJsonModel {
   /// A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters
   /// must either be alphanumeric characters, a period (.), or a dash (-).
@@ -36,9 +32,7 @@ class FirewallRequest implements SdkJsonModel {
   /// scope.
   final List<int>? dropletIds;
   final List<String>? tags;
-  /// Optional array value serialized in the `inbound_rules` wire field.
   final List<FirewallRulesInboundRulesItem>? inboundRules;
-  /// Optional array value serialized in the `outbound_rules` wire field.
   final List<FirewallRulesOutboundRulesItem>? outboundRules;
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
@@ -104,9 +98,7 @@ class FirewallRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetFirewallResponse` API schema.
 class GetFirewallResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `firewall` wire field.
   final Firewall? firewall;
 
   const GetFirewallResponse({this.firewall});
@@ -127,12 +119,9 @@ class GetFirewallResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListFirewallsResponse` API schema.
 class ListFirewallsResponse implements SdkJsonModel {
   final List<Firewall>? firewalls;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const ListFirewallsResponse({this.firewalls, this.links, required this.meta});
@@ -170,9 +159,7 @@ class ListFirewallsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PutFirewallResponse` API schema.
 class PutFirewallResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `firewall` wire field.
   final Firewall? firewall;
 
   const PutFirewallResponse({this.firewall});

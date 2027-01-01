@@ -3,8 +3,6 @@
 
 part of 'kubernetes_kubernetes.dart';
 
-// kubernetes_kubernetes domain models
-/// Typed representation of the `KubernetesNodePoolGpuPartition` API schema.
 class KubernetesNodePoolGpuPartition implements SdkJsonModel {
   /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning.
   /// Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.

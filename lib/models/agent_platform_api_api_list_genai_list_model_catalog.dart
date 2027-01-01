@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListModelCatalogOutput` API schema.
 class ApiListModelCatalogOutput implements SdkJsonModel {
   /// All deployment availability values the client can offer in the availability filter UI.
   final List<String>? availableAvailability;
@@ -18,7 +16,6 @@ class ApiListModelCatalogOutput implements SdkJsonModel {
   final List<ApiModelCatalogSortBy>? availableSortBy;
   /// All sort-direction values the client can offer in the sort UI.
   final List<ApiSortDirection>? availableSortDirections;
-  /// Optional array value serialized in the `data` wire field.
   final List<ApiModelCatalogEntry>? data;
   /// Meta information about the data set
   final ApiMeta? meta;

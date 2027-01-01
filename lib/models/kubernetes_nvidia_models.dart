@@ -3,7 +3,6 @@
 
 part of 'kubernetes_nvidia.dart';
 
-// kubernetes_nvidia domain models
 /// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled
 /// by default for clusters with an Nvidia GPU node pool.
 class NvidiaGpuDevicePlugin implements SdkJsonModel {

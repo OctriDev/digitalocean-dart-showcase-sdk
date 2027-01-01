@@ -3,7 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
 /// Provider tokens for model access (e.g. gated Hugging Face models).
 class DedicatedInferenceUpdateRequestAccessTokens implements SdkJsonModel {
   /// Hugging Face token required for gated models.
@@ -33,7 +32,6 @@ class DedicatedInferenceUpdateRequestAccessTokens implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DedicatedInferenceUpdateRequest` API schema.
 class DedicatedInferenceUpdateRequest implements SdkJsonModel {
   /// Structured configuration for a Dedicated Inference deployment.
   final DedicatedInferenceSpec? spec;

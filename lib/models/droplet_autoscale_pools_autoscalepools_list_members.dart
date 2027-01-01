@@ -3,13 +3,9 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `AllMembers` API schema.
 class AllMembers implements SdkJsonModel {
   final List<Member>? droplets;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllMembers({this.droplets, this.links, required this.meta});
@@ -43,7 +39,6 @@ class AllMembers implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Member` API schema.
 class Member implements SdkJsonModel {
   /// The unique identifier of the Droplet.
   final int dropletId;
@@ -58,7 +53,6 @@ class Member implements SdkJsonModel {
   final String? unhealthyReason;
   /// The power status of the Droplet.
   final MemberStatus status;
-  /// Required object value serialized in the `current_utilization` wire field.
   final MemberCurrentUtilization currentUtilization;
 
   const Member({
@@ -135,7 +129,6 @@ class Member implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `MemberCurrentUtilization` API schema.
 class MemberCurrentUtilization implements SdkJsonModel {
   /// The memory utilization average of the individual Droplet.
   final double? memory;

@@ -3,10 +3,7 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `ExistingCheckState` API schema.
 class ExistingCheckState implements SdkJsonModel {
-  /// Optional object value serialized in the `state` wire field.
   final State? state;
 
   const ExistingCheckState({this.state});
@@ -27,15 +24,10 @@ class ExistingCheckState implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PreviousOutage` API schema.
 class PreviousOutage implements SdkJsonModel {
-  /// Optional `string` value serialized in the `region` wire field.
   final String? region;
-  /// Optional `string` value serialized in the `started_at` wire field.
   final String? startedAt;
-  /// Optional `string` value serialized in the `ended_at` wire field.
   final String? endedAt;
-  /// Optional `integer` value serialized in the `duration_seconds` wire field.
   final int? durationSeconds;
 
   const PreviousOutage({this.region, this.startedAt, this.endedAt, this.durationSeconds});
@@ -77,9 +69,7 @@ class PreviousOutage implements SdkJsonModel {
 
 /// A map of region to regional state
 class RegionalState implements SdkJsonModel {
-  /// Optional object value serialized in the `us_east` wire field.
   final RegionState? usEast;
-  /// Optional object value serialized in the `eu_west` wire field.
   final RegionState? euWest;
 
   const RegionalState({this.usEast, this.euWest});
@@ -103,13 +93,9 @@ class RegionalState implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RegionState` API schema.
 class RegionState implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `status` wire field.
   final RegionStateStatus? status;
-  /// Optional `string` value serialized in the `status_changed_at` wire field.
   final String? statusChangedAt;
-  /// Optional `number` value serialized in the `thirty_day_uptime_percentage` wire field.
   final double? thirtyDayUptimePercentage;
 
   const RegionState({this.status, this.statusChangedAt, this.thirtyDayUptimePercentage});
@@ -147,11 +133,9 @@ class RegionState implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `State` API schema.
 class State implements SdkJsonModel {
   /// A map of region to regional state
   final RegionalState? regions;
-  /// Optional object value serialized in the `previous_outage` wire field.
   final PreviousOutage? previousOutage;
 
   const State({this.regions, this.previousOutage});

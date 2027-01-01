@@ -3,14 +3,9 @@
 
 part of 'security.dart';
 
-// security domain models
-/// Optional object value serialized in the `meta` wire field.
 class SuppressedResourceRootMeta implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `page` wire field.
   final int? page;
-  /// Optional `integer` value serialized in the `pages` wire field.
   final int? pages;
-  /// Optional `integer` value serialized in the `total` wire field.
   final int? total;
 
   const SuppressedResourceRootMeta({this.page, this.pages, this.total});
@@ -41,15 +36,10 @@ class SuppressedResourceRootMeta implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `pages` wire field.
 class SuppressedResourceRootLinksPages implements SdkJsonModel {
-  /// Optional `string` value serialized in the `first` wire field.
   final String? first;
-  /// Optional `string` value serialized in the `prev` wire field.
   final String? prev;
-  /// Optional `string` value serialized in the `next` wire field.
   final String? next;
-  /// Optional `string` value serialized in the `last` wire field.
   final String? last;
 
   const SuppressedResourceRootLinksPages({this.first, this.prev, this.next, this.last});
@@ -90,9 +80,7 @@ class SuppressedResourceRootLinksPages implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `links` wire field.
 class SuppressedResourceRootLinks implements SdkJsonModel {
-  /// Optional object value serialized in the `pages` wire field.
   final SuppressedResourceRootLinksPages? pages;
 
   const SuppressedResourceRootLinks({this.pages});
@@ -115,13 +103,9 @@ class SuppressedResourceRootLinks implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SuppressedResourceRoot` API schema.
 class SuppressedResourceRoot implements SdkJsonModel {
-  /// Optional array value serialized in the `resources` wire field.
   final List<SuppressedResource>? resources;
-  /// Optional object value serialized in the `meta` wire field.
   final SuppressedResourceRootMeta? meta;
-  /// Optional object value serialized in the `links` wire field.
   final SuppressedResourceRootLinks? links;
 
   const SuppressedResourceRoot({this.resources, this.meta, this.links});

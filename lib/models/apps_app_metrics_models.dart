@@ -3,8 +3,6 @@
 
 part of 'apps_app_metrics.dart';
 
-// apps_app_metrics domain models
-/// Typed representation of the `AppMetricsBandwidthUsage` API schema.
 class AppMetricsBandwidthUsage implements SdkJsonModel {
   /// A list of bandwidth usage details by app.
   final List<AppMetricsBandwidthUsageDetails>? appBandwidthUsage;
@@ -75,7 +73,6 @@ class AppMetricsBandwidthUsageDetails implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppMetricsBandwidthUsageRequest` API schema.
 class AppMetricsBandwidthUsageRequest implements SdkJsonModel {
   /// A list of app IDs to query bandwidth metrics for.
   final List<String> appIds;

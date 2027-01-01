@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetOpenAIAPIKeyOutput` API schema.
 class ApiGetOpenAIAPIKeyOutput implements SdkJsonModel {
   /// OpenAI API Key Info
   final ApiOpenAIAPIKeyInfo? apiKeyInfo;

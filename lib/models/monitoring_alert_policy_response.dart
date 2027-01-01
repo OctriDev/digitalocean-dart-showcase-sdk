@@ -3,10 +3,7 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `AlertPolicyResponse` API schema.
 class AlertPolicyResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `policy` wire field.
   final AlertPolicy? policy;
 
   const AlertPolicyResponse({this.policy});

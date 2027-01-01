@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// A reference to a searchable span field.
 class SpansFilterField implements SdkJsonModel {
   /// The field name. Well-known span fields include `traceId`, `spanId`, `parentSpanId`, `startTime`, `endTime`,

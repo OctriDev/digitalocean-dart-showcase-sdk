@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
-/// Typed representation of the `ApiEvaluationDataset` API schema.
 class ApiEvaluationDataset implements SdkJsonModel {
   /// Time created at.
   final String? createdAt;
@@ -13,7 +11,6 @@ class ApiEvaluationDataset implements SdkJsonModel {
   /// EvaluationDatasetParadigm is the row/content shape of a dataset, orthogonal to the
   /// surface in EvaluationDatasetType (e.g. a model dataset can be single- or multi-turn).
   final ApiEvaluationDatasetParadigm? datasetParadigm;
-  /// Optional enumerated value serialized in the `dataset_type` wire field.
   final ApiEvaluationDatasetType? datasetType;
   /// UUID of the dataset.
   final String? datasetUuid;

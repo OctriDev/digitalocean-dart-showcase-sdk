@@ -112,7 +112,6 @@ final class AlertUpdatableType {
 
 }
 
-/// Optional enumerated value serialized in the `state` wire field.
 final class AppComponentHealthState {
 
   final String value;

@@ -3,7 +3,6 @@
 
 part of 'kubernetes.dart';
 
-// kubernetes domain models
 /// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early
 /// availability (invite only).
 class ControlPlaneFirewall implements SdkJsonModel {

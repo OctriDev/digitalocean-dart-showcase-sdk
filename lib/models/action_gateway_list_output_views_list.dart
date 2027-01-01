@@ -3,7 +3,6 @@
 
 part of 'action_gateway_list.dart';
 
-// action_gateway_list domain models
 /// One page of output views.
 class ListOutputViewsResponse implements SdkJsonModel {
   /// Ordered by tool version, then published views before your team's own, then name.

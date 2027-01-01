@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
 /// Outcome of scoring a single metric for one prompt or span.
 final class ApiEvaluationMetricResultStatus {
 

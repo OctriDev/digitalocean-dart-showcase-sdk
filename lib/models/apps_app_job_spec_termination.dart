@@ -3,8 +3,6 @@
 
 part of 'apps_app_job.dart';
 
-// apps_app_job domain models
-/// Typed representation of the `AppJobSpecTermination` API schema.
 class AppJobSpecTermination implements SdkJsonModel {
   /// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes
   /// immediate shutdown. (Default 120)

@@ -3,7 +3,6 @@
 
 part of 'kubernetes_maintenance.dart';
 
-// kubernetes_maintenance domain models
 /// An object specifying the maintenance window policy for the Kubernetes cluster.
 class MaintenancePolicy implements SdkJsonModel {
   /// The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM notation (e.g., `15:00`).

@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// A reference to a logical field for filters, ordering, grouping, or facets.
 class LogsFieldRef implements SdkJsonModel {
   /// The field name. Intrinsic columns include `timestamp`, `severity_text`, `severity_number`, `body`, `trace_id`,

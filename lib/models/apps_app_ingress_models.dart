@@ -3,7 +3,6 @@
 
 part of 'apps_app_ingress.dart';
 
-// apps_app_ingress domain models
 /// Specification for app ingress configurations.
 class AppIngressSpec implements SdkJsonModel {
   /// Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
@@ -41,11 +40,9 @@ class AppIngressSpec implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppIngressSpecRule` API schema.
 class AppIngressSpecRule implements SdkJsonModel {
   /// The match configuration for the rule.
   final AppIngressSpecRuleMatch? match;
-  /// Optional object value serialized in the `cors` wire field.
   final AppsCorsPolicy? cors;
   /// The component to route to. Only one of `component` or `redirect` may be set.
   final AppIngressSpecRuleRoutingComponent? component;

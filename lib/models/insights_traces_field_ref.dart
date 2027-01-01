@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// A reference to a span field, used in filters and `orderBy`.
 class TracesFieldRef implements SdkJsonModel {
   /// The field name. Without `scope`, these names (case-insensitive) resolve to built-in span columns: `traceId`

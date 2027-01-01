@@ -3,7 +3,6 @@
 
 part of 'batch_inference.dart';
 
-// batch_inference domain models
 /// Request body for creating a batch input file intent.
 class BatchFileCreateRequest implements SdkJsonModel {
   /// The file you plan to upload. Must end with `.jsonl` (case-insensitive) and contain one request per line in the

@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
-/// Typed representation of the `ApiEvaluationDatasetType` API schema.
 final class ApiEvaluationDatasetType {
 
   final String value;

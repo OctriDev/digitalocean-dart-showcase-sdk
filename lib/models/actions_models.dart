@@ -3,13 +3,9 @@
 
 part of 'actions.dart';
 
-// actions domain models
-/// Typed representation of the `Actions` API schema.
 class Actions implements SdkJsonModel {
   final List<Action>? actions;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const Actions({this.actions, this.links, required this.meta});

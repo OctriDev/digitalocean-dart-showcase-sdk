@@ -3,8 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Typed representation of the `ClusterUpdate` API schema.
 class ClusterUpdate implements SdkJsonModel {
   /// A human-readable name for a Kubernetes cluster.
   final String name;

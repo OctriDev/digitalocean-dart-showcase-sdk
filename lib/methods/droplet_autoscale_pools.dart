@@ -41,7 +41,6 @@ Future<AllAutoscalePools> autoscalepoolsList(ClientConfig config,
       .data;
 }
 
-
 /// Creates a new autoscale pool with a scaling configuration and a template for the Droplets it manages. Supply `name`,
 /// `config`, and `droplet_template`; the template must specify `region`, `image`, `size`, and `ssh_keys`. A 202
 /// response returns the pool details, including its identifier and status.
@@ -55,8 +54,6 @@ Future<AllAutoscalePools> autoscalepoolsList(ClientConfig config,
 /// [config_] The scaling configuration for an autoscale pool, which is how the
 ///   pool scales up and down (either by resource utilization or static
 ///   configuration).
-/// [dropletTemplate] Required object value serialized in the `droplet_template`
-///   wire field.
 Future<AutoscalePoolCreateResponse> autoscalepoolsCreate(ClientConfig config,
     {required String name,
     required AutoscalePoolCreateConfig config_,
@@ -82,7 +79,6 @@ Future<AutoscalePoolCreateResponse> autoscalepoolsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an individual autoscale pool, send a GET request to
 /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`.
 ///
@@ -91,7 +87,7 @@ Future<ExistingAutoscalePool> autoscalepoolsGet(ClientConfig config,
     {required String autoscalePoolId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ExistingAutoscalePool>('GET',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
           config: config,
           operationId: 'autoscalepoolsGet',
           fromJsonRaw: (value) => ExistingAutoscalePool.fromJson(value as Map<String, dynamic>),
@@ -105,7 +101,6 @@ Future<ExistingAutoscalePool> autoscalepoolsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Replaces the configuration of an existing autoscale pool with the full representation supplied in the request.
 /// Include `name`, `config`, and `droplet_template`, and provide the required region, image, size, and SSH keys in the
@@ -121,8 +116,6 @@ Future<ExistingAutoscalePool> autoscalepoolsGet(ClientConfig config,
 /// [config_] The scaling configuration for an autoscale pool, which is how the
 ///   pool scales up and down (either by resource utilization or static
 ///   configuration).
-/// [dropletTemplate] Required object value serialized in the `droplet_template`
-///   wire field.
 Future<AutoscalePoolCreateResponse> autoscalepoolsUpdate(ClientConfig config,
     {required String autoscalePoolId,
     required String name,
@@ -131,7 +124,7 @@ Future<AutoscalePoolCreateResponse> autoscalepoolsUpdate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AutoscalePoolCreateResponse>('PUT',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
           config: config,
           body: {
             'name': name,
@@ -151,7 +144,6 @@ Future<AutoscalePoolCreateResponse> autoscalepoolsUpdate(ClientConfig config,
       .data;
 }
 
-
 /// To destroy an autoscale pool, send a DELETE request to the `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID` endpoint. A
 /// successful response will include a 202 response code and no content.
 ///
@@ -160,7 +152,7 @@ Future<void> autoscalepoolsDelete(ClientConfig config,
     {required String autoscalePoolId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'autoscalepoolsDelete',
@@ -175,7 +167,6 @@ Future<void> autoscalepoolsDelete(ClientConfig config,
       .data;
 }
 
-
 /// To destroy an autoscale pool and its associated resources (Droplets), send a DELETE request to the
 /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/dangerous` endpoint.
 ///
@@ -188,8 +179,8 @@ Future<void> autoscalepoolsDeleteDangerous(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
-'/dangerous',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
+              '/dangerous',
           config: config,
           decoder: SdkResponseDecoder.empty,
           extraHeaders: SdkUtils.serializeHeaders({'X-Dangerous': xDangerous}),
@@ -204,7 +195,6 @@ Future<void> autoscalepoolsDeleteDangerous(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list the Droplets in an autoscale pool, send a GET request to
 /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object with a key of
@@ -227,8 +217,8 @@ Future<AllMembers> autoscalepoolsListMembers(ClientConfig config,
 
   return (await sdkRequest<AllMembers>('GET',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
-'/members',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
+              '/members',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'autoscalepoolsListMembers',
@@ -243,7 +233,6 @@ Future<AllMembers> autoscalepoolsListMembers(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all of the scaling history events of an autoscale pool, send a GET request to
 /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`. The response body will be a JSON object with a key of
@@ -266,8 +255,8 @@ Future<HistoryEvents> autoscalepoolsListHistory(ClientConfig config,
 
   return (await sdkRequest<HistoryEvents>('GET',
           '/v2/droplets/autoscale'
-'/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
-'/history',
+              '/${SdkUtils.pathSegment('autoscale_pool_id', autoscalePoolId)}'
+              '/history',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'autoscalepoolsListHistory',

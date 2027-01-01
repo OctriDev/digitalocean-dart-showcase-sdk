@@ -3,8 +3,6 @@
 
 part of 'databases_opensearch.dart';
 
-// databases_opensearch domain models
-/// Typed representation of the `OpensearchLogsink` API schema.
 class OpensearchLogsink implements SdkJsonModel {
   /// Opensearch connection URL
   final String url;

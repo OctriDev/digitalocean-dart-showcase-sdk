@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_async.dart';
 
-// serverless_inference_async domain models
 /// The input parameters for the model invocation. Fields vary by model type.
 /// For **image generation** models (e.g., `fal-ai/flux/schnell`, `fal-ai/fast-sdxl`), use `prompt` along with optional
 /// image parameters like `output_format`, `num_inference_steps`, `guidance_scale`, `num_images`, and
@@ -136,7 +135,6 @@ class AsyncInvokeRequestInput implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tags[]` wire field.
 class AsyncInvokeRequestTagsItem implements SdkJsonModel {
   /// The tag key.
   final String key;

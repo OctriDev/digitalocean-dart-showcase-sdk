@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListModelEvaluationRunsOutput` API schema.
 class ApiListModelEvaluationRunsOutput implements SdkJsonModel {
   /// Full set of candidate model source types the FE can offer in the
   /// candidate-type filter UI.

@@ -3,16 +3,13 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// List item for ListModelCatalog
 class ApiModelCatalogEntry implements SdkJsonModel {
-  /// Optional array value serialized in the `availability` wire field.
   final List<String>? availability;
   /// Badges for models
   final List<String>? badges;
   /// Benchmark scores for this model, stored as arbitrary JSON
   final Map<String, dynamic>? benchmarkScore;
-  /// Optional array value serialized in the `capabilities` wire field.
   final List<String>? capabilities;
   /// Specs (flat)
   final String? contextWindow;
@@ -30,20 +27,15 @@ class ApiModelCatalogEntry implements SdkJsonModel {
   final String? maxOutputTokens;
   /// Model identifier used for API calls (e.g., "llama3.1-70b-instruct")
   final String? modelId;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `float`-formatted value serialized in the `parameter_count` wire field.
   final double? parameterCount;
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? pricing;
-  /// Optional enumerated value serialized in the `provider` wire field.
   final ApiModelProvider? provider;
   /// True when this model's pricing varies over time. Retrieve the model's
   /// details for the full pricing schedule. False for models with fixed pricing.
   final bool? scaledPricingEnabled;
-  /// Optional `string` value serialized in the `short_description` wire field.
   final String? shortDescription;
-  /// Optional `string` value serialized in the `type` wire field.
   final String? type;
 
   const ApiModelCatalogEntry({

@@ -3,12 +3,9 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `MetricsData` API schema.
 class MetricsData implements SdkJsonModel {
   /// Result of query.
   final List<MetricsResult> result;
-  /// Required enumerated value serialized in the `resultType` wire field.
   final MetricsDataResultType resultType;
 
   const MetricsData({required this.result, required this.resultType});

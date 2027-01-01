@@ -3,10 +3,7 @@
 
 part of 'apps.dart';
 
-// apps domain models
-/// Typed representation of the `CancelEvent` API schema.
 class CancelEvent implements SdkJsonModel {
-  /// Optional object value serialized in the `event` wire field.
   final AppEvent? event;
 
   const CancelEvent({this.event});
@@ -27,9 +24,7 @@ class CancelEvent implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetEvent` API schema.
 class GetEvent implements SdkJsonModel {
-  /// Optional object value serialized in the `event` wire field.
   final AppEvent? event;
 
   const GetEvent({this.event});
@@ -50,7 +45,6 @@ class GetEvent implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `InstanceSizeCpuType` API schema.
 final class InstanceSizeCpuType {
 
   final String value;

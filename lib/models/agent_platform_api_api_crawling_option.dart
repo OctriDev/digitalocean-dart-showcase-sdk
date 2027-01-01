@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Options for specifying how URLs found on pages should be handled.
 ///  - UNKNOWN: Default unknown value
 ///  - SCOPED: Only include the base URL.

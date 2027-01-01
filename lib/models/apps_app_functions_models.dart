@@ -3,14 +3,9 @@
 
 part of 'apps_app_functions.dart';
 
-// apps_app_functions domain models
-/// Required object value serialized in the `functions_component_health_metrics[]` wire field.
 class AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `metric_label` wire field.
   final String? metricLabel;
-  /// Optional `double`-formatted value serialized in the `metric_value` wire field.
   final double? metricValue;
-  /// Optional `string` value serialized in the `time_window` wire field.
   final String? timeWindow;
 
   const AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem({
@@ -50,11 +45,8 @@ class AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem implements 
   };
 }
 
-/// Typed representation of the `AppFunctionsComponentHealth` API schema.
 class AppFunctionsComponentHealth implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional array value serialized in the `functions_component_health_metrics` wire field.
   final List<AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>? functionsComponentHealthMetrics;
 
   const AppFunctionsComponentHealth({this.name, this.functionsComponentHealthMetrics});
@@ -93,7 +85,6 @@ class AppFunctionsComponentHealth implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `cors` wire field.
 class AppFunctionsSpecCors implements SdkJsonModel {
   /// The set of allowed CORS origins.
   final List<AppsStringMatch>? allowOrigins;
@@ -167,9 +158,7 @@ class AppFunctionsSpecCors implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppFunctionsSpec` API schema.
 class AppFunctionsSpec implements SdkJsonModel {
-  /// Optional API value serialized in the `cors` wire field.
   final AppsCorsPolicy? cors;
   /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
   final List<AppRouteSpec>? routes;
@@ -178,17 +167,12 @@ class AppFunctionsSpec implements SdkJsonModel {
   /// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
   /// build context. Must be relative to the root of the repo.
   final String? sourceDir;
-  /// Optional array value serialized in the `alerts` wire field.
   final List<AppAlertSpec>? alerts;
   /// A list of environment variables made available to the component.
   final List<AppVariableDefinition>? envs;
-  /// Optional object value serialized in the `git` wire field.
   final AppsGitSourceSpec? git;
-  /// Optional object value serialized in the `github` wire field.
   final AppsGithubSourceSpec? github;
-  /// Optional object value serialized in the `gitlab` wire field.
   final AppsGitlabSourceSpec? gitlab;
-  /// Optional object value serialized in the `bitbucket` wire field.
   final AppsBitbucketSourceSpec? bitbucket;
   /// A list of configured log forwarding destinations.
   final List<AppLogDestinationDefinition>? logDestinations;

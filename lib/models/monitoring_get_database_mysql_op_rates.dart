@@ -3,7 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
 final class MonitoringGetDatabaseMysqlOpRatesMetric {
 
   final String value;

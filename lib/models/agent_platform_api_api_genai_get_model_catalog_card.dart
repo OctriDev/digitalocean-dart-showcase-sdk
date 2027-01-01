@@ -3,16 +3,11 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Code examples for using the model
 class ApiCodeSnippets implements SdkJsonModel {
-  /// Optional `string` value serialized in the `curl` wire field.
   final String? curl;
-  /// Optional `string` value serialized in the `javascript` wire field.
   final String? javascript;
-  /// Optional `string` value serialized in the `python` wire field.
   final String? python;
-  /// Optional `string` value serialized in the `sdk` wire field.
   final String? sdk;
 
   const ApiCodeSnippets({this.curl, this.javascript, this.python, this.sdk});

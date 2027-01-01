@@ -3,12 +3,8 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeploymentProgressStepReason` API schema.
 class AppsDeploymentProgressStepReason implements SdkJsonModel {
-  /// Optional `string` value serialized in the `code` wire field.
   final String? code;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
 
   const AppsDeploymentProgressStepReason({this.code, this.message});

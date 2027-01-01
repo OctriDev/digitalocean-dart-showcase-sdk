@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// One execution of a scenario set against a candidate agent.
 class ApiSimulationRun implements SdkJsonModel {
   /// Configuration of the candidate agent under test for a simulation run.

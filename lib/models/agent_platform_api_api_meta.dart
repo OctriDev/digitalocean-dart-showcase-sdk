@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Meta information about the data set
 class ApiMeta implements SdkJsonModel {
   /// The current page

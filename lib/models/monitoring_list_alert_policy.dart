@@ -3,10 +3,7 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `ListAlertPolicy` API schema.
 class ListAlertPolicy implements SdkJsonModel {
-  /// Required array value serialized in the `policies` wire field.
   final List<AlertPolicy> policies;
 
   const ListAlertPolicy({required this.policies});
@@ -30,13 +27,9 @@ class ListAlertPolicy implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `MonitoringListAlertPolicyResponse` API schema.
 class MonitoringListAlertPolicyResponse implements SdkJsonModel {
-  /// Required array value serialized in the `policies` wire field.
   final List<AlertPolicy> policies;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const MonitoringListAlertPolicyResponse({required this.policies, this.links, required this.meta});

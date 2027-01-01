@@ -3,10 +3,7 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `PagesPagination` API schema.
 class PagesPagination implements SdkJsonModel {
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
 
   const PagesPagination({this.links});

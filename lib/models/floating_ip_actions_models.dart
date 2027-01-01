@@ -3,8 +3,6 @@
 
 part of 'floating_ip_actions.dart';
 
-// floating_ip_actions domain models
-/// Optional object value serialized in the `action` wire field.
 class FloatingIpActionAction implements SdkJsonModel {
   /// A unique numeric ID that can be used to identify and reference an action.
   final int? id;
@@ -21,7 +19,6 @@ class FloatingIpActionAction implements SdkJsonModel {
   final int? resourceId;
   /// The type of resource that the action is associated with.
   final String? resourceType;
-  /// Optional object value serialized in the `region` wire field.
   final Region? region;
   /// A human-readable string that is used as a unique identifier for each region.
   final String? regionSlug;
@@ -106,9 +103,7 @@ class FloatingIpActionAction implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FloatingIpAction` API schema.
 class FloatingIpAction implements SdkJsonModel {
-  /// Optional object value serialized in the `action` wire field.
   final FloatingIpActionAction? action;
 
   const FloatingIpAction({this.action});
@@ -129,7 +124,6 @@ class FloatingIpAction implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FloatingIpActionAssign` API schema.
 class FloatingIpActionAssign implements SdkJsonModel {
   /// The type of action to initiate for the floating IP.
   final FloatingIPsActionType type;
@@ -163,12 +157,9 @@ class FloatingIpActionAssign implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FloatingIpActions` API schema.
 class FloatingIpActions implements SdkJsonModel {
   final List<Action>? actions;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const FloatingIpActions({this.actions, this.links, required this.meta});
@@ -202,7 +193,6 @@ class FloatingIpActions implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FloatingIpActionUnassign` API schema.
 class FloatingIpActionUnassign implements SdkJsonModel {
   /// The type of action to initiate for the floating IP.
   final FloatingIPsActionType type;
@@ -228,7 +218,6 @@ class FloatingIpActionUnassign implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FloatingIPsAction` API schema.
 class FloatingIPsAction implements SdkJsonModel {
   /// The type of action to initiate for the floating IP.
   final FloatingIPsActionType type;
@@ -258,21 +247,12 @@ sealed class FloatingIPsActionPostBody extends SdkUnion {
   const FloatingIPsActionPostBody();
   factory FloatingIPsActionPostBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = FloatingIpActionUnassign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FloatingIPsActionPostBodyIpUnassign(value); }
-      } catch (_) {}
-      try {
-        final value = FloatingIpActionAssign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return FloatingIPsActionPostBodyIpAssign(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<FloatingIPsActionPostBody>(json, [
+        () => FloatingIPsActionPostBodyIpUnassign(FloatingIpActionUnassign.fromJson(json)),
+        () => FloatingIPsActionPostBodyIpAssign(FloatingIpActionAssign.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return FloatingIPsActionPostBodyIpUnassign(FloatingIpActionUnassign.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return FloatingIPsActionPostBodyIpAssign(FloatingIpActionAssign.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"unassign", "assign"}.contains(json["type"])
     ) {

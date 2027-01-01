@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_sandbox.dart';
 
-// harness_runtime_sandbox domain models
 /// A customer-selectable sandbox (microVM) size.
 class SandboxSize implements SdkJsonModel {
   /// DO size slug; submit as spec.sandbox.sizeSlug on CreateSession. e.g. "mars-2vcpu-4gb".
@@ -85,19 +84,12 @@ class SandboxSizesResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SandboxTemplate` API schema.
 class SandboxTemplate implements SdkJsonModel {
-  /// Required `uuid`-formatted value serialized in the `template_id` wire field.
   final String templateId;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Optional object value serialized in the `spec` wire field.
   final SandboxTemplateSpec? spec;
-  /// Required enumerated value serialized in the `status` wire field.
   final SandboxTemplateStatus status;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const SandboxTemplate({
@@ -157,23 +149,14 @@ class SandboxTemplate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SandboxTemplateBuild` API schema.
 class SandboxTemplateBuild implements SdkJsonModel {
-  /// Required `uuid`-formatted value serialized in the `build_id` wire field.
   final String buildId;
-  /// Optional `uuid`-formatted value serialized in the `template_id` wire field.
   final String? templateId;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional object value serialized in the `spec` wire field.
   final SandboxTemplateSpec? spec;
-  /// Required enumerated value serialized in the `status` wire field.
   final SandboxTemplateBuildStatus status;
-  /// Optional `string` value serialized in the `error` wire field.
   final String? error;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const SandboxTemplateBuild({
@@ -245,15 +228,10 @@ class SandboxTemplateBuild implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SandboxTemplateImageSource` API schema.
 class SandboxTemplateImageSource implements SdkJsonModel {
-  /// Optional `string` value serialized in the `registry` wire field.
   final String? registry;
-  /// Optional `string` value serialized in the `repository` wire field.
   final String? repository;
-  /// Optional `string` value serialized in the `tag` wire field.
   final String? tag;
-  /// Optional `string` value serialized in the `digest` wire field.
   final String? digest;
 
   const SandboxTemplateImageSource({this.registry, this.repository, this.tag, this.digest});
@@ -293,12 +271,10 @@ class SandboxTemplateImageSource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SandboxTemplateSpec` API schema.
 class SandboxTemplateSpec implements SdkJsonModel {
   /// Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes, coding-opencode,
   /// langgraph.
   final String? baseTemplate;
-  /// Optional object value serialized in the `image` wire field.
   final SandboxTemplateImageSource? image;
 
   const SandboxTemplateSpec({this.baseTemplate, this.image});

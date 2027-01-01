@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// A configurable setting for a model in the playground
 class ApiModelSetting implements SdkJsonModel {
   /// String default value (for type="dropdown", e.g. "medium")

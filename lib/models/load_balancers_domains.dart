@@ -3,7 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
 /// An object specifying domain configurations for a Global load balancer.
 class Domains implements SdkJsonModel {
   /// FQDN to associate with a Global load balancer.

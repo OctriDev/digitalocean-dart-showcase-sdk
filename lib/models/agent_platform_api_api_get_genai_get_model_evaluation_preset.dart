@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetModelEvaluationPresetOutput` API schema.
 class ApiGetModelEvaluationPresetOutput implements SdkJsonModel {
   /// Model Evaluation Preset - a saved, reusable configuration for model
   /// evaluation runs. Each section (dataset, judge, metrics, candidate, system

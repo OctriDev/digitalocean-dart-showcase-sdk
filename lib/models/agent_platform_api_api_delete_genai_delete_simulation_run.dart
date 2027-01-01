@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
 /// Output for deleting a simulation run.
 class ApiDeleteSimulationRunOutput implements SdkJsonModel {
   /// UUID of the deleted run.

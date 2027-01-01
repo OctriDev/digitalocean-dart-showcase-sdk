@@ -3,12 +3,9 @@
 
 part of 'harness_runtime_agent.dart';
 
-// harness_runtime_agent domain models
 /// Lightweight list representation; the manifest is available from config reads, not list responses.
 class AgentConfigSummary implements SdkJsonModel {
-  /// Required `uuid`-formatted value serialized in the `id` wire field.
   final String id;
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// The manifest contract the server accepted at create time: the manifest's own apiVersion for legacy envelope parses
   /// (currently agents.digitalocean.com/v1alpha1), or agents.digitalocean.com/flat.v1 for flat-format parses.
@@ -17,9 +14,7 @@ class AgentConfigSummary implements SdkJsonModel {
   final String contentHash;
   /// Authenticated user identity that created the config.
   final String createdBy;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
   final String updatedAt;
 
   const AgentConfigSummary({

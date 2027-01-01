@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// Per-resource rates, in USD.
 class MicrovmOptionsResourcePricing implements SdkJsonModel {
   /// The price per vCPU per hour of running time.
@@ -158,7 +157,6 @@ class MicrovmOptionsSizesItemPricing implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `sizes[]` wire field.
 class MicrovmOptionsSizesItem implements SdkJsonModel {
   /// The number of vCPUs.
   final int? cpu;
@@ -222,7 +220,6 @@ class MicrovmOptionsSizesItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `features[]` wire field.
 class MicrovmOptionsFeaturesItem implements SdkJsonModel {
   /// The name of the feature.
   final String? name;

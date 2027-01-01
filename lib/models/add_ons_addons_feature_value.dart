@@ -3,7 +3,6 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
 sealed class AddonsFeatureValue extends SdkUnion {
   const AddonsFeatureValue();
   factory AddonsFeatureValue.fromJson(Object? json) {

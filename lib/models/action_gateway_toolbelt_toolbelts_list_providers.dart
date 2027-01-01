@@ -3,7 +3,6 @@
 
 part of 'action_gateway_toolbelt.dart';
 
-// action_gateway_toolbelt domain models
 /// One provider represented in a toolbelt's membership. Its provider fields (ID, name, description, `created_at`) match
 /// the toolkit entries of `GET /v2/action-gateway/tools/toolkits`, so a client can render the same provider card
 /// without a second request.

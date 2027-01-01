@@ -3,8 +3,6 @@
 
 part of 'shared_repository.dart';
 
-// shared_repository domain models
-/// Typed representation of the `RepositoryBlob` API schema.
 class RepositoryBlob implements SdkJsonModel {
   /// The digest of the blob
   final String? digest;
@@ -38,7 +36,6 @@ class RepositoryBlob implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RepositoryManifest` API schema.
 class RepositoryManifest implements SdkJsonModel {
   /// The name of the container registry.
   final String? registryName;
@@ -127,12 +124,9 @@ class RepositoryManifest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RepositoryManifests` API schema.
 class RepositoryManifests implements SdkJsonModel {
   final List<RepositoryManifest>? manifests;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const RepositoryManifests({this.manifests, this.links, required this.meta});
@@ -172,7 +166,6 @@ class RepositoryManifests implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RepositoryTag` API schema.
 class RepositoryTag implements SdkJsonModel {
   /// The name of the container registry.
   final String? registryName;
@@ -253,12 +246,9 @@ class RepositoryTag implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RepositoryTags` API schema.
 class RepositoryTags implements SdkJsonModel {
   final List<RepositoryTag>? tags;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const RepositoryTags({this.tags, this.links, required this.meta});
@@ -292,13 +282,11 @@ class RepositoryTags implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RepositoryV2` API schema.
 class RepositoryV2 implements SdkJsonModel {
   /// The name of the container registry.
   final String? registryName;
   /// The name of the repository.
   final String? name;
-  /// Optional object value serialized in the `latest_manifest` wire field.
   final RepositoryManifest? latestManifest;
   /// The number of tags in the repository.
   final int? tagCount;

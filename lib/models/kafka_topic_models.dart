@@ -3,8 +3,6 @@
 
 part of 'kafka_topic.dart';
 
-// kafka_topic domain models
-/// Typed representation of the `KafkaTopicCreate` API schema.
 class KafkaTopicCreate implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String? name;
@@ -54,13 +52,11 @@ class KafkaTopicCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KafkaTopicUpdate` API schema.
 class KafkaTopicUpdate implements SdkJsonModel {
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
   /// The number of partitions available for the topic. On update, this value can only be increased.
   final int? partitionCount;
-  /// Optional object value serialized in the `config` wire field.
   final KafkaTopicConfig? config;
 
   const KafkaTopicUpdate({this.replicationFactor, this.partitionCount, this.config});

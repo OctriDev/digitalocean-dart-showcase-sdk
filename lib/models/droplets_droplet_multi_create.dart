@@ -3,8 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `DropletMultiCreate` API schema.
 class DropletMultiCreate implements SdkJsonModel {
   /// An array of human human-readable strings you wish to use when displaying the Droplet name. Each name, if set to a
   /// domain name managed in the DigitalOcean DNS management system, will configure a PTR record for the Droplet. Each

@@ -3,7 +3,6 @@
 
 part of 'action_gateway_mcp.dart';
 
-// action_gateway_mcp domain models
 /// MCP server registered by your team. It never contains secret material.
 class McpServer implements SdkJsonModel {
   /// Server identifier, unique within your team. The server's tool slugs are `&lt;server_ref&gt;_&lt;name&gt;`.

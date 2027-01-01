@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_scenario.dart';
 
-// agent_platform_api_api_scenario domain models
 /// A platform-curated, ready-to-run scenario set that any team can pick from.
 class ApiScenarioLibraryEntry implements SdkJsonModel {
   /// Optional grouping for catalog browsing (e.g. "Billing", "Onboarding").

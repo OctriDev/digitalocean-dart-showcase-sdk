@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Aggregated result summary for a completed model evaluation run.
 class ApiModelEvaluationRunResultSummary implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `end_time` wire field.
   final String? endTime;
   /// Aggregation across epochs when a run repeats each dataset row k times.
   /// Only populated when epochs &gt; 1; at epochs == 1 every number here would
@@ -17,7 +15,6 @@ class ApiModelEvaluationRunResultSummary implements SdkJsonModel {
   final int? epochs;
   /// Per-metric aggregated pass/fail statistics.
   final List<ApiMetricResultSummary>? metricSummaries;
-  /// Optional `double`-formatted value serialized in the `overall_score_percent` wire field.
   final double? overallScorePercent;
   /// Per-model breakdown of an evaluation run. Set on router evaluations to
   /// show how each underlying model performed across the prompts that were

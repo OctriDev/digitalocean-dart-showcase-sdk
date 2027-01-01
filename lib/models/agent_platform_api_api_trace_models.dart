@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_trace.dart';
 
-// agent_platform_api_api_trace domain models
 /// Types of spans in a trace
 final class ApiTraceSpanType {
 

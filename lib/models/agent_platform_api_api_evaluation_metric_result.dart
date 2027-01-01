@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
-/// Typed representation of the `ApiEvaluationMetricResult` API schema.
 class ApiEvaluationMetricResult implements SdkJsonModel {
   /// Error description if the metric could not be calculated.
   final String? errorDescription;
@@ -12,7 +10,6 @@ class ApiEvaluationMetricResult implements SdkJsonModel {
   final String? metricName;
   /// Metric UUID (built-in or custom); stable key for results UI and aggregation.
   final String? metricUuid;
-  /// Optional enumerated value serialized in the `metric_value_type` wire field.
   final ApiEvaluationMetricValueType? metricValueType;
   /// The value of the metric as a number.
   final double? numberValue;

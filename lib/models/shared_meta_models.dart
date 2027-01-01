@@ -3,8 +3,6 @@
 
 part of 'shared_meta.dart';
 
-// shared_meta domain models
-/// Required API value serialized in the `meta` wire field.
 class MetaMeta implements SdkJsonModel {
   /// Number of objects returned by the request.
   final int? total;
@@ -27,9 +25,7 @@ class MetaMeta implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Meta` API schema.
 class Meta implements SdkJsonModel {
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const Meta({required this.meta});

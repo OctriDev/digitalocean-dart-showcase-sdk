@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Retriever span
 class ApiRetrieverSpan implements SdkJsonModel {
   /// Common optional fields shared by all span types

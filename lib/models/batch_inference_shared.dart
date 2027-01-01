@@ -3,14 +3,10 @@
 
 part of 'batch_inference.dart';
 
-// batch_inference domain models
 /// Aggregate request counts.
 class BatchRequestCounts implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `total` wire field.
   final int? total;
-  /// Optional `integer` value serialized in the `completed` wire field.
   final int? completed;
-  /// Optional `integer` value serialized in the `failed` wire field.
   final int? failed;
 
   const BatchRequestCounts({this.total, this.completed, this.failed});
@@ -41,11 +37,8 @@ class BatchRequestCounts implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `errors[]` wire field.
 class BatchErrorsItem implements SdkJsonModel {
-  /// Optional `string` value serialized in the `code` wire field.
   final String? code;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
   /// 1-based JSONL line number, if applicable.
   final int? line;
@@ -84,11 +77,9 @@ class Batch implements SdkJsonModel {
   final String batchId;
   /// Lifecycle status. Terminal states: `completed`, `failed`, `expired`, `cancelled`.
   final BatchStatus status;
-  /// Required enumerated value serialized in the `provider` wire field.
   final BatchProvider provider;
   /// Inference endpoint each request is dispatched to.
   final String? endpoint;
-  /// Required enumerated value serialized in the `completion_window` wire field.
   final BatchCompletionWindow completionWindow;
   /// The uploaded JSONL input file.
   final String inputFileId;
@@ -104,19 +95,13 @@ class Batch implements SdkJsonModel {
   final Map<String, String>? metadata;
   /// Top-level errors that prevented the batch from completing.
   final List<BatchErrorsItem>? errors;
-  /// Required `date-time`-formatted value serialized in the `created_at` wire field.
   final String createdAt;
-  /// Optional `date-time`-formatted value serialized in the `in_progress_at` wire field.
   final String? inProgressAt;
-  /// Optional `date-time`-formatted value serialized in the `finalizing_at` wire field.
   final String? finalizingAt;
-  /// Optional `date-time`-formatted value serialized in the `completed_at` wire field.
   final String? completedAt;
   /// Derived from `created_at` plus `completion_window`.
   final String? expiresAt;
-  /// Optional `date-time`-formatted value serialized in the `cancelled_at` wire field.
   final String? cancelledAt;
-  /// Optional `date-time`-formatted value serialized in the `failed_at` wire field.
   final String? failedAt;
 
   const Batch({

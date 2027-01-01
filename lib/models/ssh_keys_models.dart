@@ -3,14 +3,12 @@
 
 part of 'ssh_keys.dart';
 
-// ssh_keys domain models
 // SshKeyFingerprint = String
 
 // SshKeyId = int
 
 // SshKeyName = String
 
-/// Typed representation of the `SshKeys` API schema.
 class SshKeys implements SdkJsonModel {
   /// A unique identification number for this key. Can be used to embed a specific SSH key into a Droplet.
   final int? id;
@@ -55,12 +53,9 @@ class SshKeys implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SshKeysAll` API schema.
 class SshKeysAll implements SdkJsonModel {
   final List<SshKeys>? sshKeys;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const SshKeysAll({this.sshKeys, this.links, required this.meta});
@@ -94,9 +89,7 @@ class SshKeysAll implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SshKeysExisting` API schema.
 class SshKeysExisting implements SdkJsonModel {
-  /// Optional object value serialized in the `ssh_key` wire field.
   final SshKeys? sshKey;
 
   const SshKeysExisting({this.sshKey});
@@ -138,9 +131,7 @@ final class SshKeysGetSshKeyIdentifierString extends SshKeysGetSshKeyIdentifier 
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `SshKeysNew` API schema.
 class SshKeysNew implements SdkJsonModel {
-  /// Optional object value serialized in the `ssh_key` wire field.
   final SshKeys? sshKey;
 
   const SshKeysNew({this.sshKey});
@@ -161,7 +152,6 @@ class SshKeysNew implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SshKeysRequest` API schema.
 class SshKeysRequest implements SdkJsonModel {
   /// The entire public key string that was uploaded. Embedded into the root user's `authorized_keys` file if you
   /// include this key during Droplet creation.

@@ -42,7 +42,6 @@ Future<AllVpcSubnets> vpcSubnetsList(ClientConfig config,
       .data;
 }
 
-
 /// To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with a name and, optionally, an
 /// IP range.
 ///
@@ -76,7 +75,6 @@ Future<SingleVpcSubnet> vpcSubnetsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a specific subnet within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
 ///
 /// [vpcUuid] The unique identifier of the VPC to which the subnet belongs.
@@ -90,7 +88,7 @@ Future<SingleVpcSubnet> vpcSubnetsGet(ClientConfig config,
 
   return (await sdkRequest<SingleVpcSubnet>('GET',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
-'/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
+              '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
           config: config,
           operationId: 'vpcSubnetsGet',
           fromJsonRaw: (value) => SingleVpcSubnet.fromJson(value as Map<String, dynamic>),
@@ -104,7 +102,6 @@ Future<SingleVpcSubnet> vpcSubnetsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the name of a specific subnet within a VPC, send a PATCH request to
 /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
@@ -124,7 +121,7 @@ Future<SingleVpcSubnet> vpcSubnetsUpdate(ClientConfig config,
 
   return (await sdkRequest<SingleVpcSubnet>('PATCH',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
-'/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
+              '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
           config: config,
           body: {'name': name},
           operationId: 'vpcSubnetsUpdate',
@@ -140,7 +137,6 @@ Future<SingleVpcSubnet> vpcSubnetsUpdate(ClientConfig config,
       .data;
 }
 
-
 /// To delete a specific subnet from a VPC, send a DELETE request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A
 /// successful request returns a 204 status code with no response body.
 ///
@@ -155,7 +151,7 @@ Future<void> vpcSubnetsDelete(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
-'/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
+              '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'vpcSubnetsDelete',
@@ -169,7 +165,6 @@ Future<void> vpcSubnetsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all resources that are members of a VPC subnet, send a GET request to
 /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
@@ -199,7 +194,7 @@ Future<VpcSubnetMembers> vpcSubnetsListMembers(ClientConfig config,
 
   return (await sdkRequest<VpcSubnetMembers>('GET',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
-'/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/members',
+              '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/members',
           config: config,
           query: {
             'resource_type': resourceType,

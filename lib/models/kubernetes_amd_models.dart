@@ -3,7 +3,6 @@
 
 part of 'kubernetes_amd.dart';
 
-// kubernetes_amd domain models
 /// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
 class AmdGpuDeviceMetricsExporterPlugin implements SdkJsonModel {
   /// Indicates whether the AMD Device Metrics Exporter is enabled.

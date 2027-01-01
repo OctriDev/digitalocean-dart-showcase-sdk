@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetEvaluationTestCaseOutput` API schema.
 class ApiGetEvaluationTestCaseOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `evaluation_test_case` wire field.
   final ApiEvaluationTestCase? evaluationTestCase;
 
   const ApiGetEvaluationTestCaseOutput({this.evaluationTestCase});

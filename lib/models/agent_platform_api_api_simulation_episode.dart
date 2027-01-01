@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// One independent execution within a simulation run, including its trajectory and verdict.
 class ApiSimulationEpisode implements SdkJsonModel {
   /// Time created at.

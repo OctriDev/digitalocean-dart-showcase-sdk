@@ -3,7 +3,6 @@
 
 part of 'signals.dart';
 
-// signals domain models
 /// A wrapper for a list of consent records.
 class ListConsents implements SdkJsonModel {
   /// A list of consent records for the team. Includes per-environment records (`source: agent`) and, when set, the

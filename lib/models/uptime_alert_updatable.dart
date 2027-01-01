@@ -3,8 +3,6 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `AlertUpdatable` API schema.
 class AlertUpdatable implements SdkJsonModel {
   /// A human-friendly display name.
   final String? name;

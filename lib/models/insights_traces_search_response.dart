@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// Response body for a traces search.
 class TracesSearchResponse implements SdkJsonModel {
   /// Matching traces. Empty when no traces match.

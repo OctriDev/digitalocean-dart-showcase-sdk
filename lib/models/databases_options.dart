@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Optional object value serialized in the `kafka` wire field.
 class OptionsOptionsKafka implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
@@ -47,7 +45,6 @@ class OptionsOptionsKafka implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `mongodb` wire field.
 class OptionsOptionsMongodb implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
@@ -90,7 +87,6 @@ class OptionsOptionsMongodb implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `pg` wire field.
 class OptionsOptionsPg implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
@@ -133,7 +129,6 @@ class OptionsOptionsPg implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `mysql` wire field.
 class OptionsOptionsMysql implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
@@ -176,7 +171,6 @@ class OptionsOptionsMysql implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `redis` wire field.
 class OptionsOptionsRedis implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
@@ -219,7 +213,6 @@ class OptionsOptionsRedis implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `valkey` wire field.
 class OptionsOptionsValkey implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
@@ -262,7 +255,6 @@ class OptionsOptionsValkey implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `opensearch` wire field.
 class OptionsOptionsOpensearch implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
@@ -305,7 +297,6 @@ class OptionsOptionsOpensearch implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `advanced_pg` wire field.
 class OptionsOptionsAdvancedPg implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
@@ -335,6 +326,48 @@ class OptionsOptionsAdvancedPg implements SdkJsonModel {
   );
 
   factory OptionsOptionsAdvancedPg.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsAdvancedPg(
+    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
+    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
+    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (regions case final value?) 'regions': value,
+    if (versions case final value?) 'versions': value,
+    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
+  };
+}
+
+class OptionsOptionsAdvancedMysql implements SdkJsonModel {
+  /// An array of strings containing the names of available regions
+  final List<String>? regions;
+  /// An array of strings containing the names of available regions
+  final List<String>? versions;
+  /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
+  /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
+  /// order).
+  final List<DatabaseLayoutOption>? layouts;
+
+  const OptionsOptionsAdvancedMysql({this.regions, this.versions, this.layouts});
+
+  OptionsOptionsAdvancedMysql Function({
+    List<String>? regions,
+    List<String>? versions,
+    List<DatabaseLayoutOption>? layouts,
+  }) get copyWith => _copyWith;
+
+  OptionsOptionsAdvancedMysql _copyWith({
+    Object? regions = sdkOmittedValue,
+    Object? versions = sdkOmittedValue,
+    Object? layouts = sdkOmittedValue,
+  }) => OptionsOptionsAdvancedMysql(
+    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
+    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
+    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
+  );
+
+  factory OptionsOptionsAdvancedMysql.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsAdvancedMysql(
     regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
     versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
     layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),

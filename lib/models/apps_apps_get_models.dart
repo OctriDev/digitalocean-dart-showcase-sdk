@@ -3,8 +3,6 @@
 
 part of 'apps_apps_get.dart';
 
-// apps_apps_get domain models
-/// Typed representation of the `AppsGetExecResponse` API schema.
 class AppsGetExecResponse implements SdkJsonModel {
   /// A websocket URL that allows sending/receiving console input and receiving console output.
   final String? url;
@@ -27,9 +25,7 @@ class AppsGetExecResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsGetInstanceSizeResponse` API schema.
 class AppsGetInstanceSizeResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `instance_size` wire field.
   final AppsInstanceSize? instanceSize;
 
   const AppsGetInstanceSizeResponse({this.instanceSize});
@@ -97,9 +93,7 @@ final class AppsGetLogsActiveDeploymentType {
 
 }
 
-/// Typed representation of the `AppsGetLogsResponse` API schema.
 class AppsGetLogsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `historic_urls` wire field.
   final List<String>? historicUrls;
   /// A URL of the real-time live logs. This URL may use either the `https://` or `wss://` protocols and will keep
   /// pushing live logs as they become available.

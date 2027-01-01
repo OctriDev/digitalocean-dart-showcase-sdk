@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `UpdateRegistry` API schema.
 class UpdateRegistry implements SdkJsonModel {
   /// A boolean value indicating that the garbage collection should be cancelled.
   final bool? cancel;

@@ -36,7 +36,6 @@ Future<AllChecks> uptimeListChecks(ClientConfig config,
       .data;
 }
 
-
 /// To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the attributes in the table below
 /// in the JSON body.
 ///
@@ -74,7 +73,6 @@ Future<ExistingCheck> uptimeCreateCheck(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
 ///
 /// [checkId] A unique identifier for a check.
@@ -97,7 +95,6 @@ Future<ExistingCheck> uptimeGetCheck(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the settings of an Uptime check, send a PUT request to `/v2/uptime/checks/$CHECK_ID`.
 ///
@@ -141,7 +138,6 @@ Future<ExistingCheck> uptimeUpdateCheck(ClientConfig config,
       .data;
 }
 
-
 /// To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204 status code with no body
 /// will be returned in response to a successful request. Deleting a check will also delete alerts associated with the
 /// check.
@@ -167,7 +163,6 @@ Future<void> uptimeDeleteCheck(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing check's state, send a GET request to `/v2/uptime/checks/$CHECK_ID/state`.
 ///
 /// [checkId] A unique identifier for a check.
@@ -191,7 +186,6 @@ Future<ExistingCheckState> uptimeGetCheckState(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
 ///
 /// [checkId] A unique identifier for a check.
@@ -212,7 +206,7 @@ Future<AllAlerts> uptimeListAlerts(ClientConfig config,
 
   return (await sdkRequest<AllAlerts>('GET',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
-'/alerts',
+              '/alerts',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'uptimeListAlerts',
@@ -227,7 +221,6 @@ Future<AllAlerts> uptimeListAlerts(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts` specifying the attributes in
 /// the table below in the JSON body.
@@ -253,7 +246,7 @@ Future<ExistingAlert> uptimeCreateAlert(ClientConfig config,
 
   return (await sdkRequest<ExistingAlert>('POST',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
-'/alerts',
+              '/alerts',
           config: config,
           body: {
             'name': name,
@@ -276,7 +269,6 @@ Future<ExistingAlert> uptimeCreateAlert(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing alert, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
 ///
 /// [checkId] A unique identifier for a check.
@@ -290,7 +282,7 @@ Future<ExistingAlert> uptimeGetAlert(ClientConfig config,
 
   return (await sdkRequest<ExistingAlert>('GET',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
-'/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           operationId: 'uptimeGetAlert',
           fromJsonRaw: (value) => ExistingAlert.fromJson(value as Map<String, dynamic>),
@@ -304,7 +296,6 @@ Future<ExistingAlert> uptimeGetAlert(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the settings of an Uptime alert, send a PUT request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
 ///
@@ -332,7 +323,7 @@ Future<ExistingAlert> uptimeUpdateAlert(ClientConfig config,
 
   return (await sdkRequest<ExistingAlert>('PUT',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
-'/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           body: {
             'name': name,
@@ -355,7 +346,6 @@ Future<ExistingAlert> uptimeUpdateAlert(ClientConfig config,
       .data;
 }
 
-
 /// To delete an Uptime alert, send a DELETE request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status
 /// code with no body will be returned in response to a successful request.
 ///
@@ -370,7 +360,7 @@ Future<void> uptimeDeleteAlert(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
-'/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
+              '/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'uptimeDeleteAlert',

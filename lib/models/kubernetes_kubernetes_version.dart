@@ -3,8 +3,6 @@
 
 part of 'kubernetes_kubernetes.dart';
 
-// kubernetes_kubernetes domain models
-/// Typed representation of the `KubernetesVersion` API schema.
 class KubernetesVersion implements SdkJsonModel {
   /// The slug identifier for an available version of Kubernetes for use when creating or updating a cluster. The string
   /// contains both the upstream version of Kubernetes as well as the DigitalOcean revision.

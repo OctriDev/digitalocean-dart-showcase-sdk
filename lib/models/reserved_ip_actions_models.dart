@@ -3,8 +3,6 @@
 
 part of 'reserved_ip_actions.dart';
 
-// reserved_ip_actions domain models
-/// Optional object value serialized in the `action` wire field.
 class ReservedIpActionAction implements SdkJsonModel {
   /// A unique numeric ID that can be used to identify and reference an action.
   final int? id;
@@ -21,7 +19,6 @@ class ReservedIpActionAction implements SdkJsonModel {
   final int? resourceId;
   /// The type of resource that the action is associated with.
   final String? resourceType;
-  /// Optional object value serialized in the `region` wire field.
   final Region? region;
   /// A human-readable string that is used as a unique identifier for each region.
   final String? regionSlug;
@@ -106,9 +103,7 @@ class ReservedIpActionAction implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpAction` API schema.
 class ReservedIpAction implements SdkJsonModel {
-  /// Optional object value serialized in the `action` wire field.
   final ReservedIpActionAction? action;
 
   const ReservedIpAction({this.action});
@@ -129,7 +124,6 @@ class ReservedIpAction implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpActionAssign` API schema.
 class ReservedIpActionAssign implements SdkJsonModel {
   /// The type of action to initiate for the reserved IP.
   final ReservedIpActionTypeType type;
@@ -163,12 +157,9 @@ class ReservedIpActionAssign implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpActions` API schema.
 class ReservedIpActions implements SdkJsonModel {
   final List<Action>? actions;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const ReservedIpActions({this.actions, this.links, required this.meta});
@@ -202,7 +193,6 @@ class ReservedIpActions implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpActionType` API schema.
 class ReservedIpActionType implements SdkJsonModel {
   /// The type of action to initiate for the reserved IP.
   final ReservedIpActionTypeType type;
@@ -228,7 +218,6 @@ class ReservedIpActionType implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpActionUnassign` API schema.
 class ReservedIpActionUnassign implements SdkJsonModel {
   /// The type of action to initiate for the reserved IP.
   final ReservedIpActionTypeType type;
@@ -258,23 +247,12 @@ sealed class ReservedIPsActionsPostBody extends SdkUnion {
   const ReservedIPsActionsPostBody();
   factory ReservedIPsActionsPostBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ReservedIpActionUnassign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIPsActionsPostBodyIpActionUnassign(value); }
-      } catch (_) {}
-      try {
-        final value = ReservedIpActionAssign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIPsActionsPostBodyIpActionAssign(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ReservedIPsActionsPostBody>(json, [
+        () => ReservedIPsActionsPostBodyIpActionUnassign(ReservedIpActionUnassign.fromJson(json)),
+        () => ReservedIPsActionsPostBodyIpActionAssign(ReservedIpActionAssign.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ReservedIPsActionsPostBodyIpActionUnassign(
-        ReservedIpActionUnassign.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ReservedIPsActionsPostBodyIpActionAssign(ReservedIpActionAssign.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"unassign", "assign"}.contains(json["type"])
     ) {

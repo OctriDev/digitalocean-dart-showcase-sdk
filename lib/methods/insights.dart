@@ -63,7 +63,6 @@ Future<ListAlertInstancesResponse>
       .data;
 }
 
-
 /// To retrieve a single alert instance, send a GET request to `/v2/insights/alert-instances/{id}`.
 ///
 /// [id] A unique identifier for an alert instance.
@@ -86,7 +85,6 @@ Future<AlertInstanceResponse> insightsGetAlertInstance(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`. Results are paginated with
 /// `page` and `per_page` (default `20`, maximum `200`). Optionally filter by `resource_urn`.
@@ -128,7 +126,6 @@ Future<InsightsListAlertRulesResponse>
       .data;
 }
 
-
 /// Creates an alert rule for a metric query and its configured thresholds. Provide a `spec` with `name`, `query`,
 /// `thresholds`, and at least one `notification_channels` binding; `status` defaults to `ALERT_RULE_STATUS_ACTIVE` and
 /// `re_alert_duration` defaults to `RE_ALERT_DURATION_4H` when omitted. Use a dotted OpenTelemetry metric name for
@@ -160,7 +157,6 @@ Future<AlertRuleResponse> insightsCreateAlertRule(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve an alert rule, send a GET request to `/v2/insights/alert-rules/{id}`.
 ///
 /// [id] A unique identifier for an alert rule.
@@ -183,7 +179,6 @@ Future<AlertRuleResponse> insightsGetAlertRule(ClientConfig config,
           }))
       .data;
 }
-
 
 /// This PUT endpoint uses merge semantics. To update an alert rule, send a request to `/v2/insights/alert-rules/{id}`
 /// with a full `spec`. Omit `notification_channels` to keep existing bindings. Omit `status` or `re_alert_duration` to
@@ -222,7 +217,6 @@ Future<AlertRuleResponse> insightsUpdateAlertRule(ClientConfig config,
       .data;
 }
 
-
 /// To delete an alert rule, send a DELETE request to `/v2/insights/alert-rules/{id}`.
 ///
 /// [id] A unique identifier for an alert rule.
@@ -245,7 +239,6 @@ Future<void> insightsDeleteAlertRule(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
 /// Results are paginated with `page` and `per_page` (default `20`, maximum `200`).
@@ -276,7 +269,6 @@ Future<InsightsListNotificationChannelsResponse> insightsListNotificationChannel
           }))
       .data;
 }
-
 
 /// To create a notification channel, send a POST request to `/v2/insights/notification-channels` with a `name` and
 /// exactly one of `email`, `slack`, or `webhook`. Email recipients must be verified team member addresses. Webhook URLs
@@ -326,7 +318,6 @@ Future<NotificationChannelResponse>
       .data;
 }
 
-
 /// To retrieve a notification channel, send a GET request to `/v2/insights/notification-channels/{id}`. Secret
 /// credentials are never returned. When a secret is configured, the response includes an optional `*_status` object
 /// (for example `webhook_url_status`) with `configured: true`.
@@ -351,7 +342,6 @@ Future<NotificationChannelResponse> insightsGetNotificationChannel(ClientConfig 
           }))
       .data;
 }
-
 
 /// To update a notification channel, send a PUT request to `/v2/insights/notification-channels/{id}` with a `name` and
 /// exactly one of `email`, `slack`, or `webhook`. Sending a secret field rotates it; omitting the secret field keeps
@@ -406,7 +396,6 @@ Future<NotificationChannelResponse>
       .data;
 }
 
-
 /// To delete a notification channel, send a DELETE request to `/v2/insights/notification-channels/{id}`. Deleting a
 /// channel that is still referenced by one or more alert rules returns `409 Conflict`.
 ///
@@ -432,7 +421,6 @@ Future<void> insightsDeleteNotificationChannel(ClientConfig config,
       .data;
 }
 
-
 /// To evaluate a PromQL expression at a single point in time, send a GET request to
 /// `/v2/insights/query/{region}/prom/api/v1/query`.
 ///
@@ -451,7 +439,7 @@ Future<PromQueryResponse> insightsGetPromQuery(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromQueryResponse>('GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/query',
+              '/api/v1/query',
           config: config,
           query: {'query': query, 'time': time, 'timeout': timeout},
           operationId: 'insightsGetPromQuery',
@@ -471,7 +459,6 @@ Future<PromQueryResponse> insightsGetPromQuery(ClientConfig config,
       .data;
 }
 
-
 /// To evaluate a PromQL expression at a single point in time, send a POST request to
 /// `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded` parameters.
 ///
@@ -487,7 +474,7 @@ Future<PromQueryResponse> insightsPostPromQuery(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromQueryResponse>('POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/query',
+              '/api/v1/query',
           config: config,
           body: {
             'query': query,
@@ -511,7 +498,6 @@ Future<PromQueryResponse> insightsPostPromQuery(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To evaluate a PromQL expression over a time range, send a GET request to
 /// `/v2/insights/query/{region}/prom/api/v1/query_range`.
@@ -537,7 +523,7 @@ Future<PromQueryRangeResponse> insightsGetPromQueryRange(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromQueryRangeResponse>('GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/query_range',
+              '/api/v1/query_range',
           config: config,
           query: {
             'query': query,
@@ -563,7 +549,6 @@ Future<PromQueryRangeResponse> insightsGetPromQueryRange(ClientConfig config,
       .data;
 }
 
-
 /// To evaluate a PromQL expression over a time range, send a POST request to
 /// `/v2/insights/query/{region}/prom/api/v1/query_range` with `application/x-www-form-urlencoded` parameters.
 ///
@@ -583,7 +568,7 @@ Future<PromQueryRangeResponse> insightsPostPromQueryRange(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromQueryRangeResponse>('POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/query_range',
+              '/api/v1/query_range',
           config: config,
           body: {
             'query': query,
@@ -610,7 +595,6 @@ Future<PromQueryRangeResponse> insightsPostPromQueryRange(ClientConfig config,
       .data;
 }
 
-
 /// To list label names, send a GET request to `/v2/insights/query/{region}/prom/api/v1/labels`.
 ///
 /// [region] The datacenter region slug for the query.
@@ -628,7 +612,7 @@ Future<PromStringListResponse> insightsGetPromLabels(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromStringListResponse>('GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/labels',
+              '/api/v1/labels',
           config: config,
           query: {'start': start, 'end': end, 'match[]': match},
           operationId: 'insightsGetPromLabels',
@@ -648,7 +632,6 @@ Future<PromStringListResponse> insightsGetPromLabels(ClientConfig config,
       .data;
 }
 
-
 /// To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels` with
 /// `application/x-www-form-urlencoded` parameters.
 ///
@@ -664,7 +647,7 @@ Future<PromStringListResponse> insightsPostPromLabels(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromStringListResponse>('POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/labels',
+              '/api/v1/labels',
           config: config,
           body: {
             'start': SdkUtils.optional(start),
@@ -689,7 +672,6 @@ Future<PromStringListResponse> insightsPostPromLabels(ClientConfig config,
       .data;
 }
 
-
 /// To list values for a label name, send a GET request to
 /// `/v2/insights/query/{region}/prom/api/v1/label/{name}/values`.
 ///
@@ -710,7 +692,7 @@ Future<PromStringListResponse> insightsGetPromLabelValues(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromStringListResponse>('GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/label/${SdkUtils.pathSegment('name', name)}/values',
+              '/api/v1/label/${SdkUtils.pathSegment('name', name)}/values',
           config: config,
           query: {'start': start, 'end': end, 'match[]': match},
           operationId: 'insightsGetPromLabelValues',
@@ -730,7 +712,6 @@ Future<PromStringListResponse> insightsGetPromLabelValues(ClientConfig config,
       .data;
 }
 
-
 /// To find series matching one or more selectors, send a GET request to
 /// `/v2/insights/query/{region}/prom/api/v1/series`.
 ///
@@ -749,7 +730,7 @@ Future<PromSeriesResponse> insightsGetPromSeries(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromSeriesResponse>('GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/series',
+              '/api/v1/series',
           config: config,
           query: {'match[]': match, 'start': start, 'end': end},
           operationId: 'insightsGetPromSeries',
@@ -769,7 +750,6 @@ Future<PromSeriesResponse> insightsGetPromSeries(ClientConfig config,
       .data;
 }
 
-
 /// To find series matching one or more selectors, send a POST request to
 /// `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded` parameters.
 ///
@@ -785,7 +765,7 @@ Future<PromSeriesResponse> insightsPostPromSeries(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<PromSeriesResponse>('POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/prom'
-'/api/v1/series',
+              '/api/v1/series',
           config: config,
           body: {
             'match[]': match,
@@ -810,7 +790,6 @@ Future<PromSeriesResponse> insightsPostPromSeries(ClientConfig config,
       .data;
 }
 
-
 /// To search log records in a region, send a POST request to `/v2/insights/query/{region}/logs/search` with a JSON body
 /// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
 /// `pagination.limit` defaults to 100 and is clamped to 1000. Cursor pagination requires ordering by `timestamp` alone;
@@ -832,7 +811,7 @@ Future<LogsSearchResponse> insightsPostLogsSearch(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<LogsSearchResponse>('POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/logs'
-'/search',
+              '/search',
           config: config,
           body: {
             'time_range': timeRange,
@@ -854,7 +833,6 @@ Future<LogsSearchResponse> insightsPostLogsSearch(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To search traces in a region, send a POST request to `/v2/insights/query/{region}/traces/search` with a JSON body
 /// describing the time range, optional filter, ordering, and pagination. Each result is one trace, aggregated from all
@@ -897,7 +875,7 @@ Future<TracesSearchResponse> insightsPostTracesSearch(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TracesSearchResponse>('POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/traces'
-'/search',
+              '/search',
           config: config,
           body: {
             'timeRange': timeRange,
@@ -918,7 +896,6 @@ Future<TracesSearchResponse> insightsPostTracesSearch(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve a single trace and all of its spans, send a GET request to
 /// `/v2/insights/query/{region}/traces/{trace_id}`. Only spans that started within the lookup window are returned. The
@@ -954,7 +931,7 @@ Future<TracesTraceResponse> insightsGetTrace(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TracesTraceResponse>('GET',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/traces'
-'/${SdkUtils.pathSegment('trace_id', traceId)}',
+              '/${SdkUtils.pathSegment('trace_id', traceId)}',
           config: config,
           query: {'from': from, 'to': to},
           operationId: 'insightsGetTrace',
@@ -970,7 +947,6 @@ Future<TracesTraceResponse> insightsGetTrace(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To search spans in a region, send a POST request to `/v2/insights/query/{region}/spans/search` with a JSON body
 /// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
@@ -997,7 +973,7 @@ Future<SpansSearchResponse> insightsPostSpansSearch(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<SpansSearchResponse>('POST',
           '/v2/insights/query/${SdkUtils.pathSegment('region', region)}/spans'
-'/search',
+              '/search',
           config: config,
           body: {
             'timeRange': timeRange,

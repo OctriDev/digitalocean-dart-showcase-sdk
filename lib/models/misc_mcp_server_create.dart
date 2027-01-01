@@ -3,7 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// Describes an MCP server to register.
 class McpServerCreate implements SdkJsonModel {
   /// Identifier for the server, unique within your team. Must match `^`[a-z]``[a-z0-9-]`{0,63}$`.

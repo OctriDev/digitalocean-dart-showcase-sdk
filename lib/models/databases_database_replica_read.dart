@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Optional API value serialized in the `connection` wire field.
 class DatabaseReplicaReadConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -84,7 +82,6 @@ class DatabaseReplicaReadConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `private_connection` wire field.
 class DatabaseReplicaReadPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -164,7 +161,6 @@ class DatabaseReplicaReadPrivateConnection implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DatabaseReplicaRead` API schema.
 class DatabaseReplicaRead implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a database replica.
   final String? id;
@@ -186,9 +182,7 @@ class DatabaseReplicaRead implements SdkJsonModel {
   /// A string specifying the UUID of the VPC to which the read-only replica will be assigned. If excluded, the replica
   /// will be assigned to your account's default VPC for the region. &lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
   final String? privateNetworkUuid;
-  /// Optional API value serialized in the `connection` wire field.
   final DatabaseConnection? connection;
-  /// Optional API value serialized in the `private_connection` wire field.
   final DatabaseConnection? privateConnection;
   /// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond
   /// what is provided as a base amount from the 'size' and any previously added additional storage.

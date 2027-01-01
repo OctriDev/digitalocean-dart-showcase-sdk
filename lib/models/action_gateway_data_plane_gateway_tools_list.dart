@@ -3,8 +3,6 @@
 
 part of 'action_gateway_data_plane.dart';
 
-// action_gateway_data_plane domain models
-/// Typed representation of the `ListSessionToolsResponse` API schema.
 class ListSessionToolsResponse implements SdkJsonModel {
   /// The catalog version.
   final String? version;
@@ -50,9 +48,7 @@ class ListSessionToolsResponse implements SdkJsonModel {
 class SessionTool implements SdkJsonModel {
   /// The provider-qualified tool name. Pass it as `tool` to invoke the tool.
   final String? name;
-  /// Optional `string` value serialized in the `title` wire field.
   final String? title;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
   /// The JSON Schema for the tool's `arguments`.
   final Map<String, Object?>? inputSchema;
@@ -67,7 +63,6 @@ class SessionTool implements SdkJsonModel {
   final String? version;
   /// Whether the tool can run alongside other calls in one invoke request.
   final bool? parallelizable;
-  /// Optional `boolean` value serialized in the `streamingSafe` wire field.
   final bool? streamingSafe;
 
   const SessionTool({

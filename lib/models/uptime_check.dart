@@ -3,8 +3,6 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `Check` API schema.
 class Check implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the check.
   final String? id;

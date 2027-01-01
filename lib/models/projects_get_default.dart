@@ -3,10 +3,7 @@
 
 part of 'projects.dart';
 
-// projects domain models
-/// Typed representation of the `DefaultProject` API schema.
 class DefaultProject implements SdkJsonModel {
-  /// Optional API value serialized in the `project` wire field.
   final Project? project;
 
   const DefaultProject({this.project});

@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Image payload (for example base64-encoded bytes).
 class MessagesImageSourceParam implements SdkJsonModel {
   /// Source kind (for example `base64`).

@@ -3,8 +3,6 @@
 
 part of 'reserved_ipv6_actions.dart';
 
-// reserved_ipv6_actions domain models
-/// Optional object value serialized in the `action` wire field.
 class ReservedIpv6ActionAction implements SdkJsonModel {
   /// A unique numeric ID that can be used to identify and reference an action.
   final int? id;
@@ -21,7 +19,6 @@ class ReservedIpv6ActionAction implements SdkJsonModel {
   final int? resourceId;
   /// The type of resource that the action is being taken on.
   final String? resourceType;
-  /// Optional object value serialized in the `region` wire field.
   final Region? region;
   /// The slug identifier for the region the resource is located in.
   final String? regionSlug;
@@ -98,9 +95,7 @@ class ReservedIpv6ActionAction implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpv6Action` API schema.
 class ReservedIpv6Action implements SdkJsonModel {
-  /// Optional object value serialized in the `action` wire field.
   final ReservedIpv6ActionAction? action;
 
   const ReservedIpv6Action({this.action});
@@ -121,7 +116,6 @@ class ReservedIpv6Action implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpv6ActionAssign` API schema.
 class ReservedIpv6ActionAssign implements SdkJsonModel {
   /// The type of action to initiate for the reserved IPv6.
   final ReservedIpv6ActionTypeType type;
@@ -159,25 +153,12 @@ sealed class ReservedIPv6ActionsPostBody extends SdkUnion {
   const ReservedIPv6ActionsPostBody();
   factory ReservedIPv6ActionsPostBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ReservedIpv6ActionUnassign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIPv6ActionsPostBodyIpv6ActionUnassign(value); }
-      } catch (_) {}
-      try {
-        final value = ReservedIpv6ActionAssign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIPv6ActionsPostBodyIpv6ActionAssign(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<ReservedIPv6ActionsPostBody>(json, [
+        () => ReservedIPv6ActionsPostBodyIpv6ActionUnassign(ReservedIpv6ActionUnassign.fromJson(json)),
+        () => ReservedIPv6ActionsPostBodyIpv6ActionAssign(ReservedIpv6ActionAssign.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return ReservedIPv6ActionsPostBodyIpv6ActionUnassign(
-        ReservedIpv6ActionUnassign.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return ReservedIPv6ActionsPostBodyIpv6ActionAssign(
-        ReservedIpv6ActionAssign.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {"unassign", "assign"}.contains(json["type"])
     ) {
@@ -207,7 +188,6 @@ final class UnknownReservedIPv6ActionsPostBody extends ReservedIPv6ActionsPostBo
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `ReservedIpv6ActionType` API schema.
 class ReservedIpv6ActionType implements SdkJsonModel {
   /// The type of action to initiate for the reserved IPv6.
   final ReservedIpv6ActionTypeType type;
@@ -233,7 +213,6 @@ class ReservedIpv6ActionType implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ReservedIpv6ActionUnassign` API schema.
 class ReservedIpv6ActionUnassign implements SdkJsonModel {
   /// The type of action to initiate for the reserved IPv6.
   final ReservedIpv6ActionTypeType type;

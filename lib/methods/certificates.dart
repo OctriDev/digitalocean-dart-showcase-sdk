@@ -39,7 +39,6 @@ Future<AllCertificates> certificatesList(ClientConfig config,
       .data;
 }
 
-
 /// Creates a certificate from a user-generated certificate and private key or requests one from Let's Encrypt. Set
 /// `type` to `custom` and provide `private_key` and `leaf_certificate`, or set it to `lets_encrypt` and provide
 /// `dns_names`; both request types require `name`. A Let's Encrypt certificate starts in the `pending` state and
@@ -67,7 +66,6 @@ Future<NewCertificate> certificatesCreate(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
 ///
 /// [certificateId] A unique identifier for a certificate.
@@ -77,7 +75,7 @@ Future<ExistingCertificate> certificatesGet(ClientConfig config,
 
   return (await sdkRequest<ExistingCertificate>('GET',
           '/v2/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}',
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}',
           config: config,
           operationId: 'certificatesGet',
           fromJsonRaw: (value) => ExistingCertificate.fromJson(value as Map<String, dynamic>),
@@ -92,7 +90,6 @@ Future<ExistingCertificate> certificatesGet(ClientConfig config,
       .data;
 }
 
-
 /// To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
 ///
 /// [certificateId] A unique identifier for a certificate.
@@ -102,7 +99,7 @@ Future<void> certificatesDelete(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/certificates'
-'/${SdkUtils.pathSegment('certificate_id', certificateId)}',
+              '/${SdkUtils.pathSegment('certificate_id', certificateId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'certificatesDelete',

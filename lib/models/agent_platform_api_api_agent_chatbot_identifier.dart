@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
 /// Agent Chatbot Identifier
 class ApiAgentChatbotIdentifier implements SdkJsonModel {
   /// Agent chatbot identifier

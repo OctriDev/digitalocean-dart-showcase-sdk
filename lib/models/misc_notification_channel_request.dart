@@ -3,7 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// Create or update body for a notification channel. Provide a `name` and
 /// exactly one of `email`, `slack`, or `webhook`.
 /// Secret fields are write-only: send the full value to set or rotate; omit the

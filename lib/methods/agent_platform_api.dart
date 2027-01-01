@@ -37,7 +37,6 @@ Future<ApiListAgentsOutputPublic> genaiListAgents(ClientConfig config,
       .data;
 }
 
-
 /// Creates a new agent in the specified project and region. Configure the agent with fields such as `name`,
 /// `instruction`, and `model_uuid`, and optionally attach knowledge bases or MCP servers. A 200 response returns the
 /// newly created agent object.
@@ -50,26 +49,16 @@ Future<ApiListAgentsOutputPublic> genaiListAgents(ClientConfig config,
 /// [description] A text description of the agent, not used in inference
 /// [instruction] Agent instruction. Instructions help your agent to perform its
 ///   job effectively. See [Write Effective Agent
-///   Instructions](https://docs.digitalocean.com/products/genai-platform/concepts
-///   /best-practices/#agent-instructions) for best practices.
+///   Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
+///   for best practices.
 /// [knowledgeBaseUuid] Ids of the knowledge base(s) to attach to the agent
 /// [mcpServers] MCP (Model Context Protocol) servers to attach to the agent
-/// [modelProviderKeyUuid] Optional `string` value serialized in the
-///   `model_provider_key_uuid` wire field.
-/// [modelRouterUuid] Optional `string` value serialized in the
-///   `model_router_uuid` wire field.
 /// [modelUuid] Identifier for the foundation model.
 /// [name] Agent name
 /// [openAiKeyUuid] Optional OpenAI API key ID to use with OpenAI models
 /// [projectId] The id of the DigitalOcean project this agent will belong to
-/// [reasoningEffort] Optional `string` value serialized in the
-///   `reasoning_effort` wire field.
 /// [region] The DigitalOcean region to deploy your agent in
-/// [routerPresetSlug] Optional `string` value serialized in the
-///   `router_preset_slug` wire field.
 /// [tags] Agent tag to organize related resources
-/// [thinkingTokenBudget] Optional `int64`-formatted value serialized in the
-///   `thinking_token_budget` wire field.
 /// [webFetchEnabled] Whether the agent can use the built-in web_fetch tool to
 ///   retrieve content from public web pages.
 /// [webSearchEnabled] Whether the agent can use the built-in web_search tool to
@@ -132,7 +121,6 @@ Future<ApiCreateAgentOutput> genaiCreateAgent(ClientConfig config,
       .data;
 }
 
-
 /// To list all agent API keys, send a GET request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
 ///
 /// [agentUuid] Agent id
@@ -145,7 +133,7 @@ Future<ApiListAgentAPIKeysOutput> genaiListAgentApiKeys(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListAgentAPIKeysOutput>('GET',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/api_keys',
+              '/api_keys',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListAgentApiKeys',
@@ -161,7 +149,6 @@ Future<ApiListAgentAPIKeysOutput> genaiListAgentApiKeys(ClientConfig config,
       .data;
 }
 
-
 /// To create an agent API key, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
 ///
 /// [agentUuid] Agent id
@@ -174,7 +161,7 @@ Future<ApiCreateAgentAPIKeyOutput> genaiCreateAgentApiKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateAgentAPIKeyOutput>('POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/api_keys',
+              '/api_keys',
           config: config,
           body: {
             'agent_uuid': SdkUtils.optional(agentUuid_2),
@@ -192,7 +179,6 @@ Future<ApiCreateAgentAPIKeyOutput> genaiCreateAgentApiKey(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Replaces the configurable details of an API key for an agent. Use the agent and API key identifiers to select the
 /// key, and supply `name` in the optional request body to set its name. A 200 response returns the API key information.
@@ -213,7 +199,7 @@ Future<ApiUpdateAgentAPIKeyOutput> genaiUpdateAgentApiKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateAgentAPIKeyOutput>('PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           body: {
             'agent_uuid': SdkUtils.optional(agentUuid_2),
@@ -233,7 +219,6 @@ Future<ApiUpdateAgentAPIKeyOutput> genaiUpdateAgentApiKey(ClientConfig config,
       .data;
 }
 
-
 /// To delete an API key for an agent, send a DELETE request to
 /// `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}`.
 ///
@@ -245,7 +230,7 @@ Future<ApiDeleteAgentAPIKeyOutput> genaiDeleteAgentApiKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteAgentAPIKeyOutput>('DELETE',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiDeleteAgentApiKey',
           fromJsonRaw: (value) => ApiDeleteAgentAPIKeyOutput.fromJson(value as Map<String, dynamic>),
@@ -260,7 +245,6 @@ Future<ApiDeleteAgentAPIKeyOutput> genaiDeleteAgentApiKey(ClientConfig config,
       .data;
 }
 
-
 /// To regenerate an agent API key, send a PUT request to
 /// `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}/regenerate`.
 ///
@@ -273,8 +257,8 @@ Future<ApiRegenerateAgentAPIKeyOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiRegenerateAgentAPIKeyOutput>('PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}'
-'/regenerate',
+              '/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}'
+              '/regenerate',
           config: config,
           operationId: 'genaiRegenerateAgentApiKey',
           fromJsonRaw: (value) => ApiRegenerateAgentAPIKeyOutput.fromJson(value as Map<String, dynamic>),
@@ -288,7 +272,6 @@ Future<ApiRegenerateAgentAPIKeyOutput>
           }))
       .data;
 }
-
 
 /// To create a function route for an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/functions`.
 ///
@@ -315,7 +298,7 @@ Future<ApiLinkAgentFunctionOutput> genaiAttachAgentFunction(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiLinkAgentFunctionOutput>('POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/functions',
+              '/functions',
           config: config,
           body: {
             'agent_uuid': SdkUtils.optional(agentUuid_2),
@@ -338,7 +321,6 @@ Future<ApiLinkAgentFunctionOutput> genaiAttachAgentFunction(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the function route, send a PUT request to `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
 ///
@@ -370,7 +352,7 @@ Future<ApiUpdateAgentFunctionOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateAgentFunctionOutput>('PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/functions/${SdkUtils.pathSegment('function_uuid', functionUuid)}',
+              '/functions/${SdkUtils.pathSegment('function_uuid', functionUuid)}',
           config: config,
           body: {
             'agent_uuid': SdkUtils.optional(agentUuid_2),
@@ -395,7 +377,6 @@ Future<ApiUpdateAgentFunctionOutput>
       .data;
 }
 
-
 /// To delete a function route from an agent, send a DELETE request to
 /// `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
 ///
@@ -409,7 +390,7 @@ Future<ApiUnlinkAgentFunctionOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUnlinkAgentFunctionOutput>('DELETE',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/functions/${SdkUtils.pathSegment('function_uuid', functionUuid)}',
+              '/functions/${SdkUtils.pathSegment('function_uuid', functionUuid)}',
           config: config,
           operationId: 'genaiDetachAgentFunction',
           fromJsonRaw: (value) => ApiUnlinkAgentFunctionOutput.fromJson(value as Map<String, dynamic>),
@@ -424,7 +405,6 @@ Future<ApiUnlinkAgentFunctionOutput>
       .data;
 }
 
-
 /// To attach guardrails to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/guardrails`.
 ///
 /// [agentUuid] The UUID of the agent.
@@ -438,7 +418,7 @@ Future<ApiLinkAgentGuardrailOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiLinkAgentGuardrailOutput>('POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/guardrails',
+              '/guardrails',
           config: config,
           body: {
             'agent_uuid': SdkUtils.optional(agentUuid_2),
@@ -457,7 +437,6 @@ Future<ApiLinkAgentGuardrailOutput>
       .data;
 }
 
-
 /// To detach a guardrail from an agent, send a DELETE request to
 /// `/v2/gen-ai/agents/{agent_uuid}/guardrails/{guardrail_uuid}`.
 ///
@@ -470,7 +449,7 @@ Future<ApiUnlinkAgentGuardrailOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUnlinkAgentGuardrailOutput>('DELETE',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/guardrails/${SdkUtils.pathSegment('guardrail_uuid', guardrailUuid)}',
+              '/guardrails/${SdkUtils.pathSegment('guardrail_uuid', guardrailUuid)}',
           config: config,
           operationId: 'genaiDetachAgentGuardrail',
           fromJsonRaw: (value) => ApiUnlinkAgentGuardrailOutput.fromJson(value as Map<String, dynamic>),
@@ -485,7 +464,6 @@ Future<ApiUnlinkAgentGuardrailOutput>
       .data;
 }
 
-
 /// To attach knowledge bases to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases`
 ///
 /// [agentUuid] A unique identifier for an agent.
@@ -493,7 +471,7 @@ Future<ApiLinkKnowledgeBaseOutput> genaiAttachKnowledgeBases(ClientConfig config
     {required String agentUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiLinkKnowledgeBaseOutput>('POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/knowledge_bases',
+              '/knowledge_bases',
           config: config,
           operationId: 'genaiAttachKnowledgeBases',
           fromJsonRaw: (value) => ApiLinkKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
@@ -508,7 +486,6 @@ Future<ApiLinkKnowledgeBaseOutput> genaiAttachKnowledgeBases(ClientConfig config
       .data;
 }
 
-
 /// To attach a knowledge base to an agent, send a POST request to
 /// `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}`
 ///
@@ -520,8 +497,8 @@ Future<ApiLinkKnowledgeBaseOutput> genaiAttachKnowledgeBase(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiLinkKnowledgeBaseOutput>('POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/knowledge_bases'
-'/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
+              '/knowledge_bases'
+              '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
           config: config,
           operationId: 'genaiAttachKnowledgeBase',
           fromJsonRaw: (value) => ApiLinkKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
@@ -536,7 +513,6 @@ Future<ApiLinkKnowledgeBaseOutput> genaiAttachKnowledgeBase(ClientConfig config,
       .data;
 }
 
-
 /// To detach a knowledge base from an agent, send a DELETE request to
 /// `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}`.
 ///
@@ -549,8 +525,8 @@ Future<ApiUnlinkKnowledgeBaseOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUnlinkKnowledgeBaseOutput>('DELETE',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
-'/knowledge_bases'
-'/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
+              '/knowledge_bases'
+              '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
           config: config,
           operationId: 'genaiDetachKnowledgeBase',
           fromJsonRaw: (value) => ApiUnlinkKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
@@ -565,7 +541,6 @@ Future<ApiUnlinkKnowledgeBaseOutput>
       .data;
 }
 
-
 /// Links a child agent as a route on a parent agent. Use the `parent_agent_uuid` and `child_agent_uuid` path parameters
 /// to identify the agents, and optionally provide `if_case` and `route_name` to configure the route. The response
 /// identifies the linked parent and child agents.
@@ -576,7 +551,6 @@ Future<ApiUnlinkKnowledgeBaseOutput>
 /// [parentAgentUuid] A unique identifier for the parent agent.
 /// [childAgentUuid] Routed agent id
 /// [childAgentUuid_2] Routed agent id
-/// [ifCase] Optional `string` value serialized in the `if_case` wire field.
 /// [parentAgentUuid_2] A unique identifier for the parent agent.
 /// [routeName] Name of route
 Future<ApiLinkAgentOutput> genaiAttachAgent(ClientConfig config,
@@ -589,9 +563,9 @@ Future<ApiLinkAgentOutput> genaiAttachAgent(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiLinkAgentOutput>('POST',
           '/v2/gen-ai/agents'
-'/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
-'/child_agents'
-'/${SdkUtils.pathSegment('child_agent_uuid', childAgentUuid)}',
+              '/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
+              '/child_agents'
+              '/${SdkUtils.pathSegment('child_agent_uuid', childAgentUuid)}',
           config: config,
           body: {
             'child_agent_uuid': SdkUtils.optional(childAgentUuid_2),
@@ -611,7 +585,6 @@ Future<ApiLinkAgentOutput> genaiAttachAgent(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update an agent route for an agent, send a PUT request to
 /// `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
@@ -634,9 +607,9 @@ Future<ApiUpdateLinkedAgentOutput> genaiUpdateAttachedAgent(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateLinkedAgentOutput>('PUT',
           '/v2/gen-ai/agents'
-'/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
-'/child_agents'
-'/${SdkUtils.pathSegment('child_agent_uuid', childAgentUuid)}',
+              '/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
+              '/child_agents'
+              '/${SdkUtils.pathSegment('child_agent_uuid', childAgentUuid)}',
           config: config,
           body: {
             'child_agent_uuid': SdkUtils.optional(childAgentUuid_2),
@@ -658,7 +631,6 @@ Future<ApiUpdateLinkedAgentOutput> genaiUpdateAttachedAgent(ClientConfig config,
       .data;
 }
 
-
 /// To delete an agent route from a parent agent, send a DELETE request to
 /// `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
 ///
@@ -670,9 +642,9 @@ Future<ApiUnlinkAgentOutput> genaiDetachAgent(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUnlinkAgentOutput>('DELETE',
           '/v2/gen-ai/agents'
-'/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
-'/child_agents'
-'/${SdkUtils.pathSegment('child_agent_uuid', childAgentUuid)}',
+              '/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
+              '/child_agents'
+              '/${SdkUtils.pathSegment('child_agent_uuid', childAgentUuid)}',
           config: config,
           operationId: 'genaiDetachAgent',
           fromJsonRaw: (value) => ApiUnlinkAgentOutput.fromJson(value as Map<String, dynamic>),
@@ -686,7 +658,6 @@ Future<ApiUnlinkAgentOutput> genaiDetachAgent(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object
 /// containing the agent.
@@ -710,7 +681,6 @@ Future<ApiGetAgentOutput> genaiGetAgent(ClientConfig config,
       .data;
 }
 
-
 /// Replaces the configuration of an existing agent. Supply the fields you want to change, such as `name`,
 /// `instruction`, or `model_uuid`; all listed body fields are optional. The response includes the updated agent object.
 ///
@@ -718,8 +688,6 @@ Future<ApiGetAgentOutput> genaiGetAgent(ClientConfig config,
 /// the agent.
 ///
 /// [uuid] Unique agent id
-/// [agentLogInsightsEnabled] Optional `boolean` value serialized in the
-///   `agent_log_insights_enabled` wire field.
 /// [allowedDomains] Optional list of allowed domains for the chatbot - Must use
 ///   fully qualified domain name (FQDN) such as https://example.com
 /// [anthropicKeyUuid] Optional anthropic key uuid for use with anthropic models
@@ -729,8 +697,8 @@ Future<ApiGetAgentOutput> genaiGetAgent(ClientConfig config,
 /// [description] Agent description
 /// [instruction] Agent instruction. Instructions help your agent to perform its
 ///   job effectively. See [Write Effective Agent
-///   Instructions](https://docs.digitalocean.com/products/genai-platform/concepts
-///   /best-practices/#agent-instructions) for best practices.
+///   Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
+///   for best practices.
 /// [k] How many results should be considered from an attached knowledge base
 /// [maxTokens] Specifies the maximum number of tokens the model can process in
 ///   a single input or output, set as a number between 1 and 512. This determines
@@ -738,29 +706,19 @@ Future<ApiGetAgentOutput> genaiGetAgent(ClientConfig config,
 /// [mcpServers] MCP (Model Context Protocol) servers to attach to the agent
 /// [modelProviderKeyUuid] Optional Model Provider uuid for use with provider
 ///   models
-/// [modelRouterUuid] Optional `string` value serialized in the
-///   `model_router_uuid` wire field.
 /// [modelUuid] Identifier for the foundation model.
 /// [name] Agent name
 /// [openAiKeyUuid] Optional OpenAI key uuid for use with OpenAI models
 /// [projectId] The id of the DigitalOcean project this agent will belong to
-/// [provideCitations] Optional `boolean` value serialized in the
-///   `provide_citations` wire field.
-/// [reasoningEffort] Optional `string` value serialized in the
-///   `reasoning_effort` wire field.
 /// [retrievalMethod] - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is
 ///   unknown - RETRIEVAL_METHOD_REWRITE: The retrieval method is rewrite -
 ///   RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step back -
 ///   RETRIEVAL_METHOD_SUB_QUERIES: The retrieval method is sub queries -
 ///   RETRIEVAL_METHOD_NONE: The retrieval method is none
-/// [routerPresetSlug] Optional `string` value serialized in the
-///   `router_preset_slug` wire field.
 /// [tags] A set of abitrary tags to organize your agent
 /// [temperature] Controls the model’s creativity, specified as a number between
 ///   0 and 1. Lower values produce more predictable and conservative responses,
 ///   while higher values encourage creativity and variation.
-/// [thinkingTokenBudget] Optional `int64`-formatted value serialized in the
-///   `thinking_token_budget` wire field.
 /// [topP] Defines the cumulative probability threshold for word selection,
 ///   specified as a number between 0 and 1. Higher values allow for more diverse
 ///   outputs, while lower values ensure focused and coherent responses.
@@ -846,7 +804,6 @@ Future<ApiUpdateAgentOutput> genaiUpdateAgent(ClientConfig config,
       .data;
 }
 
-
 /// To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`.
 ///
 /// [uuid] Unique agent id
@@ -867,7 +824,6 @@ Future<ApiDeleteAgentOutput> genaiDeleteAgent(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To view agent routes for an agent, send a GET requtest to `/v2/gen-ai/agents/{uuid}/child_agents`.
 ///
@@ -890,7 +846,6 @@ Future<ApiGetChildrenOutput> genaiGetAgentChildren(ClientConfig config,
       .data;
 }
 
-
 /// Check whether an agent is public or private. To update the agent status, send a PUT request to
 /// `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
 ///
@@ -910,7 +865,7 @@ Future<ApiUpdateAgentDeploymentVisbilityOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateAgentDeploymentVisbilityOutput>('PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('uuid', uuid)}'
-'/deployment_visibility',
+              '/deployment_visibility',
           config: config,
           body: {
             'uuid': SdkUtils.optional(uuid_2),
@@ -928,7 +883,6 @@ Future<ApiUpdateAgentDeploymentVisbilityOutput>
           }))
       .data;
 }
-
 
 /// To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage metrics for the specified
 /// agent within the provided time range.
@@ -959,7 +913,6 @@ Future<ApiGetAgentUsageOutput> genaiGetAgentUsage(ClientConfig config,
       .data;
 }
 
-
 /// To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`.
 ///
 /// [uuid] Agent uuid
@@ -986,7 +939,6 @@ Future<ApiListAgentVersionsOutput> genaiListAgentVersions(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update to a specific agent version, send a PUT request to `/v2/gen-ai/agents/{uuid}/versions`.
 ///
@@ -1019,7 +971,6 @@ Future<ApiRollbackToAgentVersionOutput>
       .data;
 }
 
-
 /// To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
 ///
 /// [page] Page number.
@@ -1042,7 +993,6 @@ Future<ApiListAnthropicAPIKeysOutput> genaiListAnthropicApiKeys(ClientConfig con
           }))
       .data;
 }
-
 
 /// To create an Anthropic API key, send a POST request to `/v2/gen-ai/anthropic/keys`.
 ///
@@ -1070,7 +1020,6 @@ Future<ApiCreateAnthropicAPIKeyOutput> genaiCreateAnthropicApiKey(ClientConfig c
       .data;
 }
 
-
 /// To retrieve details of an Anthropic API key, send a GET request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
 ///
 /// [apiKeyUuid] API key ID
@@ -1078,7 +1027,7 @@ Future<ApiGetAnthropicAPIKeyOutput> genaiGetAnthropicApiKey(ClientConfig config,
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetAnthropicAPIKeyOutput>('GET',
           '/v2/gen-ai/anthropic/keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiGetAnthropicApiKey',
           fromJsonRaw: (value) => ApiGetAnthropicAPIKeyOutput.fromJson(value as Map<String, dynamic>),
@@ -1092,7 +1041,6 @@ Future<ApiGetAnthropicAPIKeyOutput> genaiGetAnthropicApiKey(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update an Anthropic API key, send a PUT request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
 ///
@@ -1109,7 +1057,7 @@ Future<ApiUpdateAnthropicAPIKeyOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateAnthropicAPIKeyOutput>('PUT',
           '/v2/gen-ai/anthropic/keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           body: {
             'api_key': SdkUtils.optional(apiKey),
@@ -1129,7 +1077,6 @@ Future<ApiUpdateAnthropicAPIKeyOutput>
       .data;
 }
 
-
 /// To delete an Anthropic API key, send a DELETE request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
 ///
 /// [apiKeyUuid] API key ID
@@ -1137,7 +1084,7 @@ Future<ApiDeleteAnthropicAPIKeyOutput> genaiDeleteAnthropicApiKey(ClientConfig c
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteAnthropicAPIKeyOutput>('DELETE',
           '/v2/gen-ai/anthropic/keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiDeleteAnthropicApiKey',
           fromJsonRaw: (value) => ApiDeleteAnthropicAPIKeyOutput.fromJson(value as Map<String, dynamic>),
@@ -1151,7 +1098,6 @@ Future<ApiDeleteAnthropicAPIKeyOutput> genaiDeleteAnthropicApiKey(ClientConfig c
           }))
       .data;
 }
-
 
 /// Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
 ///
@@ -1168,7 +1114,7 @@ Future<ApiListAgentsByAnthropicKeyOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListAgentsByAnthropicKeyOutput>('GET',
           '/v2/gen-ai/anthropic/keys/${SdkUtils.pathSegment('uuid', uuid)}'
-'/agents',
+              '/agents',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListAgentsByAnthropicKey',
@@ -1183,7 +1129,6 @@ Future<ApiListAgentsByAnthropicKeyOutput>
           }))
       .data;
 }
-
 
 /// To list custom models, send a GET request to `/v2/gen-ai/custom_models`.
 ///
@@ -1212,7 +1157,6 @@ Future<ApiListCustomModelsOutputPublic>
           }))
       .data;
 }
-
 
 /// To import a custom model, send a POST request to `/v2/gen-ai/custom_models/import`.
 ///
@@ -1263,7 +1207,6 @@ Future<ApiImportCustomModelOutputPublic>
       .data;
 }
 
-
 /// To retrieve details of a custom model, send a GET request to `/v2/gen-ai/custom_models/{uuid}`.
 ///
 /// [uuid] UUID of the custom model to retrieve
@@ -1284,7 +1227,6 @@ Future<ApiGetCustomModelOutputPublic> genaiGetCustomModel(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`.
 ///
@@ -1307,7 +1249,6 @@ Future<ApiDeleteCustomModelOutputPublic> genaiDeleteCustomModel(ClientConfig con
       .data;
 }
 
-
 /// Updates metadata for a custom model identified by its UUID. Supply any metadata fields you want to change; non-empty
 /// `input_modalities` and `output_modalities` lists replace the existing lists and are supported only for
 /// Spaces-imported models. A 200 response returns the updated custom model.
@@ -1315,16 +1256,10 @@ Future<ApiDeleteCustomModelOutputPublic> genaiDeleteCustomModel(ClientConfig con
 /// To update custom model metadata, send a PATCH request to `/v2/gen-ai/custom_models/{uuid}/metadata`.
 ///
 /// [uuid] UUID of the custom model to update
-/// [description] Optional `string` value serialized in the `description` wire
-///   field.
 /// [inputModalities] Optional new input modalities for the model (replaces
 ///   existing list when non-empty). Spaces-imported models only.
-/// [license] Optional `string` value serialized in the `license` wire field.
-/// [name] Optional `string` value serialized in the `name` wire field.
 /// [outputModalities] Optional new output modalities for the model (replaces
 ///   existing list when non-empty). Spaces-imported models only.
-/// [parameters] Optional `uint64`-formatted value serialized in the
-///   `parameters` wire field.
 /// [tags] User-defined tags for organizing models
 /// [uuid_2] UUID of the custom model to update
 Future<ApiUpdateCustomModelMetadataOutputPublic>
@@ -1341,7 +1276,7 @@ Future<ApiUpdateCustomModelMetadataOutputPublic>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateCustomModelMetadataOutputPublic>('PATCH',
           '/v2/gen-ai/custom_models/${SdkUtils.pathSegment('uuid', uuid)}'
-'/metadata',
+              '/metadata',
           config: config,
           body: {
             'description': SdkUtils.optional(description),
@@ -1365,7 +1300,6 @@ Future<ApiUpdateCustomModelMetadataOutputPublic>
           }))
       .data;
 }
-
 
 /// To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`.
 ///
@@ -1399,7 +1333,6 @@ Future<ApiListEvaluationDatasetsOutput>
       .data;
 }
 
-
 /// Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the dataset row format and
 /// `dataset_type` to identify its type; both fields have defaults when omitted. Include `file_upload_dataset` to
 /// associate an uploaded file with the dataset.
@@ -1409,8 +1342,6 @@ Future<ApiListEvaluationDatasetsOutput>
 /// [datasetParadigm] EvaluationDatasetParadigm is the row/content shape of a
 ///   dataset, orthogonal to the surface in EvaluationDatasetType (e.g. a model
 ///   dataset can be single- or multi-turn).
-/// [datasetType] Optional enumerated value serialized in the `dataset_type`
-///   wire field.
 /// [fileUploadDataset] File to upload as data source for knowledge base.
 /// [name] The name of the agent evaluation dataset.
 Future<ApiCreateEvaluationDatasetOutput>
@@ -1442,7 +1373,6 @@ Future<ApiCreateEvaluationDatasetOutput>
       .data;
 }
 
-
 /// To create presigned URLs for evaluation dataset file upload, send a POST request to
 /// `/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls`.
 ///
@@ -1467,7 +1397,6 @@ Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateEvaluationDa
         .data;
   }
 
-
 /// To delete an evaluation dataset, send a DELETE request to `/v2/genai/evaluation_datasets/{dataset_uuid}`. This works
 /// for both model and agent evaluation datasets.
 ///
@@ -1476,7 +1405,7 @@ Future<Map<String, dynamic>> genaiDeleteEvaluationDataset(ClientConfig config,
     {required String datasetUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('DELETE',
           '/v2/gen-ai/evaluation_datasets'
-'/${SdkUtils.pathSegment('dataset_uuid', datasetUuid)}',
+              '/${SdkUtils.pathSegment('dataset_uuid', datasetUuid)}',
           config: config,
           operationId: 'genaiDeleteEvaluationDataset',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -1491,7 +1420,6 @@ Future<Map<String, dynamic>> genaiDeleteEvaluationDataset(ClientConfig config,
       .data;
 }
 
-
 /// To get a presigned download URL for an evaluation dataset, send a GET request to
 /// `/v2/genai/evaluation_datasets/{dataset_uuid}/download_url`.
 ///
@@ -1500,7 +1428,7 @@ Future<ApiGetEvaluationDatasetDownloadURLOutput> genaiGetEvaluationDatasetDownlo
     {required String datasetUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetEvaluationDatasetDownloadURLOutput>('GET',
           '/v2/gen-ai/evaluation_datasets'
-'/${SdkUtils.pathSegment('dataset_uuid', datasetUuid)}/download_url',
+              '/${SdkUtils.pathSegment('dataset_uuid', datasetUuid)}/download_url',
           config: config,
           operationId: 'genaiGetEvaluationDatasetDownloadUrl',
           fromJsonRaw: (value) => ApiGetEvaluationDatasetDownloadURLOutput.fromJson(value as Map<String, dynamic>),
@@ -1514,7 +1442,6 @@ Future<ApiGetEvaluationDatasetDownloadURLOutput> genaiGetEvaluationDatasetDownlo
           }))
       .data;
 }
-
 
 /// To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
 Future<ApiListEvaluationMetricsOutput> genaiListEvaluationMetrics(ClientConfig config,
@@ -1535,7 +1462,6 @@ Future<ApiListEvaluationMetricsOutput> genaiListEvaluationMetrics(ClientConfig c
       .data;
 }
 
-
 /// Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`, and `config` to define
 /// the metric and the judge instructions; prompt and model response are included in the judge context. Set
 /// `requires_ground_truth` in `config` when each evaluation row must provide ground truth.
@@ -1546,10 +1472,6 @@ Future<ApiListEvaluationMetricsOutput> genaiListEvaluationMetrics(ClientConfig c
 /// [config_] Configuration for a custom model-evaluation metric scored by an
 ///   LLM judge. Prompt and model response are always included in the judge
 ///   context.
-/// [description] Optional `string` value serialized in the `description` wire
-///   field.
-/// [metricName] Optional `string` value serialized in the `metric_name` wire
-///   field.
 Future<ApiCreateCustomEvaluationMetricOutput>
     genaiCreateCustomEvaluationMetric(ClientConfig config,
         {ApiCustomEvaluationMetricConfig? config_,
@@ -1577,7 +1499,6 @@ Future<ApiCreateCustomEvaluationMetricOutput>
       .data;
 }
 
-
 /// Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid` to identify the metric
 /// and provide the metric fields you want to update. The update issues a new metric UUID.
 ///
@@ -1588,12 +1509,6 @@ Future<ApiCreateCustomEvaluationMetricOutput>
 /// [config_] Configuration for a custom model-evaluation metric scored by an
 ///   LLM judge. Prompt and model response are always included in the judge
 ///   context.
-/// [description] Optional `string` value serialized in the `description` wire
-///   field.
-/// [metricName] Optional `string` value serialized in the `metric_name` wire
-///   field.
-/// [metricUuid_2] Optional `string` value serialized in the `metric_uuid` wire
-///   field.
 Future<ApiUpdateCustomEvaluationMetricOutput>
     genaiUpdateCustomEvaluationMetric(ClientConfig config,
         {required String metricUuid,
@@ -1604,7 +1519,7 @@ Future<ApiUpdateCustomEvaluationMetricOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateCustomEvaluationMetricOutput>('PUT',
           '/v2/gen-ai/custom_evaluation_metrics'
-'/${SdkUtils.pathSegment('metric_uuid', metricUuid)}',
+              '/${SdkUtils.pathSegment('metric_uuid', metricUuid)}',
           config: config,
           body: {
             'config': SdkUtils.optional(config_),
@@ -1625,7 +1540,6 @@ Future<ApiUpdateCustomEvaluationMetricOutput>
       .data;
 }
 
-
 /// To soft-delete a custom model evaluation metric, send a DELETE request to
 /// `/v2/gen-ai/custom_evaluation_metrics/{metric_uuid}`.
 ///
@@ -1634,7 +1548,7 @@ Future<Map<String, dynamic>> genaiDeleteCustomEvaluationMetric(ClientConfig conf
     {required String metricUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('DELETE',
           '/v2/gen-ai/custom_evaluation_metrics'
-'/${SdkUtils.pathSegment('metric_uuid', metricUuid)}',
+              '/${SdkUtils.pathSegment('metric_uuid', metricUuid)}',
           config: config,
           operationId: 'genaiDeleteCustomEvaluationMetric',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -1648,7 +1562,6 @@ Future<Map<String, dynamic>> genaiDeleteCustomEvaluationMetric(ClientConfig conf
           }))
       .data;
 }
-
 
 /// To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`.
 ///
@@ -1685,7 +1598,6 @@ Future<ApiRunEvaluationTestCaseOutput>
       .data;
 }
 
-
 /// To retrive information about an existing evaluation run, send a GET request to
 /// `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}`.
 ///
@@ -1694,7 +1606,7 @@ Future<ApiGetEvaluationRunOutput> genaiGetEvaluationRun(ClientConfig config,
     {required String evaluationRunUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetEvaluationRunOutput>('GET',
           '/v2/gen-ai/evaluation_runs'
-'/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}',
+              '/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}',
           config: config,
           operationId: 'genaiGetEvaluationRun',
           fromJsonRaw: (value) => ApiGetEvaluationRunOutput.fromJson(value as Map<String, dynamic>),
@@ -1708,7 +1620,6 @@ Future<ApiGetEvaluationRunOutput> genaiGetEvaluationRun(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve results of an evaluation run, send a GET request to
 /// `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results`.
@@ -1724,8 +1635,8 @@ Future<ApiGetEvaluationRunResultsOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetEvaluationRunResultsOutput>('GET',
           '/v2/gen-ai/evaluation_runs'
-'/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}'
-'/results',
+              '/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}'
+              '/results',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiGetEvaluationRunResults',
@@ -1741,7 +1652,6 @@ Future<ApiGetEvaluationRunResultsOutput>
       .data;
 }
 
-
 /// To retrieve results of an evaluation run, send a GET request to
 /// `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results/{prompt_id}`.
 ///
@@ -1754,8 +1664,8 @@ Future<ApiGetEvaluationRunPromptResultsOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetEvaluationRunPromptResultsOutput>('GET',
           '/v2/gen-ai/evaluation_runs'
-'/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}'
-'/results/${SdkUtils.pathSegment('prompt_id', promptId)}',
+              '/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}'
+              '/results/${SdkUtils.pathSegment('prompt_id', promptId)}',
           config: config,
           operationId: 'genaiGetEvaluationRunPromptResults',
           fromJsonRaw: (value) => ApiGetEvaluationRunPromptResultsOutput.fromJson(value as Map<String, dynamic>),
@@ -1769,7 +1679,6 @@ Future<ApiGetEvaluationRunPromptResultsOutput>
           }))
       .data;
 }
-
 
 /// To list all evaluation test cases, send a GET request to `/v2/gen-ai/evaluation_test_cases`.
 Future<ApiListEvaluationTestCasesOutput> genaiListEvaluationTestCases(ClientConfig config,
@@ -1790,21 +1699,16 @@ Future<ApiListEvaluationTestCasesOutput> genaiListEvaluationTestCases(ClientConf
       .data;
 }
 
-
 /// Creates an evaluation test case for a dataset in a workspace. Supply the test case name and any applicable
 /// `dataset_uuid`, `workspace_uuid`, metrics, or star metric configuration. A 200 response returns the new test case
 /// UUID.
 ///
 /// To create an evaluation test-case send a POST request to `/v2/gen-ai/evaluation_test_cases`.
 ///
-/// [agentWorkspaceName] Optional `string` value serialized in the
-///   `agent_workspace_name` wire field.
 /// [datasetUuid] Dataset against which the test‑case is executed.
 /// [description] Description of the test case.
 /// [metrics] Full metric list to use for evaluation test case.
 /// [name] Name of the test case.
-/// [starMetric] Optional object value serialized in the `star_metric` wire
-///   field.
 /// [workspaceUuid] The workspace uuid.
 Future<ApiCreateEvaluationTestCaseOutput>
     genaiCreateEvaluationTestCase(ClientConfig config,
@@ -1841,7 +1745,6 @@ Future<ApiCreateEvaluationTestCaseOutput>
       .data;
 }
 
-
 /// To list all evaluation runs by test case, send a GET request to
 /// `/v2/gen-ai/evaluation_test_cases/{evaluation_test_case_uuid}/evaluation_runs`.
 ///
@@ -1854,8 +1757,8 @@ Future<ApiListEvaluationRunsByTestCaseOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListEvaluationRunsByTestCaseOutput>('GET',
           '/v2/gen-ai/evaluation_test_cases'
-'/${SdkUtils.pathSegment('evaluation_test_case_uuid', evaluationTestCaseUuid)}'
-'/evaluation_runs',
+              '/${SdkUtils.pathSegment('evaluation_test_case_uuid', evaluationTestCaseUuid)}'
+              '/evaluation_runs',
           config: config,
           query: {'evaluation_test_case_version': evaluationTestCaseVersion},
           operationId: 'genaiListEvaluationRunsByTestCase',
@@ -1871,7 +1774,6 @@ Future<ApiListEvaluationRunsByTestCaseOutput>
       .data;
 }
 
-
 /// To retrive information about an existing evaluation test case, send a GET request to
 /// `/v2/gen-ai/evaluation_test_case/{test_case_uuid}`.
 ///
@@ -1884,7 +1786,7 @@ Future<ApiGetEvaluationTestCaseOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetEvaluationTestCaseOutput>('GET',
           '/v2/gen-ai/evaluation_test_cases'
-'/${SdkUtils.pathSegment('test_case_uuid', testCaseUuid)}',
+              '/${SdkUtils.pathSegment('test_case_uuid', testCaseUuid)}',
           config: config,
           query: {'evaluation_test_case_version': evaluationTestCaseVersion},
           operationId: 'genaiGetEvaluationTestCase',
@@ -1900,7 +1802,6 @@ Future<ApiGetEvaluationTestCaseOutput>
       .data;
 }
 
-
 /// Replaces the configuration of an evaluation test case. Use the `test_case_uuid` path parameter to select the test
 /// case, and provide any configuration fields to update, such as its name, dataset, metrics, or star metric. A 200
 /// response returns the test case UUID and its new version.
@@ -1910,10 +1811,7 @@ Future<ApiGetEvaluationTestCaseOutput>
 /// [testCaseUuid] Test-case UUID to update
 /// [datasetUuid] Dataset against which the test‑case is executed.
 /// [description] Description of the test case.
-/// [metrics] Optional object value serialized in the `metrics` wire field.
 /// [name] Name of the test case.
-/// [starMetric] Optional object value serialized in the `star_metric` wire
-///   field.
 /// [testCaseUuid_2] Test-case UUID to update
 Future<ApiUpdateEvaluationTestCaseOutput>
     genaiUpdateEvaluationTestCase(ClientConfig config,
@@ -1927,7 +1825,7 @@ Future<ApiUpdateEvaluationTestCaseOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateEvaluationTestCaseOutput>('PUT',
           '/v2/gen-ai/evaluation_test_cases'
-'/${SdkUtils.pathSegment('test_case_uuid', testCaseUuid)}',
+              '/${SdkUtils.pathSegment('test_case_uuid', testCaseUuid)}',
           config: config,
           body: {
             'dataset_uuid': SdkUtils.optional(datasetUuid),
@@ -1949,7 +1847,6 @@ Future<ApiUpdateEvaluationTestCaseOutput>
           }))
       .data;
 }
-
 
 /// To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
 ///
@@ -1973,7 +1870,6 @@ Future<ApiListKnowledgeBaseIndexingJobsOutput> genaiListIndexingJobs(ClientConfi
           }))
       .data;
 }
-
 
 /// To start an indexing job for a knowledge base, send a POST request to `/v2/gen-ai/indexing_jobs`.
 ///
@@ -2005,7 +1901,6 @@ Future<ApiStartKnowledgeBaseIndexingJobOutput>
       .data;
 }
 
-
 /// To list all datasources for an indexing job, send a GET request to
 /// `/v2/gen-ai/indexing_jobs/{indexing_job_uuid}/data_sources`.
 ///
@@ -2014,8 +1909,8 @@ Future<ApiListIndexingJobDataSourcesOutput> genaiListIndexingJobDataSources(Clie
     {required String indexingJobUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListIndexingJobDataSourcesOutput>('GET',
           '/v2/gen-ai/indexing_jobs'
-'/${SdkUtils.pathSegment('indexing_job_uuid', indexingJobUuid)}'
-'/data_sources',
+              '/${SdkUtils.pathSegment('indexing_job_uuid', indexingJobUuid)}'
+              '/data_sources',
           config: config,
           operationId: 'genaiListIndexingJobDataSources',
           fromJsonRaw: (value) => ApiListIndexingJobDataSourcesOutput.fromJson(value as Map<String, dynamic>),
@@ -2030,7 +1925,6 @@ Future<ApiListIndexingJobDataSourcesOutput> genaiListIndexingJobDataSources(Clie
       .data;
 }
 
-
 /// To get a signed URL for indexing job details, send a GET request to
 /// `/v2/gen-ai/indexing_jobs/{uuid}/details_signed_url`.
 ///
@@ -2039,8 +1933,8 @@ Future<ApiGetIndexingJobDetailsSignedURLOutput> genaiGetIndexingJobDetailsSigned
     {required String indexingJobUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetIndexingJobDetailsSignedURLOutput>('GET',
           '/v2/gen-ai/indexing_jobs'
-'/${SdkUtils.pathSegment('indexing_job_uuid', indexingJobUuid)}'
-'/details_signed_url',
+              '/${SdkUtils.pathSegment('indexing_job_uuid', indexingJobUuid)}'
+              '/details_signed_url',
           config: config,
           operationId: 'genaiGetIndexingJobDetailsSignedUrl',
           fromJsonRaw: (value) => ApiGetIndexingJobDetailsSignedURLOutput.fromJson(value as Map<String, dynamic>),
@@ -2054,7 +1948,6 @@ Future<ApiGetIndexingJobDetailsSignedURLOutput> genaiGetIndexingJobDetailsSigned
           }))
       .data;
 }
-
 
 /// To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
 ///
@@ -2077,7 +1970,6 @@ Future<ApiGetKnowledgeBaseIndexingJobOutput> genaiGetIndexingJob(ClientConfig co
       .data;
 }
 
-
 /// To cancel an indexing job for a knowledge base, send a PUT request to `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
 ///
 /// [uuid] A unique identifier for an indexing job.
@@ -2089,7 +1981,7 @@ Future<ApiCancelKnowledgeBaseIndexingJobOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCancelKnowledgeBaseIndexingJobOutput>('PUT',
           '/v2/gen-ai/indexing_jobs/${SdkUtils.pathSegment('uuid', uuid)}'
-'/cancel',
+              '/cancel',
           config: config,
           body: {'uuid': SdkUtils.optional(uuid_2)},
           operationId: 'genaiCancelIndexingJob',
@@ -2104,7 +1996,6 @@ Future<ApiCancelKnowledgeBaseIndexingJobOutput>
           }))
       .data;
 }
-
 
 /// To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
 ///
@@ -2129,7 +2020,6 @@ Future<ApiListKnowledgeBasesOutput> genaiListKnowledgeBases(ClientConfig config,
       .data;
 }
 
-
 /// Creates a knowledge base in a specified region and project, optionally using an existing database. Configure its
 /// name, embedding model, size, tags, VPC, and retrieval reranking with the corresponding fields. You can attach data
 /// sources during creation or add them later.
@@ -2143,18 +2033,16 @@ Future<ApiListKnowledgeBasesOutput> genaiListKnowledgeBases(ClientConfig config,
 ///   empty list to create the knowledge base without sources, then add sources
 ///   (with chunking strategy and sizes) using Add a Data Source to a Knowledge
 ///   Base. When provided, see [Organize Data
-///   Sources](https://docs.digitalocean.com/products/inference/how-to/create-mana
-///   ge-agent-knowledge-bases/#add-data-sources) for best practices.
+///   Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/#add-data-sources)
+///   for best practices.
 /// [embeddingModelUuid] Identifier for the [embedding
-///   model](https://docs.digitalocean.com/products/genai-platform/details/models/
-///   #embedding-models).
+///   model](https://docs.digitalocean.com/products/genai-platform/details/models/#embedding-models).
 /// [name] Name of the knowledge base.
 /// [projectId] Identifier of the DigitalOcean project this knowledge base will
 ///   belong to.
 /// [region] The datacenter region to deploy the knowledge base in.
 /// [rerankingConfig] Configuration for cross-encoder reranking during
 ///   retrieval.
-/// [size] Optional enumerated value serialized in the `size` wire field.
 /// [tags] Tags to organize your knowledge base.
 /// [vpcUuid] The VPC to deploy the knowledge base database in
 Future<ApiCreateKnowledgeBaseOutput>
@@ -2198,7 +2086,6 @@ Future<ApiCreateKnowledgeBaseOutput>
       .data;
 }
 
-
 /// To create presigned URLs for knowledge base data source file upload, send a POST request to
 /// `/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls`.
 ///
@@ -2223,7 +2110,6 @@ Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateDataSourceFi
         .data;
   }
 
-
 /// To list all data sources for a knowledge base, send a GET request to
 /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.
 ///
@@ -2238,8 +2124,8 @@ Future<ApiListKnowledgeBaseDataSourcesOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListKnowledgeBaseDataSourcesOutput>('GET',
           '/v2/gen-ai/knowledge_bases'
-'/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
-'/data_sources',
+              '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
+              '/data_sources',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListKnowledgeBaseDataSources',
@@ -2255,7 +2141,6 @@ Future<ApiListKnowledgeBaseDataSourcesOutput>
       .data;
 }
 
-
 /// Adds a data source configuration to a knowledge base. Supply the source-specific settings for an AWS S3 bucket,
 /// Spaces bucket, or web crawler, and optionally configure chunking. Use this operation to add sources after creating a
 /// knowledge base or to attach a source during a later update.
@@ -2265,10 +2150,6 @@ Future<ApiListKnowledgeBaseDataSourcesOutput>
 ///
 /// [knowledgeBaseUuid] Knowledge base id
 /// [awsDataSource] AWS S3 Data Source
-/// [chunkingAlgorithm] Optional enumerated value serialized in the
-///   `chunking_algorithm` wire field.
-/// [chunkingOptions] Optional object value serialized in the `chunking_options`
-///   wire field.
 /// [knowledgeBaseUuid_2] Knowledge base id
 /// [spacesDataSource] Spaces Bucket Data Source
 /// [webCrawlerDataSource] WebCrawlerDataSource
@@ -2284,8 +2165,8 @@ Future<ApiCreateKnowledgeBaseDataSourceOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateKnowledgeBaseDataSourceOutput>('POST',
           '/v2/gen-ai/knowledge_bases'
-'/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
-'/data_sources',
+              '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
+              '/data_sources',
           config: config,
           body: {
             'aws_data_source': SdkUtils.optional(awsDataSource),
@@ -2308,7 +2189,6 @@ Future<ApiCreateKnowledgeBaseDataSourceOutput>
       .data;
 }
 
-
 /// Replaces the chunking configuration for a data source in a knowledge base. Supply `chunking_algorithm` and
 /// `chunking_options` to configure how the source is divided for indexing. Use the path identifiers to select the
 /// knowledge base and data source to update.
@@ -2318,10 +2198,6 @@ Future<ApiCreateKnowledgeBaseDataSourceOutput>
 ///
 /// [knowledgeBaseUuid] Knowledge Base ID (Path Parameter)
 /// [dataSourceUuid] Data Source ID (Path Parameter)
-/// [chunkingAlgorithm] Optional enumerated value serialized in the
-///   `chunking_algorithm` wire field.
-/// [chunkingOptions] Optional object value serialized in the `chunking_options`
-///   wire field.
 /// [dataSourceUuid_2] Data Source ID (Path Parameter)
 /// [knowledgeBaseUuid_2] Knowledge Base ID (Path Parameter)
 Future<ApiUpdateKnowledgeBaseDataSourceOutput>
@@ -2335,9 +2211,9 @@ Future<ApiUpdateKnowledgeBaseDataSourceOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateKnowledgeBaseDataSourceOutput>('PUT',
           '/v2/gen-ai/knowledge_bases'
-'/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
-'/data_sources'
-'/${SdkUtils.pathSegment('data_source_uuid', dataSourceUuid)}',
+              '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
+              '/data_sources'
+              '/${SdkUtils.pathSegment('data_source_uuid', dataSourceUuid)}',
           config: config,
           body: {
             'chunking_algorithm': SdkUtils.optional(chunkingAlgorithm),
@@ -2358,7 +2234,6 @@ Future<ApiUpdateKnowledgeBaseDataSourceOutput>
       .data;
 }
 
-
 /// To delete a data source from a knowledge base, send a DELETE request to
 /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
 ///
@@ -2371,9 +2246,9 @@ Future<ApiDeleteKnowledgeBaseDataSourceOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteKnowledgeBaseDataSourceOutput>('DELETE',
           '/v2/gen-ai/knowledge_bases'
-'/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
-'/data_sources'
-'/${SdkUtils.pathSegment('data_source_uuid', dataSourceUuid)}',
+              '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
+              '/data_sources'
+              '/${SdkUtils.pathSegment('data_source_uuid', dataSourceUuid)}',
           config: config,
           operationId: 'genaiDeleteKnowledgeBaseDataSource',
           fromJsonRaw: (value) => ApiDeleteKnowledgeBaseDataSourceOutput.fromJson(value as Map<String, dynamic>),
@@ -2388,7 +2263,6 @@ Future<ApiDeleteKnowledgeBaseDataSourceOutput>
       .data;
 }
 
-
 /// To list latest 15 indexing jobs for a knowledge base, send a GET request to
 /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs`.
 ///
@@ -2397,8 +2271,8 @@ Future<ApiListKnowledgeBaseIndexingJobsOutput> genaiListIndexingJobsByKnowledgeB
     {required String knowledgeBaseUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListKnowledgeBaseIndexingJobsOutput>('GET',
           '/v2/gen-ai/knowledge_bases'
-'/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
-'/indexing_jobs',
+              '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
+              '/indexing_jobs',
           config: config,
           operationId: 'genaiListIndexingJobsByKnowledgeBase',
           fromJsonRaw: (value) => ApiListKnowledgeBaseIndexingJobsOutput.fromJson(value as Map<String, dynamic>),
@@ -2412,7 +2286,6 @@ Future<ApiListKnowledgeBaseIndexingJobsOutput> genaiListIndexingJobsByKnowledgeB
           }))
       .data;
 }
-
 
 /// To retrive information about an existing knowledge base, send a GET request to `/v2/gen-ai/knowledge_bases/{uuid}`.
 ///
@@ -2434,7 +2307,6 @@ Future<ApiGetKnowledgeBaseOutput> genaiGetKnowledgeBase(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
 ///
@@ -2482,7 +2354,6 @@ Future<ApiUpdateKnowledgeBaseOutput>
       .data;
 }
 
-
 /// To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`.
 ///
 /// [uuid] Knowledge base id
@@ -2503,7 +2374,6 @@ Future<ApiDeleteKnowledgeBaseOutput> genaiDeleteKnowledgeBase(ClientConfig confi
           }))
       .data;
 }
-
 
 /// To create presigned URLs for model evaluation dataset file upload, send a POST request to
 /// `/v2/genai/model_evaluation/datasets/file_upload_presigned_urls`.
@@ -2529,7 +2399,6 @@ Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateModelEvalDat
         .data;
   }
 
-
 /// To list all available metrics for model evaluation, send a GET request to `/v2/genai/model_evaluation_metrics`.
 Future<ApiListModelEvaluationMetricsOutput> genaiListModelEvaluationMetrics(ClientConfig config,
     {RequestOptions? requestOptions}) async {
@@ -2548,7 +2417,6 @@ Future<ApiListModelEvaluationMetricsOutput> genaiListModelEvaluationMetrics(Clie
           }))
       .data;
 }
-
 
 /// To list all saved model evaluation presets, send a GET request to `/v2/genai/model_evaluation_presets`.
 Future<ApiListModelEvaluationPresetsOutput> genaiListModelEvaluationPresets(ClientConfig config,
@@ -2569,7 +2437,6 @@ Future<ApiListModelEvaluationPresetsOutput> genaiListModelEvaluationPresets(Clie
       .data;
 }
 
-
 /// To retrieve a saved model evaluation preset, send a GET request to
 /// `/v2/genai/model_evaluation_presets/{eval_preset_uuid}`.
 ///
@@ -2578,7 +2445,7 @@ Future<ApiGetModelEvaluationPresetOutput> genaiGetModelEvaluationPreset(ClientCo
     {required String evalPresetUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetModelEvaluationPresetOutput>('GET',
           '/v2/gen-ai/model_evaluation_presets'
-'/${SdkUtils.pathSegment('eval_preset_uuid', evalPresetUuid)}',
+              '/${SdkUtils.pathSegment('eval_preset_uuid', evalPresetUuid)}',
           config: config,
           operationId: 'genaiGetModelEvaluationPreset',
           fromJsonRaw: (value) => ApiGetModelEvaluationPresetOutput.fromJson(value as Map<String, dynamic>),
@@ -2593,7 +2460,6 @@ Future<ApiGetModelEvaluationPresetOutput> genaiGetModelEvaluationPreset(ClientCo
       .data;
 }
 
-
 /// To delete a saved model evaluation preset, send a DELETE request to
 /// `/v2/gen-ai/model_evaluation_presets/{eval_preset_uuid}`.
 ///
@@ -2602,7 +2468,7 @@ Future<Map<String, dynamic>> genaiDeleteModelEvaluationPreset(ClientConfig confi
     {required String evalPresetUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<Map<String, dynamic>>('DELETE',
           '/v2/gen-ai/model_evaluation_presets'
-'/${SdkUtils.pathSegment('eval_preset_uuid', evalPresetUuid)}',
+              '/${SdkUtils.pathSegment('eval_preset_uuid', evalPresetUuid)}',
           config: config,
           operationId: 'genaiDeleteModelEvaluationPreset',
           fromJsonRaw: (value) => value as Map<String, dynamic>,
@@ -2616,7 +2482,6 @@ Future<Map<String, dynamic>> genaiDeleteModelEvaluationPreset(ClientConfig confi
           }))
       .data;
 }
-
 
 /// To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`.
 ///
@@ -2670,7 +2535,6 @@ Future<ApiListModelEvaluationRunsOutput>
       .data;
 }
 
-
 /// Creates a model evaluation run to score a candidate model against a dataset using selected metrics and a judge
 /// model. Configure the candidate, dataset, metrics, and judge with the corresponding fields; `candidate_model_source`
 /// defaults to the serverless model source, and `epochs` defaults to 1 and is capped at 3. A successful response
@@ -2693,14 +2557,9 @@ Future<ApiListModelEvaluationRunsOutput>
 ///   to 1 when unset. Capped at 3 until throughput/sharding work lands, since
 ///   each extra epoch roughly multiplies wall-clock run time. Not persisted on
 ///   presets.
-/// [evalPresetUuid] Optional `string` value serialized in the
-///   `eval_preset_uuid` wire field.
 /// [judgeModelUuid] UUID of the judge model used to score responses.
 /// [metricUuids] UUIDs of metrics to evaluate (selected from
 ///   ListModelEvaluationMetrics).
-/// [name] Optional `string` value serialized in the `name` wire field.
-/// [presetName] Optional `string` value serialized in the `preset_name` wire
-///   field.
 /// [presetSaveSections] Which sections of this run's resolved configuration to
 ///   persist as a reusable preset. Each selected section saves only its own
 ///   fields; the remaining sections stay empty on the preset and must be supplied
@@ -2713,8 +2572,6 @@ Future<ApiListModelEvaluationRunsOutput>
 ///   configuration are saved as a reusable preset (legacy behavior). Ignored when
 ///   `eval_preset_uuid` is set.
 /// [source] Source of the run creation (api, sdk, cli).
-/// [starMetric] Optional object value serialized in the `star_metric` wire
-///   field.
 Future<ApiCreateModelEvaluationRunOutput>
     genaiCreateModelEvaluationRun(ClientConfig config,
         {ApiCandidateInferenceConfig? candidateInferenceConfig,
@@ -2766,7 +2623,6 @@ Future<ApiCreateModelEvaluationRunOutput>
       .data;
 }
 
-
 /// To retrieve a model evaluation run, send a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
 ///
 /// [evalRunUuid] UUID of the evaluation run.
@@ -2780,7 +2636,7 @@ Future<ApiGetModelEvaluationRunOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetModelEvaluationRunOutput>('GET',
           '/v2/gen-ai/model_evaluation_runs'
-'/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
+              '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiGetModelEvaluationRun',
@@ -2796,7 +2652,6 @@ Future<ApiGetModelEvaluationRunOutput>
       .data;
 }
 
-
 /// To delete a model evaluation run, send a DELETE request to `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`. The
 /// run must be in a terminal status (`successful`, `partially_successful`, `failed`, or `cancelled`). For runs still in
 /// progress, either wait for the run to finish or cancel it, then retry the delete once the run reaches a terminal
@@ -2810,7 +2665,7 @@ Future<ApiDeleteModelEvaluationRunOutputPublic> genaiDeleteModelEvaluationRun(Cl
     {required String evalRunUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteModelEvaluationRunOutputPublic>('DELETE',
           '/v2/gen-ai/model_evaluation_runs'
-'/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
+              '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
           config: config,
           operationId: 'genaiDeleteModelEvaluationRun',
           fromJsonRaw: (value) => ApiDeleteModelEvaluationRunOutputPublic.fromJson(value as Map<String, dynamic>),
@@ -2824,7 +2679,6 @@ Future<ApiDeleteModelEvaluationRunOutputPublic> genaiDeleteModelEvaluationRun(Cl
           }))
       .data;
 }
-
 
 /// To update a model evaluation run's display name, send a PATCH request to
 /// `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`.
@@ -2843,7 +2697,7 @@ Future<ApiUpdateModelEvaluationRunOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateModelEvaluationRunOutput>('PATCH',
           '/v2/gen-ai/model_evaluation_runs'
-'/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
+              '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
           config: config,
           body: {
             'eval_run_uuid': SdkUtils.optional(evalRunUuid_2),
@@ -2861,7 +2715,6 @@ Future<ApiUpdateModelEvaluationRunOutput>
           }))
       .data;
 }
-
 
 /// To cancel an in-progress model evaluation run, send a PUT request to
 /// `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}/cancel`.
@@ -2881,7 +2734,7 @@ Future<ApiCancelModelEvaluationRunOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCancelModelEvaluationRunOutput>('PUT',
           '/v2/gen-ai/model_evaluation_runs'
-'/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}/cancel',
+              '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}/cancel',
           config: config,
           body: {'eval_run_uuid': SdkUtils.optional(evalRunUuid_2)},
           operationId: 'genaiCancelModelEvaluationRun',
@@ -2897,7 +2750,6 @@ Future<ApiCancelModelEvaluationRunOutput>
       .data;
 }
 
-
 /// To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send a GET request to
 /// `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
 ///
@@ -2907,8 +2759,8 @@ Future<ApiGetModelEvaluationRunResultsDownloadURLOutput> genaiGetModelEvaluation
       {required String evalRunUuid, RequestOptions? requestOptions}) async {
     return (await sdkRequest<ApiGetModelEvaluationRunResultsDownloadURLOutput>('GET',
             '/v2/gen-ai/model_evaluation_runs'
-  '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}/results'
-  '/download_url',
+                '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}/results'
+                '/download_url',
             config: config,
             operationId: 'genaiGetModelEvaluationRunResultsDownloadUrl',
             fromJsonRaw: (value) => ApiGetModelEvaluationRunResultsDownloadURLOutput.fromJson(value as Map<String, dynamic>),
@@ -2922,7 +2774,6 @@ Future<ApiGetModelEvaluationRunResultsDownloadURLOutput> genaiGetModelEvaluation
             }))
         .data;
   }
-
 
 /// To list all models, send a GET request to `/v2/gen-ai/models`.
 ///
@@ -2965,7 +2816,6 @@ Future<ApiListModelsOutputPublic> genaiListModels(ClientConfig config,
       .data;
 }
 
-
 /// To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`.
 ///
 /// [page] Page number.
@@ -2989,7 +2839,6 @@ Future<ApiListModelAPIKeysOutput> genaiListModelApiKeys(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated and has been retired. All requests return a `410 gone` response.** Creating
 /// model API keys through this endpoint is no longer supported. To create a model access key, visit the manage page in
 /// the control panel. Previously, you could create a model API key by sending a POST request to
@@ -2998,6 +2847,7 @@ Future<ApiListModelAPIKeysOutput> genaiListModelApiKeys(ClientConfig config,
 /// [name] A human friendly name to identify the key
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<ApiError> genaiCreateModelApiKey(ClientConfig config,
     {String? name, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiError>('POST', '/v2/gen-ai/models/api_keys',
@@ -3016,7 +2866,6 @@ Future<ApiError> genaiCreateModelApiKey(ClientConfig config,
       .data;
 }
 
-
 /// Replaces the model API key resource identified by its UUID. Use `api_key_uuid` to select the key and provide `name`
 /// to set its display name; the request body is optional.
 ///
@@ -3032,7 +2881,7 @@ Future<ApiUpdateModelAPIKeyOutput> genaiUpdateModelApiKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateModelAPIKeyOutput>('PUT',
           '/v2/gen-ai/models/api_keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           body: {
             'api_key_uuid': SdkUtils.optional(apiKeyUuid_2),
@@ -3051,7 +2900,6 @@ Future<ApiUpdateModelAPIKeyOutput> genaiUpdateModelApiKey(ClientConfig config,
       .data;
 }
 
-
 /// To delete an API key for a model, send a DELETE request to `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
 ///
 /// [apiKeyUuid] API key for an agent.
@@ -3059,7 +2907,7 @@ Future<ApiDeleteModelAPIKeyOutput> genaiDeleteModelApiKey(ClientConfig config,
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteModelAPIKeyOutput>('DELETE',
           '/v2/gen-ai/models/api_keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiDeleteModelApiKey',
           fromJsonRaw: (value) => ApiDeleteModelAPIKeyOutput.fromJson(value as Map<String, dynamic>),
@@ -3074,7 +2922,6 @@ Future<ApiDeleteModelAPIKeyOutput> genaiDeleteModelApiKey(ClientConfig config,
       .data;
 }
 
-
 /// To regenerate a model API key, send a PUT request to `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
 ///
 /// [apiKeyUuid] API key ID
@@ -3082,7 +2929,7 @@ Future<ApiRegenerateModelAPIKeyOutput> genaiRegenerateModelApiKey(ClientConfig c
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiRegenerateModelAPIKeyOutput>('PUT',
           '/v2/gen-ai/models/api_keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}/regenerate',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}/regenerate',
           config: config,
           operationId: 'genaiRegenerateModelApiKey',
           fromJsonRaw: (value) => ApiRegenerateModelAPIKeyOutput.fromJson(value as Map<String, dynamic>),
@@ -3096,7 +2943,6 @@ Future<ApiRegenerateModelAPIKeyOutput> genaiRegenerateModelApiKey(ClientConfig c
           }))
       .data;
 }
-
 
 /// Lists models available in the model catalog with pagination, filtering, and sorting options. Use `search` and the
 /// model filters to narrow the results, and use `page` and `per_page` to paginate the results.
@@ -3184,7 +3030,6 @@ Future<ApiListModelCatalogOutput> genaiListModelCatalog(ClientConfig config,
       .data;
 }
 
-
 /// Retrieves detailed information about a specific model in the catalog, including its capabilities, pricing, and code
 /// examples. Use the `id` path parameter to look up a catalog entry, or use `model_id` to look it up by the identifier
 /// used for API calls.
@@ -3215,7 +3060,6 @@ Future<ApiGetModelCatalogCardOutput>
       .data;
 }
 
-
 /// To list model routers, send a GET request to `/v2/gen-ai/models/routers`.
 ///
 /// [page] Page number.
@@ -3238,7 +3082,6 @@ Future<ApiListModelRoutersOutput> genaiListModelRouters(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create a model router, send a POST request to `/v2/gen-ai/models/routers`.
 ///
@@ -3281,7 +3124,6 @@ Future<ApiCreateModelRouterOutput> genaiCreateModelRouter(ClientConfig config,
       .data;
 }
 
-
 /// To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`.
 ///
 /// [page] Page number.
@@ -3304,7 +3146,6 @@ Future<ApiListModelRouterPresetsOutput> genaiListModelRouterPresets(ClientConfig
           }))
       .data;
 }
-
 
 /// To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
 ///
@@ -3329,7 +3170,6 @@ Future<ApiListModelRouterTaskPresetsOutput> genaiListModelRouterTaskPresets(Clie
       .data;
 }
 
-
 /// To retrieve details of a model router, send a GET request to `/v2/gen-ai/models/routers/{uuid}`.
 ///
 /// [uuid] Model router id
@@ -3351,7 +3191,6 @@ Future<ApiGetModelRouterOutput> genaiGetModelRouter(ClientConfig config,
       .data;
 }
 
-
 /// Replaces the configuration of a model router identified by its UUID. Supply any settings you want to update, such as
 /// `name`, `description`, or `policies`. The deprecated `regions` field does not affect deployment; omit it or set it
 /// to `["all"]`.
@@ -3360,8 +3199,6 @@ Future<ApiGetModelRouterOutput> genaiGetModelRouter(ClientConfig config,
 ///
 /// [uuid] Model router id
 /// [description] Model router description
-/// [fallbackModels] Optional array value serialized in the `fallback_models`
-///   wire field.
 /// [name] Model router name: lowercase, at most 255 characters, only a-z, 0-9,
 ///   and hyphens
 /// [policies] Router policies
@@ -3402,7 +3239,6 @@ Future<ApiUpdateModelRouterOutput> genaiUpdateModelRouter(ClientConfig config,
       .data;
 }
 
-
 /// To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
 ///
 /// [uuid] Model router id
@@ -3423,7 +3259,6 @@ Future<ApiDeleteModelRouterOutput> genaiDeleteModelRouter(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To obtain the refresh token, needed for creation of data sources, send a GET request to
 /// `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field 'code'
@@ -3452,7 +3287,6 @@ Future<ApiDropboxOauth2GetTokensOutput> genaiCreateOauth2DropboxTokens(ClientCon
       .data;
 }
 
-
 /// To generate an Oauth2-URL for use with your localhost, send a GET request to `/v2/gen-ai/oauth2/url`. Pass
 /// 'http://localhost:3000 as redirect_url
 ///
@@ -3477,7 +3311,6 @@ Future<ApiGenerateOauth2URLOutput> genaiGetOauth2Url(ClientConfig config,
       .data;
 }
 
-
 /// To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
 ///
 /// [page] Page number.
@@ -3500,7 +3333,6 @@ Future<ApiListOpenAIAPIKeysOutput> genaiListOpenaiApiKeys(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`.
 ///
@@ -3528,7 +3360,6 @@ Future<ApiCreateOpenAIAPIKeyOutput> genaiCreateOpenaiApiKey(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve details of an OpenAI API key, send a GET request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
 ///
 /// [apiKeyUuid] API key ID
@@ -3536,7 +3367,7 @@ Future<ApiGetOpenAIAPIKeyOutput> genaiGetOpenaiApiKey(ClientConfig config,
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetOpenAIAPIKeyOutput>('GET',
           '/v2/gen-ai/openai/keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiGetOpenaiApiKey',
           fromJsonRaw: (value) => ApiGetOpenAIAPIKeyOutput.fromJson(value as Map<String, dynamic>),
@@ -3550,7 +3381,6 @@ Future<ApiGetOpenAIAPIKeyOutput> genaiGetOpenaiApiKey(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update an OpenAI API key, send a PUT request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
 ///
@@ -3566,7 +3396,7 @@ Future<ApiUpdateOpenAIAPIKeyOutput> genaiUpdateOpenaiApiKey(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateOpenAIAPIKeyOutput>('PUT',
           '/v2/gen-ai/openai/keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           body: {
             'api_key': SdkUtils.optional(apiKey),
@@ -3586,7 +3416,6 @@ Future<ApiUpdateOpenAIAPIKeyOutput> genaiUpdateOpenaiApiKey(ClientConfig config,
       .data;
 }
 
-
 /// To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
 ///
 /// [apiKeyUuid] API key ID
@@ -3594,7 +3423,7 @@ Future<ApiDeleteOpenAIAPIKeyOutput> genaiDeleteOpenaiApiKey(ClientConfig config,
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteOpenAIAPIKeyOutput>('DELETE',
           '/v2/gen-ai/openai/keys'
-'/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
+              '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiDeleteOpenaiApiKey',
           fromJsonRaw: (value) => ApiDeleteOpenAIAPIKeyOutput.fromJson(value as Map<String, dynamic>),
@@ -3608,7 +3437,6 @@ Future<ApiDeleteOpenAIAPIKeyOutput> genaiDeleteOpenaiApiKey(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
 /// includes pagination metadata and links to other pages.
@@ -3641,7 +3469,6 @@ Future<ApiListAgentsByOpenAIKeyOutput>
       .data;
 }
 
-
 /// To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
 ///
 /// [servesInference] Include datacenters that serve inference.
@@ -3668,7 +3495,6 @@ Future<ApiListRegionsOutput> genaiListDatacenterRegions(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list the platform-curated Common Scenario & Goal Library, send a GET request to `/v2/gen-ai/scenario_library`.
 ///
@@ -3715,7 +3541,6 @@ Future<ApiListScenarioLibraryOutput>
       .data;
 }
 
-
 /// To create a scenario set from a Common Scenario & Goal Library entry, send a POST request to
 /// `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library scenarios are copied into a
 /// new scenario set owned by the calling team. The new set is ready to use when creating a simulation run.
@@ -3732,8 +3557,8 @@ Future<ApiCreateScenarioSetFromLibraryOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateScenarioSetFromLibraryOutput>('POST',
           '/v2/gen-ai/scenario_library'
-'/${SdkUtils.pathSegment('library_scenario_uuid', libraryScenarioUuid)}'
-'/create_scenario_set',
+              '/${SdkUtils.pathSegment('library_scenario_uuid', libraryScenarioUuid)}'
+              '/create_scenario_set',
           config: config,
           body: {
             'library_scenario_uuid': SdkUtils.optional(libraryScenarioUuid_2),
@@ -3751,7 +3576,6 @@ Future<ApiCreateScenarioSetFromLibraryOutput>
           }))
       .data;
 }
-
 
 /// To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set, send
 /// a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
@@ -3778,8 +3602,8 @@ Future<ApiListScenariosOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListScenariosOutput>('GET',
           '/v2/gen-ai/scenario_library'
-'/${SdkUtils.pathSegment('library_scenario_uuid', libraryScenarioUuid)}'
-'/scenarios',
+              '/${SdkUtils.pathSegment('library_scenario_uuid', libraryScenarioUuid)}'
+              '/scenarios',
           config: config,
           query: {
             'page': page,
@@ -3800,7 +3624,6 @@ Future<ApiListScenariosOutput>
           }))
       .data;
 }
-
 
 /// To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`.
 ///
@@ -3862,7 +3685,6 @@ Future<ApiListScenarioSetsOutput> genaiListScenarioSets(ClientConfig config,
       .data;
 }
 
-
 /// To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly one of `scenarios` or
 /// `file_upload_scenario_set`. The set is created in the ready state.
 ///
@@ -3897,7 +3719,6 @@ Future<ApiCreateScenarioSetOutput> genaiCreateScenarioSet(ClientConfig config,
       .data;
 }
 
-
 /// To create presigned URLs for uploading a scenario set file, send a POST request to
 /// `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored object in Create Scenario
 /// Set as `file_upload_scenario_set`.
@@ -3921,7 +3742,6 @@ Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateScenarioSetU
           }))
       .data;
 }
-
 
 /// To dispatch goal-driven scenario generation, send a POST request to `/v2/gen-ai/scenario_sets/generate`. The
 /// scenario set is returned in the generating state. Poll the retrieve scenario set endpoint until the set reaches a
@@ -3961,7 +3781,6 @@ Future<ApiGenerateScenarioSetOutput>
       .data;
 }
 
-
 /// To retrieve a scenario set, send a GET request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
 ///
 /// [scenarioSetUuid] UUID of the scenario set.
@@ -3969,7 +3788,7 @@ Future<ApiGetScenarioSetOutput> genaiGetScenarioSet(ClientConfig config,
     {required String scenarioSetUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetScenarioSetOutput>('GET',
           '/v2/gen-ai/scenario_sets'
-'/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
+              '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
           config: config,
           operationId: 'genaiGetScenarioSet',
           fromJsonRaw: (value) => ApiGetScenarioSetOutput.fromJson(value as Map<String, dynamic>),
@@ -3983,7 +3802,6 @@ Future<ApiGetScenarioSetOutput> genaiGetScenarioSet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update a scenario set in place, send a PUT request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide a
 /// new `name` and/or replacement `scenarios`. At least one is required. Replacing contents keeps the same scenario set
@@ -4005,7 +3823,7 @@ Future<ApiUpdateScenarioSetOutput> genaiUpdateScenarioSet(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateScenarioSetOutput>('PUT',
           '/v2/gen-ai/scenario_sets'
-'/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
+              '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -4025,7 +3843,6 @@ Future<ApiUpdateScenarioSetOutput> genaiUpdateScenarioSet(ClientConfig config,
       .data;
 }
 
-
 /// To delete a scenario set, send a DELETE request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario set
 /// that is referenced by a simulation run cannot be deleted.
 ///
@@ -4036,7 +3853,7 @@ Future<ApiDeleteScenarioSetOutput> genaiDeleteScenarioSet(ClientConfig config,
     {required String scenarioSetUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteScenarioSetOutput>('DELETE',
           '/v2/gen-ai/scenario_sets'
-'/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
+              '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
           config: config,
           operationId: 'genaiDeleteScenarioSet',
           fromJsonRaw: (value) => ApiDeleteScenarioSetOutput.fromJson(value as Map<String, dynamic>),
@@ -4051,7 +3868,6 @@ Future<ApiDeleteScenarioSetOutput> genaiDeleteScenarioSet(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a presigned download URL for a scenario set file, send a GET request to
 /// `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/download_url`.
 ///
@@ -4060,8 +3876,8 @@ Future<ApiGetScenarioSetDownloadURLOutput> genaiGetScenarioSetDownloadUrl(Client
     {required String scenarioSetUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetScenarioSetDownloadURLOutput>('GET',
           '/v2/gen-ai/scenario_sets'
-'/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
-'/download_url',
+              '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
+              '/download_url',
           config: config,
           operationId: 'genaiGetScenarioSetDownloadUrl',
           fromJsonRaw: (value) => ApiGetScenarioSetDownloadURLOutput.fromJson(value as Map<String, dynamic>),
@@ -4076,7 +3892,6 @@ Future<ApiGetScenarioSetDownloadURLOutput> genaiGetScenarioSetDownloadUrl(Client
       .data;
 }
 
-
 /// To duplicate a scenario set, send a POST request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`. The
 /// source set must be ready. The new set is named `{original name} duplicate` and contains a copy of the source
 /// scenarios.
@@ -4090,8 +3905,8 @@ Future<ApiDuplicateScenarioSetOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDuplicateScenarioSetOutput>('POST',
           '/v2/gen-ai/scenario_sets'
-'/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
-'/duplicate',
+              '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
+              '/duplicate',
           config: config,
           body: {'scenario_set_uuid': SdkUtils.optional(scenarioSetUuid_2)},
           operationId: 'genaiCreateDuplicateScenarioSet',
@@ -4106,7 +3921,6 @@ Future<ApiDuplicateScenarioSetOutput>
           }))
       .data;
 }
-
 
 /// To list the scenarios in a scenario set, send a GET request to
 /// `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/scenarios`.
@@ -4132,8 +3946,8 @@ Future<ApiListScenariosOutput> genaiListScenarios(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListScenariosOutput>('GET',
           '/v2/gen-ai/scenario_sets'
-'/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
-'/scenarios',
+              '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
+              '/scenarios',
           config: config,
           query: {
             'page': page,
@@ -4154,7 +3968,6 @@ Future<ApiListScenariosOutput> genaiListScenarios(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create scheduled indexing for a knowledge base, send a POST request to `/v2/gen-ai/scheduled-indexing`.
 ///
@@ -4189,7 +4002,6 @@ Future<ApiCreateScheduledIndexingOutput>
       .data;
 }
 
-
 /// Get Scheduled Indexing for knowledge base using knoweldge base uuid, send a GET request to
 /// `/v2/gen-ai/scheduled-indexing/knowledge-base/{knowledge_base_uuid}`.
 ///
@@ -4198,7 +4010,7 @@ Future<ApiGetScheduledIndexingOutput> genaiGetScheduledIndexing(ClientConfig con
     {required String knowledgeBaseUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetScheduledIndexingOutput>('GET',
           '/v2/gen-ai/scheduled-indexing/knowledge-base'
-'/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
+              '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
           config: config,
           operationId: 'genaiGetScheduledIndexing',
           fromJsonRaw: (value) => ApiGetScheduledIndexingOutput.fromJson(value as Map<String, dynamic>),
@@ -4212,7 +4024,6 @@ Future<ApiGetScheduledIndexingOutput> genaiGetScheduledIndexing(ClientConfig con
           }))
       .data;
 }
-
 
 /// Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
 ///
@@ -4234,7 +4045,6 @@ Future<ApiDeleteScheduledIndexingOutput> genaiDeleteScheduledIndexing(ClientConf
           }))
       .data;
 }
-
 
 /// To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
 ///
@@ -4295,7 +4105,6 @@ Future<ApiListSimulationRunsOutput> genaiListSimulationRuns(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario set must be ready.
 /// Judge and user simulator models are optional and use platform defaults when omitted. The run is returned in the
@@ -4360,7 +4169,6 @@ Future<ApiCreateSimulationRunOutput>
       .data;
 }
 
-
 /// To retrieve a simulation run, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
 ///
 /// [runUuid] UUID of the simulation run.
@@ -4368,7 +4176,7 @@ Future<ApiGetSimulationRunOutput> genaiGetSimulationRun(ClientConfig config,
     {required String runUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetSimulationRunOutput>('GET',
           '/v2/gen-ai/simulation_runs'
-'/${SdkUtils.pathSegment('run_uuid', runUuid)}',
+              '/${SdkUtils.pathSegment('run_uuid', runUuid)}',
           config: config,
           operationId: 'genaiGetSimulationRun',
           fromJsonRaw: (value) => ApiGetSimulationRunOutput.fromJson(value as Map<String, dynamic>),
@@ -4382,7 +4190,6 @@ Future<ApiGetSimulationRunOutput> genaiGetSimulationRun(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update a simulation run's display name, send a PUT request to `/v2/gen-ai/simulation_runs/{run_uuid}`. Only the
 /// name is mutable; run configuration and results are immutable.
@@ -4399,7 +4206,7 @@ Future<ApiUpdateSimulationRunOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateSimulationRunOutput>('PUT',
           '/v2/gen-ai/simulation_runs'
-'/${SdkUtils.pathSegment('run_uuid', runUuid)}',
+              '/${SdkUtils.pathSegment('run_uuid', runUuid)}',
           config: config,
           body: {
             'name': SdkUtils.optional(name),
@@ -4418,7 +4225,6 @@ Future<ApiUpdateSimulationRunOutput>
       .data;
 }
 
-
 /// To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`. The run must be in a
 /// terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`, `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`,
 /// `SIMULATION_RUN_STATUS_FAILED`, or `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the run
@@ -4431,7 +4237,7 @@ Future<ApiDeleteSimulationRunOutput> genaiDeleteSimulationRun(ClientConfig confi
     {required String runUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteSimulationRunOutput>('DELETE',
           '/v2/gen-ai/simulation_runs'
-'/${SdkUtils.pathSegment('run_uuid', runUuid)}',
+              '/${SdkUtils.pathSegment('run_uuid', runUuid)}',
           config: config,
           operationId: 'genaiDeleteSimulationRun',
           fromJsonRaw: (value) => ApiDeleteSimulationRunOutput.fromJson(value as Map<String, dynamic>),
@@ -4446,7 +4252,6 @@ Future<ApiDeleteSimulationRunOutput> genaiDeleteSimulationRun(ClientConfig confi
       .data;
 }
 
-
 /// To cancel an in-progress simulation run, send a PATCH request to `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
 ///
 /// [runUuid] UUID of the simulation run to cancel. Returned by
@@ -4460,7 +4265,7 @@ Future<ApiCancelSimulationRunOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCancelSimulationRunOutput>('PATCH',
           '/v2/gen-ai/simulation_runs'
-'/${SdkUtils.pathSegment('run_uuid', runUuid)}/cancel',
+              '/${SdkUtils.pathSegment('run_uuid', runUuid)}/cancel',
           config: config,
           body: {'run_uuid': SdkUtils.optional(runUuid_2)},
           operationId: 'genaiPatchCancelSimulationRun',
@@ -4475,7 +4280,6 @@ Future<ApiCancelSimulationRunOutput>
           }))
       .data;
 }
-
 
 /// To list the episodes within a simulation run, send a GET request to
 /// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes`.
@@ -4520,7 +4324,7 @@ Future<ApiListSimulationEpisodesOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListSimulationEpisodesOutput>('GET',
           '/v2/gen-ai/simulation_runs'
-'/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes',
+              '/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes',
           config: config,
           query: {
             'scenario_uuid': scenarioUuid,
@@ -4545,7 +4349,6 @@ Future<ApiListSimulationEpisodesOutput>
       .data;
 }
 
-
 /// To retrieve a single episode, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}`.
 ///
 /// [runUuid] UUID of the run the episode belongs to.
@@ -4557,8 +4360,8 @@ Future<ApiGetSimulationEpisodeOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetSimulationEpisodeOutput>('GET',
           '/v2/gen-ai/simulation_runs'
-'/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
-'/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}',
+              '/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
+              '/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}',
           config: config,
           operationId: 'genaiGetSimulationEpisode',
           fromJsonRaw: (value) => ApiGetSimulationEpisodeOutput.fromJson(value as Map<String, dynamic>),
@@ -4573,7 +4376,6 @@ Future<ApiGetSimulationEpisodeOutput>
       .data;
 }
 
-
 /// To retrieve an episode's live trajectory, send a GET request to
 /// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the episode is running to
 /// watch turn-by-turn progress.
@@ -4587,8 +4389,8 @@ Future<ApiGetSimulationEpisodeTrajectoryOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetSimulationEpisodeTrajectoryOutput>('GET',
           '/v2/gen-ai/simulation_runs'
-'/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
-'/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}/trajectory',
+              '/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
+              '/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}/trajectory',
           config: config,
           operationId: 'genaiGetSimulationEpisodeTrajectory',
           fromJsonRaw: (value) => ApiGetSimulationEpisodeTrajectoryOutput.fromJson(value as Map<String, dynamic>),
@@ -4603,7 +4405,6 @@ Future<ApiGetSimulationEpisodeTrajectoryOutput>
       .data;
 }
 
-
 /// To retrieve a presigned download URL for an episode's trajectory, send a GET request to
 /// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory_url`.
 ///
@@ -4616,8 +4417,8 @@ Future<ApiGetSimulationEpisodeTrajectoryURLOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetSimulationEpisodeTrajectoryURLOutput>('GET',
           '/v2/gen-ai/simulation_runs'
-'/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
-'/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}/trajectory_url',
+              '/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
+              '/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}/trajectory_url',
           config: config,
           operationId: 'genaiGetSimulationEpisodeTrajectoryUrl',
           fromJsonRaw: (value) => ApiGetSimulationEpisodeTrajectoryURLOutput.fromJson(value as Map<String, dynamic>),
@@ -4631,7 +4432,6 @@ Future<ApiGetSimulationEpisodeTrajectoryURLOutput>
           }))
       .data;
 }
-
 
 /// To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`.
 Future<ApiListWorkspacesOutput> genaiListWorkspaces(ClientConfig config,
@@ -4651,7 +4451,6 @@ Future<ApiListWorkspacesOutput> genaiListWorkspaces(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body contains a JSON object
 /// with the newly created workspace object.
@@ -4685,7 +4484,6 @@ Future<ApiCreateWorkspaceOutput> genaiCreateWorkspace(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a
 /// JSON object containing the workspace.
 ///
@@ -4694,7 +4492,7 @@ Future<ApiGetWorkspaceOutput> genaiGetWorkspace(ClientConfig config,
     {required String workspaceUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetWorkspaceOutput>('GET',
           '/v2/gen-ai/workspaces'
-'/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
+              '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
           config: config,
           operationId: 'genaiGetWorkspace',
           fromJsonRaw: (value) => ApiGetWorkspaceOutput.fromJson(value as Map<String, dynamic>),
@@ -4708,7 +4506,6 @@ Future<ApiGetWorkspaceOutput> genaiGetWorkspace(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a JSON
 /// object containing the workspace.
@@ -4725,7 +4522,7 @@ Future<ApiUpdateWorkspaceOutput> genaiUpdateWorkspace(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateWorkspaceOutput>('PUT',
           '/v2/gen-ai/workspaces'
-'/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
+              '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
           config: config,
           body: {
             'description': SdkUtils.optional(description),
@@ -4745,7 +4542,6 @@ Future<ApiUpdateWorkspaceOutput> genaiUpdateWorkspace(ClientConfig config,
       .data;
 }
 
-
 /// To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`.
 ///
 /// [workspaceUuid] Workspace UUID.
@@ -4753,7 +4549,7 @@ Future<ApiDeleteWorkspaceOutput> genaiDeleteWorkspace(ClientConfig config,
     {required String workspaceUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteWorkspaceOutput>('DELETE',
           '/v2/gen-ai/workspaces'
-'/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
+              '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
           config: config,
           operationId: 'genaiDeleteWorkspace',
           fromJsonRaw: (value) => ApiDeleteWorkspaceOutput.fromJson(value as Map<String, dynamic>),
@@ -4767,7 +4563,6 @@ Future<ApiDeleteWorkspaceOutput> genaiDeleteWorkspace(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
 ///
@@ -4784,7 +4579,7 @@ Future<ApiListAgentsByWorkspaceOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListAgentsByWorkspaceOutput>('GET',
           '/v2/gen-ai/workspaces'
-'/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}/agents',
+              '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}/agents',
           config: config,
           query: {
             'only_deployed': onlyDeployed,
@@ -4804,7 +4599,6 @@ Future<ApiListAgentsByWorkspaceOutput>
       .data;
 }
 
-
 /// To move all listed agents a given workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
 ///
 /// [workspaceUuid] Workspace uuid to move agents to
@@ -4818,7 +4612,7 @@ Future<ApiMoveAgentsToWorkspaceOutput>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiMoveAgentsToWorkspaceOutput>('PUT',
           '/v2/gen-ai/workspaces'
-'/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}/agents',
+              '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}/agents',
           config: config,
           body: {
             'agent_uuids': SdkUtils.optional(agentUuids),
@@ -4837,7 +4631,6 @@ Future<ApiMoveAgentsToWorkspaceOutput>
       .data;
 }
 
-
 /// To list all evaluation test cases by a workspace, send a GET request to
 /// `/v2/gen-ai/workspaces/{workspace_uuid}/evaluation_test_cases`.
 ///
@@ -4846,8 +4639,8 @@ Future<ApiListEvaluationTestCasesByWorkspaceOutput> genaiListEvaluationTestCases
     {required String workspaceUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListEvaluationTestCasesByWorkspaceOutput>('GET',
           '/v2/gen-ai/workspaces'
-'/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}'
-'/evaluation_test_cases',
+              '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}'
+              '/evaluation_test_cases',
           config: config,
           operationId: 'genaiListEvaluationTestCasesByWorkspace',
           fromJsonRaw: (value) => ApiListEvaluationTestCasesByWorkspaceOutput.fromJson(value as Map<String, dynamic>),

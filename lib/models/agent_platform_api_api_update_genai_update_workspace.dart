@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Parameters for Update Workspace
 class ApiUpdateWorkspaceInputPublic implements SdkJsonModel {
   /// The new description of the workspace
@@ -46,9 +45,7 @@ class ApiUpdateWorkspaceInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiUpdateWorkspaceOutput` API schema.
 class ApiUpdateWorkspaceOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `workspace` wire field.
   final ApiWorkspace? workspace;
 
   const ApiUpdateWorkspaceOutput({this.workspace});

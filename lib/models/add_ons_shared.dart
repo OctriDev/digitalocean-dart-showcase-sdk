@@ -3,8 +3,6 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsResource` API schema.
 class AddonsResource implements SdkJsonModel {
   /// The unique identifier for the addon resource.
   final String uuid;
@@ -129,7 +127,6 @@ class AddonsResource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AddonsResourceMetadata` API schema.
 class AddonsResourceMetadata implements SdkJsonModel {
   /// The name of the metadata item to be set.
   final String name;
@@ -184,9 +181,7 @@ final class AddonsResourceMetadataValueBool extends AddonsResourceMetadataValue 
   @override Object? toJson() => value;
 }
 
-/// Typed representation of the `AddonsUpdate` API schema.
 class AddonsUpdate implements SdkJsonModel {
-  /// Optional object value serialized in the `resource` wire field.
   final AddonsResource? resource;
 
   const AddonsUpdate({this.resource});

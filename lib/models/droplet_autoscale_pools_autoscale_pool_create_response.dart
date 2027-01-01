@@ -3,10 +3,7 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `AutoscalePoolCreateResponse` API schema.
 class AutoscalePoolCreateResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `autoscale_pool` wire field.
   final AutoscalePool? autoscalePool;
 
   const AutoscalePoolCreateResponse({this.autoscalePool});

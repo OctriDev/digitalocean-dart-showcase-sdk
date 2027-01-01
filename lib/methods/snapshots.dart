@@ -49,7 +49,6 @@ Future<SnapshotsResponse> snapshotsList(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve information about a snapshot, send a GET request to `/v2/snapshots/$SNAPSHOT_ID`. The response will be a
 /// JSON object with a key called `snapshot`. The value of this will be an snapshot object containing the standard
 /// snapshot attributes.
@@ -75,7 +74,6 @@ Future<SnapshotsExisting> snapshotsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To delete a snapshot, send a
 /// DELETE request to `/v2/snapshots/$SNAPSHOT_ID`. A status of 204 will be given. This indicates that the request was

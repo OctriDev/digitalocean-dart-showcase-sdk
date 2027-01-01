@@ -3,13 +3,9 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsDeploymentsResponse` API schema.
 class AppsDeploymentsResponse implements SdkJsonModel {
   final List<AppsDeployment>? deployments;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AppsDeploymentsResponse({this.deployments, this.links, required this.meta});

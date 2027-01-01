@@ -3,7 +3,6 @@
 
 part of 'action_gateway.dart';
 
-// action_gateway domain models
 /// Reports the result of a discovery.
 class ResyncMcpServerResponse implements SdkJsonModel {
   /// The server, including `syncStatus` and `syncError`.

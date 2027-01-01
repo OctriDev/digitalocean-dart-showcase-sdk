@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// An Agent
 class ApiAgent implements SdkJsonModel {
   /// Anthropic API Key Info
@@ -26,29 +25,23 @@ class ApiAgent implements SdkJsonModel {
   final ApiDeployment? deployment;
   /// Description of agent
   final String? description;
-  /// Optional array value serialized in the `functions` wire field.
   final List<ApiAgentFunction>? functions;
   /// The guardrails the agent is attached to
   final List<ApiAgentGuardrail>? guardrails;
-  /// Optional `string` value serialized in the `if_case` wire field.
   final String? ifCase;
   /// Agent instruction. Instructions help your agent to perform its job effectively. See [Write Effective Agent
   /// Instructions](https://docs.digitalocean.com/products/genai-platform/concepts/best-practices/#agent-instructions)
   /// for best practices.
   final String? instruction;
-  /// Optional `int64`-formatted value serialized in the `k` wire field.
   final int? k;
   /// Knowledge bases
   final List<ApiKnowledgeBase>? knowledgeBases;
-  /// Optional object value serialized in the `logging_config` wire field.
   final ApiAgentLoggingConfig? loggingConfig;
-  /// Optional `int64`-formatted value serialized in the `max_tokens` wire field.
   final int? maxTokens;
   /// MCP (Model Context Protocol) servers attached to this agent
   final List<ApiMcpServer>? mcpServers;
   /// Description of a Model
   final ApiModel? model;
-  /// Optional object value serialized in the `model_provider_key` wire field.
   final ApiModelProviderKeyInfo? modelProviderKey;
   /// Model router
   final ApiModelRouter? modelRouter;
@@ -58,7 +51,6 @@ class ApiAgent implements SdkJsonModel {
   final ApiOpenAIAPIKeyInfo? openaiApiKey;
   /// Parent agents
   final List<ApiAgent>? parentAgents;
-  /// Optional `string` value serialized in the `project_id` wire field.
   final String? projectId;
   /// Whether the agent should provide in-response citations
   final bool? provideCitations;
@@ -74,21 +66,17 @@ class ApiAgent implements SdkJsonModel {
   final ApiRetrievalMethod? retrievalMethod;
   /// Creation of route date / time
   final String? routeCreatedAt;
-  /// Optional `uint64`-formatted value serialized in the `route_created_by` wire field.
   final String? routeCreatedBy;
   /// Route name
   final String? routeName;
-  /// Optional `string` value serialized in the `route_uuid` wire field.
   final String? routeUuid;
   /// Agent tag to organize related resources
   final List<String>? tags;
-  /// Optional `float`-formatted value serialized in the `temperature` wire field.
   final double? temperature;
   /// Represents an AgentTemplate entity
   final ApiAgentTemplate? template;
   /// The thinking token budget for Anthropic extended thinking (0 = disabled)
   final int? thinkingTokenBudget;
-  /// Optional `float`-formatted value serialized in the `top_p` wire field.
   final double? topP;
   /// Last modified
   final String? updatedAt;
@@ -102,13 +90,11 @@ class ApiAgent implements SdkJsonModel {
   final String? versionHash;
   /// VPC Egress IPs
   final List<String>? vpcEgressIps;
-  /// Optional `string` value serialized in the `vpc_uuid` wire field.
   final String? vpcUuid;
   /// Whether this agent can use the built-in web_fetch tool.
   final bool? webFetchEnabled;
   /// Whether this agent can use the built-in web_search tool.
   final bool? webSearchEnabled;
-  /// Optional object value serialized in the `workspace` wire field.
   final ApiWorkspace? workspace;
 
   const ApiAgent({

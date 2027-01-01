@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Public parameters for creating a scenario set.
 class ApiCreateScenarioSetInputPublic implements SdkJsonModel {
   /// Uploaded scenario file to ingest. Provide this or `scenarios`, not both.

@@ -3,7 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
 /// An objects containing information about a resource associated with a Droplet.
 class AssociatedResource implements SdkJsonModel {
   /// The unique identifier for the resource associated with the Droplet.
@@ -41,7 +40,6 @@ class AssociatedResource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AssociatedResourcesList` API schema.
 class AssociatedResourcesList implements SdkJsonModel {
   /// Reserved IPs that are associated with this Droplet.&lt;br&gt;Requires `reserved_ip:read` scope.
   final List<AssociatedResource>? reservedIps;

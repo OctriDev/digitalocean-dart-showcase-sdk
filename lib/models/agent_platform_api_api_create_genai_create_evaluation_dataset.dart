@@ -3,13 +3,11 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Creates an evaluation dataset for an agent
 class ApiCreateEvaluationDatasetInputPublic implements SdkJsonModel {
   /// EvaluationDatasetParadigm is the row/content shape of a dataset, orthogonal to the
   /// surface in EvaluationDatasetType (e.g. a model dataset can be single- or multi-turn).
   final ApiEvaluationDatasetParadigm? datasetParadigm;
-  /// Optional enumerated value serialized in the `dataset_type` wire field.
   final ApiEvaluationDatasetType? datasetType;
   /// File to upload as data source for knowledge base.
   final ApiFileUploadDataSource? fileUploadDataset;

@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// Limits the size of a traces search result set. There is no cursor; use `pagination.hasMore` in the response to tell
 /// whether more traces matched, and narrow the time range or filter to see them.
 class TracesPaginationRequest implements SdkJsonModel {

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Metadata for scheduled indexing entries
 class ApiScheduledIndexingInfo implements SdkJsonModel {
   /// Created at timestamp

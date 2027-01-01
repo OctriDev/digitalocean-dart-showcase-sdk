@@ -164,7 +164,6 @@ final class AutoscalePoolDropletTemplateRegion {
 
 }
 
-/// Required enumerated value serialized in the `completion_window` wire field.
 final class BatchCompletionWindow {
 
   final String value;
@@ -185,7 +184,6 @@ final class BatchCompletionWindow {
 
 }
 
-/// Required enumerated value serialized in the `provider` wire field.
 final class BatchProvider {
 
   final String value;

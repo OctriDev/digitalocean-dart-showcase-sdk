@@ -3,7 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
 class AlertRuleCreateRequestSpec implements SdkJsonModel {
   /// A human-readable name for the alert rule.
   final String name;
@@ -97,7 +96,6 @@ class AlertRuleCreateRequestSpec implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AlertRuleCreateRequest` API schema.
 class AlertRuleCreateRequest implements SdkJsonModel {
   final AlertRuleCreateRequestSpec spec;
   /// Desired alert rule status. Allowed values:

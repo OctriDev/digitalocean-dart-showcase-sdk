@@ -3,7 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
 /// Represents an NFS access point resource.
 class AccessPointResponse implements SdkJsonModel {
   /// The unique identifier of the access point.

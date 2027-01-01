@@ -3,10 +3,7 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `Users` API schema.
 class Users implements SdkJsonModel {
-  /// Optional array value serialized in the `users` wire field.
   final List<DatabaseUser>? users;
 
   const Users({this.users});

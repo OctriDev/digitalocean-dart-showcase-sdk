@@ -3,8 +3,6 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsRollbackAppRequest` API schema.
 class AppsRollbackAppRequest implements SdkJsonModel {
   /// The ID of the deployment to rollback to.
   final String? deploymentId;

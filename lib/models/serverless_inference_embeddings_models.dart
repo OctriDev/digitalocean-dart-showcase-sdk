@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_embeddings.dart';
 
-// serverless_inference_embeddings domain models
 /// Request body for `POST /v1/embeddings` (OpenAI-compatible). Extra fields are rejected.
 class EmbeddingsRequest implements SdkJsonModel {
   /// Model id to use for embeddings. Must match a model your account can access.

@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
-/// Typed representation of the `ApiAgentChildRelationshipVerion` API schema.
 class ApiAgentChildRelationshipVerion implements SdkJsonModel {
   /// Name of the child agent
   final String? agentName;
@@ -169,7 +167,6 @@ class ApiAgentGuardrailVersion implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiAgentKnowledgeBaseVersion` API schema.
 class ApiAgentKnowledgeBaseVersion implements SdkJsonModel {
   /// Deletet at date / time
   final bool? isDeleted;

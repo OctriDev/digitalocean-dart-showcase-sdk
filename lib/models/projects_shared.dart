@@ -3,10 +3,7 @@
 
 part of 'projects.dart';
 
-// projects domain models
-/// Typed representation of the `ExistingProject` API schema.
 class ExistingProject implements SdkJsonModel {
-  /// Optional API value serialized in the `project` wire field.
   final Project? project;
 
   const ExistingProject({this.project});
@@ -27,7 +24,6 @@ class ExistingProject implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Project` API schema.
 class Project implements SdkJsonModel {
   /// The unique universal identifier of this project.
   final String? id;
@@ -140,7 +136,6 @@ class Project implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ProjectBase` API schema.
 class ProjectBase implements SdkJsonModel {
   /// The unique universal identifier of this project.
   final String? id;
@@ -245,7 +240,6 @@ class ProjectBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ProjectBaseRequest` API schema.
 class ProjectBaseRequest implements SdkJsonModel {
   /// The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
   final String? name;
@@ -310,7 +304,6 @@ class ProjectBaseRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ProjectRequest` API schema.
 class ProjectRequest implements SdkJsonModel {
   /// The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
   final String? name;

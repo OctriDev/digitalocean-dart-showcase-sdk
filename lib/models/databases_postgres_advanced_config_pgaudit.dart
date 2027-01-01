@@ -3,7 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
 /// System-wide settings for the pgaudit extension. When `feature_enabled` is true, the pgaudit extension is
 /// automatically installed. When false, the extension is uninstalled but auditing configurations (such as `log`) are
 /// preserved.

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
 /// Evaluation Run Statuses
 final class ApiEvaluationRunStatus {
 

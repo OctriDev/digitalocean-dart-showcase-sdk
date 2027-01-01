@@ -3,10 +3,7 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
-/// Typed representation of the `PromMatrixData` API schema.
 class PromMatrixData implements SdkJsonModel {
-  /// Required enumerated value serialized in the `resultType` wire field.
   final PromMatrixDataResultType resultType;
   /// One entry per matching series, each carrying the samples evaluated at every step across the requested range.
   final List<PromMatrixSample> result;

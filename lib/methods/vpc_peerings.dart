@@ -40,7 +40,6 @@ Future<AllVpcPeerings> vpcPeeringsList(ClientConfig config,
       .data;
 }
 
-
 /// To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name and a list of two VPC IDs
 /// to peer. The response code, 202 Accepted, does not indicate the success or failure of the operation, just that the
 /// request has been accepted for processing.
@@ -70,7 +69,6 @@ Future<ProvisioningVpcPeering> vpcPeeringsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
 ///
 /// [vpcPeeringId] A unique identifier for a VPC peering.
@@ -80,7 +78,7 @@ Future<ActiveVpcPeering> vpcPeeringsGet(ClientConfig config,
 
   return (await sdkRequest<ActiveVpcPeering>('GET',
           '/v2/vpc_peerings'
-'/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
+              '/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
           config: config,
           operationId: 'vpcPeeringsGet',
           fromJsonRaw: (value) => ActiveVpcPeering.fromJson(value as Map<String, dynamic>),
@@ -94,7 +92,6 @@ Future<ActiveVpcPeering> vpcPeeringsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the name of a VPC peering, send a PATCH request to `/v2/vpc_peerings/$VPC_PEERING_ID` with the new `name`
 /// in the request body.
@@ -111,7 +108,7 @@ Future<ActiveVpcPeering> vpcPeeringsPatch(ClientConfig config,
 
   return (await sdkRequest<ActiveVpcPeering>('PATCH',
           '/v2/vpc_peerings'
-'/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
+              '/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
           config: config,
           body: {'name': name},
           operationId: 'vpcPeeringsPatch',
@@ -127,7 +124,6 @@ Future<ActiveVpcPeering> vpcPeeringsPatch(ClientConfig config,
       .data;
 }
 
-
 /// To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
 ///
 /// [vpcPeeringId] A unique identifier for a VPC peering.
@@ -137,7 +133,7 @@ Future<DeletingVpcPeering> vpcPeeringsDelete(ClientConfig config,
 
   return (await sdkRequest<DeletingVpcPeering>('DELETE',
           '/v2/vpc_peerings'
-'/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
+              '/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
           config: config,
           operationId: 'vpcPeeringsDelete',
           fromJsonRaw: (value) => DeletingVpcPeering.fromJson(value as Map<String, dynamic>),

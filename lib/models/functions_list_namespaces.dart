@@ -3,8 +3,6 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `ListNamespaces` API schema.
 class ListNamespaces implements SdkJsonModel {
   final List<NamespaceInfo>? namespaces;
 

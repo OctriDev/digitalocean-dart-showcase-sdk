@@ -3,14 +3,10 @@
 
 part of 'database.dart';
 
-// database domain models
-/// Typed representation of the `DatabaseUserRequest` API schema.
 class DatabaseUserRequest implements SdkJsonModel {
   /// The name of a database user.
   final String name;
-  /// Optional object value serialized in the `mysql_settings` wire field.
   final MysqlSettings? mysqlSettings;
-  /// Optional object value serialized in the `settings` wire field.
   final UserSettings? settings;
 
   const DatabaseUserRequest({required this.name, this.mysqlSettings, this.settings});

@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 sealed class MessagesApiMessageParamContent extends SdkUnion {
   const MessagesApiMessageParamContent();
   factory MessagesApiMessageParamContent.fromJson(Object? json) {

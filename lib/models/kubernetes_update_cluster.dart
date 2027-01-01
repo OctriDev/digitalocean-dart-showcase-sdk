@@ -3,10 +3,7 @@
 
 part of 'kubernetes.dart';
 
-// kubernetes domain models
-/// Typed representation of the `UpdatedCluster` API schema.
 class UpdatedCluster implements SdkJsonModel {
-  /// Optional object value serialized in the `kubernetes_cluster` wire field.
   final Cluster? kubernetesCluster;
 
   const UpdatedCluster({this.kubernetesCluster});

@@ -3,7 +3,6 @@
 
 part of 'action_gateway_list.dart';
 
-// action_gateway_list domain models
 /// One page of a toolbelt's providers.
 class ListToolbeltProvidersResponse implements SdkJsonModel {
   /// The toolbelt version the providers were read from.

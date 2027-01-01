@@ -3,8 +3,6 @@
 
 part of 'shared_chat.dart';
 
-// shared_chat domain models
-/// Required object value serialized in the `function` wire field.
 class ChatCompletionRequestToolChoiceFunctionFunction implements SdkJsonModel {
   /// The name of the function to call.
   final String name;
@@ -32,9 +30,7 @@ class ChatCompletionRequestToolChoiceFunctionFunction implements SdkJsonModel {
 
 /// Force a specific tool to be called.
 class ChatCompletionRequestToolChoiceFunction implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final ChatCompletionRequestToolChoiceFunctionType type;
-  /// Required object value serialized in the `function` wire field.
   final ChatCompletionRequestToolChoiceFunctionFunction function;
 
   const ChatCompletionRequestToolChoiceFunction({required this.type, required this.function});

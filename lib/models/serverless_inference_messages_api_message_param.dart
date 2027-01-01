@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// One turn in the conversation. Roles are `user` or `assistant` (no `system` role; use the top-level `system` field).
 /// Content may be a string (equivalent to a single text block) or an array of content blocks.
 class MessagesApiMessageParam implements SdkJsonModel {

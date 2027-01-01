@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetModelEvaluationRunOutput` API schema.
 class ApiGetModelEvaluationRunOutput implements SdkJsonModel {
   /// Links to other pages
   final ApiLinks? links;

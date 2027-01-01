@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// Output for listing evaluation datasets.
 class ApiListEvaluationDatasetsOutput implements SdkJsonModel {
   /// The list of evaluation datasets.

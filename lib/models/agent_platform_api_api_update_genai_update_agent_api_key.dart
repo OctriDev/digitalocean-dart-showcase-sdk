@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
-/// Typed representation of the `ApiUpdateAgentAPIKeyInputPublic` API schema.
 class ApiUpdateAgentAPIKeyInputPublic implements SdkJsonModel {
   /// Agent id
   final String? agentUuid;
@@ -46,7 +44,6 @@ class ApiUpdateAgentAPIKeyInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiUpdateAgentAPIKeyOutput` API schema.
 class ApiUpdateAgentAPIKeyOutput implements SdkJsonModel {
   /// Agent API Key Info
   final ApiAgentAPIKeyInfo? apiKeyInfo;

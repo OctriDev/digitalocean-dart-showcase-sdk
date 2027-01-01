@@ -3,7 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
 /// OpenSearch destination configuration with `credentials` omitted.
 class OpensearchConfigOmitCredentials implements SdkJsonModel {
   /// A unique identifier for a configuration.

@@ -3,7 +3,6 @@
 
 part of 'databases_do.dart';
 
-// databases_do domain models
 /// DigitalOcean-specific settings for the database cluster.
 class DoSettings implements SdkJsonModel {
   /// An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g.,
@@ -28,7 +27,6 @@ class DoSettings implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DoSettingsResponse` API schema.
 class DoSettingsResponse implements SdkJsonModel {
   /// DigitalOcean-specific settings for the database cluster.
   final DoSettings doSettings;

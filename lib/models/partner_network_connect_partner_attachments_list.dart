@@ -3,13 +3,9 @@
 
 part of 'partner_network_connect.dart';
 
-// partner_network_connect domain models
-/// Typed representation of the `AllPartnerAttachments` API schema.
 class AllPartnerAttachments implements SdkJsonModel {
   final List<PartnerAttachment>? partnerAttachments;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllPartnerAttachments({this.partnerAttachments, this.links, required this.meta});

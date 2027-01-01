@@ -3,7 +3,6 @@
 
 part of 'insights_notification.dart';
 
-// insights_notification domain models
 /// A reusable Insights notification channel.
 class NotificationChannel implements SdkJsonModel {
   /// A unique identifier for the notification channel.
@@ -229,7 +228,6 @@ class NotificationChannelRequestRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NotificationChannelResponse` API schema.
 class NotificationChannelResponse implements SdkJsonModel {
   /// A reusable Insights notification channel.
   final NotificationChannel notificationChannel;

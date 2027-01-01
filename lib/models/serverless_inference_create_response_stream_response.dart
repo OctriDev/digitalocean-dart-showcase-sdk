@@ -3,8 +3,6 @@
 
 part of 'serverless_inference_create.dart';
 
-// serverless_inference_create domain models
-/// Required object value serialized in the `function` wire field.
 class CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction implements SdkJsonModel {
   /// The name of the function to call.
   final String name;
@@ -42,13 +40,11 @@ class CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction implemen
   };
 }
 
-/// Required object value serialized in the `tool_calls[]` wire field.
 class CreateResponseStreamResponseChoicesItemDeltaToolCallsItem implements SdkJsonModel {
   /// The ID of the tool call.
   final String id;
   /// The type of the tool call.
   final CreateResponseStreamResponseChoicesItemDeltaToolCallsItemType type;
-  /// Required object value serialized in the `function` wire field.
   final CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction function;
 
   const CreateResponseStreamResponseChoicesItemDeltaToolCallsItem({
@@ -193,7 +189,6 @@ class CreateResponseStreamResponseChoicesItemLogprobs implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `choices[]` wire field.
 class CreateResponseStreamResponseChoicesItem implements SdkJsonModel {
   /// The index of the choice in the list of choices.
   final int index;

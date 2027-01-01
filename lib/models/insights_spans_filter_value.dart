@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// A typed value wrapper.
 class SpansFilterValueObject implements SdkJsonModel {
   /// The value type.

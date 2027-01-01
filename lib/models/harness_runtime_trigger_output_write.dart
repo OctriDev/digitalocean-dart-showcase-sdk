@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode and
 /// forbidden otherwise; destinations are stored encrypted and never returned.
 class TriggerOutputWrite implements SdkJsonModel {

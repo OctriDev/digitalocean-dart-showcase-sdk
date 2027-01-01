@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_move.dart';
 
-// agent_platform_api_api_move domain models
 /// Parameters for Moving agents to a Workspace
 class ApiMoveAgentsToWorkspaceInputPublic implements SdkJsonModel {
   /// Agent uuids
@@ -39,9 +38,7 @@ class ApiMoveAgentsToWorkspaceInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiMoveAgentsToWorkspaceOutput` API schema.
 class ApiMoveAgentsToWorkspaceOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `workspace` wire field.
   final ApiWorkspace? workspace;
 
   const ApiMoveAgentsToWorkspaceOutput({this.workspace});

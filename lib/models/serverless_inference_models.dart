@@ -3,7 +3,6 @@
 
 part of 'serverless_inference.dart';
 
-// serverless_inference domain models
 /// Represents the content of a generated image.
 class GeneratedImage implements SdkJsonModel {
   /// The base64-encoded JSON of the generated image.

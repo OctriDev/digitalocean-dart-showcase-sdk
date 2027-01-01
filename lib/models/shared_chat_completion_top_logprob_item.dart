@@ -3,14 +3,11 @@
 
 part of 'shared_chat.dart';
 
-// shared_chat domain models
-/// Typed representation of the `ChatCompletionTopLogprobItem` API schema.
 class ChatCompletionTopLogprobItem implements SdkJsonModel {
   /// The token.
   final String token;
   /// The log probability of this token.
   final double logprob;
-  /// Required array value serialized in the `bytes` wire field.
   final List<int>? bytes;
 
   const ChatCompletionTopLogprobItem({required this.token, required this.logprob, required this.bytes});

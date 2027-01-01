@@ -3,8 +3,6 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Optional object value serialized in the `deploy_on_push` wire field.
 class AppsImageSourceSpecDeployOnPush implements SdkJsonModel {
   /// Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used with
   /// an image tag, not a specific digest.
@@ -29,7 +27,6 @@ class AppsImageSourceSpecDeployOnPush implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsImageSourceSpec` API schema.
 class AppsImageSourceSpec implements SdkJsonModel {
   /// The registry name. Must be left empty for the `DOCR` registry type.
   final String? registry;
@@ -49,7 +46,6 @@ class AppsImageSourceSpec implements SdkJsonModel {
   final String? tag;
   /// The image digest. Cannot be specified if tag is provided.
   final String? digest;
-  /// Optional object value serialized in the `deploy_on_push` wire field.
   final AppsImageSourceSpecDeployOnPush? deployOnPush;
 
   const AppsImageSourceSpec({

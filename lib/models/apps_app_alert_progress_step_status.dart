@@ -3,8 +3,6 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
-/// Typed representation of the `AppAlertProgressStepStatus` API schema.
 final class AppAlertProgressStepStatus {
 
   final String value;

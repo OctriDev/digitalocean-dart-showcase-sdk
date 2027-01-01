@@ -3,7 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
 /// Configuration for Datadog integration **applicable only to MongoDB clusters**.
 class DatadogLogsink implements SdkJsonModel {
   /// Datadog connection URL

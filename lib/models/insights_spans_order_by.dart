@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// A sort clause for spans search results.
 class SpansOrderBy implements SdkJsonModel {
   /// A reference to a searchable span field.

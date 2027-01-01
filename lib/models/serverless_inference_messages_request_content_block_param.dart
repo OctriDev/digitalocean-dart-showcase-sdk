@@ -3,42 +3,18 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 sealed class MessagesRequestContentBlockParam extends SdkUnion {
   const MessagesRequestContentBlockParam();
   factory MessagesRequestContentBlockParam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = MessagesRequestTextBlockParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesRequestContentBlockParamText(value); }
-      } catch (_) {}
-      try {
-        final value = MessagesImageBlockParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesRequestContentBlockParamImage(value); }
-      } catch (_) {}
-      try {
-        final value = MessagesToolUseBlockParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesRequestContentBlockParamToolUse(value); }
-      } catch (_) {}
-      try {
-        final value = MessagesToolResultBlockParam.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return MessagesRequestContentBlockParamToolResult(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<MessagesRequestContentBlockParam>(json, [
+        () => MessagesRequestContentBlockParamText(MessagesRequestTextBlockParam.fromJson(json)),
+        () => MessagesRequestContentBlockParamImage(MessagesImageBlockParam.fromJson(json)),
+        () => MessagesRequestContentBlockParamToolUse(MessagesToolUseBlockParam.fromJson(json)),
+        () => MessagesRequestContentBlockParamToolResult(MessagesToolResultBlockParam.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return MessagesRequestContentBlockParamText(MessagesRequestTextBlockParam.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessagesRequestContentBlockParamImage(MessagesImageBlockParam.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessagesRequestContentBlockParamToolUse(MessagesToolUseBlockParam.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return MessagesRequestContentBlockParamToolResult(
-        MessagesToolResultBlockParam.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "text",

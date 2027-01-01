@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Sort direction shared by list endpoints that support sorting.
 final class ApiSortDirection {
 

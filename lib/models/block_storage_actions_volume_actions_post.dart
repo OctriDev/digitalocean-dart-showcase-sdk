@@ -3,26 +3,16 @@
 
 part of 'block_storage_actions.dart';
 
-// block_storage_actions domain models
 sealed class VolumeActionsPostBody extends SdkUnion {
   const VolumeActionsPostBody();
   factory VolumeActionsPostBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = VolumeActionPostAttach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumeActionsPostBodyActionAttach(value); }
-      } catch (_) {}
-      try {
-        final value = VolumeActionPostDetach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumeActionsPostBodyActionDetach(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<VolumeActionsPostBody>(json, [
+        () => VolumeActionsPostBodyActionAttach(VolumeActionPostAttach.fromJson(json)),
+        () => VolumeActionsPostBodyActionDetach(VolumeActionPostDetach.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return VolumeActionsPostBodyActionAttach(VolumeActionPostAttach.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return VolumeActionsPostBodyActionDetach(VolumeActionPostDetach.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (json is Map<String, dynamic> && json["type"] is String && !const {"attach", "detach"}.contains(json["type"])) {
       return UnknownVolumeActionsPostBody(json);
     }

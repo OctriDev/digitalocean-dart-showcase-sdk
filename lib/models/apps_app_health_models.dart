@@ -3,12 +3,8 @@
 
 part of 'apps_app_health.dart';
 
-// apps_app_health domain models
-/// Typed representation of the `AppHealth` API schema.
 class AppHealth implements SdkJsonModel {
-  /// Optional array value serialized in the `components` wire field.
   final List<AppComponentHealth>? components;
-  /// Optional array value serialized in the `functions_components` wire field.
   final List<AppFunctionsComponentHealth>? functionsComponents;
 
   const AppHealth({this.components, this.functionsComponents});
@@ -45,7 +41,6 @@ class AppHealth implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppHealthCheckSpec` API schema.
 class AppHealthCheckSpec implements SdkJsonModel {
   /// The number of failed health checks before considered unhealthy.
   final int? failureThreshold;
@@ -126,9 +121,7 @@ class AppHealthCheckSpec implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppHealthResponse` API schema.
 class AppHealthResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `app_health` wire field.
   final AppHealth? appHealth;
 
   const AppHealthResponse({this.appHealth});

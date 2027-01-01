@@ -3,10 +3,7 @@
 
 part of 'domain_records.dart';
 
-// domain_records domain models
-/// Typed representation of the `CreatedDomainRecord` API schema.
 class CreatedDomainRecord implements SdkJsonModel {
-  /// Optional object value serialized in the `domain_record` wire field.
   final DomainRecord? domainRecord;
 
   const CreatedDomainRecord({this.domainRecord});

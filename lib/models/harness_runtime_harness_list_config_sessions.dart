@@ -3,7 +3,6 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
 final class HarnessListConfigSessionsStatus {
 
   final String value;

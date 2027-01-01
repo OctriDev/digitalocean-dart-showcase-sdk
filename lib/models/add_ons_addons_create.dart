@@ -3,10 +3,7 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsCreate` API schema.
 class AddonsCreate implements SdkJsonModel {
-  /// Optional object value serialized in the `resource` wire field.
   final AddonsResource? resource;
 
   const AddonsCreate({this.resource});

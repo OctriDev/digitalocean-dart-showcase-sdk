@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetEvaluationRunPromptResultsOutput` API schema.
 class ApiGetEvaluationRunPromptResultsOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `prompt` wire field.
   final ApiPrompt? prompt;
 
   const ApiGetEvaluationRunPromptResultsOutput({this.prompt});

@@ -3,13 +3,9 @@
 
 part of 'vpc_routes_public_preview.dart';
 
-// vpc_routes_public_preview domain models
-/// Typed representation of the `AllVpcRoutes` API schema.
 class AllVpcRoutes implements SdkJsonModel {
   final List<Route>? routes;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllVpcRoutes({this.routes, this.links, required this.meta});
@@ -43,12 +39,9 @@ class AllVpcRoutes implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AllVpcSubnetRoutes` API schema.
 class AllVpcSubnetRoutes implements SdkJsonModel {
   final List<Route>? routes;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllVpcSubnetRoutes({this.routes, this.links, required this.meta});
@@ -82,7 +75,6 @@ class AllVpcSubnetRoutes implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Route` API schema.
 class Route implements SdkJsonModel {
   /// The unique identifier of the route.
   final String id;
@@ -157,7 +149,6 @@ class Route implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RouteCreate` API schema.
 class RouteCreate implements SdkJsonModel {
   /// A valid IPv4 CIDR accepted by the VPC routing product.
   final String destinationCidr;
@@ -193,7 +184,6 @@ class RouteCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RouteUpdate` API schema.
 class RouteUpdate implements SdkJsonModel {
   /// The URNs of supported next-hop resources. Droplet targets must use a
   /// numeric ID in the format `do:droplet:&lt;id&gt;`. VPC NAT Gateway targets use
@@ -221,9 +211,7 @@ class RouteUpdate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SingleRoute` API schema.
 class SingleRoute implements SdkJsonModel {
-  /// Optional object value serialized in the `route` wire field.
   final Route? route;
 
   const SingleRoute({this.route});

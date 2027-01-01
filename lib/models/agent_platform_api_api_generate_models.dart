@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_generate.dart';
 
-// agent_platform_api_api_generate domain models
 /// The url for the oauth2 flow
 class ApiGenerateOauth2URLOutput implements SdkJsonModel {
   /// The oauth2 url

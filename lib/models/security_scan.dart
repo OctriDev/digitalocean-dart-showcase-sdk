@@ -3,14 +3,9 @@
 
 part of 'security.dart';
 
-// security domain models
-/// Required object value serialized in the `mitigation_steps[]` wire field.
 class ScanFindingsItemMitigationStepsItem implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `step` wire field.
   final int? step;
-  /// Optional `string` value serialized in the `title` wire field.
   final String? title;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
 
   const ScanFindingsItemMitigationStepsItem({this.step, this.title, this.description});
@@ -150,7 +145,6 @@ class ScanFindingsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Scan` API schema.
 class Scan implements SdkJsonModel {
   /// The unique identifier for the scan.
   final String? id;
@@ -158,7 +152,6 @@ class Scan implements SdkJsonModel {
   final ScanStatus? status;
   /// When scan was created.
   final String? createdAt;
-  /// Optional array value serialized in the `findings` wire field.
   final List<ScanFindingsItem>? findings;
 
   const Scan({this.id, this.status, this.createdAt, this.findings});

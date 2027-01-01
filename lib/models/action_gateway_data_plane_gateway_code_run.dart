@@ -3,8 +3,6 @@
 
 part of 'action_gateway_data_plane.dart';
 
-// action_gateway_data_plane domain models
-/// Typed representation of the `ExecuteCodeRequest` API schema.
 class ExecuteCodeRequest implements SdkJsonModel {
   /// Python source to run. The sandbox provides `invoke_digitalocean_tool(name: str, arguments: dict) -&gt; dict`,
   /// which calls a catalog tool under the session's policy and returns a tool result.
@@ -63,9 +61,7 @@ class ExecuteCodeResponseOutput implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ExecuteCodeResponse` API schema.
 class ExecuteCodeResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final ToolResultStatus status;
   final ExecuteCodeResponseOutput? output;
   /// Describes why a request or tool call failed and whether retrying can help.

@@ -3,12 +3,9 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Update a data source of a knowledge base with change in chunking algorithm/options
 class ApiUpdateKnowledgeBaseDataSourceInputPublic implements SdkJsonModel {
-  /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
   final ApiChunkingAlgorithm? chunkingAlgorithm;
-  /// Optional object value serialized in the `chunking_options` wire field.
   final ApiChunkingOptions? chunkingOptions;
   /// Data Source ID (Path Parameter)
   final String? dataSourceUuid;

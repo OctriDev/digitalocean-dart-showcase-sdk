@@ -3,10 +3,7 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
-/// Typed representation of the `NfsListResponse` API schema.
 class NfsListResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `shares` wire field.
   final List<NfsResponse>? shares;
 
   const NfsListResponse({this.shares});

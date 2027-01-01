@@ -3,10 +3,7 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsDeleteAppResponse` API schema.
 class AppsDeleteAppResponse implements SdkJsonModel {
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
 
   const AppsDeleteAppResponse({this.id});

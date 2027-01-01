@@ -3,7 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
 /// Access token for authenticating to Dedicated Inference endpoints.
 class DedicatedInferenceAccessToken implements SdkJsonModel {
   /// Unique ID of the token.
@@ -12,7 +11,6 @@ class DedicatedInferenceAccessToken implements SdkJsonModel {
   final String? name;
   /// Token value; only returned once on create. Store securely.
   final String? value;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
   /// When true, the token is managed by DigitalOcean (for example, system-provisioned). When false, the token was
   /// created by the user.

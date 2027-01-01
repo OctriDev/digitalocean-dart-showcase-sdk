@@ -3,7 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
 /// Provider-agnostic NFS access policy for an access point. Network CIDRs are
 /// managed by attach, detach, and managed-access workflows and are not part of
 /// this policy.

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
 /// Response for a delete evaluation dataset request.
 class ApiDeleteEvaluationDatasetOutput implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;

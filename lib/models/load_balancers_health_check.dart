@@ -3,7 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
 /// An object specifying health check settings for the load balancer.
 class HealthCheck implements SdkJsonModel {
   /// The protocol used for health checks sent to the backend Droplets. The possible values are `http`, `https`, or

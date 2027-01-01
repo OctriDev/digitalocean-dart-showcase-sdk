@@ -3,8 +3,6 @@
 
 part of 'databases_kafka.dart';
 
-// databases_kafka domain models
-/// Typed representation of the `KafkaSchemaVersion` API schema.
 class KafkaSchemaVersion implements SdkJsonModel {
   /// The id for schema.
   final int schemaId;

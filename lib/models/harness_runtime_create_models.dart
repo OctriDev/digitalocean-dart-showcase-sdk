@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_create.dart';
 
-// harness_runtime_create domain models
-/// Typed representation of the `CreateCheckpointRequest` API schema.
 class CreateCheckpointRequest implements SdkJsonModel {
   /// Optional human-readable label stored on the checkpoint; "" if omitted.
   final String? label;
@@ -55,7 +53,6 @@ class CreateCheckpointResponse implements SdkJsonModel {
 
 /// cron block on create.
 class CreateCronConfig implements SdkJsonModel {
-  /// Required `string` value serialized in the `cron_expr` wire field.
   final String cronExpr;
   /// IANA timezone.
   final String timezone;
@@ -90,7 +87,6 @@ class CreateSessionConfigRequest implements SdkJsonModel {
   /// Session name, independent of the config name. Must satisfy the existing environment-spec metadata.name rules and
   /// must not be UUID-shaped.
   final String name;
-  /// Required `uuid`-formatted value serialized in the `config_id` wire field.
   final String configId;
   /// Opt the new session in to automatic resumption when the team's prepayment balance is restored. Defaults to false.
   /// Session-scoped, not config-scoped: the referenced config never confers this, so one shared config cannot enrol
@@ -126,14 +122,11 @@ class CreateSessionConfigRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CreateTemplateRequest` API schema.
 class CreateTemplateRequest implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes, coding-opencode,
   /// langgraph.
   final String baseTemplate;
-  /// Required `string` value serialized in the `source_oci_ref` wire field.
   final String sourceOciRef;
 
   const CreateTemplateRequest({required this.name, required this.baseTemplate, required this.sourceOciRef});
@@ -164,9 +157,7 @@ class CreateTemplateRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CreateTemplateResponse` API schema.
 class CreateTemplateResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `template` wire field.
   final SandboxTemplate? template;
 
   const CreateTemplateResponse({this.template});
@@ -290,7 +281,6 @@ class CreateTriggerRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CreateTriggerResponse` API schema.
 class CreateTriggerResponse implements SdkJsonModel {
   /// A single automation bound to exactly one agent/session (agent == session in v1). The nested block present depends
   /// on `kind` (webhook xor cron) and `session_mode` (fresh =&gt; session_template; reuse =&gt; bound_session_id).

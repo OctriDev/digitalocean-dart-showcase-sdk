@@ -3,10 +3,7 @@
 
 part of 'databases_user.dart';
 
-// databases_user domain models
-/// Typed representation of the `UserResponse` API schema.
 class UserResponse implements SdkJsonModel {
-  /// Required object value serialized in the `user` wire field.
   final DatabaseUser user;
 
   const UserResponse({required this.user});
@@ -73,7 +70,6 @@ class UserSettingsMongoUserSettings implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `opensearch_acl[]` wire field.
 class UserSettingsOpensearchAclItem implements SdkJsonModel {
   /// A regex for matching the indexes that this ACL should apply to.
   final String? index;
@@ -116,7 +112,6 @@ class UserSettingsOpensearchAclItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `acl[]` wire field.
 class UserSettingsAclItem implements SdkJsonModel {
   /// An identifier for the ACL. Will be computed after the ACL is created/updated.
   final String? id;
@@ -162,7 +157,6 @@ class UserSettingsAclItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `UserSettings` API schema.
 class UserSettings implements SdkJsonModel {
   /// For PostgreSQL clusters, set to `true` to grant the user replication
   /// privileges. When omitted on create or update, the value defaults to
@@ -228,7 +222,6 @@ class UserSettings implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `opensearch_acl[]` wire field.
 class UserSettingsUpdateOpensearchAclItem implements SdkJsonModel {
   /// A regex for matching the indexes that this ACL should apply to.
   final String? index;
@@ -271,7 +264,6 @@ class UserSettingsUpdateOpensearchAclItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `acl[]` wire field.
 class UserSettingsUpdateAclItem implements SdkJsonModel {
   /// An identifier for the ACL. Will be computed after the ACL is created/updated.
   final String? id;

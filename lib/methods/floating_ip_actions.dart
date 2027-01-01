@@ -15,7 +15,7 @@ Future<FloatingIpActions> floatingIpsActionList(ClientConfig config,
     {required String floatingIp, RequestOptions? requestOptions}) async {
   return (await sdkRequest<FloatingIpActions>('GET',
           '/v2/floating_ips/${SdkUtils.pathSegment('floating_ip', floatingIp)}'
-'/actions',
+              '/actions',
           config: config,
           operationId: 'floatingIpsActionList',
           fromJsonRaw: (value) => FloatingIpActions.fromJson(value as Map<String, dynamic>),
@@ -29,7 +29,6 @@ Future<FloatingIpActions> floatingIpsActionList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Triggers an assignment or unassignment action on a floating IP. Set `type` to `assign` or `unassign`; include
 /// `droplet_id` when assigning the floating IP to a Droplet. The response contains the action object for tracking the
@@ -46,7 +45,7 @@ Future<FloatingIpAction> floatingIpsActionPost(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<FloatingIpAction>('POST',
           '/v2/floating_ips/${SdkUtils.pathSegment('floating_ip', floatingIp)}'
-'/actions',
+              '/actions',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'floatingIpsActionPost',
@@ -62,7 +61,6 @@ Future<FloatingIpAction> floatingIpsActionPost(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the status of a floating IP action, send a GET request to
 /// `/v2/floating_ips/$FLOATING_IP/actions/$ACTION_ID`.
 ///
@@ -77,7 +75,7 @@ Future<FloatingIpAction> floatingIpsActionGet(ClientConfig config,
 
   return (await sdkRequest<FloatingIpAction>('GET',
           '/v2/floating_ips/${SdkUtils.pathSegment('floating_ip', floatingIp)}'
-'/actions/${SdkUtils.pathSegment('action_id', actionId)}',
+              '/actions/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           operationId: 'floatingIpsActionGet',
           fromJsonRaw: (value) => FloatingIpAction.fromJson(value as Map<String, dynamic>),

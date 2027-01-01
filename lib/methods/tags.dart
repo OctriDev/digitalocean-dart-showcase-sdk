@@ -36,7 +36,6 @@ Future<TagsAll> tagsList(ClientConfig config,
       .data;
 }
 
-
 /// To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
 ///
 /// [name] The name of the tag. Tags may contain letters, numbers, colons,
@@ -74,7 +73,6 @@ Future<TagsNew> tagsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only return
 /// tagged resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read`
 /// scope.
@@ -102,7 +100,6 @@ Future<TagsExisting> tagsGet(ClientConfig config,
       .data;
 }
 
-
 /// A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
 /// resources that have previously been tagged by the Tag
 ///
@@ -128,7 +125,6 @@ Future<void> tagsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json objects
 /// containing `resource_id` and `resource_type` attributes. Currently only tagging of Droplets, Databases, Images,
@@ -166,7 +162,6 @@ Future<void> tagsAssignResources(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with an array of json
 /// objects containing `resource_id` and `resource_type` attributes. Currently only untagging of Droplets, Databases,

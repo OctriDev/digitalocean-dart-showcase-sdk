@@ -3,10 +3,7 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
-/// Typed representation of the `NfsCreateResponse` API schema.
 class NfsCreateResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `share` wire field.
   final NfsResponse? share;
 
   const NfsCreateResponse({this.share});
@@ -27,7 +24,6 @@ class NfsCreateResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NfsRequest` API schema.
 class NfsRequest implements SdkJsonModel {
   /// The human-readable name of the share.
   final String name;

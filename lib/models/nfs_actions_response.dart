@@ -3,7 +3,6 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 /// Action response of an NFS share.
 class NfsActionsResponse implements SdkJsonModel {
   /// The action that was submitted.

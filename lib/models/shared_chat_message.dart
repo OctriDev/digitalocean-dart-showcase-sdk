@@ -3,7 +3,6 @@
 
 part of 'shared_chat.dart';
 
-// shared_chat domain models
 /// A message in the chat conversation.
 class ChatMessage implements SdkJsonModel {
   /// The role of the message author.

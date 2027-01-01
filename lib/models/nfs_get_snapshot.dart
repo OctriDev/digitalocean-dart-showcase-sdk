@@ -3,8 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
-/// Typed representation of the `NfsSnapshotGetResponse` API schema.
 class NfsSnapshotGetResponse implements SdkJsonModel {
   /// Represents an NFS snapshot.
   final NfsSnapshotResponse? snapshot;

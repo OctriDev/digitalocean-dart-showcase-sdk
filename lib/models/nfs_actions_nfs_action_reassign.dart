@@ -3,7 +3,6 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 class NfsActionReassignParams implements SdkJsonModel {
   /// The ID of the VPC from which the NFS share will be reassigned
   final String oldVpcId;
@@ -34,7 +33,6 @@ class NfsActionReassignParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NfsActionReassign` API schema.
 class NfsActionReassign implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;

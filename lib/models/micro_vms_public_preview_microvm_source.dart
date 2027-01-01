@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
 class MicrovmSource implements SdkJsonModel {
   /// A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The image can be public,

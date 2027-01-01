@@ -3,7 +3,6 @@
 
 part of 'signals.dart';
 
-// signals domain models
 /// Request body to create a new signals data deletion job.
 class CreateDeletionRequest implements SdkJsonModel {
   /// The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime environment and requires

@@ -3,8 +3,6 @@
 
 part of 'kubernetes_cluster.dart';
 
-// kubernetes_cluster domain models
-/// Typed representation of the `ClusterUpdateRequest` API schema.
 class ClusterUpdateRequest implements SdkJsonModel {
   /// A human-readable name for a Kubernetes cluster.
   final String name;

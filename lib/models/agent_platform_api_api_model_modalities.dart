@@ -3,12 +3,9 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Input/output modalities
 class ApiModelModalities implements SdkJsonModel {
-  /// Optional array value serialized in the `input` wire field.
   final List<String>? input;
-  /// Optional array value serialized in the `output` wire field.
   final List<String>? output;
 
   const ApiModelModalities({this.input, this.output});

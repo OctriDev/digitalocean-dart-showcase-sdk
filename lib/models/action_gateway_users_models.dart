@@ -3,7 +3,6 @@
 
 part of 'action_gateway_users.dart';
 
-// action_gateway_users domain models
 final class UsersListSort {
 
   final String value;

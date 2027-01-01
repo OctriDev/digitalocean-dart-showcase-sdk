@@ -3,7 +3,6 @@
 
 part of 'signals.dart';
 
-// signals domain models
 /// Consent details for a specific environment.
 class AgentConsent implements SdkJsonModel {
   /// The unique numeric identifier for the consent record.

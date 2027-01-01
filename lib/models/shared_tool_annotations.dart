@@ -3,7 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
 /// Advisory hints about a tool's behavior, with the meaning of MCP tool annotations. Do not rely on them for security
 /// decisions.
 class ToolAnnotations implements SdkJsonModel {

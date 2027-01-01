@@ -3,8 +3,6 @@
 
 part of 'action_gateway.dart';
 
-// action_gateway domain models
-/// Required object value serialized in the `sessions[]` wire field.
 class UserSessionsItem implements SdkJsonModel {
   /// Session URN.
   final String? sessionUrn;
@@ -52,7 +50,6 @@ class UserSessionsItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `connections[]` wire field.
 class UserConnectionsItem implements SdkJsonModel {
   /// Opaque connection ID.
   final String? id;

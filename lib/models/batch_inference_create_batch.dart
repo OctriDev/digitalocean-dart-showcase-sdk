@@ -3,7 +3,6 @@
 
 part of 'batch_inference.dart';
 
-// batch_inference domain models
 /// Request body for creating a batch inference job.
 /// When `provider` is `openai`, `endpoint` is required and must be one of `/v1/responses` or `/v1/chat/completions`.
 /// When `provider` is `anthropic`, `endpoint` must be omitted — the Anthropic Message Batches API does not need a

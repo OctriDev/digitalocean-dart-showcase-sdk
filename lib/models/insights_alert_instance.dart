@@ -3,7 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
 /// A read-only record of an alert rule firing against a resource.
 class AlertInstance implements SdkJsonModel {
   /// A unique identifier for the alert instance.

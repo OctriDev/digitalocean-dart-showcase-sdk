@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_definitions.dart';
 
-// harness_runtime_definitions domain models
-/// Typed representation of the `DefinitionsCreateSessionResponse` API schema.
 class DefinitionsCreateSessionResponse implements SdkJsonModel {
   /// Session is the user-facing record of a environment session + sandbox pair.
   final DefinitionsSession? session;
@@ -28,9 +26,7 @@ class DefinitionsCreateSessionResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DefinitionsListSessionsResponse` API schema.
 class DefinitionsListSessionsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `sessions` wire field.
   final List<DefinitionsSession>? sessions;
   /// Opaque cursor for the next page. Empty when there are no further pages.
   final String? nextPageToken;
@@ -65,7 +61,6 @@ class DefinitionsListSessionsResponse implements SdkJsonModel {
 
 /// Session is the user-facing record of a environment session + sandbox pair.
 class DefinitionsSession implements SdkJsonModel {
-  /// Optional `string` value serialized in the `session_id` wire field.
   final String? sessionId;
   /// User-assignable display name, unique per team among non-terminal sessions. Usable in place of session_id by
   /// clients (doctl / Console resolve it to the id via the ListSessions ?name= filter; the {session_id} path stays
@@ -95,7 +90,6 @@ class DefinitionsSession implements SdkJsonModel {
   final SessionStatus? status;
   /// Sandbox identity for support / debugging. Informational; omitted until a sandbox is allocated.
   final String? sandboxId;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
   /// Timestamp of the most recent event in this session's canonical stream. Drives the inactivity policy that destroys
   /// idle sessions.

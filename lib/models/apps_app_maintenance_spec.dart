@@ -3,7 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
 /// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
 class AppMaintenanceSpec implements SdkJsonModel {
   /// Indicates whether maintenance mode should be enabled for the app.

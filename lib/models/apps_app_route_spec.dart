@@ -3,8 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
-/// Typed representation of the `AppRouteSpec` API schema.
 class AppRouteSpec implements SdkJsonModel {
   /// (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique across
   /// all components within an app.

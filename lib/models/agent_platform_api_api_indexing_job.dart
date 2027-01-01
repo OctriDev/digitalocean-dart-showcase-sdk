@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// IndexingJob description
 class ApiIndexingJob implements SdkJsonModel {
   /// Number of datasources indexed completed
@@ -12,19 +11,14 @@ class ApiIndexingJob implements SdkJsonModel {
   final String? createdAt;
   /// Details on Data Sources included in the Indexing Job
   final List<ApiIndexedDataSource>? dataSourceJobs;
-  /// Optional array value serialized in the `data_source_uuids` wire field.
   final List<String>? dataSourceUuids;
-  /// Optional `date-time`-formatted value serialized in the `finished_at` wire field.
   final String? finishedAt;
   /// Boolean value to determine if the indexing job details are available
   final bool? isReportAvailable;
   /// Knowledge base id
   final String? knowledgeBaseUuid;
-  /// Optional enumerated value serialized in the `phase` wire field.
   final ApiBatchJobPhase? phase;
-  /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
-  /// Optional enumerated value serialized in the `status` wire field.
   final ApiIndexJobStatus? status;
   /// Number of tokens [This field is deprecated]
   final int? tokens;

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Description of a Model
 class ApiModel implements SdkJsonModel {
   /// Agreement Description
@@ -42,7 +41,6 @@ class ApiModel implements SdkJsonModel {
   final double? parameterCount;
   /// Unique id of the model, this model is based on
   final String? parentUuid;
-  /// Optional enumerated value serialized in the `provider` wire field.
   final ApiModelProvider? provider;
   /// Available reasoning efforts for this model
   final List<String>? reasoningEfforts;

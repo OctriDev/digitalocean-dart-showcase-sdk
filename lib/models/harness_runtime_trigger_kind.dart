@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable after create.
 final class TriggerKind {
 

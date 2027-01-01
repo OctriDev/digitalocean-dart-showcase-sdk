@@ -3,8 +3,6 @@
 
 part of 'action_gateway_limit.dart';
 
-// action_gateway_limit domain models
-/// Typed representation of the `LimitCategory` API schema.
 final class LimitCategory {
 
   final String value;

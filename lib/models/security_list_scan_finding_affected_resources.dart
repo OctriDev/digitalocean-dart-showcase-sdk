@@ -3,8 +3,6 @@
 
 part of 'security.dart';
 
-// security domain models
-/// Typed representation of the `AffectedResource` API schema.
 class AffectedResource implements SdkJsonModel {
   /// The URN for the affected resource.
   final String? urn;
@@ -41,9 +39,7 @@ class AffectedResource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AffectedResources` API schema.
 class AffectedResources implements SdkJsonModel {
-  /// Optional array value serialized in the `affected_resources` wire field.
   final List<AffectedResource>? affectedResources;
 
   const AffectedResources({this.affectedResources});

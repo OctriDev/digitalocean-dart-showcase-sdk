@@ -3,7 +3,6 @@
 
 part of 'apps_app_log.dart';
 
-// apps_app_log domain models
 /// DataDog configuration.
 class AppLogDestinationDatadogSpec implements SdkJsonModel {
   /// Datadog HTTP log intake endpoint.
@@ -36,9 +35,7 @@ class AppLogDestinationDatadogSpec implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppLogDestinationDefinition` API schema.
 class AppLogDestinationDefinition implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
   /// Papertrail configuration.
   final AppLogDestinationPapertrailSpec? papertrail;

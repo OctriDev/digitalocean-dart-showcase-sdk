@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Tool definition the model may call (`name`, JSON Schema for `input`).
 class MessagesToolDefinitionParam implements SdkJsonModel {
   /// Tool name referenced in `tool_use` blocks.

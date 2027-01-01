@@ -53,7 +53,6 @@ final class AccessPointResponseStatus {
 
 }
 
-/// Required enumerated value serialized in the `protocols[]` wire field.
 final class AccessPolicyProtocolsItem {
 
   final String value;
@@ -270,7 +269,6 @@ final class AddonsResourceState {
 
 }
 
-/// Optional enumerated value serialized in the `source` wire field.
 final class AgentConfigCredentialSlotSource {
 
   final String value;

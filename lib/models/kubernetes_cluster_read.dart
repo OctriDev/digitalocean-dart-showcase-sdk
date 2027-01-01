@@ -3,7 +3,6 @@
 
 part of 'kubernetes_cluster.dart';
 
-// kubernetes_cluster domain models
 /// An object containing a `state` attribute whose value is set to a string indicating the current status of the
 /// cluster.
 class ClusterReadStatus implements SdkJsonModel {
@@ -36,7 +35,6 @@ class ClusterReadStatus implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ClusterRead` API schema.
 class ClusterRead implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a Kubernetes cluster.
   final String? id;

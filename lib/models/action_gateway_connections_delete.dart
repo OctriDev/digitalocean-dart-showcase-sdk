@@ -3,7 +3,6 @@
 
 part of 'action_gateway.dart';
 
-// action_gateway domain models
 /// Returns the revoked connection.
 class DeleteConnectionResponse implements SdkJsonModel {
   /// The resulting revoked connection.

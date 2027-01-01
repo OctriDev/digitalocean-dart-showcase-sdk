@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `PrepaymentStatus` API schema.
 class PrepaymentStatus implements SdkJsonModel {
   /// Current prepayment balance. Decimal dollars, e.g. `"25.00"`.
   final String? balance;

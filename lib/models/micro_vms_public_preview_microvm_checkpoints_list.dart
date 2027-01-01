@@ -3,13 +3,9 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
-/// Typed representation of the `AllCheckpoints` API schema.
 class AllCheckpoints implements SdkJsonModel {
   final List<Checkpoint2>? checkpoints;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllCheckpoints({this.checkpoints, this.links, required this.meta});

@@ -3,13 +3,10 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// A typed scalar value. `type` is case-insensitive; `int`, `integer`, and `float` are accepted as aliases for
 /// `number`, and `boolean` for `bool`.
 class TracesFilterValueWithTypeString implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final TracesFilterValueWithTypeStringType type;
-  /// Required API value serialized in the `value` wire field.
   final TracesFilterValueWithTypeStringValue value;
 
   const TracesFilterValueWithTypeString({required this.type, required this.value});
@@ -48,9 +45,7 @@ class TracesFilterValueWithTypeString implements SdkJsonModel {
 
 /// A typed string list, used with the `in` operator.
 class TracesFilterValueStringArray implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final TracesFilterValueStringArrayType type;
-  /// Required array value serialized in the `value` wire field.
   final List<String> value;
 
   const TracesFilterValueStringArray({required this.type, required this.value});
@@ -94,23 +89,12 @@ sealed class TracesFilterValue extends SdkUnion {
       return TracesFilterValueList(json.map((item) => TracesFilterValueItem.fromJson(item)).toList());
     }
     if (json is Map<String, dynamic>) {
-      try {
-        final value = TracesFilterValueWithTypeString.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TracesFilterValueWithTypeStringModel(value); }
-      } catch (_) {}
-      try {
-        final value = TracesFilterValueStringArray.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return TracesFilterValueStringArrayModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<TracesFilterValue>(json, [
+        () => TracesFilterValueWithTypeStringModel(TracesFilterValueWithTypeString.fromJson(json)),
+        () => TracesFilterValueStringArrayModel(TracesFilterValueStringArray.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return TracesFilterValueWithTypeStringModel(
-        TracesFilterValueWithTypeString.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return TracesFilterValueStringArrayModel(TracesFilterValueStringArray.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for TracesFilterValue");
   }
 }

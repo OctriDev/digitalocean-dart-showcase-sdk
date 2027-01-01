@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `BillingDataPoint` API schema.
 class BillingDataPoint implements SdkJsonModel {
   /// URN of the team that incurred the usage
   final String? usageTeamUrn;
@@ -84,7 +82,6 @@ class BillingDataPoint implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BillingInsights` API schema.
 class BillingInsights implements SdkJsonModel {
   /// Array of billing data points, which are day-over-day changes in billing resource usage based on nightly invoice
   /// item estimates, for the requested period

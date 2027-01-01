@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
-/// Typed representation of the `ApiIndexJobStatus` API schema.
 final class ApiIndexJobStatus {
 
   final String value;

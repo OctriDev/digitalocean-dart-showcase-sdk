@@ -3,7 +3,6 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
 /// The session after in-place rollback: same session_id, sandbox_id swapped to the restored VM.
 class RollbackToCheckpointResponse implements SdkJsonModel {
   /// Session is the user-facing record of a environment session + sandbox pair.

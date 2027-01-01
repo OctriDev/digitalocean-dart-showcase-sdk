@@ -3,7 +3,6 @@
 
 part of 'insights_webhook.dart';
 
-// insights_webhook domain models
 /// HTTP basic authentication credentials for a webhook create or update
 /// request. `password` is write-only: send the full value to set or rotate.
 /// Omit `password` on update to keep the existing password.

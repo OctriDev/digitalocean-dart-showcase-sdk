@@ -3,26 +3,16 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
 sealed class DropletsCreateBody extends SdkUnion {
   const DropletsCreateBody();
   factory DropletsCreateBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DropletSingleCreateRequest.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletsCreateBodyDropletSingleRequest(value); }
-      } catch (_) {}
-      try {
-        final value = DropletMultiCreate.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletsCreateBodyDropletMulti(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<DropletsCreateBody>(json, [
+        () => DropletsCreateBodyDropletSingleRequest(DropletSingleCreateRequest.fromJson(json)),
+        () => DropletsCreateBodyDropletMulti(DropletMultiCreate.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return DropletsCreateBodyDropletSingleRequest(DropletSingleCreateRequest.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return DropletsCreateBodyDropletMulti(DropletMultiCreate.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for DropletsCreateBody");
   }
 }

@@ -3,8 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
-/// Typed representation of the `AppVariableDefinition` API schema.
 class AppVariableDefinition implements SdkJsonModel {
   /// The variable name
   final String key;

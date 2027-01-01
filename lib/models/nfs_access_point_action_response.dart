@@ -3,7 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
 /// Response returned after starting an access point mutation.
 class AccessPointActionResponse implements SdkJsonModel {
   /// Represents an NFS access point resource.

@@ -3,7 +3,6 @@
 
 part of 'partner_network_connect.dart';
 
-// partner_network_connect domain models
 class PartnerAttachmentUpdatableName implements SdkJsonModel {
   /// The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and
   /// periods.
@@ -132,30 +131,13 @@ sealed class PartnerAttachmentUpdatable extends SdkUnion {
   const PartnerAttachmentUpdatable();
   factory PartnerAttachmentUpdatable.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = PartnerAttachmentUpdatableName.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PartnerAttachmentUpdatableNameModel(value); }
-      } catch (_) {}
-      try {
-        final value = PartnerAttachmentUpdatableVPCIDs.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PartnerAttachmentUpdatableVPCIDsModel(value); }
-      } catch (_) {}
-      try {
-        final value = PartnerAttachmentUpdatableBgp.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PartnerAttachmentUpdatableBgpModel(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<PartnerAttachmentUpdatable>(json, [
+        () => PartnerAttachmentUpdatableNameModel(PartnerAttachmentUpdatableName.fromJson(json)),
+        () => PartnerAttachmentUpdatableVPCIDsModel(PartnerAttachmentUpdatableVPCIDs.fromJson(json)),
+        () => PartnerAttachmentUpdatableBgpModel(PartnerAttachmentUpdatableBgp.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return PartnerAttachmentUpdatableNameModel(PartnerAttachmentUpdatableName.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return PartnerAttachmentUpdatableVPCIDsModel(
-        PartnerAttachmentUpdatableVPCIDs.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return PartnerAttachmentUpdatableBgpModel(PartnerAttachmentUpdatableBgp.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for PartnerAttachmentUpdatable");
   }
 }

@@ -3,36 +3,26 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
-/// Typed representation of the `ApiEvaluationMetric` API schema.
 class ApiEvaluationMetric implements SdkJsonModel {
   /// Saved model evaluation presets that reference this metric. Populated for
   /// custom metrics when listing metrics so the dashboard can warn that deleting
   /// the metric will also delete these presets. Empty for built-in metrics.
   final List<ApiAssociatedModelEvaluationPreset>? associatedPresets;
-  /// Optional enumerated value serialized in the `category` wire field.
   final ApiEvaluationMetricCategory? category;
   /// Configuration for a custom model-evaluation metric scored by an LLM judge.
   /// Prompt and model response are always included in the judge context.
   final ApiCustomEvaluationMetricConfig? customEvalConfig;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
   /// Scope that determines whether a metric belongs to agent evaluation or model evaluation.
   /// For backwards compatibility, UNSPECIFIED defaults to agent metrics only in list operations.
   final ApiEvaluationScope? evaluationScope;
   /// If true, the metric is inverted, meaning that a lower value is better.
   final bool? inverted;
-  /// Optional `boolean` value serialized in the `is_metric_goal` wire field.
   final bool? isMetricGoal;
-  /// Optional `string` value serialized in the `metric_name` wire field.
   final String? metricName;
-  /// Optional `int64`-formatted value serialized in the `metric_rank` wire field.
   final int? metricRank;
-  /// Optional enumerated value serialized in the `metric_type` wire field.
   final ApiEvaluationMetricType? metricType;
-  /// Optional `string` value serialized in the `metric_uuid` wire field.
   final String? metricUuid;
-  /// Optional enumerated value serialized in the `metric_value_type` wire field.
   final ApiEvaluationMetricValueType? metricValueType;
   /// The maximum value for the metric.
   final double? rangeMax;

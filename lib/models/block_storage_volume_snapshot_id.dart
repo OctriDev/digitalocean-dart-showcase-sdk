@@ -3,8 +3,6 @@
 
 part of 'block_storage.dart';
 
-// block_storage domain models
-/// Typed representation of the `VolumeSnapshotId` API schema.
 class VolumeSnapshotId implements SdkJsonModel {
   /// The unique identifier for the volume snapshot from which to create the volume.
   final String? snapshotId;

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
 /// GetKnowledgeBaseIndexingJobOutput description
 class ApiGetKnowledgeBaseIndexingJobOutput implements SdkJsonModel {
   /// IndexingJob description

@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
-/// Typed representation of the `ApiDeleteScheduledIndexingOutput` API schema.
 class ApiDeleteScheduledIndexingOutput implements SdkJsonModel {
   /// Metadata for scheduled indexing entries
   final ApiScheduledIndexingInfo? indexingInfo;

@@ -3,7 +3,6 @@
 
 part of 'action_gateway_list.dart';
 
-// action_gateway_list domain models
 /// One page of a toolbelt's members from one provider.
 class ListToolbeltProviderToolsResponse implements SdkJsonModel {
   /// Members sorted by tool slug.

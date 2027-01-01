@@ -3,7 +3,6 @@
 
 part of 'insights_insights.dart';
 
-// insights_insights domain models
 final class InsightsListAlertInstancesStatus {
 
   final String value;
@@ -25,13 +24,9 @@ final class InsightsListAlertInstancesStatus {
 
 }
 
-/// Typed representation of the `InsightsListAlertRulesResponse` API schema.
 class InsightsListAlertRulesResponse implements SdkJsonModel {
-  /// Required array value serialized in the `alert_rules` wire field.
   final List<AlertRule> alertRules;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const InsightsListAlertRulesResponse({required this.alertRules, this.links, required this.meta});
@@ -73,13 +68,9 @@ class InsightsListAlertRulesResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `InsightsListNotificationChannelsResponse` API schema.
 class InsightsListNotificationChannelsResponse implements SdkJsonModel {
-  /// Required array value serialized in the `notification_channels` wire field.
   final List<NotificationChannel> notificationChannels;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const InsightsListNotificationChannelsResponse({required this.notificationChannels, this.links, required this.meta});

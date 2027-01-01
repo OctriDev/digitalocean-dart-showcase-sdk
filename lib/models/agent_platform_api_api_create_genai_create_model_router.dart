@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Create a model router
 class ApiCreateModelRouterInputPublic implements SdkJsonModel {
   /// Model router description

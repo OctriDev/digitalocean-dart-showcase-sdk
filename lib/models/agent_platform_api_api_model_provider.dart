@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
-/// Typed representation of the `ApiModelProvider` API schema.
 final class ApiModelProvider {
 
   final String value;

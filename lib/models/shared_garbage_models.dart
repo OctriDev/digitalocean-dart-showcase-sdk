@@ -3,8 +3,6 @@
 
 part of 'shared_garbage.dart';
 
-// shared_garbage domain models
-/// Typed representation of the `GarbageCollection` API schema.
 class GarbageCollection implements SdkJsonModel {
   /// A string specifying the UUID of the garbage collection.
   final String? uuid;
@@ -81,9 +79,7 @@ class GarbageCollection implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GarbageCollectionResponse` API schema.
 class GarbageCollectionResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `garbage_collection` wire field.
   final GarbageCollection? garbageCollection;
 
   const GarbageCollectionResponse({this.garbageCollection});
@@ -109,9 +105,7 @@ class GarbageCollectionResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GarbageCollections` API schema.
 class GarbageCollections implements SdkJsonModel {
-  /// Optional array value serialized in the `garbage_collections` wire field.
   final List<GarbageCollection>? garbageCollections;
 
   const GarbageCollections({this.garbageCollections});

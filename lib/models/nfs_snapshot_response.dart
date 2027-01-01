@@ -3,7 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
 /// Represents an NFS snapshot.
 class NfsSnapshotResponse implements SdkJsonModel {
   /// The unique identifier of the snapshot.

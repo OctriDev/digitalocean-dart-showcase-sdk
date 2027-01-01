@@ -3,8 +3,6 @@
 
 part of 'kubernetes_cluster.dart';
 
-// kubernetes_cluster domain models
-/// Typed representation of the `ClusterRegistry` API schema.
 class ClusterRegistry implements SdkJsonModel {
   /// An array containing the UUIDs of Kubernetes clusters.
   final List<String>? clusterUuids;

@@ -3,8 +3,6 @@
 
 part of 'action_gateway_data_plane.dart';
 
-// action_gateway_data_plane domain models
-/// Typed representation of the `InvokeToolsItem` API schema.
 class InvokeToolsItem implements SdkJsonModel {
   /// The 0-based position of the call in the request.
   final int? index;
@@ -48,7 +46,6 @@ class InvokeToolsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `InvokeToolsRequest` API schema.
 class InvokeToolsRequest implements SdkJsonModel {
   /// One sentence explaining why the tools are being called. Values longer than 512 characters are truncated.
   final String? rationale;
@@ -82,13 +79,9 @@ class InvokeToolsRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `InvokeToolsResponse` API schema.
 class InvokeToolsResponse implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `total_count` wire field.
   final int? totalCount;
-  /// Optional `integer` value serialized in the `success_count` wire field.
   final int? successCount;
-  /// Optional `integer` value serialized in the `error_count` wire field.
   final int? errorCount;
   /// One result per call, in request order.
   final List<InvokeToolsItem>? results;
@@ -130,7 +123,6 @@ class InvokeToolsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ToolCall` API schema.
 class ToolCall implements SdkJsonModel {
   /// The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
   final String tool;

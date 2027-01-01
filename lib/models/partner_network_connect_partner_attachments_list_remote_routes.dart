@@ -3,13 +3,9 @@
 
 part of 'partner_network_connect.dart';
 
-// partner_network_connect domain models
-/// Typed representation of the `AllPartnerAttachmentRemoteRoutes` API schema.
 class AllPartnerAttachmentRemoteRoutes implements SdkJsonModel {
   final List<PartnerAttachmentRemoteRoute>? remoteRoutes;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllPartnerAttachmentRemoteRoutes({this.remoteRoutes, this.links, required this.meta});
@@ -53,7 +49,6 @@ class AllPartnerAttachmentRemoteRoutes implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `PartnerAttachmentRemoteRoute` API schema.
 class PartnerAttachmentRemoteRoute implements SdkJsonModel {
   /// A CIDR block representing a remote route.
   final String? cidr;

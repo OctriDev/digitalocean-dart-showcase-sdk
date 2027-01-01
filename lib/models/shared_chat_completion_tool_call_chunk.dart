@@ -3,8 +3,6 @@
 
 part of 'shared_chat.dart';
 
-// shared_chat domain models
-/// Optional object value serialized in the `function` wire field.
 class ChatCompletionToolCallChunkFunction implements SdkJsonModel {
   /// The name of the function to call.
   final String? name;
@@ -36,15 +34,11 @@ class ChatCompletionToolCallChunkFunction implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ChatCompletionToolCallChunk` API schema.
 class ChatCompletionToolCallChunk implements SdkJsonModel {
-  /// Optional `integer` value serialized in the `index` wire field.
   final int? index;
   /// The ID of the tool call.
   final String? id;
-  /// Optional enumerated value serialized in the `type` wire field.
   final ChatCompletionToolCallChunkType? type;
-  /// Optional object value serialized in the `function` wire field.
   final ChatCompletionToolCallChunkFunction? function;
 
   const ChatCompletionToolCallChunk({this.index, this.id, this.type, this.function});

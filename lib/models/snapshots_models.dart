@@ -3,10 +3,7 @@
 
 part of 'snapshots.dart';
 
-// snapshots domain models
-/// Typed representation of the `SnapshotsExisting` API schema.
 class SnapshotsExisting implements SdkJsonModel {
-  /// Optional API value serialized in the `snapshot` wire field.
   final Snapshots? snapshot;
 
   const SnapshotsExisting({this.snapshot});
@@ -69,12 +66,9 @@ final class SnapshotsListResourceType {
 
 }
 
-/// Typed representation of the `SnapshotsResponse` API schema.
 class SnapshotsResponse implements SdkJsonModel {
   final List<Snapshots>? snapshots;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const SnapshotsResponse({this.snapshots, this.links, required this.meta});

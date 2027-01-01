@@ -3,7 +3,6 @@
 
 part of 'action_gateway_connection.dart';
 
-// action_gateway_connection domain models
 /// Use one of your team's provider credentials.
 class ConnectionCreateCredentialTeamCredential implements SdkJsonModel {
   /// Required. ID of an active provider credential for the same provider that you can use.
@@ -72,7 +71,6 @@ class ConnectionCreateCredential implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `destinations[]` wire field.
 class ConnectionCreateNetworkVpcDestinationsItem implements SdkJsonModel {
   /// Host name or IP address. It must resolve only to private addresses.
   final String? host;

@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `Balance` API schema.
 class Balance implements SdkJsonModel {
   /// Balance as of the `generated_at` time. This value includes the `account_balance` and `month_to_date_usage`.
   final String? monthToDateBalance;

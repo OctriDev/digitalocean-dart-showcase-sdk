@@ -3,8 +3,6 @@
 
 part of 'databases_connection.dart';
 
-// databases_connection domain models
-/// Typed representation of the `ConnectionPoolUpdate` API schema.
 class ConnectionPoolUpdate implements SdkJsonModel {
   /// The PGBouncer transaction mode for the connection pool. The allowed values are session, transaction, and
   /// statement.

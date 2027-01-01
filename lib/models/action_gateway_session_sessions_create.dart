@@ -3,7 +3,6 @@
 
 part of 'action_gateway_session.dart';
 
-// action_gateway_session domain models
 /// Describes a session to create.
 class SessionCreate implements SdkJsonModel {
   /// Required human-readable session name.

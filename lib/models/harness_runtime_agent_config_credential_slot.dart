@@ -3,14 +3,9 @@
 
 part of 'harness_runtime_agent.dart';
 
-// harness_runtime_agent domain models
-/// Typed representation of the `AgentConfigCredentialSlot` API schema.
 class AgentConfigCredentialSlot implements SdkJsonModel {
-  /// Required `string` value serialized in the `name` wire field.
   final String name;
-  /// Optional enumerated value serialized in the `source` wire field.
   final AgentConfigCredentialSlotSource? source;
-  /// Optional `string` value serialized in the `provider` wire field.
   final String? provider;
 
   const AgentConfigCredentialSlot({required this.name, this.source, this.provider});

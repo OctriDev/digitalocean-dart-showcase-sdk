@@ -3,23 +3,17 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Turn-by-turn trajectory for one episode. Poll this resource while the episode is running to watch live progress.
 class ApiSimulationTrajectory implements SdkJsonModel {
   /// Identifier of the candidate agent under test for this episode.
   final String? agentId;
-  /// Optional `string` value serialized in the `completed_at` wire field.
   final String? completedAt;
-  /// Optional `uint64`-formatted value serialized in the `duration_sec` wire field.
   final String? durationSec;
   /// Per-metric scores and judge reasoning for this trajectory. Empty when the
   /// simulation run has no associated evaluation.
   final List<ApiEvaluationMetricResult>? evaluationMetrics;
-  /// Optional `string` value serialized in the `failure_reason` wire field.
   final String? failureReason;
-  /// Optional `int64`-formatted value serialized in the `episode_index` wire field.
   final int? episodeIndex;
-  /// Optional `string` value serialized in the `episode_uuid` wire field.
   final String? episodeUuid;
   /// Judge output embedded in the trajectory JSON.
   final ApiSimulationTrajectoryJudgeResult? judge;
@@ -27,15 +21,10 @@ class ApiSimulationTrajectory implements SdkJsonModel {
   /// any run-level override). Compare with turn_count to see how many of the
   /// budgeted turns actually ran.
   final int? maxTurns;
-  /// Optional array value serialized in the `messages` wire field.
   final List<ApiSimulationTrajectoryMessage>? messages;
-  /// Optional `string` value serialized in the `run_uuid` wire field.
   final String? runUuid;
-  /// Optional `string` value serialized in the `scenario_uuid` wire field.
   final String? scenarioUuid;
-  /// Optional `string` value serialized in the `session_id` wire field.
   final String? sessionId;
-  /// Optional `string` value serialized in the `started_at` wire field.
   final String? startedAt;
   /// Lifecycle status of the trajectory. Distinct from episode status: the
   /// trajectory is updated on every turn while the episode is executing.
@@ -46,7 +35,6 @@ class ApiSimulationTrajectory implements SdkJsonModel {
   final ApiSimulationTrajectoryStatus? status;
   /// Per-actor token accounting for a run or episode.
   final ApiSimulationTokenUsage? tokenUsage;
-  /// Optional `int64`-formatted value serialized in the `turn_count` wire field.
   final int? turnCount;
   /// The judge's verdict for an episode.
   ///  - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the scenario's stopping criteria.

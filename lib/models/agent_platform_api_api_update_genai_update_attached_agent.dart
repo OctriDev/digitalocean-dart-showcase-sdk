@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Information about updating the linkage of an agent
 class ApiUpdateLinkedAgentInputPublic implements SdkJsonModel {
   /// Routed agent id
@@ -72,7 +71,6 @@ class ApiUpdateLinkedAgentOutput implements SdkJsonModel {
   final String? childAgentUuid;
   /// A unique identifier for the parent agent.
   final String? parentAgentUuid;
-  /// Optional `boolean` value serialized in the `rollback` wire field.
   final bool? rollback;
   /// Unique id of linkage
   final String? uuid;

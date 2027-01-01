@@ -3,8 +3,6 @@
 
 part of 'databases_firewall.dart';
 
-// databases_firewall domain models
-/// Typed representation of the `FirewallRule` API schema.
 class FirewallRule implements SdkJsonModel {
   /// A unique ID for the firewall rule itself.
   final String? uuid;
@@ -77,7 +75,6 @@ class FirewallRule implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FirewallRuleRequest` API schema.
 class FirewallRuleRequest implements SdkJsonModel {
   /// A unique ID for the firewall rule itself.
   final String? uuid;
@@ -129,9 +126,7 @@ class FirewallRuleRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `FirewallRulesResponse` API schema.
 class FirewallRulesResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `rules` wire field.
   final List<FirewallRule>? rules;
 
   const FirewallRulesResponse({this.rules});

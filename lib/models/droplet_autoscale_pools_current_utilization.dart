@@ -3,8 +3,6 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `CurrentUtilization` API schema.
 class CurrentUtilization implements SdkJsonModel {
   /// The average memory utilization of the autoscale pool.
   final double? memory;

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Anthropic API Key Info
 class ApiAnthropicAPIKeyInfo implements SdkJsonModel {
   /// Key creation date

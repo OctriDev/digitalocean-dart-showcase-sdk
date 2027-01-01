@@ -3,8 +3,6 @@
 
 part of 'kubernetes_kubernetes.dart';
 
-// kubernetes_kubernetes domain models
-/// Typed representation of the `KubernetesNodePoolBase` API schema.
 class KubernetesNodePoolBase implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a specific node pool.
   final String? id;

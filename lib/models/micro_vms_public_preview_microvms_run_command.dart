@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// A command to run in the MicroVM's workload container. The command runs directly, not through a shell. To use pipes,
 /// redirects, or environment variables, run it with `sh -c`. The request body can be up to 1 MiB.
 class ExecRequest implements SdkJsonModel {

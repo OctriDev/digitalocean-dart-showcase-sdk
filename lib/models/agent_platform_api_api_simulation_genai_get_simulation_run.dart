@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Per-scenario rollup of episode outcomes within a run, aggregated from the
 /// run's episode rows.
 class ApiSimulationScenarioResult implements SdkJsonModel {

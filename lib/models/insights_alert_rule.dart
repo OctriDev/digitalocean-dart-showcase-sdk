@@ -3,7 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
 /// An Insights alert rule.
 class AlertRule implements SdkJsonModel {
   /// A unique identifier for the alert rule.

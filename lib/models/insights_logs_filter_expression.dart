@@ -3,10 +3,7 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
-/// Optional object value serialized in the `and` wire field.
 class LogsFilterExpressionAnd implements SdkJsonModel {
-  /// Required array value serialized in the `expressions` wire field.
   final List<LogsFilterExpression> expressions;
 
   const LogsFilterExpressionAnd({required this.expressions});
@@ -30,9 +27,7 @@ class LogsFilterExpressionAnd implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `or` wire field.
 class LogsFilterExpressionOr implements SdkJsonModel {
-  /// Required array value serialized in the `expressions` wire field.
   final List<LogsFilterExpression> expressions;
 
   const LogsFilterExpressionOr({required this.expressions});
@@ -84,9 +79,7 @@ class LogsFilterExpressionTextSearch implements SdkJsonModel {
 class LogsFilterExpression implements SdkJsonModel {
   /// A single field comparison in a logs filter expression.
   final LogsFilterCondition? condition;
-  /// Optional object value serialized in the `and` wire field.
   final LogsFilterExpressionAnd? and;
-  /// Optional object value serialized in the `or` wire field.
   final LogsFilterExpressionOr? or;
   /// A boolean filter tree for logs queries. Exactly one node is set per message.
   final LogsFilterExpression? not;

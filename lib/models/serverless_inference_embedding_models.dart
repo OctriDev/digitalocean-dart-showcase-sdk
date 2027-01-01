@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_embedding.dart';
 
-// serverless_inference_embedding domain models
 /// One row in the embeddings `data` array, aligned with a single `input` item.
 class EmbeddingDataItem implements SdkJsonModel {
   /// Zero-based index of the corresponding `input` item (0 when `input` is a string).

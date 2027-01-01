@@ -3,8 +3,6 @@
 
 part of 'database.dart';
 
-// database domain models
-/// Typed representation of the `DatabaseKafkaSchemaCreate` API schema.
 class DatabaseKafkaSchemaCreate implements SdkJsonModel {
   /// The name of the schema subject.
   final String? subjectName;

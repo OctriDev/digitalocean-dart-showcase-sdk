@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_duplicate.dart';
 
-// agent_platform_api_api_duplicate domain models
 /// Public parameters for duplicating a scenario set.
 class ApiDuplicateScenarioSetInputPublic implements SdkJsonModel {
   /// UUID of the scenario set to duplicate.

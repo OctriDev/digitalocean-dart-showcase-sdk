@@ -3,13 +3,9 @@
 
 part of 'kubernetes_all.dart';
 
-// kubernetes_all domain models
-/// Typed representation of the `AllClusters` API schema.
 class AllClusters implements SdkJsonModel {
   final List<ClusterRead>? kubernetesClusters;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllClusters({this.kubernetesClusters, this.links, required this.meta});
@@ -52,9 +48,7 @@ class AllClusters implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AllNodePools` API schema.
 class AllNodePools implements SdkJsonModel {
-  /// Optional array value serialized in the `node_pools` wire field.
   final List<KubernetesNodePool>? nodePools;
 
   const AllNodePools({this.nodePools});

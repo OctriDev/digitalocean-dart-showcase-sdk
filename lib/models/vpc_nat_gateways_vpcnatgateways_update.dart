@@ -3,8 +3,6 @@
 
 part of 'vpc_nat_gateways.dart';
 
-// vpc_nat_gateways domain models
-/// Required object value serialized in the `vpcs[]` wire field.
 class VpcNatGatewayUpdateVpcsItem implements SdkJsonModel {
   /// The unique identifier of the VPC to which the NAT gateway is attached.
   final String? vpcUuid;
@@ -45,7 +43,6 @@ class VpcNatGatewayUpdateVpcsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcNatGatewayUpdate` API schema.
 class VpcNatGatewayUpdate implements SdkJsonModel {
   /// The human-readable name of the VPC NAT gateway.
   final String name;
@@ -123,9 +120,7 @@ class VpcNatGatewayUpdate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcNatGatewayUpdateResponse` API schema.
 class VpcNatGatewayUpdateResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `vpc_nat_gateway` wire field.
   final VpcNatGatewayUpdate? vpcNatGateway;
 
   const VpcNatGatewayUpdateResponse({this.vpcNatGateway});

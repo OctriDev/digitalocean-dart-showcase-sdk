@@ -3,8 +3,6 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
-/// Typed representation of the `VectordbCreateVectorDBRequest` API schema.
 class VectordbCreateVectorDBRequest implements SdkJsonModel {
   /// Required. Human-readable name for the database.
   final String? name;
@@ -60,7 +58,6 @@ class VectordbCreateVectorDBRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VectordbCreateVectorDBResponse` API schema.
 class VectordbCreateVectorDBResponse implements SdkJsonModel {
   /// VectorDB represents a provisioned vector database instance.
   final VectordbVectorDB? vectorDb;

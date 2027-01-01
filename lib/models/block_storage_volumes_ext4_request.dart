@@ -3,8 +3,6 @@
 
 part of 'block_storage.dart';
 
-// block_storage domain models
-/// Typed representation of the `VolumesExt4Request` API schema.
 class VolumesExt4Request implements SdkJsonModel {
   /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and
   /// "-", up to a limit of 64 characters. The name must begin with a letter.

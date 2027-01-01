@@ -3,15 +3,12 @@
 
 part of 'agent_platform_api_api_per.dart';
 
-// agent_platform_api_api_per domain models
 /// One epoch's standalone score, computed the same way overall_score_percent
 /// is computed today (flat pass rate over that epoch's rows).
 class ApiPerEpochResultSummary implements SdkJsonModel {
   /// 1-indexed epoch number (1 = first pass).
   final int? epoch;
-  /// Optional `double`-formatted value serialized in the `overall_score_percent` wire field.
   final double? overallScorePercent;
-  /// Optional `int64`-formatted value serialized in the `rows_scored` wire field.
   final int? rowsScored;
 
   const ApiPerEpochResultSummary({this.epoch, this.overallScorePercent, this.rowsScored});

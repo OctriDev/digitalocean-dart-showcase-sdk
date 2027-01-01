@@ -3,8 +3,6 @@
 
 part of 'kafka.dart';
 
-// kafka domain models
-/// Typed representation of the `KafkaSchemaVersionVerbose` API schema.
 class KafkaSchemaVersionVerbose implements SdkJsonModel {
   /// The id for schema.
   final int? schemaId;

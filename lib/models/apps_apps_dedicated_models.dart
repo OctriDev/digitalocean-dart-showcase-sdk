@@ -3,14 +3,9 @@
 
 part of 'apps_apps_dedicated.dart';
 
-// apps_apps_dedicated domain models
-/// Typed representation of the `AppsDedicatedEgressIp` API schema.
 class AppsDedicatedEgressIp implements SdkJsonModel {
-  /// Optional `string` value serialized in the `ip` wire field.
   final String? ip;
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional enumerated value serialized in the `status` wire field.
   final AppsDedicatedEgressIpStatus? status;
 
   const AppsDedicatedEgressIp({this.ip, this.id, this.status});
@@ -45,7 +40,6 @@ class AppsDedicatedEgressIp implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsDedicatedEgressIpStatus` API schema.
 final class AppsDedicatedEgressIpStatus {
 
   final String value;

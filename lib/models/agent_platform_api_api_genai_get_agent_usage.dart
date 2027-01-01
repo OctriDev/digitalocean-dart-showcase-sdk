@@ -3,16 +3,11 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Resource Usage Description
 class ApiResourceUsage implements SdkJsonModel {
-  /// Optional array value serialized in the `measurements` wire field.
   final List<ApiUsageMeasurement>? measurements;
-  /// Optional `string` value serialized in the `resource_uuid` wire field.
   final String? resourceUuid;
-  /// Optional `date-time`-formatted value serialized in the `start` wire field.
   final String? start;
-  /// Optional `date-time`-formatted value serialized in the `stop` wire field.
   final String? stop;
 
   const ApiResourceUsage({this.measurements, this.resourceUuid, this.start, this.stop});
@@ -59,9 +54,7 @@ class ApiResourceUsage implements SdkJsonModel {
 
 /// Usage Measurement Description
 class ApiUsageMeasurement implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `tokens` wire field.
   final int? tokens;
-  /// Optional `string` value serialized in the `usage_type` wire field.
   final String? usageType;
 
   const ApiUsageMeasurement({this.tokens, this.usageType});

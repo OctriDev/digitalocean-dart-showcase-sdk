@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `Size` API schema.
 class Size implements SdkJsonModel {
   /// A human-readable string that is used to uniquely identify each size.
   final String slug;

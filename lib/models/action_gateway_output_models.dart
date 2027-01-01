@@ -3,7 +3,6 @@
 
 part of 'action_gateway_output.dart';
 
-// action_gateway_output domain models
 /// Null on a preview, which stores nothing.
 class OutputViewAudit implements SdkJsonModel {
   /// When the resource was created.

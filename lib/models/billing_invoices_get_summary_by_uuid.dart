@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `BillingAddress` API schema.
 class BillingAddress implements SdkJsonModel {
   /// Street address line 1
   final String? addressLine1;
@@ -89,7 +87,6 @@ class BillingAddress implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `InvoiceSummary` API schema.
 class InvoiceSummary implements SdkJsonModel {
   /// UUID of the invoice
   final String? invoiceUuid;
@@ -222,7 +219,6 @@ class InvoiceSummary implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ProductChargeItem` API schema.
 class ProductChargeItem implements SdkJsonModel {
   /// Amount of the charge
   final String? amount;
@@ -259,7 +255,6 @@ class ProductChargeItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ProductUsageCharges` API schema.
 class ProductUsageCharges implements SdkJsonModel {
   /// Description of usage charges
   final String? name;
@@ -300,7 +295,6 @@ class ProductUsageCharges implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SimpleCharge` API schema.
 class SimpleCharge implements SdkJsonModel {
   /// Name of the charge
   final String? name;

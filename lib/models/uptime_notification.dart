@@ -3,8 +3,6 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Required object value serialized in the `slack[]` wire field.
 class NotificationSlackItem implements SdkJsonModel {
   /// Slack channel to notify of an alert trigger.
   final String channel;

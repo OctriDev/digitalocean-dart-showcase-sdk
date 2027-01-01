@@ -3,46 +3,20 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 sealed class NfsCreateActionBody extends SdkUnion {
   const NfsCreateActionBody();
   factory NfsCreateActionBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = NfsActionResize.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodyResize(value); }
-      } catch (_) {}
-      try {
-        final value = NfsActionSnapshot.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodySnapshot(value); }
-      } catch (_) {}
-      try {
-        final value = NfsActionAttach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodyAttach(value); }
-      } catch (_) {}
-      try {
-        final value = NfsActionDetach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodyDetach(value); }
-      } catch (_) {}
-      try {
-        final value = NfsActionReassign.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodyReassign(value); }
-      } catch (_) {}
-      try {
-        final value = NfsActionSwitchPerformanceTier.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return NfsCreateActionBodySwitchPerformanceTier(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<NfsCreateActionBody>(json, [
+        () => NfsCreateActionBodyResize(NfsActionResize.fromJson(json)),
+        () => NfsCreateActionBodySnapshot(NfsActionSnapshot.fromJson(json)),
+        () => NfsCreateActionBodyAttach(NfsActionAttach.fromJson(json)),
+        () => NfsCreateActionBodyDetach(NfsActionDetach.fromJson(json)),
+        () => NfsCreateActionBodyReassign(NfsActionReassign.fromJson(json)),
+        () => NfsCreateActionBodySwitchPerformanceTier(NfsActionSwitchPerformanceTier.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return NfsCreateActionBodyResize(NfsActionResize.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return NfsCreateActionBodySnapshot(NfsActionSnapshot.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return NfsCreateActionBodyAttach(NfsActionAttach.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return NfsCreateActionBodyDetach(NfsActionDetach.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return NfsCreateActionBodyReassign(NfsActionReassign.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return NfsCreateActionBodySwitchPerformanceTier(
-        NfsActionSwitchPerformanceTier.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "resize",

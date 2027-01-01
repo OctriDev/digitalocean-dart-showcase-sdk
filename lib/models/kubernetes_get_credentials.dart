@@ -3,8 +3,6 @@
 
 part of 'kubernetes.dart';
 
-// kubernetes domain models
-/// Typed representation of the `Credentials` API schema.
 class Credentials implements SdkJsonModel {
   /// The URL used to access the cluster API server.
   final String? server;

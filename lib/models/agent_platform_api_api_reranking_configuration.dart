@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Configuration for cross-encoder reranking during retrieval.
 class ApiRerankingConfiguration implements SdkJsonModel {
   /// Whether reranking is enabled for retrieval

@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
-/// Typed representation of the `ApiCreateModelAPIKeyInputPublic` API schema.
 class ApiCreateModelAPIKeyInputPublic implements SdkJsonModel {
   /// A human friendly name to identify the key
   final String? name;

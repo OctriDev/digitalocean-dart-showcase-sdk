@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// ListAnthropicAPIKeysOutput is used to return the list of Anthropic API keys for a specific agent.
 class ApiListAnthropicAPIKeysOutput implements SdkJsonModel {
   /// Api key infos

@@ -3,7 +3,6 @@
 
 part of 'action_gateway_provider.dart';
 
-// action_gateway_provider domain models
 /// Health of one provider, combining its tools.
 class ProviderHealth implements SdkJsonModel {
   /// Provider ID.

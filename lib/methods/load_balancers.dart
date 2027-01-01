@@ -34,7 +34,6 @@ Future<LoadBalancerCreateResponse> loadBalancersCreate(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the load balancer instances on your account, send a GET request to `/v2/load_balancers`.
 ///
 /// [perPage] Number of items returned per page
@@ -63,7 +62,6 @@ Future<AllLoadBalancers> loadBalancersList(ClientConfig config,
       .data;
 }
 
-
 /// To show information about a load balancer instance, send a GET request to `/v2/load_balancers/$LOAD_BALANCER_ID`.
 ///
 /// [lbId] A unique identifier for a load balancer.
@@ -84,7 +82,6 @@ Future<ExistingLoadBalancer> loadBalancersGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Replaces the settings for a load balancer. Send a full representation, including existing attributes you want to
 /// retain; any omitted attribute is reset to its default value. Choose either `droplet_ids` or `tag` to assign
@@ -117,7 +114,6 @@ Future<UpdatedLoadBalancer> loadBalancersUpdate(ClientConfig config,
       .data;
 }
 
-
 /// To delete a load balancer instance, disassociating any Droplets assigned to it and removing it from your account,
 /// send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID`. A successful request will receive a 204 status code
 /// with no body in response. This indicates that the request was processed successfully.
@@ -141,7 +137,6 @@ Future<void> loadBalancersDelete(ClientConfig config,
       .data;
 }
 
-
 /// To delete a Global load balancer CDN cache, send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID/cache`. A
 /// successful request will receive a 204 status code with no body in response. This indicates that the request was
 /// processed successfully.
@@ -164,7 +159,6 @@ Future<void> loadBalancersDeleteCache(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To assign a Droplet to a load balancer instance, send a POST request to
 /// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
@@ -197,7 +191,6 @@ Future<void> loadBalancersAddDroplets(ClientConfig config,
       .data;
 }
 
-
 /// To remove a Droplet from a load balancer instance, send a DELETE request to
 /// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
 /// attribute containing a list of Droplet IDs. No response body will be sent back, but the response code will indicate
@@ -228,7 +221,6 @@ Future<void> loadBalancersRemoveDroplets(ClientConfig config,
       .data;
 }
 
-
 /// Adds one or more forwarding rules to a load balancer. Provide at least one rule in `forwarding_rules`, with the
 /// required entry and target protocols and ports. A 204 response confirms the rules were added and returns no body.
 ///
@@ -247,7 +239,7 @@ Future<void> loadBalancersAddForwardingRules(ClientConfig config,
 
   return (await sdkRequest<void>('POST',
           '/v2/load_balancers/${SdkUtils.pathSegment('lb_id', lbId)}'
-'/forwarding_rules',
+              '/forwarding_rules',
           config: config,
           body: {'forwarding_rules': forwardingRules},
           decoder: SdkResponseDecoder.empty,
@@ -262,7 +254,6 @@ Future<void> loadBalancersAddForwardingRules(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes one or more forwarding rules from a load balancer. Provide at least one rule in `forwarding_rules`,
 /// including each rule's entry and target protocols and ports. A 204 response confirms the rules were removed and
@@ -283,7 +274,7 @@ Future<void> loadBalancersRemoveForwardingRules(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/load_balancers/${SdkUtils.pathSegment('lb_id', lbId)}'
-'/forwarding_rules',
+              '/forwarding_rules',
           config: config,
           body: {'forwarding_rules': forwardingRules},
           decoder: SdkResponseDecoder.empty,

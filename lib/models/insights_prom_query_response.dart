@@ -3,12 +3,8 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
-/// Typed representation of the `PromQueryResponse` API schema.
 class PromQueryResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final PromQueryResponseStatus status;
-  /// Required object value serialized in the `data` wire field.
   final PromQueryData data;
 
   const PromQueryResponse({required this.status, required this.data});

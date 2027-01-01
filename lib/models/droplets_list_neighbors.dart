@@ -3,8 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `NeighborDroplets` API schema.
 class NeighborDroplets implements SdkJsonModel {
   final List<Droplet>? droplets;
 

@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// One user or assistant message in the turn-by-turn conversation view.
 class ApiSimulationTrajectoryMessage implements SdkJsonModel {
   /// ISO-8601 timestamp when the message completed.

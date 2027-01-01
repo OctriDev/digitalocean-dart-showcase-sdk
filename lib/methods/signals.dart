@@ -34,7 +34,6 @@ Future<ListConsents> signalsListConsents(ClientConfig config,
       .data;
 }
 
-
 /// To enable or disable signals collection for a source that is consented at the team level, send a PUT request to
 /// `/v1/consent?source=inference` with an `enabled` boolean in the request body. Currently the only team-level source
 /// is `inference`, which covers Serverless Inference chat completions made by your team. To revoke consent, send the
@@ -67,7 +66,6 @@ Future<UpdateTeamConsentResponse> signalsUpdateTeamConsent(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the consent record for a specific environment, send a GET request to `/v1/consent/{agent_id}`. The
 /// response includes an `enabled` field indicating whether signals collection is on for this environment. This endpoint
 /// only serves per-environment (`source: agent`) records. Team-level inference consent is read from `GET
@@ -95,7 +93,6 @@ Future<AgentConsent> signalsGetConsent(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To enable or disable signals collection for a specific environment, send a PUT request to `/v1/consent/{agent_id}`
 /// with an `enabled` boolean in the request body. This endpoint only manages per-environment (`source: agent`) consent.
@@ -127,7 +124,6 @@ Future<UpdateConsentResponse> signalsUpdateConsent(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list signals sessions for a specific environment, send a GET request to `/v1/signals/agents/{agent_id}/sessions`.
 /// Results are paginated using cursor-based pagination with `limit` and `after` parameters.
@@ -165,7 +161,7 @@ Future<ListSessionsResponseResponse>
 
   return (await sdkRequest<ListSessionsResponseResponse>('GET',
           '/v1/signals/agents/${SdkUtils.pathSegment('agent_id', agentId)}'
-'/sessions',
+              '/sessions',
           config: config,
           query: {
             'limit': limit,
@@ -186,7 +182,6 @@ Future<ListSessionsResponseResponse>
           }))
       .data;
 }
-
 
 /// To list the dialogue turns within a specific session, send a GET request to
 /// `/v1/signals/sessions/{session_id}/dialogues`. Each dialogue represents a single turn of conversation between a user
@@ -223,7 +218,7 @@ Future<ListDialoguesResponse> signalsListSessionDialogues(ClientConfig config,
 
   return (await sdkRequest<ListDialoguesResponse>('GET',
           '/v1/signals/sessions'
-'/${SdkUtils.pathSegment('session_id', sessionId)}/dialogues',
+              '/${SdkUtils.pathSegment('session_id', sessionId)}/dialogues',
           config: config,
           query: {
             'limit': limit,
@@ -244,7 +239,6 @@ Future<ListDialoguesResponse> signalsListSessionDialogues(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list signals export jobs for your team, send a GET request to `/v1/signals/exports`. Results are paginated using
 /// cursor-based pagination with `limit` and `after` parameters.
@@ -272,7 +266,6 @@ Future<ListExportsResponse> signalsListExports(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create a new signals data export, send a POST request to `/v1/signals/exports`. To export one Harness Runtime
 /// environment, include its `agent_id` (`type` defaults to `agent`). To export the team's Serverless Inference Signals
@@ -336,7 +329,6 @@ Future<ExportJob> signalsCreateExport(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the available filter options for creating an export, send a GET request to
 /// `/v1/signals/exports/options`. The response lists valid signal types that can be used in the `signal_type` filter
 /// when creating an export.
@@ -355,7 +347,6 @@ Future<ExportOptions> signalsGetExportOptions(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve the status and details of a signals export job, send a GET request to `/v1/signals/exports/{export_id}`.
 ///
@@ -380,7 +371,6 @@ Future<ExportJob> signalsGetExport(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a pre-signed download URL for a completed export, send a GET request to
 /// `/v1/signals/exports/{export_id}/download`. The export must have a `complete` status. The URL is temporary and will
 /// expire.
@@ -392,7 +382,7 @@ Future<ExportDownload> signalsGetExportDownload(ClientConfig config,
 
   return (await sdkRequest<ExportDownload>('GET',
           '/v1/signals/exports/${SdkUtils.pathSegment('export_id', exportId)}'
-'/download',
+              '/download',
           config: config,
           operationId: 'signalsGetExportDownload',
           fromJsonRaw: (value) => ExportDownload.fromJson(value as Map<String, dynamic>),
@@ -406,7 +396,6 @@ Future<ExportDownload> signalsGetExportDownload(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
 /// Results are paginated using cursor-based pagination with `limit` and `after` parameters.
@@ -436,7 +425,6 @@ Future<ListDeletionsResponse> signalsListDeletions(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To permanently delete Signals conversation data, send a POST request to `/v1/signals/deletions`. Deletion cannot be
 /// undone. Two deletion types are supported: - `agent` — deletes Signals conversations for one Harness Runtime
@@ -496,7 +484,6 @@ Future<DeletionJob> signalsCreateDeletion(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the status of a signals data deletion job, send a GET request to `/v1/signals/deletions/{deletion_id}`.
 ///
 /// [deletionId] A unique identifier for a data deletion job.
@@ -504,7 +491,7 @@ Future<DeletionJob> signalsGetDeletion(ClientConfig config,
     {required String deletionId, RequestOptions? requestOptions}) async {
   return (await sdkRequest<DeletionJob>('GET',
           '/v1/signals/deletions'
-'/${SdkUtils.pathSegment('deletion_id', deletionId)}',
+              '/${SdkUtils.pathSegment('deletion_id', deletionId)}',
           config: config,
           operationId: 'signalsGetDeletion',
           fromJsonRaw: (value) => DeletionJob.fromJson(value as Map<String, dynamic>),

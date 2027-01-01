@@ -3,10 +3,7 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
-/// Typed representation of the `ExistingLoadBalancer` API schema.
 class ExistingLoadBalancer implements SdkJsonModel {
-  /// Optional API value serialized in the `load_balancer` wire field.
   final LoadBalancer? loadBalancer;
 
   const ExistingLoadBalancer({this.loadBalancer});

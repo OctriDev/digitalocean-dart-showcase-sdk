@@ -3,7 +3,6 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
 /// Metric labels as key/value pairs. By default, metric names in responses use Prometheus underscored spelling (for
 /// example `do_droplets_cpu_time`), even when the request used a dotted selector (for example `do.droplets.cpu_time`).
 class PromMetricLabels {

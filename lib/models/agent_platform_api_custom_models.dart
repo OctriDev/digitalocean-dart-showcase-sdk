@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_custom.dart';
 
-// agent_platform_api_custom domain models
 /// An active dedicated inference deployment using this custom model.
 class CustomModelActiveDeployment implements SdkJsonModel {
   /// RFC 3339 timestamp indicating when the dedicated inference deployment was created

@@ -3,13 +3,9 @@
 
 part of 'domain_records.dart';
 
-// domain_records domain models
-/// Typed representation of the `AllDomainRecordsResponse` API schema.
 class AllDomainRecordsResponse implements SdkJsonModel {
   final List<DomainRecord>? domainRecords;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllDomainRecordsResponse({this.domainRecords, this.links, required this.meta});

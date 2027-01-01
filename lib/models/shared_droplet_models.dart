@@ -3,15 +3,12 @@
 
 part of 'shared_droplet.dart';
 
-// shared_droplet domain models
 /// The details of the network that are configured for the Droplet instance. This is an object that contains keys for
 /// IPv4 and IPv6. The value of each of these is an array that contains objects describing an individual IP resource
 /// allocated to the Droplet. These will define attributes like the IP address, netmask, and gateway of the specific
 /// network depending on the type of network it is.
 class DropletNetworks implements SdkJsonModel {
-  /// Optional array value serialized in the `v4` wire field.
   final List<NetworkV4>? v4;
-  /// Optional array value serialized in the `v6` wire field.
   final List<NetworkV6>? v6;
 
   const DropletNetworks({this.v4, this.v6});
@@ -35,7 +32,6 @@ class DropletNetworks implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Droplet` API schema.
 class Droplet implements SdkJsonModel {
   /// A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
   final int id;
@@ -76,7 +72,6 @@ class Droplet implements SdkJsonModel {
   /// A flat array including the unique identifier for each Block Storage volume attached to the
   /// Droplet.&lt;br&gt;Requires `block_storage:read` scope.
   final List<String> volumeIds;
-  /// Required object value serialized in the `size` wire field.
   final Size size;
   /// The unique slug identifier for the size of this Droplet.
   final String sizeSlug;
@@ -85,7 +80,6 @@ class Droplet implements SdkJsonModel {
   /// allocated to the Droplet. These will define attributes like the IP address, netmask, and gateway of the specific
   /// network depending on the type of network it is.
   final DropletNetworks networks;
-  /// Required object value serialized in the `region` wire field.
   final Region region;
   /// An array of Tags the Droplet has been tagged with.&lt;br&gt;Requires `tag:read` scope.
   final List<String> tags;
@@ -282,7 +276,6 @@ class Droplet implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DropletBackupPolicy` API schema.
 class DropletBackupPolicy implements SdkJsonModel {
   /// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
   final DropletBackupPolicyPlan? plan;
@@ -385,7 +378,6 @@ class DropletBackupPolicyRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DropletNextBackupWindow` API schema.
 class DropletNextBackupWindow implements SdkJsonModel {
   /// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup window.
   final String? start;

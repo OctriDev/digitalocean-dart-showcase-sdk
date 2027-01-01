@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Version Information about a Model
 class ApiModelVersion implements SdkJsonModel {
   /// Major version number

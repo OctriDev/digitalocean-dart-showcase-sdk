@@ -3,12 +3,10 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Spaces Bucket Data Source
 class ApiSpacesDataSource implements SdkJsonModel {
   /// Spaces bucket name
   final String? bucketName;
-  /// Optional `string` value serialized in the `item_path` wire field.
   final String? itemPath;
   /// Region of bucket
   final String? region;

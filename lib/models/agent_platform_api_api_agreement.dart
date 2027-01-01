@@ -3,16 +3,11 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Agreement Description
 class ApiAgreement implements SdkJsonModel {
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `uuid` wire field.
   final String? uuid;
 
   const ApiAgreement({this.description, this.name, this.url, this.uuid});

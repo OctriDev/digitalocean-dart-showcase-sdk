@@ -3,8 +3,6 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeploymentProgressStepStatus` API schema.
 final class AppsDeploymentProgressStepStatus {
 
   final String value;

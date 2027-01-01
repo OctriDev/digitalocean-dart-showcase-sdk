@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// CreateOpenAIAPIKeyInputPublic is used to create a new OpenAI API key for a specific agent.
 class ApiCreateOpenAIAPIKeyInputPublic implements SdkJsonModel {
   /// OpenAI API key

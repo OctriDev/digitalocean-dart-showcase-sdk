@@ -3,13 +3,9 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Typed representation of the `AllRepositoriesV2` API schema.
 class AllRepositoriesV2 implements SdkJsonModel {
   final List<RepositoryV2>? repositories;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllRepositoriesV2({this.repositories, this.links, required this.meta});

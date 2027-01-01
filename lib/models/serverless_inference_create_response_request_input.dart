@@ -3,8 +3,6 @@
 
 part of 'serverless_inference_create.dart';
 
-// serverless_inference_create domain models
-/// Required object value serialized in the `input[]` wire field.
 class CreateResponseRequestInputItem implements SdkJsonModel {
   /// The role of the message author.
   final CreateResponseRequestInputItemRole? role;

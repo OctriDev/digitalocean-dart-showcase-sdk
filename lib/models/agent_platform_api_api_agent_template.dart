@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
 /// Represents an AgentTemplate entity
 class ApiAgentTemplate implements SdkJsonModel {
   /// The agent template's creation date

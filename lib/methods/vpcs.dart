@@ -36,7 +36,6 @@ Future<AllVpcs> vpcsList(ClientConfig config,
       .data;
 }
 
-
 /// To create a VPC, send a POST request to `/v2/vpcs` specifying the attributes in the table below in the JSON body.
 /// **Note:** If you do not currently have a VPC network in a specific datacenter region, the first one that you create
 /// will be set as the default for that region. The default VPC for a region cannot be changed or deleted.
@@ -83,7 +82,6 @@ Future<ExistingVpc> vpcsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing VPC, send a GET request to `/v2/vpcs/$VPC_ID`.
 ///
 /// [vpcId] A unique identifier for a VPC.
@@ -106,7 +104,6 @@ Future<ExistingVpc> vpcsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update information about a VPC, send a PUT request to `/v2/vpcs/$VPC_ID`.
 ///
@@ -154,7 +151,6 @@ Future<ExistingVpc> vpcsUpdate(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update a subset of information about a VPC, send a PATCH request to `/v2/vpcs/$VPC_ID`.
 ///
@@ -205,7 +201,6 @@ Future<ExistingVpc> vpcsPatch(ClientConfig config,
       .data;
 }
 
-
 /// To delete a VPC, send a DELETE request to `/v2/vpcs/$VPC_ID`. A 204 status code with no body will be returned in
 /// response to a successful request. The default VPC for a region can not be deleted. Additionally, a VPC can only be
 /// deleted if it does not contain any member resources. Attempting to delete a region's default VPC or a VPC that still
@@ -231,7 +226,6 @@ Future<void> vpcsDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all of the resources that are members of a VPC, send a GET request to `/v2/vpcs/$VPC_ID/members`. To only
 /// list resources of a specific type that are members of the VPC, included a `resource_type` query parameter. For
@@ -277,7 +271,6 @@ Future<VpcMembers> vpcsListMembers(ClientConfig config,
       .data;
 }
 
-
 /// To list all of a VPC's peerings, send a GET request to `/v2/vpcs/$VPC_ID/peerings`.
 ///
 /// [vpcId] A unique identifier for a VPC.
@@ -313,7 +306,6 @@ Future<VpcPeerings> vpcsListPeerings(ClientConfig config,
       .data;
 }
 
-
 /// To create a new VPC peering for a given VPC, send a POST request to `/v2/vpcs/$VPC_ID/peerings`.
 ///
 /// [vpcId] A unique identifier for a VPC.
@@ -346,7 +338,6 @@ Future<VpcPeeringResponse> vpcsCreatePeerings(ClientConfig config,
       .data;
 }
 
-
 /// To update the name of a VPC peering in a particular VPC, send a PATCH request to
 /// `/v2/vpcs/$VPC_ID/peerings/$VPC_PEERING_ID` with the new `name` in the request body.
 ///
@@ -365,7 +356,7 @@ Future<VpcPeeringResponse> vpcsPatchPeerings(ClientConfig config,
 
   return (await sdkRequest<VpcPeeringResponse>('PATCH',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_id', vpcId)}/peerings'
-'/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
+              '/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
           config: config,
           body: {'name': name},
           operationId: 'vpcsPatchPeerings',

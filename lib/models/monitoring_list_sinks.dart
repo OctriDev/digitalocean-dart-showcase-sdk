@@ -3,8 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `ListSinks` API schema.
 class ListSinks implements SdkJsonModel {
   /// List of sinks identified by their URNs.
   final List<SinksResponse>? sinks;

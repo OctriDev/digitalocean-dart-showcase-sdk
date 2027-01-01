@@ -3,7 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
 /// An HTTPS endpoint for one of the MicroVM's ports.
 class MicrovmUrl implements SdkJsonModel {
   /// The endpoint's hostname. Empty until provisioning finishes. Requests to the endpoint must include a DigitalOcean

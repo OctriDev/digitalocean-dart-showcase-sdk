@@ -3,10 +3,7 @@
 
 part of 'vpc_peerings.dart';
 
-// vpc_peerings domain models
-/// Typed representation of the `ActiveVpcPeering` API schema.
 class ActiveVpcPeering implements SdkJsonModel {
-  /// Optional object value serialized in the `vpc_peering` wire field.
   final VpcPeering? vpcPeering;
 
   const ActiveVpcPeering({this.vpcPeering});
@@ -27,12 +24,9 @@ class ActiveVpcPeering implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AllVpcPeerings` API schema.
 class AllVpcPeerings implements SdkJsonModel {
   final List<VpcPeering>? vpcPeerings;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllVpcPeerings({this.vpcPeerings, this.links, required this.meta});
@@ -70,9 +64,7 @@ class AllVpcPeerings implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DeletingVpcPeering` API schema.
 class DeletingVpcPeering implements SdkJsonModel {
-  /// Optional object value serialized in the `vpc_peering` wire field.
   final VpcPeering? vpcPeering;
 
   const DeletingVpcPeering({this.vpcPeering});
@@ -93,9 +85,7 @@ class DeletingVpcPeering implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ProvisioningVpcPeering` API schema.
 class ProvisioningVpcPeering implements SdkJsonModel {
-  /// Optional object value serialized in the `vpc_peering` wire field.
   final VpcPeering? vpcPeering;
 
   const ProvisioningVpcPeering({this.vpcPeering});

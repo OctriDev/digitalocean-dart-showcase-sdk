@@ -3,8 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
-/// Typed representation of the `AlertInstanceResponse` API schema.
 class AlertInstanceResponse implements SdkJsonModel {
   /// A read-only record of an alert rule firing against a resource.
   final AlertInstance alertInstance;

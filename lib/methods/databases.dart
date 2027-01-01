@@ -26,7 +26,6 @@ Future<Options> databasesListOptions(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the database clusters available on your account, send a GET request to `/v2/databases`. To limit the
 /// results to database clusters with a specific tag, include the `tag_name` query parameter set to the name of the tag.
 /// For example, `/v2/databases?tag_name=$TAG_NAME`. The result will be a JSON object with a `databases` key. This will
@@ -55,7 +54,6 @@ Future<DatabaseClusters> databasesListClusters(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a database cluster with the selected engine, size, region, and node count. Supply `name`, `engine`,
 /// `num_nodes`, `size`, and `region`; use `backup_restore` to create a cluster from an existing backup. The new cluster
@@ -184,7 +182,6 @@ Future<DatabaseClusterResponse> databasesCreateCluster(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing database cluster, send a GET request to `/v2/databases/$DATABASE_ID`. The
 /// response will be a JSON object with a database key. This will be set to an object containing the standard database
 /// cluster attributes. The embedded `connection` and `private_connection` objects will contain the information needed
@@ -200,7 +197,7 @@ Future<DatabaseClusterResponse> databasesGetCluster(ClientConfig config,
 
   return (await sdkRequest<DatabaseClusterResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}',
           config: config,
           operationId: 'databasesGetCluster',
           fromJsonRaw: (value) => DatabaseClusterResponse.fromJson(value as Map<String, dynamic>),
@@ -215,7 +212,6 @@ Future<DatabaseClusterResponse> databasesGetCluster(ClientConfig config,
       .data;
 }
 
-
 /// To destroy a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID`. A status of 204 will be
 /// given. This indicates that the request was processed successfully, but that no response body is needed.
 ///
@@ -227,7 +223,7 @@ Future<void> databasesDestroyCluster(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDestroyCluster',
@@ -242,7 +238,6 @@ Future<void> databasesDestroyCluster(ClientConfig config,
       .data;
 }
 
-
 /// Shows configuration parameters for an existing database cluster by sending a GET request to
 /// `/v2/databases/$DATABASE_ID/config`. The response is a JSON object with a `config` key, which is set to an object
 /// containing any database configuration parameters.
@@ -255,8 +250,8 @@ Future<DatabaseConfigResponse> databasesGetConfig(ClientConfig config,
 
   return (await sdkRequest<DatabaseConfigResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/config',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/config',
           config: config,
           operationId: 'databasesGetConfig',
           fromJsonRaw: (value) => DatabaseConfigResponse.fromJson(value as Map<String, dynamic>),
@@ -271,7 +266,6 @@ Future<DatabaseConfigResponse> databasesGetConfig(ClientConfig config,
       .data;
 }
 
-
 /// Updates configuration settings for an existing database cluster. Supply `config` with the settings you want to
 /// change; the available settings depend on the cluster's database engine. Use the cluster's UUID to target the
 /// configuration.
@@ -280,7 +274,6 @@ Future<DatabaseConfigResponse> databasesGetConfig(ClientConfig config,
 /// `/v2/databases/$DATABASE_ID/config`.
 ///
 /// [databaseClusterUuid] A unique identifier for a database cluster.
-/// [config_] Optional API value serialized in the `config` wire field.
 Future<void> databasesPatchConfig(ClientConfig config,
     {required String databaseClusterUuid,
     DatabaseConfigConfig? config_,
@@ -289,8 +282,8 @@ Future<void> databasesPatchConfig(ClientConfig config,
 
   return (await sdkRequest<void>('PATCH',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/config',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/config',
           config: config,
           body: {'config': SdkUtils.optional(config_)},
           decoder: SdkResponseDecoder.empty,
@@ -306,7 +299,6 @@ Future<void> databasesPatchConfig(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the public certificate used to secure the connection to the database cluster send a GET request to
 /// `/v2/databases/$DATABASE_ID/ca`. The response will be a JSON object with a `ca` key. This will be set to an object
 /// containing the base64 encoding of the public key certificate.
@@ -319,8 +311,8 @@ Future<CaResponse> databasesGetCa(ClientConfig config,
 
   return (await sdkRequest<CaResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/ca',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/ca',
           config: config,
           operationId: 'databasesGetCa',
           fromJsonRaw: (value) => CaResponse.fromJson(value as Map<String, dynamic>),
@@ -335,7 +327,6 @@ Future<CaResponse> databasesGetCa(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the status of the most recent online migration, send a GET request to
 /// `/v2/databases/$DATABASE_ID/online-migration`.
 ///
@@ -347,8 +338,8 @@ Future<OnlineMigration> databasesGetMigrationStatus(ClientConfig config,
 
   return (await sdkRequest<OnlineMigration>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/online-migration',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/online-migration',
           config: config,
           operationId: 'databasesGetMigrationStatus',
           fromJsonRaw: (value) => OnlineMigration.fromJson(value as Map<String, dynamic>),
@@ -362,7 +353,6 @@ Future<OnlineMigration> databasesGetMigrationStatus(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Submits an online migration that connects a database cluster to an existing source cluster and replicates its
 /// contents. Supply the source connection details in `source`; online migration is available for MySQL, PostgreSQL,
@@ -380,7 +370,6 @@ Future<OnlineMigration> databasesGetMigrationStatus(ClientConfig config,
 /// [Valkey](https://docs.digitalocean.com/products/databases/valkey/how-to/migrate/) clusters.
 ///
 /// [databaseClusterUuid] A unique identifier for a database cluster.
-/// [source] Required object value serialized in the `source` wire field.
 /// [disableSsl] Enables SSL encryption when connecting to the source database.
 /// [ignoreDbs] List of databases that should be ignored during migration.
 Future<OnlineMigration> databasesUpdateOnlineMigration(ClientConfig config,
@@ -393,8 +382,8 @@ Future<OnlineMigration> databasesUpdateOnlineMigration(ClientConfig config,
 
   return (await sdkRequest<OnlineMigration>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/online-migration',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/online-migration',
           config: config,
           body: {
             'source': source,
@@ -414,7 +403,6 @@ Future<OnlineMigration> databasesUpdateOnlineMigration(ClientConfig config,
       .data;
 }
 
-
 /// To stop an online migration, send a DELETE request to `/v2/databases/$DATABASE_ID/online-migration/$MIGRATION_ID`. A
 /// status of 204 will be given. This indicates that the request was processed successfully, but that no response body
 /// is needed.
@@ -429,9 +417,9 @@ Future<void> databasesDeleteOnlineMigration(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/online-migration'
-'/${SdkUtils.pathSegment('migration_id', migrationId)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/online-migration'
+              '/${SdkUtils.pathSegment('migration_id', migrationId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDeleteOnlineMigration',
@@ -445,7 +433,6 @@ Future<void> databasesDeleteOnlineMigration(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To migrate a database cluster to a new region, send a `PUT` request to `/v2/databases/$DATABASE_ID/migrate`. The
 /// body of the request must specify a `region` attribute. A successful request will receive a 202 Accepted status code
@@ -463,8 +450,8 @@ Future<void> databasesUpdateRegion(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/migrate',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/migrate',
           config: config,
           body: {'region': region},
           decoder: SdkResponseDecoder.empty,
@@ -479,7 +466,6 @@ Future<void> databasesUpdateRegion(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To resize a database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/resize`. The body of the request
 /// must specify both the size and num_nodes attributes. A successful request will receive a 202 Accepted status code
@@ -505,8 +491,8 @@ Future<void> databasesUpdateClusterSize(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/resize',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/resize',
           config: config,
           body: {
             'size': size,
@@ -526,7 +512,6 @@ Future<void> databasesUpdateClusterSize(ClientConfig config,
       .data;
 }
 
-
 /// To list all of a database cluster's firewall rules (known as "trusted sources" in the control panel), send a GET
 /// request to `/v2/databases/$DATABASE_ID/firewall`. The result will be a JSON object with a `rules` key.
 ///
@@ -538,8 +523,8 @@ Future<FirewallRulesResponse> databasesListFirewallRules(ClientConfig config,
 
   return (await sdkRequest<FirewallRulesResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/firewall',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/firewall',
           config: config,
           operationId: 'databasesListFirewallRules',
           fromJsonRaw: (value) => FirewallRulesResponse.fromJson(value as Map<String, dynamic>),
@@ -553,7 +538,6 @@ Future<FirewallRulesResponse> databasesListFirewallRules(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Replaces the trusted-source firewall rules for a database cluster. Send the `rules` array to specify which Droplets,
 /// Kubernetes clusters, IP addresses, tags, or apps can connect. The firewall accepts at most 100 rules and does not
@@ -577,8 +561,8 @@ Future<void> databasesUpdateFirewallRules(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/firewall',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/firewall',
           config: config,
           body: {'rules': SdkUtils.optional(rules)},
           decoder: SdkResponseDecoder.empty,
@@ -594,7 +578,6 @@ Future<void> databasesUpdateFirewallRules(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the DigitalOcean-specific settings for a database cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current `service_cnames` configuration.
 ///
@@ -606,8 +589,8 @@ Future<DoSettingsResponse> databasesGetDoSettings(ClientConfig config,
 
   return (await sdkRequest<DoSettingsResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/do_settings',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/do_settings',
           config: config,
           operationId: 'databasesGetDoSettings',
           fromJsonRaw: (value) => DoSettingsResponse.fromJson(value as Map<String, dynamic>),
@@ -621,7 +604,6 @@ Future<DoSettingsResponse> databasesGetDoSettings(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the DigitalOcean-specific settings for a database cluster, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/do_settings`. Currently, the only supported setting is `service_cnames`, which allows
@@ -640,8 +622,8 @@ Future<void> databasesUpdateDoSettings(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/do_settings',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/do_settings',
           config: config,
           body: {'do_settings': doSettings},
           decoder: SdkResponseDecoder.empty,
@@ -658,7 +640,6 @@ Future<void> databasesUpdateDoSettings(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To configure the window when automatic maintenance should be performed for a database cluster, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/maintenance`. A successful request will receive a 204 No Content status code with no
@@ -677,8 +658,8 @@ Future<void> databasesUpdateMaintenanceWindow(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/maintenance',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/maintenance',
           config: config,
           body: {'day': day, 'hour': hour},
           decoder: SdkResponseDecoder.empty,
@@ -694,7 +675,6 @@ Future<void> databasesUpdateMaintenanceWindow(ClientConfig config,
       .data;
 }
 
-
 /// To start the installation of updates for a database cluster, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/install_update`. A successful request will receive a 204 No Content status code with no
 /// body in response.
@@ -707,8 +687,8 @@ Future<void> databasesInstallUpdate(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/install_update',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/install_update',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesInstallUpdate',
@@ -723,7 +703,6 @@ Future<void> databasesInstallUpdate(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the available backups of a PostgreSQL or MySQL database cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/backups`. **Note**: Backups are not supported for Caching or Valkey clusters. The result
 /// will be a JSON object with a `backups key`. This will be set to an array of backup objects, each of which will
@@ -737,8 +716,8 @@ Future<DatabaseBackups> databasesListBackups(ClientConfig config,
 
   return (await sdkRequest<DatabaseBackups>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/backups',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/backups',
           config: config,
           operationId: 'databasesListBackups',
           fromJsonRaw: (value) => DatabaseBackups.fromJson(value as Map<String, dynamic>),
@@ -753,7 +732,6 @@ Future<DatabaseBackups> databasesListBackups(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the read-only replicas associated with a database cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/replicas`. **Note**: Read-only replicas are not supported for Caching or Valkey
 /// clusters. The result will be a JSON object with a `replicas` key. This will be set to an array of database replica
@@ -767,8 +745,8 @@ Future<DatabaseReplicas> databasesListReplicas(ClientConfig config,
 
   return (await sdkRequest<DatabaseReplicas>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/replicas',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/replicas',
           config: config,
           operationId: 'databasesListReplicas',
           fromJsonRaw: (value) => DatabaseReplicas.fromJson(value as Map<String, dynamic>),
@@ -782,7 +760,6 @@ Future<DatabaseReplicas> databasesListReplicas(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a read-only replica for a PostgreSQL or MySQL database cluster. Supply `name` and `size`; `size` must be at
 /// least as large as the source cluster's node size, and `region` defaults to the cluster's region when omitted. The
@@ -831,8 +808,8 @@ Future<DatabaseReplicaResponse> databasesCreateReplica(ClientConfig config,
 
   return (await sdkRequest<DatabaseReplicaResponse>('POST',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/replicas',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/replicas',
           config: config,
           body: {
             'name': name,
@@ -858,7 +835,6 @@ Future<DatabaseReplicaResponse> databasesCreateReplica(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the cluster events, send a GET request to `/v2/databases/$DATABASE_ID/events`. The result will be a
 /// JSON object with a `events` key.
 ///
@@ -870,8 +846,8 @@ Future<EventsLogsResponse> databasesListEventsLogs(ClientConfig config,
 
   return (await sdkRequest<EventsLogsResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/events',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/events',
           config: config,
           operationId: 'databasesListEventsLogs',
           fromJsonRaw: (value) => EventsLogsResponse.fromJson(value as Map<String, dynamic>),
@@ -885,7 +861,6 @@ Future<EventsLogsResponse> databasesListEventsLogs(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To show information about an existing database replica, send a GET request to
 /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching or
@@ -902,8 +877,8 @@ Future<DatabaseReplicaResponse> databasesGetReplica(ClientConfig config,
 
   return (await sdkRequest<DatabaseReplicaResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}',
           config: config,
           operationId: 'databasesGetReplica',
           fromJsonRaw: (value) => DatabaseReplicaResponse.fromJson(value as Map<String, dynamic>),
@@ -917,7 +892,6 @@ Future<DatabaseReplicaResponse> databasesGetReplica(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To destroy a specific read-only replica, send a DELETE request to
 /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching or
@@ -934,8 +908,8 @@ Future<void> databasesDestroyReplica(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDestroyReplica',
@@ -949,7 +923,6 @@ Future<void> databasesDestroyReplica(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To promote a specific read-only replica, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME/promote`. **Note**: Read-only replicas are not supported for
@@ -966,9 +939,9 @@ Future<void> databasesPromoteReplica(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}'
-'/promote',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}'
+              '/promote',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesPromoteReplica',
@@ -982,7 +955,6 @@ Future<void> databasesPromoteReplica(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list all of the users for your database cluster, send a GET request to `/v2/databases/$DATABASE_ID/users`. Note:
 /// User management is not supported for Caching or Valkey clusters. The result will be a JSON object with a `users`
@@ -1001,8 +973,8 @@ Future<Users> databasesListUsers(ClientConfig config,
 
   return (await sdkRequest<Users>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/users',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/users',
           config: config,
           operationId: 'databasesListUsers',
           fromJsonRaw: (value) => Users.fromJson(value as Map<String, dynamic>),
@@ -1016,7 +988,6 @@ Future<Users> databasesListUsers(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a database user for a database cluster. Supply the required `name` and, where applicable, engine-specific
 /// options in `mysql_settings` or `settings`; PostgreSQL `pg_allow_replication` defaults to `false` when omitted. The
@@ -1050,8 +1021,8 @@ Future<UserResponse> databasesAddUser(ClientConfig config,
 
   return (await sdkRequest<UserResponse>('POST',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/users',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/users',
           config: config,
           body: {
             'name': name,
@@ -1072,7 +1043,6 @@ Future<UserResponse> databasesAddUser(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing database user, send a GET request to
 /// `/v2/databases/$DATABASE_ID/users/$USERNAME`. Note: User management is not supported for Caching or Valkey clusters.
 /// The response will be a JSON object with a `user` key. This will be set to an object containing the standard database
@@ -1092,8 +1062,8 @@ Future<UserResponse> databasesGetUser(ClientConfig config,
 
   return (await sdkRequest<UserResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/users/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/users/${SdkUtils.pathSegment('username', username)}',
           config: config,
           operationId: 'databasesGetUser',
           fromJsonRaw: (value) => UserResponse.fromJson(value as Map<String, dynamic>),
@@ -1107,7 +1077,6 @@ Future<UserResponse> databasesGetUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To remove a specific database user, send a DELETE request to `/v2/databases/$DATABASE_ID/users/$USERNAME`. A status
 /// of 204 will be given. This indicates that the request was processed successfully, but that no response body is
@@ -1123,8 +1092,8 @@ Future<void> databasesDeleteUser(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/users/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/users/${SdkUtils.pathSegment('username', username)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDeleteUser',
@@ -1138,7 +1107,6 @@ Future<void> databasesDeleteUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update an existing database user, send a PUT request to `/v2/databases/$DATABASE_ID/users/$USERNAME` with the
 /// desired settings. **Note**: only `settings` can be updated via this type of request. If you wish to change the name
@@ -1167,8 +1135,8 @@ Future<UserResponse> databasesUpdateUser(ClientConfig config,
 
   return (await sdkRequest<UserResponse>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/users/${SdkUtils.pathSegment('username', username)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/users/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'settings': settings},
           operationId: 'databasesUpdateUser',
@@ -1184,7 +1152,6 @@ Future<UserResponse> databasesUpdateUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Resets the password or authentication method for a user in a database cluster. For MySQL users, supply
 /// `mysql_settings.auth_plugin` to choose the authentication method. The response includes the updated user object and
@@ -1207,8 +1174,8 @@ Future<UserResponse> databasesResetAuth(ClientConfig config,
 
   return (await sdkRequest<UserResponse>('POST',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/users/${SdkUtils.pathSegment('username', username)}/reset_auth',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/users/${SdkUtils.pathSegment('username', username)}/reset_auth',
           config: config,
           body: {'mysql_settings': SdkUtils.optional(mysqlSettings)},
           operationId: 'databasesResetAuth',
@@ -1224,7 +1191,6 @@ Future<UserResponse> databasesResetAuth(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the databases in a clusters, send a GET request to `/v2/databases/$DATABASE_ID/dbs`. The result will
 /// be a JSON object with a `dbs` key. This will be set to an array of database objects, each of which will contain the
 /// standard database attributes. Note: Database management is not supported for Caching or Valkey clusters.
@@ -1237,8 +1203,8 @@ Future<Databases> databasesList(ClientConfig config,
 
   return (await sdkRequest<Databases>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/dbs',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/dbs',
           config: config,
           operationId: 'databasesList',
           fromJsonRaw: (value) => Databases.fromJson(value as Map<String, dynamic>),
@@ -1252,7 +1218,6 @@ Future<Databases> databasesList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To add a new database to an existing cluster, send a POST request to `/v2/databases/$DATABASE_ID/dbs`. Note:
 /// Database management is not supported for Caching or Valkey clusters. The response will be a JSON object with a key
@@ -1268,8 +1233,8 @@ Future<DatabaseResponse> databasesAdd(ClientConfig config,
 
   return (await sdkRequest<DatabaseResponse>('POST',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/dbs',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/dbs',
           config: config,
           body: {'name': name},
           operationId: 'databasesAdd',
@@ -1284,7 +1249,6 @@ Future<DatabaseResponse> databasesAdd(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To show information about an existing database cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. Note: Database management is not supported for Caching or Valkey
@@ -1301,8 +1265,8 @@ Future<DatabaseResponse> databasesGet(ClientConfig config,
 
   return (await sdkRequest<DatabaseResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/dbs/${SdkUtils.pathSegment('database_name', databaseName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/dbs/${SdkUtils.pathSegment('database_name', databaseName)}',
           config: config,
           operationId: 'databasesGet',
           fromJsonRaw: (value) => DatabaseResponse.fromJson(value as Map<String, dynamic>),
@@ -1316,7 +1280,6 @@ Future<DatabaseResponse> databasesGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. A status of 204
 /// will be given. This indicates that the request was processed successfully, but that no response body is needed.
@@ -1332,8 +1295,8 @@ Future<void> databasesDelete(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/dbs/${SdkUtils.pathSegment('database_name', databaseName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/dbs/${SdkUtils.pathSegment('database_name', databaseName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDelete',
@@ -1348,7 +1311,6 @@ Future<void> databasesDelete(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the connection pools available to a PostgreSQL database cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/pools`. The result will be a JSON object with a `pools` key. This will be set to an
 /// array of connection pool objects.
@@ -1361,8 +1323,8 @@ Future<ConnectionPools> databasesListConnectionPools(ClientConfig config,
 
   return (await sdkRequest<ConnectionPools>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/pools',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/pools',
           config: config,
           operationId: 'databasesListConnectionPools',
           fromJsonRaw: (value) => ConnectionPools.fromJson(value as Map<String, dynamic>),
@@ -1376,7 +1338,6 @@ Future<ConnectionPools> databasesListConnectionPools(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a PgBouncer connection pool for a PostgreSQL database cluster. Supply `name`, `mode`, `size`, and `db`;
 /// choose a transaction mode supported by PgBouncer and set the pool size according to the primary node's capacity. The
@@ -1421,8 +1382,8 @@ Future<ConnectionPoolResponse> databasesAddConnectionPool(ClientConfig config,
 
   return (await sdkRequest<ConnectionPoolResponse>('POST',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/pools',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/pools',
           config: config,
           body: {
             'name': name,
@@ -1448,7 +1409,6 @@ Future<ConnectionPoolResponse> databasesAddConnectionPool(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing connection pool for a PostgreSQL database cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. The response will be a JSON object with a `pool` key.
 ///
@@ -1462,8 +1422,8 @@ Future<ConnectionPoolResponse> databasesGetConnectionPool(ClientConfig config,
 
   return (await sdkRequest<ConnectionPoolResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
           config: config,
           operationId: 'databasesGetConnectionPool',
           fromJsonRaw: (value) => ConnectionPoolResponse.fromJson(value as Map<String, dynamic>),
@@ -1477,7 +1437,6 @@ Future<ConnectionPoolResponse> databasesGetConnectionPool(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update a connection pool for a PostgreSQL database cluster, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
@@ -1508,8 +1467,8 @@ Future<void> databasesUpdateConnectionPool(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
           config: config,
           body: {
             'mode': mode,
@@ -1530,7 +1489,6 @@ Future<void> databasesUpdateConnectionPool(ClientConfig config,
       .data;
 }
 
-
 /// To delete a specific connection pool for a PostgreSQL database cluster, send a DELETE request to
 /// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. A status of 204 will be given. This indicates that the request was
 /// processed successfully, but that no response body is needed.
@@ -1545,8 +1503,8 @@ Future<void> databasesDeleteConnectionPool(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDeleteConnectionPool',
@@ -1561,7 +1519,6 @@ Future<void> databasesDeleteConnectionPool(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the configured eviction policy for an existing Caching or Valkey cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/eviction_policy`. The response will be a JSON object with an `eviction_policy` key. This
 /// will be set to a string representing the eviction policy.
@@ -1574,8 +1531,8 @@ Future<EvictionPolicyResponse> databasesGetEvictionPolicy(ClientConfig config,
 
   return (await sdkRequest<EvictionPolicyResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/eviction_policy',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/eviction_policy',
           config: config,
           operationId: 'databasesGetEvictionPolicy',
           fromJsonRaw: (value) => EvictionPolicyResponse.fromJson(value as Map<String, dynamic>),
@@ -1589,7 +1546,6 @@ Future<EvictionPolicyResponse> databasesGetEvictionPolicy(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To configure an eviction policy for an existing Caching or Valkey cluster, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/eviction_policy` specifying the desired policy.
@@ -1611,8 +1567,8 @@ Future<void> databasesUpdateEvictionPolicy(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/eviction_policy',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/eviction_policy',
           config: config,
           body: {'eviction_policy': evictionPolicy},
           decoder: SdkResponseDecoder.empty,
@@ -1628,7 +1584,6 @@ Future<void> databasesUpdateEvictionPolicy(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the configured SQL modes for an existing MySQL cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/sql_mode`. The response will be a JSON object with a `sql_mode` key. This will be set to
 /// a string representing the configured SQL modes.
@@ -1641,8 +1596,8 @@ Future<SqlMode> databasesGetSqlMode(ClientConfig config,
 
   return (await sdkRequest<SqlMode>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/sql_mode',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/sql_mode',
           config: config,
           operationId: 'databasesGetSqlMode',
           fromJsonRaw: (value) => SqlMode.fromJson(value as Map<String, dynamic>),
@@ -1656,7 +1611,6 @@ Future<SqlMode> databasesGetSqlMode(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To configure the SQL modes for an existing MySQL cluster, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/sql_mode` specifying the desired modes. See the official MySQL 8 documentation for a
@@ -1674,8 +1628,8 @@ Future<void> databasesUpdateSqlMode(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/sql_mode',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/sql_mode',
           config: config,
           body: {'sql_mode': sqlMode},
           decoder: SdkResponseDecoder.empty,
@@ -1691,7 +1645,6 @@ Future<void> databasesUpdateSqlMode(ClientConfig config,
       .data;
 }
 
-
 /// To upgrade the major version of a database, send a PUT request to `/v2/databases/$DATABASE_ID/upgrade`, specifying
 /// the target version. A successful request will receive a 204 No Content status code with no body in response.
 ///
@@ -1706,8 +1659,8 @@ Future<void> databasesUpdateMajorVersion(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/upgrade',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/upgrade',
           config: config,
           body: {'version': SdkUtils.optional(version)},
           decoder: SdkResponseDecoder.empty,
@@ -1723,7 +1676,6 @@ Future<void> databasesUpdateMajorVersion(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the autoscale configuration for an existing database cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/autoscale`. The response will be a JSON object with autoscaling configuration details.
 ///
@@ -1735,8 +1687,8 @@ Future<Autoscale> databasesGetAutoscale(ClientConfig config,
 
   return (await sdkRequest<Autoscale>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/autoscale',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/autoscale',
           config: config,
           operationId: 'databasesGetAutoscale',
           fromJsonRaw: (value) => Autoscale.fromJson(value as Map<String, dynamic>),
@@ -1750,7 +1702,6 @@ Future<Autoscale> databasesGetAutoscale(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Replaces the autoscaling configuration for an existing database cluster. Send the `storage` configuration to control
 /// storage autoscaling, including whether it is enabled. The successful response has no body.
@@ -1769,8 +1720,8 @@ Future<void> databasesUpdateAutoscale(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/autoscale',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/autoscale',
           config: config,
           body: {'storage': SdkUtils.optional(storage)},
           decoder: SdkResponseDecoder.empty,
@@ -1787,7 +1738,6 @@ Future<void> databasesUpdateAutoscale(ClientConfig config,
       .data;
 }
 
-
 /// To list all of a Kafka cluster's topics, send a GET request to `/v2/databases/$DATABASE_ID/topics`. The result will
 /// be a JSON object with a `topics` key.
 ///
@@ -1799,8 +1749,8 @@ Future<KafkaTopics> databasesListKafkaTopics(ClientConfig config,
 
   return (await sdkRequest<KafkaTopics>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/topics',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/topics',
           config: config,
           operationId: 'databasesListKafkaTopics',
           fromJsonRaw: (value) => KafkaTopics.fromJson(value as Map<String, dynamic>),
@@ -1814,7 +1764,6 @@ Future<KafkaTopics> databasesListKafkaTopics(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a Kafka topic attached to a database cluster. Provide `name` in the request body, and optionally configure
 /// its replication factor, partition count, and topic settings. A 201 response contains the created topic in a `topic`
@@ -1840,8 +1789,8 @@ Future<KafkaTopicResponse> databasesCreateKafkaTopic(ClientConfig config,
 
   return (await sdkRequest<KafkaTopicResponse>('POST',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/topics',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/topics',
           config: config,
           body: {
             'name': name,
@@ -1862,7 +1811,6 @@ Future<KafkaTopicResponse> databasesCreateKafkaTopic(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve a given topic by name from the set of a Kafka cluster's topics, send a GET request to
 /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
 ///
@@ -1876,8 +1824,8 @@ Future<KafkaTopicResponse> databasesGetKafkaTopic(ClientConfig config,
 
   return (await sdkRequest<KafkaTopicResponse>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
           config: config,
           operationId: 'databasesGetKafkaTopic',
           fromJsonRaw: (value) => KafkaTopicResponse.fromJson(value as Map<String, dynamic>),
@@ -1892,7 +1840,6 @@ Future<KafkaTopicResponse> databasesGetKafkaTopic(ClientConfig config,
       .data;
 }
 
-
 /// Updates a Kafka topic's replication factor, partition count, or configuration within a database cluster. Supply the
 /// cluster UUID and topic name in the path, and include only the topic settings you want to change. The partition count
 /// can only be increased.
@@ -1906,7 +1853,6 @@ Future<KafkaTopicResponse> databasesGetKafkaTopic(ClientConfig config,
 ///   cluster.
 /// [partitionCount] The number of partitions available for the topic. On
 ///   update, this value can only be increased.
-/// [config_] Optional object value serialized in the `config` wire field.
 Future<KafkaTopicResponse> databasesUpdateKafkaTopic(ClientConfig config,
     {required String databaseClusterUuid,
     required String topicName,
@@ -1918,8 +1864,8 @@ Future<KafkaTopicResponse> databasesUpdateKafkaTopic(ClientConfig config,
 
   return (await sdkRequest<KafkaTopicResponse>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
           config: config,
           body: {
             'replication_factor': SdkUtils.optional(replicationFactor),
@@ -1939,7 +1885,6 @@ Future<KafkaTopicResponse> databasesUpdateKafkaTopic(ClientConfig config,
       .data;
 }
 
-
 /// To delete a single topic within a Kafka cluster, send a DELETE request to
 /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. A status of 204 will be given. This indicates that the request was
 /// processed successfully, but that no response body is needed.
@@ -1954,8 +1899,8 @@ Future<void> databasesDeleteKafkaTopic(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDeleteKafkaTopic',
@@ -1970,7 +1915,6 @@ Future<void> databasesDeleteKafkaTopic(ClientConfig config,
       .data;
 }
 
-
 /// To list logsinks for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink`.
 ///
 /// [databaseClusterUuid] A unique identifier for a database cluster.
@@ -1981,8 +1925,8 @@ Future<Logsinks> databasesListLogsink(ClientConfig config,
 
   return (await sdkRequest<Logsinks>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/logsink',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/logsink',
           config: config,
           operationId: 'databasesListLogsink',
           fromJsonRaw: (value) => Logsinks.fromJson(value as Map<String, dynamic>),
@@ -1996,7 +1940,6 @@ Future<Logsinks> databasesListLogsink(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Creates a logsink for a database cluster to configure log delivery to an external destination. Provide `sink_name`,
 /// `sink_type`, and `config` to specify the logsink and its destination settings. A 201 response returns the created
@@ -2021,8 +1964,8 @@ Future<Logsink> databasesCreateLogsink(ClientConfig config,
 
   return (await sdkRequest<Logsink>('POST',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/logsink',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/logsink',
           config: config,
           body: {
             'sink_name': sinkName,
@@ -2042,7 +1985,6 @@ Future<Logsink> databasesCreateLogsink(ClientConfig config,
       .data;
 }
 
-
 /// To get a logsink for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
 ///
 /// [databaseClusterUuid] A unique identifier for a database cluster.
@@ -2055,8 +1997,8 @@ Future<LogsinkSchema> databasesGetLogsink(ClientConfig config,
 
   return (await sdkRequest<LogsinkSchema>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
           config: config,
           operationId: 'databasesGetLogsink',
           fromJsonRaw: (value) => LogsinkSchema.fromJson(value as Map<String, dynamic>),
@@ -2071,7 +2013,6 @@ Future<LogsinkSchema> databasesGetLogsink(ClientConfig config,
       .data;
 }
 
-
 /// Replaces the configuration for a logsink attached to a database cluster. Provide the cluster UUID and logsink ID in
 /// the path, and submit a `config` object matching the selected sink type. A 200 response confirms the update and has
 /// an empty body.
@@ -2080,7 +2021,6 @@ Future<LogsinkSchema> databasesGetLogsink(ClientConfig config,
 ///
 /// [databaseClusterUuid] A unique identifier for a database cluster.
 /// [logsinkId] A unique identifier for a logsink of a database cluster
-/// [config_] Required API value serialized in the `config` wire field.
 Future<void> databasesUpdateLogsink(ClientConfig config,
     {required String databaseClusterUuid,
     required String logsinkId,
@@ -2090,8 +2030,8 @@ Future<void> databasesUpdateLogsink(ClientConfig config,
 
   return (await sdkRequest<void>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
           config: config,
           body: {'config': config_},
           decoder: SdkResponseDecoder.empty,
@@ -2107,7 +2047,6 @@ Future<void> databasesUpdateLogsink(ClientConfig config,
       .data;
 }
 
-
 /// To delete a logsink for a database cluster, send a DELETE request to
 /// `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
 ///
@@ -2121,8 +2060,8 @@ Future<void> databasesDeleteLogsink(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDeleteLogsink',
@@ -2137,7 +2076,6 @@ Future<void> databasesDeleteLogsink(ClientConfig config,
       .data;
 }
 
-
 /// To list all schemas for a Kafka cluster, send a GET request to `/v2/databases/$DATABASE_ID/schema-registry`.
 ///
 /// [databaseClusterUuid] A unique identifier for a database cluster.
@@ -2148,8 +2086,8 @@ Future<KafkaSchemas> databasesListKafkaSchemas(ClientConfig config,
 
   return (await sdkRequest<KafkaSchemas>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry',
           config: config,
           operationId: 'databasesListKafkaSchemas',
           fromJsonRaw: (value) => KafkaSchemas.fromJson(value as Map<String, dynamic>),
@@ -2163,7 +2101,6 @@ Future<KafkaSchemas> databasesListKafkaSchemas(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create a Kafka schema for a database cluster, send a POST request to
 /// `/v2/databases/$DATABASE_ID/schema-registry`.
@@ -2182,8 +2119,8 @@ Future<KafkaSchema> databasesCreateKafkaSchema(ClientConfig config,
 
   return (await sdkRequest<KafkaSchema>('POST',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry',
           config: config,
           body: {
             'subject_name': subjectName,
@@ -2203,7 +2140,6 @@ Future<KafkaSchema> databasesCreateKafkaSchema(ClientConfig config,
       .data;
 }
 
-
 /// To get a specific schema by subject name for a Kafka cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
 ///
@@ -2217,9 +2153,9 @@ Future<KafkaSchemaVersion> databasesGetKafkaSchema(ClientConfig config,
 
   return (await sdkRequest<KafkaSchemaVersion>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry'
-'/${SdkUtils.pathSegment('subject_name', subjectName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry'
+              '/${SdkUtils.pathSegment('subject_name', subjectName)}',
           config: config,
           operationId: 'databasesGetKafkaSchema',
           fromJsonRaw: (value) => KafkaSchemaVersion.fromJson(value as Map<String, dynamic>),
@@ -2232,7 +2168,6 @@ Future<KafkaSchemaVersion> databasesGetKafkaSchema(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a specific schema by subject name for a Kafka cluster, send a DELETE request to
 /// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
@@ -2247,9 +2182,9 @@ Future<void> databasesDeleteKafkaSchema(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry'
-'/${SdkUtils.pathSegment('subject_name', subjectName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry'
+              '/${SdkUtils.pathSegment('subject_name', subjectName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDeleteKafkaSchema',
@@ -2262,7 +2197,6 @@ Future<void> databasesDeleteKafkaSchema(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To get a specific schema by subject name for a Kafka cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME/versions/$VERSION`.
@@ -2279,10 +2213,10 @@ Future<KafkaSchemaVersion> databasesGetKafkaSchemaVersion(ClientConfig config,
 
   return (await sdkRequest<KafkaSchemaVersion>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry'
-'/${SdkUtils.pathSegment('subject_name', subjectName)}/versions'
-'/${SdkUtils.pathSegment('version', version)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry'
+              '/${SdkUtils.pathSegment('subject_name', subjectName)}/versions'
+              '/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'databasesGetKafkaSchemaVersion',
           fromJsonRaw: (value) => KafkaSchemaVersion.fromJson(value as Map<String, dynamic>),
@@ -2295,7 +2229,6 @@ Future<KafkaSchemaVersion> databasesGetKafkaSchemaVersion(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To retrieve the Schema Registry configuration for a Kafka cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level` key,
@@ -2310,8 +2243,8 @@ Future<DatabaseSchemaRegistryConfig>
 
   return (await sdkRequest<DatabaseSchemaRegistryConfig>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry/config',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry/config',
           config: config,
           operationId: 'databasesGetKafkaSchemaConfig',
           fromJsonRaw: (value) => DatabaseSchemaRegistryConfig.fromJson(value as Map<String, dynamic>),
@@ -2325,7 +2258,6 @@ Future<DatabaseSchemaRegistryConfig>
           }))
       .data;
 }
-
 
 /// To update the Schema Registry configuration for a Kafka cluster, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level` key,
@@ -2342,8 +2274,8 @@ Future<DatabaseSchemaRegistryConfig>
 
   return (await sdkRequest<DatabaseSchemaRegistryConfig>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry/config',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry/config',
           config: config,
           body: {'compatibility_level': compatibilityLevel},
           operationId: 'databasesUpdateKafkaSchemaConfig',
@@ -2358,7 +2290,6 @@ Future<DatabaseSchemaRegistryConfig>
           }))
       .data;
 }
-
 
 /// To retrieve the Schema Registry configuration for a Subject of a Kafka cluster, send a GET request to
 /// `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
@@ -2375,9 +2306,9 @@ Future<DatabaseSchemaRegistrySubjectConfig>
 
   return (await sdkRequest<DatabaseSchemaRegistrySubjectConfig>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry/config'
-'/${SdkUtils.pathSegment('subject_name', subjectName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry/config'
+              '/${SdkUtils.pathSegment('subject_name', subjectName)}',
           config: config,
           operationId: 'databasesGetKafkaSchemaSubjectConfig',
           fromJsonRaw: (value) => DatabaseSchemaRegistrySubjectConfig.fromJson(value as Map<String, dynamic>),
@@ -2391,7 +2322,6 @@ Future<DatabaseSchemaRegistrySubjectConfig>
           }))
       .data;
 }
-
 
 /// To update the Schema Registry configuration for a Subject of a Kafka cluster, send a PUT request to
 /// `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
@@ -2410,9 +2340,9 @@ Future<DatabaseSchemaRegistrySubjectConfig>
 
   return (await sdkRequest<DatabaseSchemaRegistrySubjectConfig>('PUT',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/schema-registry/config'
-'/${SdkUtils.pathSegment('subject_name', subjectName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/schema-registry/config'
+              '/${SdkUtils.pathSegment('subject_name', subjectName)}',
           config: config,
           body: {'compatibility_level': compatibilityLevel},
           operationId: 'databasesUpdateKafkaSchemaSubjectConfig',
@@ -2427,7 +2357,6 @@ Future<DatabaseSchemaRegistrySubjectConfig>
           }))
       .data;
 }
-
 
 /// To show the credentials for all database clusters' metrics endpoints, send a GET request to
 /// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
@@ -2449,7 +2378,6 @@ Future<DatabaseMetricsAuth> databasesGetClusterMetricsCredentials(ClientConfig c
       .data;
 }
 
-
 /// Replaces the metrics endpoint credentials for all database clusters. Include `credentials` to set the basic-auth
 /// username and password using `basic_auth_username` and `basic_auth_password`; the request body is optional. A
 /// successful request returns 204 with no response body.
@@ -2457,9 +2385,6 @@ Future<DatabaseMetricsAuth> databasesGetClusterMetricsCredentials(ClientConfig c
 /// To update the credentials for all database clusters' metrics endpoints, send a PUT request to
 /// `/v2/databases/metrics/credentials`. A successful request will receive a 204 No Content status code with no body in
 /// response.
-///
-/// [credentials] Optional object value serialized in the `credentials` wire
-///   field.
 Future<void> databasesUpdateClusterMetricsCredentials(ClientConfig config,
     {DatabasesBasicAuthCredentials? credentials,
     RequestOptions? requestOptions}) async {
@@ -2478,7 +2403,6 @@ Future<void> databasesUpdateClusterMetricsCredentials(ClientConfig config,
       .data;
 }
 
-
 /// To list all of a OpenSearch cluster's indexes, send a GET request to `/v2/databases/$DATABASE_ID/indexes`. The
 /// result will be a JSON object with a `indexes` key.
 ///
@@ -2490,8 +2414,8 @@ Future<OpensearchIndexes> databasesListOpeasearchIndexes(ClientConfig config,
 
   return (await sdkRequest<OpensearchIndexes>('GET',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/indexes',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/indexes',
           config: config,
           operationId: 'databasesListOpeasearchIndexes',
           fromJsonRaw: (value) => OpensearchIndexes.fromJson(value as Map<String, dynamic>),
@@ -2505,7 +2429,6 @@ Future<OpensearchIndexes> databasesListOpeasearchIndexes(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a single index within OpenSearch cluster, send a DELETE request to
 /// `/v2/databases/$DATABASE_ID/indexes/$INDEX_NAME`. A status of 204 will be given. This indicates that the request was
@@ -2521,8 +2444,8 @@ Future<void> databasesDeleteOpensearchIndex(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/databases'
-'/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
-'/indexes/${SdkUtils.pathSegment('index_name', indexName)}',
+              '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
+              '/indexes/${SdkUtils.pathSegment('index_name', indexName)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'databasesDeleteOpensearchIndex',

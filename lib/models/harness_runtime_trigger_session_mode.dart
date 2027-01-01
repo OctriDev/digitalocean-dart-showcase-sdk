@@ -3,7 +3,6 @@
 
 part of 'harness_runtime_trigger.dart';
 
-// harness_runtime_trigger domain models
 /// fresh = a new session is created from the trigger's spec on every firing and destroyed after. reuse = the trigger
 /// binds an existing PAUSED session, resumed on each firing and paused after; multiple triggers may bind one session.
 final class TriggerSessionMode {

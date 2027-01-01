@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
 /// Child list for an agent
 class ApiGetChildrenOutput implements SdkJsonModel {
   /// Child agents

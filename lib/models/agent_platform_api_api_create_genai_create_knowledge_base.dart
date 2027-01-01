@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Data to create a new knowledge base.
 class ApiCreateKnowledgeBaseInputPublic implements SdkJsonModel {
   /// Identifier of the DigitalOcean OpenSearch database this knowledge base will use, optional.
@@ -27,7 +26,6 @@ class ApiCreateKnowledgeBaseInputPublic implements SdkJsonModel {
   final String? region;
   /// Configuration for cross-encoder reranking during retrieval.
   final ApiRerankingConfiguration? rerankingConfig;
-  /// Optional enumerated value serialized in the `size` wire field.
   final ApiOpenSearchPlanSize? size;
   /// Tags to organize your knowledge base.
   final List<String>? tags;

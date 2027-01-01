@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_send.dart';
 
-// harness_runtime_send domain models
-/// Typed representation of the `SendInputRequest` API schema.
 class SendInputRequest implements SdkJsonModel {
   /// The user message to deliver into the session. Required and non-empty.
   final String text;
@@ -27,7 +25,6 @@ class SendInputRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SendInputResponse` API schema.
 class SendInputResponse implements SdkJsonModel {
   /// The run id the input was attributed to. Clients can correlate against the run.started event on the stream. May be
   /// empty if OHR returned no run id.

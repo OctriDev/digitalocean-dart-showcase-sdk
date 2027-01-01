@@ -3,7 +3,6 @@
 
 part of 'droplet_actions.dart';
 
-// droplet_actions domain models
 sealed class DropletActionRebuildImage extends SdkUnion {
   const DropletActionRebuildImage();
   factory DropletActionRebuildImage.fromJson(Object? json) {

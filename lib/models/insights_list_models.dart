@@ -3,13 +3,9 @@
 
 part of 'insights_list.dart';
 
-// insights_list domain models
-/// Typed representation of the `ListAlertInstancesResponse` API schema.
 class ListAlertInstancesResponse implements SdkJsonModel {
   final List<AlertInstance>? alertInstances;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const ListAlertInstancesResponse({this.alertInstances, this.links, required this.meta});
@@ -52,9 +48,7 @@ class ListAlertInstancesResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListAlertRules` API schema.
 class ListAlertRules implements SdkJsonModel {
-  /// Required array value serialized in the `alert_rules` wire field.
   final List<AlertRule> alertRules;
 
   const ListAlertRules({required this.alertRules});
@@ -78,9 +72,7 @@ class ListAlertRules implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ListNotificationChannels` API schema.
 class ListNotificationChannels implements SdkJsonModel {
-  /// Required array value serialized in the `notification_channels` wire field.
   final List<NotificationChannel> notificationChannels;
 
   const ListNotificationChannels({required this.notificationChannels});

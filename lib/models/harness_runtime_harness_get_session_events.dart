@@ -3,37 +3,26 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
 /// The JSON payload carried in each SSE event's `data:` field (canonical SPI event envelope). The SSE `event:` field
 /// repeats `type`, and the `id:` field repeats `event_id`.
 class StreamEvent implements SdkJsonModel {
-  /// Optional `string` value serialized in the `event_id` wire field.
   final String? eventId;
-  /// Optional `string` value serialized in the `run_id` wire field.
   final String? runId;
   /// DO Team ID rendered as a decimal string.
   final String? tenantId;
-  /// Optional `string` value serialized in the `session_id` wire field.
   final String? sessionId;
-  /// Optional `string` value serialized in the `trace_parent` wire field.
   final String? traceParent;
-  /// Optional `date-time`-formatted value serialized in the `timestamp` wire field.
   final String? timestamp;
   /// Producer-supplied sequence number; nonzero values increase monotonically within an ingress stream.
   final int? seq;
-  /// Optional `string` value serialized in the `source_event_id` wire field.
   final String? sourceEventId;
-  /// Optional `string` value serialized in the `source_event_type` wire field.
   final String? sourceEventType;
   /// Optional runtime-native tenant identifier; distinct from authoritative tenant_id.
   final String? sourceTenantId;
   /// Server-assigned component that submitted the event.
   final StreamEventProducer? producer;
-  /// Optional `string` value serialized in the `definition_id` wire field.
   final String? definitionId;
-  /// Optional `string` value serialized in the `revision_id` wire field.
   final String? revisionId;
-  /// Optional `string` value serialized in the `credential_binding_set_id` wire field.
   final String? credentialBindingSetId;
   /// Canonical SPI event type. The SSE `event:` field carries the same value.
   final StreamEventType? type;

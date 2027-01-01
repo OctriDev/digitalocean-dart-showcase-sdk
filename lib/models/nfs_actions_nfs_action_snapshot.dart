@@ -3,7 +3,6 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 class NfsActionSnapshotParams implements SdkJsonModel {
   /// Snapshot name of the NFS share
   final String name;
@@ -26,7 +25,6 @@ class NfsActionSnapshotParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NfsActionSnapshot` API schema.
 class NfsActionSnapshot implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;

@@ -3,8 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
-/// Typed representation of the `AppInstance` API schema.
 class AppInstance implements SdkJsonModel {
   /// Name of the component, from the app spec.
   final String? componentName;
@@ -57,9 +55,7 @@ class AppInstance implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppInstances` API schema.
 class AppInstances implements SdkJsonModel {
-  /// Optional array value serialized in the `instances` wire field.
   final List<AppInstance>? instances;
 
   const AppInstances({this.instances});

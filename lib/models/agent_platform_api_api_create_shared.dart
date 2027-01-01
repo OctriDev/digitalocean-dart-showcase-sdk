@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Request for pre-signed URL's to upload files for KB Data Sources
 class ApiCreateDataSourceFileUploadPresignedUrlsInputPublic implements SdkJsonModel {
   /// A list of files to generate presigned URLs for.

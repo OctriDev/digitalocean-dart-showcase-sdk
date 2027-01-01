@@ -3,7 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
 /// An object containing information about a resource to be scheduled for deletion.
 class SelectiveDestroyAssociatedResource implements SdkJsonModel {
   /// An array of unique identifiers for the floating IPs to be scheduled for deletion.

@@ -3,8 +3,6 @@
 
 part of 'databases_kafka.dart';
 
-// databases_kafka domain models
-/// Typed representation of the `KafkaAdvancedConfig` API schema.
 class KafkaAdvancedConfig implements SdkJsonModel {
   /// Specify the final compression type for a given topic. This configuration accepts the standard compression codecs
   /// ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no compression;

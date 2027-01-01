@@ -3,7 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
 /// Payload for creating a new access point on a share.
 class AccessPointRequest implements SdkJsonModel {
   /// The name for the access point. Must be unique per share. Must be 2–63

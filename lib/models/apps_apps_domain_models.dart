@@ -3,22 +3,13 @@
 
 part of 'apps_apps_domain.dart';
 
-// apps_apps_domain domain models
-/// Typed representation of the `AppsDomain` API schema.
 class AppsDomain implements SdkJsonModel {
-  /// Optional `string` value serialized in the `id` wire field.
   final String? id;
-  /// Optional enumerated value serialized in the `phase` wire field.
   final AppsDomainPhase? phase;
-  /// Optional object value serialized in the `progress` wire field.
   final AppsDomainProgress? progress;
-  /// Optional object value serialized in the `spec` wire field.
   final AppDomainSpec? spec;
-  /// Optional array value serialized in the `validations` wire field.
   final List<AppDomainValidation>? validations;
-  /// Optional `boolean` value serialized in the `rotate_validation_records` wire field.
   final bool? rotateValidationRecords;
-  /// Optional `date-time`-formatted value serialized in the `certificate_expires_at` wire field.
   final String? certificateExpiresAt;
 
   const AppsDomain({
@@ -89,7 +80,6 @@ class AppsDomain implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsDomainPhase` API schema.
 final class AppsDomainPhase {
 
   final String value;
@@ -114,9 +104,7 @@ final class AppsDomainPhase {
 
 }
 
-/// Typed representation of the `AppsDomainProgress` API schema.
 class AppsDomainProgress implements SdkJsonModel {
-  /// Optional array value serialized in the `steps` wire field.
   final List<Map<String, dynamic>>? steps;
 
   const AppsDomainProgress({this.steps});

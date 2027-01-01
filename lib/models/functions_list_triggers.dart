@@ -3,8 +3,6 @@
 
 part of 'functions.dart';
 
-// functions domain models
-/// Typed representation of the `ListTriggers` API schema.
 class ListTriggers implements SdkJsonModel {
   final List<TriggerInfo>? triggers;
 

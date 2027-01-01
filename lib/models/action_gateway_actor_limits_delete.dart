@@ -3,7 +3,6 @@
 
 part of 'action_gateway.dart';
 
-// action_gateway domain models
 /// Removes an actor's overrides.
 class ClearActorLimits implements SdkJsonModel {
   /// Required. Categories to clear, each at most once.

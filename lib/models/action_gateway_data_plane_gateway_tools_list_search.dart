@@ -3,7 +3,6 @@
 
 part of 'action_gateway_data_plane.dart';
 
-// action_gateway_data_plane domain models
 class DataPlaneSearchToolsResponseOutput implements SdkJsonModel {
   /// One result group per query, in request order.
   final List<SearchToolsGroup>? results;
@@ -29,9 +28,7 @@ class DataPlaneSearchToolsResponseOutput implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DataPlaneSearchToolsResponse` API schema.
 class DataPlaneSearchToolsResponse implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final ToolResultStatus status;
   final DataPlaneSearchToolsResponseOutput? output;
   /// Describes why a request or tool call failed and whether retrying can help.
@@ -101,7 +98,6 @@ class DataPlaneSearchToolsResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SearchQuery` API schema.
 class SearchQuery implements SdkJsonModel {
   /// A normalized English description of one complete use case: the action and the intended outcome, including any app
   /// the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search terms, with at
@@ -138,7 +134,6 @@ class SearchToolsGroup implements SdkJsonModel {
   final int? index;
   /// The query's `use_case`.
   final String? useCase;
-  /// Optional array value serialized in the `results` wire field.
   final List<SearchToolsResult>? results;
   /// A suggested next step. Present only when no tools matched.
   final String? guidance;
@@ -180,7 +175,6 @@ class SearchToolsGroup implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SearchToolsRequest` API schema.
 class SearchToolsRequest implements SdkJsonModel {
   /// Independent search queries. Split separate actions into separate queries. Each query is searched on its own and
   /// gets its own result group.
@@ -236,11 +230,8 @@ class SearchToolsRequest implements SdkJsonModel {
 class SearchToolsResult implements SdkJsonModel {
   /// The provider-qualified tool name. Pass it as `tool` to invoke the tool.
   final String? name;
-  /// Optional `string` value serialized in the `version` wire field.
   final String? version;
-  /// Optional `string` value serialized in the `title` wire field.
   final String? title;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
   /// The JSON Schema for the tool's `arguments`.
   final Map<String, Object?>? inputSchema;

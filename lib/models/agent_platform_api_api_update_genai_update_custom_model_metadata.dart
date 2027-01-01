@@ -3,22 +3,17 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Request to update custom model metadata (public)
 class ApiUpdateCustomModelMetadataInputPublic implements SdkJsonModel {
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
   /// Optional new input modalities for the model (replaces existing list when non-empty).
   /// Spaces-imported models only.
   final List<String>? inputModalities;
-  /// Optional `string` value serialized in the `license` wire field.
   final String? license;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
   /// Optional new output modalities for the model (replaces existing list when non-empty).
   /// Spaces-imported models only.
   final List<String>? outputModalities;
-  /// Optional `uint64`-formatted value serialized in the `parameters` wire field.
   final String? parameters;
   /// User-defined tags for organizing models
   final CustomModelTags? tags;

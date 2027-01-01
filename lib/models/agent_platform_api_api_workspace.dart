@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
-/// Typed representation of the `ApiWorkspace` API schema.
 class ApiWorkspace implements SdkJsonModel {
   /// Agents
   final List<ApiAgent>? agents;

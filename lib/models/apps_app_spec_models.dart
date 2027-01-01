@@ -3,7 +3,6 @@
 
 part of 'apps_app_spec.dart';
 
-// apps_app_spec domain models
 /// The desired configuration of an application.
 class AppSpec implements SdkJsonModel {
   /// The name of the app. Must be unique across all apps in the same account.
@@ -46,7 +45,6 @@ class AppSpec implements SdkJsonModel {
   final AppEgressSpec? egress;
   /// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
   final AppMaintenanceSpec? maintenance;
-  /// Optional object value serialized in the `vpc` wire field.
   final AppsVpc? vpc;
 
   const AppSpec({

@@ -3,7 +3,6 @@
 
 part of 'action_gateway_connection.dart';
 
-// action_gateway_connection domain models
 /// Set for `digitalocean_oauth` and `private_oauth` connections.
 class ConnectionOauth implements SdkJsonModel {
   /// Provider scopes granted, or requested while pending.

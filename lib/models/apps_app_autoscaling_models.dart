@@ -3,7 +3,6 @@
 
 part of 'apps_app_autoscaling.dart';
 
-// apps_app_autoscaling domain models
 /// Settings for scaling the component based on CPU utilization.
 class AppAutoscalingSpecMetricsCpu implements SdkJsonModel {
   /// The average target CPU utilization for the component.
@@ -147,7 +146,6 @@ class AppAutoscalingSpecServiceMetricsRequestDuration implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `metrics` wire field.
 class AppAutoscalingSpecServiceMetrics implements SdkJsonModel {
   /// Settings for scaling the component based on requests per second.
   final AppAutoscalingSpecServiceMetricsRequestsPerSecond? requestsPerSecond;
@@ -192,14 +190,12 @@ class AppAutoscalingSpecServiceMetrics implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppAutoscalingSpecService` API schema.
 class AppAutoscalingSpecService implements SdkJsonModel {
   /// The minimum amount of instances for this component.
   final int? minInstanceCount;
   /// The maximum amount of instances for this component. Maximum 250. Consider using a larger instance size if your
   /// application requires more than 250 instances.
   final int? maxInstanceCount;
-  /// Optional object value serialized in the `metrics` wire field.
   final AppAutoscalingSpecServiceMetrics? metrics;
 
   const AppAutoscalingSpecService({this.minInstanceCount, this.maxInstanceCount, this.metrics});

@@ -3,7 +3,6 @@
 
 part of 'action_gateway_list.dart';
 
-// action_gateway_list domain models
 /// One page of provider health.
 class ListProviderHealthResponse implements SdkJsonModel {
   /// When the metrics were computed and the window they cover.

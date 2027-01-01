@@ -3,13 +3,10 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
 /// The hosted-agents Session shape (subset), returned verbatim from an internal ListSessions(status=PAUSED). Enum
 /// spellings match the sessions API.
 class ReusableSession implements SdkJsonModel {
-  /// Optional `string` value serialized in the `session_id` wire field.
   final String? sessionId;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
   /// AgentKind identifies what runs inside the session sandbox. CreateSession accepts CLAUDE_CODE, OPENCODE, CODEX_CLI,
   /// CURSOR_CLI, OPENAI_CODEX, LANGGRAPH, and CREWAI (the supported set is overridable via
@@ -23,9 +20,7 @@ class ReusableSession implements SdkJsonModel {
   /// status-filter value only -- no session is ever actually in this status. SESSION_STATUS_LOCKED is reserved for
   /// internal use and never appears in an end-user-facing response.
   final SessionStatus? status;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `last_event_at` wire field.
   final String? lastEventAt;
 
   const ReusableSession({this.sessionId, this.name, this.agentKind, this.status, this.createdAt, this.lastEventAt});

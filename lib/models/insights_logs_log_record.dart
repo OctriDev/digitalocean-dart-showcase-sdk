@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// A single log record returned by a logs search.
 class LogsLogRecord implements SdkJsonModel {
   /// The log record timestamp.

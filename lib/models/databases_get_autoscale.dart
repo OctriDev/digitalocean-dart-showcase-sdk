@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `Autoscale` API schema.
 class Autoscale implements SdkJsonModel {
   /// Contains all autoscaling configuration for a database cluster
   final DatabaseAutoscaleParams? autoscale;

@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
-/// Typed representation of the `ApiEvaluationMetricCategory` API schema.
 final class ApiEvaluationMetricCategory {
 
   final String value;

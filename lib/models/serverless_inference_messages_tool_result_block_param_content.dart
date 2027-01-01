@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 sealed class MessagesToolResultBlockParamContent extends SdkUnion {
   const MessagesToolResultBlockParamContent();
   factory MessagesToolResultBlockParamContent.fromJson(Object? json) {

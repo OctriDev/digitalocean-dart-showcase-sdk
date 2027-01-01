@@ -3,8 +3,6 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
-/// Typed representation of the `VectordbResizeVectorDBRequest` API schema.
 class VectordbResizeVectorDBRequest implements SdkJsonModel {
   /// Required. ID of the vector database to resize.
   final String? id;
@@ -36,7 +34,6 @@ class VectordbResizeVectorDBRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VectordbResizeVectorDBResponse` API schema.
 class VectordbResizeVectorDBResponse implements SdkJsonModel {
   /// VectorDB represents a provisioned vector database instance.
   final VectordbVectorDB? vectorDb;

@@ -3,13 +3,9 @@
 
 part of 'security.dart';
 
-// security domain models
-/// Typed representation of the `Scans` API schema.
 class Scans implements SdkJsonModel {
   final List<Scan>? scans;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const Scans({this.scans, this.links, required this.meta});

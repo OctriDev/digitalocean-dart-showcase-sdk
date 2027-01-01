@@ -3,8 +3,6 @@
 
 part of 'kubernetes_kubernetes.dart';
 
-// kubernetes_kubernetes domain models
-/// Typed representation of the `KubernetesNodePool` API schema.
 class KubernetesNodePool implements SdkJsonModel {
   /// The slug identifier for the type of Droplet used as workers in the node pool.
   final String size;

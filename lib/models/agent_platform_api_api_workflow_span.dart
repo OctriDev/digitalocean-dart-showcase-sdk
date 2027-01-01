@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Workflow span - can contain child spans (agent, llm, tool, retriever)
 class ApiWorkflowSpan implements SdkJsonModel {
   /// Common optional fields shared by all span types

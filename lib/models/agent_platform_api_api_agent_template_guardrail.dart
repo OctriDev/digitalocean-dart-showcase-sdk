@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
-/// Typed representation of the `ApiAgentTemplateGuardrail` API schema.
 class ApiAgentTemplateGuardrail implements SdkJsonModel {
   /// Priority of the guardrail
   final int? priority;

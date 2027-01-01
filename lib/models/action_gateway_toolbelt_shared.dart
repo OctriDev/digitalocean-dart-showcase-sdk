@@ -3,7 +3,6 @@
 
 part of 'action_gateway_toolbelt.dart';
 
-// action_gateway_toolbelt domain models
 /// One version of a toolbelt.
 class Toolbelt implements SdkJsonModel {
   /// Toolbelt name, unique among your team's active toolbelts.

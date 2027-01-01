@@ -3,8 +3,6 @@
 
 part of 'databases_connection.dart';
 
-// databases_connection domain models
-/// Typed representation of the `ConnectionPools` API schema.
 class ConnectionPools implements SdkJsonModel {
   /// An array of connection pool objects.
   final List<ConnectionPool>? pools;

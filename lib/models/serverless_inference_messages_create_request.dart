@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Optional request metadata.
 class MessagesCreateRequestMetadata implements SdkJsonModel {
   /// Opaque identifier for the end user (for example a UUID or hash). Do not include PII.

@@ -3,7 +3,6 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 class NfsActionDetachParams implements SdkJsonModel {
   /// The ID of the VPC from which the NFS share will be detached
   final String vpcId;
@@ -26,7 +25,6 @@ class NfsActionDetachParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NfsActionDetach` API schema.
 class NfsActionDetach implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;

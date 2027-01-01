@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// A single span belonging to a trace.
 class TracesSpanRecord implements SdkJsonModel {
   /// The trace this span belongs to.

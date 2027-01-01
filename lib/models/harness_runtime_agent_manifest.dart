@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_agent.dart';
 
-// harness_runtime_agent domain models
-/// Optional object value serialized in the `metadata` wire field.
 class AgentManifestMetadata implements SdkJsonModel {
   /// Optional team-unique session name: 1-64 chars of letters, digits, '-', '.', '_', starting and ending alphanumeric;
   /// case-insensitive; must not be UUID-shaped. Omit to have the control plane generate one
@@ -13,7 +11,6 @@ class AgentManifestMetadata implements SdkJsonModel {
   final String? name;
   /// Free-form description (max 1024 chars), stored and echoed back for Console / catalog surfaces.
   final String? description;
-  /// Optional object value serialized in the `labels` wire field.
   final Map<String, String>? labels;
 
   const AgentManifestMetadata({this.name, this.description, this.labels});
@@ -52,9 +49,7 @@ class AgentManifestMetadata implements SdkJsonModel {
 
 /// BYO container; requires adapter: custom. image is required and should be digest-pinned.
 class AgentManifestSpecRuntimeCustom implements SdkJsonModel {
-  /// Required `string` value serialized in the `image` wire field.
   final String image;
-  /// Optional array value serialized in the `entrypoint` wire field.
   final List<String>? entrypoint;
 
   const AgentManifestSpecRuntimeCustom({required this.image, this.entrypoint});
@@ -88,7 +83,6 @@ class AgentManifestSpecRuntimeCustom implements SdkJsonModel {
 /// warning). The framework adapters (openai-agents, claude-agent-sdk, crewai, langgraph) are declared but not yet
 /// supported; CreateSession rejects them. adapter: custom requires the custom block.
 class AgentManifestSpecRuntime implements SdkJsonModel {
-  /// Required enumerated value serialized in the `adapter` wire field.
   final AgentManifestSpecRuntimeAdapter adapter;
   /// BYO container; requires adapter: custom. image is required and should be digest-pinned.
   final AgentManifestSpecRuntimeCustom? custom;
@@ -162,9 +156,7 @@ class AgentManifestSpecWorkspace implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `allow[]` wire field.
 class AgentManifestSpecSandboxEgressAllowItem implements SdkJsonModel {
-  /// Required `string` value serialized in the `host` wire field.
   final String host;
 
   const AgentManifestSpecSandboxEgressAllowItem({required this.host});
@@ -196,7 +188,6 @@ class AgentManifestSpecSandboxEgressAllowItem implements SdkJsonModel {
 /// create-time immutable; ownership is verified at session create. Allowlists are a request only: the server intersects
 /// them with tenant + platform policy and can only narrow them.
 class AgentManifestSpecSandboxEgress implements SdkJsonModel {
-  /// Optional array value serialized in the `allow` wire field.
   final List<AgentManifestSpecSandboxEgressAllowItem>? allow;
   /// Exact IPv4/IPv6 literals (not CIDRs).
   final List<String>? allowIps;
@@ -253,17 +244,13 @@ class AgentManifestSpecSandboxEgress implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `mounts[]` wire field.
 class AgentManifestSpecSandboxMountsItem implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final AgentManifestSpecSandboxMountsItemType type;
   /// Absolute guest path the mount appears at.
   final String path;
-  /// Required `string` value serialized in the `bucket` wire field.
   final String bucket;
   /// Optional storage endpoint override; https:// only.
   final String? endpoint;
-  /// Optional `boolean` value serialized in the `readOnly` wire field.
   final bool? readOnly;
   /// Names a declared tenantSecret slot in spec.secrets.
   final String accessKeyRef;
@@ -334,12 +321,10 @@ class AgentManifestSpecSandboxMountsItem implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `sandbox` wire field.
 class AgentManifestSpecSandbox implements SdkJsonModel {
   /// Optional sandbox template. Empty (or the legacy placeholder "coding") means "no preference": the template derives
   /// from the adapter.
   final String? template;
-  /// Optional `boolean` value serialized in the `persistentWorkspace` wire field.
   final bool? persistentWorkspace;
   /// Inactivity suspend timeout. 0 means tenant policy default.
   final int? idleTimeoutSeconds;

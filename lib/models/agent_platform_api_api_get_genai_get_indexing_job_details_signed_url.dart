@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetIndexingJobDetailsSignedURLOutput` API schema.
 class ApiGetIndexingJobDetailsSignedURLOutput implements SdkJsonModel {
   /// The signed url for downloading the indexing job details
   final String? signedUrl;

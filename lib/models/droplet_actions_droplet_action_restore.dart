@@ -3,8 +3,6 @@
 
 part of 'droplet_actions.dart';
 
-// droplet_actions domain models
-/// Typed representation of the `DropletActionRestore` API schema.
 class DropletActionRestore implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;

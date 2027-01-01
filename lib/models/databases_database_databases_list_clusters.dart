@@ -3,10 +3,7 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseClusters` API schema.
 class DatabaseClusters implements SdkJsonModel {
-  /// Optional array value serialized in the `databases` wire field.
   final List<DatabaseClusterRead>? databases;
 
   const DatabaseClusters({this.databases});

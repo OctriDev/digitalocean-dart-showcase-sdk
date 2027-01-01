@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_get.dart';
 
-// harness_runtime_get domain models
-/// Typed representation of the `GetCheckpointResponse` API schema.
 class GetCheckpointResponse implements SdkJsonModel {
   /// Checkpoint is a durable capture of a session's live sandbox machine state bound to the event-log cursor at the
   /// cut. READY checkpoints seed forks (ForkSession) and rollback. Internal fields (team_id, the substrate checkpoint
@@ -29,7 +27,6 @@ class GetCheckpointResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetIngressUrlResponse` API schema.
 class GetIngressUrlResponse implements SdkJsonModel {
   /// A publicly routable HTTPS URL to one guest port of the session's sandbox. The hostname is stable while the session
   /// runs; it is revoked on pause and lock, and rollback moves the session to a new sandbox, so re-fetch after resume,
@@ -56,7 +53,6 @@ class GetIngressUrlResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetSessionResponse` API schema.
 class GetSessionResponse implements SdkJsonModel {
   /// Session is the user-facing record of a environment session + sandbox pair.
   final DefinitionsSession? session;
@@ -79,9 +75,7 @@ class GetSessionResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetTemplateBuildResponse` API schema.
 class GetTemplateBuildResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `build` wire field.
   final SandboxTemplateBuild? build;
 
   const GetTemplateBuildResponse({this.build});
@@ -102,9 +96,7 @@ class GetTemplateBuildResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetTemplateResponse` API schema.
 class GetTemplateResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `template` wire field.
   final SandboxTemplate? template;
 
   const GetTemplateResponse({this.template});
@@ -125,7 +117,6 @@ class GetTemplateResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetTriggerExecutionResponse` API schema.
 class GetTriggerExecutionResponse implements SdkJsonModel {
   /// One row per firing (webhook delivery or cron tick).
   final TriggerExecution? execution;
@@ -148,7 +139,6 @@ class GetTriggerExecutionResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `GetTriggerResponse` API schema.
 class GetTriggerResponse implements SdkJsonModel {
   /// A single automation bound to exactly one agent/session (agent == session in v1). The nested block present depends
   /// on `kind` (webhook xor cron) and `session_mode` (fresh =&gt; session_template; reuse =&gt; bound_session_id).

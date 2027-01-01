@@ -3,7 +3,6 @@
 
 part of 'nfs_actions.dart';
 
-// nfs_actions domain models
 class NfsActionSwitchPerformanceTierParams implements SdkJsonModel {
   /// The performance tier to which the NFS share will be switched (e.g., standard, high).
   final String performanceTier;
@@ -29,7 +28,6 @@ class NfsActionSwitchPerformanceTierParams implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NfsActionSwitchPerformanceTier` API schema.
 class NfsActionSwitchPerformanceTier implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;

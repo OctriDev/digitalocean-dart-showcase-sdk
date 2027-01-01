@@ -3,8 +3,6 @@
 
 part of 'shared_chat.dart';
 
-// shared_chat domain models
-/// Required object value serialized in the `function` wire field.
 class ChatCompletionResponseChoicesItemMessageToolCallsItemFunction implements SdkJsonModel {
   /// The name of the function to call.
   final String name;
@@ -39,13 +37,11 @@ class ChatCompletionResponseChoicesItemMessageToolCallsItemFunction implements S
   };
 }
 
-/// Required object value serialized in the `tool_calls[]` wire field.
 class ChatCompletionResponseChoicesItemMessageToolCallsItem implements SdkJsonModel {
   /// The ID of the tool call.
   final String id;
   /// The type of the tool.
   final ChatCompletionResponseChoicesItemMessageToolCallsItemType type;
-  /// Required object value serialized in the `function` wire field.
   final ChatCompletionResponseChoicesItemMessageToolCallsItemFunction function;
 
   const ChatCompletionResponseChoicesItemMessageToolCallsItem({
@@ -213,7 +209,6 @@ class ChatCompletionResponseChoicesItemLogprobs implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `choices[]` wire field.
 class ChatCompletionResponseChoicesItem implements SdkJsonModel {
   /// The reason the model stopped generating tokens. stop if the model hit a natural stop point or a provided stop
   /// sequence, length if the maximum number of tokens specified in the request was reached, tool_calls if the model

@@ -3,8 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `SlackDetails` API schema.
 class SlackDetails implements SdkJsonModel {
   /// Slack channel to notify of an alert trigger.
   final String channel;

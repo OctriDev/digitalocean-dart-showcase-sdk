@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// Request body for searching logs.
 class LogsSearchRequest implements SdkJsonModel {
   /// An inclusive query time window.

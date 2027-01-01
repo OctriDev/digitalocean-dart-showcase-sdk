@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// Pagination metadata for a spans search response.
 class SpansPaginationResponse implements SdkJsonModel {
   /// Whether more spans matched than were returned in this page. Cursor-based continuation is not yet supported.

@@ -3,10 +3,7 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsAlertResponse` API schema.
 class AppsAlertResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `alert` wire field.
   final AppAlert? alert;
 
   const AppsAlertResponse({this.alert});
@@ -27,11 +24,8 @@ class AppsAlertResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsAssignAppAlertDestinationsRequest` API schema.
 class AppsAssignAppAlertDestinationsRequest implements SdkJsonModel {
-  /// Optional array value serialized in the `emails` wire field.
   final List<String>? emails;
-  /// Optional array value serialized in the `slack_webhooks` wire field.
   final List<AppAlertSlackWebhook>? slackWebhooks;
 
   const AppsAssignAppAlertDestinationsRequest({this.emails, this.slackWebhooks});

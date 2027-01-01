@@ -3,8 +3,6 @@
 
 part of 'action_gateway_connection.dart';
 
-// action_gateway_connection domain models
-/// Required object value serialized in the `destinations[]` wire field.
 class ConnectionNetworkVpcDestinationsItem implements SdkJsonModel {
   /// Host name or IP address. It must resolve only to private addresses.
   final String? host;

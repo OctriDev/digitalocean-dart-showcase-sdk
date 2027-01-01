@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Per-actor token accounting for a run or episode.
 class ApiSimulationTokenUsage implements SdkJsonModel {
   /// Tokens consumed by the candidate agent.

@@ -3,13 +3,9 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `AllAlerts` API schema.
 class AllAlerts implements SdkJsonModel {
   final List<Alert>? alerts;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllAlerts({this.alerts, this.links, required this.meta});

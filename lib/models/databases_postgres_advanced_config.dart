@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `PostgresAdvancedConfig` API schema.
 class PostgresAdvancedConfig implements SdkJsonModel {
   /// Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field can attain before a VACUUM
   /// operation is forced to prevent transaction ID wraparound within the table. Note that the system will launch

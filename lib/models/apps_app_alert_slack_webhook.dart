@@ -3,12 +3,8 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
-/// Typed representation of the `AppAlertSlackWebhook` API schema.
 class AppAlertSlackWebhook implements SdkJsonModel {
-  /// Optional `string` value serialized in the `url` wire field.
   final String? url;
-  /// Optional `string` value serialized in the `channel` wire field.
   final String? channel;
 
   const AppAlertSlackWebhook({this.url, this.channel});

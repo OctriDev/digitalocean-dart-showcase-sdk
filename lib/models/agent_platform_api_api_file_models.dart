@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_file.dart';
 
-// agent_platform_api_api_file domain models
 /// Detailed info about each presigned URL returned to the client.
 class ApiFilePresignedUrlResponse implements SdkJsonModel {
   /// The time the url expires at.

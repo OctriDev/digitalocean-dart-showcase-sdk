@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 sealed class MessagesCreateRequestSystem extends SdkUnion {
   const MessagesCreateRequestSystem();
   factory MessagesCreateRequestSystem.fromJson(Object? json) {

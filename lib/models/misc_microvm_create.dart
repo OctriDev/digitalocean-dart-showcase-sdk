@@ -3,7 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
 /// The request body for creating a MicroVM. With `source.oci_ref`, `region` and `size` are required. With
 /// `source.checkpoint_id`, the MicroVM inherits the checkpoint's region, size, container image, and environment
 /// variables, and a different `region` or `size`, or any `environment`, is rejected.

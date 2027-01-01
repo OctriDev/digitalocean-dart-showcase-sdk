@@ -3,7 +3,6 @@
 
 part of 'action_gateway_tool.dart';
 
-// action_gateway_tool domain models
 /// Per-minute call limits by category.
 class ToolQuotas implements SdkJsonModel {
   /// Calls per minute to the `exa_web_search` tool.

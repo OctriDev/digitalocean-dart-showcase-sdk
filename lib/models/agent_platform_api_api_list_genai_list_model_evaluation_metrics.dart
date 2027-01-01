@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListModelEvaluationMetricsOutput` API schema.
 class ApiListModelEvaluationMetricsOutput implements SdkJsonModel {
   /// List of model evaluation metrics
   final List<ApiEvaluationMetric>? metrics;

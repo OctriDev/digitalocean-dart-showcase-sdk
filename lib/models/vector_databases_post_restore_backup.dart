@@ -3,8 +3,6 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
-/// Typed representation of the `VectordbRestoreBackupRequest` API schema.
 class VectordbRestoreBackupRequest implements SdkJsonModel {
   /// Required. ID of the backup to restore from.
   final String? backupId;
@@ -36,7 +34,6 @@ class VectordbRestoreBackupRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VectordbRestoreBackupResponse` API schema.
 class VectordbRestoreBackupResponse implements SdkJsonModel {
   /// The backup ID being restored.
   final String? backupId;

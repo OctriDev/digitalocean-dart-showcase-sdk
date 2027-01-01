@@ -3,5 +3,4 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
 // PromSample = List<PromSampleItem>

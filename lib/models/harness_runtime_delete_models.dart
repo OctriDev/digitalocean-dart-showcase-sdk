@@ -3,8 +3,6 @@
 
 part of 'harness_runtime_delete.dart';
 
-// harness_runtime_delete domain models
-/// Typed representation of the `DeleteCheckpointResponse` API schema.
 class DeleteCheckpointResponse implements SdkJsonModel {
   /// Echo of the requested checkpoint id.
   final String? checkpointId;
@@ -35,11 +33,8 @@ class DeleteCheckpointResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DeleteTemplateResponse` API schema.
 class DeleteTemplateResponse implements SdkJsonModel {
-  /// Optional `uuid`-formatted value serialized in the `template_id` wire field.
   final String? templateId;
-  /// Optional `boolean` value serialized in the `deleted` wire field.
   final bool? deleted;
 
   const DeleteTemplateResponse({this.templateId, this.deleted});

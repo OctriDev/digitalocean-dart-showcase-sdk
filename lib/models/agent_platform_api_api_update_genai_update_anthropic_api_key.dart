@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// UpdateAnthropicAPIKeyInputPublic is used to update an existing Anthropic API key for a specific agent.
 class ApiUpdateAnthropicAPIKeyInputPublic implements SdkJsonModel {
   /// Anthropic API key

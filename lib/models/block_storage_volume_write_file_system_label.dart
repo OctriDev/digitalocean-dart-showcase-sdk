@@ -3,5 +3,4 @@
 
 part of 'block_storage.dart';
 
-// block_storage domain models
 // VolumeWriteFileSystemLabel = String

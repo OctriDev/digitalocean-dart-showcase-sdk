@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// WebCrawlerDataSource
 class ApiWebCrawlerDataSource implements SdkJsonModel {
   /// The base url to crawl.

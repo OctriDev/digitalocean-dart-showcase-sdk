@@ -3,7 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
 sealed class MetricsResultValuesItemItem extends SdkUnion {
   const MetricsResultValuesItemItem();
   factory MetricsResultValuesItemItem.fromJson(Object? json) {

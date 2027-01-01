@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
 /// Description missing
 class ApiAgentFunction implements SdkJsonModel {
   /// Api key
@@ -14,15 +13,11 @@ class ApiAgentFunction implements SdkJsonModel {
   final String? createdBy;
   /// Agent description
   final String? description;
-  /// Optional `string` value serialized in the `faas_name` wire field.
   final String? faasName;
-  /// Optional `string` value serialized in the `faas_namespace` wire field.
   final String? faasNamespace;
-  /// Optional object value serialized in the `input_schema` wire field.
   final Map<String, dynamic>? inputSchema;
   /// Name
   final String? name;
-  /// Optional object value serialized in the `output_schema` wire field.
   final Map<String, dynamic>? outputSchema;
   /// Last modified
   final String? updatedAt;

@@ -3,12 +3,8 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeploymentWorker` API schema.
 class AppsDeploymentWorker implements SdkJsonModel {
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional `string` value serialized in the `source_commit_hash` wire field.
   final String? sourceCommitHash;
 
   const AppsDeploymentWorker({this.name, this.sourceCommitHash});

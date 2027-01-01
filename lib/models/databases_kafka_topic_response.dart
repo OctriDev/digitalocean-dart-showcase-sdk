@@ -3,10 +3,7 @@
 
 part of 'databases_kafka.dart';
 
-// databases_kafka domain models
-/// Typed representation of the `KafkaTopicResponse` API schema.
 class KafkaTopicResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `topic` wire field.
   final KafkaTopicVerbose? topic;
 
   const KafkaTopicResponse({this.topic});

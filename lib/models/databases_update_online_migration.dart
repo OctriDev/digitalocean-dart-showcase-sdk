@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Required object value serialized in the `source` wire field.
 class SourceDatabaseSource implements SdkJsonModel {
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
@@ -59,9 +57,7 @@ class SourceDatabaseSource implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SourceDatabase` API schema.
 class SourceDatabase implements SdkJsonModel {
-  /// Required object value serialized in the `source` wire field.
   final SourceDatabaseSource source;
   /// Enables SSL encryption when connecting to the source database.
   final bool? disableSsl;

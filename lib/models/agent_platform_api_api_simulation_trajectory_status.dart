@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Lifecycle status of the trajectory. Distinct from episode status: the
 /// trajectory is updated on every turn while the episode is executing.
 ///  - SIMULATION_TRAJECTORY_STATUS_RUNNING: The episode loop is in progress; messages may grow on each poll.

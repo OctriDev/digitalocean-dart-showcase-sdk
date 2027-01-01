@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Aggregated final result of a simulation run: verdict counts plus token and
 /// duration totals.
 class ApiSimulationRunResultSummary implements SdkJsonModel {

@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListIndexingJobDataSourcesOutput` API schema.
 class ApiListIndexingJobDataSourcesOutput implements SdkJsonModel {
-  /// Optional array value serialized in the `indexed_data_sources` wire field.
   final List<ApiIndexedDataSource>? indexedDataSources;
 
   const ApiListIndexingJobDataSourcesOutput({this.indexedDataSources});

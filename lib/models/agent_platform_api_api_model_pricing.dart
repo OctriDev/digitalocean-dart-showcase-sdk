@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Pricing per million tokens (aligns with existing ModelPrice pattern)
 class ApiModelPricing implements SdkJsonModel {
   /// Per-million cache read rate for standard chat models (token_type "cache read input").
@@ -13,45 +12,33 @@ class ApiModelPricing implements SdkJsonModel {
   final double? cacheWrite1hInputPricePerMillion;
   /// Price per million tokens written to the prompt cache with a 5-minute lifetime.
   final double? cacheWrite5mInputPricePerMillion;
-  /// Optional `double`-formatted value serialized in the `image_cache_read_input_price_per_million` wire field.
   final double? imageCacheReadInputPricePerMillion;
-  /// Optional `double`-formatted value serialized in the `image_input_price_per_million` wire field.
   final double? imageInputPricePerMillion;
-  /// Optional `double`-formatted value serialized in the `image_output_price_per_million` wire field.
   final double? imageOutputPricePerMillion;
   /// Cache read input price per single token. Equivalent to
   /// cache_read_input_price_per_million.
   final double? inputCacheRead;
-  /// Optional `double`-formatted value serialized in the `input_price_per_million` wire field.
   final double? inputPricePerMillion;
-  /// Optional `double`-formatted value serialized in the `output_price_per_million` wire field.
   final double? outputPricePerMillion;
-  /// Optional `double`-formatted value serialized in the `price_per_audio` wire field.
   final double? pricePerAudio;
   /// Unit-based pricing for non-token models (e.g., Fal AI image/video/audio
   /// generation, speech models). At most one of these is typically populated
   /// per model. Token-based models (chat, embeddings) leave all of these at 0
   /// and populate input_price_per_million / output_price_per_million instead.
   final double? pricePerImage;
-  /// Optional `double`-formatted value serialized in the `price_per_megapixel` wire field.
   final double? pricePerMegapixel;
-  /// Optional `double`-formatted value serialized in the `price_per_second` wire field.
   final double? pricePerSecond;
-  /// Optional `double`-formatted value serialized in the `price_per_thousand_characters` wire field.
   final double? pricePerThousandCharacters;
-  /// Optional `double`-formatted value serialized in the `price_per_video` wire field.
   final double? pricePerVideo;
   /// Price per million reasoning tokens. 0 if the model does not charge
   /// separately for reasoning tokens.
   final double? reasoningPricePerMillion;
-  /// Optional `double`-formatted value serialized in the `text_cache_read_input_price_per_million` wire field.
   final double? textCacheReadInputPricePerMillion;
   /// Per-million token rates for models that bill text vs image tokens separately
   /// (e.g. OpenAI gpt-image-2). Standard chat models leave these at 0 and use
   /// input_price_per_million / output_price_per_million instead. Values align
   /// with usage token_type / internal/usage.Type string values for each meter.
   final double? textInputPricePerMillion;
-  /// Optional `double`-formatted value serialized in the `text_output_price_per_million` wire field.
   final double? textOutputPricePerMillion;
 
   const ApiModelPricing({

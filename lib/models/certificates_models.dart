@@ -3,13 +3,9 @@
 
 part of 'certificates.dart';
 
-// certificates domain models
-/// Typed representation of the `AllCertificates` API schema.
 class AllCertificates implements SdkJsonModel {
   final List<Certificate>? certificates;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllCertificates({this.certificates, this.links, required this.meta});
@@ -47,7 +43,6 @@ class AllCertificates implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Certificate` API schema.
 class Certificate implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a certificate.
   final String? id;
@@ -133,7 +128,6 @@ class Certificate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CertificateCreateBase` API schema.
 class CertificateCreateBase implements SdkJsonModel {
   /// A unique human-readable name referring to a certificate.
   final String name;
@@ -165,7 +159,6 @@ class CertificateCreateBase implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CertificateRequestCustom` API schema.
 class CertificateRequestCustom implements SdkJsonModel {
   /// A unique human-readable name referring to a certificate.
   final String name;
@@ -231,7 +224,6 @@ class CertificateRequestCustom implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CertificateRequestLetsEncrypt` API schema.
 class CertificateRequestLetsEncrypt implements SdkJsonModel {
   /// A unique human-readable name referring to a certificate.
   final String name;
@@ -279,27 +271,12 @@ sealed class CertificatesCreateBody extends SdkUnion {
   const CertificatesCreateBody();
   factory CertificatesCreateBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = CertificateRequestLetsEncrypt.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) {
-          return CertificatesCreateBodyCertificateRequestLetsEncrypt(value);
-        }
-      } catch (_) {}
-      try {
-        final value = CertificateRequestCustom.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return CertificatesCreateBodyCertificateRequestCustom(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<CertificatesCreateBody>(json, [
+        () => CertificatesCreateBodyCertificateRequestLetsEncrypt(CertificateRequestLetsEncrypt.fromJson(json)),
+        () => CertificatesCreateBodyCertificateRequestCustom(CertificateRequestCustom.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return CertificatesCreateBodyCertificateRequestLetsEncrypt(
-        CertificateRequestLetsEncrypt.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
-    try {
-      return CertificatesCreateBodyCertificateRequestCustom(
-        CertificateRequestCustom.fromJson(json as Map<String, dynamic>)
-      );
-    } catch (_) {}
     throw FormatException("No variant matched for CertificatesCreateBody");
   }
 }
@@ -316,9 +293,7 @@ final class CertificatesCreateBodyCertificateRequestCustom extends CertificatesC
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `ExistingCertificate` API schema.
 class ExistingCertificate implements SdkJsonModel {
-  /// Optional object value serialized in the `certificate` wire field.
   final Certificate? certificate;
 
   const ExistingCertificate({this.certificate});
@@ -339,9 +314,7 @@ class ExistingCertificate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NewCertificate` API schema.
 class NewCertificate implements SdkJsonModel {
-  /// Optional object value serialized in the `certificate` wire field.
   final Certificate? certificate;
 
   const NewCertificate({this.certificate});

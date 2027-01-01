@@ -3,7 +3,6 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
 sealed class PromQueryDataResult extends SdkUnion {
   const PromQueryDataResult();
   factory PromQueryDataResult.fromJson(Object? json) {

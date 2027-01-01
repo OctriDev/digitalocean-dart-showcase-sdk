@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// Output for listing the Common Scenario & Goal Library.
 class ApiListScenarioLibraryOutput implements SdkJsonModel {
   /// Categories currently in use, for filtering library results.

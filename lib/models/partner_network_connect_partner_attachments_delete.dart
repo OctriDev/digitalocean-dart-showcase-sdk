@@ -3,8 +3,6 @@
 
 part of 'partner_network_connect.dart';
 
-// partner_network_connect domain models
-/// Typed representation of the `SinglePartnerAttachmentDeleting` API schema.
 class SinglePartnerAttachmentDeleting implements SdkJsonModel {
   final PartnerAttachment? partnerAttachment;
 

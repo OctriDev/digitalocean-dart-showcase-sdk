@@ -12,6 +12,7 @@ import '../types.dart';
 /// registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<RegistryInfo> registryGet(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<RegistryInfo>('GET', '/v2/registry',
@@ -29,7 +30,6 @@ Future<RegistryInfo> registryGet(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To create your container
 /// registry, send a POST request to `/v2/registry`. The `name` becomes part of the URL for images stored in the
 /// registry. For example, if your registry is called `example`, an image in it will have the URL
@@ -44,6 +44,7 @@ Future<RegistryInfo> registryGet(ClientConfig config,
 ///   provided, a region will be selected.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<RegistryInfo> registryCreate(ClientConfig config,
     {required String name,
     required RegistryCreateSubscriptionTierSlug subscriptionTierSlug,
@@ -71,12 +72,12 @@ Future<RegistryInfo> registryCreate(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete your container
 /// registry, destroying all container image data stored in it, send a DELETE request to `/v2/registry`. This operation
 /// is not compatible with multiple registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> registryDelete(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE', '/v2/registry',
@@ -95,12 +96,12 @@ Future<void> registryDelete(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A subscription is
 /// automatically created when you configure your container registry. To get information about your subscription, send a
 /// GET request to `/v2/registry/subscription`.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<SubscriptionResponse> registryGetSubscription(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<SubscriptionResponse>(
@@ -118,7 +119,6 @@ Future<SubscriptionResponse> registryGetSubscription(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** After creating your
 /// registry, you can switch to a different subscription tier to better suit your needs. To do this, send a POST request
 /// to `/v2/registry/subscription`.
@@ -126,6 +126,7 @@ Future<SubscriptionResponse> registryGetSubscription(ClientConfig config,
 /// [tierSlug] The slug of the subscription tier to sign up for.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<SubscriptionResponse> registryUpdateSubscription(ClientConfig config,
     {RegistryUpdateSubscriptionRequestBodyTierSlug? tierSlug,
     RequestOptions? requestOptions}) async {
@@ -146,7 +147,6 @@ Future<SubscriptionResponse> registryUpdateSubscription(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** In order to access your
 /// container registry with the Docker client or from a Kubernetes cluster, you will need to configure authentication.
 /// The necessary JSON configuration can be retrieved by sending a GET request to `/v2/registry/docker-credentials`. The
@@ -165,6 +165,7 @@ Future<SubscriptionResponse> registryUpdateSubscription(ClientConfig config,
 ///   Set this query parameter to `true` to obtain read-write credentials.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<DockerCredentials> registryGetDockerCredentials(ClientConfig config,
     {int? expirySeconds,
     bool? readWrite,
@@ -189,7 +190,6 @@ Future<DockerCredentials> registryGetDockerCredentials(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To validate that a
 /// container registry name is available for use, send a POST request to `/v2/registry/validate-name`. If the name is
 /// both formatted correctly and available, the response code will be 204 and contain no body. If the name is already in
@@ -200,6 +200,7 @@ Future<DockerCredentials> registryGetDockerCredentials(ClientConfig config,
 ///   characters.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> registryValidateName(ClientConfig config,
     {required String name, RequestOptions? requestOptions}) async {
   validateLength('name', name, max: 63);
@@ -221,7 +222,6 @@ Future<void> registryValidateName(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint has been
 /// deprecated in favor of the _List All Container Registry Repositories [V2]_ endpoint. To list all repositories in
 /// your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositories`.
@@ -231,6 +231,7 @@ Future<void> registryValidateName(ClientConfig config,
 /// [page] Which 'page' of paginated results to return.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<AllRepositories> registryListRepositories(ClientConfig config,
     {required String registryName,
     int? perPage,
@@ -245,7 +246,7 @@ Future<AllRepositories> registryListRepositories(ClientConfig config,
 
   return (await sdkRequest<AllRepositories>('GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories',
+              '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositories',
@@ -261,7 +262,6 @@ Future<AllRepositories> registryListRepositories(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all repositories in
 /// your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
 ///
@@ -273,6 +273,7 @@ Future<AllRepositories> registryListRepositories(ClientConfig config,
 ///   quickly than using 'page'.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
     {required String registryName,
     int? perPage,
@@ -288,7 +289,7 @@ Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
 
   return (await sdkRequest<AllRepositoriesV2>('GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositoriesV2',
+              '/repositoriesV2',
           config: config,
           query: {'per_page': perPage, 'page': page, 'page_token': pageToken},
           operationId: 'registryListRepositoriesV2',
@@ -305,7 +306,6 @@ Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all tags in your
 /// container registry repository, send a GET request to
 /// `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your repository name contains `/`
@@ -319,6 +319,7 @@ Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
 /// [page] Which 'page' of paginated results to return.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<RepositoryTags> registryListRepositoryTags(ClientConfig config,
     {required String registryName,
     required String repositoryName,
@@ -334,8 +335,8 @@ Future<RepositoryTags> registryListRepositoryTags(ClientConfig config,
 
   return (await sdkRequest<RepositoryTags>('GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags',
+              '/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositoryTags',
@@ -351,7 +352,6 @@ Future<RepositoryTags> registryListRepositoryTags(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete a container
 /// repository tag, send a DELETE request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`. Note
 /// that if your repository name contains `/` characters, it must be URL-encoded in the request URL. For example, to
@@ -365,6 +365,7 @@ Future<RepositoryTags> registryListRepositoryTags(ClientConfig config,
 /// [repositoryTag] The name of a container registry repository tag.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> registryDeleteRepositoryTag(ClientConfig config,
     {required String registryName,
     required String repositoryName,
@@ -372,9 +373,9 @@ Future<void> registryDeleteRepositoryTag(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags'
-'/${SdkUtils.pathSegment('repository_tag', repositoryTag)}',
+              '/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags'
+              '/${SdkUtils.pathSegment('repository_tag', repositoryTag)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'registryDeleteRepositoryTag',
@@ -388,7 +389,6 @@ Future<void> registryDeleteRepositoryTag(ClientConfig config,
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all manifests in
 /// your container registry repository, send a GET request to
@@ -404,6 +404,7 @@ Future<void> registryDeleteRepositoryTag(ClientConfig config,
 /// [page] Which 'page' of paginated results to return.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<RepositoryManifests> registryListRepositoryManifests(ClientConfig config,
     {required String registryName,
     required String repositoryName,
@@ -419,8 +420,8 @@ Future<RepositoryManifests> registryListRepositoryManifests(ClientConfig config,
 
   return (await sdkRequest<RepositoryManifests>('GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests',
+              '/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositoryManifests',
@@ -436,7 +437,6 @@ Future<RepositoryManifests> registryListRepositoryManifests(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete a container
 /// repository manifest by digest, send a DELETE request to
 /// `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`. Note that if your repository
@@ -451,6 +451,7 @@ Future<RepositoryManifests> registryListRepositoryManifests(ClientConfig config,
 /// [manifestDigest] The manifest digest of a container registry repository tag.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> registryDeleteRepositoryManifest(ClientConfig config,
     {required String registryName,
     required String repositoryName,
@@ -458,9 +459,9 @@ Future<void> registryDeleteRepositoryManifest(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/repositories'
-'/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests'
-'/${SdkUtils.pathSegment('manifest_digest', manifestDigest)}',
+              '/repositories'
+              '/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests'
+              '/${SdkUtils.pathSegment('manifest_digest', manifestDigest)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'registryDeleteRepositoryManifest',
@@ -474,7 +475,6 @@ Future<void> registryDeleteRepositoryManifest(ClientConfig config,
           }))
       .data;
 }
-
 
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** Garbage collection enables
 /// users to clear out unreferenced blobs (layer & manifest data) after deleting one or more manifests from a
@@ -494,6 +494,7 @@ Future<void> registryDeleteRepositoryManifest(ClientConfig config,
 /// [type] Type of the garbage collection to run against this registry
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<GarbageCollectionResponse>
     registryRunGarbageCollection(ClientConfig config,
         {required String registryName,
@@ -501,7 +502,7 @@ Future<GarbageCollectionResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<GarbageCollectionResponse>('POST',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection',
+              '/garbage-collection',
           config: config,
           body: {'type': SdkUtils.optional(type)},
           operationId: 'registryRunGarbageCollection',
@@ -517,7 +518,6 @@ Future<GarbageCollectionResponse>
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
 /// the currently-active garbage collection for a registry, send a GET request to
 /// `/v2/registry/$REGISTRY_NAME/garbage-collection`.
@@ -525,11 +525,12 @@ Future<GarbageCollectionResponse>
 /// [registryName] The name of a container registry.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<GarbageCollectionResponse> registryGetGarbageCollection(ClientConfig config,
     {required String registryName, RequestOptions? requestOptions}) async {
   return (await sdkRequest<GarbageCollectionResponse>('GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection',
+              '/garbage-collection',
           config: config,
           operationId: 'registryGetGarbageCollection',
           fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
@@ -544,7 +545,6 @@ Future<GarbageCollectionResponse> registryGetGarbageCollection(ClientConfig conf
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
 /// past garbage collections for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
 ///
@@ -553,6 +553,7 @@ Future<GarbageCollectionResponse> registryGetGarbageCollection(ClientConfig conf
 /// [page] Which 'page' of paginated results to return.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
     {required String registryName,
     int? perPage,
@@ -567,7 +568,7 @@ Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
 
   return (await sdkRequest<GarbageCollections>('GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collections',
+              '/garbage-collections',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListGarbageCollections',
@@ -583,7 +584,6 @@ Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To cancel the
 /// currently-active garbage collection for a registry, send a PUT request to
 /// `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below.
@@ -594,6 +594,7 @@ Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
 ///   cancelled.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<GarbageCollectionResponse>
     registryUpdateGarbageCollection(ClientConfig config,
         {required String registryName,
@@ -602,8 +603,8 @@ Future<GarbageCollectionResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<GarbageCollectionResponse>('PUT',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
-'/garbage-collection'
-'/${SdkUtils.pathSegment('garbage_collection_uuid', garbageCollectionUuid)}',
+              '/garbage-collection'
+              '/${SdkUtils.pathSegment('garbage_collection_uuid', garbageCollectionUuid)}',
           config: config,
           body: {'cancel': SdkUtils.optional(cancel)},
           operationId: 'registryUpdateGarbageCollection',
@@ -619,7 +620,6 @@ Future<GarbageCollectionResponse>
       .data;
 }
 
-
 /// **Note: This endpoint is deprecated and may be removed in a future version. There is no alternative.****Note: This
 /// endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint serves to provide
 /// additional information as to which option values are available when creating a container registry. There are
@@ -629,6 +629,7 @@ Future<GarbageCollectionResponse>
 /// options, send a GET request to `/v2/registry/options`.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<RegistryOptionsResponse> registryGetOptions(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<RegistryOptionsResponse>(

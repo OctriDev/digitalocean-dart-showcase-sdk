@@ -3,8 +3,6 @@
 
 part of 'shared.dart';
 
-// shared domain models
-/// Optional object value serialized in the `registry.digitalocean.com` wire field.
 class DockerCredentialsAuthsRegistryDigitaloceanCom implements SdkJsonModel {
   /// A base64 encoded string containing credentials for the container registry.
   final String? auth;
@@ -30,9 +28,7 @@ class DockerCredentialsAuthsRegistryDigitaloceanCom implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `auths` wire field.
 class DockerCredentialsAuths implements SdkJsonModel {
-  /// Optional object value serialized in the `registry.digitalocean.com` wire field.
   final DockerCredentialsAuthsRegistryDigitaloceanCom? registryDigitaloceanCom;
 
   const DockerCredentialsAuths({this.registryDigitaloceanCom});
@@ -61,9 +57,7 @@ class DockerCredentialsAuths implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DockerCredentials` API schema.
 class DockerCredentials implements SdkJsonModel {
-  /// Optional object value serialized in the `auths` wire field.
   final DockerCredentialsAuths? auths;
 
   const DockerCredentials({this.auths});

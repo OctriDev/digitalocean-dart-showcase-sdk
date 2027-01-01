@@ -3,24 +3,17 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// LLM span
 class ApiLLMSpan implements SdkJsonModel {
   /// Common optional fields shared by all span types
   final ApiSpanCommon? common;
-  /// Optional `string` value serialized in the `model` wire field.
   final String? model;
-  /// Optional `int32`-formatted value serialized in the `num_input_tokens` wire field.
   final int? numInputTokens;
-  /// Optional `int32`-formatted value serialized in the `num_output_tokens` wire field.
   final int? numOutputTokens;
-  /// Optional `float`-formatted value serialized in the `temperature` wire field.
   final double? temperature;
-  /// Optional `int64`-formatted value serialized in the `time_to_first_token_ns` wire field.
   final String? timeToFirstTokenNs;
   /// Tool definitions passed to the model
   final List<Map<String, dynamic>>? tools;
-  /// Optional `int32`-formatted value serialized in the `total_tokens` wire field.
   final int? totalTokens;
 
   const ApiLLMSpan({

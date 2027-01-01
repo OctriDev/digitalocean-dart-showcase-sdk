@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Model router policy
 class ApiModelRouterTaskPolicy implements SdkJsonModel {
   /// Task definition embedded in a model router config.

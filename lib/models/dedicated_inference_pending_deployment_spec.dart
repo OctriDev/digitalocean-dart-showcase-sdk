@@ -3,8 +3,6 @@
 
 part of 'dedicated_inference.dart';
 
-// dedicated_inference domain models
-/// Optional object value serialized in the `vpc` wire field.
 class PendingDeploymentSpecVpc implements SdkJsonModel {
   /// VPC UUID for the Dedicated Inference.
   final String uuid;
@@ -35,17 +33,13 @@ class PendingDeploymentSpec implements SdkJsonModel {
   final int? version;
   /// Name of the Dedicated Inference. Must be unique within the team.
   final String? name;
-  /// Optional enumerated value serialized in the `status` wire field.
   final PendingDeploymentSpecStatus? status;
-  /// Optional object value serialized in the `vpc` wire field.
   final PendingDeploymentSpecVpc? vpc;
   /// Whether to expose a public LLM endpoint.
   final bool? enablePublicEndpoint;
   /// At least one model deployment is required.
   final List<ModelDeploymentSpec>? modelDeployments;
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const PendingDeploymentSpec({

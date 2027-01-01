@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_scenario.dart';
 
-// agent_platform_api_api_scenario domain models
 /// Sortable fields for listing scenario sets.
 ///  - SCENARIO_SET_SORT_FIELD_CREATED_AT: Sort by creation date. Default.
 ///  - SCENARIO_SET_SORT_FIELD_NAME: Sort by customer-supplied name (case-insensitive).

@@ -3,7 +3,6 @@
 
 part of 'action_gateway_connection.dart';
 
-// action_gateway_connection domain models
 /// Present only while a connection is pending. Send the user to `connect_url`, then read the connection until it
 /// becomes active or expired.
 class ConnectionAuthorization implements SdkJsonModel {

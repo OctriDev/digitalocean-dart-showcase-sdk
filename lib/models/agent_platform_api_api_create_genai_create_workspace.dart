@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Parameters for Workspace Creation
 class ApiCreateWorkspaceInputPublic implements SdkJsonModel {
   /// Ids of the agents(s) to attach to the workspace
@@ -46,9 +45,7 @@ class ApiCreateWorkspaceInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiCreateWorkspaceOutput` API schema.
 class ApiCreateWorkspaceOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `workspace` wire field.
   final ApiWorkspace? workspace;
 
   const ApiCreateWorkspaceOutput({this.workspace});

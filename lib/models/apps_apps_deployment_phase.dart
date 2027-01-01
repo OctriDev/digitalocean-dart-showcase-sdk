@@ -3,8 +3,6 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeploymentPhase` API schema.
 final class AppsDeploymentPhase {
 
   final String value;

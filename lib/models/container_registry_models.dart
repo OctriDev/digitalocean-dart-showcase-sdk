@@ -3,13 +3,9 @@
 
 part of 'container_registry.dart';
 
-// container_registry domain models
-/// Typed representation of the `AllRepositories` API schema.
 class AllRepositories implements SdkJsonModel {
   final List<Repository>? repositories;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllRepositories({this.repositories, this.links, required this.meta});
@@ -47,7 +43,6 @@ class AllRepositories implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RegistryCreate` API schema.
 class RegistryCreate implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
@@ -97,9 +92,7 @@ class RegistryCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RegistryInfo` API schema.
 class RegistryInfo implements SdkJsonModel {
-  /// Optional object value serialized in the `registry` wire field.
   final Registry? registry;
 
   const RegistryInfo({this.registry});
@@ -120,7 +113,6 @@ class RegistryInfo implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RegistryRunGc` API schema.
 class RegistryRunGc implements SdkJsonModel {
   /// Type of the garbage collection to run against this registry
   final RegistryRunGcType? type;
@@ -143,13 +135,11 @@ class RegistryRunGc implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Repository` API schema.
 class Repository implements SdkJsonModel {
   /// The name of the container registry.
   final String? registryName;
   /// The name of the repository.
   final String? name;
-  /// Optional object value serialized in the `latest_tag` wire field.
   final RepositoryTag? latestTag;
   /// The number of tags in the repository.
   final int? tagCount;

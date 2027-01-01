@@ -3,8 +3,6 @@
 
 part of 'images.dart';
 
-// images domain models
-/// Typed representation of the `ImagesPostAccountTransferAccept` API schema.
 class ImagesPostAccountTransferAccept implements SdkJsonModel {
   /// A unique number that used to identify and reference an image account transfer.
   final int transferId;

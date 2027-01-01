@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `ValkeyAdvancedConfig` API schema.
 class ValkeyAdvancedConfig implements SdkJsonModel {
   /// A string specifying the desired eviction policy for a Caching or Valkey cluster.
   /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.

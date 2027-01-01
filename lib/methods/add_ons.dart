@@ -24,7 +24,6 @@ Future<AddonsGetApp> addonsGetApp(ClientConfig config,
       .data;
 }
 
-
 /// To find out what metadata is required for a specific add-on, send a GET request to
 /// `/v2/add-ons/apps/{app_slug}/metadata`. Metadata varies by application.
 ///
@@ -34,7 +33,7 @@ Future<AddonsGetAppMetadata> addonsGetAppMetadata(ClientConfig config,
     {required String appSlug, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AddonsGetAppMetadata>('GET',
           '/v2/add-ons/apps/${SdkUtils.pathSegment('app_slug', appSlug)}'
-'/metadata',
+              '/metadata',
           config: config,
           operationId: 'addonsGetAppMetadata',
           fromJsonRaw: (value) => AddonsGetAppMetadata.fromJson(value as Map<String, dynamic>),
@@ -48,7 +47,6 @@ Future<AddonsGetAppMetadata> addonsGetAppMetadata(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To fetch all Add-On Resources under your team, send a GET request to `/v2/add-ons/saas`.
 Future<AddonsList> addonsList(ClientConfig config,
@@ -66,7 +64,6 @@ Future<AddonsList> addonsList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To create an add-on resource, send a POST request to `/v2/add-ons/saas` with required parameters. Some add-ons
 /// require additional metadata to be provided in the request body. To find out what metadata is required for a specific
@@ -112,7 +109,6 @@ Future<AddonsCreate> addonsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To fetch details of a specific Add-On Resource, send a GET request to `/v2/add-ons/saas/{resource_uuid}`. Replace
 /// `{resource_uuid}` with the UUID of the resource you want to retrieve.
 ///
@@ -121,7 +117,7 @@ Future<AddonsGet> addonsGet(ClientConfig config,
     {required String resourceUuid, RequestOptions? requestOptions}) async {
   return (await sdkRequest<AddonsGet>('GET',
           '/v2/add-ons/saas'
-'/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
+              '/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
           config: config,
           operationId: 'addonsGet',
           fromJsonRaw: (value) => AddonsGet.fromJson(value as Map<String, dynamic>),
@@ -136,7 +132,6 @@ Future<AddonsGet> addonsGet(ClientConfig config,
       .data;
 }
 
-
 /// To delete an add-on resource, send a DELETE request to `/v2/add-ons/saas/{resource_uuid}` with the UUID of the
 /// resource to delete. You cannot retrieve the resource after it has been deleted. The response indicates a request was
 /// sent to the 3rd party add-on provider to delete the resource. You will no longer be billed for this resource.
@@ -148,7 +143,7 @@ Future<void> addonsDelete(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/add-ons/saas'
-'/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
+              '/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'addonsDelete',
@@ -163,7 +158,6 @@ Future<void> addonsDelete(ClientConfig config,
       .data;
 }
 
-
 /// To change the name of an Add-On Resource, send a PATCH request to `/v2/add-ons/saas/{resource_uuid}`. Replace
 /// `{resource_uuid}` with the UUID of the resource for which you want to change the name.
 ///
@@ -175,7 +169,7 @@ Future<AddonsUpdate> addonsPatch(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AddonsUpdate>('PATCH',
           '/v2/add-ons/saas'
-'/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
+              '/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
           config: config,
           body: {'name': name},
           operationId: 'addonsPatch',
@@ -191,7 +185,6 @@ Future<AddonsUpdate> addonsPatch(ClientConfig config,
       .data;
 }
 
-
 /// To change the plan associated with an Add-On Resource, send a PATCH request to
 /// `/v2/add-ons/saas/{resource_uuid}/plan`. Replace `{resource_uuid}` with the UUID of the resource for which you want
 /// to change the plan.
@@ -205,7 +198,7 @@ Future<AddonsUpdate> addonsPatchPlan(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<AddonsUpdate>('PATCH',
           '/v2/add-ons/saas'
-'/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}/plan',
+              '/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}/plan',
           config: config,
           body: {'plan_slug': planSlug},
           operationId: 'addonsPatchPlan',

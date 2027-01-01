@@ -3,8 +3,6 @@
 
 part of 'images.dart';
 
-// images domain models
-/// Typed representation of the `ImageUpdate` API schema.
 class ImageUpdate implements SdkJsonModel {
   /// The display name that has been given to an image. This is what is shown in the control panel and is generally a
   /// descriptive title for the image in question.

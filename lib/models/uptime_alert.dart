@@ -3,8 +3,6 @@
 
 part of 'uptime.dart';
 
-// uptime domain models
-/// Typed representation of the `Alert` API schema.
 class Alert implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the alert.
   final String? id;

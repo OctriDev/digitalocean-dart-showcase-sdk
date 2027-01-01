@@ -3,8 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `DropletBackupPolicyRecord` API schema.
 class DropletBackupPolicyRecord implements SdkJsonModel {
   /// The unique identifier for the Droplet.
   final int? dropletId;
@@ -59,7 +57,6 @@ class DropletBackupPolicyRecord implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DropletSnapshot` API schema.
 class DropletSnapshot implements SdkJsonModel {
   /// The unique identifier for the snapshot or backup.
   final int id;

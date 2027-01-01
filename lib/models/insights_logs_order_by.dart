@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// A sort clause for logs search results.
 class LogsOrderBy implements SdkJsonModel {
   /// A reference to a logical field for filters, ordering, grouping, or facets.

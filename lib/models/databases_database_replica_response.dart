@@ -3,10 +3,7 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseReplicaResponse` API schema.
 class DatabaseReplicaResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `replica` wire field.
   final DatabaseReplicaRead? replica;
 
   const DatabaseReplicaResponse({this.replica});

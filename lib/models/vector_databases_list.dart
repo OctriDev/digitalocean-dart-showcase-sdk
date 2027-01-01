@@ -3,12 +3,8 @@
 
 part of 'vector_databases.dart';
 
-// vector_databases domain models
-/// Typed representation of the `VectordbListVectorDBsResponse` API schema.
 class VectordbListVectorDBsResponse implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `total` wire field.
   final int? total;
-  /// Optional array value serialized in the `vector_dbs` wire field.
   final List<VectordbVectorDB>? vectorDbs;
 
   const VectordbListVectorDBsResponse({this.total, this.vectorDbs});

@@ -3,8 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
-/// Typed representation of the `BillingHistory` API schema.
 class BillingHistory implements SdkJsonModel {
   /// Description of the billing history entry.
   final String? description;
@@ -66,10 +64,8 @@ class BillingHistory implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `BillingHistoryResponse` API schema.
 class BillingHistoryResponse implements SdkJsonModel {
   final List<BillingHistory>? billingHistory;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
   /// Information about the response itself.
   final MetaProperties meta;
@@ -114,7 +110,6 @@ class BillingHistoryResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `MetaOptionalTotal` API schema.
 class MetaOptionalTotal implements SdkJsonModel {
   /// Information about the response itself.
   final MetaProperties meta;

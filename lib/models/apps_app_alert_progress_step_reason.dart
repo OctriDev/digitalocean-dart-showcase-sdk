@@ -3,12 +3,8 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
-/// Typed representation of the `AppAlertProgressStepReason` API schema.
 class AppAlertProgressStepReason implements SdkJsonModel {
-  /// Optional `string` value serialized in the `code` wire field.
   final String? code;
-  /// Optional `string` value serialized in the `message` wire field.
   final String? message;
 
   const AppAlertProgressStepReason({this.code, this.message});

@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetEvaluationRunOutput` API schema.
 class ApiGetEvaluationRunOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `evaluation_run` wire field.
   final ApiEvaluationRun? evaluationRun;
 
   const ApiGetEvaluationRunOutput({this.evaluationRun});

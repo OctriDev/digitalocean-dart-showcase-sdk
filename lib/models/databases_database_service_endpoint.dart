@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseServiceEndpoint` API schema.
 class DatabaseServiceEndpoint implements SdkJsonModel {
   /// A FQDN pointing to the database cluster's node(s).
   final String? host;

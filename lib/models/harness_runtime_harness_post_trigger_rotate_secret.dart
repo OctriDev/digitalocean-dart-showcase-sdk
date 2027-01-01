@@ -3,8 +3,6 @@
 
 part of 'harness_runtime.dart';
 
-// harness_runtime domain models
-/// Typed representation of the `RotateSecretResponse` API schema.
 class RotateSecretResponse implements SdkJsonModel {
   /// The new webhook secret, shown once.
   final String? webhookSecret;

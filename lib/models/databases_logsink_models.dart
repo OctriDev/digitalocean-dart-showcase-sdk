@@ -3,10 +3,7 @@
 
 part of 'databases_logsink.dart';
 
-// databases_logsink domain models
-/// Typed representation of the `Logsink` API schema.
 class Logsink implements SdkJsonModel {
-  /// Optional object value serialized in the `sink` wire field.
   final LogsinkSchema? sink;
 
   const Logsink({this.sink});
@@ -31,29 +28,14 @@ sealed class LogsinkCreateConfig extends SdkUnion {
   const LogsinkCreateConfig();
   factory LogsinkCreateConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RsyslogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkCreateConfigRsyslog(value); }
-      } catch (_) {}
-      try {
-        final value = ElasticsearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkCreateConfigElasticsearch(value); }
-      } catch (_) {}
-      try {
-        final value = OpensearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkCreateConfigOpensearch(value); }
-      } catch (_) {}
-      try {
-        final value = DatadogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkCreateConfigDatadog(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<LogsinkCreateConfig>(json, [
+        () => LogsinkCreateConfigRsyslog(RsyslogLogsink.fromJson(json)),
+        () => LogsinkCreateConfigElasticsearch(ElasticsearchLogsink.fromJson(json)),
+        () => LogsinkCreateConfigOpensearch(OpensearchLogsink.fromJson(json)),
+        () => LogsinkCreateConfigDatadog(DatadogLogsink.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return LogsinkCreateConfigRsyslog(RsyslogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return LogsinkCreateConfigElasticsearch(ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return LogsinkCreateConfigOpensearch(OpensearchLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return LogsinkCreateConfigDatadog(DatadogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     throw FormatException("No variant matched for LogsinkCreateConfig");
   }
 }
@@ -82,15 +64,12 @@ final class LogsinkCreateConfigDatadog extends LogsinkCreateConfig {
   @override Object? toJson() => value.toJson();
 }
 
-/// Typed representation of the `LogsinkSchema` API schema.
 class LogsinkSchema implements SdkJsonModel {
   /// A unique identifier for Logsink
   final String sinkId;
   /// The name of the Logsink
   final String sinkName;
-  /// Optional enumerated value serialized in the `sink_type` wire field.
   final LogsinkSchemaSinkType sinkType;
-  /// Required API value serialized in the `config` wire field.
   final LogsinkVerboseConfig config;
 
   const LogsinkSchema({required this.sinkId, required this.sinkName, required this.sinkType, required this.config});
@@ -136,9 +115,7 @@ class LogsinkSchema implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `LogsinkUpdate` API schema.
 class LogsinkUpdate implements SdkJsonModel {
-  /// Required API value serialized in the `config` wire field.
   final LogsinkUpdateConfig config;
 
   const LogsinkUpdate({required this.config});
@@ -166,29 +143,14 @@ sealed class LogsinkUpdateConfig extends SdkUnion {
   const LogsinkUpdateConfig();
   factory LogsinkUpdateConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RsyslogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkUpdateConfigRsyslog(value); }
-      } catch (_) {}
-      try {
-        final value = ElasticsearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkUpdateConfigElasticsearch(value); }
-      } catch (_) {}
-      try {
-        final value = OpensearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkUpdateConfigOpensearch(value); }
-      } catch (_) {}
-      try {
-        final value = DatadogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkUpdateConfigDatadog(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<LogsinkUpdateConfig>(json, [
+        () => LogsinkUpdateConfigRsyslog(RsyslogLogsink.fromJson(json)),
+        () => LogsinkUpdateConfigElasticsearch(ElasticsearchLogsink.fromJson(json)),
+        () => LogsinkUpdateConfigOpensearch(OpensearchLogsink.fromJson(json)),
+        () => LogsinkUpdateConfigDatadog(DatadogLogsink.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return LogsinkUpdateConfigRsyslog(RsyslogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return LogsinkUpdateConfigElasticsearch(ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return LogsinkUpdateConfigOpensearch(OpensearchLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return LogsinkUpdateConfigDatadog(DatadogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     throw FormatException("No variant matched for LogsinkUpdateConfig");
   }
 }
@@ -221,31 +183,14 @@ sealed class LogsinkVerboseConfig extends SdkUnion {
   const LogsinkVerboseConfig();
   factory LogsinkVerboseConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = RsyslogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkVerboseConfigRsyslog(value); }
-      } catch (_) {}
-      try {
-        final value = ElasticsearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkVerboseConfigElasticsearch(value); }
-      } catch (_) {}
-      try {
-        final value = OpensearchLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkVerboseConfigOpensearch(value); }
-      } catch (_) {}
-      try {
-        final value = DatadogLogsink.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return LogsinkVerboseConfigDatadog(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<LogsinkVerboseConfig>(json, [
+        () => LogsinkVerboseConfigRsyslog(RsyslogLogsink.fromJson(json)),
+        () => LogsinkVerboseConfigElasticsearch(ElasticsearchLogsink.fromJson(json)),
+        () => LogsinkVerboseConfigOpensearch(OpensearchLogsink.fromJson(json)),
+        () => LogsinkVerboseConfigDatadog(DatadogLogsink.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return LogsinkVerboseConfigRsyslog(RsyslogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return LogsinkVerboseConfigElasticsearch(ElasticsearchLogsink.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return LogsinkVerboseConfigOpensearch(OpensearchLogsink.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try { return LogsinkVerboseConfigDatadog(DatadogLogsink.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     throw FormatException("No variant matched for LogsinkVerboseConfig");
   }
 }

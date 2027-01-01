@@ -3,10 +3,7 @@
 
 part of 'insights_prom.dart';
 
-// insights_prom domain models
-/// Typed representation of the `PromError` API schema.
 class PromError implements SdkJsonModel {
-  /// Required enumerated value serialized in the `status` wire field.
   final PromErrorStatus status;
   /// Prometheus error category.
   final PromErrorErrorType errorType;

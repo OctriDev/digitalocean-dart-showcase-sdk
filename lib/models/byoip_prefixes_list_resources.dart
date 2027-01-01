@@ -3,13 +3,9 @@
 
 part of 'byoip_prefixes.dart';
 
-// byoip_prefixes domain models
-/// Typed representation of the `ByoipPrefixListResources` API schema.
 class ByoipPrefixListResources implements SdkJsonModel {
   final List<ByoipPrefixResource>? ips;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const ByoipPrefixListResources({this.ips, this.links, required this.meta});
@@ -47,7 +43,6 @@ class ByoipPrefixListResources implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ByoipPrefixResource` API schema.
 class ByoipPrefixResource implements SdkJsonModel {
   /// Unique identifier for the allocation
   final int? id;

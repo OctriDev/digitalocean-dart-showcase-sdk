@@ -3,11 +3,9 @@
 
 part of 'agent_platform_api_api_custom.dart';
 
-// agent_platform_api_api_custom domain models
 /// Configuration for a custom model-evaluation metric scored by an LLM judge.
 /// Prompt and model response are always included in the judge context.
 class ApiCustomEvaluationMetricConfig implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
   /// When set, the custom metric is soft-deleted and must not appear in pickers.
   final String? deletedAt;
@@ -16,7 +14,6 @@ class ApiCustomEvaluationMetricConfig implements SdkJsonModel {
   final bool? requiresGroundTruth;
   /// Instructions for the judge model (multi-line).
   final String? scoringPrompt;
-  /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
   final String? updatedAt;
 
   const ApiCustomEvaluationMetricConfig({

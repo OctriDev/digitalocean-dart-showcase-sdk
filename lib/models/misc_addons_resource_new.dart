@@ -3,8 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Typed representation of the `AddonsResourceNew` API schema.
 class AddonsResourceNew implements SdkJsonModel {
   /// The slug identifier for the application associated with the resource.
   final String appSlug;

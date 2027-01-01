@@ -3,8 +3,6 @@
 
 part of 'apps_app_alert.dart';
 
-// apps_app_alert domain models
-/// Typed representation of the `AppAlertPhase` API schema.
 final class AppAlertPhase {
 
   final String value;

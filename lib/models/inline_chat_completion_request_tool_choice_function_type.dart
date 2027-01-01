@@ -4,7 +4,6 @@
 part of 'inline.dart';
 
 // Inline operation models
-/// Required enumerated value serialized in the `type` wire field.
 final class ChatCompletionRequestToolChoiceFunctionType {
 
   final String value;
@@ -189,7 +188,6 @@ final class ChatCompletionToolCallType {
 
 }
 
-/// Optional enumerated value serialized in the `type` wire field.
 final class ChatCompletionToolCallChunkType {
 
   final String value;
@@ -260,7 +258,6 @@ final class Checkpoint2Status {
 
 }
 
-/// Required enumerated value serialized in the `regions[]` wire field.
 final class CheckUpdatableRegionsItem {
 
   final String value;
@@ -279,6 +276,29 @@ final class CheckUpdatableRegionsItem {
   @override String toString() => value.toString();
 
   @override bool operator ==(Object other) => other is CheckUpdatableRegionsItem && other.value == value;
+
+  @override int get hashCode => value.hashCode;
+
+}
+
+/// The type of health check to perform.
+final class CheckUpdatableType {
+
+  final String value;
+
+  const CheckUpdatableType._(this.value);
+
+  factory CheckUpdatableType.fromJson(String value) => CheckUpdatableType._(value);
+
+  static const ping = CheckUpdatableType._('ping');
+  static const http = CheckUpdatableType._('http');
+  static const https = CheckUpdatableType._('https');
+
+  String toJson() => value;
+
+  @override String toString() => value.toString();
+
+  @override bool operator ==(Object other) => other is CheckUpdatableType && other.value == value;
 
   @override int get hashCode => value.hashCode;
 

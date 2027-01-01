@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseClusterResize` API schema.
 class DatabaseClusterResize implements SdkJsonModel {
   /// A slug identifier representing desired the size of the nodes in the database cluster.
   final String size;

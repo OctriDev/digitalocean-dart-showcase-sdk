@@ -3,8 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
-/// Typed representation of the `LoadBalancerBaseRequest` API schema.
 class LoadBalancerBaseRequest implements SdkJsonModel {
   /// A human-readable name for a load balancer instance.
   final String? name;

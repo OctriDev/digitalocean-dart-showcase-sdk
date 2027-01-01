@@ -3,8 +3,6 @@
 
 part of 'databases_events.dart';
 
-// databases_events domain models
-/// Typed representation of the `EventsLogs` API schema.
 class EventsLogs implements SdkJsonModel {
   /// ID of the particular event.
   final String? id;
@@ -52,9 +50,7 @@ class EventsLogs implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `EventsLogsResponse` API schema.
 class EventsLogsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `events` wire field.
   final List<EventsLogs>? events;
 
   const EventsLogsResponse({this.events});

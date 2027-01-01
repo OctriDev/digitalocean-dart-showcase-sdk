@@ -3,7 +3,6 @@
 
 part of 'action_gateway_get.dart';
 
-// action_gateway_get domain models
 /// Reports an actor's limits.
 class GetActorLimitsResponse implements SdkJsonModel {
   /// Overrides set for the actor; categories without one are omitted.
@@ -132,7 +131,6 @@ class GetToolbeltResponse implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `points[]` wire field.
 class GetToolHealthResponseHistoryPointsItem implements SdkJsonModel {
   /// Start of the slot.
   final String? bucketStart;

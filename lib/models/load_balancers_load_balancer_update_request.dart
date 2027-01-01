@@ -3,7 +3,6 @@
 
 part of 'load_balancers.dart';
 
-// load_balancers domain models
 class LoadBalancerUpdateRequestAssignDropletsByID implements SdkJsonModel {
   /// An array containing the IDs of the Droplets assigned to the load balancer.
   final List<int> dropletIds;

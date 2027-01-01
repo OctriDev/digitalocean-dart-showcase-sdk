@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_start.dart';
 
-// agent_platform_api_api_start domain models
 /// StartKnowledgeBaseIndexingJobInputPublic description
 class ApiStartKnowledgeBaseIndexingJobInputPublic implements SdkJsonModel {
   /// List of data source ids to index, if none are provided, all data sources will be indexed

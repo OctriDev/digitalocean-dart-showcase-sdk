@@ -3,7 +3,6 @@
 
 part of 'vpc_nat_gateways.dart';
 
-// vpc_nat_gateways domain models
 /// Specify the address using either `ip` or `ipv4`. Both fields accept the same value and `ip` takes precedence if both
 /// are provided. The assigned address is returned in the `ipv4` field of GET and list responses.
 class VpcNatGatewayCreateEgressesPublicGatewaysItem implements SdkJsonModel {
@@ -73,7 +72,6 @@ class VpcNatGatewayCreateEgresses implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `vpcs[]` wire field.
 class VpcNatGatewayCreateVpcsItem implements SdkJsonModel {
   /// The unique identifier of the VPC to which the NAT gateway is attached.
   final String vpcUuid;
@@ -114,7 +112,6 @@ class VpcNatGatewayCreateVpcsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcNatGatewayCreate` API schema.
 class VpcNatGatewayCreate implements SdkJsonModel {
   /// The human-readable name of the VPC NAT gateway.
   final String name;
@@ -228,9 +225,7 @@ class VpcNatGatewayCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcNatGatewayCreateResponse` API schema.
 class VpcNatGatewayCreateResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `vpc_nat_gateway` wire field.
   final VpcNatGatewayCreate? vpcNatGateway;
 
   const VpcNatGatewayCreateResponse({this.vpcNatGateway});

@@ -3,8 +3,6 @@
 
 part of 'databases_ca.dart';
 
-// databases_ca domain models
-/// Typed representation of the `Ca` API schema.
 class Ca implements SdkJsonModel {
   /// base64 encoding of the certificate used to secure database connections
   final String certificate;
@@ -27,9 +25,7 @@ class Ca implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `CaResponse` API schema.
 class CaResponse implements SdkJsonModel {
-  /// Required object value serialized in the `ca` wire field.
   final Ca ca;
 
   const CaResponse({required this.ca});

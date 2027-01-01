@@ -3,12 +3,9 @@
 
 part of 'shared_chat.dart';
 
-// shared_chat domain models
-/// Typed representation of the `ChatCompletionTool` API schema.
 class ChatCompletionTool implements SdkJsonModel {
   /// The type of the tool. Currently, only function is supported.
   final ChatCompletionToolType type;
-  /// Required object value serialized in the `function` wire field.
   final FunctionObject function;
 
   const ChatCompletionTool({required this.type, required this.function});

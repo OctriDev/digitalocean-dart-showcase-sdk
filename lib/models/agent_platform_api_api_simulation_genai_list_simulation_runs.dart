@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Sortable fields for listing simulation runs.
 ///  - SIMULATION_RUN_SORT_FIELD_CREATED_AT: Sort by creation date. Default.
 ///  - SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name (case-insensitive).

@@ -3,10 +3,7 @@
 
 part of 'apps_apps_list.dart';
 
-// apps_apps_list domain models
-/// Typed representation of the `AppsListAlertsResponse` API schema.
 class AppsListAlertsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `alerts` wire field.
   final List<AppAlert>? alerts;
 
   const AppsListAlertsResponse({this.alerts});
@@ -75,11 +72,8 @@ final class AppsListEventsEventType {
 
 }
 
-/// Typed representation of the `AppsListInstanceSizesResponse` API schema.
 class AppsListInstanceSizesResponse implements SdkJsonModel {
-  /// Optional `float`-formatted value serialized in the `discount_percent` wire field.
   final double? discountPercent;
-  /// Optional array value serialized in the `instance_sizes` wire field.
   final List<AppsInstanceSize>? instanceSizes;
 
   const AppsListInstanceSizesResponse({this.discountPercent, this.instanceSizes});
@@ -115,9 +109,7 @@ class AppsListInstanceSizesResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsListRegionsResponse` API schema.
 class AppsListRegionsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `regions` wire field.
   final List<AppsRegion>? regions;
 
   const AppsListRegionsResponse({this.regions});

@@ -3,7 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
 /// A standard NFS API error response object.
 class NfsApiError implements SdkJsonModel {
   /// A service-defined error code.

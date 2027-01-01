@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Per-phase progress for a model evaluation run. The candidate phase invokes the
 /// candidate model once per dataset row; the judge phase scores each
 /// candidate-success row with the configured metrics. Counts grow as the run

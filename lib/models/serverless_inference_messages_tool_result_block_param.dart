@@ -3,12 +3,9 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Result for a prior `tool_use` block, returned to the model.
 class MessagesToolResultBlockParam implements SdkJsonModel {
-  /// Required enumerated value serialized in the `type` wire field.
   final MessagesToolResultBlockParamType type;
-  /// Required `string` value serialized in the `tool_use_id` wire field.
   final String toolUseId;
   /// Tool output as plain text or structured objects.
   final MessagesToolResultBlockParamContent content;

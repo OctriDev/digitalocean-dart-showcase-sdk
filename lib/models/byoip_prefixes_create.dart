@@ -3,8 +3,6 @@
 
 part of 'byoip_prefixes.dart';
 
-// byoip_prefixes domain models
-/// Typed representation of the `ByoipPrefixCreate` API schema.
 class ByoipPrefixCreate implements SdkJsonModel {
   /// The IP prefix in CIDR notation to bring
   final String prefix;
@@ -41,7 +39,6 @@ class ByoipPrefixCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ByoipPrefixCreateResponse` API schema.
 class ByoipPrefixCreateResponse implements SdkJsonModel {
   /// The unique identifier for the BYOIP prefix
   final String? uuid;

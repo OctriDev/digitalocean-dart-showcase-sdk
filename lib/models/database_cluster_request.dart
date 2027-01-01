@@ -3,8 +3,274 @@
 
 part of 'database_cluster.dart';
 
-// database_cluster domain models
-/// Typed representation of the `DatabaseClusterRequest` API schema.
+class DatabaseClusterRequestPrivateConnection implements SdkJsonModel {
+  /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
+  /// able to be constructed by the other attributes.
+  final String? uri;
+  /// The name of the default database.
+  final String? database;
+  /// The FQDN pointing to the database cluster's current primary node.
+  final String? host;
+  /// The port on which the database cluster is listening.
+  final int? port;
+  /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
+  final String? user;
+  /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
+  /// scope.
+  final String? password;
+  /// A boolean value indicating if the connection should be made over SSL.
+  final bool? ssl;
+
+  const DatabaseClusterRequestPrivateConnection({
+    this.uri,
+    this.database,
+    this.host,
+    this.port,
+    this.user,
+    this.password,
+    this.ssl,
+  });
+
+  DatabaseClusterRequestPrivateConnection Function({
+    String? uri,
+    String? database,
+    String? host,
+    int? port,
+    String? user,
+    String? password,
+    bool? ssl,
+  }) get copyWith => _copyWith;
+
+  DatabaseClusterRequestPrivateConnection _copyWith({
+    Object? uri = sdkOmittedValue,
+    Object? database = sdkOmittedValue,
+    Object? host = sdkOmittedValue,
+    Object? port = sdkOmittedValue,
+    Object? user = sdkOmittedValue,
+    Object? password = sdkOmittedValue,
+    Object? ssl = sdkOmittedValue,
+  }) => DatabaseClusterRequestPrivateConnection(
+    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
+    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
+    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+  );
+
+  factory DatabaseClusterRequestPrivateConnection.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(DatabaseClusterRequestPrivateConnection(
+    uri: json['uri'] as String?,
+    database: json['database'] as String?,
+    host: json['host'] as String?,
+    port: (json['port'] as num?)?.toInt(),
+    user: json['user'] as String?,
+    password: json['password'] as String?,
+    ssl: json['ssl'] as bool?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (uri case final value?) 'uri': value,
+    if (database case final value?) 'database': value,
+    if (host case final value?) 'host': value,
+    if (port case final value?) 'port': value,
+    if (user case final value?) 'user': value,
+    if (password case final value?) 'password': value,
+    if (ssl case final value?) 'ssl': value,
+  };
+}
+
+class DatabaseClusterRequestStandbyConnection implements SdkJsonModel {
+  /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
+  /// able to be constructed by the other attributes.
+  final String? uri;
+  /// The name of the default database.
+  final String? database;
+  /// The FQDN pointing to the database cluster's current primary node.
+  final String? host;
+  /// The port on which the database cluster is listening.
+  final int? port;
+  /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
+  final String? user;
+  /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
+  /// scope.
+  final String? password;
+  /// A boolean value indicating if the connection should be made over SSL.
+  final bool? ssl;
+
+  const DatabaseClusterRequestStandbyConnection({
+    this.uri,
+    this.database,
+    this.host,
+    this.port,
+    this.user,
+    this.password,
+    this.ssl,
+  });
+
+  DatabaseClusterRequestStandbyConnection Function({
+    String? uri,
+    String? database,
+    String? host,
+    int? port,
+    String? user,
+    String? password,
+    bool? ssl,
+  }) get copyWith => _copyWith;
+
+  DatabaseClusterRequestStandbyConnection _copyWith({
+    Object? uri = sdkOmittedValue,
+    Object? database = sdkOmittedValue,
+    Object? host = sdkOmittedValue,
+    Object? port = sdkOmittedValue,
+    Object? user = sdkOmittedValue,
+    Object? password = sdkOmittedValue,
+    Object? ssl = sdkOmittedValue,
+  }) => DatabaseClusterRequestStandbyConnection(
+    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
+    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
+    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+  );
+
+  factory DatabaseClusterRequestStandbyConnection.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(DatabaseClusterRequestStandbyConnection(
+    uri: json['uri'] as String?,
+    database: json['database'] as String?,
+    host: json['host'] as String?,
+    port: (json['port'] as num?)?.toInt(),
+    user: json['user'] as String?,
+    password: json['password'] as String?,
+    ssl: json['ssl'] as bool?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (uri case final value?) 'uri': value,
+    if (database case final value?) 'database': value,
+    if (host case final value?) 'host': value,
+    if (port case final value?) 'port': value,
+    if (user case final value?) 'user': value,
+    if (password case final value?) 'password': value,
+    if (ssl case final value?) 'ssl': value,
+  };
+}
+
+class DatabaseClusterRequestStandbyPrivateConnection implements SdkJsonModel {
+  /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
+  /// able to be constructed by the other attributes.
+  final String? uri;
+  /// The name of the default database.
+  final String? database;
+  /// The FQDN pointing to the database cluster's current primary node.
+  final String? host;
+  /// The port on which the database cluster is listening.
+  final int? port;
+  /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
+  final String? user;
+  /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
+  /// scope.
+  final String? password;
+  /// A boolean value indicating if the connection should be made over SSL.
+  final bool? ssl;
+
+  const DatabaseClusterRequestStandbyPrivateConnection({
+    this.uri,
+    this.database,
+    this.host,
+    this.port,
+    this.user,
+    this.password,
+    this.ssl,
+  });
+
+  DatabaseClusterRequestStandbyPrivateConnection Function({
+    String? uri,
+    String? database,
+    String? host,
+    int? port,
+    String? user,
+    String? password,
+    bool? ssl,
+  }) get copyWith => _copyWith;
+
+  DatabaseClusterRequestStandbyPrivateConnection _copyWith({
+    Object? uri = sdkOmittedValue,
+    Object? database = sdkOmittedValue,
+    Object? host = sdkOmittedValue,
+    Object? port = sdkOmittedValue,
+    Object? user = sdkOmittedValue,
+    Object? password = sdkOmittedValue,
+    Object? ssl = sdkOmittedValue,
+  }) => DatabaseClusterRequestStandbyPrivateConnection(
+    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
+    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
+    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+  );
+
+  factory DatabaseClusterRequestStandbyPrivateConnection.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(DatabaseClusterRequestStandbyPrivateConnection(
+    uri: json['uri'] as String?,
+    database: json['database'] as String?,
+    host: json['host'] as String?,
+    port: (json['port'] as num?)?.toInt(),
+    user: json['user'] as String?,
+    password: json['password'] as String?,
+    ssl: json['ssl'] as bool?,
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    if (uri case final value?) 'uri': value,
+    if (database case final value?) 'database': value,
+    if (host case final value?) 'host': value,
+    if (port case final value?) 'port': value,
+    if (user case final value?) 'user': value,
+    if (password case final value?) 'password': value,
+    if (ssl case final value?) 'ssl': value,
+  };
+}
+
+class DatabaseClusterRequestMaintenanceWindow implements SdkJsonModel {
+  /// The day of the week on which to apply maintenance updates.
+  final String day;
+  /// The hour in UTC at which maintenance updates will be applied in 24 hour format.
+  final String hour;
+
+  const DatabaseClusterRequestMaintenanceWindow({required this.day, required this.hour});
+
+  DatabaseClusterRequestMaintenanceWindow Function({String day, String hour}) get copyWith => _copyWith;
+
+  DatabaseClusterRequestMaintenanceWindow _copyWith({
+    Object? day = sdkOmittedValue,
+    Object? hour = sdkOmittedValue,
+  }) => DatabaseClusterRequestMaintenanceWindow(
+    day: identical(day, sdkOmittedValue) ? this.day : day as String,
+    hour: identical(hour, sdkOmittedValue) ? this.hour : hour as String,
+  );
+
+  factory DatabaseClusterRequestMaintenanceWindow.fromJson(Map<String, dynamic> json) =>
+    sdkKeepRawJson(DatabaseClusterRequestMaintenanceWindow(
+    day: sdkRequired<String>(json['day'] as String?, 'day'),
+    hour: sdkRequired<String>(json['hour'] as String?, 'hour'),
+  ), json);
+
+  @override
+  Map<String, dynamic> toJson() => {
+    'day': day,
+    'hour': hour,
+  };
+}
+
 class DatabaseClusterRequest implements SdkJsonModel {
   /// A unique, human-readable name referring to a database cluster.
   final String name;
@@ -31,20 +297,14 @@ class DatabaseClusterRequest implements SdkJsonModel {
   final OpensearchConnectionRequest? uiConnection;
   /// The connection details for Schema Registry.
   final SchemaRegistryConnectionRequest? schemaRegistryConnection;
-  /// Optional API value serialized in the `connection` wire field.
   final DatabaseConnectionRequest? connection;
-  /// Optional API value serialized in the `private_connection` wire field.
   final DatabaseConnection? privateConnection;
-  /// Optional API value serialized in the `standby_connection` wire field.
   final DatabaseConnection? standbyConnection;
-  /// Optional API value serialized in the `standby_private_connection` wire field.
   final DatabaseConnection? standbyPrivateConnection;
-  /// Optional API value serialized in the `maintenance_window` wire field.
   final DatabaseMaintenanceWindowRequest? maintenanceWindow;
   /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster,
   /// it will be assigned to your default project.&lt;br&gt;&lt;br&gt;Requires `project:assign_resource` scope.
   final String? projectId;
-  /// Optional array value serialized in the `rules` wire field.
   final List<FirewallRuleRequest>? rules;
   /// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond
   /// what is provided as a base amount from the 'size' and any previously added additional storage.

@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseUser` API schema.
 class DatabaseUser implements SdkJsonModel {
   /// The name of a database user.
   final String name;
@@ -17,9 +15,7 @@ class DatabaseUser implements SdkJsonModel {
   final String? accessCert;
   /// Access key for TLS client authentication. (Kafka only)
   final String? accessKey;
-  /// Optional object value serialized in the `mysql_settings` wire field.
   final MysqlSettings? mysqlSettings;
-  /// Optional object value serialized in the `settings` wire field.
   final UserSettings? settings;
 
   const DatabaseUser({

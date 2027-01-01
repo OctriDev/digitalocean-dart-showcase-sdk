@@ -3,8 +3,6 @@
 
 part of 'databases_opensearch.dart';
 
-// databases_opensearch domain models
-/// Typed representation of the `OpensearchConnection` API schema.
 class OpensearchConnection implements SdkJsonModel {
   /// This is provided as a convenience and should be able to be constructed by the other attributes.
   final String? uri;

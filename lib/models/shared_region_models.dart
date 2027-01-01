@@ -3,8 +3,6 @@
 
 part of 'shared_region.dart';
 
-// shared_region domain models
-/// Typed representation of the `Region` API schema.
 class Region implements SdkJsonModel {
   /// The display name of the region. This will be a full name that is used in the control panel and other interfaces.
   final String name;

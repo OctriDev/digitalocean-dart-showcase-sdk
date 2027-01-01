@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// An inclusive query time window.
 class LogsTimeRange implements SdkJsonModel {
   /// A single point in time. Exactly one value form is set per message.

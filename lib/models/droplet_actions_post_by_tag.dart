@@ -3,24 +3,16 @@
 
 part of 'droplet_actions.dart';
 
-// droplet_actions domain models
 sealed class DropletActionsPostByTagBody extends SdkUnion {
   const DropletActionsPostByTagBody();
   factory DropletActionsPostByTagBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = DropletAction.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostByTagBodyAction(value); }
-      } catch (_) {}
-      try {
-        final value = DropletActionSnapshot.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return DropletActionsPostByTagBodyActionSnapshot(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<DropletActionsPostByTagBody>(json, [
+        () => DropletActionsPostByTagBodyAction(DropletAction.fromJson(json)),
+        () => DropletActionsPostByTagBodyActionSnapshot(DropletActionSnapshot.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return DropletActionsPostByTagBodyAction(DropletAction.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try {
-      return DropletActionsPostByTagBodyActionSnapshot(DropletActionSnapshot.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "enable_backups",
@@ -59,9 +51,7 @@ final class UnknownDropletActionsPostByTagBody extends DropletActionsPostByTagBo
   @override Object? toJson() => raw;
 }
 
-/// Typed representation of the `DropletActionsResponse` API schema.
 class DropletActionsResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `actions` wire field.
   final List<Action>? actions;
 
   const DropletActionsResponse({this.actions});

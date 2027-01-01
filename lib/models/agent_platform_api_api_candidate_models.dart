@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_candidate.dart';
 
-// agent_platform_api_api_candidate domain models
 /// Configuration of the candidate agent under test for a simulation run.
 class ApiCandidateAgentConfig implements SdkJsonModel {
   /// Optional agent deployment to run. Defaults to the agent's current deployment when unset.
@@ -50,17 +49,13 @@ class ApiCandidateAgentConfig implements SdkJsonModel {
 
 /// Inference configuration for the candidate model during evaluation.
 class ApiCandidateInferenceConfig implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `max_tokens` wire field.
   final int? maxTokens;
   /// Reasoning effort for reasoning-capable models (e.g. "low", "medium",
   /// "high"). Validated against the candidate model's supported values; a model
   /// that advertises none rejects this field.
   final String? reasoningEffort;
-  /// Optional `string` value serialized in the `stop_token` wire field.
   final String? stopToken;
-  /// Optional `string` value serialized in the `system_prompt` wire field.
   final String? systemPrompt;
-  /// Optional `float`-formatted value serialized in the `temperature` wire field.
   final double? temperature;
 
   const ApiCandidateInferenceConfig({

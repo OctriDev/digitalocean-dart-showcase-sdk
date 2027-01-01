@@ -3,8 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
-/// Optional object value serialized in the `tool_choice` wire field.
 class MessagesToolChoiceParamObject implements SdkJsonModel {
   /// Tool selection mode.
   final MessagesToolChoiceParamObjectType type;

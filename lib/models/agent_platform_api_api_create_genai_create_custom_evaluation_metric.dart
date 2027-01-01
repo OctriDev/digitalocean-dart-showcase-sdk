@@ -3,15 +3,11 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
-/// Typed representation of the `ApiCreateCustomEvaluationMetricInputPublic` API schema.
 class ApiCreateCustomEvaluationMetricInputPublic implements SdkJsonModel {
   /// Configuration for a custom model-evaluation metric scored by an LLM judge.
   /// Prompt and model response are always included in the judge context.
   final ApiCustomEvaluationMetricConfig? config;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
-  /// Optional `string` value serialized in the `metric_name` wire field.
   final String? metricName;
 
   const ApiCreateCustomEvaluationMetricInputPublic({this.config, this.description, this.metricName});
@@ -49,9 +45,7 @@ class ApiCreateCustomEvaluationMetricInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiCreateCustomEvaluationMetricOutput` API schema.
 class ApiCreateCustomEvaluationMetricOutput implements SdkJsonModel {
-  /// Optional object value serialized in the `metric` wire field.
   final ApiEvaluationMetric? metric;
 
   const ApiCreateCustomEvaluationMetricOutput({this.metric});

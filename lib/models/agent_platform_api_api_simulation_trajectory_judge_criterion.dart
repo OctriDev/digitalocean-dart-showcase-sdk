@@ -3,14 +3,10 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Per-criterion judge evaluation recorded in the trajectory JSON.
 class ApiSimulationTrajectoryJudgeCriterion implements SdkJsonModel {
-  /// Optional `string` value serialized in the `criterion` wire field.
   final String? criterion;
-  /// Optional `boolean` value serialized in the `passed` wire field.
   final bool? passed;
-  /// Optional `string` value serialized in the `reasoning` wire field.
   final String? reasoning;
 
   const ApiSimulationTrajectoryJudgeCriterion({this.criterion, this.passed, this.reasoning});

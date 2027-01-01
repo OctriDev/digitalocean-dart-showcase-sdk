@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_video.dart';
 
-// serverless_inference_video domain models
 /// Status of an asynchronous video generation job.
 class VideoGeneration implements SdkJsonModel {
   /// The video generation job identifier.

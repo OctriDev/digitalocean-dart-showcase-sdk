@@ -3,8 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `DropletSingleCreateRequest` API schema.
 class DropletSingleCreateRequest implements SdkJsonModel {
   /// The human-readable string you wish to use when displaying the Droplet name. The name, if set to a domain name
   /// managed in the DigitalOcean DNS management system, will configure a PTR record for the Droplet. The name set

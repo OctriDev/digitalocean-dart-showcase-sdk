@@ -3,7 +3,6 @@
 
 part of 'signals.dart';
 
-// signals domain models
 /// Request body to create a new signals data export.
 class CreateExportRequest implements SdkJsonModel {
   /// The scope of the export. `agent` exports Signals conversations for one Harness Runtime environment and requires

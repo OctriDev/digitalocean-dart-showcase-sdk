@@ -3,7 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
 /// Response containing a list of access points.
 class AccessPointListResponse implements SdkJsonModel {
   /// Array of access point objects.

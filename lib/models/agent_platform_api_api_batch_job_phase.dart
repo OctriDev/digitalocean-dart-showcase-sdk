@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
-/// Typed representation of the `ApiBatchJobPhase` API schema.
 final class ApiBatchJobPhase {
 
   final String value;

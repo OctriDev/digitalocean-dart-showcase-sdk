@@ -3,8 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `NeighborIds` API schema.
 class NeighborIds implements SdkJsonModel {
   /// An array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a physical server.
   final List<List<int>>? neighborIds;

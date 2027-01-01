@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
 /// DeleteAnthropicAPIKeyOutput is used to return the deleted Anthropic API key.
 class ApiDeleteAnthropicAPIKeyOutput implements SdkJsonModel {
   /// Anthropic API Key Info

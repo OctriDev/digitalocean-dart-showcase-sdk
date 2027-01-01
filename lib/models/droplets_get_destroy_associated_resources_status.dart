@@ -3,18 +3,12 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
 /// An object containing additional information about resource related to a Droplet requested to be destroyed.
 class AssociatedResourceStatusResources implements SdkJsonModel {
-  /// Optional array value serialized in the `reserved_ips` wire field.
   final List<DestroyedAssociatedResource>? reservedIps;
-  /// Optional array value serialized in the `floating_ips` wire field.
   final List<DestroyedAssociatedResource>? floatingIps;
-  /// Optional array value serialized in the `snapshots` wire field.
   final List<DestroyedAssociatedResource>? snapshots;
-  /// Optional array value serialized in the `volumes` wire field.
   final List<DestroyedAssociatedResource>? volumes;
-  /// Optional array value serialized in the `volume_snapshots` wire field.
   final List<DestroyedAssociatedResource>? volumeSnapshots;
 
   const AssociatedResourceStatusResources({

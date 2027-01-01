@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `RedisAdvancedConfig` API schema.
 class RedisAdvancedConfig implements SdkJsonModel {
   /// A string specifying the desired eviction policy for the Caching cluster.
   /// - `noeviction`: Don't evict any data, returns error when memory limit is reached.

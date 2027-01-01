@@ -3,7 +3,6 @@
 
 part of 'kubernetes_cluster.dart';
 
-// kubernetes_cluster domain models
 /// An object specifying custom cluster autoscaler configuration.
 class ClusterAutoscalerConfiguration implements SdkJsonModel {
   /// Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.

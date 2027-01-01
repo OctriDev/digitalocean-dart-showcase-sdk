@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// A single field comparison in a logs filter expression.
 class LogsFilterCondition implements SdkJsonModel {
   /// A reference to a logical field for filters, ordering, grouping, or facets.

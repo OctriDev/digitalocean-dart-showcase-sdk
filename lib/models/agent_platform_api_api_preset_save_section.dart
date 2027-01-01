@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Sections of an inline evaluation config that can be persisted as a reusable
 /// preset. Each value names a self-contained group of fields; selecting a
 /// section saves exactly the fields it owns and leaves the rest of the preset

@@ -35,7 +35,6 @@ Future<ProjectsList> projectsList(ClientConfig config,
       .data;
 }
 
-
 /// To create a project, send a POST request to `/v2/projects`.
 ///
 /// [name] The human-readable name for the project. The maximum length is 175
@@ -82,7 +81,6 @@ Future<ExistingProject> projectsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To get your default project, send a GET request to `/v2/projects/default`.
 Future<DefaultProject> projectsGetDefault(ClientConfig config,
     {RequestOptions? requestOptions}) async {
@@ -100,7 +98,6 @@ Future<DefaultProject> projectsGetDefault(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes must be
 /// sent.
@@ -152,7 +149,6 @@ Future<ExistingProject> projectsUpdateDefault(ClientConfig config,
       .data;
 }
 
-
 /// To update only specific attributes of your default project, send a PATCH request to `/v2/projects/default`. At least
 /// one of the following attributes needs to be sent.
 Future<ExistingProject> projectsPatchDefault(ClientConfig config,
@@ -172,7 +168,6 @@ Future<ExistingProject> projectsPatchDefault(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To get a project, send a GET request to `/v2/projects/$PROJECT_ID`.
 ///
@@ -196,7 +191,6 @@ Future<ExistingProject> projectsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must be sent.
 ///
@@ -251,7 +245,6 @@ Future<ExistingProject> projectsUpdate(ClientConfig config,
       .data;
 }
 
-
 /// To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least one of
 /// the following attributes needs to be sent.
 ///
@@ -278,7 +271,6 @@ Future<ExistingProject> projectsPatch(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a project must not have any
 /// resources assigned to it. Any existing resources must first be reassigned or destroyed, or you will receive a 412

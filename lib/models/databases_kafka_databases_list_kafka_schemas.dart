@@ -3,10 +3,7 @@
 
 part of 'databases_kafka.dart';
 
-// databases_kafka domain models
-/// Typed representation of the `KafkaSchemas` API schema.
 class KafkaSchemas implements SdkJsonModel {
-  /// Optional array value serialized in the `subjects` wire field.
   final List<KafkaSchemaVerbose>? subjects;
 
   const KafkaSchemas({this.subjects});
@@ -27,7 +24,6 @@ class KafkaSchemas implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KafkaSchemaVerbose` API schema.
 class KafkaSchemaVerbose implements SdkJsonModel {
   /// The id for schema.
   final int? schemaId;

@@ -3,8 +3,6 @@
 
 part of 'database.dart';
 
-// database domain models
-/// Typed representation of the `DatabaseRegionOptions` API schema.
 class DatabaseRegionOptions implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;

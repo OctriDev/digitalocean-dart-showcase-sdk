@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
 /// Information about a newly deleted knowledge base data source
 class ApiDeleteKnowledgeBaseDataSourceOutput implements SdkJsonModel {
   /// Data source id

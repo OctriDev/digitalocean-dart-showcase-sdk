@@ -3,8 +3,6 @@
 
 part of 'apps_app.dart';
 
-// apps_app domain models
-/// Typed representation of the `AppRollbackValidationCondition` API schema.
 class AppRollbackValidationCondition implements SdkJsonModel {
   /// A code identifier that represents the failing condition.
   /// Failing conditions:
@@ -23,7 +21,6 @@ class AppRollbackValidationCondition implements SdkJsonModel {
   final AppRollbackValidationConditionCode? code;
   /// A human-readable message describing the failing condition.
   final String? message;
-  /// Optional array value serialized in the `components` wire field.
   final List<String>? components;
 
   const AppRollbackValidationCondition({this.code, this.message, this.components});

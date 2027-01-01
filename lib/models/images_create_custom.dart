@@ -3,8 +3,6 @@
 
 part of 'images.dart';
 
-// images domain models
-/// Typed representation of the `ImageNewCustom` API schema.
 class ImageNewCustom implements SdkJsonModel {
   /// The display name that has been given to an image. This is what is shown in the control panel and is generally a
   /// descriptive title for the image in question.
@@ -87,9 +85,7 @@ class ImageNewCustom implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NewCustomImage` API schema.
 class NewCustomImage implements SdkJsonModel {
-  /// Optional object value serialized in the `image` wire field.
   final Image? image;
 
   const NewCustomImage({this.image});

@@ -3,7 +3,6 @@
 
 part of 'billing.dart';
 
-// billing domain models
 /// The invoice preview.
 class InvoicePreview implements SdkJsonModel {
   /// The UUID of the invoice. The canonical reference for the invoice.
@@ -59,14 +58,11 @@ class InvoicePreview implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Invoices` API schema.
 class Invoices implements SdkJsonModel {
   final List<InvoicePreview>? invoices;
   /// The invoice preview.
   final InvoicePreview? invoicePreview;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const Invoices({this.invoices, this.invoicePreview, this.links, required this.meta});

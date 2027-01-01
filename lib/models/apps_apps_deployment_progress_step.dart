@@ -3,27 +3,18 @@
 
 part of 'apps_apps_deployment.dart';
 
-// apps_apps_deployment domain models
-/// Typed representation of the `AppsDeploymentProgressStep` API schema.
 class AppsDeploymentProgressStep implements SdkJsonModel {
-  /// Optional `string` value serialized in the `component_name` wire field.
   final String? componentName;
-  /// Optional `date-time`-formatted value serialized in the `ended_at` wire field.
   final String? endedAt;
   /// The base of a human-readable description of the step intended to be combined with the component name for
   /// presentation. For example:
   /// `message_base` = "Building service"
   /// `component_name` = "api"
   final String? messageBase;
-  /// Optional `string` value serialized in the `name` wire field.
   final String? name;
-  /// Optional object value serialized in the `reason` wire field.
   final AppsDeploymentProgressStepReason? reason;
-  /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
   final String? startedAt;
-  /// Optional enumerated value serialized in the `status` wire field.
   final AppsDeploymentProgressStepStatus? status;
-  /// Optional array value serialized in the `steps` wire field.
   final List<Map<String, dynamic>>? steps;
 
   const AppsDeploymentProgressStep({

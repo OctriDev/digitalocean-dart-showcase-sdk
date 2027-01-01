@@ -3,7 +3,6 @@
 
 part of 'droplet_actions.dart';
 
-// droplet_actions domain models
 /// Specifies the action that will be taken on the Droplet.
 class DropletAction implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
@@ -30,7 +29,6 @@ class DropletAction implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DropletActionSnapshot` API schema.
 class DropletActionSnapshot implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;

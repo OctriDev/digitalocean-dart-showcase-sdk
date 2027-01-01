@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// McpServer defines a remote MCP server configuration for an agent.
 class ApiMcpServer implements SdkJsonModel {
   /// Optional list of allowed tool names to expose from this server

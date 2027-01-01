@@ -3,13 +3,9 @@
 
 part of 'projects.dart';
 
-// projects domain models
-/// Typed representation of the `ProjectsList` API schema.
 class ProjectsList implements SdkJsonModel {
   final List<Project>? projects;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const ProjectsList({this.projects, this.links, required this.meta});

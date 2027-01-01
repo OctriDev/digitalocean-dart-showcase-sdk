@@ -3,8 +3,6 @@
 
 part of 'shared_chat.dart';
 
-// shared_chat domain models
-/// Typed representation of the `ChatCompletionTokenLogprob` API schema.
 class ChatCompletionTokenLogprob implements SdkJsonModel {
   /// The token.
   final String token;

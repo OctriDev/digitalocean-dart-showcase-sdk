@@ -3,8 +3,6 @@
 
 part of 'byoip_prefixes.dart';
 
-// byoip_prefixes domain models
-/// Typed representation of the `ByoipPrefixUpdate` API schema.
 class ByoipPrefixUpdate implements SdkJsonModel {
   /// Whether the BYOIP prefix should be advertised
   final bool? advertise;
@@ -27,9 +25,7 @@ class ByoipPrefixUpdate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ByoipPrefixUpdateResponse` API schema.
 class ByoipPrefixUpdateResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `byoip_prefix` wire field.
   final ByoipPrefix? byoipPrefix;
 
   const ByoipPrefixUpdateResponse({this.byoipPrefix});

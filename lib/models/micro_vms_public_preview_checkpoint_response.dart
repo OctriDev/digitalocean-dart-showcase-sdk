@@ -3,8 +3,6 @@
 
 part of 'micro_vms_public_preview.dart';
 
-// micro_vms_public_preview domain models
-/// Typed representation of the `CheckpointResponse` API schema.
 class CheckpointResponse implements SdkJsonModel {
   /// A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start from that state.
   final Checkpoint2? checkpoint;

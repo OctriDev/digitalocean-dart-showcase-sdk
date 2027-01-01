@@ -3,10 +3,7 @@
 
 part of 'shared_registry.dart';
 
-// shared_registry domain models
-/// Optional API value serialized in the `subscription` wire field.
 class RegistrySubscription implements SdkJsonModel {
-  /// Optional object value serialized in the `tier` wire field.
   final SubscriptionTierBase? tier;
   /// The time at which the subscription was created.
   final String? createdAt;
@@ -45,7 +42,6 @@ class RegistrySubscription implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Registry` API schema.
 class Registry implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
@@ -59,7 +55,6 @@ class Registry implements SdkJsonModel {
   /// The time at which the storage usage was updated. Storage usage is calculated asynchronously, and may not
   /// immediately reflect pushes to the registry.
   final String? storageUsageBytesUpdatedAt;
-  /// Optional API value serialized in the `subscription` wire field.
   final Subscription? subscription;
 
   const Registry({
@@ -124,7 +119,6 @@ class Registry implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RegistryBase` API schema.
 class RegistryBase implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
@@ -187,7 +181,6 @@ class RegistryBase implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `subscription_tiers[]` wire field.
 class RegistryOptionsResponseOptionsSubscriptionTiersItem implements SdkJsonModel {
   /// The name of the subscription tier.
   final String? name;
@@ -317,11 +310,8 @@ class RegistryOptionsResponseOptionsSubscriptionTiersItem implements SdkJsonMode
   };
 }
 
-/// Optional object value serialized in the `options` wire field.
 class RegistryOptionsResponseOptions implements SdkJsonModel {
-  /// Optional array value serialized in the `available_regions` wire field.
   final List<String>? availableRegions;
-  /// Optional array value serialized in the `subscription_tiers` wire field.
   final List<RegistryOptionsResponseOptionsSubscriptionTiersItem>? subscriptionTiers;
 
   const RegistryOptionsResponseOptions({this.availableRegions, this.subscriptionTiers});
@@ -360,9 +350,7 @@ class RegistryOptionsResponseOptions implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `RegistryOptionsResponse` API schema.
 class RegistryOptionsResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `options` wire field.
   final RegistryOptionsResponseOptions? options;
 
   const RegistryOptionsResponse({this.options});

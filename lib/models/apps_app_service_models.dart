@@ -3,8 +3,6 @@
 
 part of 'apps_app_service.dart';
 
-// apps_app_service domain models
-/// Optional API value serialized in the `cors` wire field.
 class AppServiceSpecCors implements SdkJsonModel {
   /// The set of allowed CORS origins.
   final List<AppsStringMatch>? allowOrigins;
@@ -78,19 +76,13 @@ class AppServiceSpecCors implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppServiceSpec` API schema.
 class AppServiceSpec implements SdkJsonModel {
   /// The name. Must be unique across all components within the same app.
   final String name;
-  /// Optional object value serialized in the `git` wire field.
   final AppsGitSourceSpec? git;
-  /// Optional object value serialized in the `github` wire field.
   final AppsGithubSourceSpec? github;
-  /// Optional object value serialized in the `gitlab` wire field.
   final AppsGitlabSourceSpec? gitlab;
-  /// Optional object value serialized in the `bitbucket` wire field.
   final AppsBitbucketSourceSpec? bitbucket;
-  /// Optional object value serialized in the `image` wire field.
   final AppsImageSourceSpec? image;
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
@@ -114,13 +106,9 @@ class AppServiceSpec implements SdkJsonModel {
   final int? instanceCount;
   /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
   final AppComponentInstanceBaseInstanceSizeSlug? instanceSizeSlug;
-  /// Optional API value serialized in the `autoscaling` wire field.
   final AppAutoscalingSpecService? autoscaling;
-  /// Optional API value serialized in the `cors` wire field.
   final AppsCorsPolicy? cors;
-  /// Optional object value serialized in the `health_check` wire field.
   final AppServiceSpecHealthCheck? healthCheck;
-  /// Optional object value serialized in the `liveness_health_check` wire field.
   final AppHealthCheckSpec? livenessHealthCheck;
   /// The protocol which the service uses to serve traffic on the http_port.
   /// - `HTTP`: The app is serving the HTTP protocol. Default.
@@ -135,7 +123,6 @@ class AppServiceSpec implements SdkJsonModel {
   final List<int>? internalPorts;
   /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
   final List<AppRouteSpec>? routes;
-  /// Optional object value serialized in the `termination` wire field.
   final AppServiceSpecTermination? termination;
 
   const AppServiceSpec({
@@ -323,7 +310,6 @@ class AppServiceSpec implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppServiceSpecHealthCheck` API schema.
 class AppServiceSpecHealthCheck implements SdkJsonModel {
   /// The number of failed health checks before considered unhealthy.
   final int? failureThreshold;
@@ -405,7 +391,6 @@ class AppServiceSpecHealthCheck implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppServiceSpecTermination` API schema.
 class AppServiceSpecTermination implements SdkJsonModel {
   /// The number of seconds to wait between selecting a container instance for termination and issuing the TERM signal.
   /// Selecting a container instance for termination begins an asynchronous drain of new requests on upstream

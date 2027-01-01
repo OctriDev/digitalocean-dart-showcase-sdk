@@ -3,7 +3,6 @@
 
 part of 'shared_chat.dart';
 
-// shared_chat domain models
 /// Options for streaming response. Only set this when you set stream to true.
 class ChatCompletionRequestStreamOptions implements SdkJsonModel {
   /// If set, an additional chunk will be streamed before the data [DONE] message. The usage field on this chunk shows
@@ -31,7 +30,6 @@ class ChatCompletionRequestStreamOptions implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ChatCompletionRequest` API schema.
 class ChatCompletionRequest implements SdkJsonModel {
   /// A list of messages comprising the conversation so far.
   final List<ChatMessage> messages;

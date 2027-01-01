@@ -3,8 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `SinkResource` API schema.
 class SinkResource implements SdkJsonModel {
   /// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
   final String urn;

@@ -3,7 +3,6 @@
 
 part of 'signals.dart';
 
-// signals domain models
 final class SignalsUpdateTeamConsentSource {
 
   final String value;
@@ -24,7 +23,6 @@ final class SignalsUpdateTeamConsentSource {
 
 }
 
-/// Typed representation of the `UpdateTeamConsentResponse` API schema.
 class UpdateTeamConsentResponse implements SdkJsonModel {
   /// A consent record indicating whether signals collection is enabled for a source. Records with `source: agent` apply
   /// to one environment; the record with `source: inference` applies to the whole team.

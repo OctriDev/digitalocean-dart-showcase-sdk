@@ -3,7 +3,6 @@
 
 part of 'apps_apps_create.dart';
 
-// apps_apps_create domain models
 final class AppsCreateAccept {
 
   final String value;
@@ -25,7 +24,6 @@ final class AppsCreateAccept {
 
 }
 
-/// Typed representation of the `AppsCreateAppRequest` API schema.
 class AppsCreateAppRequest implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpec spec;
@@ -60,7 +58,6 @@ class AppsCreateAppRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsCreateAppRequestRequest` API schema.
 class AppsCreateAppRequestRequest implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpecRequest spec;
@@ -95,9 +92,7 @@ class AppsCreateAppRequestRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `AppsCreateDeploymentRequest` API schema.
 class AppsCreateDeploymentRequest implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `force_build` wire field.
   final bool? forceBuild;
 
   const AppsCreateDeploymentRequest({this.forceBuild});

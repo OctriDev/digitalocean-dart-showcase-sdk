@@ -3,8 +3,6 @@
 
 part of 'partner_network_connect.dart';
 
-// partner_network_connect domain models
-/// Typed representation of the `SinglePartnerAttachmentServiceKey` API schema.
 class SinglePartnerAttachmentServiceKey implements SdkJsonModel {
   final Map<String, dynamic>? serviceKey;
 

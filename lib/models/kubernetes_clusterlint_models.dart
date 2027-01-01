@@ -3,8 +3,6 @@
 
 part of 'kubernetes_clusterlint.dart';
 
-// kubernetes_clusterlint domain models
-/// Typed representation of the `ClusterlintRequest` API schema.
 class ClusterlintRequest implements SdkJsonModel {
   /// An array of check groups that will be run when clusterlint executes checks.
   final List<String>? includeGroups;
@@ -94,7 +92,6 @@ class ClusterlintResultsDiagnosticsItemObject implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `diagnostics[]` wire field.
 class ClusterlintResultsDiagnosticsItem implements SdkJsonModel {
   /// The clusterlint check that resulted in the diagnostic.
   final String? checkName;
@@ -145,7 +142,6 @@ class ClusterlintResultsDiagnosticsItem implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ClusterlintResults` API schema.
 class ClusterlintResults implements SdkJsonModel {
   /// Id of the clusterlint run that can be used later to fetch the diagnostics.
   final String? runId;
@@ -200,7 +196,6 @@ class ClusterlintResults implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ClusterlintRun` API schema.
 class ClusterlintRun implements SdkJsonModel {
   /// ID of the clusterlint run that can be used later to fetch the diagnostics.
   final String? runId;

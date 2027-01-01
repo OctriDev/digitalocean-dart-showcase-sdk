@@ -3,10 +3,7 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `DestinationResponse` API schema.
 class DestinationResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `destination` wire field.
   final DestinationOmitCredentials? destination;
 
   const DestinationResponse({this.destination});

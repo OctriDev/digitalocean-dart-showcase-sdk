@@ -3,8 +3,6 @@
 
 part of 'nfs.dart';
 
-// nfs domain models
-/// Typed representation of the `NfsResponse` API schema.
 class NfsResponse implements SdkJsonModel {
   /// The unique identifier of the NFS share.
   final String id;

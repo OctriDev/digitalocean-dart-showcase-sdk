@@ -3,13 +3,9 @@
 
 part of 'block_storage_actions.dart';
 
-// block_storage_actions domain models
-/// Typed representation of the `VolumeActions` API schema.
 class VolumeActions implements SdkJsonModel {
   final List<VolumeAction>? actions;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const VolumeActions({this.actions, this.links, required this.meta});

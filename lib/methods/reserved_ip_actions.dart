@@ -15,7 +15,7 @@ Future<ReservedIpActions> reservedIpsActionsList(ClientConfig config,
     {required String reservedIp, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ReservedIpActions>('GET',
           '/v2/reserved_ips/${SdkUtils.pathSegment('reserved_ip', reservedIp)}'
-'/actions',
+              '/actions',
           config: config,
           operationId: 'reservedIpsActionsList',
           fromJsonRaw: (value) => ReservedIpActions.fromJson(value as Map<String, dynamic>),
@@ -29,7 +29,6 @@ Future<ReservedIpActions> reservedIpsActionsList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Submits an action to assign or unassign a reserved IP. Set `type` to `assign` or `unassign`, and include
 /// `droplet_id` when assigning the address to a Droplet. The response contains the action object for the requested
@@ -46,7 +45,7 @@ Future<ReservedIpAction> reservedIpsActionsPost(ClientConfig config,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<ReservedIpAction>('POST',
           '/v2/reserved_ips/${SdkUtils.pathSegment('reserved_ip', reservedIp)}'
-'/actions',
+              '/actions',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reservedIpsActionsPost',
@@ -62,7 +61,6 @@ Future<ReservedIpAction> reservedIpsActionsPost(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the status of a reserved IP action, send a GET request to
 /// `/v2/reserved_ips/$RESERVED_IP/actions/$ACTION_ID`.
 ///
@@ -77,7 +75,7 @@ Future<ReservedIpAction> reservedIpsActionsGet(ClientConfig config,
 
   return (await sdkRequest<ReservedIpAction>('GET',
           '/v2/reserved_ips/${SdkUtils.pathSegment('reserved_ip', reservedIp)}'
-'/actions/${SdkUtils.pathSegment('action_id', actionId)}',
+              '/actions/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           operationId: 'reservedIpsActionsGet',
           fromJsonRaw: (value) => ReservedIpAction.fromJson(value as Map<String, dynamic>),

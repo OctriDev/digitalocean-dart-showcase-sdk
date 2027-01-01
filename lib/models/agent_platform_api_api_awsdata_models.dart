@@ -3,12 +3,10 @@
 
 part of 'agent_platform_api_api_awsdata.dart';
 
-// agent_platform_api_api_awsdata domain models
 /// AWS S3 Data Source
 class ApiAWSDataSource implements SdkJsonModel {
   /// Spaces bucket name
   final String? bucketName;
-  /// Optional `string` value serialized in the `item_path` wire field.
   final String? itemPath;
   /// The AWS Key ID
   final String? keyId;
@@ -63,7 +61,6 @@ class ApiAWSDataSource implements SdkJsonModel {
 class ApiAWSDataSourceDisplay implements SdkJsonModel {
   /// Spaces bucket name
   final String? bucketName;
-  /// Optional `string` value serialized in the `item_path` wire field.
   final String? itemPath;
   /// Region of bucket
   final String? region;

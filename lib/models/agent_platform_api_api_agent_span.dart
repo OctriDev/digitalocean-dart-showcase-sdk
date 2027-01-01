@@ -3,16 +3,12 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
-/// Typed representation of the `ApiAgentSpan` API schema.
 class ApiAgentSpan implements SdkJsonModel {
   /// Agent span
   final ApiAgentType? agentType;
   /// Common optional fields shared by all span types
   final ApiSpanCommon? common;
-  /// Optional `string` value serialized in the `redacted_input` wire field.
   final String? redactedInput;
-  /// Optional `string` value serialized in the `redacted_output` wire field.
   final String? redactedOutput;
   /// Child spans - must contain between 1 and 999 spans
   /// Allowed types: llm, tool, retriever

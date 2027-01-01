@@ -3,10 +3,8 @@
 
 part of 'databases.dart';
 
-// databases domain models
 // Version = String
 
-/// Typed representation of the `Version2` API schema.
 class Version2 implements SdkJsonModel {
   /// A string representing the version of the database engine in use for the cluster.
   final String? version;

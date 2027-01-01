@@ -3,12 +3,9 @@
 
 part of 'block_storage.dart';
 
-// block_storage domain models
 // TagsArrayRead = List<String>
 
-/// Typed representation of the `Volume` API schema.
 class Volume implements SdkJsonModel {
-  /// Optional object value serialized in the `volume` wire field.
   final VolumeFull? volume;
 
   const Volume({this.volume});
@@ -29,7 +26,6 @@ class Volume implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VolumeBaseRead` API schema.
 class VolumeBaseRead implements SdkJsonModel {
   /// The unique identifier for the block storage volume.
   final String? id;
@@ -110,7 +106,6 @@ class VolumeBaseRead implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VolumeFull` API schema.
 class VolumeFull implements SdkJsonModel {
   /// The unique identifier for the block storage volume.
   final String? id;
@@ -216,9 +211,7 @@ class VolumeFull implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VolumeSnapshot` API schema.
 class VolumeSnapshot implements SdkJsonModel {
-  /// Optional API value serialized in the `snapshot` wire field.
   final Snapshots? snapshot;
 
   const VolumeSnapshot({this.snapshot});

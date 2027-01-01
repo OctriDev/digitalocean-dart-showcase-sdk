@@ -3,13 +3,9 @@
 
 part of 'vpc_subnets_public_preview.dart';
 
-// vpc_subnets_public_preview domain models
-/// Typed representation of the `AllVpcSubnets` API schema.
 class AllVpcSubnets implements SdkJsonModel {
   final List<VpcSubnet>? vpcSubnet;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllVpcSubnets({this.vpcSubnet, this.links, required this.meta});
@@ -43,9 +39,7 @@ class AllVpcSubnets implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SingleVpcSubnet` API schema.
 class SingleVpcSubnet implements SdkJsonModel {
-  /// Optional object value serialized in the `vpc_subnet` wire field.
   final VpcSubnet? vpcSubnet;
 
   const SingleVpcSubnet({this.vpcSubnet});
@@ -66,7 +60,6 @@ class SingleVpcSubnet implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcSubnet` API schema.
 class VpcSubnet implements SdkJsonModel {
   /// The unique identifier of the VPC subnet.
   final String id;
@@ -162,7 +155,6 @@ class VpcSubnet implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcSubnetCreate` API schema.
 class VpcSubnetCreate implements SdkJsonModel {
   /// The human-readable name of the VPC subnet.
   final String name;
@@ -190,12 +182,9 @@ class VpcSubnetCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcSubnetMembers` API schema.
 class VpcSubnetMembers implements SdkJsonModel {
   final List<VpcMember>? members;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const VpcSubnetMembers({this.members, this.links, required this.meta});
@@ -315,7 +304,6 @@ class VpcSubnetStatistics implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `VpcSubnetUpdate` API schema.
 class VpcSubnetUpdate implements SdkJsonModel {
   /// The new human-readable name of the VPC subnet.
   final String name;

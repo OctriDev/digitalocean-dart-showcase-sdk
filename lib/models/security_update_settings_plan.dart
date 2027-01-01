@@ -3,7 +3,6 @@
 
 part of 'security.dart';
 
-// security domain models
 class TierCoverageTierCoverageValue implements SdkJsonModel {
   final List<String>? resources;
   final List<String>? tags;
@@ -33,9 +32,7 @@ class TierCoverageTierCoverageValue implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `TierCoverage` API schema.
 class TierCoverage implements SdkJsonModel {
-  /// Optional object value serialized in the `tier_coverage` wire field.
   final Map<String, TierCoverageTierCoverageValue>? tierCoverage;
 
   const TierCoverage({this.tierCoverage});

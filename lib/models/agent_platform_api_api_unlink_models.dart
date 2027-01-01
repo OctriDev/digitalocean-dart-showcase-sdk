@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_unlink.dart';
 
-// agent_platform_api_api_unlink domain models
 /// Information about a newly unlinked agent
 class ApiUnlinkAgentFunctionOutput implements SdkJsonModel {
   /// An Agent

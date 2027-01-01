@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Typed representation of the `DatabaseSchemaRegistryConfig` API schema.
 class DatabaseSchemaRegistryConfig implements SdkJsonModel {
   /// The compatibility level of the schema registry.
   final DatabaseSchemaRegistryConfigCompatibilityLevel compatibilityLevel;

@@ -3,8 +3,6 @@
 
 part of 'kubernetes_kubernetes.dart';
 
-// kubernetes_kubernetes domain models
-/// Typed representation of the `KubernetesNodePoolBaseRequest` API schema.
 class KubernetesNodePoolBaseRequest implements SdkJsonModel {
   /// A human-readable name for the node pool.
   final String? name;

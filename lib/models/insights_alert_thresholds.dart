@@ -3,7 +3,6 @@
 
 part of 'insights_alert.dart';
 
-// insights_alert domain models
 /// Threshold configuration for the alert rule. At least one of `warning` or
 /// `critical` must be set.
 class AlertThresholds implements SdkJsonModel {

@@ -3,8 +3,6 @@
 
 part of 'block_storage_actions.dart';
 
-// block_storage_actions domain models
-/// Typed representation of the `VolumeActionPostResize` API schema.
 class VolumeActionPostResize implements SdkJsonModel {
   /// The volume action to initiate.
   final VolumeActionPostBaseType type;
@@ -52,28 +50,13 @@ sealed class VolumeActionsPostByIdBody extends SdkUnion {
   const VolumeActionsPostByIdBody();
   factory VolumeActionsPostByIdBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = VolumeActionPostAttach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumeActionsPostByIdBodyActionAttach(value); }
-      } catch (_) {}
-      try {
-        final value = VolumeActionPostDetach.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumeActionsPostByIdBodyActionDetach(value); }
-      } catch (_) {}
-      try {
-        final value = VolumeActionPostResize.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return VolumeActionsPostByIdBodyActionResize(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<VolumeActionsPostByIdBody>(json, [
+        () => VolumeActionsPostByIdBodyActionAttach(VolumeActionPostAttach.fromJson(json)),
+        () => VolumeActionsPostByIdBodyActionDetach(VolumeActionPostDetach.fromJson(json)),
+        () => VolumeActionsPostByIdBodyActionResize(VolumeActionPostResize.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return VolumeActionsPostByIdBodyActionAttach(VolumeActionPostAttach.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return VolumeActionsPostByIdBodyActionDetach(VolumeActionPostDetach.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return VolumeActionsPostByIdBodyActionResize(VolumeActionPostResize.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     if (
       json is Map<String, dynamic> && json["type"] is String && !const {
         "attach",

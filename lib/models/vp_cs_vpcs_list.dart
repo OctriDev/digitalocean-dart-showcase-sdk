@@ -3,13 +3,9 @@
 
 part of 'vp_cs.dart';
 
-// vp_cs domain models
-/// Typed representation of the `AllVpcs` API schema.
 class AllVpcs implements SdkJsonModel {
   final List<Vpc>? vpcs;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllVpcs({this.vpcs, this.links, required this.meta});

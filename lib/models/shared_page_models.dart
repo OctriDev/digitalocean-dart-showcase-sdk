@@ -3,10 +3,7 @@
 
 part of 'shared_page.dart';
 
-// shared_page domain models
-/// Typed representation of the `PageLinks` API schema.
 class PageLinks implements SdkJsonModel {
-  /// Optional API value serialized in the `pages` wire field.
   final PageLinksPages? pages;
 
   const PageLinks({this.pages});
@@ -31,17 +28,12 @@ sealed class PageLinksPages extends SdkUnion {
   const PageLinksPages();
   factory PageLinksPages.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = ForwardLinks.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PageLinksPagesForward(value); }
-      } catch (_) {}
-      try {
-        final value = BackwardLinks.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return PageLinksPagesBackward(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<PageLinksPages>(json, [
+        () => PageLinksPagesForward(ForwardLinks.fromJson(json)),
+        () => PageLinksPagesBackward(BackwardLinks.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try { return PageLinksPagesForward(ForwardLinks.fromJson(json as Map<String, dynamic>)); } catch (_) {}
-    try { return PageLinksPagesBackward(BackwardLinks.fromJson(json as Map<String, dynamic>)); } catch (_) {}
     throw FormatException("No variant matched for PageLinksPages");
   }
 }

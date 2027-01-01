@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
-/// Typed representation of the `ApiAgentGuardrailInput` API schema.
 class ApiAgentGuardrailInput implements SdkJsonModel {
   /// Guardrail uuid
   final String? guardrailUuid;

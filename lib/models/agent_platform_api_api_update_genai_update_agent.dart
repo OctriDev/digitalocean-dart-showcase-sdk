@@ -3,10 +3,8 @@
 
 part of 'agent_platform_api_api_update.dart';
 
-// agent_platform_api_api_update domain models
 /// Data to modify an existing Agent
 class ApiUpdateAgentInputPublic implements SdkJsonModel {
-  /// Optional `boolean` value serialized in the `agent_log_insights_enabled` wire field.
   final bool? agentLogInsightsEnabled;
   /// Optional list of allowed domains for the chatbot - Must use fully qualified domain name (FQDN) such as
   /// https://example.com
@@ -32,7 +30,6 @@ class ApiUpdateAgentInputPublic implements SdkJsonModel {
   final List<ApiMcpServer>? mcpServers;
   /// Optional Model Provider uuid for use with provider models
   final String? modelProviderKeyUuid;
-  /// Optional `string` value serialized in the `model_router_uuid` wire field.
   final String? modelRouterUuid;
   /// Identifier for the foundation model.
   final String? modelUuid;
@@ -42,9 +39,7 @@ class ApiUpdateAgentInputPublic implements SdkJsonModel {
   final String? openAiKeyUuid;
   /// The id of the DigitalOcean project this agent will belong to
   final String? projectId;
-  /// Optional `boolean` value serialized in the `provide_citations` wire field.
   final bool? provideCitations;
-  /// Optional `string` value serialized in the `reasoning_effort` wire field.
   final String? reasoningEffort;
   /// - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown
   ///  - RETRIEVAL_METHOD_REWRITE: The retrieval method is rewrite
@@ -52,14 +47,12 @@ class ApiUpdateAgentInputPublic implements SdkJsonModel {
   ///  - RETRIEVAL_METHOD_SUB_QUERIES: The retrieval method is sub queries
   ///  - RETRIEVAL_METHOD_NONE: The retrieval method is none
   final ApiRetrievalMethod? retrievalMethod;
-  /// Optional `string` value serialized in the `router_preset_slug` wire field.
   final String? routerPresetSlug;
   /// A set of abitrary tags to organize your agent
   final List<String>? tags;
   /// Controls the model’s creativity, specified as a number between 0 and 1. Lower values produce more predictable and
   /// conservative responses, while higher values encourage creativity and variation.
   final double? temperature;
-  /// Optional `int64`-formatted value serialized in the `thinking_token_budget` wire field.
   final int? thinkingTokenBudget;
   /// Defines the cumulative probability threshold for word selection, specified as a number between 0 and 1. Higher
   /// values allow for more diverse outputs, while lower values ensure focused and coherent responses.

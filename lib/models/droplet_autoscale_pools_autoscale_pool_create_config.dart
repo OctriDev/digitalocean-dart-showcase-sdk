@@ -3,26 +3,16 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
 sealed class AutoscalePoolCreateConfig extends SdkUnion {
   const AutoscalePoolCreateConfig();
   factory AutoscalePoolCreateConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
-      try {
-        final value = AutoscalePoolStaticConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AutoscalePoolCreateConfigStatic(value); }
-      } catch (_) {}
-      try {
-        final value = AutoscalePoolDynamicConfig.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return AutoscalePoolCreateConfigDynamic(value); }
-      } catch (_) {}
+      final closest = sdkClosestMember<AutoscalePoolCreateConfig>(json, [
+        () => AutoscalePoolCreateConfigStatic(AutoscalePoolStaticConfig.fromJson(json)),
+        () => AutoscalePoolCreateConfigDynamic(AutoscalePoolDynamicConfig.fromJson(json)),
+      ]);
+      if (closest != null) { return closest; }
     }
-    try {
-      return AutoscalePoolCreateConfigStatic(AutoscalePoolStaticConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
-    try {
-      return AutoscalePoolCreateConfigDynamic(AutoscalePoolDynamicConfig.fromJson(json as Map<String, dynamic>));
-    } catch (_) {}
     throw FormatException("No variant matched for AutoscalePoolCreateConfig");
   }
 }

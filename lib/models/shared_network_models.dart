@@ -3,8 +3,6 @@
 
 part of 'shared_network.dart';
 
-// shared_network domain models
-/// Typed representation of the `NetworkV4` API schema.
 class NetworkV4 implements SdkJsonModel {
   /// The IP address of the IPv4 network interface.
   final String? ipAddress;
@@ -54,7 +52,6 @@ class NetworkV4 implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `NetworkV6` API schema.
 class NetworkV6 implements SdkJsonModel {
   /// The IP address of the IPv6 network interface.
   final String? ipAddress;

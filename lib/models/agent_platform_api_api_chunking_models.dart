@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_chunking.dart';
 
-// agent_platform_api_api_chunking domain models
-/// Typed representation of the `ApiChunkingAlgorithm` API schema.
 final class ApiChunkingAlgorithm {
 
   final String value;
@@ -29,9 +27,7 @@ final class ApiChunkingAlgorithm {
 
 }
 
-/// Typed representation of the `ApiChunkingOptions` API schema.
 class ApiChunkingOptions implements SdkJsonModel {
-  /// Optional `int64`-formatted value serialized in the `child_chunk_size` wire field.
   final int? childChunkSize;
   /// Common options
   final int? maxChunkSize;

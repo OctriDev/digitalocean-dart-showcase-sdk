@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_run.dart';
 
-// agent_platform_api_api_run domain models
 /// Run an evaluation test case.
 class ApiRunEvaluationTestCaseInputPublic implements SdkJsonModel {
   /// Agent deployment names to run the test case against.
@@ -61,9 +60,7 @@ class ApiRunEvaluationTestCaseInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiRunEvaluationTestCaseOutput` API schema.
 class ApiRunEvaluationTestCaseOutput implements SdkJsonModel {
-  /// Optional array value serialized in the `evaluation_run_uuids` wire field.
   final List<String>? evaluationRunUuids;
 
   const ApiRunEvaluationTestCaseOutput({this.evaluationRunUuids});

@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_create.dart';
 
-// serverless_inference_create domain models
 /// Request body for text-to-speech generation.
 class CreateSpeechRequest implements SdkJsonModel {
   /// The text-to-speech model to use.

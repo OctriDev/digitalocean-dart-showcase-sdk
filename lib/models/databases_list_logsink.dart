@@ -3,10 +3,7 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `Logsinks` API schema.
 class Logsinks implements SdkJsonModel {
-  /// Optional array value serialized in the `sinks` wire field.
   final List<LogsinkSchema>? sinks;
 
   const Logsinks({this.sinks});

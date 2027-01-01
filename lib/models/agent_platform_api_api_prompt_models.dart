@@ -3,18 +3,14 @@
 
 part of 'agent_platform_api_api_prompt.dart';
 
-// agent_platform_api_api_prompt domain models
-/// Typed representation of the `ApiPrompt` API schema.
 class ApiPrompt implements SdkJsonModel {
   /// The evaluated trace spans.
   final List<ApiEvaluationTraceSpan>? evaluationTraceSpans;
   /// The ground truth for the prompt.
   final String? groundTruth;
-  /// Optional `string` value serialized in the `input` wire field.
   final String? input;
   /// The number of input tokens used in the prompt.
   final String? inputTokens;
-  /// Optional `string` value serialized in the `output` wire field.
   final String? output;
   /// The number of output tokens used in the prompt.
   final String? outputTokens;
@@ -119,7 +115,6 @@ class ApiPrompt implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiPromptChunk` API schema.
 class ApiPromptChunk implements SdkJsonModel {
   /// The usage percentage of the chunk.
   final double? chunkUsagePct;

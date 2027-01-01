@@ -3,7 +3,6 @@
 
 part of 'databases_mysql.dart';
 
-// databases_mysql domain models
 /// MySQL Incremental Backup configuration settings
 class MysqlIncrementalBackup implements SdkJsonModel {
   /// Enable periodic incremental backups. When enabled, full_backup_week_schedule must be set. Incremental backups only

@@ -3,8 +3,6 @@
 
 part of 'serverless_inference_create.dart';
 
-// serverless_inference_create domain models
-/// Required object value serialized in the `content[]` wire field.
 class CreateResponseResponseOutputItemContentItem implements SdkJsonModel {
   /// The type of content part. `reasoning_text` for reasoning content, `output_text` for final output text.
   final CreateResponseResponseOutputItemContentItemType type;
@@ -42,7 +40,6 @@ class CreateResponseResponseOutputItemContentItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `output[]` wire field.
 class CreateResponseResponseOutputItem implements SdkJsonModel {
   /// The type of output item. One of `reasoning`, `message`, or `function_call`.
   final CreateResponseResponseOutputItemType type;
@@ -140,7 +137,6 @@ class CreateResponseResponseOutputItem implements SdkJsonModel {
   };
 }
 
-/// Required object value serialized in the `tools[]` wire field.
 class CreateResponseResponseToolsItem implements SdkJsonModel {
   /// The type of the tool.
   final CreateResponseResponseToolsItemType type;

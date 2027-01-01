@@ -3,8 +3,6 @@
 
 part of 'shared_link.dart';
 
-// shared_link domain models
-/// Typed representation of the `LinkToFirstPage` API schema.
 class LinkToFirstPage implements SdkJsonModel {
   /// URI of the first page of the results.
   final String? first;
@@ -27,7 +25,6 @@ class LinkToFirstPage implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `LinkToLastPage` API schema.
 class LinkToLastPage implements SdkJsonModel {
   /// URI of the last page of the results.
   final String? last;
@@ -50,7 +47,6 @@ class LinkToLastPage implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `LinkToNextPage` API schema.
 class LinkToNextPage implements SdkJsonModel {
   /// URI of the next page of the results.
   final String? next;
@@ -73,7 +69,6 @@ class LinkToNextPage implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `LinkToPrevPage` API schema.
 class LinkToPrevPage implements SdkJsonModel {
   /// URI of the previous page of the results.
   final String? prev;

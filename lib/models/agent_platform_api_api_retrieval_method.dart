@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown
 ///  - RETRIEVAL_METHOD_REWRITE: The retrieval method is rewrite
 ///  - RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step back

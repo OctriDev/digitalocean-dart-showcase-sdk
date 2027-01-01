@@ -35,7 +35,6 @@ Future<ListFirewallsResponse> firewallsList(ClientConfig config,
       .data;
 }
 
-
 /// Creates a firewall with access rules for controlling traffic to and from attached resources. Provide `name` and at
 /// least one of `inbound_rules` or `outbound_rules` in the request body. A 202 response returns the firewall object and
 /// its standard attributes.
@@ -60,7 +59,6 @@ Future<CreateFirewallResponse> firewallsCreate(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing firewall, send a GET request to `/v2/firewalls/$FIREWALL_ID`.
 ///
 /// [firewallId] A unique ID that can be used to identify and reference a
@@ -84,7 +82,6 @@ Future<GetFirewallResponse> firewallsGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Replaces the configuration of an existing firewall with the representation you provide. Include `name` and at least
 /// one of `inbound_rules` or `outbound_rules`; attributes you omit are reset to their default values. You also need
@@ -121,7 +118,6 @@ Future<PutFirewallResponse> firewallsUpdate(ClientConfig config,
       .data;
 }
 
-
 /// To delete a firewall send a DELETE request to `/v2/firewalls/$FIREWALL_ID`. No response body will be sent back, but
 /// the response code will indicate success. Specifically, the response code will be a 204, which means that the action
 /// was successful with no returned body data.
@@ -148,7 +144,6 @@ Future<void> firewallsDelete(ClientConfig config,
       .data;
 }
 
-
 /// To assign a Droplet to a firewall, send a POST request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of the
 /// request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body will be sent
 /// back, but the response code will indicate success. Specifically, the response code will be a 204, which means that
@@ -166,7 +161,7 @@ Future<void> firewallsAssignDroplets(ClientConfig config,
 
   return (await sdkRequest<void>('POST',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
-'/droplets',
+              '/droplets',
           config: config,
           body: {'droplet_ids': dropletIds},
           decoder: SdkResponseDecoder.empty,
@@ -182,7 +177,6 @@ Future<void> firewallsAssignDroplets(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To remove a Droplet from a firewall, send a DELETE request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of
 /// the request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body will be
@@ -201,7 +195,7 @@ Future<void> firewallsDeleteDroplets(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
-'/droplets',
+              '/droplets',
           config: config,
           body: {'droplet_ids': dropletIds},
           decoder: SdkResponseDecoder.empty,
@@ -217,7 +211,6 @@ Future<void> firewallsDeleteDroplets(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Adds tags representing groups of Droplets to a firewall. Supply `tags` as an array of existing tag names, and ensure
 /// the caller has the required tag scopes.
@@ -237,7 +230,7 @@ Future<void> firewallsAddTags(ClientConfig config,
 
   return (await sdkRequest<void>('POST',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
-'/tags',
+              '/tags',
           config: config,
           body: {'tags': tags},
           decoder: SdkResponseDecoder.empty,
@@ -253,7 +246,6 @@ Future<void> firewallsAddTags(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes tags representing groups of Droplets from a firewall. Supply `tags` as an array of existing tag names to
 /// remove from the firewall.
@@ -273,7 +265,7 @@ Future<void> firewallsDeleteTags(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
-'/tags',
+              '/tags',
           config: config,
           body: {'tags': tags},
           decoder: SdkResponseDecoder.empty,
@@ -289,7 +281,6 @@ Future<void> firewallsDeleteTags(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Adds inbound or outbound access rules to a firewall. Provide at least one of `inbound_rules` or `outbound_rules`;
 /// you can include both arrays in the same request.
@@ -309,7 +300,7 @@ Future<void> firewallsAddRules(ClientConfig config,
 
   return (await sdkRequest<void>('POST',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
-'/rules',
+              '/rules',
           config: config,
           body: SdkUtils.optional(body),
           decoder: SdkResponseDecoder.empty,
@@ -325,7 +316,6 @@ Future<void> firewallsAddRules(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Removes inbound or outbound access rules from a firewall. Provide at least one of `inbound_rules` or
 /// `outbound_rules`; you can include both arrays in the same request.
@@ -345,7 +335,7 @@ Future<void> firewallsDeleteRules(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
-'/rules',
+              '/rules',
           config: config,
           body: SdkUtils.optional(body),
           decoder: SdkResponseDecoder.empty,

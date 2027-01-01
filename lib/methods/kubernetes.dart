@@ -35,7 +35,6 @@ Future<AllClusters> kubernetesListClusters(ClientConfig config,
       .data;
 }
 
-
 /// To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The request must contain at
 /// least one node pool with at least one worker. The request may contain a maintenance window policy describing a time
 /// period when disruptive maintenance tasks may be carried out. Omitting the policy implies that a window will be
@@ -201,7 +200,6 @@ Future<ClusterCreate> kubernetesCreateCluster(ClientConfig config,
       .data;
 }
 
-
 /// To show information about an existing Kubernetes cluster, send a GET request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`.
 ///
@@ -212,7 +210,7 @@ Future<ExistingCluster> kubernetesGetCluster(ClientConfig config,
 
   return (await sdkRequest<ExistingCluster>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}',
           config: config,
           operationId: 'kubernetesGetCluster',
           fromJsonRaw: (value) => ExistingCluster.fromJson(value as Map<String, dynamic>),
@@ -226,7 +224,6 @@ Future<ExistingCluster> kubernetesGetCluster(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update a Kubernetes cluster, send a PUT request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one or
 /// more of the attributes below.
@@ -312,7 +309,7 @@ Future<UpdatedCluster> kubernetesUpdateCluster(ClientConfig config,
 
   return (await sdkRequest<UpdatedCluster>('PUT',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}',
           config: config,
           body: {
             'name': name,
@@ -349,7 +346,6 @@ Future<UpdatedCluster> kubernetesUpdateCluster(ClientConfig config,
       .data;
 }
 
-
 /// To delete a Kubernetes cluster and all services deployed to it, send a DELETE request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in response to a
 /// successful request.
@@ -361,7 +357,7 @@ Future<void> kubernetesDeleteCluster(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'kubernetesDeleteCluster',
@@ -376,7 +372,6 @@ Future<void> kubernetesDeleteCluster(ClientConfig config,
       .data;
 }
 
-
 /// To list the associated billable resources that can be destroyed along with a cluster, send a GET request to the
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
 ///
@@ -387,8 +382,8 @@ Future<AssociatedKubernetesResources> kubernetesListAssociatedResources(ClientCo
 
   return (await sdkRequest<AssociatedKubernetesResources>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}'
-'/destroy_with_associated_resources',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}'
+              '/destroy_with_associated_resources',
           config: config,
           operationId: 'kubernetesListAssociatedResources',
           fromJsonRaw: (value) => AssociatedKubernetesResources.fromJson(value as Map<String, dynamic>),
@@ -402,7 +397,6 @@ Future<AssociatedKubernetesResources> kubernetesListAssociatedResources(ClientCo
           }))
       .data;
 }
-
 
 /// To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The JSON body of the request
@@ -427,8 +421,8 @@ Future<void> kubernetesDestroyAssociatedResourcesSelective(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}'
-'/destroy_with_associated_resources/selective',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}'
+              '/destroy_with_associated_resources/selective',
           config: config,
           body: {
             'load_balancers': SdkUtils.optional(loadBalancers),
@@ -448,7 +442,6 @@ Future<void> kubernetesDestroyAssociatedResourcesSelective(ClientConfig config,
       .data;
 }
 
-
 /// To delete a Kubernetes cluster with all of its associated resources, send a DELETE request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A 204 status code with no
 /// body will be returned in response to a successful request.
@@ -460,8 +453,8 @@ Future<void> kubernetesDestroyAssociatedResourcesDangerous(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}'
-'/destroy_with_associated_resources/dangerous',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}'
+              '/destroy_with_associated_resources/dangerous',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'kubernetesDestroyAssociatedResourcesDangerous',
@@ -475,7 +468,6 @@ Future<void> kubernetesDestroyAssociatedResourcesDangerous(ClientConfig config,
           }))
       .data;
 }
-
 
 /// This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and administer the cluster
 /// using the Kubernetes command line tool, `kubectl`, or other programs supporting kubeconfig files (e.g., client
@@ -513,7 +505,7 @@ Future<List<int>> kubernetesGetKubeconfig(ClientConfig config,
 
   return (await sdkRequest<List<int>>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/kubeconfig',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/kubeconfig',
           config: config,
           query: {'expiry_seconds': expirySeconds, 'type': type},
           decoder: SdkResponseDecoder.bytes,
@@ -528,7 +520,6 @@ Future<List<int>> kubernetesGetKubeconfig(ClientConfig config,
           }))
       .data;
 }
-
 
 /// This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes clients which cannot
 /// parse kubeconfig files. The resulting JSON object contains token-based authentication for clusters supporting it,
@@ -556,7 +547,7 @@ Future<Credentials> kubernetesGetCredentials(ClientConfig config,
 
   return (await sdkRequest<Credentials>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/credentials',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/credentials',
           config: config,
           query: {'expiry_seconds': expirySeconds},
           operationId: 'kubernetesGetCredentials',
@@ -572,7 +563,6 @@ Future<Credentials> kubernetesGetCredentials(ClientConfig config,
       .data;
 }
 
-
 /// To determine whether a cluster can be upgraded, and the versions to which it can be upgraded, send a GET request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
 ///
@@ -583,7 +573,7 @@ Future<AvailableUpgrades> kubernetesGetAvailableUpgrades(ClientConfig config,
 
   return (await sdkRequest<AvailableUpgrades>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/upgrades',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/upgrades',
           config: config,
           operationId: 'kubernetesGetAvailableUpgrades',
           fromJsonRaw: (value) => AvailableUpgrades.fromJson(value as Map<String, dynamic>),
@@ -597,7 +587,6 @@ Future<AvailableUpgrades> kubernetesGetAvailableUpgrades(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a POST request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request must specify a version attribute.
@@ -614,7 +603,7 @@ Future<void> kubernetesUpgradeCluster(ClientConfig config,
 
   return (await sdkRequest<void>('POST',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/upgrade',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/upgrade',
           config: config,
           body: {'version': SdkUtils.optional(version)},
           decoder: SdkResponseDecoder.empty,
@@ -630,7 +619,6 @@ Future<void> kubernetesUpgradeCluster(ClientConfig config,
       .data;
 }
 
-
 /// To list all of the node pools in a Kubernetes clusters, send a GET request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools`.
 ///
@@ -641,7 +629,7 @@ Future<AllNodePools> kubernetesListNodePools(ClientConfig config,
 
   return (await sdkRequest<AllNodePools>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools',
           config: config,
           operationId: 'kubernetesListNodePools',
           fromJsonRaw: (value) => AllNodePools.fromJson(value as Map<String, dynamic>),
@@ -656,7 +644,6 @@ Future<AllNodePools> kubernetesListNodePools(ClientConfig config,
       .data;
 }
 
-
 /// To add an additional node pool to a Kubernetes clusters, send a POST request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools` with the following attributes.
 ///
@@ -669,7 +656,7 @@ Future<NodePoolCreate> kubernetesAddNodePool(ClientConfig config,
 
   return (await sdkRequest<NodePoolCreate>('POST',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools',
           config: config,
           body: body,
           operationId: 'kubernetesAddNodePool',
@@ -684,7 +671,6 @@ Future<NodePoolCreate> kubernetesAddNodePool(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To show information about a specific node pool in a Kubernetes cluster, send a GET request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
@@ -701,8 +687,8 @@ Future<ExistingNodePool> kubernetesGetNodePool(ClientConfig config,
 
   return (await sdkRequest<ExistingNodePool>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
-'/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
+              '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
           config: config,
           operationId: 'kubernetesGetNodePool',
           fromJsonRaw: (value) => ExistingNodePool.fromJson(value as Map<String, dynamic>),
@@ -716,7 +702,6 @@ Future<ExistingNodePool> kubernetesGetNodePool(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update the name of a node pool, edit the tags applied to it, or adjust its number of nodes, send a PUT request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following attributes.
@@ -760,8 +745,8 @@ Future<NodePoolUpdate> kubernetesUpdateNodePool(ClientConfig config,
 
   return (await sdkRequest<NodePoolUpdate>('PUT',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
-'/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
+              '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
           config: config,
           body: {
             'name': name,
@@ -786,7 +771,6 @@ Future<NodePoolUpdate> kubernetesUpdateNodePool(ClientConfig config,
       .data;
 }
 
-
 /// To delete a node pool, send a DELETE request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
 /// A 204 status code with no body will be returned in response to a successful request. Nodes in the pool will
 /// subsequently be drained and deleted.
@@ -803,8 +787,8 @@ Future<void> kubernetesDeleteNodePool(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
-'/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
+              '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
           config: config,
           decoder: SdkResponseDecoder.empty,
           operationId: 'kubernetesDeleteNodePool',
@@ -818,7 +802,6 @@ Future<void> kubernetesDeleteNodePool(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To delete a single node in a pool, send a DELETE request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending the `skip_drain=1`
@@ -859,9 +842,9 @@ Future<void> kubernetesDeleteNode(ClientConfig config,
 
   return (await sdkRequest<void>('DELETE',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
-'/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}/nodes'
-'/${SdkUtils.pathSegment('node_id', nodeId)}',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
+              '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}/nodes'
+              '/${SdkUtils.pathSegment('node_id', nodeId)}',
           config: config,
           query: {'skip_drain': skipDrain, 'replace': replace},
           decoder: SdkResponseDecoder.empty,
@@ -877,7 +860,6 @@ Future<void> kubernetesDeleteNode(ClientConfig config,
       .data;
 }
 
-
 /// Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down and will be removed on
 /// an unspecified date; use DELETE /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id} to
 /// remove an individual node instead.
@@ -890,6 +872,7 @@ Future<void> kubernetesDeleteNode(ClientConfig config,
 ///   pool.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
+@Deprecated('This operation is deprecated and may be removed in a future release.')
 Future<void> kubernetesRecycleNodePool(ClientConfig config,
     {required String clusterId,
     required String nodePoolId,
@@ -900,8 +883,8 @@ Future<void> kubernetesRecycleNodePool(ClientConfig config,
 
   return (await sdkRequest<void>('POST',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
-'/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}/recycle',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
+              '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}/recycle',
           config: config,
           body: {'nodes': SdkUtils.optional(nodes)},
           decoder: SdkResponseDecoder.empty,
@@ -917,7 +900,6 @@ Future<void> kubernetesRecycleNodePool(ClientConfig config,
       .data;
 }
 
-
 /// To show information the user associated with a Kubernetes cluster, send a GET request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/user`.
 ///
@@ -928,7 +910,7 @@ Future<User2> kubernetesGetClusterUser(ClientConfig config,
 
   return (await sdkRequest<User2>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/user',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/user',
           config: config,
           operationId: 'kubernetesGetClusterUser',
           fromJsonRaw: (value) => User2.fromJson(value as Map<String, dynamic>),
@@ -942,7 +924,6 @@ Future<User2> kubernetesGetClusterUser(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list the versions of Kubernetes available for use, the regions that support Kubernetes, and the available node
 /// sizes, send a GET request to `/v2/kubernetes/options`.
@@ -962,7 +943,6 @@ Future<KubernetesOptions> kubernetesListOptions(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Clusterlint helps operators conform to Kubernetes best practices around resources, security and reliability to avoid
 /// common problems while operating or upgrading the clusters. To request a clusterlint run on your cluster, send a POST
@@ -991,7 +971,7 @@ Future<ClusterlintRun> kubernetesRunClusterLint(ClientConfig config,
 
   return (await sdkRequest<ClusterlintRun>('POST',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/clusterlint',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/clusterlint',
           config: config,
           body: {
             'include_groups': SdkUtils.optional(includeGroups),
@@ -1012,7 +992,6 @@ Future<ClusterlintRun> kubernetesRunClusterLint(ClientConfig config,
       .data;
 }
 
-
 /// To request clusterlint diagnostics for your cluster, send a GET request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is provided, then the
 /// diagnostics for the specific run is fetched. By default, the latest results are shown. To find out how to address
@@ -1032,7 +1011,7 @@ Future<ClusterlintResults> kubernetesGetClusterLintResults(ClientConfig config,
 
   return (await sdkRequest<ClusterlintResults>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/clusterlint',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/clusterlint',
           config: config,
           query: {'run_id': runId},
           operationId: 'kubernetesGetClusterLintResults',
@@ -1047,7 +1026,6 @@ Future<ClusterlintResults> kubernetesGetClusterLintResults(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To integrate the container registry with Kubernetes clusters, send a POST request to `/v2/kubernetes/registry`.
 ///
@@ -1069,7 +1047,6 @@ Future<void> kubernetesAddRegistry(ClientConfig config,
       .data;
 }
 
-
 /// To remove the container registry from Kubernetes clusters, send a DELETE request to `/v2/kubernetes/registry`.
 ///
 /// [clusterUuids] An array containing the UUIDs of Kubernetes clusters.
@@ -1089,7 +1066,6 @@ Future<void> kubernetesRemoveRegistry(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To integrate the container registries with Kubernetes clusters, send a POST request to `/v2/kubernetes/registries`.
 ///
@@ -1117,7 +1093,6 @@ Future<void> kubernetesAddRegistries(ClientConfig config,
       .data;
 }
 
-
 /// To remove the container registries from Kubernetes clusters, send a DELETE request to `/v2/kubernetes/registries`.
 ///
 /// [clusterUuids] An array containing the UUIDs of Kubernetes clusters.
@@ -1144,7 +1119,6 @@ Future<void> kubernetesRemoveRegistries(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve status messages for a Kubernetes cluster, send a GET request to
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of any issues that come up
 /// during the cluster lifecycle.
@@ -1163,7 +1137,7 @@ Future<StatusMessagesResponse> kubernetesGetStatusMessages(ClientConfig config,
 
   return (await sdkRequest<StatusMessagesResponse>('GET',
           '/v2/kubernetes/clusters'
-'/${SdkUtils.pathSegment('cluster_id', clusterId)}/status_messages',
+              '/${SdkUtils.pathSegment('cluster_id', clusterId)}/status_messages',
           config: config,
           query: {'since': since},
           operationId: 'kubernetesGetStatusMessages',

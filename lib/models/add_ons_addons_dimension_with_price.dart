@@ -3,8 +3,6 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsDimensionWithPrice` API schema.
 class AddonsDimensionWithPrice implements SdkJsonModel {
   /// Unique identifier for the dimension.
   final int id;

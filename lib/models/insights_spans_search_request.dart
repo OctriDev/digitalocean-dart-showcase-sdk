@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// Request body for searching spans.
 class SpansSearchRequest implements SdkJsonModel {
   /// An inclusive query time window. The window must not exceed 7 days.

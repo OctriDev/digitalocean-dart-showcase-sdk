@@ -3,7 +3,6 @@
 
 part of 'serverless_inference_messages.dart';
 
-// serverless_inference_messages domain models
 /// Non-streaming assistant message from `POST /v1/messages`. `type` is always `message` and `role` is always
 /// `assistant`.
 class MessagesCreateResponse implements SdkJsonModel {

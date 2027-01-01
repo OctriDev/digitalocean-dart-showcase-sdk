@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
 /// Public request for presigned upload URLs for model evaluation dataset files.
 class ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic implements SdkJsonModel {
   /// A list of files to generate presigned URLs for.

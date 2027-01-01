@@ -29,7 +29,6 @@ Future<OneClicksAll> oneClicksList(ClientConfig config,
       .data;
 }
 
-
 /// To install a Kubernetes 1-Click application on a cluster, send a POST request to `/v2/1-clicks/kubernetes`. The
 /// `addon_slugs` and `cluster_uuid` must be provided as body parameter in order to specify which 1-Click application(s)
 /// to install. To list all available 1-Click Kubernetes applications, send a request to `/v2/1-clicks?type=kubernetes`.

@@ -3,8 +3,6 @@
 
 part of 'database_cluster.dart';
 
-// database_cluster domain models
-/// Optional API value serialized in the `standby_private_connection` wire field.
 class DatabaseClusterStandbyPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -84,7 +82,6 @@ class DatabaseClusterStandbyPrivateConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `maintenance_window` wire field.
 class DatabaseClusterMaintenanceWindow implements SdkJsonModel {
   /// The day of the week on which to apply maintenance updates.
   final String day;
@@ -133,7 +130,6 @@ class DatabaseClusterMaintenanceWindow implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DatabaseCluster` API schema.
 class DatabaseCluster implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a database cluster.
   final String? id;
@@ -170,22 +166,15 @@ class DatabaseCluster implements SdkJsonModel {
   final OpensearchConnection? uiConnection;
   /// The connection details for Schema Registry.
   final SchemaRegistryConnection? schemaRegistryConnection;
-  /// Optional API value serialized in the `connection` wire field.
   final DatabaseConnection? connection;
-  /// Optional API value serialized in the `private_connection` wire field.
   final DatabaseConnection? privateConnection;
-  /// Optional API value serialized in the `standby_connection` wire field.
   final DatabaseConnection? standbyConnection;
-  /// Optional API value serialized in the `standby_private_connection` wire field.
   final DatabaseConnection? standbyPrivateConnection;
-  /// Optional array value serialized in the `users` wire field.
   final List<DatabaseUser>? users;
-  /// Optional API value serialized in the `maintenance_window` wire field.
   final DatabaseMaintenanceWindow? maintenanceWindow;
   /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster,
   /// it will be assigned to your default project.&lt;br&gt;&lt;br&gt;Requires `project:assign_resource` scope.
   final String? projectId;
-  /// Optional array value serialized in the `rules` wire field.
   final List<FirewallRule>? rules;
   /// A timestamp referring to the date when the particular version will no longer be supported. If null, the version
   /// does not have an end of life timeline.

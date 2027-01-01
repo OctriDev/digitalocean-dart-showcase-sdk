@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Aggregation across epochs when a run repeats each dataset row k times.
 /// Only populated when epochs &gt; 1; at epochs == 1 every number here would
 /// equal overall_score_percent, so it is omitted rather than duplicated.
@@ -181,23 +180,16 @@ class ApiMetricResultSummary implements SdkJsonModel {
   /// (over row x epoch pairs) so they don't desynchronize from the counts
   /// sitting next to them.
   final double? avgAtKPercent;
-  /// Optional `double`-formatted value serialized in the `cons_at_k_percent` wire field.
   final double? consAtKPercent;
-  /// Optional `string` value serialized in the `description` wire field.
   final String? description;
   /// Rows where the metric failed to score or completed below the threshold.
   final int? failCount;
-  /// Optional `double`-formatted value serialized in the `fail_percent` wire field.
   final double? failPercent;
-  /// Optional `string` value serialized in the `metric_name` wire field.
   final String? metricName;
-  /// Optional `string` value serialized in the `metric_uuid` wire field.
   final String? metricUuid;
-  /// Optional `double`-formatted value serialized in the `pass_at_k_percent` wire field.
   final double? passAtKPercent;
   /// Rows where the metric completed and passed the configured threshold.
   final int? passCount;
-  /// Optional `double`-formatted value serialized in the `pass_percent` wire field.
   final double? passPercent;
   /// Percentage of rows that were skipped for this metric, computed as
   /// skipped_count divided by the total rows the metric saw
@@ -300,7 +292,6 @@ class ApiMetricResultSummary implements SdkJsonModel {
 class ApiPerformanceMetrics implements SdkJsonModel {
   /// Latency metrics for candidate model invocations (in milliseconds).
   final ApiLatencyMetrics? candidateLatency;
-  /// Optional object value serialized in the `token_usage` wire field.
   final ApiTokenUsage? tokenUsage;
 
   const ApiPerformanceMetrics({this.candidateLatency, this.tokenUsage});

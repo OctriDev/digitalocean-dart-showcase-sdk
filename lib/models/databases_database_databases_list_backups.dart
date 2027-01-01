@@ -3,8 +3,6 @@
 
 part of 'databases_database.dart';
 
-// databases_database domain models
-/// Optional object value serialized in the `scheduled_backup_time` wire field.
 class DatabaseBackupsScheduledBackupTime implements SdkJsonModel {
   /// The hour of the day when the backup is scheduled (in UTC).
   final int? backupHour;
@@ -49,11 +47,8 @@ class DatabaseBackupsScheduledBackupTime implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `DatabaseBackups` API schema.
 class DatabaseBackups implements SdkJsonModel {
-  /// Required array value serialized in the `backups` wire field.
   final List<Backup> backups;
-  /// Optional object value serialized in the `scheduled_backup_time` wire field.
   final DatabaseBackupsScheduledBackupTime? scheduledBackupTime;
   /// If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in
   /// progress, this attribute will be hidden.

@@ -3,10 +3,7 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `DropletsSupportedBackupPolicies` API schema.
 class DropletsSupportedBackupPolicies implements SdkJsonModel {
-  /// Optional array value serialized in the `supported_policies` wire field.
   final List<SupportedDropletBackupPolicy>? supportedPolicies;
 
   const DropletsSupportedBackupPolicies({this.supportedPolicies});
@@ -37,7 +34,6 @@ class DropletsSupportedBackupPolicies implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `SupportedDropletBackupPolicy` API schema.
 class SupportedDropletBackupPolicy implements SdkJsonModel {
   /// The name of the Droplet backup plan.
   final String? name;

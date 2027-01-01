@@ -3,8 +3,6 @@
 
 part of 'shared_action.dart';
 
-// shared_action domain models
-/// Typed representation of the `Action` API schema.
 class Action implements SdkJsonModel {
   /// A unique numeric ID that can be used to identify and reference an action.
   final int? id;
@@ -21,7 +19,6 @@ class Action implements SdkJsonModel {
   final int? resourceId;
   /// The type of resource that the action is associated with.
   final String? resourceType;
-  /// Optional object value serialized in the `region` wire field.
   final Region? region;
   /// A human-readable string that is used as a unique identifier for each region.
   final String? regionSlug;
@@ -135,9 +132,7 @@ class ActionLink implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ActionResponse` API schema.
 class ActionResponse implements SdkJsonModel {
-  /// Optional object value serialized in the `action` wire field.
   final Action? action;
 
   const ActionResponse({this.action});

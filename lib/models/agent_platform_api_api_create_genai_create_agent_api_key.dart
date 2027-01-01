@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
-/// Typed representation of the `ApiCreateAgentAPIKeyInputPublic` API schema.
 class ApiCreateAgentAPIKeyInputPublic implements SdkJsonModel {
   /// Agent id
   final String? agentUuid;
@@ -36,7 +34,6 @@ class ApiCreateAgentAPIKeyInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiCreateAgentAPIKeyOutput` API schema.
 class ApiCreateAgentAPIKeyOutput implements SdkJsonModel {
   /// Agent API Key Info
   final ApiAgentAPIKeyInfo? apiKeyInfo;

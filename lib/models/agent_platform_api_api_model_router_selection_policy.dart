@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// Selection policy preference for choosing among assigned models.
 class ApiModelRouterSelectionPolicy implements SdkJsonModel {
   /// One of: none, cheapest, fastest

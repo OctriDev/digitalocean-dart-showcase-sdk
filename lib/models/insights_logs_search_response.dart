@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// Response body for a logs search.
 class LogsSearchResponse implements SdkJsonModel {
   /// Matching log records. Omitted when no records match.

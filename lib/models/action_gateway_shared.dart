@@ -3,7 +3,6 @@
 
 part of 'action_gateway.dart';
 
-// action_gateway domain models
 /// Empty.
 class EmptyResponse implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;

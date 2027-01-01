@@ -3,10 +3,7 @@
 
 part of 'agent_platform_api_api_create.dart';
 
-// agent_platform_api_api_create domain models
-/// Typed representation of the `ApiCreateEvaluationTestCaseInputPublic` API schema.
 class ApiCreateEvaluationTestCaseInputPublic implements SdkJsonModel {
-  /// Optional `string` value serialized in the `agent_workspace_name` wire field.
   final String? agentWorkspaceName;
   /// Dataset against which the test‑case is executed.
   final String? datasetUuid;
@@ -16,7 +13,6 @@ class ApiCreateEvaluationTestCaseInputPublic implements SdkJsonModel {
   final List<String>? metrics;
   /// Name of the test case.
   final String? name;
-  /// Optional object value serialized in the `star_metric` wire field.
   final ApiStarMetric? starMetric;
   /// The workspace uuid.
   final String? workspaceUuid;
@@ -87,7 +83,6 @@ class ApiCreateEvaluationTestCaseInputPublic implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ApiCreateEvaluationTestCaseOutput` API schema.
 class ApiCreateEvaluationTestCaseOutput implements SdkJsonModel {
   /// Test‑case UUID.
   final String? testCaseUuid;

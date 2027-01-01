@@ -56,7 +56,6 @@ Future<VolumeActionResponse> volumeActionsPost(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve all actions that have been executed on a volume, send a GET request to `/v2/volumes/$VOLUME_ID/actions`.
 ///
 /// [volumeId] The ID of the block storage volume.
@@ -91,7 +90,6 @@ Future<VolumeActions> volumeActionsList(ClientConfig config,
           }))
       .data;
 }
-
 
 /// Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the action to
 /// perform and provide the corresponding Droplet or size details, along with the volume's region. Use `page` and
@@ -149,7 +147,6 @@ Future<VolumeActionResponse> volumeActionsPostById(ClientConfig config,
       .data;
 }
 
-
 /// To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
 ///
 /// [volumeId] The ID of the block storage volume.
@@ -174,7 +171,7 @@ Future<VolumeActionResponse> volumeActionsGet(ClientConfig config,
 
   return (await sdkRequest<VolumeActionResponse>('GET',
           '/v2/volumes/${SdkUtils.pathSegment('volume_id', volumeId)}/actions'
-'/${SdkUtils.pathSegment('action_id', actionId)}',
+              '/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'volumeActionsGet',

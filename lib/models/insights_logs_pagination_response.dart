@@ -3,7 +3,6 @@
 
 part of 'insights_logs.dart';
 
-// insights_logs domain models
 /// Pagination response.
 class LogsPaginationResponse implements SdkJsonModel {
   /// Whether more results are available.

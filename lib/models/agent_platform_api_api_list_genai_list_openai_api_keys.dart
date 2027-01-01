@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
 /// ListOpenAIAPIKeysOutput is used to return the list of OpenAI API keys for a specific agent.
 class ApiListOpenAIAPIKeysOutput implements SdkJsonModel {
   /// Api key infos

@@ -3,13 +3,9 @@
 
 part of 'tags.dart';
 
-// tags domain models
-/// Typed representation of the `TagsAll` API schema.
 class TagsAll implements SdkJsonModel {
   final List<Tags>? tags;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const TagsAll({this.tags, this.links, required this.meta});

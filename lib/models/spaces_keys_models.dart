@@ -3,8 +3,6 @@
 
 part of 'spaces_keys.dart';
 
-// spaces_keys domain models
-/// Typed representation of the `Grant` API schema.
 class Grant implements SdkJsonModel {
   /// The name of the bucket.
   final String bucket;
@@ -32,7 +30,6 @@ class Grant implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Key` API schema.
 class Key implements SdkJsonModel {
   /// The access key's name.
   final String? name;
@@ -75,9 +72,7 @@ class Key implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KeyCreate` API schema.
 class KeyCreate implements SdkJsonModel {
-  /// Optional API value serialized in the `key` wire field.
   final KeyCreateResponse? key;
 
   const KeyCreate({this.key});
@@ -98,7 +93,6 @@ class KeyCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KeyCreateResponse` API schema.
 class KeyCreateResponse implements SdkJsonModel {
   /// The secret key used to access the bucket. We return secret keys only once upon creation. Make sure to copy the key
   /// and securely store it.
@@ -154,7 +148,6 @@ class KeyCreateResponse implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KeyGet` API schema.
 class KeyGet implements SdkJsonModel {
   final List<Key>? keys;
 
@@ -176,12 +169,9 @@ class KeyGet implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KeyList` API schema.
 class KeyList implements SdkJsonModel {
   final List<Key>? keys;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const KeyList({this.keys, this.links, required this.meta});
@@ -215,7 +205,6 @@ class KeyList implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KeyRequest` API schema.
 class KeyRequest implements SdkJsonModel {
   /// The access key's name.
   final String? name;
@@ -243,9 +232,7 @@ class KeyRequest implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `KeyUpdate` API schema.
 class KeyUpdate implements SdkJsonModel {
-  /// Optional object value serialized in the `key` wire field.
   final Key? key;
 
   const KeyUpdate({this.key});

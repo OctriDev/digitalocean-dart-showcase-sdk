@@ -3,8 +3,6 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `AutoscalePool` API schema.
 class AutoscalePool implements SdkJsonModel {
   /// A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool
   /// creation.
@@ -14,9 +12,7 @@ class AutoscalePool implements SdkJsonModel {
   /// The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource
   /// utilization or static configuration).
   final AutoscalePoolConfig config;
-  /// Required object value serialized in the `droplet_template` wire field.
   final AutoscalePoolDropletTemplate dropletTemplate;
-  /// Optional object value serialized in the `current_utilization` wire field.
   final CurrentUtilization? currentUtilization;
   /// A time value given in ISO8601 combined date and time format that represents when the autoscale pool was created.
   final String createdAt;

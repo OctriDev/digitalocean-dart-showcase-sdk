@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_evaluation.dart';
 
-// agent_platform_api_api_evaluation domain models
 /// Pricing breakdown for an evaluation run.
 class ApiEvaluationPricing implements SdkJsonModel {
   /// Currency code (e.g., "USD").

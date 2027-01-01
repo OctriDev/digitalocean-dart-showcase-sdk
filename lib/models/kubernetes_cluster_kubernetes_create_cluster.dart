@@ -3,10 +3,7 @@
 
 part of 'kubernetes_cluster.dart';
 
-// kubernetes_cluster domain models
-/// Typed representation of the `ClusterCreate` API schema.
 class ClusterCreate implements SdkJsonModel {
-  /// Optional object value serialized in the `kubernetes_cluster` wire field.
   final Cluster? kubernetesCluster;
 
   const ClusterCreate({this.kubernetesCluster});
@@ -32,7 +29,6 @@ class ClusterCreate implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ClusterRequest` API schema.
 class ClusterRequest implements SdkJsonModel {
   /// A human-readable name for a Kubernetes cluster.
   final String name;

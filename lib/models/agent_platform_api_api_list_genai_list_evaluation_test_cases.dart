@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListEvaluationTestCasesOutput` API schema.
 class ApiListEvaluationTestCasesOutput implements SdkJsonModel {
   /// Alternative way of authentication for internal usage only - should not be exposed to public api
   final List<ApiEvaluationTestCase>? evaluationTestCases;

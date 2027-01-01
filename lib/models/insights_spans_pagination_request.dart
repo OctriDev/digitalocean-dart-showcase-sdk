@@ -3,7 +3,6 @@
 
 part of 'insights_spans.dart';
 
-// insights_spans domain models
 /// Limits the number of spans returned.
 class SpansPaginationRequest implements SdkJsonModel {
   /// Maximum number of spans to return. Defaults to 100 and must be between 1 and 1000.

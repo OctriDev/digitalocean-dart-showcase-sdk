@@ -3,13 +3,9 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
-/// Typed representation of the `AllFirewalls` API schema.
 class AllFirewalls implements SdkJsonModel {
   final List<Firewall>? firewalls;
-  /// Optional object value serialized in the `links` wire field.
   final PageLinks? links;
-  /// Required API value serialized in the `meta` wire field.
   final MetaProperties meta;
 
   const AllFirewalls({this.firewalls, this.links, required this.meta});

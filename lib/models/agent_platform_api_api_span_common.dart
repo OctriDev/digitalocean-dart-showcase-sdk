@@ -3,16 +3,12 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// Common optional fields shared by all span types
 class ApiSpanCommon implements SdkJsonModel {
-  /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
   final String? createdAt;
-  /// Optional `int64`-formatted value serialized in the `duration_ns` wire field.
   final String? durationNs;
   /// Arbitrary structured metadata
   final Map<String, String>? metadata;
-  /// Optional `int32`-formatted value serialized in the `status_code` wire field.
   final int? statusCode;
   /// Free-form tags for filtering/grouping
   final List<String>? tags;

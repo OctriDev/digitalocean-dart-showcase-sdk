@@ -3,7 +3,6 @@
 
 part of 'insights_traces.dart';
 
-// insights_traces domain models
 /// A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used.
 class TracesTimeInstant implements SdkJsonModel {
   /// An absolute timestamp, either RFC3339 (with optional fractional seconds) or a Unix epoch integer as a decimal

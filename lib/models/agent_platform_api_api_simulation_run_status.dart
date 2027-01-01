@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_simulation.dart';
 
-// agent_platform_api_api_simulation domain models
 /// Lifecycle status of a simulation run.
 ///  - SIMULATION_RUN_STATUS_PENDING: Accepted and queued, not yet executing.
 ///  - SIMULATION_RUN_STATUS_RUNNING: Episodes are executing.

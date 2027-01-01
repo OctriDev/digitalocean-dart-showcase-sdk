@@ -3,8 +3,6 @@
 
 part of 'databases.dart';
 
-// databases domain models
-/// Typed representation of the `Backup` API schema.
 class Backup implements SdkJsonModel {
   /// A time value given in ISO8601 combined date and time format at which the backup was created.
   final String createdAt;

@@ -3,22 +3,14 @@
 
 part of 'agent_platform_api_api.dart';
 
-// agent_platform_api_api domain models
 /// An alternative way to provide auth information. for internal use only.
 class ApiAuditHeader implements SdkJsonModel {
-  /// Optional `uint64`-formatted value serialized in the `actor_id` wire field.
   final String? actorId;
-  /// Optional `string` value serialized in the `actor_ip` wire field.
   final String? actorIp;
-  /// Optional `string` value serialized in the `actor_uuid` wire field.
   final String? actorUuid;
-  /// Optional `string` value serialized in the `context_urn` wire field.
   final String? contextUrn;
-  /// Optional `string` value serialized in the `origin_application` wire field.
   final String? originApplication;
-  /// Optional `uint64`-formatted value serialized in the `user_id` wire field.
   final String? userId;
-  /// Optional `string` value serialized in the `user_uuid` wire field.
   final String? userUuid;
 
   const ApiAuditHeader({

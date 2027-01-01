@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
 /// Information about a deleted model router
 class ApiDeleteModelRouterOutput implements SdkJsonModel {
   /// The id of the deleted model router

@@ -3,7 +3,6 @@
 
 part of 'webhook_notification_config.dart';
 
-// webhook_notification_config domain models
 /// Generic HTTPS webhook notification channel configuration for create and
 /// update requests. The URL must use HTTPS and must not include userinfo.
 /// Optionally configure either `basic_auth` or `bearer_token` (not both),

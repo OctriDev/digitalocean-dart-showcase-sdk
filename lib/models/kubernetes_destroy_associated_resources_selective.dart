@@ -3,7 +3,6 @@
 
 part of 'kubernetes.dart';
 
-// kubernetes domain models
 /// An object containing the IDs of resources to be destroyed along with their associated with a Kubernetes cluster.
 class DestroyAssociatedKubernetesResources implements SdkJsonModel {
   /// A list of IDs for associated load balancers to destroy along with the cluster.

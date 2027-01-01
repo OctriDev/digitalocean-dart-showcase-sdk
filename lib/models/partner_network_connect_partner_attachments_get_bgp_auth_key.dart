@@ -3,8 +3,6 @@
 
 part of 'partner_network_connect.dart';
 
-// partner_network_connect domain models
-/// Typed representation of the `SinglePartnerAttachmentBgpAuthKey` API schema.
 class SinglePartnerAttachmentBgpAuthKey implements SdkJsonModel {
   final Map<String, dynamic>? bgpAuthKey;
 

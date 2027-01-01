@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_get.dart';
 
-// agent_platform_api_api_get domain models
-/// Typed representation of the `ApiGetScheduledIndexingOutput` API schema.
 class ApiGetScheduledIndexingOutput implements SdkJsonModel {
   /// Metadata for scheduled indexing entries
   final ApiScheduledIndexingInfo? indexingInfo;

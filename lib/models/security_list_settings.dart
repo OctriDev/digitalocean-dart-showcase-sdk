@@ -3,7 +3,6 @@
 
 part of 'security.dart';
 
-// security domain models
 /// Resources moving to a tier at a given effective time.
 class PlanDowngrades implements SdkJsonModel {
   /// URNs of resources that will be downgraded.
@@ -35,9 +34,7 @@ class PlanDowngrades implements SdkJsonModel {
   };
 }
 
-/// Optional object value serialized in the `settings` wire field.
 class SettingsSettings implements SdkJsonModel {
-  /// Optional object value serialized in the `suppressions` wire field.
   final SuppressedResourceRoot? suppressions;
 
   const SettingsSettings({this.suppressions});
@@ -91,13 +88,9 @@ class SettingsTierCoverageValue implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `Settings` API schema.
 class Settings implements SdkJsonModel {
-  /// Optional object value serialized in the `settings` wire field.
   final SettingsSettings? settings;
-  /// Optional object value serialized in the `tier_coverage` wire field.
   final Map<String, SettingsTierCoverageValue>? tierCoverage;
-  /// Optional object value serialized in the `plan_downgrades` wire field.
   final Map<String, PlanDowngrades>? planDowngrades;
 
   const Settings({this.settings, this.tierCoverage, this.planDowngrades});

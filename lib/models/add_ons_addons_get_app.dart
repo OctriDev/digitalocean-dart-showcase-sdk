@@ -3,10 +3,7 @@
 
 part of 'add_ons.dart';
 
-// add_ons domain models
-/// Typed representation of the `AddonsGetApp` API schema.
 class AddonsGetApp implements SdkJsonModel {
-  /// Optional array value serialized in the `apps` wire field.
   final List<AddonsAppInfo>? apps;
 
   const AddonsGetApp({this.apps});

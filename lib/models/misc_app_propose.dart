@@ -3,8 +3,6 @@
 
 part of 'misc.dart';
 
-// misc domain models
-/// Typed representation of the `AppPropose` API schema.
 class AppPropose implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpec spec;

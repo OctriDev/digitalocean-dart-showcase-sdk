@@ -3,8 +3,6 @@
 
 part of 'apps_apps.dart';
 
-// apps_apps domain models
-/// Typed representation of the `AppsStringMatch` API schema.
 class AppsStringMatch implements SdkJsonModel {
   /// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will
   /// be serialized explicitly rather than being omitted from the payload.

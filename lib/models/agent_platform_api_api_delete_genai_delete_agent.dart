@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_delete.dart';
 
-// agent_platform_api_api_delete domain models
 /// Info about a deleted agent
 class ApiDeleteAgentOutput implements SdkJsonModel {
   /// An Agent

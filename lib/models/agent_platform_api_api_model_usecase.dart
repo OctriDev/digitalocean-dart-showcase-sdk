@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_model.dart';
 
-// agent_platform_api_api_model domain models
 /// - MODEL_USECASE_UNKNOWN: The use case of the model is unknown
 ///  - MODEL_USECASE_AGENT: The model maybe used in an agent
 ///  - MODEL_USECASE_FINETUNED: The model maybe used for fine tuning

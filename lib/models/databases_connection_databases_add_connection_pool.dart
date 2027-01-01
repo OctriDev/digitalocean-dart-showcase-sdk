@@ -3,8 +3,6 @@
 
 part of 'databases_connection.dart';
 
-// databases_connection domain models
-/// Optional API value serialized in the `private_connection` wire field.
 class ConnectionPoolRequestPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -84,7 +82,6 @@ class ConnectionPoolRequestPrivateConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `standby_connection` wire field.
 class ConnectionPoolRequestStandbyConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -164,7 +161,6 @@ class ConnectionPoolRequestStandbyConnection implements SdkJsonModel {
   };
 }
 
-/// Optional API value serialized in the `standby_private_connection` wire field.
 class ConnectionPoolRequestStandbyPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
@@ -244,7 +240,6 @@ class ConnectionPoolRequestStandbyPrivateConnection implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `ConnectionPoolRequest` API schema.
 class ConnectionPoolRequest implements SdkJsonModel {
   /// A unique name for the connection pool. Must be between 3 and 60 characters.
   final String name;
@@ -261,13 +256,9 @@ class ConnectionPoolRequest implements SdkJsonModel {
   /// The name of the user for use with the connection pool. When excluded, all sessions connect to the database as the
   /// inbound user.
   final String? user;
-  /// Optional API value serialized in the `connection` wire field.
   final DatabaseConnectionRequest? connection;
-  /// Optional API value serialized in the `private_connection` wire field.
   final DatabaseConnection? privateConnection;
-  /// Optional API value serialized in the `standby_connection` wire field.
   final DatabaseConnection? standbyConnection;
-  /// Optional API value serialized in the `standby_private_connection` wire field.
   final DatabaseConnection? standbyPrivateConnection;
 
   const ConnectionPoolRequest({

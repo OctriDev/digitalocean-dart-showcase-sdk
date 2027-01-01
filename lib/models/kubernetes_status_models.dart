@@ -3,8 +3,6 @@
 
 part of 'kubernetes_status.dart';
 
-// kubernetes_status domain models
-/// Typed representation of the `StatusMessages` API schema.
 class StatusMessages implements SdkJsonModel {
   /// Status information about the cluster which impacts it's lifecycle.
   final String? message;
@@ -32,9 +30,7 @@ class StatusMessages implements SdkJsonModel {
   };
 }
 
-/// Typed representation of the `StatusMessagesResponse` API schema.
 class StatusMessagesResponse implements SdkJsonModel {
-  /// Optional array value serialized in the `messages` wire field.
   final List<StatusMessages>? messages;
 
   const StatusMessagesResponse({this.messages});

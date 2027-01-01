@@ -3,8 +3,6 @@
 
 part of 'agent_platform_api_api_list.dart';
 
-// agent_platform_api_api_list domain models
-/// Typed representation of the `ApiListAgentAPIKeysOutput` API schema.
 class ApiListAgentAPIKeysOutput implements SdkJsonModel {
   /// Api key infos
   final List<ApiAgentAPIKeyInfo>? apiKeyInfos;

@@ -3,15 +3,12 @@
 
 part of 'droplet_autoscale_pools.dart';
 
-// droplet_autoscale_pools domain models
-/// Typed representation of the `AutoscalePoolCreate` API schema.
 class AutoscalePoolCreate implements SdkJsonModel {
   /// The human-readable name of the autoscale pool. This field cannot be updated
   final String name;
   /// The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by resource
   /// utilization or static configuration).
   final AutoscalePoolCreateConfig config;
-  /// Required object value serialized in the `droplet_template` wire field.
   final AutoscalePoolDropletTemplate dropletTemplate;
 
   const AutoscalePoolCreate({required this.name, required this.config, required this.dropletTemplate});

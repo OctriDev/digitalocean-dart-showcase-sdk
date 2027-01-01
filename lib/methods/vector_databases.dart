@@ -31,7 +31,6 @@ Future<VectordbListVectorDBsResponse> vectorDatabasesList(ClientConfig config,
       .data;
 }
 
-
 /// To create a vector database, send a POST request to `/v2/vector-databases`. The response body contains a JSON object
 /// with a `vector_db` key holding the newly created database. Its initial `status` is `creating` and changes to
 /// `active` once the database is ready to receive traffic.
@@ -72,7 +71,6 @@ Future<VectordbCreateVectorDBResponse>
       .data;
 }
 
-
 /// To show information about an existing vector database, send a GET request to `/v2/vector-databases/{id}`. The
 /// response body contains a JSON object with a `vector_db` key holding the standard vector database attributes,
 /// including an embedded `endpoints` object with the connection information needed to access the database.
@@ -95,7 +93,6 @@ Future<VectordbGetVectorDBResponse> vectorDatabasesGet(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To update an existing vector database, send a PUT request to `/v2/vector-databases/{id}`. The response body contains
 /// a JSON object with a `vector_db` key holding the updated vector database.
@@ -132,7 +129,6 @@ Future<VectordbUpdateVectorDBResponse>
       .data;
 }
 
-
 /// To delete a vector database, send a DELETE request to `/v2/vector-databases/{id}`. Deleting a vector database is
 /// irreversible and destroys the underlying instance along with its data.
 ///
@@ -154,7 +150,6 @@ Future<void> vectorDatabasesDelete(ClientConfig config,
           }))
       .data;
 }
-
 
 /// To list the available backups for a vector database, send a GET request to `/v2/vector-databases/{id}/backups`. Only
 /// backups with a status of `SUCCESS` are returned.
@@ -178,7 +173,6 @@ Future<VectordbListBackupsResponse> vectorDatabasesListBackups(ClientConfig conf
       .data;
 }
 
-
 /// To check the status of a restore operation, send a GET request to
 /// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The response body contains the current status of the
 /// restore.
@@ -192,7 +186,7 @@ Future<VectordbGetRestoreStatusResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<VectordbGetRestoreStatusResponse>('GET',
           '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}/backups'
-'/${SdkUtils.pathSegment('backup_id', backupId)}/restore',
+              '/${SdkUtils.pathSegment('backup_id', backupId)}/restore',
           config: config,
           operationId: 'vectorDatabasesGetRestoreStatus',
           fromJsonRaw: (value) => VectordbGetRestoreStatusResponse.fromJson(value as Map<String, dynamic>),
@@ -206,7 +200,6 @@ Future<VectordbGetRestoreStatusResponse>
           }))
       .data;
 }
-
 
 /// To restore a vector database from a backup, send a POST request to
 /// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The restore runs asynchronously; use the restore-status
@@ -225,7 +218,7 @@ Future<VectordbRestoreBackupResponse>
         RequestOptions? requestOptions}) async {
   return (await sdkRequest<VectordbRestoreBackupResponse>('POST',
           '/v2/vector-databases/${SdkUtils.pathSegment('id', id)}/backups'
-'/${SdkUtils.pathSegment('backup_id', backupId)}/restore',
+              '/${SdkUtils.pathSegment('backup_id', backupId)}/restore',
           config: config,
           body: {
             'backup_id': SdkUtils.optional(backupId_2),
@@ -243,7 +236,6 @@ Future<VectordbRestoreBackupResponse>
           }))
       .data;
 }
-
 
 /// To retrieve the admin credentials for a vector database, send a GET request to
 /// `/v2/vector-databases/{id}/credentials`. The response body contains the `user_id` and `api_token` for the admin user
@@ -267,7 +259,6 @@ Future<VectordbGetVectorDBAdminCredentialsResponse> vectorDatabasesGetCredential
           }))
       .data;
 }
-
 
 /// To resize a vector database, send a POST request to `/v2/vector-databases/{id}/resize`. This changes the database's
 /// resource tier. The response body contains a JSON object with the updated vector database.
@@ -300,7 +291,6 @@ Future<VectordbResizeVectorDBResponse>
           }))
       .data;
 }
-
 
 /// To update the tags on a vector database, send a PUT request to `/v2/vector-databases/{id}/tags`. The supplied set of
 /// tags replaces the database's existing tags.

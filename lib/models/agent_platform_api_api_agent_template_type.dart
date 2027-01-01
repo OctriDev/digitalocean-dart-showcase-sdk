@@ -3,7 +3,6 @@
 
 part of 'agent_platform_api_api_agent.dart';
 
-// agent_platform_api_api_agent domain models
 /// - AGENT_TEMPLATE_TYPE_STANDARD: The standard agent template
 ///  - AGENT_TEMPLATE_TYPE_ONE_CLICK: The one click agent template
 final class ApiAgentTemplateType {

@@ -3,8 +3,6 @@
 
 part of 'monitoring.dart';
 
-// monitoring domain models
-/// Typed representation of the `Alerts` API schema.
 class Alerts implements SdkJsonModel {
   /// An email to notify on an alert trigger.
   final List<String> email;

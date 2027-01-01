@@ -3,7 +3,6 @@
 
 part of 'droplets.dart';
 
-// droplets domain models
 sealed class DropletCreateRequestImage extends SdkUnion {
   const DropletCreateRequestImage();
   factory DropletCreateRequestImage.fromJson(Object? json) {
