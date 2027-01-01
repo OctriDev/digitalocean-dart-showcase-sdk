@@ -7,38 +7,54 @@ part of 'action_gateway_provider.dart';
 class ProviderHealth implements SdkJsonModel {
   /// Provider ID.
   final String? provider;
+
   /// Metrics over the window.
   final HealthMetrics? health;
 
   const ProviderHealth({this.provider, this.health});
 
-  ProviderHealth Function({String? provider, HealthMetrics? health}) get copyWith => _copyWith;
+  ProviderHealth Function({String? provider, HealthMetrics? health})
+      get copyWith => _copyWith;
 
-  ProviderHealth _copyWith({Object? provider = sdkOmittedValue, Object? health = sdkOmittedValue}) => ProviderHealth(
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String?,
-    health: identical(health, sdkOmittedValue) ? this.health : health as HealthMetrics?,
-  );
+  ProviderHealth _copyWith(
+          {Object? provider = sdkOmittedValue,
+          Object? health = sdkOmittedValue}) =>
+      ProviderHealth(
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String?,
+        health: identical(health, sdkOmittedValue)
+            ? this.health
+            : health as HealthMetrics?,
+      );
 
-  factory ProviderHealth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProviderHealth(
-    provider: json['provider'] as String?,
-    health: json['health'] != null ? HealthMetrics.fromJson(json['health'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ProviderHealth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ProviderHealth(
+        provider: json['provider'] as String?,
+        health: json['health'] != null
+            ? HealthMetrics.fromJson(json['health'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (provider case final value?) 'provider': value,
-    if (health case final value?) 'health': value.toJson(),
-  };
+        if (provider case final value?) 'provider': value,
+        if (health case final value?) 'health': value.toJson(),
+      };
 }
 
 /// Describes a catalog provider and how to authenticate to it.
 class ProviderSummary implements SdkJsonModel {
   /// Provider slug, used as provider when creating a connection or a provider credential.
   final String? name;
+
   /// Human-readable provider name.
   final String? displayName;
+
   /// Provider description.
   final String? description;
+
   /// Credential kinds the provider accepts, sorted:
   /// none|oauth|`shared_api_key`|unknown|`user_oauth_app`|`user_token`.
   /// `none` means the provider needs no credential. `oauth` means users can connect through
@@ -49,22 +65,28 @@ class ProviderSummary implements SdkJsonModel {
   /// `unknown` means the provider declares no kind this API recognizes, including an OAuth provider whose
   /// shared application is not available. It is never paired with another kind.
   final List<String>? authTypes;
+
   /// Deprecated: read `auth_types`, since a provider may accept more than one credential kind. This is the first entry
   /// of `auth_types` other than `none`, or `none` when that is the only entry.
   final String? authType;
+
   /// The OAuth scopes a connection may request; a connection that requests none gets all of them. Set only when
   /// `auth_types` contains `oauth` or `user_oauth_app`.
   final List<String>? scopes;
+
   /// Non-sensitive values collected when creating a connection. Set only when `auth_types` contains `oauth` or
   /// `user_oauth_app`.
   final List<ConnectionParameterSpec>? connectionParameters;
+
   /// Non-secret values collected when registering an API key provider credential. They are validated against the
   /// provider's declaration and used to derive the credential's `base_url`; callers cannot supply header names or
   /// arbitrary destinations.
   final List<ConnectionParameterSpec>? credentialParameters;
+
   /// Callback URL a team must register with the provider when it creates its own OAuth client. It is the same for every
   /// provider and cannot be changed per credential. Empty unless `auth_types` contains `user_oauth_app`.
   final String? oauthRedirectUrl;
+
   /// HTTPS page at the provider where a team creates that OAuth client, such as its developer console or setup guide.
   /// Empty unless `auth_types` contains `user_oauth_app` and the provider declares one.
   final String? oauthClientSetupUrl;
@@ -106,59 +128,86 @@ class ProviderSummary implements SdkJsonModel {
     Object? credentialParameters = sdkOmittedValue,
     Object? oauthRedirectUrl = sdkOmittedValue,
     Object? oauthClientSetupUrl = sdkOmittedValue,
-  }) => ProviderSummary(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    authTypes: identical(authTypes, sdkOmittedValue) ? this.authTypes : authTypes as List<String>?,
-    authType: identical(authType, sdkOmittedValue) ? this.authType : authType as String?,
-    scopes: identical(scopes, sdkOmittedValue) ? this.scopes : scopes as List<String>?,
-    connectionParameters: identical(
-      connectionParameters,
-      sdkOmittedValue,
-    ) ? this.connectionParameters : connectionParameters as List<ConnectionParameterSpec>?,
-    credentialParameters: identical(
-      credentialParameters,
-      sdkOmittedValue,
-    ) ? this.credentialParameters : credentialParameters as List<ConnectionParameterSpec>?,
-    oauthRedirectUrl: identical(
-      oauthRedirectUrl,
-      sdkOmittedValue,
-    ) ? this.oauthRedirectUrl : oauthRedirectUrl as String?,
-    oauthClientSetupUrl: identical(
-      oauthClientSetupUrl,
-      sdkOmittedValue,
-    ) ? this.oauthClientSetupUrl : oauthClientSetupUrl as String?,
-  );
+  }) =>
+      ProviderSummary(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        authTypes: identical(authTypes, sdkOmittedValue)
+            ? this.authTypes
+            : authTypes as List<String>?,
+        authType: identical(authType, sdkOmittedValue)
+            ? this.authType
+            : authType as String?,
+        scopes: identical(scopes, sdkOmittedValue)
+            ? this.scopes
+            : scopes as List<String>?,
+        connectionParameters: identical(
+          connectionParameters,
+          sdkOmittedValue,
+        )
+            ? this.connectionParameters
+            : connectionParameters as List<ConnectionParameterSpec>?,
+        credentialParameters: identical(
+          credentialParameters,
+          sdkOmittedValue,
+        )
+            ? this.credentialParameters
+            : credentialParameters as List<ConnectionParameterSpec>?,
+        oauthRedirectUrl: identical(
+          oauthRedirectUrl,
+          sdkOmittedValue,
+        )
+            ? this.oauthRedirectUrl
+            : oauthRedirectUrl as String?,
+        oauthClientSetupUrl: identical(
+          oauthClientSetupUrl,
+          sdkOmittedValue,
+        )
+            ? this.oauthClientSetupUrl
+            : oauthClientSetupUrl as String?,
+      );
 
-  factory ProviderSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProviderSummary(
-    name: json['name'] as String?,
-    displayName: json['display_name'] as String?,
-    description: json['description'] as String?,
-    authTypes: (json['auth_types'] as List?)?.map((e) => e as String).toList(),
-    authType: json['auth_type'] as String?,
-    scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
-    connectionParameters: (json['connection_parameters'] as List?)?.map(
-      (e) => ConnectionParameterSpec.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    credentialParameters: (json['credential_parameters'] as List?)?.map(
-      (e) => ConnectionParameterSpec.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    oauthRedirectUrl: json['oauth_redirect_url'] as String?,
-    oauthClientSetupUrl: json['oauth_client_setup_url'] as String?,
-  ), json);
+  factory ProviderSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ProviderSummary(
+        name: json['name'] as String?,
+        displayName: json['display_name'] as String?,
+        description: json['description'] as String?,
+        authTypes:
+            (json['auth_types'] as List?)?.map((e) => e as String).toList(),
+        authType: json['auth_type'] as String?,
+        scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
+        connectionParameters: (json['connection_parameters'] as List?)
+            ?.map((e) =>
+                ConnectionParameterSpec.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        credentialParameters: (json['credential_parameters'] as List?)
+            ?.map((e) =>
+                ConnectionParameterSpec.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        oauthRedirectUrl: json['oauth_redirect_url'] as String?,
+        oauthClientSetupUrl: json['oauth_client_setup_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (displayName case final value?) 'display_name': value,
-    if (description case final value?) 'description': value,
-    if (authTypes case final value?) 'auth_types': value,
-    if (authType case final value?) 'auth_type': value,
-    if (scopes case final value?) 'scopes': value,
-    if (connectionParameters case final value?) 'connection_parameters': value.map((item) => item.toJson()).toList(),
-    if (credentialParameters case final value?) 'credential_parameters': value.map((item) => item.toJson()).toList(),
-    if (oauthRedirectUrl case final value?) 'oauth_redirect_url': value,
-    if (oauthClientSetupUrl case final value?) 'oauth_client_setup_url': value,
-  };
+        if (name case final value?) 'name': value,
+        if (displayName case final value?) 'display_name': value,
+        if (description case final value?) 'description': value,
+        if (authTypes case final value?) 'auth_types': value,
+        if (authType case final value?) 'auth_type': value,
+        if (scopes case final value?) 'scopes': value,
+        if (connectionParameters case final value?)
+          'connection_parameters': value.map((item) => item.toJson()).toList(),
+        if (credentialParameters case final value?)
+          'credential_parameters': value.map((item) => item.toJson()).toList(),
+        if (oauthRedirectUrl case final value?) 'oauth_redirect_url': value,
+        if (oauthClientSetupUrl case final value?)
+          'oauth_client_setup_url': value,
+      };
 }

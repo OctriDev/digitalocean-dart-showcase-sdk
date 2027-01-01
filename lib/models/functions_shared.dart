@@ -6,16 +6,21 @@ part of 'functions.dart';
 class AccessKey implements SdkJsonModel {
   /// The access key's unique identifier with prefix 'dof_v1_'.
   final String? id;
+
   /// The access key's name.
   final String? name;
+
   /// When the key expires (null for non-expiring keys).
   final String? expiresAt;
+
   /// The date and time the key was created.
   final String? createdAt;
+
   /// The date and time the key was last updated.
   final String? updatedAt;
 
-  const AccessKey({this.id, this.name, this.expiresAt, this.createdAt, this.updatedAt});
+  const AccessKey(
+      {this.id, this.name, this.expiresAt, this.createdAt, this.updatedAt});
 
   AccessKey Function({
     String? id,
@@ -31,30 +36,39 @@ class AccessKey implements SdkJsonModel {
     Object? expiresAt = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => AccessKey(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      AccessKey(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory AccessKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessKey(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory AccessKey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AccessKey(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        expiresAt: json['expires_at'] as String?,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 class NamespaceCreated implements SdkJsonModel {
@@ -62,37 +76,54 @@ class NamespaceCreated implements SdkJsonModel {
 
   const NamespaceCreated({this.namespace});
 
-  NamespaceCreated Function({NamespaceInfo? namespace}) get copyWith => _copyWith;
+  NamespaceCreated Function({NamespaceInfo? namespace}) get copyWith =>
+      _copyWith;
 
-  NamespaceCreated _copyWith({Object? namespace = sdkOmittedValue}) => NamespaceCreated(
-    namespace: identical(namespace, sdkOmittedValue) ? this.namespace : namespace as NamespaceInfo?,
-  );
+  NamespaceCreated _copyWith({Object? namespace = sdkOmittedValue}) =>
+      NamespaceCreated(
+        namespace: identical(namespace, sdkOmittedValue)
+            ? this.namespace
+            : namespace as NamespaceInfo?,
+      );
 
-  factory NamespaceCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NamespaceCreated(
-    namespace: json['namespace'] != null ? NamespaceInfo.fromJson(json['namespace'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NamespaceCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NamespaceCreated(
+            namespace: json['namespace'] != null
+                ? NamespaceInfo.fromJson(
+                    json['namespace'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (namespace case final value?) 'namespace': value.toJson(),
-  };
+        if (namespace case final value?) 'namespace': value.toJson(),
+      };
 }
 
 class NamespaceInfo implements SdkJsonModel {
   /// The namespace's API hostname. Each function in a namespace is provided an endpoint at the namespace's hostname.
   final String? apiHost;
+
   /// A unique string format of UUID with a prefix fn-.
   final String? namespace;
+
   /// UTC time string.
   final String? createdAt;
+
   /// UTC time string.
   final String? updatedAt;
+
   /// The namespace's unique name.
   final String? label;
+
   /// The namespace's datacenter region.
   final String? region;
+
   /// The namespace's Universally Unique Identifier.
   final String? uuid;
+
   /// A random alpha numeric string. This key is used in conjunction with the namespace's UUID to authenticate
   /// a user to use the namespace via `doctl`, DigitalOcean's official CLI.
   final String? key;
@@ -128,39 +159,53 @@ class NamespaceInfo implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
     Object? key = sdkOmittedValue,
-  }) => NamespaceInfo(
-    apiHost: identical(apiHost, sdkOmittedValue) ? this.apiHost : apiHost as String?,
-    namespace: identical(namespace, sdkOmittedValue) ? this.namespace : namespace as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-  );
+  }) =>
+      NamespaceInfo(
+        apiHost: identical(apiHost, sdkOmittedValue)
+            ? this.apiHost
+            : apiHost as String?,
+        namespace: identical(namespace, sdkOmittedValue)
+            ? this.namespace
+            : namespace as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+      );
 
-  factory NamespaceInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NamespaceInfo(
-    apiHost: json['api_host'] as String?,
-    namespace: json['namespace'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    label: json['label'] as String?,
-    region: json['region'] as String?,
-    uuid: json['uuid'] as String?,
-    key: json['key'] as String?,
-  ), json);
+  factory NamespaceInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NamespaceInfo(
+        apiHost: json['api_host'] as String?,
+        namespace: json['namespace'] as String?,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        label: json['label'] as String?,
+        region: json['region'] as String?,
+        uuid: json['uuid'] as String?,
+        key: json['key'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiHost case final value?) 'api_host': value,
-    if (namespace case final value?) 'namespace': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (label case final value?) 'label': value,
-    if (region case final value?) 'region': value,
-    if (uuid case final value?) 'uuid': value,
-    if (key case final value?) 'key': value,
-  };
+        if (apiHost case final value?) 'api_host': value,
+        if (namespace case final value?) 'namespace': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (label case final value?) 'label': value,
+        if (region case final value?) 'region': value,
+        if (uuid case final value?) 'uuid': value,
+        if (key case final value?) 'key': value,
+      };
 }
 
 /// Optional data to be sent to function while triggering the function.
@@ -171,97 +216,132 @@ class ScheduledDetailsBody implements SdkJsonModel {
 
   ScheduledDetailsBody Function({String? name}) get copyWith => _copyWith;
 
-  ScheduledDetailsBody _copyWith({Object? name = sdkOmittedValue}) => ScheduledDetailsBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  ScheduledDetailsBody _copyWith({Object? name = sdkOmittedValue}) =>
+      ScheduledDetailsBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ScheduledDetailsBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScheduledDetailsBody(
-    name: json['name'] as String?,
-  ), json);
+  factory ScheduledDetailsBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ScheduledDetailsBody(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Trigger details for SCHEDULED type, where body is optional.
 class ScheduledDetails implements SdkJsonModel {
   /// valid cron expression string which is required for SCHEDULED type triggers.
   final String cron;
+
   /// Optional data to be sent to function while triggering the function.
   final ScheduledDetailsBody? body;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const ScheduledDetails({required this.cron, this.body, this.clear = const {}});
+  const ScheduledDetails(
+      {required this.cron, this.body, this.clear = const {}});
 
-  ScheduledDetails Function({String cron, ScheduledDetailsBody? body}) get copyWith => _copyWith;
+  ScheduledDetails Function({String cron, ScheduledDetailsBody? body})
+      get copyWith => _copyWith;
 
-  ScheduledDetails _copyWith({Object? cron = sdkOmittedValue, Object? body = sdkOmittedValue}) => ScheduledDetails(
-    cron: identical(cron, sdkOmittedValue) ? this.cron : cron as String,
-    body: identical(body, sdkOmittedValue) ? this.body : body as ScheduledDetailsBody?,
-    clear: clear,
-  );
+  ScheduledDetails _copyWith(
+          {Object? cron = sdkOmittedValue, Object? body = sdkOmittedValue}) =>
+      ScheduledDetails(
+        cron: identical(cron, sdkOmittedValue) ? this.cron : cron as String,
+        body: identical(body, sdkOmittedValue)
+            ? this.body
+            : body as ScheduledDetailsBody?,
+        clear: clear,
+      );
 
-  factory ScheduledDetails.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScheduledDetails(
-    cron: sdkRequired<String>(json['cron'] as String?, 'cron'),
-    body: json['body'] != null ? ScheduledDetailsBody.fromJson(json['body'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ScheduledDetails.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ScheduledDetails(
+            cron: sdkRequired<String>(json['cron'] as String?, 'cron'),
+            body: json['body'] != null
+                ? ScheduledDetailsBody.fromJson(
+                    json['body'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'body'}),
-    'cron': cron,
-    if (body case final value?) 'body': value.toJson(),
-  };
+        ...sdkClearedFields(clear, const {'body'}),
+        'cron': cron,
+        if (body case final value?) 'body': value.toJson(),
+      };
 }
 
 class TriggerInfoScheduledRuns implements SdkJsonModel {
   /// Indicates last run time. null value indicates trigger not run yet.
   final String? lastRunAt;
+
   /// Indicates next run time. null value indicates trigger will not run.
   final String? nextRunAt;
 
   const TriggerInfoScheduledRuns({this.lastRunAt, this.nextRunAt});
 
-  TriggerInfoScheduledRuns Function({String? lastRunAt, String? nextRunAt}) get copyWith => _copyWith;
+  TriggerInfoScheduledRuns Function({String? lastRunAt, String? nextRunAt})
+      get copyWith => _copyWith;
 
   TriggerInfoScheduledRuns _copyWith({
     Object? lastRunAt = sdkOmittedValue,
     Object? nextRunAt = sdkOmittedValue,
-  }) => TriggerInfoScheduledRuns(
-    lastRunAt: identical(lastRunAt, sdkOmittedValue) ? this.lastRunAt : lastRunAt as String?,
-    nextRunAt: identical(nextRunAt, sdkOmittedValue) ? this.nextRunAt : nextRunAt as String?,
-  );
+  }) =>
+      TriggerInfoScheduledRuns(
+        lastRunAt: identical(lastRunAt, sdkOmittedValue)
+            ? this.lastRunAt
+            : lastRunAt as String?,
+        nextRunAt: identical(nextRunAt, sdkOmittedValue)
+            ? this.nextRunAt
+            : nextRunAt as String?,
+      );
 
-  factory TriggerInfoScheduledRuns.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TriggerInfoScheduledRuns(
-    lastRunAt: json['last_run_at'] as String?,
-    nextRunAt: json['next_run_at'] as String?,
-  ), json);
+  factory TriggerInfoScheduledRuns.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TriggerInfoScheduledRuns(
+            lastRunAt: json['last_run_at'] as String?,
+            nextRunAt: json['next_run_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (lastRunAt case final value?) 'last_run_at': value,
-    if (nextRunAt case final value?) 'next_run_at': value,
-  };
+        if (lastRunAt case final value?) 'last_run_at': value,
+        if (nextRunAt case final value?) 'next_run_at': value,
+      };
 }
 
 class TriggerInfo implements SdkJsonModel {
   /// A unique string format of UUID with a prefix fn-.
   final String? namespace;
+
   /// The trigger's unique name within the namespace.
   final String? name;
+
   /// Name of function(action) that exists in the given namespace.
   final String? function;
+
   /// String which indicates the type of trigger source like SCHEDULED.
   final String? type;
+
   /// Indicates weather the trigger is paused or unpaused.
   final bool? isEnabled;
+
   /// UTC time string.
   final String? createdAt;
+
   /// UTC time string.
   final String? updatedAt;
+
   /// Trigger details for SCHEDULED type, where body is optional.
   final ScheduledDetails? scheduledDetails;
   final TriggerInfoScheduledRuns? scheduledRuns;
@@ -300,52 +380,72 @@ class TriggerInfo implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? scheduledDetails = sdkOmittedValue,
     Object? scheduledRuns = sdkOmittedValue,
-  }) => TriggerInfo(
-    namespace: identical(namespace, sdkOmittedValue) ? this.namespace : namespace as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    function: identical(function, sdkOmittedValue) ? this.function : function as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    isEnabled: identical(isEnabled, sdkOmittedValue) ? this.isEnabled : isEnabled as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    scheduledDetails: identical(
-      scheduledDetails,
-      sdkOmittedValue,
-    ) ? this.scheduledDetails : scheduledDetails as ScheduledDetails?,
-    scheduledRuns: identical(
-      scheduledRuns,
-      sdkOmittedValue,
-    ) ? this.scheduledRuns : scheduledRuns as TriggerInfoScheduledRuns?,
-  );
+  }) =>
+      TriggerInfo(
+        namespace: identical(namespace, sdkOmittedValue)
+            ? this.namespace
+            : namespace as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        function: identical(function, sdkOmittedValue)
+            ? this.function
+            : function as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        isEnabled: identical(isEnabled, sdkOmittedValue)
+            ? this.isEnabled
+            : isEnabled as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        scheduledDetails: identical(
+          scheduledDetails,
+          sdkOmittedValue,
+        )
+            ? this.scheduledDetails
+            : scheduledDetails as ScheduledDetails?,
+        scheduledRuns: identical(
+          scheduledRuns,
+          sdkOmittedValue,
+        )
+            ? this.scheduledRuns
+            : scheduledRuns as TriggerInfoScheduledRuns?,
+      );
 
-  factory TriggerInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TriggerInfo(
-    namespace: json['namespace'] as String?,
-    name: json['name'] as String?,
-    function: json['function'] as String?,
-    type: json['type'] as String?,
-    isEnabled: json['is_enabled'] as bool?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    scheduledDetails: json['scheduled_details'] != null ? ScheduledDetails.fromJson(
-      json['scheduled_details'] as Map<String, dynamic>
-    ) : null,
-    scheduledRuns: json['scheduled_runs'] != null ? TriggerInfoScheduledRuns.fromJson(
-      json['scheduled_runs'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory TriggerInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TriggerInfo(
+        namespace: json['namespace'] as String?,
+        name: json['name'] as String?,
+        function: json['function'] as String?,
+        type: json['type'] as String?,
+        isEnabled: json['is_enabled'] as bool?,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        scheduledDetails: json['scheduled_details'] != null
+            ? ScheduledDetails.fromJson(
+                json['scheduled_details'] as Map<String, dynamic>)
+            : null,
+        scheduledRuns: json['scheduled_runs'] != null
+            ? TriggerInfoScheduledRuns.fromJson(
+                json['scheduled_runs'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (namespace case final value?) 'namespace': value,
-    if (name case final value?) 'name': value,
-    if (function case final value?) 'function': value,
-    if (type case final value?) 'type': value,
-    if (isEnabled case final value?) 'is_enabled': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (scheduledDetails case final value?) 'scheduled_details': value.toJson(),
-    if (scheduledRuns case final value?) 'scheduled_runs': value.toJson(),
-  };
+        if (namespace case final value?) 'namespace': value,
+        if (name case final value?) 'name': value,
+        if (function case final value?) 'function': value,
+        if (type case final value?) 'type': value,
+        if (isEnabled case final value?) 'is_enabled': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (scheduledDetails case final value?)
+          'scheduled_details': value.toJson(),
+        if (scheduledRuns case final value?) 'scheduled_runs': value.toJson(),
+      };
 }
 
 class TriggerResponse implements SdkJsonModel {
@@ -355,16 +455,23 @@ class TriggerResponse implements SdkJsonModel {
 
   TriggerResponse Function({TriggerInfo? trigger}) get copyWith => _copyWith;
 
-  TriggerResponse _copyWith({Object? trigger = sdkOmittedValue}) => TriggerResponse(
-    trigger: identical(trigger, sdkOmittedValue) ? this.trigger : trigger as TriggerInfo?,
-  );
+  TriggerResponse _copyWith({Object? trigger = sdkOmittedValue}) =>
+      TriggerResponse(
+        trigger: identical(trigger, sdkOmittedValue)
+            ? this.trigger
+            : trigger as TriggerInfo?,
+      );
 
-  factory TriggerResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TriggerResponse(
-    trigger: json['trigger'] != null ? TriggerInfo.fromJson(json['trigger'] as Map<String, dynamic>) : null,
-  ), json);
+  factory TriggerResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TriggerResponse(
+        trigger: json['trigger'] != null
+            ? TriggerInfo.fromJson(json['trigger'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (trigger case final value?) 'trigger': value.toJson(),
-  };
+        if (trigger case final value?) 'trigger': value.toJson(),
+      };
 }

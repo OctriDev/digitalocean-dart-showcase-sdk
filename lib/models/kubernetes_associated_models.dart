@@ -6,44 +6,52 @@ part of 'kubernetes_associated.dart';
 class AssociatedKubernetesResource implements SdkJsonModel {
   /// The ID of a resource associated with a Kubernetes cluster.
   final String? id;
+
   /// The name of a resource associated with a Kubernetes cluster.
   final String? name;
 
   const AssociatedKubernetesResource({this.id, this.name});
 
-  AssociatedKubernetesResource Function({String? id, String? name}) get copyWith => _copyWith;
+  AssociatedKubernetesResource Function({String? id, String? name})
+      get copyWith => _copyWith;
 
   AssociatedKubernetesResource _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => AssociatedKubernetesResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      AssociatedKubernetesResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory AssociatedKubernetesResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssociatedKubernetesResource(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          AssociatedKubernetesResource(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// An object containing the IDs of resources associated with a Kubernetes cluster.
 class AssociatedKubernetesResources implements SdkJsonModel {
   /// A list of names and IDs for associated load balancers that can be destroyed along with the cluster.
   final List<AssociatedKubernetesResource>? loadBalancers;
+
   /// A list of names and IDs for associated volumes that can be destroyed along with the cluster.
   final List<AssociatedKubernetesResource>? volumes;
+
   /// A list of names and IDs for associated volume snapshots that can be destroyed along with the cluster.
   final List<AssociatedKubernetesResource>? volumeSnapshots;
 
-  const AssociatedKubernetesResources({this.loadBalancers, this.volumes, this.volumeSnapshots});
+  const AssociatedKubernetesResources(
+      {this.loadBalancers, this.volumes, this.volumeSnapshots});
 
   AssociatedKubernetesResources Function({
     List<AssociatedKubernetesResource>? loadBalancers,
@@ -55,35 +63,50 @@ class AssociatedKubernetesResources implements SdkJsonModel {
     Object? loadBalancers = sdkOmittedValue,
     Object? volumes = sdkOmittedValue,
     Object? volumeSnapshots = sdkOmittedValue,
-  }) => AssociatedKubernetesResources(
-    loadBalancers: identical(
-      loadBalancers,
-      sdkOmittedValue,
-    ) ? this.loadBalancers : loadBalancers as List<AssociatedKubernetesResource>?,
-    volumes: identical(volumes, sdkOmittedValue) ? this.volumes : volumes as List<AssociatedKubernetesResource>?,
-    volumeSnapshots: identical(
-      volumeSnapshots,
-      sdkOmittedValue,
-    ) ? this.volumeSnapshots : volumeSnapshots as List<AssociatedKubernetesResource>?,
-  );
+  }) =>
+      AssociatedKubernetesResources(
+        loadBalancers: identical(
+          loadBalancers,
+          sdkOmittedValue,
+        )
+            ? this.loadBalancers
+            : loadBalancers as List<AssociatedKubernetesResource>?,
+        volumes: identical(volumes, sdkOmittedValue)
+            ? this.volumes
+            : volumes as List<AssociatedKubernetesResource>?,
+        volumeSnapshots: identical(
+          volumeSnapshots,
+          sdkOmittedValue,
+        )
+            ? this.volumeSnapshots
+            : volumeSnapshots as List<AssociatedKubernetesResource>?,
+      );
 
   factory AssociatedKubernetesResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssociatedKubernetesResources(
-    loadBalancers: (json['load_balancers'] as List?)?.map(
-      (e) => AssociatedKubernetesResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    volumes: (json['volumes'] as List?)?.map(
-      (e) => AssociatedKubernetesResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    volumeSnapshots: (json['volume_snapshots'] as List?)?.map(
-      (e) => AssociatedKubernetesResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          AssociatedKubernetesResources(
+            loadBalancers: (json['load_balancers'] as List?)
+                ?.map((e) => AssociatedKubernetesResource.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            volumes: (json['volumes'] as List?)
+                ?.map((e) => AssociatedKubernetesResource.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            volumeSnapshots: (json['volume_snapshots'] as List?)
+                ?.map((e) => AssociatedKubernetesResource.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (loadBalancers case final value?) 'load_balancers': value.map((item) => item.toJson()).toList(),
-    if (volumes case final value?) 'volumes': value.map((item) => item.toJson()).toList(),
-    if (volumeSnapshots case final value?) 'volume_snapshots': value.map((item) => item.toJson()).toList(),
-  };
+        if (loadBalancers case final value?)
+          'load_balancers': value.map((item) => item.toJson()).toList(),
+        if (volumes case final value?)
+          'volumes': value.map((item) => item.toJson()).toList(),
+        if (volumeSnapshots case final value?)
+          'volume_snapshots': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -9,19 +9,27 @@ class ImagesPostAccountTransferCancel implements SdkJsonModel {
 
   const ImagesPostAccountTransferCancel({required this.transferId});
 
-  ImagesPostAccountTransferCancel Function({int transferId}) get copyWith => _copyWith;
+  ImagesPostAccountTransferCancel Function({int transferId}) get copyWith =>
+      _copyWith;
 
-  ImagesPostAccountTransferCancel _copyWith({Object? transferId = sdkOmittedValue}) => ImagesPostAccountTransferCancel(
-    transferId: identical(transferId, sdkOmittedValue) ? this.transferId : transferId as int,
-  );
+  ImagesPostAccountTransferCancel _copyWith(
+          {Object? transferId = sdkOmittedValue}) =>
+      ImagesPostAccountTransferCancel(
+        transferId: identical(transferId, sdkOmittedValue)
+            ? this.transferId
+            : transferId as int,
+      );
 
   factory ImagesPostAccountTransferCancel.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ImagesPostAccountTransferCancel(
-    transferId: sdkRequired<int>((json['transfer_id'] as num?)?.toInt(), 'transfer_id'),
-  ), json);
+      sdkKeepRawJson(
+          ImagesPostAccountTransferCancel(
+            transferId: sdkRequired<int>(
+                (json['transfer_id'] as num?)?.toInt(), 'transfer_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'transfer_id': transferId,
-  };
+        'transfer_id': transferId,
+      };
 }

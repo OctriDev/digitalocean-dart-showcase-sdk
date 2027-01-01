@@ -6,11 +6,13 @@ part of '../digital_ocean.dart';
 class FunctionsNamespace {
   final ClientConfig _config;
   FunctionsNamespace(ClientConfig config) : _config = config;
+
   /// Returns a list of namespaces associated with the current user. To get all namespaces, send a GET request to
   /// `/v2/functions/namespaces`.
   Future<ListNamespaces> listNamespaces(
       {RequestOptions? requestOptions}) async {
-    return functions_methods.functionsListNamespaces(_config, requestOptions: requestOptions);
+    return functions_methods.functionsListNamespaces(_config,
+        requestOptions: requestOptions);
   }
 
   /// Creates a new serverless functions namespace in the desired region and associates it with the provided label. A
@@ -32,7 +34,8 @@ class FunctionsNamespace {
   /// `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
   Future<NamespaceCreated> getNamespace(
       {required String namespaceId, RequestOptions? requestOptions}) async {
-    return functions_methods.functionsGetNamespace(_config, namespaceId: namespaceId, requestOptions: requestOptions);
+    return functions_methods.functionsGetNamespace(_config,
+        namespaceId: namespaceId, requestOptions: requestOptions);
   }
 
   /// Deletes the given namespace. When a namespace is deleted all assets, in the namespace are deleted, this includes
@@ -53,7 +56,8 @@ class FunctionsNamespace {
   /// to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
   Future<ListTriggers> listTriggers(
       {required String namespaceId, RequestOptions? requestOptions}) async {
-    return functions_methods.functionsListTriggers(_config, namespaceId: namespaceId, requestOptions: requestOptions);
+    return functions_methods.functionsListTriggers(_config,
+        namespaceId: namespaceId, requestOptions: requestOptions);
   }
 
   /// Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to
@@ -130,7 +134,8 @@ class FunctionsNamespace {
   /// `/v2/functions/namespaces/{namespace_id}/keys`.
   Future<AccessKeyList> accessKeyList(
       {required String namespaceId, RequestOptions? requestOptions}) async {
-    return functions_methods.functionsAccessKeyList(_config, namespaceId: namespaceId, requestOptions: requestOptions);
+    return functions_methods.functionsAccessKeyList(_config,
+        namespaceId: namespaceId, requestOptions: requestOptions);
   }
 
   /// Creates a new access key for a serverless functions namespace. The access key can be used to authenticate requests
@@ -179,5 +184,4 @@ class FunctionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

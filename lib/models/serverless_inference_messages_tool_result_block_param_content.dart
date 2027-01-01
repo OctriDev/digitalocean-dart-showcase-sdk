@@ -6,24 +6,32 @@ part of 'serverless_inference_messages.dart';
 sealed class MessagesToolResultBlockParamContent extends SdkUnion {
   const MessagesToolResultBlockParamContent();
   factory MessagesToolResultBlockParamContent.fromJson(Object? json) {
-    if (json is String) { return MessagesToolResultBlockParamContentString(json); }
-    if (json is List) {
-      return MessagesToolResultBlockParamContentList(
-        json.map((item) => Map<String, dynamic>.from(item as Map).map((key, value) => MapEntry(key, value))).toList()
-      );
+    if (json is String) {
+      return MessagesToolResultBlockParamContentString(json);
     }
-    throw FormatException("No variant matched for MessagesToolResultBlockParamContent");
+    if (json is List) {
+      return MessagesToolResultBlockParamContentList(json
+          .map((item) => Map<String, dynamic>.from(item as Map)
+              .map((key, value) => MapEntry(key, value)))
+          .toList());
+    }
+    throw FormatException(
+        "No variant matched for MessagesToolResultBlockParamContent");
   }
 }
 
-final class MessagesToolResultBlockParamContentString extends MessagesToolResultBlockParamContent {
+final class MessagesToolResultBlockParamContentString
+    extends MessagesToolResultBlockParamContent {
   final String value;
   const MessagesToolResultBlockParamContentString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class MessagesToolResultBlockParamContentList extends MessagesToolResultBlockParamContent {
+final class MessagesToolResultBlockParamContentList
+    extends MessagesToolResultBlockParamContent {
   final List<Map<String, Object?>> value;
   const MessagesToolResultBlockParamContentList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

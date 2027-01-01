@@ -8,71 +8,97 @@ class AccessKeyCreate implements SdkJsonModel {
 
   const AccessKeyCreate({this.accessKey});
 
-  AccessKeyCreate Function({AccessKeyCreateResponse? accessKey}) get copyWith => _copyWith;
+  AccessKeyCreate Function({AccessKeyCreateResponse? accessKey}) get copyWith =>
+      _copyWith;
 
-  AccessKeyCreate _copyWith({Object? accessKey = sdkOmittedValue}) => AccessKeyCreate(
-    accessKey: identical(accessKey, sdkOmittedValue) ? this.accessKey : accessKey as AccessKeyCreateResponse?,
-  );
+  AccessKeyCreate _copyWith({Object? accessKey = sdkOmittedValue}) =>
+      AccessKeyCreate(
+        accessKey: identical(accessKey, sdkOmittedValue)
+            ? this.accessKey
+            : accessKey as AccessKeyCreateResponse?,
+      );
 
-  factory AccessKeyCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessKeyCreate(
-    accessKey: json['access_key'] != null ? AccessKeyCreateResponse.fromJson(
-      json['access_key'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AccessKeyCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AccessKeyCreate(
+        accessKey: json['access_key'] != null
+            ? AccessKeyCreateResponse.fromJson(
+                json['access_key'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accessKey case final value?) 'access_key': value.toJson(),
-  };
+        if (accessKey case final value?) 'access_key': value.toJson(),
+      };
 }
 
 class AccessKeyCreateRequest implements SdkJsonModel {
   /// The access key's name.
   final String name;
+
   /// The duration after which the access key expires, specified as a human-readable duration string in the format
   /// `&lt;int&gt;h` (hours) or `&lt;int&gt;d` (days). Minimum value is `1h`. If omitted, the key will never expire.
   final String? expiresIn;
 
   const AccessKeyCreateRequest({required this.name, this.expiresIn});
 
-  AccessKeyCreateRequest Function({String name, String? expiresIn}) get copyWith => _copyWith;
+  AccessKeyCreateRequest Function({String name, String? expiresIn})
+      get copyWith => _copyWith;
 
   AccessKeyCreateRequest _copyWith({
     Object? name = sdkOmittedValue,
     Object? expiresIn = sdkOmittedValue,
-  }) => AccessKeyCreateRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    expiresIn: identical(expiresIn, sdkOmittedValue) ? this.expiresIn : expiresIn as String?,
-  );
+  }) =>
+      AccessKeyCreateRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        expiresIn: identical(expiresIn, sdkOmittedValue)
+            ? this.expiresIn
+            : expiresIn as String?,
+      );
 
-  factory AccessKeyCreateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessKeyCreateRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    expiresIn: json['expires_in'] as String?,
-  ), json);
+  factory AccessKeyCreateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AccessKeyCreateRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            expiresIn: json['expires_in'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (expiresIn case final value?) 'expires_in': value,
-  };
+        'name': name,
+        if (expiresIn case final value?) 'expires_in': value,
+      };
 }
 
 class AccessKeyCreateResponse implements SdkJsonModel {
   /// The secret key used to authenticate. This is only returned once upon creation. Make sure to copy and securely
   /// store it.
   final String? secret;
+
   /// The access key's unique identifier with prefix 'dof_v1_'.
   final String? id;
+
   /// The access key's name.
   final String? name;
+
   /// When the key expires (null for non-expiring keys).
   final String? expiresAt;
+
   /// The date and time the key was created.
   final String? createdAt;
+
   /// The date and time the key was last updated.
   final String? updatedAt;
 
-  const AccessKeyCreateResponse({this.secret, this.id, this.name, this.expiresAt, this.createdAt, this.updatedAt});
+  const AccessKeyCreateResponse(
+      {this.secret,
+      this.id,
+      this.name,
+      this.expiresAt,
+      this.createdAt,
+      this.updatedAt});
 
   AccessKeyCreateResponse Function({
     String? secret,
@@ -90,31 +116,43 @@ class AccessKeyCreateResponse implements SdkJsonModel {
     Object? expiresAt = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => AccessKeyCreateResponse(
-    secret: identical(secret, sdkOmittedValue) ? this.secret : secret as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      AccessKeyCreateResponse(
+        secret: identical(secret, sdkOmittedValue)
+            ? this.secret
+            : secret as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory AccessKeyCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessKeyCreateResponse(
-    secret: json['secret'] as String?,
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory AccessKeyCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AccessKeyCreateResponse(
+            secret: json['secret'] as String?,
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            expiresAt: json['expires_at'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (secret case final value?) 'secret': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (secret case final value?) 'secret': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

@@ -11,32 +11,42 @@ class SlackNotificationConfigRequest implements SdkJsonModel {
   /// create or update. Omit on update to retain the existing value. Never
   /// returned in responses.
   final String? webhookUrl;
+
   /// The Slack channel name to notify.
   final String channel;
 
-  const SlackNotificationConfigRequest({this.webhookUrl, required this.channel});
+  const SlackNotificationConfigRequest(
+      {this.webhookUrl, required this.channel});
 
-  SlackNotificationConfigRequest Function({String? webhookUrl, String channel}) get copyWith => _copyWith;
+  SlackNotificationConfigRequest Function({String? webhookUrl, String channel})
+      get copyWith => _copyWith;
 
   SlackNotificationConfigRequest _copyWith({
     Object? webhookUrl = sdkOmittedValue,
     Object? channel = sdkOmittedValue,
-  }) => SlackNotificationConfigRequest(
-    webhookUrl: identical(webhookUrl, sdkOmittedValue) ? this.webhookUrl : webhookUrl as String?,
-    channel: identical(channel, sdkOmittedValue) ? this.channel : channel as String,
-  );
+  }) =>
+      SlackNotificationConfigRequest(
+        webhookUrl: identical(webhookUrl, sdkOmittedValue)
+            ? this.webhookUrl
+            : webhookUrl as String?,
+        channel: identical(channel, sdkOmittedValue)
+            ? this.channel
+            : channel as String,
+      );
 
   factory SlackNotificationConfigRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SlackNotificationConfigRequest(
-    webhookUrl: json['webhook_url'] as String?,
-    channel: sdkRequired<String>(json['channel'] as String?, 'channel'),
-  ), json);
+      sdkKeepRawJson(
+          SlackNotificationConfigRequest(
+            webhookUrl: json['webhook_url'] as String?,
+            channel: sdkRequired<String>(json['channel'] as String?, 'channel'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (webhookUrl case final value?) 'webhook_url': value,
-    'channel': channel,
-  };
+        if (webhookUrl case final value?) 'webhook_url': value,
+        'channel': channel,
+      };
 }
 
 /// Slack notification channel configuration as returned in API responses. The
@@ -45,36 +55,49 @@ class SlackNotificationConfigRequest implements SdkJsonModel {
 class SlackNotificationConfigResponse implements SdkJsonModel {
   /// The Slack channel name to notify.
   final String channel;
+
   /// Present when a Slack webhook URL is configured. Omitted when not
   /// configured.
   final SecretStatus? webhookUrlStatus;
 
-  const SlackNotificationConfigResponse({required this.channel, this.webhookUrlStatus});
+  const SlackNotificationConfigResponse(
+      {required this.channel, this.webhookUrlStatus});
 
-  SlackNotificationConfigResponse Function({String channel, SecretStatus? webhookUrlStatus}) get copyWith => _copyWith;
+  SlackNotificationConfigResponse Function(
+      {String channel,
+      SecretStatus? webhookUrlStatus}) get copyWith => _copyWith;
 
   SlackNotificationConfigResponse _copyWith({
     Object? channel = sdkOmittedValue,
     Object? webhookUrlStatus = sdkOmittedValue,
-  }) => SlackNotificationConfigResponse(
-    channel: identical(channel, sdkOmittedValue) ? this.channel : channel as String,
-    webhookUrlStatus: identical(
-      webhookUrlStatus,
-      sdkOmittedValue,
-    ) ? this.webhookUrlStatus : webhookUrlStatus as SecretStatus?,
-  );
+  }) =>
+      SlackNotificationConfigResponse(
+        channel: identical(channel, sdkOmittedValue)
+            ? this.channel
+            : channel as String,
+        webhookUrlStatus: identical(
+          webhookUrlStatus,
+          sdkOmittedValue,
+        )
+            ? this.webhookUrlStatus
+            : webhookUrlStatus as SecretStatus?,
+      );
 
   factory SlackNotificationConfigResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SlackNotificationConfigResponse(
-    channel: sdkRequired<String>(json['channel'] as String?, 'channel'),
-    webhookUrlStatus: json['webhook_url_status'] != null ? SecretStatus.fromJson(
-      json['webhook_url_status'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          SlackNotificationConfigResponse(
+            channel: sdkRequired<String>(json['channel'] as String?, 'channel'),
+            webhookUrlStatus: json['webhook_url_status'] != null
+                ? SecretStatus.fromJson(
+                    json['webhook_url_status'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'channel': channel,
-    if (webhookUrlStatus case final value?) 'webhook_url_status': value.toJson(),
-  };
+        'channel': channel,
+        if (webhookUrlStatus case final value?)
+          'webhook_url_status': value.toJson(),
+      };
 }

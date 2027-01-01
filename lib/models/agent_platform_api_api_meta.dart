@@ -7,35 +7,41 @@ part of 'agent_platform_api_api.dart';
 class ApiMeta implements SdkJsonModel {
   /// The current page
   final int? page;
+
   /// Total number of pages
   final int? pages;
+
   /// Total amount of items over all pages
   final int? total;
 
   const ApiMeta({this.page, this.pages, this.total});
 
-  ApiMeta Function({int? page, int? pages, int? total}) get copyWith => _copyWith;
+  ApiMeta Function({int? page, int? pages, int? total}) get copyWith =>
+      _copyWith;
 
   ApiMeta _copyWith({
     Object? page = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
     Object? total = sdkOmittedValue,
-  }) => ApiMeta(
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as int?,
-    total: identical(total, sdkOmittedValue) ? this.total : total as int?,
-  );
+  }) =>
+      ApiMeta(
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pages: identical(pages, sdkOmittedValue) ? this.pages : pages as int?,
+        total: identical(total, sdkOmittedValue) ? this.total : total as int?,
+      );
 
-  factory ApiMeta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiMeta(
-    page: (json['page'] as num?)?.toInt(),
-    pages: (json['pages'] as num?)?.toInt(),
-    total: (json['total'] as num?)?.toInt(),
-  ), json);
+  factory ApiMeta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiMeta(
+        page: (json['page'] as num?)?.toInt(),
+        pages: (json['pages'] as num?)?.toInt(),
+        total: (json['total'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (page case final value?) 'page': value,
-    if (pages case final value?) 'pages': value,
-    if (total case final value?) 'total': value,
-  };
+        if (page case final value?) 'page': value,
+        if (pages case final value?) 'pages': value,
+        if (total case final value?) 'total': value,
+      };
 }

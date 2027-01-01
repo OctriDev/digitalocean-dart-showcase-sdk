@@ -5,41 +5,54 @@ part of 'harness_runtime_workspace.dart';
 
 class WorkspacePartUploadUrl implements SdkJsonModel {
   final int? partNumber;
+
   /// Presigned PUT URL for this part. PUT the part bytes here directly.
   final String? uploadUrl;
 
   const WorkspacePartUploadUrl({this.partNumber, this.uploadUrl});
 
-  WorkspacePartUploadUrl Function({int? partNumber, String? uploadUrl}) get copyWith => _copyWith;
+  WorkspacePartUploadUrl Function({int? partNumber, String? uploadUrl})
+      get copyWith => _copyWith;
 
   WorkspacePartUploadUrl _copyWith({
     Object? partNumber = sdkOmittedValue,
     Object? uploadUrl = sdkOmittedValue,
-  }) => WorkspacePartUploadUrl(
-    partNumber: identical(partNumber, sdkOmittedValue) ? this.partNumber : partNumber as int?,
-    uploadUrl: identical(uploadUrl, sdkOmittedValue) ? this.uploadUrl : uploadUrl as String?,
-  );
+  }) =>
+      WorkspacePartUploadUrl(
+        partNumber: identical(partNumber, sdkOmittedValue)
+            ? this.partNumber
+            : partNumber as int?,
+        uploadUrl: identical(uploadUrl, sdkOmittedValue)
+            ? this.uploadUrl
+            : uploadUrl as String?,
+      );
 
-  factory WorkspacePartUploadUrl.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkspacePartUploadUrl(
-    partNumber: (json['part_number'] as num?)?.toInt(),
-    uploadUrl: json['upload_url'] as String?,
-  ), json);
+  factory WorkspacePartUploadUrl.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkspacePartUploadUrl(
+            partNumber: (json['part_number'] as num?)?.toInt(),
+            uploadUrl: json['upload_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (partNumber case final value?) 'part_number': value,
-    if (uploadUrl case final value?) 'upload_url': value,
-  };
+        if (partNumber case final value?) 'part_number': value,
+        if (uploadUrl case final value?) 'upload_url': value,
+      };
 }
 
 class WorkspacePartUploadUrls implements SdkJsonModel {
   final String? transferId;
+
   /// One presigned PUT URL per requested part number, in request order.
   final List<WorkspacePartUploadUrl>? partUrls;
+
   /// Shared expiry for all URLs in this batch.
   final String? expiresAt;
 
-  const WorkspacePartUploadUrls({this.transferId, this.partUrls, this.expiresAt});
+  const WorkspacePartUploadUrls(
+      {this.transferId, this.partUrls, this.expiresAt});
 
   WorkspacePartUploadUrls Function({
     String? transferId,
@@ -51,33 +64,49 @@ class WorkspacePartUploadUrls implements SdkJsonModel {
     Object? transferId = sdkOmittedValue,
     Object? partUrls = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => WorkspacePartUploadUrls(
-    transferId: identical(transferId, sdkOmittedValue) ? this.transferId : transferId as String?,
-    partUrls: identical(partUrls, sdkOmittedValue) ? this.partUrls : partUrls as List<WorkspacePartUploadUrl>?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      WorkspacePartUploadUrls(
+        transferId: identical(transferId, sdkOmittedValue)
+            ? this.transferId
+            : transferId as String?,
+        partUrls: identical(partUrls, sdkOmittedValue)
+            ? this.partUrls
+            : partUrls as List<WorkspacePartUploadUrl>?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory WorkspacePartUploadUrls.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkspacePartUploadUrls(
-    transferId: json['transfer_id'] as String?,
-    partUrls: (json['part_urls'] as List?)?.map((e) => WorkspacePartUploadUrl.fromJson(e as Map<String, dynamic>)).toList(),
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory WorkspacePartUploadUrls.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkspacePartUploadUrls(
+            transferId: json['transfer_id'] as String?,
+            partUrls: (json['part_urls'] as List?)
+                ?.map((e) =>
+                    WorkspacePartUploadUrl.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (transferId case final value?) 'transfer_id': value,
-    if (partUrls case final value?) 'part_urls': value.map((item) => item.toJson()).toList(),
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (transferId case final value?) 'transfer_id': value,
+        if (partUrls case final value?)
+          'part_urls': value.map((item) => item.toJson()).toList(),
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }
 
 class WorkspaceTransferCancelled implements SdkJsonModel {
   final String? transferId;
+
   /// True if this call transitioned an active transfer to terminal; false if it was already terminal.
   final bool? aborted;
   final WorkspaceTransferCancelledStatus? status;
 
-  const WorkspaceTransferCancelled({this.transferId, this.aborted, this.status});
+  const WorkspaceTransferCancelled(
+      {this.transferId, this.aborted, this.status});
 
   WorkspaceTransferCancelled Function({
     String? transferId,
@@ -89,24 +118,37 @@ class WorkspaceTransferCancelled implements SdkJsonModel {
     Object? transferId = sdkOmittedValue,
     Object? aborted = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => WorkspaceTransferCancelled(
-    transferId: identical(transferId, sdkOmittedValue) ? this.transferId : transferId as String?,
-    aborted: identical(aborted, sdkOmittedValue) ? this.aborted : aborted as bool?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as WorkspaceTransferCancelledStatus?,
-  );
+  }) =>
+      WorkspaceTransferCancelled(
+        transferId: identical(transferId, sdkOmittedValue)
+            ? this.transferId
+            : transferId as String?,
+        aborted: identical(aborted, sdkOmittedValue)
+            ? this.aborted
+            : aborted as bool?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as WorkspaceTransferCancelledStatus?,
+      );
 
-  factory WorkspaceTransferCancelled.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkspaceTransferCancelled(
-    transferId: json['transfer_id'] as String?,
-    aborted: json['aborted'] as bool?,
-    status: json['status'] != null ? WorkspaceTransferCancelledStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory WorkspaceTransferCancelled.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkspaceTransferCancelled(
+            transferId: json['transfer_id'] as String?,
+            aborted: json['aborted'] as bool?,
+            status: json['status'] != null
+                ? WorkspaceTransferCancelledStatus.fromJson(
+                    json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (transferId case final value?) 'transfer_id': value,
-    if (aborted case final value?) 'aborted': value,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (transferId case final value?) 'transfer_id': value,
+        if (aborted case final value?) 'aborted': value,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 /// Response to CreateWorkspaceTransfer. Upload responses carry `upload_id`, `part_size`, and `expires_at`; download
@@ -116,10 +158,13 @@ class WorkspaceTransferCreated implements SdkJsonModel {
   final String? transferId;
   final WorkspaceTransferCreatedDirection? direction;
   final WorkspaceTransferCreatedStatus? status;
+
   /// Upload only. Multipart upload id (informational).
   final String? uploadId;
+
   /// Upload only. Split the payload into parts of this size; the last part may be smaller.
   final int? partSize;
+
   /// Transfer credential window.
   final String? expiresAt;
 
@@ -148,35 +193,55 @@ class WorkspaceTransferCreated implements SdkJsonModel {
     Object? uploadId = sdkOmittedValue,
     Object? partSize = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => WorkspaceTransferCreated(
-    transferId: identical(transferId, sdkOmittedValue) ? this.transferId : transferId as String?,
-    direction: identical(direction, sdkOmittedValue) ? this.direction : direction as WorkspaceTransferCreatedDirection?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as WorkspaceTransferCreatedStatus?,
-    uploadId: identical(uploadId, sdkOmittedValue) ? this.uploadId : uploadId as String?,
-    partSize: identical(partSize, sdkOmittedValue) ? this.partSize : partSize as int?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      WorkspaceTransferCreated(
+        transferId: identical(transferId, sdkOmittedValue)
+            ? this.transferId
+            : transferId as String?,
+        direction: identical(direction, sdkOmittedValue)
+            ? this.direction
+            : direction as WorkspaceTransferCreatedDirection?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as WorkspaceTransferCreatedStatus?,
+        uploadId: identical(uploadId, sdkOmittedValue)
+            ? this.uploadId
+            : uploadId as String?,
+        partSize: identical(partSize, sdkOmittedValue)
+            ? this.partSize
+            : partSize as int?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory WorkspaceTransferCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkspaceTransferCreated(
-    transferId: json['transfer_id'] as String?,
-    direction: json['direction'] != null
-      ? WorkspaceTransferCreatedDirection.fromJson(json['direction'] as String)
-      : null,
-    status: json['status'] != null ? WorkspaceTransferCreatedStatus.fromJson(json['status'] as String) : null,
-    uploadId: json['upload_id'] as String?,
-    partSize: (json['part_size'] as num?)?.toInt(),
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory WorkspaceTransferCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkspaceTransferCreated(
+            transferId: json['transfer_id'] as String?,
+            direction: json['direction'] != null
+                ? WorkspaceTransferCreatedDirection.fromJson(
+                    json['direction'] as String)
+                : null,
+            status: json['status'] != null
+                ? WorkspaceTransferCreatedStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            uploadId: json['upload_id'] as String?,
+            partSize: (json['part_size'] as num?)?.toInt(),
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (transferId case final value?) 'transfer_id': value,
-    if (direction case final value?) 'direction': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    if (uploadId case final value?) 'upload_id': value,
-    if (partSize case final value?) 'part_size': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (transferId case final value?) 'transfer_id': value,
+        if (direction case final value?) 'direction': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        if (uploadId case final value?) 'upload_id': value,
+        if (partSize case final value?) 'part_size': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }
 
 class WorkspaceTransferStatus implements SdkJsonModel {
@@ -184,12 +249,16 @@ class WorkspaceTransferStatus implements SdkJsonModel {
   final WorkspaceTransferStatusDirection? direction;
   final WorkspaceTransferStatusStatus? status;
   final int? bytesWritten;
+
   /// Lowercase hex SHA-256 of the payload, when known. Verify the downloaded object against this.
   final String? sha256;
+
   /// Download + completed only. Presigned GET URL; fetch the object directly.
   final String? downloadUrl;
+
   /// Expiry of download_url when present.
   final String? expiresAt;
+
   /// Populated when status is failed.
   final String? errorMessage;
 
@@ -224,50 +293,76 @@ class WorkspaceTransferStatus implements SdkJsonModel {
     Object? downloadUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
     Object? errorMessage = sdkOmittedValue,
-  }) => WorkspaceTransferStatus(
-    transferId: identical(transferId, sdkOmittedValue) ? this.transferId : transferId as String?,
-    direction: identical(direction, sdkOmittedValue) ? this.direction : direction as WorkspaceTransferStatusDirection?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as WorkspaceTransferStatusStatus?,
-    bytesWritten: identical(bytesWritten, sdkOmittedValue) ? this.bytesWritten : bytesWritten as int?,
-    sha256: identical(sha256, sdkOmittedValue) ? this.sha256 : sha256 as String?,
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-  );
+  }) =>
+      WorkspaceTransferStatus(
+        transferId: identical(transferId, sdkOmittedValue)
+            ? this.transferId
+            : transferId as String?,
+        direction: identical(direction, sdkOmittedValue)
+            ? this.direction
+            : direction as WorkspaceTransferStatusDirection?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as WorkspaceTransferStatusStatus?,
+        bytesWritten: identical(bytesWritten, sdkOmittedValue)
+            ? this.bytesWritten
+            : bytesWritten as int?,
+        sha256: identical(sha256, sdkOmittedValue)
+            ? this.sha256
+            : sha256 as String?,
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+      );
 
-  factory WorkspaceTransferStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkspaceTransferStatus(
-    transferId: json['transfer_id'] as String?,
-    direction: json['direction'] != null
-      ? WorkspaceTransferStatusDirection.fromJson(json['direction'] as String)
-      : null,
-    status: json['status'] != null ? WorkspaceTransferStatusStatus.fromJson(json['status'] as String) : null,
-    bytesWritten: (json['bytes_written'] as num?)?.toInt(),
-    sha256: json['sha256'] as String?,
-    downloadUrl: json['download_url'] as String?,
-    expiresAt: json['expires_at'] as String?,
-    errorMessage: json['error_message'] as String?,
-  ), json);
+  factory WorkspaceTransferStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkspaceTransferStatus(
+            transferId: json['transfer_id'] as String?,
+            direction: json['direction'] != null
+                ? WorkspaceTransferStatusDirection.fromJson(
+                    json['direction'] as String)
+                : null,
+            status: json['status'] != null
+                ? WorkspaceTransferStatusStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            bytesWritten: (json['bytes_written'] as num?)?.toInt(),
+            sha256: json['sha256'] as String?,
+            downloadUrl: json['download_url'] as String?,
+            expiresAt: json['expires_at'] as String?,
+            errorMessage: json['error_message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (transferId case final value?) 'transfer_id': value,
-    if (direction case final value?) 'direction': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    if (bytesWritten case final value?) 'bytes_written': value,
-    if (sha256 case final value?) 'sha256': value,
-    if (downloadUrl case final value?) 'download_url': value,
-    if (expiresAt case final value?) 'expires_at': value,
-    if (errorMessage case final value?) 'error_message': value,
-  };
+        if (transferId case final value?) 'transfer_id': value,
+        if (direction case final value?) 'direction': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        if (bytesWritten case final value?) 'bytes_written': value,
+        if (sha256 case final value?) 'sha256': value,
+        if (downloadUrl case final value?) 'download_url': value,
+        if (expiresAt case final value?) 'expires_at': value,
+        if (errorMessage case final value?) 'error_message': value,
+      };
 }
 
 class WorkspaceUploadCommitted implements SdkJsonModel {
   final String? transferId;
   final WorkspaceUploadCommittedStatus? status;
+
   /// Size of the completed staging object, when known.
   final int? sizeBytes;
 
-  const WorkspaceUploadCommitted({this.transferId, this.status, this.sizeBytes});
+  const WorkspaceUploadCommitted(
+      {this.transferId, this.status, this.sizeBytes});
 
   WorkspaceUploadCommitted Function({
     String? transferId,
@@ -279,52 +374,73 @@ class WorkspaceUploadCommitted implements SdkJsonModel {
     Object? transferId = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? sizeBytes = sdkOmittedValue,
-  }) => WorkspaceUploadCommitted(
-    transferId: identical(transferId, sdkOmittedValue) ? this.transferId : transferId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as WorkspaceUploadCommittedStatus?,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as int?,
-  );
+  }) =>
+      WorkspaceUploadCommitted(
+        transferId: identical(transferId, sdkOmittedValue)
+            ? this.transferId
+            : transferId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as WorkspaceUploadCommittedStatus?,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as int?,
+      );
 
-  factory WorkspaceUploadCommitted.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkspaceUploadCommitted(
-    transferId: json['transfer_id'] as String?,
-    status: json['status'] != null ? WorkspaceUploadCommittedStatus.fromJson(json['status'] as String) : null,
-    sizeBytes: (json['size_bytes'] as num?)?.toInt(),
-  ), json);
+  factory WorkspaceUploadCommitted.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkspaceUploadCommitted(
+            transferId: json['transfer_id'] as String?,
+            status: json['status'] != null
+                ? WorkspaceUploadCommittedStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            sizeBytes: (json['size_bytes'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (transferId case final value?) 'transfer_id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (sizeBytes case final value?) 'size_bytes': value,
-  };
+        if (transferId case final value?) 'transfer_id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (sizeBytes case final value?) 'size_bytes': value,
+      };
 }
 
 class WorkspaceUploadResponse implements SdkJsonModel {
   /// Absolute guest path the payload was written to.
   final String? path;
+
   /// Number of bytes committed to the workspace.
   final int? bytesWritten;
 
   const WorkspaceUploadResponse({this.path, this.bytesWritten});
 
-  WorkspaceUploadResponse Function({String? path, int? bytesWritten}) get copyWith => _copyWith;
+  WorkspaceUploadResponse Function({String? path, int? bytesWritten})
+      get copyWith => _copyWith;
 
   WorkspaceUploadResponse _copyWith({
     Object? path = sdkOmittedValue,
     Object? bytesWritten = sdkOmittedValue,
-  }) => WorkspaceUploadResponse(
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    bytesWritten: identical(bytesWritten, sdkOmittedValue) ? this.bytesWritten : bytesWritten as int?,
-  );
+  }) =>
+      WorkspaceUploadResponse(
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        bytesWritten: identical(bytesWritten, sdkOmittedValue)
+            ? this.bytesWritten
+            : bytesWritten as int?,
+      );
 
-  factory WorkspaceUploadResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WorkspaceUploadResponse(
-    path: json['path'] as String?,
-    bytesWritten: (json['bytes_written'] as num?)?.toInt(),
-  ), json);
+  factory WorkspaceUploadResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          WorkspaceUploadResponse(
+            path: json['path'] as String?,
+            bytesWritten: (json['bytes_written'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (path case final value?) 'path': value,
-    if (bytesWritten case final value?) 'bytes_written': value,
-  };
+        if (path case final value?) 'path': value,
+        if (bytesWritten case final value?) 'bytes_written': value,
+      };
 }

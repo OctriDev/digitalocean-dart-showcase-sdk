@@ -10,6 +10,7 @@ class PostgresAdvancedConfigPgaudit implements SdkJsonModel {
   /// Enable pgaudit extension. When enabled, pgaudit extension will be automatically installed. Otherwise, extension
   /// will be uninstalled but auditing configurations will be preserved.
   final bool? featureEnabled;
+
   /// Specifies which classes of statements will be logged by session audit logging. Available values are `read` (SELECT
   /// and COPY when the source is a relation or query), `write` (INSERT, UPDATE, DELETE, TRUNCATE, and COPY when the
   /// destination is a relation), `function` (function calls and DO blocks), `role` (statements related to roles and
@@ -28,20 +29,31 @@ class PostgresAdvancedConfigPgaudit implements SdkJsonModel {
   PostgresAdvancedConfigPgaudit _copyWith({
     Object? featureEnabled = sdkOmittedValue,
     Object? log = sdkOmittedValue,
-  }) => PostgresAdvancedConfigPgaudit(
-    featureEnabled: identical(featureEnabled, sdkOmittedValue) ? this.featureEnabled : featureEnabled as bool?,
-    log: identical(log, sdkOmittedValue) ? this.log : log as List<PostgresAdvancedConfigPgauditLogItem>?,
-  );
+  }) =>
+      PostgresAdvancedConfigPgaudit(
+        featureEnabled: identical(featureEnabled, sdkOmittedValue)
+            ? this.featureEnabled
+            : featureEnabled as bool?,
+        log: identical(log, sdkOmittedValue)
+            ? this.log
+            : log as List<PostgresAdvancedConfigPgauditLogItem>?,
+      );
 
   factory PostgresAdvancedConfigPgaudit.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PostgresAdvancedConfigPgaudit(
-    featureEnabled: json['feature_enabled'] as bool?,
-    log: (json['log'] as List?)?.map((e) => PostgresAdvancedConfigPgauditLogItem.fromJson(e as String)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          PostgresAdvancedConfigPgaudit(
+            featureEnabled: json['feature_enabled'] as bool?,
+            log: (json['log'] as List?)
+                ?.map((e) =>
+                    PostgresAdvancedConfigPgauditLogItem.fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (featureEnabled case final value?) 'feature_enabled': value,
-    if (log case final value?) 'log': value.map((item) => item.toJson()).toList(),
-  };
+        if (featureEnabled case final value?) 'feature_enabled': value,
+        if (log case final value?)
+          'log': value.map((item) => item.toJson()).toList(),
+      };
 }

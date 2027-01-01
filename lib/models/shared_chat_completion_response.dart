@@ -3,13 +3,16 @@
 
 part of 'shared_chat.dart';
 
-class ChatCompletionResponseChoicesItemMessageToolCallsItemFunction implements SdkJsonModel {
+class ChatCompletionResponseChoicesItemMessageToolCallsItemFunction
+    implements SdkJsonModel {
   /// The name of the function to call.
   final String name;
+
   /// The arguments to call the function with.
   final String arguments;
 
-  const ChatCompletionResponseChoicesItemMessageToolCallsItemFunction({required this.name, required this.arguments});
+  const ChatCompletionResponseChoicesItemMessageToolCallsItemFunction(
+      {required this.name, required this.arguments});
 
   ChatCompletionResponseChoicesItemMessageToolCallsItemFunction Function({
     String name,
@@ -19,27 +22,36 @@ class ChatCompletionResponseChoicesItemMessageToolCallsItemFunction implements S
   ChatCompletionResponseChoicesItemMessageToolCallsItemFunction _copyWith({
     Object? name = sdkOmittedValue,
     Object? arguments = sdkOmittedValue,
-  }) => ChatCompletionResponseChoicesItemMessageToolCallsItemFunction(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    arguments: identical(arguments, sdkOmittedValue) ? this.arguments : arguments as String,
-  );
+  }) =>
+      ChatCompletionResponseChoicesItemMessageToolCallsItemFunction(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        arguments: identical(arguments, sdkOmittedValue)
+            ? this.arguments
+            : arguments as String,
+      );
 
-  factory ChatCompletionResponseChoicesItemMessageToolCallsItemFunction.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionResponseChoicesItemMessageToolCallsItemFunction(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    arguments: sdkRequired<String>(json['arguments'] as String?, 'arguments'),
-  ), json);
+  factory ChatCompletionResponseChoicesItemMessageToolCallsItemFunction.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionResponseChoicesItemMessageToolCallsItemFunction(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            arguments:
+                sdkRequired<String>(json['arguments'] as String?, 'arguments'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'arguments': arguments,
-  };
+        'name': name,
+        'arguments': arguments,
+      };
 }
 
-class ChatCompletionResponseChoicesItemMessageToolCallsItem implements SdkJsonModel {
+class ChatCompletionResponseChoicesItemMessageToolCallsItem
+    implements SdkJsonModel {
   /// The ID of the tool call.
   final String id;
+
   /// The type of the tool.
   final ChatCompletionResponseChoicesItemMessageToolCallsItemType type;
   final ChatCompletionResponseChoicesItemMessageToolCallsItemFunction function;
@@ -60,53 +72,70 @@ class ChatCompletionResponseChoicesItemMessageToolCallsItem implements SdkJsonMo
     Object? id = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? function = sdkOmittedValue,
-  }) => ChatCompletionResponseChoicesItemMessageToolCallsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(
-      type,
-      sdkOmittedValue,
-    ) ? this.type : type as ChatCompletionResponseChoicesItemMessageToolCallsItemType,
-    function: identical(
-      function,
-      sdkOmittedValue,
-    ) ? this.function : function as ChatCompletionResponseChoicesItemMessageToolCallsItemFunction,
-  );
+  }) =>
+      ChatCompletionResponseChoicesItemMessageToolCallsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(
+          type,
+          sdkOmittedValue,
+        )
+            ? this.type
+            : type as ChatCompletionResponseChoicesItemMessageToolCallsItemType,
+        function: identical(
+          function,
+          sdkOmittedValue,
+        )
+            ? this.function
+            : function
+                as ChatCompletionResponseChoicesItemMessageToolCallsItemFunction,
+      );
 
-  factory ChatCompletionResponseChoicesItemMessageToolCallsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionResponseChoicesItemMessageToolCallsItem(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<ChatCompletionResponseChoicesItemMessageToolCallsItemType>(
-      json['type'] != null
-        ? ChatCompletionResponseChoicesItemMessageToolCallsItemType.fromJson(json['type'] as String)
-        : null,
-      'type',
-    ),
-    function: sdkRequired<ChatCompletionResponseChoicesItemMessageToolCallsItemFunction>(
-      json['function'] != null ? ChatCompletionResponseChoicesItemMessageToolCallsItemFunction.fromJson(
-        json['function'] as Map<String, dynamic>
-      ) : null,
-      'function',
-    ),
-  ), json);
+  factory ChatCompletionResponseChoicesItemMessageToolCallsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionResponseChoicesItemMessageToolCallsItem(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<
+                ChatCompletionResponseChoicesItemMessageToolCallsItemType>(
+              json['type'] != null
+                  ? ChatCompletionResponseChoicesItemMessageToolCallsItemType
+                      .fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            function: sdkRequired<
+                ChatCompletionResponseChoicesItemMessageToolCallsItemFunction>(
+              json['function'] != null
+                  ? ChatCompletionResponseChoicesItemMessageToolCallsItemFunction
+                      .fromJson(json['function'] as Map<String, dynamic>)
+                  : null,
+              'function',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    'function': function.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+        'function': function.toJson(),
+      };
 }
 
 /// A chat completion message generated by the model.
 class ChatCompletionResponseChoicesItemMessage implements SdkJsonModel {
   /// The contents of the message.
   final String? content;
+
   /// The refusal message generated by the model.
   final String? refusal;
+
   /// The tool calls generated by the model, such as function calls.
   final List<ChatCompletionResponseChoicesItemMessageToolCallsItem>? toolCalls;
+
   /// The reasoning content generated by the model.
   final String? reasoningContent;
+
   /// The role of the author of this message.
   final ChatCompletionResponseChoicesItemMessageRole role;
 
@@ -132,52 +161,75 @@ class ChatCompletionResponseChoicesItemMessage implements SdkJsonModel {
     Object? toolCalls = sdkOmittedValue,
     Object? reasoningContent = sdkOmittedValue,
     Object? role = sdkOmittedValue,
-  }) => ChatCompletionResponseChoicesItemMessage(
-    content: identical(content, sdkOmittedValue) ? this.content : content as String?,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as String?,
-    toolCalls: identical(
-      toolCalls,
-      sdkOmittedValue,
-    ) ? this.toolCalls : toolCalls as List<ChatCompletionResponseChoicesItemMessageToolCallsItem>?,
-    reasoningContent: identical(
-      reasoningContent,
-      sdkOmittedValue,
-    ) ? this.reasoningContent : reasoningContent as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as ChatCompletionResponseChoicesItemMessageRole,
-  );
+  }) =>
+      ChatCompletionResponseChoicesItemMessage(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String?,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as String?,
+        toolCalls: identical(
+          toolCalls,
+          sdkOmittedValue,
+        )
+            ? this.toolCalls
+            : toolCalls
+                as List<ChatCompletionResponseChoicesItemMessageToolCallsItem>?,
+        reasoningContent: identical(
+          reasoningContent,
+          sdkOmittedValue,
+        )
+            ? this.reasoningContent
+            : reasoningContent as String?,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as ChatCompletionResponseChoicesItemMessageRole,
+      );
 
-  factory ChatCompletionResponseChoicesItemMessage.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionResponseChoicesItemMessage(
-    content: json['content'] as String?,
-    refusal: json['refusal'] as String?,
-    toolCalls: (json['tool_calls'] as List?)?.map(
-      (e) => ChatCompletionResponseChoicesItemMessageToolCallsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    reasoningContent: json['reasoning_content'] as String?,
-    role: sdkRequired<ChatCompletionResponseChoicesItemMessageRole>(
-      json['role'] != null ? ChatCompletionResponseChoicesItemMessageRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-  ), json);
+  factory ChatCompletionResponseChoicesItemMessage.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionResponseChoicesItemMessage(
+            content: json['content'] as String?,
+            refusal: json['refusal'] as String?,
+            toolCalls: (json['tool_calls'] as List?)
+                ?.map((e) =>
+                    ChatCompletionResponseChoicesItemMessageToolCallsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+            reasoningContent: json['reasoning_content'] as String?,
+            role: sdkRequired<ChatCompletionResponseChoicesItemMessageRole>(
+              json['role'] != null
+                  ? ChatCompletionResponseChoicesItemMessageRole.fromJson(
+                      json['role'] as String)
+                  : null,
+              'role',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content,
-    'refusal': refusal,
-    if (toolCalls case final value?) 'tool_calls': value.map((item) => item.toJson()).toList(),
-    'reasoning_content': reasoningContent,
-    'role': role.toJson(),
-  };
+        'content': content,
+        'refusal': refusal,
+        if (toolCalls case final value?)
+          'tool_calls': value.map((item) => item.toJson()).toList(),
+        'reasoning_content': reasoningContent,
+        'role': role.toJson(),
+      };
 }
 
 /// Log probability information for the choice.
 class ChatCompletionResponseChoicesItemLogprobs implements SdkJsonModel {
   /// A list of message content tokens with log probability information.
   final List<ChatCompletionTokenLogprob>? content;
+
   /// A list of message refusal tokens with log probability information.
   final List<ChatCompletionTokenLogprob>? refusal;
 
-  const ChatCompletionResponseChoicesItemLogprobs({required this.content, required this.refusal});
+  const ChatCompletionResponseChoicesItemLogprobs(
+      {required this.content, required this.refusal});
 
   ChatCompletionResponseChoicesItemLogprobs Function({
     List<ChatCompletionTokenLogprob>? content,
@@ -187,26 +239,36 @@ class ChatCompletionResponseChoicesItemLogprobs implements SdkJsonModel {
   ChatCompletionResponseChoicesItemLogprobs _copyWith({
     Object? content = sdkOmittedValue,
     Object? refusal = sdkOmittedValue,
-  }) => ChatCompletionResponseChoicesItemLogprobs(
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<ChatCompletionTokenLogprob>?,
-    refusal: identical(refusal, sdkOmittedValue) ? this.refusal : refusal as List<ChatCompletionTokenLogprob>?,
-  );
+  }) =>
+      ChatCompletionResponseChoicesItemLogprobs(
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<ChatCompletionTokenLogprob>?,
+        refusal: identical(refusal, sdkOmittedValue)
+            ? this.refusal
+            : refusal as List<ChatCompletionTokenLogprob>?,
+      );
 
-  factory ChatCompletionResponseChoicesItemLogprobs.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionResponseChoicesItemLogprobs(
-    content: (json['content'] as List?)?.map(
-      (e) => ChatCompletionTokenLogprob.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    refusal: (json['refusal'] as List?)?.map(
-      (e) => ChatCompletionTokenLogprob.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ChatCompletionResponseChoicesItemLogprobs.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionResponseChoicesItemLogprobs(
+            content: (json['content'] as List?)
+                ?.map((e) => ChatCompletionTokenLogprob.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            refusal: (json['refusal'] as List?)
+                ?.map((e) => ChatCompletionTokenLogprob.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'content': content?.map((item) => item.toJson()).toList(),
-    'refusal': refusal?.map((item) => item.toJson()).toList(),
-  };
+        'content': content?.map((item) => item.toJson()).toList(),
+        'refusal': refusal?.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ChatCompletionResponseChoicesItem implements SdkJsonModel {
@@ -214,10 +276,13 @@ class ChatCompletionResponseChoicesItem implements SdkJsonModel {
   /// sequence, length if the maximum number of tokens specified in the request was reached, tool_calls if the model
   /// called a tool.
   final ChatCompletionResponseChoicesItemFinishReason finishReason;
+
   /// The index of the choice in the list of choices.
   final int index;
+
   /// A chat completion message generated by the model.
   final ChatCompletionResponseChoicesItemMessage message;
+
   /// Log probability information for the choice.
   final ChatCompletionResponseChoicesItemLogprobs? logprobs;
 
@@ -240,60 +305,79 @@ class ChatCompletionResponseChoicesItem implements SdkJsonModel {
     Object? index = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? logprobs = sdkOmittedValue,
-  }) => ChatCompletionResponseChoicesItem(
-    finishReason: identical(
-      finishReason,
-      sdkOmittedValue,
-    ) ? this.finishReason : finishReason as ChatCompletionResponseChoicesItemFinishReason,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int,
-    message: identical(message, sdkOmittedValue) ? this.message : message as ChatCompletionResponseChoicesItemMessage,
-    logprobs: identical(
-      logprobs,
-      sdkOmittedValue,
-    ) ? this.logprobs : logprobs as ChatCompletionResponseChoicesItemLogprobs?,
-  );
+  }) =>
+      ChatCompletionResponseChoicesItem(
+        finishReason: identical(
+          finishReason,
+          sdkOmittedValue,
+        )
+            ? this.finishReason
+            : finishReason as ChatCompletionResponseChoicesItemFinishReason,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as ChatCompletionResponseChoicesItemMessage,
+        logprobs: identical(
+          logprobs,
+          sdkOmittedValue,
+        )
+            ? this.logprobs
+            : logprobs as ChatCompletionResponseChoicesItemLogprobs?,
+      );
 
-  factory ChatCompletionResponseChoicesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ChatCompletionResponseChoicesItem(
-    finishReason: sdkRequired<ChatCompletionResponseChoicesItemFinishReason>(
-      json['finish_reason'] != null
-        ? ChatCompletionResponseChoicesItemFinishReason.fromJson(json['finish_reason'] as String)
-        : null,
-      'finish_reason',
-    ),
-    index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
-    message: sdkRequired<ChatCompletionResponseChoicesItemMessage>(
-      json['message'] != null
-        ? ChatCompletionResponseChoicesItemMessage.fromJson(json['message'] as Map<String, dynamic>)
-        : null,
-      'message',
-    ),
-    logprobs: json['logprobs'] != null ? ChatCompletionResponseChoicesItemLogprobs.fromJson(
-      json['logprobs'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ChatCompletionResponseChoicesItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionResponseChoicesItem(
+            finishReason:
+                sdkRequired<ChatCompletionResponseChoicesItemFinishReason>(
+              json['finish_reason'] != null
+                  ? ChatCompletionResponseChoicesItemFinishReason.fromJson(
+                      json['finish_reason'] as String)
+                  : null,
+              'finish_reason',
+            ),
+            index: sdkRequired<int>((json['index'] as num?)?.toInt(), 'index'),
+            message: sdkRequired<ChatCompletionResponseChoicesItemMessage>(
+              json['message'] != null
+                  ? ChatCompletionResponseChoicesItemMessage.fromJson(
+                      json['message'] as Map<String, dynamic>)
+                  : null,
+              'message',
+            ),
+            logprobs: json['logprobs'] != null
+                ? ChatCompletionResponseChoicesItemLogprobs.fromJson(
+                    json['logprobs'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'finish_reason': finishReason.toJson(),
-    'index': index,
-    'message': message.toJson(),
-    'logprobs': logprobs?.toJson(),
-  };
+        'finish_reason': finishReason.toJson(),
+        'index': index,
+        'message': message.toJson(),
+        'logprobs': logprobs?.toJson(),
+      };
 }
 
 /// Represents a chat completion response returned by model, based on the provided input.
 class ChatCompletionResponse implements SdkJsonModel {
   /// A unique identifier for the chat completion.
   final String id;
+
   /// A list of chat completion choices. Can be more than one if n is greater than 1.
   final List<ChatCompletionResponseChoicesItem> choices;
+
   /// The Unix timestamp (in seconds) of when the chat completion was created.
   final int created;
+
   /// The model used for the chat completion.
   final String model;
+
   /// The object type, which is always chat.completion.
   final ChatCompletionResponseObject object;
+
   /// Usage statistics for the completion request.
   final CompletionUsage? usage;
 
@@ -322,39 +406,58 @@ class ChatCompletionResponse implements SdkJsonModel {
     Object? model = sdkOmittedValue,
     Object? object = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => ChatCompletionResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    choices: identical(choices, sdkOmittedValue) ? this.choices : choices as List<ChatCompletionResponseChoicesItem>,
-    created: identical(created, sdkOmittedValue) ? this.created : created as int,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    object: identical(object, sdkOmittedValue) ? this.object : object as ChatCompletionResponseObject,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as CompletionUsage?,
-  );
+  }) =>
+      ChatCompletionResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        choices: identical(choices, sdkOmittedValue)
+            ? this.choices
+            : choices as List<ChatCompletionResponseChoicesItem>,
+        created:
+            identical(created, sdkOmittedValue) ? this.created : created as int,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as ChatCompletionResponseObject,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as CompletionUsage?,
+      );
 
-  factory ChatCompletionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    choices: sdkRequired<List<ChatCompletionResponseChoicesItem>>(
-      (json['choices'] as List?)?.map(
-        (e) => ChatCompletionResponseChoicesItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'choices',
-    ),
-    created: sdkRequired<int>((json['created'] as num?)?.toInt(), 'created'),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    object: sdkRequired<ChatCompletionResponseObject>(
-      json['object'] != null ? ChatCompletionResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    usage: json['usage'] != null ? CompletionUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ChatCompletionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            choices: sdkRequired<List<ChatCompletionResponseChoicesItem>>(
+              (json['choices'] as List?)
+                  ?.map((e) => ChatCompletionResponseChoicesItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'choices',
+            ),
+            created:
+                sdkRequired<int>((json['created'] as num?)?.toInt(), 'created'),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            object: sdkRequired<ChatCompletionResponseObject>(
+              json['object'] != null
+                  ? ChatCompletionResponseObject.fromJson(
+                      json['object'] as String)
+                  : null,
+              'object',
+            ),
+            usage: json['usage'] != null
+                ? CompletionUsage.fromJson(
+                    json['usage'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'choices': choices.map((item) => item.toJson()).toList(),
-    'created': created,
-    'model': model,
-    'object': object.toJson(),
-    if (usage case final value?) 'usage': value.toJson(),
-  };
+        'id': id,
+        'choices': choices.map((item) => item.toJson()).toList(),
+        'created': created,
+        'model': model,
+        'object': object.toJson(),
+        if (usage case final value?) 'usage': value.toJson(),
+      };
 }

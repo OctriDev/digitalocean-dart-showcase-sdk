@@ -4,29 +4,38 @@
 part of 'agent_platform_api_api_create.dart';
 
 /// Public parameters for requesting scenario set upload presigned URLs.
-class ApiCreateScenarioSetUploadPresignedUrlsInputPublic implements SdkJsonModel {
+class ApiCreateScenarioSetUploadPresignedUrlsInputPublic
+    implements SdkJsonModel {
   /// A list of files to generate presigned URLs for.
   final List<ApiPresignedUrlFile>? files;
 
   const ApiCreateScenarioSetUploadPresignedUrlsInputPublic({this.files});
 
   ApiCreateScenarioSetUploadPresignedUrlsInputPublic Function(
-    {List<ApiPresignedUrlFile>? files}
-  ) get copyWith => _copyWith;
+      {List<ApiPresignedUrlFile>? files}) get copyWith => _copyWith;
 
   ApiCreateScenarioSetUploadPresignedUrlsInputPublic _copyWith(
-    {Object? files = sdkOmittedValue}
-  ) => ApiCreateScenarioSetUploadPresignedUrlsInputPublic(
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<ApiPresignedUrlFile>?,
-  );
+          {Object? files = sdkOmittedValue}) =>
+      ApiCreateScenarioSetUploadPresignedUrlsInputPublic(
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<ApiPresignedUrlFile>?,
+      );
 
-  factory ApiCreateScenarioSetUploadPresignedUrlsInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateScenarioSetUploadPresignedUrlsInputPublic(
-    files: (json['files'] as List?)?.map((e) => ApiPresignedUrlFile.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiCreateScenarioSetUploadPresignedUrlsInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateScenarioSetUploadPresignedUrlsInputPublic(
+            files: (json['files'] as List?)
+                ?.map((e) =>
+                    ApiPresignedUrlFile.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (files case final value?) 'files': value.map((item) => item.toJson()).toList(),
-  };
+        if (files case final value?)
+          'files': value.map((item) => item.toJson()).toList(),
+      };
 }

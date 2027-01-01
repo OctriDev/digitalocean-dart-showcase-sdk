@@ -7,12 +7,15 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateAnthropicAPIKeyInputPublic implements SdkJsonModel {
   /// Anthropic API key
   final String? apiKey;
+
   /// API key ID
   final String? apiKeyUuid;
+
   /// Name of the key
   final String? name;
 
-  const ApiUpdateAnthropicAPIKeyInputPublic({this.apiKey, this.apiKeyUuid, this.name});
+  const ApiUpdateAnthropicAPIKeyInputPublic(
+      {this.apiKey, this.apiKeyUuid, this.name});
 
   ApiUpdateAnthropicAPIKeyInputPublic Function({
     String? apiKey,
@@ -24,25 +27,33 @@ class ApiUpdateAnthropicAPIKeyInputPublic implements SdkJsonModel {
     Object? apiKey = sdkOmittedValue,
     Object? apiKeyUuid = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiUpdateAnthropicAPIKeyInputPublic(
-    apiKey: identical(apiKey, sdkOmittedValue) ? this.apiKey : apiKey as String?,
-    apiKeyUuid: identical(apiKeyUuid, sdkOmittedValue) ? this.apiKeyUuid : apiKeyUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiUpdateAnthropicAPIKeyInputPublic(
+        apiKey: identical(apiKey, sdkOmittedValue)
+            ? this.apiKey
+            : apiKey as String?,
+        apiKeyUuid: identical(apiKeyUuid, sdkOmittedValue)
+            ? this.apiKeyUuid
+            : apiKeyUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ApiUpdateAnthropicAPIKeyInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateAnthropicAPIKeyInputPublic(
-    apiKey: json['api_key'] as String?,
-    apiKeyUuid: json['api_key_uuid'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory ApiUpdateAnthropicAPIKeyInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateAnthropicAPIKeyInputPublic(
+            apiKey: json['api_key'] as String?,
+            apiKeyUuid: json['api_key_uuid'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKey case final value?) 'api_key': value,
-    if (apiKeyUuid case final value?) 'api_key_uuid': value,
-    if (name case final value?) 'name': value,
-  };
+        if (apiKey case final value?) 'api_key': value,
+        if (apiKeyUuid case final value?) 'api_key_uuid': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// UpdateAnthropicAPIKeyOutput is used to return the updated Anthropic API key.
@@ -52,21 +63,29 @@ class ApiUpdateAnthropicAPIKeyOutput implements SdkJsonModel {
 
   const ApiUpdateAnthropicAPIKeyOutput({this.apiKeyInfo});
 
-  ApiUpdateAnthropicAPIKeyOutput Function({ApiAnthropicAPIKeyInfo? apiKeyInfo}) get copyWith => _copyWith;
+  ApiUpdateAnthropicAPIKeyOutput Function({ApiAnthropicAPIKeyInfo? apiKeyInfo})
+      get copyWith => _copyWith;
 
-  ApiUpdateAnthropicAPIKeyOutput _copyWith({Object? apiKeyInfo = sdkOmittedValue}) => ApiUpdateAnthropicAPIKeyOutput(
-    apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue) ? this.apiKeyInfo : apiKeyInfo as ApiAnthropicAPIKeyInfo?,
-  );
+  ApiUpdateAnthropicAPIKeyOutput _copyWith(
+          {Object? apiKeyInfo = sdkOmittedValue}) =>
+      ApiUpdateAnthropicAPIKeyOutput(
+        apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue)
+            ? this.apiKeyInfo
+            : apiKeyInfo as ApiAnthropicAPIKeyInfo?,
+      );
 
   factory ApiUpdateAnthropicAPIKeyOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateAnthropicAPIKeyOutput(
-    apiKeyInfo: json['api_key_info'] != null ? ApiAnthropicAPIKeyInfo.fromJson(
-      json['api_key_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateAnthropicAPIKeyOutput(
+            apiKeyInfo: json['api_key_info'] != null
+                ? ApiAnthropicAPIKeyInfo.fromJson(
+                    json['api_key_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
-  };
+        if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
+      };
 }

@@ -6,16 +6,21 @@ part of 'apps_app_service.dart';
 class AppServiceSpecCors implements SdkJsonModel {
   /// The set of allowed CORS origins.
   final List<AppsStringMatch>? allowOrigins;
+
   /// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
   final List<String>? allowMethods;
+
   /// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
   final List<String>? allowHeaders;
+
   /// The set of HTTP response headers that browsers are allowed to access. This configures the
   /// `Access-Control-Expose-Headers` header.
   final List<String>? exposeHeaders;
+
   /// An optional duration specifying how long browsers can cache the results of a preflight request. This configures
   /// the `Access-Control-Max-Age` header.
   final String? maxAge;
+
   /// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode
   /// is include. This configures the `Access-Control-Allow-Credentials` header.
   final bool? allowCredentials;
@@ -45,35 +50,59 @@ class AppServiceSpecCors implements SdkJsonModel {
     Object? exposeHeaders = sdkOmittedValue,
     Object? maxAge = sdkOmittedValue,
     Object? allowCredentials = sdkOmittedValue,
-  }) => AppServiceSpecCors(
-    allowOrigins: identical(allowOrigins, sdkOmittedValue) ? this.allowOrigins : allowOrigins as List<AppsStringMatch>?,
-    allowMethods: identical(allowMethods, sdkOmittedValue) ? this.allowMethods : allowMethods as List<String>?,
-    allowHeaders: identical(allowHeaders, sdkOmittedValue) ? this.allowHeaders : allowHeaders as List<String>?,
-    exposeHeaders: identical(exposeHeaders, sdkOmittedValue) ? this.exposeHeaders : exposeHeaders as List<String>?,
-    maxAge: identical(maxAge, sdkOmittedValue) ? this.maxAge : maxAge as String?,
-    allowCredentials: identical(allowCredentials, sdkOmittedValue) ? this.allowCredentials : allowCredentials as bool?,
-  );
+  }) =>
+      AppServiceSpecCors(
+        allowOrigins: identical(allowOrigins, sdkOmittedValue)
+            ? this.allowOrigins
+            : allowOrigins as List<AppsStringMatch>?,
+        allowMethods: identical(allowMethods, sdkOmittedValue)
+            ? this.allowMethods
+            : allowMethods as List<String>?,
+        allowHeaders: identical(allowHeaders, sdkOmittedValue)
+            ? this.allowHeaders
+            : allowHeaders as List<String>?,
+        exposeHeaders: identical(exposeHeaders, sdkOmittedValue)
+            ? this.exposeHeaders
+            : exposeHeaders as List<String>?,
+        maxAge: identical(maxAge, sdkOmittedValue)
+            ? this.maxAge
+            : maxAge as String?,
+        allowCredentials: identical(allowCredentials, sdkOmittedValue)
+            ? this.allowCredentials
+            : allowCredentials as bool?,
+      );
 
-  factory AppServiceSpecCors.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppServiceSpecCors(
-    allowOrigins: (json['allow_origins'] as List?)?.map(
-      (e) => AppsStringMatch.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    allowMethods: (json['allow_methods'] as List?)?.map((e) => e as String).toList(),
-    allowHeaders: (json['allow_headers'] as List?)?.map((e) => e as String).toList(),
-    exposeHeaders: (json['expose_headers'] as List?)?.map((e) => e as String).toList(),
-    maxAge: json['max_age'] as String?,
-    allowCredentials: json['allow_credentials'] as bool?,
-  ), json);
+  factory AppServiceSpecCors.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppServiceSpecCors(
+            allowOrigins: (json['allow_origins'] as List?)
+                ?.map(
+                    (e) => AppsStringMatch.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            allowMethods: (json['allow_methods'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            allowHeaders: (json['allow_headers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            exposeHeaders: (json['expose_headers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            maxAge: json['max_age'] as String?,
+            allowCredentials: json['allow_credentials'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowOrigins case final value?) 'allow_origins': value.map((item) => item.toJson()).toList(),
-    if (allowMethods case final value?) 'allow_methods': value,
-    if (allowHeaders case final value?) 'allow_headers': value,
-    if (exposeHeaders case final value?) 'expose_headers': value,
-    if (maxAge case final value?) 'max_age': value,
-    if (allowCredentials case final value?) 'allow_credentials': value,
-  };
+        if (allowOrigins case final value?)
+          'allow_origins': value.map((item) => item.toJson()).toList(),
+        if (allowMethods case final value?) 'allow_methods': value,
+        if (allowHeaders case final value?) 'allow_headers': value,
+        if (exposeHeaders case final value?) 'expose_headers': value,
+        if (maxAge case final value?) 'max_age': value,
+        if (allowCredentials case final value?) 'allow_credentials': value,
+      };
 }
 
 class AppServiceSpec implements SdkJsonModel {
@@ -84,43 +113,56 @@ class AppServiceSpec implements SdkJsonModel {
   final AppsGitlabSourceSpec? gitlab;
   final AppsBitbucketSourceSpec? bitbucket;
   final AppsImageSourceSpec? image;
+
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
   final String? dockerfilePath;
+
   /// An optional build command to run while building this component from source.
   final String? buildCommand;
+
   /// An optional run command to override the component's default.
   final String? runCommand;
+
   /// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
   /// build context. Must be relative to the root of the repo.
   final String? sourceDir;
+
   /// A list of environment variables made available to the component.
   final List<AppVariableDefinition>? envs;
+
   /// An environment slug describing the type of this app. For a full list, please refer to [the product
   /// documentation](https://docs.digitalocean.com/products/app-platform/).
   final String? environmentSlug;
+
   /// A list of configured log forwarding destinations.
   final List<AppLogDestinationDefinition>? logDestinations;
+
   /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is
   /// used.
   final int? instanceCount;
+
   /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
   final AppComponentInstanceBaseInstanceSizeSlug? instanceSizeSlug;
   final AppAutoscalingSpecService? autoscaling;
   final AppsCorsPolicy? cors;
   final AppServiceSpecHealthCheck? healthCheck;
   final AppHealthCheckSpec? livenessHealthCheck;
+
   /// The protocol which the service uses to serve traffic on the http_port.
   /// - `HTTP`: The app is serving the HTTP protocol. Default.
   /// - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be implemented in the service by
   ///   serving HTTP/2 cleartext (h2c).
   final AppServiceSpecProtocol? protocol;
+
   /// The internal port on which this service's run command will listen. Default: 8080
   /// If there is not an environment variable with the name `PORT`, one will be automatically added with its value set
   /// to the value of this field.
   final int? httpPort;
+
   /// The ports on which this service will listen for internal traffic.
   final List<int>? internalPorts;
+
   /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
   final List<AppRouteSpec>? routes;
   final AppServiceSpecTermination? termination;
@@ -204,127 +246,216 @@ class AppServiceSpec implements SdkJsonModel {
     Object? internalPorts = sdkOmittedValue,
     Object? routes = sdkOmittedValue,
     Object? termination = sdkOmittedValue,
-  }) => AppServiceSpec(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    git: identical(git, sdkOmittedValue) ? this.git : git as AppsGitSourceSpec?,
-    github: identical(github, sdkOmittedValue) ? this.github : github as AppsGithubSourceSpec?,
-    gitlab: identical(gitlab, sdkOmittedValue) ? this.gitlab : gitlab as AppsGitlabSourceSpec?,
-    bitbucket: identical(bitbucket, sdkOmittedValue) ? this.bitbucket : bitbucket as AppsBitbucketSourceSpec?,
-    image: identical(image, sdkOmittedValue) ? this.image : image as AppsImageSourceSpec?,
-    dockerfilePath: identical(dockerfilePath, sdkOmittedValue) ? this.dockerfilePath : dockerfilePath as String?,
-    buildCommand: identical(buildCommand, sdkOmittedValue) ? this.buildCommand : buildCommand as String?,
-    runCommand: identical(runCommand, sdkOmittedValue) ? this.runCommand : runCommand as String?,
-    sourceDir: identical(sourceDir, sdkOmittedValue) ? this.sourceDir : sourceDir as String?,
-    envs: identical(envs, sdkOmittedValue) ? this.envs : envs as List<AppVariableDefinition>?,
-    environmentSlug: identical(environmentSlug, sdkOmittedValue) ? this.environmentSlug : environmentSlug as String?,
-    logDestinations: identical(
-      logDestinations,
-      sdkOmittedValue,
-    ) ? this.logDestinations : logDestinations as List<AppLogDestinationDefinition>?,
-    instanceCount: identical(instanceCount, sdkOmittedValue) ? this.instanceCount : instanceCount as int?,
-    instanceSizeSlug: identical(
-      instanceSizeSlug,
-      sdkOmittedValue,
-    ) ? this.instanceSizeSlug : instanceSizeSlug as AppComponentInstanceBaseInstanceSizeSlug?,
-    autoscaling: identical(autoscaling, sdkOmittedValue) ? this.autoscaling : autoscaling as AppAutoscalingSpecService?,
-    cors: identical(cors, sdkOmittedValue) ? this.cors : cors as AppsCorsPolicy?,
-    healthCheck: identical(healthCheck, sdkOmittedValue) ? this.healthCheck : healthCheck as AppServiceSpecHealthCheck?,
-    livenessHealthCheck: identical(
-      livenessHealthCheck,
-      sdkOmittedValue,
-    ) ? this.livenessHealthCheck : livenessHealthCheck as AppHealthCheckSpec?,
-    protocol: identical(protocol, sdkOmittedValue) ? this.protocol : protocol as AppServiceSpecProtocol?,
-    httpPort: identical(httpPort, sdkOmittedValue) ? this.httpPort : httpPort as int?,
-    internalPorts: identical(internalPorts, sdkOmittedValue) ? this.internalPorts : internalPorts as List<int>?,
-    routes: identical(routes, sdkOmittedValue) ? this.routes : routes as List<AppRouteSpec>?,
-    termination: identical(termination, sdkOmittedValue) ? this.termination : termination as AppServiceSpecTermination?,
-  );
+  }) =>
+      AppServiceSpec(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        git: identical(git, sdkOmittedValue)
+            ? this.git
+            : git as AppsGitSourceSpec?,
+        github: identical(github, sdkOmittedValue)
+            ? this.github
+            : github as AppsGithubSourceSpec?,
+        gitlab: identical(gitlab, sdkOmittedValue)
+            ? this.gitlab
+            : gitlab as AppsGitlabSourceSpec?,
+        bitbucket: identical(bitbucket, sdkOmittedValue)
+            ? this.bitbucket
+            : bitbucket as AppsBitbucketSourceSpec?,
+        image: identical(image, sdkOmittedValue)
+            ? this.image
+            : image as AppsImageSourceSpec?,
+        dockerfilePath: identical(dockerfilePath, sdkOmittedValue)
+            ? this.dockerfilePath
+            : dockerfilePath as String?,
+        buildCommand: identical(buildCommand, sdkOmittedValue)
+            ? this.buildCommand
+            : buildCommand as String?,
+        runCommand: identical(runCommand, sdkOmittedValue)
+            ? this.runCommand
+            : runCommand as String?,
+        sourceDir: identical(sourceDir, sdkOmittedValue)
+            ? this.sourceDir
+            : sourceDir as String?,
+        envs: identical(envs, sdkOmittedValue)
+            ? this.envs
+            : envs as List<AppVariableDefinition>?,
+        environmentSlug: identical(environmentSlug, sdkOmittedValue)
+            ? this.environmentSlug
+            : environmentSlug as String?,
+        logDestinations: identical(
+          logDestinations,
+          sdkOmittedValue,
+        )
+            ? this.logDestinations
+            : logDestinations as List<AppLogDestinationDefinition>?,
+        instanceCount: identical(instanceCount, sdkOmittedValue)
+            ? this.instanceCount
+            : instanceCount as int?,
+        instanceSizeSlug: identical(
+          instanceSizeSlug,
+          sdkOmittedValue,
+        )
+            ? this.instanceSizeSlug
+            : instanceSizeSlug as AppComponentInstanceBaseInstanceSizeSlug?,
+        autoscaling: identical(autoscaling, sdkOmittedValue)
+            ? this.autoscaling
+            : autoscaling as AppAutoscalingSpecService?,
+        cors: identical(cors, sdkOmittedValue)
+            ? this.cors
+            : cors as AppsCorsPolicy?,
+        healthCheck: identical(healthCheck, sdkOmittedValue)
+            ? this.healthCheck
+            : healthCheck as AppServiceSpecHealthCheck?,
+        livenessHealthCheck: identical(
+          livenessHealthCheck,
+          sdkOmittedValue,
+        )
+            ? this.livenessHealthCheck
+            : livenessHealthCheck as AppHealthCheckSpec?,
+        protocol: identical(protocol, sdkOmittedValue)
+            ? this.protocol
+            : protocol as AppServiceSpecProtocol?,
+        httpPort: identical(httpPort, sdkOmittedValue)
+            ? this.httpPort
+            : httpPort as int?,
+        internalPorts: identical(internalPorts, sdkOmittedValue)
+            ? this.internalPorts
+            : internalPorts as List<int>?,
+        routes: identical(routes, sdkOmittedValue)
+            ? this.routes
+            : routes as List<AppRouteSpec>?,
+        termination: identical(termination, sdkOmittedValue)
+            ? this.termination
+            : termination as AppServiceSpecTermination?,
+      );
 
-  factory AppServiceSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppServiceSpec(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    git: json['git'] != null ? AppsGitSourceSpec.fromJson(json['git'] as Map<String, dynamic>) : null,
-    github: json['github'] != null ? AppsGithubSourceSpec.fromJson(json['github'] as Map<String, dynamic>) : null,
-    gitlab: json['gitlab'] != null ? AppsGitlabSourceSpec.fromJson(json['gitlab'] as Map<String, dynamic>) : null,
-    bitbucket: json['bitbucket'] != null ? AppsBitbucketSourceSpec.fromJson(
-      json['bitbucket'] as Map<String, dynamic>
-    ) : null,
-    image: json['image'] != null ? AppsImageSourceSpec.fromJson(json['image'] as Map<String, dynamic>) : null,
-    dockerfilePath: json['dockerfile_path'] as String?,
-    buildCommand: json['build_command'] as String?,
-    runCommand: json['run_command'] as String?,
-    sourceDir: json['source_dir'] as String?,
-    envs: (json['envs'] as List?)?.map((e) => AppVariableDefinition.fromJson(e as Map<String, dynamic>)).toList(),
-    environmentSlug: json['environment_slug'] as String?,
-    logDestinations: (json['log_destinations'] as List?)?.map(
-      (e) => AppLogDestinationDefinition.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    instanceCount: (json['instance_count'] as num?)?.toInt(),
-    instanceSizeSlug: json['instance_size_slug'] != null
-      ? AppComponentInstanceBaseInstanceSizeSlug.fromJson(json['instance_size_slug'] as String)
-      : null,
-    autoscaling: json['autoscaling'] != null ? AppAutoscalingSpecService.fromJson(
-      json['autoscaling'] as Map<String, dynamic>
-    ) : null,
-    cors: json['cors'] != null ? AppsCorsPolicy.fromJson(json['cors'] as Map<String, dynamic>) : null,
-    healthCheck: json['health_check'] != null ? AppServiceSpecHealthCheck.fromJson(
-      json['health_check'] as Map<String, dynamic>
-    ) : null,
-    livenessHealthCheck: json['liveness_health_check'] != null ? AppHealthCheckSpec.fromJson(
-      json['liveness_health_check'] as Map<String, dynamic>
-    ) : null,
-    protocol: json['protocol'] != null ? AppServiceSpecProtocol.fromJson(json['protocol'] as String) : null,
-    httpPort: (json['http_port'] as num?)?.toInt(),
-    internalPorts: (json['internal_ports'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    routes: (json['routes'] as List?)?.map((e) => AppRouteSpec.fromJson(e as Map<String, dynamic>)).toList(),
-    termination: json['termination'] != null ? AppServiceSpecTermination.fromJson(
-      json['termination'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppServiceSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppServiceSpec(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        git: json['git'] != null
+            ? AppsGitSourceSpec.fromJson(json['git'] as Map<String, dynamic>)
+            : null,
+        github: json['github'] != null
+            ? AppsGithubSourceSpec.fromJson(
+                json['github'] as Map<String, dynamic>)
+            : null,
+        gitlab: json['gitlab'] != null
+            ? AppsGitlabSourceSpec.fromJson(
+                json['gitlab'] as Map<String, dynamic>)
+            : null,
+        bitbucket: json['bitbucket'] != null
+            ? AppsBitbucketSourceSpec.fromJson(
+                json['bitbucket'] as Map<String, dynamic>)
+            : null,
+        image: json['image'] != null
+            ? AppsImageSourceSpec.fromJson(
+                json['image'] as Map<String, dynamic>)
+            : null,
+        dockerfilePath: json['dockerfile_path'] as String?,
+        buildCommand: json['build_command'] as String?,
+        runCommand: json['run_command'] as String?,
+        sourceDir: json['source_dir'] as String?,
+        envs: (json['envs'] as List?)
+            ?.map((e) =>
+                AppVariableDefinition.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        environmentSlug: json['environment_slug'] as String?,
+        logDestinations: (json['log_destinations'] as List?)
+            ?.map((e) =>
+                AppLogDestinationDefinition.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        instanceCount: (json['instance_count'] as num?)?.toInt(),
+        instanceSizeSlug: json['instance_size_slug'] != null
+            ? AppComponentInstanceBaseInstanceSizeSlug.fromJson(
+                json['instance_size_slug'] as String)
+            : null,
+        autoscaling: json['autoscaling'] != null
+            ? AppAutoscalingSpecService.fromJson(
+                json['autoscaling'] as Map<String, dynamic>)
+            : null,
+        cors: json['cors'] != null
+            ? AppsCorsPolicy.fromJson(json['cors'] as Map<String, dynamic>)
+            : null,
+        healthCheck: json['health_check'] != null
+            ? AppServiceSpecHealthCheck.fromJson(
+                json['health_check'] as Map<String, dynamic>)
+            : null,
+        livenessHealthCheck: json['liveness_health_check'] != null
+            ? AppHealthCheckSpec.fromJson(
+                json['liveness_health_check'] as Map<String, dynamic>)
+            : null,
+        protocol: json['protocol'] != null
+            ? AppServiceSpecProtocol.fromJson(json['protocol'] as String)
+            : null,
+        httpPort: (json['http_port'] as num?)?.toInt(),
+        internalPorts: (json['internal_ports'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+        routes: (json['routes'] as List?)
+            ?.map((e) => AppRouteSpec.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        termination: json['termination'] != null
+            ? AppServiceSpecTermination.fromJson(
+                json['termination'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (git case final value?) 'git': value.toJson(),
-    if (github case final value?) 'github': value.toJson(),
-    if (gitlab case final value?) 'gitlab': value.toJson(),
-    if (bitbucket case final value?) 'bitbucket': value.toJson(),
-    if (image case final value?) 'image': value.toJson(),
-    if (dockerfilePath case final value?) 'dockerfile_path': value,
-    if (buildCommand case final value?) 'build_command': value,
-    if (runCommand case final value?) 'run_command': value,
-    if (sourceDir case final value?) 'source_dir': value,
-    if (envs case final value?) 'envs': value.map((item) => item.toJson()).toList(),
-    if (environmentSlug case final value?) 'environment_slug': value,
-    if (logDestinations case final value?) 'log_destinations': value.map((item) => item.toJson()).toList(),
-    if (instanceCount case final value?) 'instance_count': value,
-    if (instanceSizeSlug case final value?) 'instance_size_slug': value.toJson(),
-    if (autoscaling case final value?) 'autoscaling': value.toJson(),
-    if (cors case final value?) 'cors': value.toJson(),
-    if (healthCheck case final value?) 'health_check': value.toJson(),
-    if (livenessHealthCheck case final value?) 'liveness_health_check': value.toJson(),
-    if (protocol case final value?) 'protocol': value.toJson(),
-    if (httpPort case final value?) 'http_port': value,
-    if (internalPorts case final value?) 'internal_ports': value,
-    if (routes case final value?) 'routes': value.map((item) => item.toJson()).toList(),
-    if (termination case final value?) 'termination': value.toJson(),
-  };
+        'name': name,
+        if (git case final value?) 'git': value.toJson(),
+        if (github case final value?) 'github': value.toJson(),
+        if (gitlab case final value?) 'gitlab': value.toJson(),
+        if (bitbucket case final value?) 'bitbucket': value.toJson(),
+        if (image case final value?) 'image': value.toJson(),
+        if (dockerfilePath case final value?) 'dockerfile_path': value,
+        if (buildCommand case final value?) 'build_command': value,
+        if (runCommand case final value?) 'run_command': value,
+        if (sourceDir case final value?) 'source_dir': value,
+        if (envs case final value?)
+          'envs': value.map((item) => item.toJson()).toList(),
+        if (environmentSlug case final value?) 'environment_slug': value,
+        if (logDestinations case final value?)
+          'log_destinations': value.map((item) => item.toJson()).toList(),
+        if (instanceCount case final value?) 'instance_count': value,
+        if (instanceSizeSlug case final value?)
+          'instance_size_slug': value.toJson(),
+        if (autoscaling case final value?) 'autoscaling': value.toJson(),
+        if (cors case final value?) 'cors': value.toJson(),
+        if (healthCheck case final value?) 'health_check': value.toJson(),
+        if (livenessHealthCheck case final value?)
+          'liveness_health_check': value.toJson(),
+        if (protocol case final value?) 'protocol': value.toJson(),
+        if (httpPort case final value?) 'http_port': value,
+        if (internalPorts case final value?) 'internal_ports': value,
+        if (routes case final value?)
+          'routes': value.map((item) => item.toJson()).toList(),
+        if (termination case final value?) 'termination': value.toJson(),
+      };
 }
 
 class AppServiceSpecHealthCheck implements SdkJsonModel {
   /// The number of failed health checks before considered unhealthy.
   final int? failureThreshold;
+
   /// The port on which the health check will be performed. If not set, the health check will be performed on the
   /// component's http_port.
   final int? port;
+
   /// The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP
   /// health check used instead.
   final String? httpPath;
+
   /// The number of seconds to wait before beginning health checks.
   final int? initialDelaySeconds;
+
   /// The number of seconds to wait between health checks.
   final int? periodSeconds;
+
   /// The number of successful health checks before considered healthy.
   final int? successThreshold;
+
   /// The number of seconds after which the check times out.
   final int? timeoutSeconds;
 
@@ -356,39 +487,57 @@ class AppServiceSpecHealthCheck implements SdkJsonModel {
     Object? periodSeconds = sdkOmittedValue,
     Object? successThreshold = sdkOmittedValue,
     Object? timeoutSeconds = sdkOmittedValue,
-  }) => AppServiceSpecHealthCheck(
-    failureThreshold: identical(failureThreshold, sdkOmittedValue) ? this.failureThreshold : failureThreshold as int?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    httpPath: identical(httpPath, sdkOmittedValue) ? this.httpPath : httpPath as String?,
-    initialDelaySeconds: identical(
-      initialDelaySeconds,
-      sdkOmittedValue,
-    ) ? this.initialDelaySeconds : initialDelaySeconds as int?,
-    periodSeconds: identical(periodSeconds, sdkOmittedValue) ? this.periodSeconds : periodSeconds as int?,
-    successThreshold: identical(successThreshold, sdkOmittedValue) ? this.successThreshold : successThreshold as int?,
-    timeoutSeconds: identical(timeoutSeconds, sdkOmittedValue) ? this.timeoutSeconds : timeoutSeconds as int?,
-  );
+  }) =>
+      AppServiceSpecHealthCheck(
+        failureThreshold: identical(failureThreshold, sdkOmittedValue)
+            ? this.failureThreshold
+            : failureThreshold as int?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        httpPath: identical(httpPath, sdkOmittedValue)
+            ? this.httpPath
+            : httpPath as String?,
+        initialDelaySeconds: identical(
+          initialDelaySeconds,
+          sdkOmittedValue,
+        )
+            ? this.initialDelaySeconds
+            : initialDelaySeconds as int?,
+        periodSeconds: identical(periodSeconds, sdkOmittedValue)
+            ? this.periodSeconds
+            : periodSeconds as int?,
+        successThreshold: identical(successThreshold, sdkOmittedValue)
+            ? this.successThreshold
+            : successThreshold as int?,
+        timeoutSeconds: identical(timeoutSeconds, sdkOmittedValue)
+            ? this.timeoutSeconds
+            : timeoutSeconds as int?,
+      );
 
-  factory AppServiceSpecHealthCheck.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppServiceSpecHealthCheck(
-    failureThreshold: (json['failure_threshold'] as num?)?.toInt(),
-    port: (json['port'] as num?)?.toInt(),
-    httpPath: json['http_path'] as String?,
-    initialDelaySeconds: (json['initial_delay_seconds'] as num?)?.toInt(),
-    periodSeconds: (json['period_seconds'] as num?)?.toInt(),
-    successThreshold: (json['success_threshold'] as num?)?.toInt(),
-    timeoutSeconds: (json['timeout_seconds'] as num?)?.toInt(),
-  ), json);
+  factory AppServiceSpecHealthCheck.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppServiceSpecHealthCheck(
+            failureThreshold: (json['failure_threshold'] as num?)?.toInt(),
+            port: (json['port'] as num?)?.toInt(),
+            httpPath: json['http_path'] as String?,
+            initialDelaySeconds:
+                (json['initial_delay_seconds'] as num?)?.toInt(),
+            periodSeconds: (json['period_seconds'] as num?)?.toInt(),
+            successThreshold: (json['success_threshold'] as num?)?.toInt(),
+            timeoutSeconds: (json['timeout_seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (failureThreshold case final value?) 'failure_threshold': value,
-    if (port case final value?) 'port': value,
-    if (httpPath case final value?) 'http_path': value,
-    if (initialDelaySeconds case final value?) 'initial_delay_seconds': value,
-    if (periodSeconds case final value?) 'period_seconds': value,
-    if (successThreshold case final value?) 'success_threshold': value,
-    if (timeoutSeconds case final value?) 'timeout_seconds': value,
-  };
+        if (failureThreshold case final value?) 'failure_threshold': value,
+        if (port case final value?) 'port': value,
+        if (httpPath case final value?) 'http_path': value,
+        if (initialDelaySeconds case final value?)
+          'initial_delay_seconds': value,
+        if (periodSeconds case final value?) 'period_seconds': value,
+        if (successThreshold case final value?) 'success_threshold': value,
+        if (timeoutSeconds case final value?) 'timeout_seconds': value,
+      };
 }
 
 class AppServiceSpecTermination implements SdkJsonModel {
@@ -396,33 +545,43 @@ class AppServiceSpecTermination implements SdkJsonModel {
   /// Selecting a container instance for termination begins an asynchronous drain of new requests on upstream
   /// load-balancers. (Default 15)
   final int? drainSeconds;
+
   /// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes
   /// immediate shutdown. (Default 120)
   final int? gracePeriodSeconds;
 
   const AppServiceSpecTermination({this.drainSeconds, this.gracePeriodSeconds});
 
-  AppServiceSpecTermination Function({int? drainSeconds, int? gracePeriodSeconds}) get copyWith => _copyWith;
+  AppServiceSpecTermination Function(
+      {int? drainSeconds, int? gracePeriodSeconds}) get copyWith => _copyWith;
 
   AppServiceSpecTermination _copyWith({
     Object? drainSeconds = sdkOmittedValue,
     Object? gracePeriodSeconds = sdkOmittedValue,
-  }) => AppServiceSpecTermination(
-    drainSeconds: identical(drainSeconds, sdkOmittedValue) ? this.drainSeconds : drainSeconds as int?,
-    gracePeriodSeconds: identical(
-      gracePeriodSeconds,
-      sdkOmittedValue,
-    ) ? this.gracePeriodSeconds : gracePeriodSeconds as int?,
-  );
+  }) =>
+      AppServiceSpecTermination(
+        drainSeconds: identical(drainSeconds, sdkOmittedValue)
+            ? this.drainSeconds
+            : drainSeconds as int?,
+        gracePeriodSeconds: identical(
+          gracePeriodSeconds,
+          sdkOmittedValue,
+        )
+            ? this.gracePeriodSeconds
+            : gracePeriodSeconds as int?,
+      );
 
-  factory AppServiceSpecTermination.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppServiceSpecTermination(
-    drainSeconds: (json['drain_seconds'] as num?)?.toInt(),
-    gracePeriodSeconds: (json['grace_period_seconds'] as num?)?.toInt(),
-  ), json);
+  factory AppServiceSpecTermination.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppServiceSpecTermination(
+            drainSeconds: (json['drain_seconds'] as num?)?.toInt(),
+            gracePeriodSeconds: (json['grace_period_seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (drainSeconds case final value?) 'drain_seconds': value,
-    if (gracePeriodSeconds case final value?) 'grace_period_seconds': value,
-  };
+        if (drainSeconds case final value?) 'drain_seconds': value,
+        if (gracePeriodSeconds case final value?) 'grace_period_seconds': value,
+      };
 }

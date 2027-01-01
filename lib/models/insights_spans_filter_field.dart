@@ -9,27 +9,38 @@ class SpansFilterField implements SdkJsonModel {
   /// `durationNs`, `name`, `serviceName`, `kind`, `statusCode`, and `statusMessage`. Any other value is treated as a
   /// span or resource attribute key.
   final String name;
+
   /// Optional attribute scope. Use `resource` to match a resource attribute or `attributes` to match a span attribute.
   /// Omit for well-known fields or to search both attribute maps.
   final SpansFilterFieldScope? scope;
 
   const SpansFilterField({required this.name, this.scope});
 
-  SpansFilterField Function({String name, SpansFilterFieldScope? scope}) get copyWith => _copyWith;
+  SpansFilterField Function({String name, SpansFilterFieldScope? scope})
+      get copyWith => _copyWith;
 
-  SpansFilterField _copyWith({Object? name = sdkOmittedValue, Object? scope = sdkOmittedValue}) => SpansFilterField(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as SpansFilterFieldScope?,
-  );
+  SpansFilterField _copyWith(
+          {Object? name = sdkOmittedValue, Object? scope = sdkOmittedValue}) =>
+      SpansFilterField(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as SpansFilterFieldScope?,
+      );
 
-  factory SpansFilterField.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpansFilterField(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    scope: json['scope'] != null ? SpansFilterFieldScope.fromJson(json['scope'] as String) : null,
-  ), json);
+  factory SpansFilterField.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpansFilterField(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            scope: json['scope'] != null
+                ? SpansFilterFieldScope.fromJson(json['scope'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (scope case final value?) 'scope': value.toJson(),
-  };
+        'name': name,
+        if (scope case final value?) 'scope': value.toJson(),
+      };
 }

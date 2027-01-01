@@ -7,35 +7,41 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelVersion implements SdkJsonModel {
   /// Major version number
   final int? major;
+
   /// Minor version number
   final int? minor;
+
   /// Patch version number
   final int? patch;
 
   const ApiModelVersion({this.major, this.minor, this.patch});
 
-  ApiModelVersion Function({int? major, int? minor, int? patch}) get copyWith => _copyWith;
+  ApiModelVersion Function({int? major, int? minor, int? patch}) get copyWith =>
+      _copyWith;
 
   ApiModelVersion _copyWith({
     Object? major = sdkOmittedValue,
     Object? minor = sdkOmittedValue,
     Object? patch = sdkOmittedValue,
-  }) => ApiModelVersion(
-    major: identical(major, sdkOmittedValue) ? this.major : major as int?,
-    minor: identical(minor, sdkOmittedValue) ? this.minor : minor as int?,
-    patch: identical(patch, sdkOmittedValue) ? this.patch : patch as int?,
-  );
+  }) =>
+      ApiModelVersion(
+        major: identical(major, sdkOmittedValue) ? this.major : major as int?,
+        minor: identical(minor, sdkOmittedValue) ? this.minor : minor as int?,
+        patch: identical(patch, sdkOmittedValue) ? this.patch : patch as int?,
+      );
 
-  factory ApiModelVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelVersion(
-    major: (json['major'] as num?)?.toInt(),
-    minor: (json['minor'] as num?)?.toInt(),
-    patch: (json['patch'] as num?)?.toInt(),
-  ), json);
+  factory ApiModelVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiModelVersion(
+        major: (json['major'] as num?)?.toInt(),
+        minor: (json['minor'] as num?)?.toInt(),
+        patch: (json['patch'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (major case final value?) 'major': value,
-    if (minor case final value?) 'minor': value,
-    if (patch case final value?) 'patch': value,
-  };
+        if (major case final value?) 'major': value,
+        if (minor case final value?) 'minor': value,
+        if (patch case final value?) 'patch': value,
+      };
 }

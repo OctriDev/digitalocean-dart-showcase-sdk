@@ -10,16 +10,24 @@ class DropletActionResponse implements SdkJsonModel {
 
   DropletActionResponse Function({Action? action}) get copyWith => _copyWith;
 
-  DropletActionResponse _copyWith({Object? action = sdkOmittedValue}) => DropletActionResponse(
-    action: identical(action, sdkOmittedValue) ? this.action : action as Action?,
-  );
+  DropletActionResponse _copyWith({Object? action = sdkOmittedValue}) =>
+      DropletActionResponse(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as Action?,
+      );
 
-  factory DropletActionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletActionResponse(
-    action: json['action'] != null ? Action.fromJson(json['action'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DropletActionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletActionResponse(
+            action: json['action'] != null
+                ? Action.fromJson(json['action'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (action case final value?) 'action': value.toJson(),
-  };
+        if (action case final value?) 'action': value.toJson(),
+      };
 }

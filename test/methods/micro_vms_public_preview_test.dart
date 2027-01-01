@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/micro_vms_public_preview.dart' as micro_vms_public_preview_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/micro_vms_public_preview.dart'
+    as micro_vms_public_preview_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('micro_vms_public_preview', (config) {
     test('microvmCheckpointsCreate', () async {
       final example = MethodExample('microvmCheckpoints_create');
-      final actual = await micro_vms_public_preview_methods.microvmCheckpointsCreate(
+      final actual =
+          await micro_vms_public_preview_methods.microvmCheckpointsCreate(
         config,
         microvmId: '01a0ef1a-d873-793d-ae6a-5dd6239be62a',
         name: 'example-checkpoint',
@@ -19,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('microvmCheckpointsCreate answers 400 with its declared error body', () async {
+    test('microvmCheckpointsCreate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('microvmCheckpoints_create', '400');
       await example.expectError(
         400,
@@ -38,7 +42,8 @@ void main() {
       );
     });
 
-    test('microvmCheckpointsDelete answers 400 with its declared error body', () async {
+    test('microvmCheckpointsDelete answers 400 with its declared error body',
+        () async {
       final example = MethodExample('microvmCheckpoints_delete', '400');
       await example.expectError(
         400,
@@ -51,14 +56,16 @@ void main() {
 
     test('microvmCheckpointsGet', () async {
       final example = MethodExample('microvmCheckpoints_get');
-      final actual = await micro_vms_public_preview_methods.microvmCheckpointsGet(
+      final actual =
+          await micro_vms_public_preview_methods.microvmCheckpointsGet(
         config,
         checkpointId: '01a0ed98-0a74-75dd-a625-e4856adbc298',
       );
       example.expectAnswer(actual);
     });
 
-    test('microvmCheckpointsGet answers 401 with its declared error body', () async {
+    test('microvmCheckpointsGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('microvmCheckpoints_get', '401');
       await example.expectError(
         401,
@@ -71,7 +78,8 @@ void main() {
 
     test('microvmCheckpointsList', () async {
       final example = MethodExample('microvmCheckpoints_list');
-      final actual = await micro_vms_public_preview_methods.microvmCheckpointsList(
+      final actual =
+          await micro_vms_public_preview_methods.microvmCheckpointsList(
         config,
         page: 1,
         perPage: 25,
@@ -80,7 +88,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('microvmCheckpointsList answers 401 with its declared error body', () async {
+    test('microvmCheckpointsList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('microvmCheckpoints_list', '401');
       await example.expectError(
         401,
@@ -98,7 +107,8 @@ void main() {
       final actual = await micro_vms_public_preview_methods.microvmsCreate(
         config,
         name: 'example-microvm',
-        source: MicrovmSource.fromJson({'oci_ref': 'docker.io/library/nginx:latest'}),
+        source: MicrovmSource.fromJson(
+            {'oci_ref': 'docker.io/library/nginx:latest'}),
         region: 'mkc1',
         size: MicrovmSizeRequest.fromJson({'cpu': 1, 'memory': 2048}),
         networking: null,
@@ -121,7 +131,8 @@ void main() {
         () => micro_vms_public_preview_methods.microvmsCreate(
           config,
           name: 'example-microvm',
-          source: MicrovmSource.fromJson({'oci_ref': 'docker.io/library/nginx:latest'}),
+          source: MicrovmSource.fromJson(
+              {'oci_ref': 'docker.io/library/nginx:latest'}),
           region: 'mkc1',
           size: MicrovmSizeRequest.fromJson({'cpu': 1, 'memory': 2048}),
           networking: null,
@@ -138,7 +149,8 @@ void main() {
     });
 
     test('microvmsDelete', () async {
-      await micro_vms_public_preview_methods.microvmsDelete(config, microvmId: '01a0ef1a-d873-793d-ae6a-5dd6239be62a');
+      await micro_vms_public_preview_methods.microvmsDelete(config,
+          microvmId: '01a0ef1a-d873-793d-ae6a-5dd6239be62a');
     });
 
     test('microvmsDelete answers 401 with its declared error body', () async {
@@ -165,7 +177,8 @@ void main() {
       final example = MethodExample('microvms_get', '401');
       await example.expectError(
         401,
-        () => micro_vms_public_preview_methods.microvmsGet(config, microvmId: '01a0ef1a-d873-793d-ae6a-5dd6239be62a'),
+        () => micro_vms_public_preview_methods.microvmsGet(config,
+            microvmId: '01a0ef1a-d873-793d-ae6a-5dd6239be62a'),
       );
     });
 
@@ -180,7 +193,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('microvmsGetConsole answers 401 with its declared error body', () async {
+    test('microvmsGetConsole answers 401 with its declared error body',
+        () async {
       final example = MethodExample('microvms_get_console', '401');
       await example.expectError(
         401,
@@ -195,13 +209,16 @@ void main() {
 
     test('microvmsGetOptions', () async {
       final example = MethodExample('microvms_get_options');
-      final actual = await micro_vms_public_preview_methods.microvmsGetOptions(config);
+      final actual =
+          await micro_vms_public_preview_methods.microvmsGetOptions(config);
       example.expectAnswer(actual);
     });
 
-    test('microvmsGetOptions answers 401 with its declared error body', () async {
+    test('microvmsGetOptions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('microvms_get_options', '401');
-      await example.expectError(401, () => micro_vms_public_preview_methods.microvmsGetOptions(config));
+      await example.expectError(401,
+          () => micro_vms_public_preview_methods.microvmsGetOptions(config));
     });
 
     test('microvmsList', () async {
@@ -241,7 +258,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('microvmsPostPause answers 400 with its declared error body', () async {
+    test('microvmsPostPause answers 400 with its declared error body',
+        () async {
       final example = MethodExample('microvms_post_pause', '400');
       await example.expectError(
         400,
@@ -261,7 +279,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('microvmsPostResume answers 400 with its declared error body', () async {
+    test('microvmsPostResume answers 400 with its declared error body',
+        () async {
       final example = MethodExample('microvms_post_resume', '400');
       await example.expectError(
         400,
@@ -283,7 +302,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('microvmsRunCommand answers 400 with its declared error body', () async {
+    test('microvmsRunCommand answers 400 with its declared error body',
+        () async {
       final example = MethodExample('microvms_run_command', '400');
       await example.expectError(
         400,

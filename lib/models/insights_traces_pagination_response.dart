@@ -12,16 +12,22 @@ class TracesPaginationResponse implements SdkJsonModel {
 
   TracesPaginationResponse Function({bool hasMore}) get copyWith => _copyWith;
 
-  TracesPaginationResponse _copyWith({Object? hasMore = sdkOmittedValue}) => TracesPaginationResponse(
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool,
-  );
+  TracesPaginationResponse _copyWith({Object? hasMore = sdkOmittedValue}) =>
+      TracesPaginationResponse(
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool,
+      );
 
-  factory TracesPaginationResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesPaginationResponse(
-    hasMore: sdkRequired<bool>(json['hasMore'] as bool?, 'hasMore'),
-  ), json);
+  factory TracesPaginationResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesPaginationResponse(
+            hasMore: sdkRequired<bool>(json['hasMore'] as bool?, 'hasMore'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'hasMore': hasMore,
-  };
+        'hasMore': hasMore,
+      };
 }

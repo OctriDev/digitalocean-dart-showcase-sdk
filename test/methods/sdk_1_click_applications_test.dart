@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/sdk_1_click_applications.dart' as sdk_1_click_applications_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/sdk_1_click_applications.dart'
+    as sdk_1_click_applications_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('sdk_1_click_applications', (config) {
     test('oneClicksInstallKubernetes', () async {
       final example = MethodExample('oneClicks_install_kubernetes');
-      final actual = await sdk_1_click_applications_methods.oneClicksInstallKubernetes(
+      final actual =
+          await sdk_1_click_applications_methods.oneClicksInstallKubernetes(
         config,
         addonSlugs: ['kube-state-metrics', 'loki'],
         clusterUuid: '50a994b6-c303-438f-9495-7e896cfe6b08',
@@ -19,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('oneClicksInstallKubernetes answers 401 with its declared error body', () async {
+    test('oneClicksInstallKubernetes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('oneClicks_install_kubernetes', '401');
       await example.expectError(
         401,
@@ -44,7 +48,8 @@ void main() {
       final example = MethodExample('oneClicks_list', '401');
       await example.expectError(
         401,
-        () => sdk_1_click_applications_methods.oneClicksList(config, type: OneClicksListType.fromJson('kubernetes')),
+        () => sdk_1_click_applications_methods.oneClicksList(config,
+            type: OneClicksListType.fromJson('kubernetes')),
       );
     });
   });

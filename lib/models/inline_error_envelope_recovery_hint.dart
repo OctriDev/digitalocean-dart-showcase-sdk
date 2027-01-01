@@ -6,41 +6,47 @@ part of 'inline.dart';
 // Inline operation models
 /// The suggested next step.
 final class ErrorEnvelopeRecoveryHint {
-
   final String value;
 
   const ErrorEnvelopeRecoveryHint._(this.value);
 
-  factory ErrorEnvelopeRecoveryHint.fromJson(String value) => ErrorEnvelopeRecoveryHint._(value);
+  factory ErrorEnvelopeRecoveryHint.fromJson(String value) =>
+      ErrorEnvelopeRecoveryHint._(value);
 
   static const fixArgs = ErrorEnvelopeRecoveryHint._('fix_args');
   static const refreshAuth = ErrorEnvelopeRecoveryHint._('refresh_auth');
   static const retryLater = ErrorEnvelopeRecoveryHint._('retry_later');
   static const narrowOutput = ErrorEnvelopeRecoveryHint._('narrow_output');
   static const contactSupport = ErrorEnvelopeRecoveryHint._('contact_support');
-  static const verifyProviderState = ErrorEnvelopeRecoveryHint._('verify_provider_state');
+  static const verifyProviderState =
+      ErrorEnvelopeRecoveryHint._('verify_provider_state');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ErrorEnvelopeRecoveryHint && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ErrorEnvelopeRecoveryHint && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of the event.
 final class EventsLogsEventType {
-
   final String value;
 
   const EventsLogsEventType._(this.value);
 
-  factory EventsLogsEventType.fromJson(String value) => EventsLogsEventType._(value);
+  factory EventsLogsEventType.fromJson(String value) =>
+      EventsLogsEventType._(value);
 
-  static const clusterMaintenancePerform = EventsLogsEventType._('cluster_maintenance_perform');
-  static const clusterMasterPromotion = EventsLogsEventType._('cluster_master_promotion');
+  static const clusterMaintenancePerform =
+      EventsLogsEventType._('cluster_maintenance_perform');
+  static const clusterMasterPromotion =
+      EventsLogsEventType._('cluster_master_promotion');
   static const clusterCreate = EventsLogsEventType._('cluster_create');
   static const clusterUpdate = EventsLogsEventType._('cluster_update');
   static const clusterDelete = EventsLogsEventType._('cluster_delete');
@@ -49,17 +55,19 @@ final class EventsLogsEventType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EventsLogsEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EventsLogsEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the export job.
 final class ExportJobStatus {
-
   final String value;
 
   const ExportJobStatus._(this.value);
@@ -73,18 +81,20 @@ final class ExportJobStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ExportJobStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ExportJobStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The scope of the export. `agent` covers one Harness Runtime environment; `inference` covers the team's Serverless
 /// Inference Signals conversations.
 final class ExportJobType {
-
   final String value;
 
   const ExportJobType._(this.value);
@@ -96,17 +106,19 @@ final class ExportJobType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ExportJobType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ExportJobType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A status string indicating the current state of the firewall. This can be "waiting", "succeeded", or "failed".
 final class FirewallStatus {
-
   final String value;
 
   const FirewallStatus._(this.value);
@@ -119,17 +131,19 @@ final class FirewallStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource that the firewall rule allows to access the database cluster.
 final class FirewallRuleType {
-
   final String value;
 
   const FirewallRuleType._(this.value);
@@ -144,45 +158,51 @@ final class FirewallRuleType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallRuleType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallRuleType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
 /// compatibility, this field is optional. When not set, it defaults to `allow`.
 final class FirewallRuleBaseAction {
-
   final String value;
 
   const FirewallRuleBaseAction._(this.value);
 
-  factory FirewallRuleBaseAction.fromJson(String value) => FirewallRuleBaseAction._(value);
+  factory FirewallRuleBaseAction.fromJson(String value) =>
+      FirewallRuleBaseAction._(value);
 
   static const allow = FirewallRuleBaseAction._('allow');
   static const deny = FirewallRuleBaseAction._('deny');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallRuleBaseAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallRuleBaseAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 final class FirewallRuleBaseProtocol {
-
   final String value;
 
   const FirewallRuleBaseProtocol._(this.value);
 
-  factory FirewallRuleBaseProtocol.fromJson(String value) => FirewallRuleBaseProtocol._(value);
+  factory FirewallRuleBaseProtocol.fromJson(String value) =>
+      FirewallRuleBaseProtocol._(value);
 
   static const tcp = FirewallRuleBaseProtocol._('tcp');
   static const udp = FirewallRuleBaseProtocol._('udp');
@@ -190,22 +210,25 @@ final class FirewallRuleBaseProtocol {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallRuleBaseProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallRuleBaseProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of resource that the firewall rule allows to access the database cluster.
 final class FirewallRuleRequestType {
-
   final String value;
 
   const FirewallRuleRequestType._(this.value);
 
-  factory FirewallRuleRequestType.fromJson(String value) => FirewallRuleRequestType._(value);
+  factory FirewallRuleRequestType.fromJson(String value) =>
+      FirewallRuleRequestType._(value);
 
   static const droplet = FirewallRuleRequestType._('droplet');
   static const k8s = FirewallRuleRequestType._('k8s');
@@ -215,46 +238,51 @@ final class FirewallRuleRequestType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallRuleRequestType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallRuleRequestType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
 /// compatibility, this field is optional. When not set, it defaults to `allow`.
 final class FirewallRulesInboundRulesItemAction {
-
   final String value;
 
   const FirewallRulesInboundRulesItemAction._(this.value);
 
-  factory FirewallRulesInboundRulesItemAction.fromJson(String value) => FirewallRulesInboundRulesItemAction._(value);
+  factory FirewallRulesInboundRulesItemAction.fromJson(String value) =>
+      FirewallRulesInboundRulesItemAction._(value);
 
   static const allow = FirewallRulesInboundRulesItemAction._('allow');
   static const deny = FirewallRulesInboundRulesItemAction._('deny');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallRulesInboundRulesItemAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallRulesInboundRulesItemAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 final class FirewallRulesInboundRulesItemProtocol {
-
   final String value;
 
   const FirewallRulesInboundRulesItemProtocol._(this.value);
 
   factory FirewallRulesInboundRulesItemProtocol.fromJson(String value) =>
-    FirewallRulesInboundRulesItemProtocol._(value);
+      FirewallRulesInboundRulesItemProtocol._(value);
 
   static const tcp = FirewallRulesInboundRulesItemProtocol._('tcp');
   static const udp = FirewallRulesInboundRulesItemProtocol._('udp');
@@ -262,33 +290,39 @@ final class FirewallRulesInboundRulesItemProtocol {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallRulesInboundRulesItemProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallRulesInboundRulesItemProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The action to be taken when traffic matches the rule. This may be one of `allow` or `deny`. For backward
 /// compatibility, this field is optional. When not set, it defaults to `allow`.
 final class FirewallRulesOutboundRulesItemAction {
-
   final String value;
 
   const FirewallRulesOutboundRulesItemAction._(this.value);
 
-  factory FirewallRulesOutboundRulesItemAction.fromJson(String value) => FirewallRulesOutboundRulesItemAction._(value);
+  factory FirewallRulesOutboundRulesItemAction.fromJson(String value) =>
+      FirewallRulesOutboundRulesItemAction._(value);
 
   static const allow = FirewallRulesOutboundRulesItemAction._('allow');
   static const deny = FirewallRulesOutboundRulesItemAction._('deny');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallRulesOutboundRulesItemAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallRulesOutboundRulesItemAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

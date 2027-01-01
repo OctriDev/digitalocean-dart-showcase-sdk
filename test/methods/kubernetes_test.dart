@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/kubernetes.dart' as kubernetes_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/kubernetes.dart'
+    as kubernetes_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,19 +16,22 @@ void main() {
       final actual = await kubernetes_methods.kubernetesAddNodePool(
         config,
         clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af',
-        body: KubernetesNodePoolRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: KubernetesNodePoolRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('kubernetesAddNodePool answers 401 with its declared error body', () async {
+    test('kubernetesAddNodePool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_add_nodePool', '401');
       await example.expectError(
         401,
         () => kubernetes_methods.kubernetesAddNodePool(
           config,
           clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af',
-          body: KubernetesNodePoolRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: KubernetesNodePoolRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -34,18 +39,25 @@ void main() {
     test('kubernetesAddRegistries', () async {
       await kubernetes_methods.kubernetesAddRegistries(
         config,
-        clusterUuids: ['bd5f5959-5e1e-4205-a714-a914373942af', '50c2f44c-011d-493e-aee5-361a4a0d1844'],
+        clusterUuids: [
+          'bd5f5959-5e1e-4205-a714-a914373942af',
+          '50c2f44c-011d-493e-aee5-361a4a0d1844'
+        ],
         registries: ['registry-a', 'registry-b'],
       );
     });
 
-    test('kubernetesAddRegistries answers 401 with its declared error body', () async {
+    test('kubernetesAddRegistries answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_add_registries', '401');
       await example.expectError(
         401,
         () => kubernetes_methods.kubernetesAddRegistries(
           config,
-          clusterUuids: ['bd5f5959-5e1e-4205-a714-a914373942af', '50c2f44c-011d-493e-aee5-361a4a0d1844'],
+          clusterUuids: [
+            'bd5f5959-5e1e-4205-a714-a914373942af',
+            '50c2f44c-011d-493e-aee5-361a4a0d1844'
+          ],
           registries: ['registry-a', 'registry-b'],
         ),
       );
@@ -54,17 +66,24 @@ void main() {
     test('kubernetesAddRegistry', () async {
       await kubernetes_methods.kubernetesAddRegistry(
         config,
-        clusterUuids: ['bd5f5959-5e1e-4205-a714-a914373942af', '50c2f44c-011d-493e-aee5-361a4a0d1844'],
+        clusterUuids: [
+          'bd5f5959-5e1e-4205-a714-a914373942af',
+          '50c2f44c-011d-493e-aee5-361a4a0d1844'
+        ],
       );
     });
 
-    test('kubernetesAddRegistry answers 401 with its declared error body', () async {
+    test('kubernetesAddRegistry answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_add_registry', '401');
       await example.expectError(
         401,
         () => kubernetes_methods.kubernetesAddRegistry(
           config,
-          clusterUuids: ['bd5f5959-5e1e-4205-a714-a914373942af', '50c2f44c-011d-493e-aee5-361a4a0d1844'],
+          clusterUuids: [
+            'bd5f5959-5e1e-4205-a714-a914373942af',
+            '50c2f44c-011d-493e-aee5-361a4a0d1844'
+          ],
         ),
       );
     });
@@ -76,7 +95,10 @@ void main() {
         name: 'prod-cluster-01',
         region: 'nyc1',
         version: '1.18.6-do.0',
-        nodePools: [KubernetesNodePoolRequest.fromJson({'size': 's-1vcpu-2gb', 'count': 3, 'name': 'worker-pool'})],
+        nodePools: [
+          KubernetesNodePoolRequest.fromJson(
+              {'size': 's-1vcpu-2gb', 'count': 3, 'name': 'worker-pool'})
+        ],
         clusterSubnet: null,
         serviceSubnet: null,
         vpcUuid: null,
@@ -105,7 +127,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesCreateCluster answers 401 with its declared error body', () async {
+    test('kubernetesCreateCluster answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_create_cluster', '401');
       await example.expectError(
         401,
@@ -114,7 +137,10 @@ void main() {
           name: 'prod-cluster-01',
           region: 'nyc1',
           version: '1.18.6-do.0',
-          nodePools: [KubernetesNodePoolRequest.fromJson({'size': 's-1vcpu-2gb', 'count': 3, 'name': 'worker-pool'})],
+          nodePools: [
+            KubernetesNodePoolRequest.fromJson(
+                {'size': 's-1vcpu-2gb', 'count': 3, 'name': 'worker-pool'})
+          ],
           clusterSubnet: null,
           serviceSubnet: null,
           vpcUuid: null,
@@ -144,14 +170,17 @@ void main() {
     });
 
     test('kubernetesDeleteCluster', () async {
-      await kubernetes_methods.kubernetesDeleteCluster(config, clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af');
+      await kubernetes_methods.kubernetesDeleteCluster(config,
+          clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af');
     });
 
-    test('kubernetesDeleteCluster answers 401 with its declared error body', () async {
+    test('kubernetesDeleteCluster answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_delete_cluster', '401');
       await example.expectError(
         401,
-        () => kubernetes_methods.kubernetesDeleteCluster(config, clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af'),
+        () => kubernetes_methods.kubernetesDeleteCluster(config,
+            clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af'),
       );
     });
 
@@ -166,7 +195,8 @@ void main() {
       );
     });
 
-    test('kubernetesDeleteNode answers 401 with its declared error body', () async {
+    test('kubernetesDeleteNode answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_delete_node', '401');
       await example.expectError(
         401,
@@ -189,7 +219,8 @@ void main() {
       );
     });
 
-    test('kubernetesDeleteNodePool answers 401 with its declared error body', () async {
+    test('kubernetesDeleteNodePool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_delete_nodePool', '401');
       await example.expectError(
         401,
@@ -208,8 +239,11 @@ void main() {
       );
     });
 
-    test('kubernetesDestroyAssociatedResourcesDangerous answers 401 with its declared error body', () async {
-      final example = MethodExample('kubernetes_destroy_associatedResourcesDangerous', '401');
+    test(
+        'kubernetesDestroyAssociatedResourcesDangerous answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'kubernetes_destroy_associatedResourcesDangerous', '401');
       await example.expectError(
         401,
         () => kubernetes_methods.kubernetesDestroyAssociatedResourcesDangerous(
@@ -229,8 +263,11 @@ void main() {
       );
     });
 
-    test('kubernetesDestroyAssociatedResourcesSelective answers 401 with its declared error body', () async {
-      final example = MethodExample('kubernetes_destroy_associatedResourcesSelective', '401');
+    test(
+        'kubernetesDestroyAssociatedResourcesSelective answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'kubernetes_destroy_associatedResourcesSelective', '401');
       await example.expectError(
         401,
         () => kubernetes_methods.kubernetesDestroyAssociatedResourcesSelective(
@@ -252,7 +289,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesGetAvailableUpgrades answers 401 with its declared error body', () async {
+    test(
+        'kubernetesGetAvailableUpgrades answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_get_availableUpgrades', '401');
       await example.expectError(
         401,
@@ -272,11 +311,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesGetCluster answers 401 with its declared error body', () async {
+    test('kubernetesGetCluster answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_get_cluster', '401');
       await example.expectError(
         401,
-        () => kubernetes_methods.kubernetesGetCluster(config, clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af'),
+        () => kubernetes_methods.kubernetesGetCluster(config,
+            clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af'),
       );
     });
 
@@ -290,7 +331,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesGetClusterLintResults answers 401 with its declared error body', () async {
+    test(
+        'kubernetesGetClusterLintResults answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_get_clusterLintResults', '401');
       await example.expectError(
         401,
@@ -311,11 +354,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesGetClusterUser answers 401 with its declared error body', () async {
+    test('kubernetesGetClusterUser answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_get_clusterUser', '401');
       await example.expectError(
         401,
-        () => kubernetes_methods.kubernetesGetClusterUser(config, clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af'),
+        () => kubernetes_methods.kubernetesGetClusterUser(config,
+            clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af'),
       );
     });
 
@@ -329,7 +374,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesGetCredentials answers 401 with its declared error body', () async {
+    test('kubernetesGetCredentials answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_get_credentials', '401');
       await example.expectError(
         401,
@@ -351,7 +397,8 @@ void main() {
       expect(actual.length, 2000);
     });
 
-    test('kubernetesGetKubeconfig answers 401 with its declared error body', () async {
+    test('kubernetesGetKubeconfig answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_get_kubeconfig', '401');
       await example.expectError(
         401,
@@ -374,7 +421,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesGetNodePool answers 401 with its declared error body', () async {
+    test('kubernetesGetNodePool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_get_nodePool', '401');
       await example.expectError(
         401,
@@ -396,7 +444,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesGetStatusMessages answers 401 with its declared error body', () async {
+    test('kubernetesGetStatusMessages answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_get_status_messages', '401');
       await example.expectError(
         401,
@@ -417,8 +466,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesListAssociatedResources answers 401 with its declared error body', () async {
-      final example = MethodExample('kubernetes_list_associatedResources', '401');
+    test(
+        'kubernetesListAssociatedResources answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('kubernetes_list_associatedResources', '401');
       await example.expectError(
         401,
         () => kubernetes_methods.kubernetesListAssociatedResources(
@@ -430,13 +482,18 @@ void main() {
 
     test('kubernetesListClusters', () async {
       final example = MethodExample('kubernetes_list_clusters');
-      final actual = await kubernetes_methods.kubernetesListClusters(config, perPage: 2, page: 1);
+      final actual = await kubernetes_methods.kubernetesListClusters(config,
+          perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('kubernetesListClusters answers 401 with its declared error body', () async {
+    test('kubernetesListClusters answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_list_clusters', '401');
-      await example.expectError(401, () => kubernetes_methods.kubernetesListClusters(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () => kubernetes_methods.kubernetesListClusters(config,
+              perPage: 2, page: 1));
     });
 
     test('kubernetesListNodePools', () async {
@@ -448,11 +505,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesListNodePools answers 401 with its declared error body', () async {
+    test('kubernetesListNodePools answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_list_nodePools', '401');
       await example.expectError(
         401,
-        () => kubernetes_methods.kubernetesListNodePools(config, clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af'),
+        () => kubernetes_methods.kubernetesListNodePools(config,
+            clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af'),
       );
     });
 
@@ -462,9 +521,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesListOptions answers 401 with its declared error body', () async {
+    test('kubernetesListOptions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_list_options', '401');
-      await example.expectError(401, () => kubernetes_methods.kubernetesListOptions(config));
+      await example.expectError(
+          401, () => kubernetes_methods.kubernetesListOptions(config));
     });
 
     test('kubernetesRecycleNodePool', () async {
@@ -476,7 +537,8 @@ void main() {
       );
     });
 
-    test('kubernetesRecycleNodePool answers 401 with its declared error body', () async {
+    test('kubernetesRecycleNodePool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_recycle_node_pool', '401');
       await example.expectError(
         401,
@@ -492,18 +554,25 @@ void main() {
     test('kubernetesRemoveRegistries', () async {
       await kubernetes_methods.kubernetesRemoveRegistries(
         config,
-        clusterUuids: ['bd5f5959-5e1e-4205-a714-a914373942af', '50c2f44c-011d-493e-aee5-361a4a0d1844'],
+        clusterUuids: [
+          'bd5f5959-5e1e-4205-a714-a914373942af',
+          '50c2f44c-011d-493e-aee5-361a4a0d1844'
+        ],
         registries: ['registry-a', 'registry-b'],
       );
     });
 
-    test('kubernetesRemoveRegistries answers 401 with its declared error body', () async {
+    test('kubernetesRemoveRegistries answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_remove_registries', '401');
       await example.expectError(
         401,
         () => kubernetes_methods.kubernetesRemoveRegistries(
           config,
-          clusterUuids: ['bd5f5959-5e1e-4205-a714-a914373942af', '50c2f44c-011d-493e-aee5-361a4a0d1844'],
+          clusterUuids: [
+            'bd5f5959-5e1e-4205-a714-a914373942af',
+            '50c2f44c-011d-493e-aee5-361a4a0d1844'
+          ],
           registries: ['registry-a', 'registry-b'],
         ),
       );
@@ -512,17 +581,24 @@ void main() {
     test('kubernetesRemoveRegistry', () async {
       await kubernetes_methods.kubernetesRemoveRegistry(
         config,
-        clusterUuids: ['bd5f5959-5e1e-4205-a714-a914373942af', '50c2f44c-011d-493e-aee5-361a4a0d1844'],
+        clusterUuids: [
+          'bd5f5959-5e1e-4205-a714-a914373942af',
+          '50c2f44c-011d-493e-aee5-361a4a0d1844'
+        ],
       );
     });
 
-    test('kubernetesRemoveRegistry answers 401 with its declared error body', () async {
+    test('kubernetesRemoveRegistry answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_remove_registry', '401');
       await example.expectError(
         401,
         () => kubernetes_methods.kubernetesRemoveRegistry(
           config,
-          clusterUuids: ['bd5f5959-5e1e-4205-a714-a914373942af', '50c2f44c-011d-493e-aee5-361a4a0d1844'],
+          clusterUuids: [
+            'bd5f5959-5e1e-4205-a714-a914373942af',
+            '50c2f44c-011d-493e-aee5-361a4a0d1844'
+          ],
         ),
       );
     });
@@ -540,7 +616,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesRunClusterLint answers 401 with its declared error body', () async {
+    test('kubernetesRunClusterLint answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_run_clusterLint', '401');
       await example.expectError(
         401,
@@ -561,8 +638,14 @@ void main() {
         config,
         clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af',
         name: 'prod-cluster-01',
-        tags: ['k8s', 'k8s:bd5f5959-5e1e-4205-a714-a914373942af', 'production', 'web-team'],
-        maintenancePolicy: MaintenancePolicyRequest.fromJson({'start_time': '12:00', 'day': 'any'}),
+        tags: [
+          'k8s',
+          'k8s:bd5f5959-5e1e-4205-a714-a914373942af',
+          'production',
+          'web-team'
+        ],
+        maintenancePolicy: MaintenancePolicyRequest.fromJson(
+            {'start_time': '12:00', 'day': 'any'}),
         autoUpgrade: true,
         surgeUpgrade: true,
         ha: true,
@@ -572,15 +655,18 @@ void main() {
           'allowed_addresses': ['1.2.3.4/32', '1.1.0.0/16'],
         }),
         clusterAutoscalerConfiguration: ClusterAutoscalerConfiguration.fromJson(
-          (example.argument('clusterAutoscalerConfiguration') as Map).cast<String, dynamic>()
-        ),
-        sso: Sso.fromJson((example.argument('sso') as Map).cast<String, dynamic>()),
+            (example.argument('clusterAutoscalerConfiguration') as Map)
+                .cast<String, dynamic>()),
+        sso: Sso.fromJson(
+            (example.argument('sso') as Map).cast<String, dynamic>()),
         routingAgent: RoutingAgent.fromJson({'enabled': true}),
         p2pOciRegistryPlugin: P2pOciRegistryPlugin.fromJson({'enabled': true}),
         nfsCsiPlugin: NfsCsiPlugin.fromJson({'enabled': true}),
         amdGpuDevicePlugin: AmdGpuDevicePlugin.fromJson({'enabled': true}),
-        amdGpuDeviceMetricsExporterPlugin: AmdGpuDeviceMetricsExporterPlugin.fromJson({'enabled': true}),
-        nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin.fromJson({'enabled': true}),
+        amdGpuDeviceMetricsExporterPlugin:
+            AmdGpuDeviceMetricsExporterPlugin.fromJson({'enabled': true}),
+        nvidiaGpuDevicePlugin:
+            NvidiaGpuDevicePlugin.fromJson({'enabled': true}),
         nvidiaGpuDraDriver: NvidiaGpuDraDriver.fromJson({'enabled': true}),
         amdGpuDraDriver: AmdGpuDraDriver.fromJson({'enabled': true}),
         rdmaSharedDevPlugin: RdmaSharedDevPlugin.fromJson({'enabled': true}),
@@ -589,7 +675,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesUpdateCluster answers 401 with its declared error body', () async {
+    test('kubernetesUpdateCluster answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_update_cluster', '401');
       await example.expectError(
         401,
@@ -597,8 +684,14 @@ void main() {
           config,
           clusterId: 'bd5f5959-5e1e-4205-a714-a914373942af',
           name: 'prod-cluster-01',
-          tags: ['k8s', 'k8s:bd5f5959-5e1e-4205-a714-a914373942af', 'production', 'web-team'],
-          maintenancePolicy: MaintenancePolicyRequest.fromJson({'start_time': '12:00', 'day': 'any'}),
+          tags: [
+            'k8s',
+            'k8s:bd5f5959-5e1e-4205-a714-a914373942af',
+            'production',
+            'web-team'
+          ],
+          maintenancePolicy: MaintenancePolicyRequest.fromJson(
+              {'start_time': '12:00', 'day': 'any'}),
           autoUpgrade: true,
           surgeUpgrade: true,
           ha: true,
@@ -607,16 +700,21 @@ void main() {
             'enabled': true,
             'allowed_addresses': ['1.2.3.4/32', '1.1.0.0/16'],
           }),
-          clusterAutoscalerConfiguration: ClusterAutoscalerConfiguration.fromJson(
-            (example.argument('clusterAutoscalerConfiguration') as Map).cast<String, dynamic>()
-          ),
-          sso: Sso.fromJson((example.argument('sso') as Map).cast<String, dynamic>()),
+          clusterAutoscalerConfiguration:
+              ClusterAutoscalerConfiguration.fromJson(
+                  (example.argument('clusterAutoscalerConfiguration') as Map)
+                      .cast<String, dynamic>()),
+          sso: Sso.fromJson(
+              (example.argument('sso') as Map).cast<String, dynamic>()),
           routingAgent: RoutingAgent.fromJson({'enabled': true}),
-          p2pOciRegistryPlugin: P2pOciRegistryPlugin.fromJson({'enabled': true}),
+          p2pOciRegistryPlugin:
+              P2pOciRegistryPlugin.fromJson({'enabled': true}),
           nfsCsiPlugin: NfsCsiPlugin.fromJson({'enabled': true}),
           amdGpuDevicePlugin: AmdGpuDevicePlugin.fromJson({'enabled': true}),
-          amdGpuDeviceMetricsExporterPlugin: AmdGpuDeviceMetricsExporterPlugin.fromJson({'enabled': true}),
-          nvidiaGpuDevicePlugin: NvidiaGpuDevicePlugin.fromJson({'enabled': true}),
+          amdGpuDeviceMetricsExporterPlugin:
+              AmdGpuDeviceMetricsExporterPlugin.fromJson({'enabled': true}),
+          nvidiaGpuDevicePlugin:
+              NvidiaGpuDevicePlugin.fromJson({'enabled': true}),
           nvidiaGpuDraDriver: NvidiaGpuDraDriver.fromJson({'enabled': true}),
           amdGpuDraDriver: AmdGpuDraDriver.fromJson({'enabled': true}),
           rdmaSharedDevPlugin: RdmaSharedDevPlugin.fromJson({'enabled': true}),
@@ -633,9 +731,18 @@ void main() {
         nodePoolId: 'cdda885e-7663-40c8-bc74-3a036c66545d',
         name: 'frontend-pool',
         count: 3,
-        tags: ['k8s', 'k8s:bd5f5959-5e1e-4205-a714-a914373942af', 'k8s-worker', 'production', 'web-team'],
+        tags: [
+          'k8s',
+          'k8s:bd5f5959-5e1e-4205-a714-a914373942af',
+          'k8s-worker',
+          'production',
+          'web-team'
+        ],
         labels: null,
-        taints: [KubernetesNodePoolTaint.fromJson({'key': 'priority', 'value': 'high', 'effect': 'NoSchedule'})],
+        taints: [
+          KubernetesNodePoolTaint.fromJson(
+              {'key': 'priority', 'value': 'high', 'effect': 'NoSchedule'})
+        ],
         autoScale: true,
         minNodes: 3,
         maxNodes: 6,
@@ -643,7 +750,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('kubernetesUpdateNodePool answers 401 with its declared error body', () async {
+    test('kubernetesUpdateNodePool answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_update_nodePool', '401');
       await example.expectError(
         401,
@@ -653,9 +761,18 @@ void main() {
           nodePoolId: 'cdda885e-7663-40c8-bc74-3a036c66545d',
           name: 'frontend-pool',
           count: 3,
-          tags: ['k8s', 'k8s:bd5f5959-5e1e-4205-a714-a914373942af', 'k8s-worker', 'production', 'web-team'],
+          tags: [
+            'k8s',
+            'k8s:bd5f5959-5e1e-4205-a714-a914373942af',
+            'k8s-worker',
+            'production',
+            'web-team'
+          ],
           labels: null,
-          taints: [KubernetesNodePoolTaint.fromJson({'key': 'priority', 'value': 'high', 'effect': 'NoSchedule'})],
+          taints: [
+            KubernetesNodePoolTaint.fromJson(
+                {'key': 'priority', 'value': 'high', 'effect': 'NoSchedule'})
+          ],
           autoScale: true,
           minNodes: 3,
           maxNodes: 6,
@@ -671,7 +788,8 @@ void main() {
       );
     });
 
-    test('kubernetesUpgradeCluster answers 401 with its declared error body', () async {
+    test('kubernetesUpgradeCluster answers 401 with its declared error body',
+        () async {
       final example = MethodExample('kubernetes_upgrade_cluster', '401');
       await example.expectError(
         401,

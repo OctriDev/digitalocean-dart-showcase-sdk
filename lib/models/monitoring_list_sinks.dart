@@ -12,15 +12,22 @@ class ListSinks implements SdkJsonModel {
   ListSinks Function({List<SinksResponse>? sinks}) get copyWith => _copyWith;
 
   ListSinks _copyWith({Object? sinks = sdkOmittedValue}) => ListSinks(
-    sinks: identical(sinks, sdkOmittedValue) ? this.sinks : sinks as List<SinksResponse>?,
-  );
+        sinks: identical(sinks, sdkOmittedValue)
+            ? this.sinks
+            : sinks as List<SinksResponse>?,
+      );
 
-  factory ListSinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListSinks(
-    sinks: (json['sinks'] as List?)?.map((e) => SinksResponse.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListSinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ListSinks(
+        sinks: (json['sinks'] as List?)
+            ?.map((e) => SinksResponse.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sinks case final value?) 'sinks': value.map((item) => item.toJson()).toList(),
-  };
+        if (sinks case final value?)
+          'sinks': value.map((item) => item.toJson()).toList(),
+      };
 }

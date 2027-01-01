@@ -8,10 +8,13 @@ sealed class DropletsCreateBody extends SdkUnion {
   factory DropletsCreateBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<DropletsCreateBody>(json, [
-        () => DropletsCreateBodyDropletSingleRequest(DropletSingleCreateRequest.fromJson(json)),
+        () => DropletsCreateBodyDropletSingleRequest(
+            DropletSingleCreateRequest.fromJson(json)),
         () => DropletsCreateBodyDropletMulti(DropletMultiCreate.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for DropletsCreateBody");
   }
@@ -20,11 +23,13 @@ sealed class DropletsCreateBody extends SdkUnion {
 final class DropletsCreateBodyDropletSingleRequest extends DropletsCreateBody {
   final DropletSingleCreateRequest value;
   const DropletsCreateBodyDropletSingleRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletsCreateBodyDropletMulti extends DropletsCreateBody {
   final DropletMultiCreate value;
   const DropletsCreateBodyDropletMulti(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

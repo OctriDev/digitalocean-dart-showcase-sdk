@@ -11,12 +11,12 @@ part of 'databases_eviction.dart';
 /// - `volatile_random`: Evict keys with expiration only in a random order.
 /// - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
 final class EvictionPolicyModel {
-
   final String value;
 
   const EvictionPolicyModel._(this.value);
 
-  factory EvictionPolicyModel.fromJson(String value) => EvictionPolicyModel._(value);
+  factory EvictionPolicyModel.fromJson(String value) =>
+      EvictionPolicyModel._(value);
 
   static const noeviction = EvictionPolicyModel._('noeviction');
   static const allkeysLru = EvictionPolicyModel._('allkeys_lru');
@@ -27,12 +27,15 @@ final class EvictionPolicyModel {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is EvictionPolicyModel && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is EvictionPolicyModel && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class EvictionPolicyResponse implements SdkJsonModel {
@@ -47,24 +50,35 @@ class EvictionPolicyResponse implements SdkJsonModel {
 
   const EvictionPolicyResponse({required this.evictionPolicy});
 
-  EvictionPolicyResponse Function({EvictionPolicyModel evictionPolicy}) get copyWith => _copyWith;
+  EvictionPolicyResponse Function({EvictionPolicyModel evictionPolicy})
+      get copyWith => _copyWith;
 
-  EvictionPolicyResponse _copyWith({Object? evictionPolicy = sdkOmittedValue}) => EvictionPolicyResponse(
-    evictionPolicy: identical(
-      evictionPolicy,
-      sdkOmittedValue,
-    ) ? this.evictionPolicy : evictionPolicy as EvictionPolicyModel,
-  );
+  EvictionPolicyResponse _copyWith(
+          {Object? evictionPolicy = sdkOmittedValue}) =>
+      EvictionPolicyResponse(
+        evictionPolicy: identical(
+          evictionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.evictionPolicy
+            : evictionPolicy as EvictionPolicyModel,
+      );
 
-  factory EvictionPolicyResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EvictionPolicyResponse(
-    evictionPolicy: sdkRequired<EvictionPolicyModel>(
-      json['eviction_policy'] != null ? EvictionPolicyModel.fromJson(json['eviction_policy'] as String) : null,
-      'eviction_policy',
-    ),
-  ), json);
+  factory EvictionPolicyResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EvictionPolicyResponse(
+            evictionPolicy: sdkRequired<EvictionPolicyModel>(
+              json['eviction_policy'] != null
+                  ? EvictionPolicyModel.fromJson(
+                      json['eviction_policy'] as String)
+                  : null,
+              'eviction_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'eviction_policy': evictionPolicy.toJson(),
-  };
+        'eviction_policy': evictionPolicy.toJson(),
+      };
 }

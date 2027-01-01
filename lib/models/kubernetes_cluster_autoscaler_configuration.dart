@@ -7,8 +7,10 @@ part of 'kubernetes_cluster.dart';
 class ClusterAutoscalerConfiguration implements SdkJsonModel {
   /// Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization threshold.
   final double? scaleDownUtilizationThreshold;
+
   /// Used to customize how long a node is unneeded before being scaled down.
   final String? scaleDownUnneededTime;
+
   /// Customizes expanders used by cluster-autoscaler.
   /// The autoscaler will apply each expander from the provided list to narrow down the selection of node types created
   /// to scale up,
@@ -38,34 +40,49 @@ class ClusterAutoscalerConfiguration implements SdkJsonModel {
     Object? scaleDownUtilizationThreshold = sdkOmittedValue,
     Object? scaleDownUnneededTime = sdkOmittedValue,
     Object? expanders = sdkOmittedValue,
-  }) => ClusterAutoscalerConfiguration(
-    scaleDownUtilizationThreshold: identical(
-      scaleDownUtilizationThreshold,
-      sdkOmittedValue,
-    ) ? this.scaleDownUtilizationThreshold : scaleDownUtilizationThreshold as double?,
-    scaleDownUnneededTime: identical(
-      scaleDownUnneededTime,
-      sdkOmittedValue,
-    ) ? this.scaleDownUnneededTime : scaleDownUnneededTime as String?,
-    expanders: identical(
-      expanders,
-      sdkOmittedValue,
-    ) ? this.expanders : expanders as List<ClusterAutoscalerConfigurationExpandersItem>?,
-  );
+  }) =>
+      ClusterAutoscalerConfiguration(
+        scaleDownUtilizationThreshold: identical(
+          scaleDownUtilizationThreshold,
+          sdkOmittedValue,
+        )
+            ? this.scaleDownUtilizationThreshold
+            : scaleDownUtilizationThreshold as double?,
+        scaleDownUnneededTime: identical(
+          scaleDownUnneededTime,
+          sdkOmittedValue,
+        )
+            ? this.scaleDownUnneededTime
+            : scaleDownUnneededTime as String?,
+        expanders: identical(
+          expanders,
+          sdkOmittedValue,
+        )
+            ? this.expanders
+            : expanders as List<ClusterAutoscalerConfigurationExpandersItem>?,
+      );
 
   factory ClusterAutoscalerConfiguration.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ClusterAutoscalerConfiguration(
-    scaleDownUtilizationThreshold: (json['scale_down_utilization_threshold'] as num?)?.toDouble(),
-    scaleDownUnneededTime: json['scale_down_unneeded_time'] as String?,
-    expanders: (json['expanders'] as List?)?.map(
-      (e) => ClusterAutoscalerConfigurationExpandersItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ClusterAutoscalerConfiguration(
+            scaleDownUtilizationThreshold:
+                (json['scale_down_utilization_threshold'] as num?)?.toDouble(),
+            scaleDownUnneededTime: json['scale_down_unneeded_time'] as String?,
+            expanders: (json['expanders'] as List?)
+                ?.map((e) =>
+                    ClusterAutoscalerConfigurationExpandersItem.fromJson(
+                        e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scaleDownUtilizationThreshold case final value?) 'scale_down_utilization_threshold': value,
-    if (scaleDownUnneededTime case final value?) 'scale_down_unneeded_time': value,
-    if (expanders case final value?) 'expanders': value.map((item) => item.toJson()).toList(),
-  };
+        if (scaleDownUtilizationThreshold case final value?)
+          'scale_down_utilization_threshold': value,
+        if (scaleDownUnneededTime case final value?)
+          'scale_down_unneeded_time': value,
+        if (expanders case final value?)
+          'expanders': value.map((item) => item.toJson()).toList(),
+      };
 }

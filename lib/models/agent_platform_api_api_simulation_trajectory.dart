@@ -9,14 +9,17 @@ class ApiSimulationTrajectory implements SdkJsonModel {
   final String? agentId;
   final String? completedAt;
   final String? durationSec;
+
   /// Per-metric scores and judge reasoning for this trajectory. Empty when the
   /// simulation run has no associated evaluation.
   final List<ApiEvaluationMetricResult>? evaluationMetrics;
   final String? failureReason;
   final int? episodeIndex;
   final String? episodeUuid;
+
   /// Judge output embedded in the trajectory JSON.
   final ApiSimulationTrajectoryJudgeResult? judge;
+
   /// Turn budget configured for this episode (per-scenario max_turns, after
   /// any run-level override). Compare with turn_count to see how many of the
   /// budgeted turns actually ran.
@@ -26,6 +29,7 @@ class ApiSimulationTrajectory implements SdkJsonModel {
   final String? scenarioUuid;
   final String? sessionId;
   final String? startedAt;
+
   /// Lifecycle status of the trajectory. Distinct from episode status: the
   /// trajectory is updated on every turn while the episode is executing.
   ///  - SIMULATION_TRAJECTORY_STATUS_RUNNING: The episode loop is in progress; messages may grow on each poll.
@@ -33,9 +37,11 @@ class ApiSimulationTrajectory implements SdkJsonModel {
   ///  - SIMULATION_TRAJECTORY_STATUS_FAILED: The episode failed before or during execution.
   ///  - SIMULATION_TRAJECTORY_STATUS_CANCELLED: The episode was cancelled.
   final ApiSimulationTrajectoryStatus? status;
+
   /// Per-actor token accounting for a run or episode.
   final ApiSimulationTokenUsage? tokenUsage;
   final int? turnCount;
+
   /// The judge's verdict for an episode.
   ///  - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the scenario's stopping criteria.
   ///  - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not satisfy the stopping criteria.
@@ -104,78 +110,130 @@ class ApiSimulationTrajectory implements SdkJsonModel {
     Object? tokenUsage = sdkOmittedValue,
     Object? turnCount = sdkOmittedValue,
     Object? verdict = sdkOmittedValue,
-  }) => ApiSimulationTrajectory(
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    durationSec: identical(durationSec, sdkOmittedValue) ? this.durationSec : durationSec as String?,
-    evaluationMetrics: identical(
-      evaluationMetrics,
-      sdkOmittedValue,
-    ) ? this.evaluationMetrics : evaluationMetrics as List<ApiEvaluationMetricResult>?,
-    failureReason: identical(failureReason, sdkOmittedValue) ? this.failureReason : failureReason as String?,
-    episodeIndex: identical(episodeIndex, sdkOmittedValue) ? this.episodeIndex : episodeIndex as int?,
-    episodeUuid: identical(episodeUuid, sdkOmittedValue) ? this.episodeUuid : episodeUuid as String?,
-    judge: identical(judge, sdkOmittedValue) ? this.judge : judge as ApiSimulationTrajectoryJudgeResult?,
-    maxTurns: identical(maxTurns, sdkOmittedValue) ? this.maxTurns : maxTurns as int?,
-    messages: identical(messages, sdkOmittedValue) ? this.messages : messages as List<ApiSimulationTrajectoryMessage>?,
-    runUuid: identical(runUuid, sdkOmittedValue) ? this.runUuid : runUuid as String?,
-    scenarioUuid: identical(scenarioUuid, sdkOmittedValue) ? this.scenarioUuid : scenarioUuid as String?,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiSimulationTrajectoryStatus?,
-    tokenUsage: identical(tokenUsage, sdkOmittedValue) ? this.tokenUsage : tokenUsage as ApiSimulationTokenUsage?,
-    turnCount: identical(turnCount, sdkOmittedValue) ? this.turnCount : turnCount as int?,
-    verdict: identical(verdict, sdkOmittedValue) ? this.verdict : verdict as ApiSimulationEpisodeVerdict?,
-  );
+  }) =>
+      ApiSimulationTrajectory(
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        durationSec: identical(durationSec, sdkOmittedValue)
+            ? this.durationSec
+            : durationSec as String?,
+        evaluationMetrics: identical(
+          evaluationMetrics,
+          sdkOmittedValue,
+        )
+            ? this.evaluationMetrics
+            : evaluationMetrics as List<ApiEvaluationMetricResult>?,
+        failureReason: identical(failureReason, sdkOmittedValue)
+            ? this.failureReason
+            : failureReason as String?,
+        episodeIndex: identical(episodeIndex, sdkOmittedValue)
+            ? this.episodeIndex
+            : episodeIndex as int?,
+        episodeUuid: identical(episodeUuid, sdkOmittedValue)
+            ? this.episodeUuid
+            : episodeUuid as String?,
+        judge: identical(judge, sdkOmittedValue)
+            ? this.judge
+            : judge as ApiSimulationTrajectoryJudgeResult?,
+        maxTurns: identical(maxTurns, sdkOmittedValue)
+            ? this.maxTurns
+            : maxTurns as int?,
+        messages: identical(messages, sdkOmittedValue)
+            ? this.messages
+            : messages as List<ApiSimulationTrajectoryMessage>?,
+        runUuid: identical(runUuid, sdkOmittedValue)
+            ? this.runUuid
+            : runUuid as String?,
+        scenarioUuid: identical(scenarioUuid, sdkOmittedValue)
+            ? this.scenarioUuid
+            : scenarioUuid as String?,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiSimulationTrajectoryStatus?,
+        tokenUsage: identical(tokenUsage, sdkOmittedValue)
+            ? this.tokenUsage
+            : tokenUsage as ApiSimulationTokenUsage?,
+        turnCount: identical(turnCount, sdkOmittedValue)
+            ? this.turnCount
+            : turnCount as int?,
+        verdict: identical(verdict, sdkOmittedValue)
+            ? this.verdict
+            : verdict as ApiSimulationEpisodeVerdict?,
+      );
 
-  factory ApiSimulationTrajectory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiSimulationTrajectory(
-    agentId: json['agent_id'] as String?,
-    completedAt: json['completed_at'] as String?,
-    durationSec: json['duration_sec'] as String?,
-    evaluationMetrics: (json['evaluation_metrics'] as List?)?.map(
-      (e) => ApiEvaluationMetricResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    failureReason: json['failure_reason'] as String?,
-    episodeIndex: (json['episode_index'] as num?)?.toInt(),
-    episodeUuid: json['episode_uuid'] as String?,
-    judge: json['judge'] != null
-      ? ApiSimulationTrajectoryJudgeResult.fromJson(json['judge'] as Map<String, dynamic>)
-      : null,
-    maxTurns: (json['max_turns'] as num?)?.toInt(),
-    messages: (json['messages'] as List?)?.map(
-      (e) => ApiSimulationTrajectoryMessage.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    runUuid: json['run_uuid'] as String?,
-    scenarioUuid: json['scenario_uuid'] as String?,
-    sessionId: json['session_id'] as String?,
-    startedAt: json['started_at'] as String?,
-    status: json['status'] != null ? ApiSimulationTrajectoryStatus.fromJson(json['status'] as String) : null,
-    tokenUsage: json['token_usage'] != null ? ApiSimulationTokenUsage.fromJson(
-      json['token_usage'] as Map<String, dynamic>
-    ) : null,
-    turnCount: (json['turn_count'] as num?)?.toInt(),
-    verdict: json['verdict'] != null ? ApiSimulationEpisodeVerdict.fromJson(json['verdict'] as String) : null,
-  ), json);
+  factory ApiSimulationTrajectory.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiSimulationTrajectory(
+            agentId: json['agent_id'] as String?,
+            completedAt: json['completed_at'] as String?,
+            durationSec: json['duration_sec'] as String?,
+            evaluationMetrics: (json['evaluation_metrics'] as List?)
+                ?.map((e) => ApiEvaluationMetricResult.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            failureReason: json['failure_reason'] as String?,
+            episodeIndex: (json['episode_index'] as num?)?.toInt(),
+            episodeUuid: json['episode_uuid'] as String?,
+            judge: json['judge'] != null
+                ? ApiSimulationTrajectoryJudgeResult.fromJson(
+                    json['judge'] as Map<String, dynamic>)
+                : null,
+            maxTurns: (json['max_turns'] as num?)?.toInt(),
+            messages: (json['messages'] as List?)
+                ?.map((e) => ApiSimulationTrajectoryMessage.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            runUuid: json['run_uuid'] as String?,
+            scenarioUuid: json['scenario_uuid'] as String?,
+            sessionId: json['session_id'] as String?,
+            startedAt: json['started_at'] as String?,
+            status: json['status'] != null
+                ? ApiSimulationTrajectoryStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            tokenUsage: json['token_usage'] != null
+                ? ApiSimulationTokenUsage.fromJson(
+                    json['token_usage'] as Map<String, dynamic>)
+                : null,
+            turnCount: (json['turn_count'] as num?)?.toInt(),
+            verdict: json['verdict'] != null
+                ? ApiSimulationEpisodeVerdict.fromJson(
+                    json['verdict'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentId case final value?) 'agent_id': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (durationSec case final value?) 'duration_sec': value,
-    if (evaluationMetrics case final value?) 'evaluation_metrics': value.map((item) => item.toJson()).toList(),
-    if (failureReason case final value?) 'failure_reason': value,
-    if (episodeIndex case final value?) 'episode_index': value,
-    if (episodeUuid case final value?) 'episode_uuid': value,
-    if (judge case final value?) 'judge': value.toJson(),
-    if (maxTurns case final value?) 'max_turns': value,
-    if (messages case final value?) 'messages': value.map((item) => item.toJson()).toList(),
-    if (runUuid case final value?) 'run_uuid': value,
-    if (scenarioUuid case final value?) 'scenario_uuid': value,
-    if (sessionId case final value?) 'session_id': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (tokenUsage case final value?) 'token_usage': value.toJson(),
-    if (turnCount case final value?) 'turn_count': value,
-    if (verdict case final value?) 'verdict': value.toJson(),
-  };
+        if (agentId case final value?) 'agent_id': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (durationSec case final value?) 'duration_sec': value,
+        if (evaluationMetrics case final value?)
+          'evaluation_metrics': value.map((item) => item.toJson()).toList(),
+        if (failureReason case final value?) 'failure_reason': value,
+        if (episodeIndex case final value?) 'episode_index': value,
+        if (episodeUuid case final value?) 'episode_uuid': value,
+        if (judge case final value?) 'judge': value.toJson(),
+        if (maxTurns case final value?) 'max_turns': value,
+        if (messages case final value?)
+          'messages': value.map((item) => item.toJson()).toList(),
+        if (runUuid case final value?) 'run_uuid': value,
+        if (scenarioUuid case final value?) 'scenario_uuid': value,
+        if (sessionId case final value?) 'session_id': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (tokenUsage case final value?) 'token_usage': value.toJson(),
+        if (turnCount case final value?) 'turn_count': value,
+        if (verdict case final value?) 'verdict': value.toJson(),
+      };
 }

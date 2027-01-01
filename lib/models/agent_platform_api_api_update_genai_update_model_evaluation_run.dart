@@ -7,32 +7,40 @@ class ApiUpdateModelEvaluationRunInputPublic implements SdkJsonModel {
   /// UUID of the model evaluation run to update. Returned by `CreateModelEvaluationRun`
   /// and listed via `ListModelEvaluationRuns`.
   final String? evalRunUuid;
+
   /// Optional new display name for the evaluation run (max 255 characters).
   final String? name;
 
   const ApiUpdateModelEvaluationRunInputPublic({this.evalRunUuid, this.name});
 
-  ApiUpdateModelEvaluationRunInputPublic Function({String? evalRunUuid, String? name}) get copyWith => _copyWith;
+  ApiUpdateModelEvaluationRunInputPublic Function(
+      {String? evalRunUuid, String? name}) get copyWith => _copyWith;
 
   ApiUpdateModelEvaluationRunInputPublic _copyWith({
     Object? evalRunUuid = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiUpdateModelEvaluationRunInputPublic(
-    evalRunUuid: identical(evalRunUuid, sdkOmittedValue) ? this.evalRunUuid : evalRunUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiUpdateModelEvaluationRunInputPublic(
+        evalRunUuid: identical(evalRunUuid, sdkOmittedValue)
+            ? this.evalRunUuid
+            : evalRunUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ApiUpdateModelEvaluationRunInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateModelEvaluationRunInputPublic(
-    evalRunUuid: json['eval_run_uuid'] as String?,
-    name: json['name'] as String?,
-  ), json);
+  factory ApiUpdateModelEvaluationRunInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateModelEvaluationRunInputPublic(
+            evalRunUuid: json['eval_run_uuid'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evalRunUuid case final value?) 'eval_run_uuid': value,
-    if (name case final value?) 'name': value,
-  };
+        if (evalRunUuid case final value?) 'eval_run_uuid': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class ApiUpdateModelEvaluationRunOutput implements SdkJsonModel {
@@ -41,19 +49,30 @@ class ApiUpdateModelEvaluationRunOutput implements SdkJsonModel {
 
   const ApiUpdateModelEvaluationRunOutput({this.run});
 
-  ApiUpdateModelEvaluationRunOutput Function({ApiModelEvaluationRunSummary? run}) get copyWith => _copyWith;
+  ApiUpdateModelEvaluationRunOutput Function(
+      {ApiModelEvaluationRunSummary? run}) get copyWith => _copyWith;
 
-  ApiUpdateModelEvaluationRunOutput _copyWith({Object? run = sdkOmittedValue}) => ApiUpdateModelEvaluationRunOutput(
-    run: identical(run, sdkOmittedValue) ? this.run : run as ApiModelEvaluationRunSummary?,
-  );
+  ApiUpdateModelEvaluationRunOutput _copyWith(
+          {Object? run = sdkOmittedValue}) =>
+      ApiUpdateModelEvaluationRunOutput(
+        run: identical(run, sdkOmittedValue)
+            ? this.run
+            : run as ApiModelEvaluationRunSummary?,
+      );
 
-  factory ApiUpdateModelEvaluationRunOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateModelEvaluationRunOutput(
-    run: json['run'] != null ? ApiModelEvaluationRunSummary.fromJson(json['run'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiUpdateModelEvaluationRunOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateModelEvaluationRunOutput(
+            run: json['run'] != null
+                ? ApiModelEvaluationRunSummary.fromJson(
+                    json['run'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (run case final value?) 'run': value.toJson(),
-  };
+        if (run case final value?) 'run': value.toJson(),
+      };
 }

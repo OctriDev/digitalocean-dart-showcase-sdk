@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class OrganizationsNamespace {
   final ClientConfig _config;
   OrganizationsNamespace(ClientConfig config) : _config = config;
+
   /// To create a new team within an organization, send a POST request to `/v2/organizations/team`. This endpoint must
   /// be called in an organization context. Optionally include `invitations` to invite users to the new team. The
   /// `owner` role cannot be assigned via invitation.
@@ -23,9 +24,8 @@ class OrganizationsNamespace {
 
   /// To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This endpoint must be
   /// called in an organization context.
-  Future<ListTeams> listTeams(
-      {RequestOptions? requestOptions}) async {
-    return organizations_methods.organizationsListTeams(_config, requestOptions: requestOptions);
+  Future<ListTeams> listTeams({RequestOptions? requestOptions}) async {
+    return organizations_methods.organizationsListTeams(_config,
+        requestOptions: requestOptions);
   }
-
 }

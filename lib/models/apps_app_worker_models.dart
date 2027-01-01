@@ -11,28 +11,38 @@ class AppWorkerSpec implements SdkJsonModel {
   final AppsGitlabSourceSpec? gitlab;
   final AppsBitbucketSourceSpec? bitbucket;
   final AppsImageSourceSpec? image;
+
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
   final String? dockerfilePath;
+
   /// An optional build command to run while building this component from source.
   final String? buildCommand;
+
   /// An optional run command to override the component's default.
   final String? runCommand;
+
   /// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
   /// build context. Must be relative to the root of the repo.
   final String? sourceDir;
+
   /// A list of environment variables made available to the component.
   final List<AppVariableDefinition>? envs;
+
   /// An environment slug describing the type of this app. For a full list, please refer to [the product
   /// documentation](https://docs.digitalocean.com/products/app-platform/).
   final String? environmentSlug;
+
   /// A list of configured log forwarding destinations.
   final List<AppLogDestinationDefinition>? logDestinations;
+
   /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling is
   /// used.
   final int? instanceCount;
+
   /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
   final AppComponentInstanceBaseInstanceSizeSlug? instanceSizeSlug;
+
   /// Configuration for automatically scaling this component based on metrics.
   final AppAutoscalingSpec? autoscaling;
   final AppWorkerSpecTermination? termination;
@@ -99,90 +109,151 @@ class AppWorkerSpec implements SdkJsonModel {
     Object? autoscaling = sdkOmittedValue,
     Object? termination = sdkOmittedValue,
     Object? livenessHealthCheck = sdkOmittedValue,
-  }) => AppWorkerSpec(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    git: identical(git, sdkOmittedValue) ? this.git : git as AppsGitSourceSpec?,
-    github: identical(github, sdkOmittedValue) ? this.github : github as AppsGithubSourceSpec?,
-    gitlab: identical(gitlab, sdkOmittedValue) ? this.gitlab : gitlab as AppsGitlabSourceSpec?,
-    bitbucket: identical(bitbucket, sdkOmittedValue) ? this.bitbucket : bitbucket as AppsBitbucketSourceSpec?,
-    image: identical(image, sdkOmittedValue) ? this.image : image as AppsImageSourceSpec?,
-    dockerfilePath: identical(dockerfilePath, sdkOmittedValue) ? this.dockerfilePath : dockerfilePath as String?,
-    buildCommand: identical(buildCommand, sdkOmittedValue) ? this.buildCommand : buildCommand as String?,
-    runCommand: identical(runCommand, sdkOmittedValue) ? this.runCommand : runCommand as String?,
-    sourceDir: identical(sourceDir, sdkOmittedValue) ? this.sourceDir : sourceDir as String?,
-    envs: identical(envs, sdkOmittedValue) ? this.envs : envs as List<AppVariableDefinition>?,
-    environmentSlug: identical(environmentSlug, sdkOmittedValue) ? this.environmentSlug : environmentSlug as String?,
-    logDestinations: identical(
-      logDestinations,
-      sdkOmittedValue,
-    ) ? this.logDestinations : logDestinations as List<AppLogDestinationDefinition>?,
-    instanceCount: identical(instanceCount, sdkOmittedValue) ? this.instanceCount : instanceCount as int?,
-    instanceSizeSlug: identical(
-      instanceSizeSlug,
-      sdkOmittedValue,
-    ) ? this.instanceSizeSlug : instanceSizeSlug as AppComponentInstanceBaseInstanceSizeSlug?,
-    autoscaling: identical(autoscaling, sdkOmittedValue) ? this.autoscaling : autoscaling as AppAutoscalingSpec?,
-    termination: identical(termination, sdkOmittedValue) ? this.termination : termination as AppWorkerSpecTermination?,
-    livenessHealthCheck: identical(
-      livenessHealthCheck,
-      sdkOmittedValue,
-    ) ? this.livenessHealthCheck : livenessHealthCheck as AppHealthCheckSpec?,
-  );
+  }) =>
+      AppWorkerSpec(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        git: identical(git, sdkOmittedValue)
+            ? this.git
+            : git as AppsGitSourceSpec?,
+        github: identical(github, sdkOmittedValue)
+            ? this.github
+            : github as AppsGithubSourceSpec?,
+        gitlab: identical(gitlab, sdkOmittedValue)
+            ? this.gitlab
+            : gitlab as AppsGitlabSourceSpec?,
+        bitbucket: identical(bitbucket, sdkOmittedValue)
+            ? this.bitbucket
+            : bitbucket as AppsBitbucketSourceSpec?,
+        image: identical(image, sdkOmittedValue)
+            ? this.image
+            : image as AppsImageSourceSpec?,
+        dockerfilePath: identical(dockerfilePath, sdkOmittedValue)
+            ? this.dockerfilePath
+            : dockerfilePath as String?,
+        buildCommand: identical(buildCommand, sdkOmittedValue)
+            ? this.buildCommand
+            : buildCommand as String?,
+        runCommand: identical(runCommand, sdkOmittedValue)
+            ? this.runCommand
+            : runCommand as String?,
+        sourceDir: identical(sourceDir, sdkOmittedValue)
+            ? this.sourceDir
+            : sourceDir as String?,
+        envs: identical(envs, sdkOmittedValue)
+            ? this.envs
+            : envs as List<AppVariableDefinition>?,
+        environmentSlug: identical(environmentSlug, sdkOmittedValue)
+            ? this.environmentSlug
+            : environmentSlug as String?,
+        logDestinations: identical(
+          logDestinations,
+          sdkOmittedValue,
+        )
+            ? this.logDestinations
+            : logDestinations as List<AppLogDestinationDefinition>?,
+        instanceCount: identical(instanceCount, sdkOmittedValue)
+            ? this.instanceCount
+            : instanceCount as int?,
+        instanceSizeSlug: identical(
+          instanceSizeSlug,
+          sdkOmittedValue,
+        )
+            ? this.instanceSizeSlug
+            : instanceSizeSlug as AppComponentInstanceBaseInstanceSizeSlug?,
+        autoscaling: identical(autoscaling, sdkOmittedValue)
+            ? this.autoscaling
+            : autoscaling as AppAutoscalingSpec?,
+        termination: identical(termination, sdkOmittedValue)
+            ? this.termination
+            : termination as AppWorkerSpecTermination?,
+        livenessHealthCheck: identical(
+          livenessHealthCheck,
+          sdkOmittedValue,
+        )
+            ? this.livenessHealthCheck
+            : livenessHealthCheck as AppHealthCheckSpec?,
+      );
 
-  factory AppWorkerSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppWorkerSpec(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    git: json['git'] != null ? AppsGitSourceSpec.fromJson(json['git'] as Map<String, dynamic>) : null,
-    github: json['github'] != null ? AppsGithubSourceSpec.fromJson(json['github'] as Map<String, dynamic>) : null,
-    gitlab: json['gitlab'] != null ? AppsGitlabSourceSpec.fromJson(json['gitlab'] as Map<String, dynamic>) : null,
-    bitbucket: json['bitbucket'] != null ? AppsBitbucketSourceSpec.fromJson(
-      json['bitbucket'] as Map<String, dynamic>
-    ) : null,
-    image: json['image'] != null ? AppsImageSourceSpec.fromJson(json['image'] as Map<String, dynamic>) : null,
-    dockerfilePath: json['dockerfile_path'] as String?,
-    buildCommand: json['build_command'] as String?,
-    runCommand: json['run_command'] as String?,
-    sourceDir: json['source_dir'] as String?,
-    envs: (json['envs'] as List?)?.map((e) => AppVariableDefinition.fromJson(e as Map<String, dynamic>)).toList(),
-    environmentSlug: json['environment_slug'] as String?,
-    logDestinations: (json['log_destinations'] as List?)?.map(
-      (e) => AppLogDestinationDefinition.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    instanceCount: (json['instance_count'] as num?)?.toInt(),
-    instanceSizeSlug: json['instance_size_slug'] != null
-      ? AppComponentInstanceBaseInstanceSizeSlug.fromJson(json['instance_size_slug'] as String)
-      : null,
-    autoscaling: json['autoscaling'] != null ? AppAutoscalingSpec.fromJson(
-      json['autoscaling'] as Map<String, dynamic>
-    ) : null,
-    termination: json['termination'] != null ? AppWorkerSpecTermination.fromJson(
-      json['termination'] as Map<String, dynamic>
-    ) : null,
-    livenessHealthCheck: json['liveness_health_check'] != null ? AppHealthCheckSpec.fromJson(
-      json['liveness_health_check'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppWorkerSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppWorkerSpec(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        git: json['git'] != null
+            ? AppsGitSourceSpec.fromJson(json['git'] as Map<String, dynamic>)
+            : null,
+        github: json['github'] != null
+            ? AppsGithubSourceSpec.fromJson(
+                json['github'] as Map<String, dynamic>)
+            : null,
+        gitlab: json['gitlab'] != null
+            ? AppsGitlabSourceSpec.fromJson(
+                json['gitlab'] as Map<String, dynamic>)
+            : null,
+        bitbucket: json['bitbucket'] != null
+            ? AppsBitbucketSourceSpec.fromJson(
+                json['bitbucket'] as Map<String, dynamic>)
+            : null,
+        image: json['image'] != null
+            ? AppsImageSourceSpec.fromJson(
+                json['image'] as Map<String, dynamic>)
+            : null,
+        dockerfilePath: json['dockerfile_path'] as String?,
+        buildCommand: json['build_command'] as String?,
+        runCommand: json['run_command'] as String?,
+        sourceDir: json['source_dir'] as String?,
+        envs: (json['envs'] as List?)
+            ?.map((e) =>
+                AppVariableDefinition.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        environmentSlug: json['environment_slug'] as String?,
+        logDestinations: (json['log_destinations'] as List?)
+            ?.map((e) =>
+                AppLogDestinationDefinition.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        instanceCount: (json['instance_count'] as num?)?.toInt(),
+        instanceSizeSlug: json['instance_size_slug'] != null
+            ? AppComponentInstanceBaseInstanceSizeSlug.fromJson(
+                json['instance_size_slug'] as String)
+            : null,
+        autoscaling: json['autoscaling'] != null
+            ? AppAutoscalingSpec.fromJson(
+                json['autoscaling'] as Map<String, dynamic>)
+            : null,
+        termination: json['termination'] != null
+            ? AppWorkerSpecTermination.fromJson(
+                json['termination'] as Map<String, dynamic>)
+            : null,
+        livenessHealthCheck: json['liveness_health_check'] != null
+            ? AppHealthCheckSpec.fromJson(
+                json['liveness_health_check'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (git case final value?) 'git': value.toJson(),
-    if (github case final value?) 'github': value.toJson(),
-    if (gitlab case final value?) 'gitlab': value.toJson(),
-    if (bitbucket case final value?) 'bitbucket': value.toJson(),
-    if (image case final value?) 'image': value.toJson(),
-    if (dockerfilePath case final value?) 'dockerfile_path': value,
-    if (buildCommand case final value?) 'build_command': value,
-    if (runCommand case final value?) 'run_command': value,
-    if (sourceDir case final value?) 'source_dir': value,
-    if (envs case final value?) 'envs': value.map((item) => item.toJson()).toList(),
-    if (environmentSlug case final value?) 'environment_slug': value,
-    if (logDestinations case final value?) 'log_destinations': value.map((item) => item.toJson()).toList(),
-    if (instanceCount case final value?) 'instance_count': value,
-    if (instanceSizeSlug case final value?) 'instance_size_slug': value.toJson(),
-    if (autoscaling case final value?) 'autoscaling': value.toJson(),
-    if (termination case final value?) 'termination': value.toJson(),
-    if (livenessHealthCheck case final value?) 'liveness_health_check': value.toJson(),
-  };
+        'name': name,
+        if (git case final value?) 'git': value.toJson(),
+        if (github case final value?) 'github': value.toJson(),
+        if (gitlab case final value?) 'gitlab': value.toJson(),
+        if (bitbucket case final value?) 'bitbucket': value.toJson(),
+        if (image case final value?) 'image': value.toJson(),
+        if (dockerfilePath case final value?) 'dockerfile_path': value,
+        if (buildCommand case final value?) 'build_command': value,
+        if (runCommand case final value?) 'run_command': value,
+        if (sourceDir case final value?) 'source_dir': value,
+        if (envs case final value?)
+          'envs': value.map((item) => item.toJson()).toList(),
+        if (environmentSlug case final value?) 'environment_slug': value,
+        if (logDestinations case final value?)
+          'log_destinations': value.map((item) => item.toJson()).toList(),
+        if (instanceCount case final value?) 'instance_count': value,
+        if (instanceSizeSlug case final value?)
+          'instance_size_slug': value.toJson(),
+        if (autoscaling case final value?) 'autoscaling': value.toJson(),
+        if (termination case final value?) 'termination': value.toJson(),
+        if (livenessHealthCheck case final value?)
+          'liveness_health_check': value.toJson(),
+      };
 }
 
 class AppWorkerSpecTermination implements SdkJsonModel {
@@ -192,21 +263,29 @@ class AppWorkerSpecTermination implements SdkJsonModel {
 
   const AppWorkerSpecTermination({this.gracePeriodSeconds});
 
-  AppWorkerSpecTermination Function({int? gracePeriodSeconds}) get copyWith => _copyWith;
+  AppWorkerSpecTermination Function({int? gracePeriodSeconds}) get copyWith =>
+      _copyWith;
 
-  AppWorkerSpecTermination _copyWith({Object? gracePeriodSeconds = sdkOmittedValue}) => AppWorkerSpecTermination(
-    gracePeriodSeconds: identical(
-      gracePeriodSeconds,
-      sdkOmittedValue,
-    ) ? this.gracePeriodSeconds : gracePeriodSeconds as int?,
-  );
+  AppWorkerSpecTermination _copyWith(
+          {Object? gracePeriodSeconds = sdkOmittedValue}) =>
+      AppWorkerSpecTermination(
+        gracePeriodSeconds: identical(
+          gracePeriodSeconds,
+          sdkOmittedValue,
+        )
+            ? this.gracePeriodSeconds
+            : gracePeriodSeconds as int?,
+      );
 
-  factory AppWorkerSpecTermination.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppWorkerSpecTermination(
-    gracePeriodSeconds: (json['grace_period_seconds'] as num?)?.toInt(),
-  ), json);
+  factory AppWorkerSpecTermination.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppWorkerSpecTermination(
+            gracePeriodSeconds: (json['grace_period_seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (gracePeriodSeconds case final value?) 'grace_period_seconds': value,
-  };
+        if (gracePeriodSeconds case final value?) 'grace_period_seconds': value,
+      };
 }

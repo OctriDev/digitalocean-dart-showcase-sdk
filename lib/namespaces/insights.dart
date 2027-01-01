@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class InsightsNamespace {
   final ClientConfig _config;
   InsightsNamespace(ClientConfig config) : _config = config;
+
   /// To list alert instances for your account, send a GET request to `/v2/insights/alert-instances`. Alert instances
   /// are read-only records of alert rule firings against your resources. Results can optionally be filtered by
   /// `status`, `rule_id`, or `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because
@@ -33,7 +34,8 @@ class InsightsNamespace {
   /// To retrieve a single alert instance, send a GET request to `/v2/insights/alert-instances/{id}`.
   Future<AlertInstanceResponse> getAlertInstance(
       {required String id, RequestOptions? requestOptions}) async {
-    return insights_methods.insightsGetAlertInstance(_config, id: id, requestOptions: requestOptions);
+    return insights_methods.insightsGetAlertInstance(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`. Results are paginated with
@@ -65,13 +67,15 @@ class InsightsNamespace {
   Future<AlertRuleResponse> createAlertRule(
       {required AlertRuleCreateRequest body,
       RequestOptions? requestOptions}) async {
-    return insights_methods.insightsCreateAlertRule(_config, body: body, requestOptions: requestOptions);
+    return insights_methods.insightsCreateAlertRule(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To retrieve an alert rule, send a GET request to `/v2/insights/alert-rules/{id}`.
   Future<AlertRuleResponse> getAlertRule(
       {required String id, RequestOptions? requestOptions}) async {
-    return insights_methods.insightsGetAlertRule(_config, id: id, requestOptions: requestOptions);
+    return insights_methods.insightsGetAlertRule(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// This PUT endpoint uses merge semantics. To update an alert rule, send a request to `/v2/insights/alert-rules/{id}`
@@ -94,7 +98,8 @@ class InsightsNamespace {
   /// To delete an alert rule, send a DELETE request to `/v2/insights/alert-rules/{id}`.
   Future<void> deleteAlertRule(
       {required String id, RequestOptions? requestOptions}) async {
-    return insights_methods.insightsDeleteAlertRule(_config, id: id, requestOptions: requestOptions);
+    return insights_methods.insightsDeleteAlertRule(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
@@ -134,7 +139,8 @@ class InsightsNamespace {
   /// (for example `webhook_url_status`) with `configured: true`.
   Future<NotificationChannelResponse> getNotificationChannel(
       {required String id, RequestOptions? requestOptions}) async {
-    return insights_methods.insightsGetNotificationChannel(_config, id: id, requestOptions: requestOptions);
+    return insights_methods.insightsGetNotificationChannel(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To update a notification channel, send a PUT request to `/v2/insights/notification-channels/{id}` with a `name`
@@ -163,7 +169,8 @@ class InsightsNamespace {
   /// channel that is still referenced by one or more alert rules returns `409 Conflict`.
   Future<void> deleteNotificationChannel(
       {required String id, RequestOptions? requestOptions}) async {
-    return insights_methods.insightsDeleteNotificationChannel(_config, id: id, requestOptions: requestOptions);
+    return insights_methods.insightsDeleteNotificationChannel(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// To evaluate a PromQL expression at a single point in time, send a GET request to
@@ -444,5 +451,4 @@ class InsightsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

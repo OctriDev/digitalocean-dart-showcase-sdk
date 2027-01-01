@@ -9,34 +9,46 @@ part of 'misc.dart';
 class MicrovmCreate implements SdkJsonModel {
   /// The name of the MicroVM. Must be unique in the region and contain 1 to 63 lowercase letters, digits, and hyphens.
   final String name;
+
   /// What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
   final MicrovmSource source;
+
   /// The slug of the region to create the MicroVM in. Required with `source.oci_ref`.
   final String? region;
+
   /// The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or
   /// `16`/`32768`. The size sets the disk, which is returned in responses.
   final MicrovmSize? size;
+
   /// `public` sends outbound traffic through a shared NAT gateway. `vpc` places the MicroVM in the VPC network set by
   /// `vpc_uuid`.
   final MicrovmCreateNetworking? networking;
+
   /// The ID of a VPC network in the same region that belongs to your team. Required when `networking` is `vpc`.
   final String? vpcUuid;
+
   /// Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`. Sending `enabled` set to
   /// `false` is rejected.
   final MicrovmAutoPause? autoPause;
+
   /// Whether an HTTP request, command, or console session resumes the MicroVM when it is paused. Set to `false` to
   /// require a manual resume.
   final bool? autoResume;
+
   /// The guest port the workload serves HTTP on. Defaults to `8080`. Not returned in responses. When creating from a
   /// checkpoint without `ports`, must be one of the checkpoint's ports.
   final int? httpPort;
+
   /// The protocol the HTTP port serves.
   final MicrovmCreateHttpProtocol? httpProtocol;
+
   /// The guest ports to declare, up to five. Must include `http_port`. Defaults to only the HTTP port. During the
   /// public preview, only the HTTP port is reachable through the MicroVM's endpoint.
   final List<int>? ports;
+
   /// Environment variables passed into the MicroVM at boot, as key and value pairs. Not returned in responses.
   final Map<String, String>? environment;
+
   /// Tags to apply to the MicroVM.
   final List<String>? tags;
 
@@ -86,64 +98,100 @@ class MicrovmCreate implements SdkJsonModel {
     Object? ports = sdkOmittedValue,
     Object? environment = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => MicrovmCreate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as MicrovmSource,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as MicrovmSize?,
-    networking: identical(networking, sdkOmittedValue) ? this.networking : networking as MicrovmCreateNetworking?,
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    autoPause: identical(autoPause, sdkOmittedValue) ? this.autoPause : autoPause as MicrovmAutoPause?,
-    autoResume: identical(autoResume, sdkOmittedValue) ? this.autoResume : autoResume as bool?,
-    httpPort: identical(httpPort, sdkOmittedValue) ? this.httpPort : httpPort as int?,
-    httpProtocol: identical(
-      httpProtocol,
-      sdkOmittedValue,
-    ) ? this.httpProtocol : httpProtocol as MicrovmCreateHttpProtocol?,
-    ports: identical(ports, sdkOmittedValue) ? this.ports : ports as List<int>?,
-    environment: identical(environment, sdkOmittedValue) ? this.environment : environment as Map<String, String>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  }) =>
+      MicrovmCreate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as MicrovmSource,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        size:
+            identical(size, sdkOmittedValue) ? this.size : size as MicrovmSize?,
+        networking: identical(networking, sdkOmittedValue)
+            ? this.networking
+            : networking as MicrovmCreateNetworking?,
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        autoPause: identical(autoPause, sdkOmittedValue)
+            ? this.autoPause
+            : autoPause as MicrovmAutoPause?,
+        autoResume: identical(autoResume, sdkOmittedValue)
+            ? this.autoResume
+            : autoResume as bool?,
+        httpPort: identical(httpPort, sdkOmittedValue)
+            ? this.httpPort
+            : httpPort as int?,
+        httpProtocol: identical(
+          httpProtocol,
+          sdkOmittedValue,
+        )
+            ? this.httpProtocol
+            : httpProtocol as MicrovmCreateHttpProtocol?,
+        ports: identical(ports, sdkOmittedValue)
+            ? this.ports
+            : ports as List<int>?,
+        environment: identical(environment, sdkOmittedValue)
+            ? this.environment
+            : environment as Map<String, String>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
-  factory MicrovmCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MicrovmCreate(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    source: sdkRequired<MicrovmSource>(
-      json['source'] != null ? MicrovmSource.fromJson(json['source'] as Map<String, dynamic>) : null,
-      'source',
-    ),
-    region: json['region'] as String?,
-    size: json['size'] != null ? MicrovmSize.fromJson(json['size'] as Map<String, dynamic>) : null,
-    networking: json['networking'] != null ? MicrovmCreateNetworking.fromJson(json['networking'] as String) : null,
-    vpcUuid: json['vpc_uuid'] as String?,
-    autoPause: json['auto_pause'] != null ? MicrovmAutoPause.fromJson(
-      json['auto_pause'] as Map<String, dynamic>
-    ) : null,
-    autoResume: json['auto_resume'] as bool?,
-    httpPort: (json['http_port'] as num?)?.toInt(),
-    httpProtocol: json['http_protocol'] != null
-      ? MicrovmCreateHttpProtocol.fromJson(json['http_protocol'] as String)
-      : null,
-    ports: (json['ports'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    environment: json['environment'] == null ? null : Map<String, dynamic>.from(json['environment'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory MicrovmCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MicrovmCreate(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        source: sdkRequired<MicrovmSource>(
+          json['source'] != null
+              ? MicrovmSource.fromJson(json['source'] as Map<String, dynamic>)
+              : null,
+          'source',
+        ),
+        region: json['region'] as String?,
+        size: json['size'] != null
+            ? MicrovmSize.fromJson(json['size'] as Map<String, dynamic>)
+            : null,
+        networking: json['networking'] != null
+            ? MicrovmCreateNetworking.fromJson(json['networking'] as String)
+            : null,
+        vpcUuid: json['vpc_uuid'] as String?,
+        autoPause: json['auto_pause'] != null
+            ? MicrovmAutoPause.fromJson(
+                json['auto_pause'] as Map<String, dynamic>)
+            : null,
+        autoResume: json['auto_resume'] as bool?,
+        httpPort: (json['http_port'] as num?)?.toInt(),
+        httpProtocol: json['http_protocol'] != null
+            ? MicrovmCreateHttpProtocol.fromJson(
+                json['http_protocol'] as String)
+            : null,
+        ports:
+            (json['ports'] as List?)?.map((e) => (e as num).toInt()).toList(),
+        environment: json['environment'] == null
+            ? null
+            : Map<String, dynamic>.from(json['environment'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'source': source.toJson(),
-    if (region case final value?) 'region': value,
-    if (size case final value?) 'size': value.toJson(),
-    if (networking case final value?) 'networking': value.toJson(),
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-    if (autoPause case final value?) 'auto_pause': value.toJson(),
-    if (autoResume case final value?) 'auto_resume': value,
-    if (httpPort case final value?) 'http_port': value,
-    if (httpProtocol case final value?) 'http_protocol': value.toJson(),
-    if (ports case final value?) 'ports': value,
-    if (environment case final value?) 'environment': value,
-    if (tags case final value?) 'tags': value,
-  };
+        'name': name,
+        'source': source.toJson(),
+        if (region case final value?) 'region': value,
+        if (size case final value?) 'size': value.toJson(),
+        if (networking case final value?) 'networking': value.toJson(),
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+        if (autoPause case final value?) 'auto_pause': value.toJson(),
+        if (autoResume case final value?) 'auto_resume': value,
+        if (httpPort case final value?) 'http_port': value,
+        if (httpProtocol case final value?) 'http_protocol': value.toJson(),
+        if (ports case final value?) 'ports': value,
+        if (environment case final value?) 'environment': value,
+        if (tags case final value?) 'tags': value,
+      };
 }

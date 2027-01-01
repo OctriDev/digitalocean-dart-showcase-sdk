@@ -13,62 +13,72 @@ part of 'inline.dart';
 /// - `THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL` = `greater_than_or_equal`
 /// - `THRESHOLD_OPERATOR_NOT_EQUAL` = `not_equal`
 final class AlertThresholdsOperator {
-
   final String value;
 
   const AlertThresholdsOperator._(this.value);
 
-  factory AlertThresholdsOperator.fromJson(String value) => AlertThresholdsOperator._(value);
+  factory AlertThresholdsOperator.fromJson(String value) =>
+      AlertThresholdsOperator._(value);
 
-  static const thresholdOperatorEqual = AlertThresholdsOperator._('THRESHOLD_OPERATOR_EQUAL');
-  static const thresholdOperatorLessThanOrEqual = AlertThresholdsOperator._('THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL');
-  static const thresholdOperatorLessThan = AlertThresholdsOperator._('THRESHOLD_OPERATOR_LESS_THAN');
-  static const thresholdOperatorGreaterThan = AlertThresholdsOperator._('THRESHOLD_OPERATOR_GREATER_THAN');
-  static const thresholdOperatorGreaterThanOrEqual = AlertThresholdsOperator._(
-    'THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL'
-  );
-  static const thresholdOperatorNotEqual = AlertThresholdsOperator._('THRESHOLD_OPERATOR_NOT_EQUAL');
+  static const thresholdOperatorEqual =
+      AlertThresholdsOperator._('THRESHOLD_OPERATOR_EQUAL');
+  static const thresholdOperatorLessThanOrEqual =
+      AlertThresholdsOperator._('THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL');
+  static const thresholdOperatorLessThan =
+      AlertThresholdsOperator._('THRESHOLD_OPERATOR_LESS_THAN');
+  static const thresholdOperatorGreaterThan =
+      AlertThresholdsOperator._('THRESHOLD_OPERATOR_GREATER_THAN');
+  static const thresholdOperatorGreaterThanOrEqual =
+      AlertThresholdsOperator._('THRESHOLD_OPERATOR_GREATER_THAN_OR_EQUAL');
+  static const thresholdOperatorNotEqual =
+      AlertThresholdsOperator._('THRESHOLD_OPERATOR_NOT_EQUAL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertThresholdsOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertThresholdsOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The comparison operator used against the alert's threshold.
 final class AlertUpdatableComparison {
-
   final String value;
 
   const AlertUpdatableComparison._(this.value);
 
-  factory AlertUpdatableComparison.fromJson(String value) => AlertUpdatableComparison._(value);
+  factory AlertUpdatableComparison.fromJson(String value) =>
+      AlertUpdatableComparison._(value);
 
   static const greaterThan = AlertUpdatableComparison._('greater_than');
   static const lessThan = AlertUpdatableComparison._('less_than');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertUpdatableComparison && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertUpdatableComparison && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Period of time the threshold must be exceeded to trigger the alert.
 final class AlertUpdatablePeriod {
-
   final String value;
 
   const AlertUpdatablePeriod._(this.value);
 
-  factory AlertUpdatablePeriod.fromJson(String value) => AlertUpdatablePeriod._(value);
+  factory AlertUpdatablePeriod.fromJson(String value) =>
+      AlertUpdatablePeriod._(value);
 
   static const v2m = AlertUpdatablePeriod._('2m');
   static const v3m = AlertUpdatablePeriod._('3m');
@@ -80,22 +90,25 @@ final class AlertUpdatablePeriod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertUpdatablePeriod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertUpdatablePeriod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of alert.
 final class AlertUpdatableType {
-
   final String value;
 
   const AlertUpdatableType._(this.value);
 
-  factory AlertUpdatableType.fromJson(String value) => AlertUpdatableType._(value);
+  factory AlertUpdatableType.fromJson(String value) =>
+      AlertUpdatableType._(value);
 
   static const latency = AlertUpdatableType._('latency');
   static const down = AlertUpdatableType._('down');
@@ -104,21 +117,24 @@ final class AlertUpdatableType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AlertUpdatableType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AlertUpdatableType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AppComponentHealthState {
-
   final String value;
 
   const AppComponentHealthState._(this.value);
 
-  factory AppComponentHealthState.fromJson(String value) => AppComponentHealthState._(value);
+  factory AppComponentHealthState.fromJson(String value) =>
+      AppComponentHealthState._(value);
 
   static const unknown = AppComponentHealthState._('UNKNOWN');
   static const healthy = AppComponentHealthState._('HEALTHY');
@@ -126,40 +142,57 @@ final class AppComponentHealthState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppComponentHealthState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppComponentHealthState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
 final class AppComponentInstanceBaseInstanceSizeSlug {
-
   final String value;
 
   const AppComponentInstanceBaseInstanceSizeSlug._(this.value);
 
   factory AppComponentInstanceBaseInstanceSizeSlug.fromJson(String value) =>
-    AppComponentInstanceBaseInstanceSizeSlug._(value);
+      AppComponentInstanceBaseInstanceSizeSlug._(value);
 
-  static const appsS1vcpu05gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-s-1vcpu-0.5gb');
-  static const appsS1vcpu1gbFixed = AppComponentInstanceBaseInstanceSizeSlug._('apps-s-1vcpu-1gb-fixed');
-  static const appsS1vcpu1gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-s-1vcpu-1gb');
-  static const appsS1vcpu2gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-s-1vcpu-2gb');
-  static const appsS2vcpu4gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-s-2vcpu-4gb');
-  static const appsD1vcpu05gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-1vcpu-0.5gb');
-  static const appsD1vcpu1gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-1vcpu-1gb');
-  static const appsD1vcpu2gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-1vcpu-2gb');
-  static const appsD1vcpu4gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-1vcpu-4gb');
-  static const appsD2vcpu4gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-2vcpu-4gb');
-  static const appsD2vcpu8gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-2vcpu-8gb');
-  static const appsD4vcpu8gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-4vcpu-8gb');
-  static const appsD4vcpu16gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-4vcpu-16gb');
-  static const appsD8vcpu32gb = AppComponentInstanceBaseInstanceSizeSlug._('apps-d-8vcpu-32gb');
+  static const appsS1vcpu05gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-s-1vcpu-0.5gb');
+  static const appsS1vcpu1gbFixed =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-s-1vcpu-1gb-fixed');
+  static const appsS1vcpu1gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-s-1vcpu-1gb');
+  static const appsS1vcpu2gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-s-1vcpu-2gb');
+  static const appsS2vcpu4gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-s-2vcpu-4gb');
+  static const appsD1vcpu05gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-1vcpu-0.5gb');
+  static const appsD1vcpu1gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-1vcpu-1gb');
+  static const appsD1vcpu2gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-1vcpu-2gb');
+  static const appsD1vcpu4gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-1vcpu-4gb');
+  static const appsD2vcpu4gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-2vcpu-4gb');
+  static const appsD2vcpu8gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-2vcpu-8gb');
+  static const appsD4vcpu8gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-4vcpu-8gb');
+  static const appsD4vcpu16gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-4vcpu-16gb');
+  static const appsD8vcpu32gb =
+      AppComponentInstanceBaseInstanceSizeSlug._('apps-d-8vcpu-32gb');
   @Deprecated('This value is deprecated.')
-  static const basicXxs = AppComponentInstanceBaseInstanceSizeSlug._('basic-xxs');
+  static const basicXxs =
+      AppComponentInstanceBaseInstanceSizeSlug._('basic-xxs');
   @Deprecated('This value is deprecated.')
   static const basicXs = AppComponentInstanceBaseInstanceSizeSlug._('basic-xs');
   @Deprecated('This value is deprecated.')
@@ -167,26 +200,35 @@ final class AppComponentInstanceBaseInstanceSizeSlug {
   @Deprecated('This value is deprecated.')
   static const basicM = AppComponentInstanceBaseInstanceSizeSlug._('basic-m');
   @Deprecated('This value is deprecated.')
-  static const professionalXs = AppComponentInstanceBaseInstanceSizeSlug._('professional-xs');
+  static const professionalXs =
+      AppComponentInstanceBaseInstanceSizeSlug._('professional-xs');
   @Deprecated('This value is deprecated.')
-  static const professionalS = AppComponentInstanceBaseInstanceSizeSlug._('professional-s');
+  static const professionalS =
+      AppComponentInstanceBaseInstanceSizeSlug._('professional-s');
   @Deprecated('This value is deprecated.')
-  static const professionalM = AppComponentInstanceBaseInstanceSizeSlug._('professional-m');
+  static const professionalM =
+      AppComponentInstanceBaseInstanceSizeSlug._('professional-m');
   @Deprecated('This value is deprecated.')
-  static const professional1l = AppComponentInstanceBaseInstanceSizeSlug._('professional-1l');
+  static const professional1l =
+      AppComponentInstanceBaseInstanceSizeSlug._('professional-1l');
   @Deprecated('This value is deprecated.')
-  static const professionalL = AppComponentInstanceBaseInstanceSizeSlug._('professional-l');
+  static const professionalL =
+      AppComponentInstanceBaseInstanceSizeSlug._('professional-l');
   @Deprecated('This value is deprecated.')
-  static const professionalXl = AppComponentInstanceBaseInstanceSizeSlug._('professional-xl');
+  static const professionalXl =
+      AppComponentInstanceBaseInstanceSizeSlug._('professional-xl');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppComponentInstanceBaseInstanceSizeSlug && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppComponentInstanceBaseInstanceSizeSlug && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// - MYSQL: MySQL
@@ -197,12 +239,12 @@ final class AppComponentInstanceBaseInstanceSizeSlug {
 /// - OPENSEARCH: OpenSearch
 /// - VALKEY: ValKey
 final class AppDatabaseSpecEngine {
-
   final String value;
 
   const AppDatabaseSpecEngine._(this.value);
 
-  factory AppDatabaseSpecEngine.fromJson(String value) => AppDatabaseSpecEngine._(value);
+  factory AppDatabaseSpecEngine.fromJson(String value) =>
+      AppDatabaseSpecEngine._(value);
 
   static const unset = AppDatabaseSpecEngine._('UNSET');
   static const mysql = AppDatabaseSpecEngine._('MYSQL');
@@ -215,35 +257,41 @@ final class AppDatabaseSpecEngine {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppDatabaseSpecEngine && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppDatabaseSpecEngine && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The minimum version of TLS a client application can use to access resources for the domain. Must be one of the
 /// following values wrapped within quotations: `"1.2"` or `"1.3"`.
 final class AppDomainSpecMinimumTlsVersion {
-
   final String value;
 
   const AppDomainSpecMinimumTlsVersion._(this.value);
 
-  factory AppDomainSpecMinimumTlsVersion.fromJson(String value) => AppDomainSpecMinimumTlsVersion._(value);
+  factory AppDomainSpecMinimumTlsVersion.fromJson(String value) =>
+      AppDomainSpecMinimumTlsVersion._(value);
 
   static const v12 = AppDomainSpecMinimumTlsVersion._('1.2');
   static const v13 = AppDomainSpecMinimumTlsVersion._('1.3');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppDomainSpecMinimumTlsVersion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppDomainSpecMinimumTlsVersion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app
@@ -252,12 +300,12 @@ final class AppDomainSpecMinimumTlsVersion {
 ///   primary.
 /// - ALIAS: A non-primary domain
 final class AppDomainSpecType {
-
   final String value;
 
   const AppDomainSpecType._(this.value);
 
-  factory AppDomainSpecType.fromJson(String value) => AppDomainSpecType._(value);
+  factory AppDomainSpecType.fromJson(String value) =>
+      AppDomainSpecType._(value);
 
   static const unspecified = AppDomainSpecType._('UNSPECIFIED');
   static const default_ = AppDomainSpecType._('DEFAULT');
@@ -266,22 +314,25 @@ final class AppDomainSpecType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppDomainSpecType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppDomainSpecType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current phase of the autoscaling event
 final class AppEventAutoscalingPhase {
-
   final String value;
 
   const AppEventAutoscalingPhase._(this.value);
 
-  factory AppEventAutoscalingPhase.fromJson(String value) => AppEventAutoscalingPhase._(value);
+  factory AppEventAutoscalingPhase.fromJson(String value) =>
+      AppEventAutoscalingPhase._(value);
 
   static const unknown = AppEventAutoscalingPhase._('UNKNOWN');
   static const pending = AppEventAutoscalingPhase._('PENDING');
@@ -292,10 +343,13 @@ final class AppEventAutoscalingPhase {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppEventAutoscalingPhase && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppEventAutoscalingPhase && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

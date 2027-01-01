@@ -8,22 +8,31 @@ part of 'action_gateway_connection.dart';
 class ConnectionParameterSpec implements SdkJsonModel {
   /// Key of the value in `connection_parameters` or `credential_parameters`.
   final String? key;
+
   /// Display label.
   final String? label;
+
   /// Help text.
   final String? description;
+
   /// How the value is entered: string, `https_origin`, or enum.
   final ConnectionParameterSpecInputKind? inputKind;
+
   /// Whether the value must be supplied.
   final bool? required_;
+
   /// How the value is normalized before it is validated and stored: trim, lowercase, uppercase, or `https_origin`.
   final String? normalization;
+
   /// For enum inputs, the accepted values.
   final List<String>? allowedValues;
+
   /// For `https_origin` inputs, the host suffixes the origin's host must match.
   final List<String>? allowedHostSuffixes;
+
   /// Maximum length of the value. 0 means the default maximum of 4096.
   final int? maxLength;
+
   /// Optional RE2 expression matched against the whole normalized value.
   final String? pattern;
 
@@ -64,48 +73,75 @@ class ConnectionParameterSpec implements SdkJsonModel {
     Object? allowedHostSuffixes = sdkOmittedValue,
     Object? maxLength = sdkOmittedValue,
     Object? pattern = sdkOmittedValue,
-  }) => ConnectionParameterSpec(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    inputKind: identical(inputKind, sdkOmittedValue) ? this.inputKind : inputKind as ConnectionParameterSpecInputKind?,
-    required_: identical(required_, sdkOmittedValue) ? this.required_ : required_ as bool?,
-    normalization: identical(normalization, sdkOmittedValue) ? this.normalization : normalization as String?,
-    allowedValues: identical(allowedValues, sdkOmittedValue) ? this.allowedValues : allowedValues as List<String>?,
-    allowedHostSuffixes: identical(
-      allowedHostSuffixes,
-      sdkOmittedValue,
-    ) ? this.allowedHostSuffixes : allowedHostSuffixes as List<String>?,
-    maxLength: identical(maxLength, sdkOmittedValue) ? this.maxLength : maxLength as int?,
-    pattern: identical(pattern, sdkOmittedValue) ? this.pattern : pattern as String?,
-  );
+  }) =>
+      ConnectionParameterSpec(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        inputKind: identical(inputKind, sdkOmittedValue)
+            ? this.inputKind
+            : inputKind as ConnectionParameterSpecInputKind?,
+        required_: identical(required_, sdkOmittedValue)
+            ? this.required_
+            : required_ as bool?,
+        normalization: identical(normalization, sdkOmittedValue)
+            ? this.normalization
+            : normalization as String?,
+        allowedValues: identical(allowedValues, sdkOmittedValue)
+            ? this.allowedValues
+            : allowedValues as List<String>?,
+        allowedHostSuffixes: identical(
+          allowedHostSuffixes,
+          sdkOmittedValue,
+        )
+            ? this.allowedHostSuffixes
+            : allowedHostSuffixes as List<String>?,
+        maxLength: identical(maxLength, sdkOmittedValue)
+            ? this.maxLength
+            : maxLength as int?,
+        pattern: identical(pattern, sdkOmittedValue)
+            ? this.pattern
+            : pattern as String?,
+      );
 
-  factory ConnectionParameterSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionParameterSpec(
-    key: json['key'] as String?,
-    label: json['label'] as String?,
-    description: json['description'] as String?,
-    inputKind: json['input_kind'] != null
-      ? ConnectionParameterSpecInputKind.fromJson(json['input_kind'] as String)
-      : null,
-    required_: json['required'] as bool?,
-    normalization: json['normalization'] as String?,
-    allowedValues: (json['allowed_values'] as List?)?.map((e) => e as String).toList(),
-    allowedHostSuffixes: (json['allowed_host_suffixes'] as List?)?.map((e) => e as String).toList(),
-    maxLength: (json['max_length'] as num?)?.toInt(),
-    pattern: json['pattern'] as String?,
-  ), json);
+  factory ConnectionParameterSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionParameterSpec(
+            key: json['key'] as String?,
+            label: json['label'] as String?,
+            description: json['description'] as String?,
+            inputKind: json['input_kind'] != null
+                ? ConnectionParameterSpecInputKind.fromJson(
+                    json['input_kind'] as String)
+                : null,
+            required_: json['required'] as bool?,
+            normalization: json['normalization'] as String?,
+            allowedValues: (json['allowed_values'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            allowedHostSuffixes: (json['allowed_host_suffixes'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            maxLength: (json['max_length'] as num?)?.toInt(),
+            pattern: json['pattern'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (key case final value?) 'key': value,
-    if (label case final value?) 'label': value,
-    if (description case final value?) 'description': value,
-    if (inputKind case final value?) 'input_kind': value.toJson(),
-    if (required_ case final value?) 'required': value,
-    if (normalization case final value?) 'normalization': value,
-    if (allowedValues case final value?) 'allowed_values': value,
-    if (allowedHostSuffixes case final value?) 'allowed_host_suffixes': value,
-    if (maxLength case final value?) 'max_length': value,
-    if (pattern case final value?) 'pattern': value,
-  };
+        if (key case final value?) 'key': value,
+        if (label case final value?) 'label': value,
+        if (description case final value?) 'description': value,
+        if (inputKind case final value?) 'input_kind': value.toJson(),
+        if (required_ case final value?) 'required': value,
+        if (normalization case final value?) 'normalization': value,
+        if (allowedValues case final value?) 'allowed_values': value,
+        if (allowedHostSuffixes case final value?)
+          'allowed_host_suffixes': value,
+        if (maxLength case final value?) 'max_length': value,
+        if (pattern case final value?) 'pattern': value,
+      };
 }

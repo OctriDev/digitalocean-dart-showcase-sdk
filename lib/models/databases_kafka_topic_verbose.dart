@@ -6,14 +6,21 @@ part of 'databases_kafka.dart';
 class KafkaTopicVerbose implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String? name;
+
   /// The state of the Kafka topic.
   final KafkaTopicVerboseState? state;
+
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
   final List<KafkaTopicPartition>? partitions;
   final KafkaTopicConfig? config;
 
-  const KafkaTopicVerbose({this.name, this.state, this.replicationFactor, this.partitions, this.config});
+  const KafkaTopicVerbose(
+      {this.name,
+      this.state,
+      this.replicationFactor,
+      this.partitions,
+      this.config});
 
   KafkaTopicVerbose Function({
     String? name,
@@ -29,31 +36,52 @@ class KafkaTopicVerbose implements SdkJsonModel {
     Object? replicationFactor = sdkOmittedValue,
     Object? partitions = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => KafkaTopicVerbose(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as KafkaTopicVerboseState?,
-    replicationFactor: identical(
-      replicationFactor,
-      sdkOmittedValue,
-    ) ? this.replicationFactor : replicationFactor as int?,
-    partitions: identical(partitions, sdkOmittedValue) ? this.partitions : partitions as List<KafkaTopicPartition>?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as KafkaTopicConfig?,
-  );
+  }) =>
+      KafkaTopicVerbose(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as KafkaTopicVerboseState?,
+        replicationFactor: identical(
+          replicationFactor,
+          sdkOmittedValue,
+        )
+            ? this.replicationFactor
+            : replicationFactor as int?,
+        partitions: identical(partitions, sdkOmittedValue)
+            ? this.partitions
+            : partitions as List<KafkaTopicPartition>?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as KafkaTopicConfig?,
+      );
 
-  factory KafkaTopicVerbose.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaTopicVerbose(
-    name: json['name'] as String?,
-    state: json['state'] != null ? KafkaTopicVerboseState.fromJson(json['state'] as String) : null,
-    replicationFactor: (json['replication_factor'] as num?)?.toInt(),
-    partitions: (json['partitions'] as List?)?.map((e) => KafkaTopicPartition.fromJson(e as Map<String, dynamic>)).toList(),
-    config: json['config'] != null ? KafkaTopicConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-  ), json);
+  factory KafkaTopicVerbose.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KafkaTopicVerbose(
+            name: json['name'] as String?,
+            state: json['state'] != null
+                ? KafkaTopicVerboseState.fromJson(json['state'] as String)
+                : null,
+            replicationFactor: (json['replication_factor'] as num?)?.toInt(),
+            partitions: (json['partitions'] as List?)
+                ?.map((e) =>
+                    KafkaTopicPartition.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            config: json['config'] != null
+                ? KafkaTopicConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (replicationFactor case final value?) 'replication_factor': value,
-    if (partitions case final value?) 'partitions': value.map((item) => item.toJson()).toList(),
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (replicationFactor case final value?) 'replication_factor': value,
+        if (partitions case final value?)
+          'partitions': value.map((item) => item.toJson()).toList(),
+        if (config case final value?) 'config': value.toJson(),
+      };
 }

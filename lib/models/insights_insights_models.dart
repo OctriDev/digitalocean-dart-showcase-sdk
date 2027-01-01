@@ -4,24 +4,27 @@
 part of 'insights_insights.dart';
 
 final class InsightsListAlertInstancesStatus {
-
   final String value;
 
   const InsightsListAlertInstancesStatus._(this.value);
 
-  factory InsightsListAlertInstancesStatus.fromJson(String value) => InsightsListAlertInstancesStatus._(value);
+  factory InsightsListAlertInstancesStatus.fromJson(String value) =>
+      InsightsListAlertInstancesStatus._(value);
 
   static const active = InsightsListAlertInstancesStatus._('active');
   static const resolved = InsightsListAlertInstancesStatus._('resolved');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is InsightsListAlertInstancesStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is InsightsListAlertInstancesStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class InsightsListAlertRulesResponse implements SdkJsonModel {
@@ -29,7 +32,8 @@ class InsightsListAlertRulesResponse implements SdkJsonModel {
   final PageLinks? links;
   final MetaProperties meta;
 
-  const InsightsListAlertRulesResponse({required this.alertRules, this.links, required this.meta});
+  const InsightsListAlertRulesResponse(
+      {required this.alertRules, this.links, required this.meta});
 
   InsightsListAlertRulesResponse Function({
     List<AlertRule> alertRules,
@@ -41,31 +45,47 @@ class InsightsListAlertRulesResponse implements SdkJsonModel {
     Object? alertRules = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => InsightsListAlertRulesResponse(
-    alertRules: identical(alertRules, sdkOmittedValue) ? this.alertRules : alertRules as List<AlertRule>,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      InsightsListAlertRulesResponse(
+        alertRules: identical(alertRules, sdkOmittedValue)
+            ? this.alertRules
+            : alertRules as List<AlertRule>,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
   factory InsightsListAlertRulesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InsightsListAlertRulesResponse(
-    alertRules: sdkRequired<List<AlertRule>>(
-      (json['alert_rules'] as List?)?.map((e) => AlertRule.fromJson(e as Map<String, dynamic>)).toList(),
-      'alert_rules',
-    ),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          InsightsListAlertRulesResponse(
+            alertRules: sdkRequired<List<AlertRule>>(
+              (json['alert_rules'] as List?)
+                  ?.map((e) => AlertRule.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'alert_rules',
+            ),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'alert_rules': alertRules.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        'alert_rules': alertRules.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class InsightsListNotificationChannelsResponse implements SdkJsonModel {
@@ -73,7 +93,8 @@ class InsightsListNotificationChannelsResponse implements SdkJsonModel {
   final PageLinks? links;
   final MetaProperties meta;
 
-  const InsightsListNotificationChannelsResponse({required this.notificationChannels, this.links, required this.meta});
+  const InsightsListNotificationChannelsResponse(
+      {required this.notificationChannels, this.links, required this.meta});
 
   InsightsListNotificationChannelsResponse Function({
     List<NotificationChannel> notificationChannels,
@@ -85,34 +106,51 @@ class InsightsListNotificationChannelsResponse implements SdkJsonModel {
     Object? notificationChannels = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => InsightsListNotificationChannelsResponse(
-    notificationChannels: identical(
-      notificationChannels,
-      sdkOmittedValue,
-    ) ? this.notificationChannels : notificationChannels as List<NotificationChannel>,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      InsightsListNotificationChannelsResponse(
+        notificationChannels: identical(
+          notificationChannels,
+          sdkOmittedValue,
+        )
+            ? this.notificationChannels
+            : notificationChannels as List<NotificationChannel>,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory InsightsListNotificationChannelsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InsightsListNotificationChannelsResponse(
-    notificationChannels: sdkRequired<List<NotificationChannel>>(
-      (json['notification_channels'] as List?)?.map(
-        (e) => NotificationChannel.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'notification_channels',
-    ),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory InsightsListNotificationChannelsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InsightsListNotificationChannelsResponse(
+            notificationChannels: sdkRequired<List<NotificationChannel>>(
+              (json['notification_channels'] as List?)
+                  ?.map((e) =>
+                      NotificationChannel.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'notification_channels',
+            ),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'notification_channels': notificationChannels.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        'notification_channels':
+            notificationChannels.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

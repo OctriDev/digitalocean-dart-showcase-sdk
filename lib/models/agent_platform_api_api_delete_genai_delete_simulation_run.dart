@@ -10,19 +10,25 @@ class ApiDeleteSimulationRunOutput implements SdkJsonModel {
 
   const ApiDeleteSimulationRunOutput({this.runUuid});
 
-  ApiDeleteSimulationRunOutput Function({String? runUuid}) get copyWith => _copyWith;
+  ApiDeleteSimulationRunOutput Function({String? runUuid}) get copyWith =>
+      _copyWith;
 
-  ApiDeleteSimulationRunOutput _copyWith({Object? runUuid = sdkOmittedValue}) => ApiDeleteSimulationRunOutput(
-    runUuid: identical(runUuid, sdkOmittedValue) ? this.runUuid : runUuid as String?,
-  );
+  ApiDeleteSimulationRunOutput _copyWith({Object? runUuid = sdkOmittedValue}) =>
+      ApiDeleteSimulationRunOutput(
+        runUuid: identical(runUuid, sdkOmittedValue)
+            ? this.runUuid
+            : runUuid as String?,
+      );
 
   factory ApiDeleteSimulationRunOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiDeleteSimulationRunOutput(
-    runUuid: json['run_uuid'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiDeleteSimulationRunOutput(
+            runUuid: json['run_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (runUuid case final value?) 'run_uuid': value,
-  };
+        if (runUuid case final value?) 'run_uuid': value,
+      };
 }

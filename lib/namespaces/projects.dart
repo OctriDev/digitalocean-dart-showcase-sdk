@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class ProjectsNamespace {
   final ClientConfig _config;
   ProjectsNamespace(ClientConfig config) : _config = config;
+
   /// To list all your projects, send a GET request to `/v2/projects`.
   Future<ProjectsList> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return projects_methods.projectsList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return projects_methods.projectsList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To create a project, send a POST request to `/v2/projects`.
@@ -30,9 +32,9 @@ class ProjectsNamespace {
   }
 
   /// To get your default project, send a GET request to `/v2/projects/default`.
-  Future<DefaultProject> getDefault(
-      {RequestOptions? requestOptions}) async {
-    return projects_methods.projectsGetDefault(_config, requestOptions: requestOptions);
+  Future<DefaultProject> getDefault({RequestOptions? requestOptions}) async {
+    return projects_methods.projectsGetDefault(_config,
+        requestOptions: requestOptions);
   }
 
   /// To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes must
@@ -59,13 +61,15 @@ class ProjectsNamespace {
   /// least one of the following attributes needs to be sent.
   Future<ExistingProject> patchDefault(
       {required ProjectRequest body, RequestOptions? requestOptions}) async {
-    return projects_methods.projectsPatchDefault(_config, body: body, requestOptions: requestOptions);
+    return projects_methods.projectsPatchDefault(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To get a project, send a GET request to `/v2/projects/$PROJECT_ID`.
   Future<ExistingProject> get(
       {required String projectId, RequestOptions? requestOptions}) async {
-    return projects_methods.projectsGet(_config, projectId: projectId, requestOptions: requestOptions);
+    return projects_methods.projectsGet(_config,
+        projectId: projectId, requestOptions: requestOptions);
   }
 
   /// To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must be
@@ -96,7 +100,8 @@ class ProjectsNamespace {
       {required String projectId,
       required ProjectRequest body,
       RequestOptions? requestOptions}) async {
-    return projects_methods.projectsPatch(_config, projectId: projectId, body: body, requestOptions: requestOptions);
+    return projects_methods.projectsPatch(_config,
+        projectId: projectId, body: body, requestOptions: requestOptions);
   }
 
   /// To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a project must not have
@@ -105,7 +110,7 @@ class ProjectsNamespace {
   /// request was processed successfully.
   Future<void> delete(
       {required String projectId, RequestOptions? requestOptions}) async {
-    return projects_methods.projectsDelete(_config, projectId: projectId, requestOptions: requestOptions);
+    return projects_methods.projectsDelete(_config,
+        projectId: projectId, requestOptions: requestOptions);
   }
-
 }

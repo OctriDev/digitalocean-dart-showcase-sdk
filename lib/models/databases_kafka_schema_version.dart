@@ -6,12 +6,16 @@ part of 'databases_kafka.dart';
 class KafkaSchemaVersion implements SdkJsonModel {
   /// The id for schema.
   final int schemaId;
+
   /// The version of the schema.
   final String version;
+
   /// The name of the schema subject.
   final String subjectName;
+
   /// The type of the schema.
   final KafkaSchemaVersionSchemaType schemaType;
+
   /// The schema definition in the specified format.
   final String schema;
 
@@ -37,31 +41,49 @@ class KafkaSchemaVersion implements SdkJsonModel {
     Object? subjectName = sdkOmittedValue,
     Object? schemaType = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => KafkaSchemaVersion(
-    schemaId: identical(schemaId, sdkOmittedValue) ? this.schemaId : schemaId as int,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String,
-    subjectName: identical(subjectName, sdkOmittedValue) ? this.subjectName : subjectName as String,
-    schemaType: identical(schemaType, sdkOmittedValue) ? this.schemaType : schemaType as KafkaSchemaVersionSchemaType,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as String,
-  );
+  }) =>
+      KafkaSchemaVersion(
+        schemaId: identical(schemaId, sdkOmittedValue)
+            ? this.schemaId
+            : schemaId as int,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String,
+        subjectName: identical(subjectName, sdkOmittedValue)
+            ? this.subjectName
+            : subjectName as String,
+        schemaType: identical(schemaType, sdkOmittedValue)
+            ? this.schemaType
+            : schemaType as KafkaSchemaVersionSchemaType,
+        schema:
+            identical(schema, sdkOmittedValue) ? this.schema : schema as String,
+      );
 
-  factory KafkaSchemaVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaSchemaVersion(
-    schemaId: sdkRequired<int>((json['schema_id'] as num?)?.toInt(), 'schema_id'),
-    version: sdkRequired<String>(json['version'] as String?, 'version'),
-    subjectName: sdkRequired<String>(json['subject_name'] as String?, 'subject_name'),
-    schemaType: sdkRequired<KafkaSchemaVersionSchemaType>(
-      json['schema_type'] != null ? KafkaSchemaVersionSchemaType.fromJson(json['schema_type'] as String) : null,
-      'schema_type',
-    ),
-    schema: sdkRequired<String>(json['schema'] as String?, 'schema'),
-  ), json);
+  factory KafkaSchemaVersion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KafkaSchemaVersion(
+            schemaId: sdkRequired<int>(
+                (json['schema_id'] as num?)?.toInt(), 'schema_id'),
+            version: sdkRequired<String>(json['version'] as String?, 'version'),
+            subjectName: sdkRequired<String>(
+                json['subject_name'] as String?, 'subject_name'),
+            schemaType: sdkRequired<KafkaSchemaVersionSchemaType>(
+              json['schema_type'] != null
+                  ? KafkaSchemaVersionSchemaType.fromJson(
+                      json['schema_type'] as String)
+                  : null,
+              'schema_type',
+            ),
+            schema: sdkRequired<String>(json['schema'] as String?, 'schema'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'schema_id': schemaId,
-    'version': version,
-    'subject_name': subjectName,
-    'schema_type': schemaType.toJson(),
-    'schema': schema,
-  };
+        'schema_id': schemaId,
+        'version': version,
+        'subject_name': subjectName,
+        'schema_type': schemaType.toJson(),
+        'schema': schema,
+      };
 }

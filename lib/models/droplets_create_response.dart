@@ -8,30 +8,40 @@ class DropletsCreateResponseSingleDropletResponseLinks implements SdkJsonModel {
 
   const DropletsCreateResponseSingleDropletResponseLinks({this.actions});
 
-  DropletsCreateResponseSingleDropletResponseLinks Function({List<ActionLink>? actions}) get copyWith => _copyWith;
+  DropletsCreateResponseSingleDropletResponseLinks Function(
+      {List<ActionLink>? actions}) get copyWith => _copyWith;
 
   DropletsCreateResponseSingleDropletResponseLinks _copyWith(
-    {Object? actions = sdkOmittedValue}
-  ) => DropletsCreateResponseSingleDropletResponseLinks(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<ActionLink>?,
-  );
+          {Object? actions = sdkOmittedValue}) =>
+      DropletsCreateResponseSingleDropletResponseLinks(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<ActionLink>?,
+      );
 
-  factory DropletsCreateResponseSingleDropletResponseLinks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DropletsCreateResponseSingleDropletResponseLinks(
-    actions: (json['actions'] as List?)?.map((e) => ActionLink.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory DropletsCreateResponseSingleDropletResponseLinks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletsCreateResponseSingleDropletResponseLinks(
+            actions: (json['actions'] as List?)
+                ?.map((e) => ActionLink.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-  };
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class DropletsCreateResponseSingleDropletResponse implements SdkJsonModel {
   final Droplet droplet;
   final DropletsCreateResponseSingleDropletResponseLinks links;
 
-  const DropletsCreateResponseSingleDropletResponse({required this.droplet, required this.links});
+  const DropletsCreateResponseSingleDropletResponse(
+      {required this.droplet, required this.links});
 
   DropletsCreateResponseSingleDropletResponse Function({
     Droplet droplet,
@@ -41,61 +51,84 @@ class DropletsCreateResponseSingleDropletResponse implements SdkJsonModel {
   DropletsCreateResponseSingleDropletResponse _copyWith({
     Object? droplet = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => DropletsCreateResponseSingleDropletResponse(
-    droplet: identical(droplet, sdkOmittedValue) ? this.droplet : droplet as Droplet,
-    links: identical(links, sdkOmittedValue) ? this.links : links as DropletsCreateResponseSingleDropletResponseLinks,
-  );
+  }) =>
+      DropletsCreateResponseSingleDropletResponse(
+        droplet: identical(droplet, sdkOmittedValue)
+            ? this.droplet
+            : droplet as Droplet,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as DropletsCreateResponseSingleDropletResponseLinks,
+      );
 
-  factory DropletsCreateResponseSingleDropletResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DropletsCreateResponseSingleDropletResponse(
-    droplet: sdkRequired<Droplet>(
-      json['droplet'] != null ? Droplet.fromJson(json['droplet'] as Map<String, dynamic>) : null,
-      'droplet',
-    ),
-    links: sdkRequired<DropletsCreateResponseSingleDropletResponseLinks>(
-      json['links'] != null
-        ? DropletsCreateResponseSingleDropletResponseLinks.fromJson(json['links'] as Map<String, dynamic>)
-        : null,
-      'links',
-    ),
-  ), json);
+  factory DropletsCreateResponseSingleDropletResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletsCreateResponseSingleDropletResponse(
+            droplet: sdkRequired<Droplet>(
+              json['droplet'] != null
+                  ? Droplet.fromJson(json['droplet'] as Map<String, dynamic>)
+                  : null,
+              'droplet',
+            ),
+            links:
+                sdkRequired<DropletsCreateResponseSingleDropletResponseLinks>(
+              json['links'] != null
+                  ? DropletsCreateResponseSingleDropletResponseLinks.fromJson(
+                      json['links'] as Map<String, dynamic>)
+                  : null,
+              'links',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplet': droplet.toJson(),
-    'links': links.toJson(),
-  };
+        'droplet': droplet.toJson(),
+        'links': links.toJson(),
+      };
 }
 
-class DropletsCreateResponseMultipleDropletResponseLinks implements SdkJsonModel {
+class DropletsCreateResponseMultipleDropletResponseLinks
+    implements SdkJsonModel {
   final List<ActionLink>? actions;
 
   const DropletsCreateResponseMultipleDropletResponseLinks({this.actions});
 
-  DropletsCreateResponseMultipleDropletResponseLinks Function({List<ActionLink>? actions}) get copyWith => _copyWith;
+  DropletsCreateResponseMultipleDropletResponseLinks Function(
+      {List<ActionLink>? actions}) get copyWith => _copyWith;
 
   DropletsCreateResponseMultipleDropletResponseLinks _copyWith(
-    {Object? actions = sdkOmittedValue}
-  ) => DropletsCreateResponseMultipleDropletResponseLinks(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<ActionLink>?,
-  );
+          {Object? actions = sdkOmittedValue}) =>
+      DropletsCreateResponseMultipleDropletResponseLinks(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<ActionLink>?,
+      );
 
-  factory DropletsCreateResponseMultipleDropletResponseLinks.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DropletsCreateResponseMultipleDropletResponseLinks(
-    actions: (json['actions'] as List?)?.map((e) => ActionLink.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory DropletsCreateResponseMultipleDropletResponseLinks.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletsCreateResponseMultipleDropletResponseLinks(
+            actions: (json['actions'] as List?)
+                ?.map((e) => ActionLink.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-  };
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class DropletsCreateResponseMultipleDropletResponse implements SdkJsonModel {
   final List<Droplet> droplets;
   final DropletsCreateResponseMultipleDropletResponseLinks links;
 
-  const DropletsCreateResponseMultipleDropletResponse({required this.droplets, required this.links});
+  const DropletsCreateResponseMultipleDropletResponse(
+      {required this.droplets, required this.links});
 
   DropletsCreateResponseMultipleDropletResponse Function({
     List<Droplet> droplets,
@@ -105,30 +138,42 @@ class DropletsCreateResponseMultipleDropletResponse implements SdkJsonModel {
   DropletsCreateResponseMultipleDropletResponse _copyWith({
     Object? droplets = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => DropletsCreateResponseMultipleDropletResponse(
-    droplets: identical(droplets, sdkOmittedValue) ? this.droplets : droplets as List<Droplet>,
-    links: identical(links, sdkOmittedValue) ? this.links : links as DropletsCreateResponseMultipleDropletResponseLinks,
-  );
+  }) =>
+      DropletsCreateResponseMultipleDropletResponse(
+        droplets: identical(droplets, sdkOmittedValue)
+            ? this.droplets
+            : droplets as List<Droplet>,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as DropletsCreateResponseMultipleDropletResponseLinks,
+      );
 
-  factory DropletsCreateResponseMultipleDropletResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DropletsCreateResponseMultipleDropletResponse(
-    droplets: sdkRequired<List<Droplet>>(
-      (json['droplets'] as List?)?.map((e) => Droplet.fromJson(e as Map<String, dynamic>)).toList(),
-      'droplets',
-    ),
-    links: sdkRequired<DropletsCreateResponseMultipleDropletResponseLinks>(
-      json['links'] != null
-        ? DropletsCreateResponseMultipleDropletResponseLinks.fromJson(json['links'] as Map<String, dynamic>)
-        : null,
-      'links',
-    ),
-  ), json);
+  factory DropletsCreateResponseMultipleDropletResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletsCreateResponseMultipleDropletResponse(
+            droplets: sdkRequired<List<Droplet>>(
+              (json['droplets'] as List?)
+                  ?.map((e) => Droplet.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'droplets',
+            ),
+            links:
+                sdkRequired<DropletsCreateResponseMultipleDropletResponseLinks>(
+              json['links'] != null
+                  ? DropletsCreateResponseMultipleDropletResponseLinks.fromJson(
+                      json['links'] as Map<String, dynamic>)
+                  : null,
+              'links',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplets': droplets.map((item) => item.toJson()).toList(),
-    'links': links.toJson(),
-  };
+        'droplets': droplets.map((item) => item.toJson()).toList(),
+        'links': links.toJson(),
+      };
 }
 
 sealed class DropletsCreateResponse extends SdkUnion {
@@ -136,10 +181,14 @@ sealed class DropletsCreateResponse extends SdkUnion {
   factory DropletsCreateResponse.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<DropletsCreateResponse>(json, [
-        () => DropletsCreateResponseSingleDroplet(DropletsCreateResponseSingleDropletResponse.fromJson(json)),
-        () => DropletsCreateResponseMultipleDroplet(DropletsCreateResponseMultipleDropletResponse.fromJson(json)),
+        () => DropletsCreateResponseSingleDroplet(
+            DropletsCreateResponseSingleDropletResponse.fromJson(json)),
+        () => DropletsCreateResponseMultipleDroplet(
+            DropletsCreateResponseMultipleDropletResponse.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for DropletsCreateResponse");
   }
@@ -148,11 +197,14 @@ sealed class DropletsCreateResponse extends SdkUnion {
 final class DropletsCreateResponseSingleDroplet extends DropletsCreateResponse {
   final DropletsCreateResponseSingleDropletResponse value;
   const DropletsCreateResponseSingleDroplet(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletsCreateResponseMultipleDroplet extends DropletsCreateResponse {
+final class DropletsCreateResponseMultipleDroplet
+    extends DropletsCreateResponse {
   final DropletsCreateResponseMultipleDropletResponse value;
   const DropletsCreateResponseMultipleDroplet(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

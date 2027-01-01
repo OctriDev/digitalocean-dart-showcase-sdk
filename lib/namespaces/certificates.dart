@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class CertificatesNamespace {
   final ClientConfig _config;
   CertificatesNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
   Future<AllCertificates> list(
       {int? perPage,
@@ -33,13 +34,15 @@ class CertificatesNamespace {
   Future<NewCertificate> create(
       {required CertificatesCreateBody body,
       RequestOptions? requestOptions}) async {
-    return certificates_methods.certificatesCreate(_config, body: body, requestOptions: requestOptions);
+    return certificates_methods.certificatesCreate(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
   Future<ExistingCertificate> get(
       {required String certificateId, RequestOptions? requestOptions}) async {
-    return certificates_methods.certificatesGet(_config, certificateId: certificateId, requestOptions: requestOptions);
+    return certificates_methods.certificatesGet(_config,
+        certificateId: certificateId, requestOptions: requestOptions);
   }
 
   /// To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
@@ -51,5 +54,4 @@ class CertificatesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

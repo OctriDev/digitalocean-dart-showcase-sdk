@@ -42,13 +42,15 @@ Future<Volumes> volumesList(ClientConfig config,
             'page': page
           },
           operationId: 'volumesList',
-          fromJsonRaw: (value) => Volumes.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Volumes.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -67,16 +69,17 @@ Future<Volume> volumesCreate(ClientConfig config,
           config: config,
           body: body,
           operationId: 'volumesCreate',
-          fromJsonRaw: (value) => Volume.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Volume.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -100,7 +103,8 @@ Future<void> volumesDeleteByName(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -111,20 +115,22 @@ Future<void> volumesDeleteByName(ClientConfig config,
 /// [snapshotId] The unique identifier for the snapshot.
 Future<VolumeSnapshot> volumeSnapshotsGetById(ClientConfig config,
     {required String snapshotId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<VolumeSnapshot>('GET',
+  return (await sdkRequest<VolumeSnapshot>(
+          'GET',
           '/v2/volumes/snapshots'
               '/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
           config: config,
           operationId: 'volumeSnapshotsGetById',
-          fromJsonRaw: (value) => VolumeSnapshot.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeSnapshot.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -134,7 +140,8 @@ Future<VolumeSnapshot> volumeSnapshotsGetById(ClientConfig config,
 /// [snapshotId] The unique identifier for the snapshot.
 Future<void> volumeSnapshotsDeleteById(ClientConfig config,
     {required String snapshotId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/volumes/snapshots'
               '/${SdkUtils.pathSegment('snapshot_id', snapshotId)}',
           config: config,
@@ -142,12 +149,12 @@ Future<void> volumeSnapshotsDeleteById(ClientConfig config,
           operationId: 'volumeSnapshotsDeleteById',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -162,15 +169,16 @@ Future<Volume> volumesGet(ClientConfig config,
           'GET', '/v2/volumes/${SdkUtils.pathSegment('volume_id', volumeId)}',
           config: config,
           operationId: 'volumesGet',
-          fromJsonRaw: (value) => Volume.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Volume.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -191,12 +199,12 @@ Future<void> volumesDelete(ClientConfig config,
           operationId: 'volumesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -224,14 +232,16 @@ Future<VolumeSnapshots> volumeSnapshotsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'volumeSnapshotsList',
-          fromJsonRaw: (value) => VolumeSnapshots.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeSnapshots.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -255,7 +265,8 @@ Future<VolumeSnapshot> volumeSnapshotsCreate(ClientConfig config,
           config: config,
           body: {'name': name, 'tags': SdkUtils.optional(tags)},
           operationId: 'volumeSnapshotsCreate',
-          fromJsonRaw: (value) => VolumeSnapshot.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VolumeSnapshot.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -263,7 +274,8 @@ Future<VolumeSnapshot> volumeSnapshotsCreate(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

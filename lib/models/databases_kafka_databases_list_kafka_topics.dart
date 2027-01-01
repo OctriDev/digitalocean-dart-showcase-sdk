@@ -6,14 +6,18 @@ part of 'databases_kafka.dart';
 class KafkaTopic implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String? name;
+
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
+
   /// The number of partitions available for the topic. On update, this value can only be increased.
   final int? partitionCount;
+
   /// The state of the Kafka topic.
   final KafkaTopicState? state;
 
-  const KafkaTopic({this.name, this.replicationFactor, this.partitionCount, this.state});
+  const KafkaTopic(
+      {this.name, this.replicationFactor, this.partitionCount, this.state});
 
   KafkaTopic Function({
     String? name,
@@ -27,69 +31,93 @@ class KafkaTopic implements SdkJsonModel {
     Object? replicationFactor = sdkOmittedValue,
     Object? partitionCount = sdkOmittedValue,
     Object? state = sdkOmittedValue,
-  }) => KafkaTopic(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    replicationFactor: identical(
-      replicationFactor,
-      sdkOmittedValue,
-    ) ? this.replicationFactor : replicationFactor as int?,
-    partitionCount: identical(partitionCount, sdkOmittedValue) ? this.partitionCount : partitionCount as int?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as KafkaTopicState?,
-  );
+  }) =>
+      KafkaTopic(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        replicationFactor: identical(
+          replicationFactor,
+          sdkOmittedValue,
+        )
+            ? this.replicationFactor
+            : replicationFactor as int?,
+        partitionCount: identical(partitionCount, sdkOmittedValue)
+            ? this.partitionCount
+            : partitionCount as int?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as KafkaTopicState?,
+      );
 
-  factory KafkaTopic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaTopic(
-    name: json['name'] as String?,
-    replicationFactor: (json['replication_factor'] as num?)?.toInt(),
-    partitionCount: (json['partition_count'] as num?)?.toInt(),
-    state: json['state'] != null ? KafkaTopicState.fromJson(json['state'] as String) : null,
-  ), json);
+  factory KafkaTopic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KafkaTopic(
+        name: json['name'] as String?,
+        replicationFactor: (json['replication_factor'] as num?)?.toInt(),
+        partitionCount: (json['partition_count'] as num?)?.toInt(),
+        state: json['state'] != null
+            ? KafkaTopicState.fromJson(json['state'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (replicationFactor case final value?) 'replication_factor': value,
-    if (partitionCount case final value?) 'partition_count': value,
-    if (state case final value?) 'state': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (replicationFactor case final value?) 'replication_factor': value,
+        if (partitionCount case final value?) 'partition_count': value,
+        if (state case final value?) 'state': value.toJson(),
+      };
 }
 
 class KafkaTopicBase implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String? name;
+
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
+
   /// The number of partitions available for the topic. On update, this value can only be increased.
   final int? partitionCount;
 
-  const KafkaTopicBase({this.name, this.replicationFactor, this.partitionCount});
+  const KafkaTopicBase(
+      {this.name, this.replicationFactor, this.partitionCount});
 
-  KafkaTopicBase Function({String? name, int? replicationFactor, int? partitionCount}) get copyWith => _copyWith;
+  KafkaTopicBase Function(
+      {String? name,
+      int? replicationFactor,
+      int? partitionCount}) get copyWith => _copyWith;
 
   KafkaTopicBase _copyWith({
     Object? name = sdkOmittedValue,
     Object? replicationFactor = sdkOmittedValue,
     Object? partitionCount = sdkOmittedValue,
-  }) => KafkaTopicBase(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    replicationFactor: identical(
-      replicationFactor,
-      sdkOmittedValue,
-    ) ? this.replicationFactor : replicationFactor as int?,
-    partitionCount: identical(partitionCount, sdkOmittedValue) ? this.partitionCount : partitionCount as int?,
-  );
+  }) =>
+      KafkaTopicBase(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        replicationFactor: identical(
+          replicationFactor,
+          sdkOmittedValue,
+        )
+            ? this.replicationFactor
+            : replicationFactor as int?,
+        partitionCount: identical(partitionCount, sdkOmittedValue)
+            ? this.partitionCount
+            : partitionCount as int?,
+      );
 
-  factory KafkaTopicBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaTopicBase(
-    name: json['name'] as String?,
-    replicationFactor: (json['replication_factor'] as num?)?.toInt(),
-    partitionCount: (json['partition_count'] as num?)?.toInt(),
-  ), json);
+  factory KafkaTopicBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KafkaTopicBase(
+        name: json['name'] as String?,
+        replicationFactor: (json['replication_factor'] as num?)?.toInt(),
+        partitionCount: (json['partition_count'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (replicationFactor case final value?) 'replication_factor': value,
-    if (partitionCount case final value?) 'partition_count': value,
-  };
+        if (name case final value?) 'name': value,
+        if (replicationFactor case final value?) 'replication_factor': value,
+        if (partitionCount case final value?) 'partition_count': value,
+      };
 }
 
 class KafkaTopics implements SdkJsonModel {
@@ -100,15 +128,22 @@ class KafkaTopics implements SdkJsonModel {
   KafkaTopics Function({List<KafkaTopic>? topics}) get copyWith => _copyWith;
 
   KafkaTopics _copyWith({Object? topics = sdkOmittedValue}) => KafkaTopics(
-    topics: identical(topics, sdkOmittedValue) ? this.topics : topics as List<KafkaTopic>?,
-  );
+        topics: identical(topics, sdkOmittedValue)
+            ? this.topics
+            : topics as List<KafkaTopic>?,
+      );
 
-  factory KafkaTopics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaTopics(
-    topics: (json['topics'] as List?)?.map((e) => KafkaTopic.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory KafkaTopics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      KafkaTopics(
+        topics: (json['topics'] as List?)
+            ?.map((e) => KafkaTopic.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (topics case final value?) 'topics': value.map((item) => item.toJson()).toList(),
-  };
+        if (topics case final value?)
+          'topics': value.map((item) => item.toJson()).toList(),
+      };
 }

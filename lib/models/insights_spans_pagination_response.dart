@@ -12,16 +12,22 @@ class SpansPaginationResponse implements SdkJsonModel {
 
   SpansPaginationResponse Function({bool? hasMore}) get copyWith => _copyWith;
 
-  SpansPaginationResponse _copyWith({Object? hasMore = sdkOmittedValue}) => SpansPaginationResponse(
-    hasMore: identical(hasMore, sdkOmittedValue) ? this.hasMore : hasMore as bool?,
-  );
+  SpansPaginationResponse _copyWith({Object? hasMore = sdkOmittedValue}) =>
+      SpansPaginationResponse(
+        hasMore: identical(hasMore, sdkOmittedValue)
+            ? this.hasMore
+            : hasMore as bool?,
+      );
 
-  factory SpansPaginationResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpansPaginationResponse(
-    hasMore: json['hasMore'] as bool?,
-  ), json);
+  factory SpansPaginationResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpansPaginationResponse(
+            hasMore: json['hasMore'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hasMore case final value?) 'hasMore': value,
-  };
+        if (hasMore case final value?) 'hasMore': value,
+      };
 }

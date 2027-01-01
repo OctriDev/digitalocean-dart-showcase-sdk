@@ -20,25 +20,41 @@ class AllCheckpoints implements SdkJsonModel {
     Object? checkpoints = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllCheckpoints(
-    checkpoints: identical(checkpoints, sdkOmittedValue) ? this.checkpoints : checkpoints as List<Checkpoint2>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllCheckpoints(
+        checkpoints: identical(checkpoints, sdkOmittedValue)
+            ? this.checkpoints
+            : checkpoints as List<Checkpoint2>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllCheckpoints.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllCheckpoints(
-    checkpoints: (json['checkpoints'] as List?)?.map((e) => Checkpoint2.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllCheckpoints.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllCheckpoints(
+        checkpoints: (json['checkpoints'] as List?)
+            ?.map((e) => Checkpoint2.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (checkpoints case final value?) 'checkpoints': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (checkpoints case final value?)
+          'checkpoints': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

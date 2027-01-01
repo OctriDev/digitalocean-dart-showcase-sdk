@@ -10,31 +10,48 @@ class AppsResponse implements SdkJsonModel {
 
   const AppsResponse({this.apps, this.links, required this.meta});
 
-  AppsResponse Function({List<App>? apps, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AppsResponse Function(
+      {List<App>? apps,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AppsResponse _copyWith({
     Object? apps = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AppsResponse(
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<App>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AppsResponse(
+        apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<App>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AppsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsResponse(
-    apps: (json['apps'] as List?)?.map((e) => App.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AppsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppsResponse(
+        apps: (json['apps'] as List?)
+            ?.map((e) => App.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apps case final value?) 'apps': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (apps case final value?)
+          'apps': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

@@ -8,18 +8,25 @@ part of 'serverless_inference_messages.dart';
 class MessagesCreateResponse implements SdkJsonModel {
   /// Unique identifier for this message object.
   final String id;
+
   /// Object type discriminator.
   final MessagesCreateResponseType type;
+
   /// Always `assistant` for this response.
   final MessagesCreateResponseRole role;
+
   /// Assistant output blocks (`text` and/or `tool_use`).
   final List<MessagesResponseContentBlock> content;
+
   /// Model that produced the message.
   final String model;
+
   /// Why generation stopped.
   final MessagesCreateResponseStopReason? stopReason;
+
   /// When `stop_reason` is `stop_sequence`, the sequence that matched.
   final String? stopSequence;
+
   /// Token usage for a non-streaming `POST /v1/messages` response.
   final MessagesUsage usage;
 
@@ -54,54 +61,80 @@ class MessagesCreateResponse implements SdkJsonModel {
     Object? stopReason = sdkOmittedValue,
     Object? stopSequence = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => MessagesCreateResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesCreateResponseType,
-    role: identical(role, sdkOmittedValue) ? this.role : role as MessagesCreateResponseRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as List<MessagesResponseContentBlock>,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    stopReason: identical(
-      stopReason,
-      sdkOmittedValue,
-    ) ? this.stopReason : stopReason as MessagesCreateResponseStopReason?,
-    stopSequence: identical(stopSequence, sdkOmittedValue) ? this.stopSequence : stopSequence as String?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as MessagesUsage,
-  );
+  }) =>
+      MessagesCreateResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesCreateResponseType,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as MessagesCreateResponseRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as List<MessagesResponseContentBlock>,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        stopReason: identical(
+          stopReason,
+          sdkOmittedValue,
+        )
+            ? this.stopReason
+            : stopReason as MessagesCreateResponseStopReason?,
+        stopSequence: identical(stopSequence, sdkOmittedValue)
+            ? this.stopSequence
+            : stopSequence as String?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as MessagesUsage,
+      );
 
-  factory MessagesCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesCreateResponse(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    type: sdkRequired<MessagesCreateResponseType>(
-      json['type'] != null ? MessagesCreateResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    role: sdkRequired<MessagesCreateResponseRole>(
-      json['role'] != null ? MessagesCreateResponseRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<List<MessagesResponseContentBlock>>(
-      (json['content'] as List?)?.map((e) => MessagesResponseContentBlock.fromJson(e)).toList(),
-      'content',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    stopReason: json['stop_reason'] != null
-      ? MessagesCreateResponseStopReason.fromJson(json['stop_reason'] as String)
-      : null,
-    stopSequence: json['stop_sequence'] as String?,
-    usage: sdkRequired<MessagesUsage>(
-      json['usage'] != null ? MessagesUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-  ), json);
+  factory MessagesCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesCreateResponse(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            type: sdkRequired<MessagesCreateResponseType>(
+              json['type'] != null
+                  ? MessagesCreateResponseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            role: sdkRequired<MessagesCreateResponseRole>(
+              json['role'] != null
+                  ? MessagesCreateResponseRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<List<MessagesResponseContentBlock>>(
+              (json['content'] as List?)
+                  ?.map((e) => MessagesResponseContentBlock.fromJson(e))
+                  .toList(),
+              'content',
+            ),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            stopReason: json['stop_reason'] != null
+                ? MessagesCreateResponseStopReason.fromJson(
+                    json['stop_reason'] as String)
+                : null,
+            stopSequence: json['stop_sequence'] as String?,
+            usage: sdkRequired<MessagesUsage>(
+              json['usage'] != null
+                  ? MessagesUsage.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'type': type.toJson(),
-    'role': role.toJson(),
-    'content': content.map((item) => item.toJson()).toList(),
-    'model': model,
-    'stop_reason': stopReason?.toJson(),
-    if (stopSequence case final value?) 'stop_sequence': value,
-    'usage': usage.toJson(),
-  };
+        'id': id,
+        'type': type.toJson(),
+        'role': role.toJson(),
+        'content': content.map((item) => item.toJson()).toList(),
+        'model': model,
+        'stop_reason': stopReason?.toJson(),
+        if (stopSequence case final value?) 'stop_sequence': value,
+        'usage': usage.toJson(),
+      };
 }

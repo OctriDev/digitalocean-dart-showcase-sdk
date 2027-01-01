@@ -6,26 +6,33 @@ part of 'shared.dart';
 class BackwardLinks implements SdkJsonModel {
   /// URI of the first page of the results.
   final String? first;
+
   /// URI of the previous page of the results.
   final String? prev;
 
   const BackwardLinks({this.first, this.prev});
 
-  BackwardLinks Function({String? first, String? prev}) get copyWith => _copyWith;
+  BackwardLinks Function({String? first, String? prev}) get copyWith =>
+      _copyWith;
 
-  BackwardLinks _copyWith({Object? first = sdkOmittedValue, Object? prev = sdkOmittedValue}) => BackwardLinks(
-    first: identical(first, sdkOmittedValue) ? this.first : first as String?,
-    prev: identical(prev, sdkOmittedValue) ? this.prev : prev as String?,
-  );
+  BackwardLinks _copyWith(
+          {Object? first = sdkOmittedValue, Object? prev = sdkOmittedValue}) =>
+      BackwardLinks(
+        first:
+            identical(first, sdkOmittedValue) ? this.first : first as String?,
+        prev: identical(prev, sdkOmittedValue) ? this.prev : prev as String?,
+      );
 
-  factory BackwardLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BackwardLinks(
-    first: json['first'] as String?,
-    prev: json['prev'] as String?,
-  ), json);
+  factory BackwardLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BackwardLinks(
+        first: json['first'] as String?,
+        prev: json['prev'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (first case final value?) 'first': value,
-    if (prev case final value?) 'prev': value,
-  };
+        if (first case final value?) 'first': value,
+        if (prev case final value?) 'prev': value,
+      };
 }

@@ -6,64 +6,83 @@ part of 'signals.dart';
 class ListDeletionsResponsePageInfo implements SdkJsonModel {
   /// Whether there are more results after this page.
   final bool? hasNextPage;
+
   /// Cursor of the last item. Pass as `after` to fetch the next page. Present only when there are more results.
   final String? endCursor;
 
   const ListDeletionsResponsePageInfo({this.hasNextPage, this.endCursor});
 
-  ListDeletionsResponsePageInfo Function({bool? hasNextPage, String? endCursor}) get copyWith => _copyWith;
+  ListDeletionsResponsePageInfo Function({bool? hasNextPage, String? endCursor})
+      get copyWith => _copyWith;
 
   ListDeletionsResponsePageInfo _copyWith({
     Object? hasNextPage = sdkOmittedValue,
     Object? endCursor = sdkOmittedValue,
-  }) => ListDeletionsResponsePageInfo(
-    hasNextPage: identical(hasNextPage, sdkOmittedValue) ? this.hasNextPage : hasNextPage as bool?,
-    endCursor: identical(endCursor, sdkOmittedValue) ? this.endCursor : endCursor as String?,
-  );
+  }) =>
+      ListDeletionsResponsePageInfo(
+        hasNextPage: identical(hasNextPage, sdkOmittedValue)
+            ? this.hasNextPage
+            : hasNextPage as bool?,
+        endCursor: identical(endCursor, sdkOmittedValue)
+            ? this.endCursor
+            : endCursor as String?,
+      );
 
   factory ListDeletionsResponsePageInfo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListDeletionsResponsePageInfo(
-    hasNextPage: json['has_next_page'] as bool?,
-    endCursor: json['end_cursor'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ListDeletionsResponsePageInfo(
+            hasNextPage: json['has_next_page'] as bool?,
+            endCursor: json['end_cursor'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hasNextPage case final value?) 'has_next_page': value,
-    if (endCursor case final value?) 'end_cursor': value,
-  };
+        if (hasNextPage case final value?) 'has_next_page': value,
+        if (endCursor case final value?) 'end_cursor': value,
+      };
 }
 
 class ListDeletionsResponseEdgesItem implements SdkJsonModel {
   /// An opaque cursor for pagination.
   final String? cursor;
+
   /// A deletion job that permanently removes Signals conversations for one Harness Runtime environment, or Serverless
   /// Inference Signals conversations for a whole team. Aggregated Insights or metrics summaries may still remain.
   final DeletionJob? node;
 
   const ListDeletionsResponseEdgesItem({this.cursor, this.node});
 
-  ListDeletionsResponseEdgesItem Function({String? cursor, DeletionJob? node}) get copyWith => _copyWith;
+  ListDeletionsResponseEdgesItem Function({String? cursor, DeletionJob? node})
+      get copyWith => _copyWith;
 
   ListDeletionsResponseEdgesItem _copyWith({
     Object? cursor = sdkOmittedValue,
     Object? node = sdkOmittedValue,
-  }) => ListDeletionsResponseEdgesItem(
-    cursor: identical(cursor, sdkOmittedValue) ? this.cursor : cursor as String?,
-    node: identical(node, sdkOmittedValue) ? this.node : node as DeletionJob?,
-  );
+  }) =>
+      ListDeletionsResponseEdgesItem(
+        cursor: identical(cursor, sdkOmittedValue)
+            ? this.cursor
+            : cursor as String?,
+        node:
+            identical(node, sdkOmittedValue) ? this.node : node as DeletionJob?,
+      );
 
   factory ListDeletionsResponseEdgesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListDeletionsResponseEdgesItem(
-    cursor: json['cursor'] as String?,
-    node: json['node'] != null ? DeletionJob.fromJson(json['node'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ListDeletionsResponseEdgesItem(
+            cursor: json['cursor'] as String?,
+            node: json['node'] != null
+                ? DeletionJob.fromJson(json['node'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cursor case final value?) 'cursor': value,
-    if (node case final value?) 'node': value.toJson(),
-  };
+        if (cursor case final value?) 'cursor': value,
+        if (node case final value?) 'node': value.toJson(),
+      };
 }
 
 class ListDeletionsResponse implements SdkJsonModel {
@@ -80,23 +99,34 @@ class ListDeletionsResponse implements SdkJsonModel {
   ListDeletionsResponse _copyWith({
     Object? edges = sdkOmittedValue,
     Object? pageInfo = sdkOmittedValue,
-  }) => ListDeletionsResponse(
-    edges: identical(edges, sdkOmittedValue) ? this.edges : edges as List<ListDeletionsResponseEdgesItem>?,
-    pageInfo: identical(pageInfo, sdkOmittedValue) ? this.pageInfo : pageInfo as ListDeletionsResponsePageInfo?,
-  );
+  }) =>
+      ListDeletionsResponse(
+        edges: identical(edges, sdkOmittedValue)
+            ? this.edges
+            : edges as List<ListDeletionsResponseEdgesItem>?,
+        pageInfo: identical(pageInfo, sdkOmittedValue)
+            ? this.pageInfo
+            : pageInfo as ListDeletionsResponsePageInfo?,
+      );
 
-  factory ListDeletionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListDeletionsResponse(
-    edges: (json['edges'] as List?)?.map(
-      (e) => ListDeletionsResponseEdgesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    pageInfo: json['page_info'] != null ? ListDeletionsResponsePageInfo.fromJson(
-      json['page_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ListDeletionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListDeletionsResponse(
+            edges: (json['edges'] as List?)
+                ?.map((e) => ListDeletionsResponseEdgesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            pageInfo: json['page_info'] != null
+                ? ListDeletionsResponsePageInfo.fromJson(
+                    json['page_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (edges case final value?) 'edges': value.map((item) => item.toJson()).toList(),
-    if (pageInfo case final value?) 'page_info': value.toJson(),
-  };
+        if (edges case final value?)
+          'edges': value.map((item) => item.toJson()).toList(),
+        if (pageInfo case final value?) 'page_info': value.toJson(),
+      };
 }

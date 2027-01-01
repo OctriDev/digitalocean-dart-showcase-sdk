@@ -10,40 +10,52 @@ class AppsImageSourceSpecDeployOnPush implements SdkJsonModel {
 
   const AppsImageSourceSpecDeployOnPush({this.enabled});
 
-  AppsImageSourceSpecDeployOnPush Function({bool? enabled}) get copyWith => _copyWith;
+  AppsImageSourceSpecDeployOnPush Function({bool? enabled}) get copyWith =>
+      _copyWith;
 
-  AppsImageSourceSpecDeployOnPush _copyWith({Object? enabled = sdkOmittedValue}) => AppsImageSourceSpecDeployOnPush(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  AppsImageSourceSpecDeployOnPush _copyWith(
+          {Object? enabled = sdkOmittedValue}) =>
+      AppsImageSourceSpecDeployOnPush(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
   factory AppsImageSourceSpecDeployOnPush.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsImageSourceSpecDeployOnPush(
-    enabled: json['enabled'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          AppsImageSourceSpecDeployOnPush(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 class AppsImageSourceSpec implements SdkJsonModel {
   /// The registry name. Must be left empty for the `DOCR` registry type.
   final String? registry;
+
   /// - DOCKER_HUB: The DockerHub container registry type.
   /// - DOCR: The DigitalOcean container registry type.
   /// - GHCR: The Github container registry type.
   final AppsImageSourceSpecRegistryType? registryType;
+
   /// The credentials to be able to pull the image. The value will be encrypted on first submission. On following
   /// submissions, the encrypted value should be used.
   /// - "$username:$access_token" for registries of type `DOCKER_HUB`.
   /// - "$username:$access_token" for registries of type `GHCR`.
   final String? registryCredentials;
+
   /// The repository name.
   final String? repository;
+
   /// The repository tag. Defaults to `latest` if not provided and no digest is provided. Cannot be specified if digest
   /// is provided.
   final String? tag;
+
   /// The image digest. Cannot be specified if tag is provided.
   final String? digest;
   final AppsImageSourceSpecDeployOnPush? deployOnPush;
@@ -76,47 +88,66 @@ class AppsImageSourceSpec implements SdkJsonModel {
     Object? tag = sdkOmittedValue,
     Object? digest = sdkOmittedValue,
     Object? deployOnPush = sdkOmittedValue,
-  }) => AppsImageSourceSpec(
-    registry: identical(registry, sdkOmittedValue) ? this.registry : registry as String?,
-    registryType: identical(
-      registryType,
-      sdkOmittedValue,
-    ) ? this.registryType : registryType as AppsImageSourceSpecRegistryType?,
-    registryCredentials: identical(
-      registryCredentials,
-      sdkOmittedValue,
-    ) ? this.registryCredentials : registryCredentials as String?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as String?,
-    tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String?,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String?,
-    deployOnPush: identical(
-      deployOnPush,
-      sdkOmittedValue,
-    ) ? this.deployOnPush : deployOnPush as AppsImageSourceSpecDeployOnPush?,
-  );
+  }) =>
+      AppsImageSourceSpec(
+        registry: identical(registry, sdkOmittedValue)
+            ? this.registry
+            : registry as String?,
+        registryType: identical(
+          registryType,
+          sdkOmittedValue,
+        )
+            ? this.registryType
+            : registryType as AppsImageSourceSpecRegistryType?,
+        registryCredentials: identical(
+          registryCredentials,
+          sdkOmittedValue,
+        )
+            ? this.registryCredentials
+            : registryCredentials as String?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as String?,
+        tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String?,
+        digest: identical(digest, sdkOmittedValue)
+            ? this.digest
+            : digest as String?,
+        deployOnPush: identical(
+          deployOnPush,
+          sdkOmittedValue,
+        )
+            ? this.deployOnPush
+            : deployOnPush as AppsImageSourceSpecDeployOnPush?,
+      );
 
-  factory AppsImageSourceSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsImageSourceSpec(
-    registry: json['registry'] as String?,
-    registryType: json['registry_type'] != null
-      ? AppsImageSourceSpecRegistryType.fromJson(json['registry_type'] as String)
-      : null,
-    registryCredentials: json['registry_credentials'] as String?,
-    repository: json['repository'] as String?,
-    tag: json['tag'] as String?,
-    digest: json['digest'] as String?,
-    deployOnPush: json['deploy_on_push'] != null ? AppsImageSourceSpecDeployOnPush.fromJson(
-      json['deploy_on_push'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppsImageSourceSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsImageSourceSpec(
+            registry: json['registry'] as String?,
+            registryType: json['registry_type'] != null
+                ? AppsImageSourceSpecRegistryType.fromJson(
+                    json['registry_type'] as String)
+                : null,
+            registryCredentials: json['registry_credentials'] as String?,
+            repository: json['repository'] as String?,
+            tag: json['tag'] as String?,
+            digest: json['digest'] as String?,
+            deployOnPush: json['deploy_on_push'] != null
+                ? AppsImageSourceSpecDeployOnPush.fromJson(
+                    json['deploy_on_push'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registry case final value?) 'registry': value,
-    if (registryType case final value?) 'registry_type': value.toJson(),
-    if (registryCredentials case final value?) 'registry_credentials': value,
-    if (repository case final value?) 'repository': value,
-    if (tag case final value?) 'tag': value,
-    if (digest case final value?) 'digest': value,
-    if (deployOnPush case final value?) 'deploy_on_push': value.toJson(),
-  };
+        if (registry case final value?) 'registry': value,
+        if (registryType case final value?) 'registry_type': value.toJson(),
+        if (registryCredentials case final value?)
+          'registry_credentials': value,
+        if (repository case final value?) 'repository': value,
+        if (tag case final value?) 'tag': value,
+        if (digest case final value?) 'digest': value,
+        if (deployOnPush case final value?) 'deploy_on_push': value.toJson(),
+      };
 }

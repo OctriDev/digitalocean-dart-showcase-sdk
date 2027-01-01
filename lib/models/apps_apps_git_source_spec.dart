@@ -6,29 +6,39 @@ part of 'apps_apps.dart';
 class AppsGitSourceSpec implements SdkJsonModel {
   /// The name of the branch to use
   final String? branch;
+
   /// The clone URL of the repo. Example: `https://github.com/digitalocean/sample-golang.git`
   final String? repoCloneUrl;
 
   const AppsGitSourceSpec({this.branch, this.repoCloneUrl});
 
-  AppsGitSourceSpec Function({String? branch, String? repoCloneUrl}) get copyWith => _copyWith;
+  AppsGitSourceSpec Function({String? branch, String? repoCloneUrl})
+      get copyWith => _copyWith;
 
   AppsGitSourceSpec _copyWith({
     Object? branch = sdkOmittedValue,
     Object? repoCloneUrl = sdkOmittedValue,
-  }) => AppsGitSourceSpec(
-    branch: identical(branch, sdkOmittedValue) ? this.branch : branch as String?,
-    repoCloneUrl: identical(repoCloneUrl, sdkOmittedValue) ? this.repoCloneUrl : repoCloneUrl as String?,
-  );
+  }) =>
+      AppsGitSourceSpec(
+        branch: identical(branch, sdkOmittedValue)
+            ? this.branch
+            : branch as String?,
+        repoCloneUrl: identical(repoCloneUrl, sdkOmittedValue)
+            ? this.repoCloneUrl
+            : repoCloneUrl as String?,
+      );
 
-  factory AppsGitSourceSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsGitSourceSpec(
-    branch: json['branch'] as String?,
-    repoCloneUrl: json['repo_clone_url'] as String?,
-  ), json);
+  factory AppsGitSourceSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsGitSourceSpec(
+            branch: json['branch'] as String?,
+            repoCloneUrl: json['repo_clone_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (branch case final value?) 'branch': value,
-    if (repoCloneUrl case final value?) 'repo_clone_url': value,
-  };
+        if (branch case final value?) 'branch': value,
+        if (repoCloneUrl case final value?) 'repo_clone_url': value,
+      };
 }

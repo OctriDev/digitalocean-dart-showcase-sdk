@@ -7,23 +7,30 @@ part of 'harness_runtime_trigger.dart';
 class TriggerExecution implements SdkJsonModel {
   final String? executionId;
   final String? triggerId;
+
   /// Per-firing outcome.
   final TriggerExecutionStatus? status;
+
   /// The run's session. Populated once the session is created (fresh) or is known (reuse); empty before then.
   final String? sessionId;
+
   /// Populated once SendInput acks; correlation/audit only. May be empty.
   final String? runId;
+
   /// Client-safe reason when status=failed; absent otherwise. One of a fixed set of messages; do not parse it or match
   /// on substrings. Quote the execution_id when contacting support.
   final String? failureReason;
   final String? createdAt;
   final String? updatedAt;
+
   /// The raw webhook body or cron tick metadata. Returned by GetTriggerExecution only; omitted from list items. Cleared
   /// for terminal executions after the payload retention window (default 7 days from creation).
   final String? payload;
+
   /// The doctl-parity transcript rendered from the run's SPI events. Returned by GetTriggerExecution only; omitted from
   /// list items.
   final String? outputText;
+
   /// True when output_text is incomplete. Returned by GetTriggerExecution only; omitted from list items.
   final bool? outputTruncated;
 
@@ -67,46 +74,73 @@ class TriggerExecution implements SdkJsonModel {
     Object? payload = sdkOmittedValue,
     Object? outputText = sdkOmittedValue,
     Object? outputTruncated = sdkOmittedValue,
-  }) => TriggerExecution(
-    executionId: identical(executionId, sdkOmittedValue) ? this.executionId : executionId as String?,
-    triggerId: identical(triggerId, sdkOmittedValue) ? this.triggerId : triggerId as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as TriggerExecutionStatus?,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as String?,
-    failureReason: identical(failureReason, sdkOmittedValue) ? this.failureReason : failureReason as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    payload: identical(payload, sdkOmittedValue) ? this.payload : payload as String?,
-    outputText: identical(outputText, sdkOmittedValue) ? this.outputText : outputText as String?,
-    outputTruncated: identical(outputTruncated, sdkOmittedValue) ? this.outputTruncated : outputTruncated as bool?,
-  );
+  }) =>
+      TriggerExecution(
+        executionId: identical(executionId, sdkOmittedValue)
+            ? this.executionId
+            : executionId as String?,
+        triggerId: identical(triggerId, sdkOmittedValue)
+            ? this.triggerId
+            : triggerId as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as TriggerExecutionStatus?,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        runId:
+            identical(runId, sdkOmittedValue) ? this.runId : runId as String?,
+        failureReason: identical(failureReason, sdkOmittedValue)
+            ? this.failureReason
+            : failureReason as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        payload: identical(payload, sdkOmittedValue)
+            ? this.payload
+            : payload as String?,
+        outputText: identical(outputText, sdkOmittedValue)
+            ? this.outputText
+            : outputText as String?,
+        outputTruncated: identical(outputTruncated, sdkOmittedValue)
+            ? this.outputTruncated
+            : outputTruncated as bool?,
+      );
 
-  factory TriggerExecution.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TriggerExecution(
-    executionId: json['execution_id'] as String?,
-    triggerId: json['trigger_id'] as String?,
-    status: json['status'] != null ? TriggerExecutionStatus.fromJson(json['status'] as String) : null,
-    sessionId: json['session_id'] as String?,
-    runId: json['run_id'] as String?,
-    failureReason: json['failure_reason'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    payload: json['payload'] as String?,
-    outputText: json['output_text'] as String?,
-    outputTruncated: json['output_truncated'] as bool?,
-  ), json);
+  factory TriggerExecution.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TriggerExecution(
+            executionId: json['execution_id'] as String?,
+            triggerId: json['trigger_id'] as String?,
+            status: json['status'] != null
+                ? TriggerExecutionStatus.fromJson(json['status'] as String)
+                : null,
+            sessionId: json['session_id'] as String?,
+            runId: json['run_id'] as String?,
+            failureReason: json['failure_reason'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            payload: json['payload'] as String?,
+            outputText: json['output_text'] as String?,
+            outputTruncated: json['output_truncated'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (executionId case final value?) 'execution_id': value,
-    if (triggerId case final value?) 'trigger_id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (sessionId case final value?) 'session_id': value,
-    if (runId case final value?) 'run_id': value,
-    if (failureReason case final value?) 'failure_reason': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (payload case final value?) 'payload': value,
-    if (outputText case final value?) 'output_text': value,
-    if (outputTruncated case final value?) 'output_truncated': value,
-  };
+        if (executionId case final value?) 'execution_id': value,
+        if (triggerId case final value?) 'trigger_id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (sessionId case final value?) 'session_id': value,
+        if (runId case final value?) 'run_id': value,
+        if (failureReason case final value?) 'failure_reason': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (payload case final value?) 'payload': value,
+        if (outputText case final value?) 'output_text': value,
+        if (outputTruncated case final value?) 'output_truncated': value,
+      };
 }

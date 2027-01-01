@@ -7,18 +7,25 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateAgentFunctionInputPublic implements SdkJsonModel {
   /// Agent id
   final String? agentUuid;
+
   /// Funciton description
   final String? description;
+
   /// The name of the function in the DigitalOcean functions platform
   final String? faasName;
+
   /// The namespace of the function in the DigitalOcean functions platform
   final String? faasNamespace;
+
   /// Function name
   final String? functionName;
+
   /// Function id
   final String? functionUuid;
+
   /// Describe the input schema for the function so the agent may call it
   final Map<String, dynamic>? inputSchema;
+
   /// Describe the output schema for the function so the agent handle its response
   final Map<String, dynamic>? outputSchema;
 
@@ -53,40 +60,64 @@ class ApiUpdateAgentFunctionInputPublic implements SdkJsonModel {
     Object? functionUuid = sdkOmittedValue,
     Object? inputSchema = sdkOmittedValue,
     Object? outputSchema = sdkOmittedValue,
-  }) => ApiUpdateAgentFunctionInputPublic(
-    agentUuid: identical(agentUuid, sdkOmittedValue) ? this.agentUuid : agentUuid as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    faasName: identical(faasName, sdkOmittedValue) ? this.faasName : faasName as String?,
-    faasNamespace: identical(faasNamespace, sdkOmittedValue) ? this.faasNamespace : faasNamespace as String?,
-    functionName: identical(functionName, sdkOmittedValue) ? this.functionName : functionName as String?,
-    functionUuid: identical(functionUuid, sdkOmittedValue) ? this.functionUuid : functionUuid as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, dynamic>?,
-    outputSchema: identical(outputSchema, sdkOmittedValue) ? this.outputSchema : outputSchema as Map<String, dynamic>?,
-  );
+  }) =>
+      ApiUpdateAgentFunctionInputPublic(
+        agentUuid: identical(agentUuid, sdkOmittedValue)
+            ? this.agentUuid
+            : agentUuid as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        faasName: identical(faasName, sdkOmittedValue)
+            ? this.faasName
+            : faasName as String?,
+        faasNamespace: identical(faasNamespace, sdkOmittedValue)
+            ? this.faasNamespace
+            : faasNamespace as String?,
+        functionName: identical(functionName, sdkOmittedValue)
+            ? this.functionName
+            : functionName as String?,
+        functionUuid: identical(functionUuid, sdkOmittedValue)
+            ? this.functionUuid
+            : functionUuid as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, dynamic>?,
+        outputSchema: identical(outputSchema, sdkOmittedValue)
+            ? this.outputSchema
+            : outputSchema as Map<String, dynamic>?,
+      );
 
-  factory ApiUpdateAgentFunctionInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateAgentFunctionInputPublic(
-    agentUuid: json['agent_uuid'] as String?,
-    description: json['description'] as String?,
-    faasName: json['faas_name'] as String?,
-    faasNamespace: json['faas_namespace'] as String?,
-    functionName: json['function_name'] as String?,
-    functionUuid: json['function_uuid'] as String?,
-    inputSchema: json['input_schema'] == null ? null : json['input_schema'] as Map<String, dynamic>,
-    outputSchema: json['output_schema'] == null ? null : json['output_schema'] as Map<String, dynamic>,
-  ), json);
+  factory ApiUpdateAgentFunctionInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateAgentFunctionInputPublic(
+            agentUuid: json['agent_uuid'] as String?,
+            description: json['description'] as String?,
+            faasName: json['faas_name'] as String?,
+            faasNamespace: json['faas_namespace'] as String?,
+            functionName: json['function_name'] as String?,
+            functionUuid: json['function_uuid'] as String?,
+            inputSchema: json['input_schema'] == null
+                ? null
+                : json['input_schema'] as Map<String, dynamic>,
+            outputSchema: json['output_schema'] == null
+                ? null
+                : json['output_schema'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuid case final value?) 'agent_uuid': value,
-    if (description case final value?) 'description': value,
-    if (faasName case final value?) 'faas_name': value,
-    if (faasNamespace case final value?) 'faas_namespace': value,
-    if (functionName case final value?) 'function_name': value,
-    if (functionUuid case final value?) 'function_uuid': value,
-    if (inputSchema case final value?) 'input_schema': value,
-    if (outputSchema case final value?) 'output_schema': value,
-  };
+        if (agentUuid case final value?) 'agent_uuid': value,
+        if (description case final value?) 'description': value,
+        if (faasName case final value?) 'faas_name': value,
+        if (faasNamespace case final value?) 'faas_namespace': value,
+        if (functionName case final value?) 'function_name': value,
+        if (functionUuid case final value?) 'function_uuid': value,
+        if (inputSchema case final value?) 'input_schema': value,
+        if (outputSchema case final value?) 'output_schema': value,
+      };
 }
 
 /// The updated agent
@@ -96,19 +127,26 @@ class ApiUpdateAgentFunctionOutput implements SdkJsonModel {
 
   const ApiUpdateAgentFunctionOutput({this.agent});
 
-  ApiUpdateAgentFunctionOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
+  ApiUpdateAgentFunctionOutput Function({ApiAgent? agent}) get copyWith =>
+      _copyWith;
 
-  ApiUpdateAgentFunctionOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiUpdateAgentFunctionOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiUpdateAgentFunctionOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiUpdateAgentFunctionOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
   factory ApiUpdateAgentFunctionOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateAgentFunctionOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateAgentFunctionOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }

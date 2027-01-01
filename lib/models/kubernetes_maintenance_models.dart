@@ -7,8 +7,10 @@ part of 'kubernetes_maintenance.dart';
 class MaintenancePolicy implements SdkJsonModel {
   /// The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM notation (e.g., `15:00`).
   final String? startTime;
+
   /// The duration of the maintenance window policy in human-readable format.
   final String? duration;
+
   /// The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an
   /// arbitrary week day.
   final MaintenancePolicyDay? day;
@@ -25,54 +27,79 @@ class MaintenancePolicy implements SdkJsonModel {
     Object? startTime = sdkOmittedValue,
     Object? duration = sdkOmittedValue,
     Object? day = sdkOmittedValue,
-  }) => MaintenancePolicy(
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as String?,
-    duration: identical(duration, sdkOmittedValue) ? this.duration : duration as String?,
-    day: identical(day, sdkOmittedValue) ? this.day : day as MaintenancePolicyDay?,
-  );
+  }) =>
+      MaintenancePolicy(
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as String?,
+        duration: identical(duration, sdkOmittedValue)
+            ? this.duration
+            : duration as String?,
+        day: identical(day, sdkOmittedValue)
+            ? this.day
+            : day as MaintenancePolicyDay?,
+      );
 
-  factory MaintenancePolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MaintenancePolicy(
-    startTime: json['start_time'] as String?,
-    duration: json['duration'] as String?,
-    day: json['day'] != null ? MaintenancePolicyDay.fromJson(json['day'] as String) : null,
-  ), json);
+  factory MaintenancePolicy.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MaintenancePolicy(
+            startTime: json['start_time'] as String?,
+            duration: json['duration'] as String?,
+            day: json['day'] != null
+                ? MaintenancePolicyDay.fromJson(json['day'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (startTime case final value?) 'start_time': value,
-    if (duration case final value?) 'duration': value,
-    if (day case final value?) 'day': value.toJson(),
-  };
+        if (startTime case final value?) 'start_time': value,
+        if (duration case final value?) 'duration': value,
+        if (day case final value?) 'day': value.toJson(),
+      };
 }
 
 /// An object specifying the maintenance window policy for the Kubernetes cluster.
 class MaintenancePolicyRequest implements SdkJsonModel {
   /// The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM notation (e.g., `15:00`).
   final String? startTime;
+
   /// The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an
   /// arbitrary week day.
   final MaintenancePolicyRequestDay? day;
 
   const MaintenancePolicyRequest({this.startTime, this.day});
 
-  MaintenancePolicyRequest Function({String? startTime, MaintenancePolicyRequestDay? day}) get copyWith => _copyWith;
+  MaintenancePolicyRequest Function(
+      {String? startTime,
+      MaintenancePolicyRequestDay? day}) get copyWith => _copyWith;
 
   MaintenancePolicyRequest _copyWith({
     Object? startTime = sdkOmittedValue,
     Object? day = sdkOmittedValue,
-  }) => MaintenancePolicyRequest(
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as String?,
-    day: identical(day, sdkOmittedValue) ? this.day : day as MaintenancePolicyRequestDay?,
-  );
+  }) =>
+      MaintenancePolicyRequest(
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as String?,
+        day: identical(day, sdkOmittedValue)
+            ? this.day
+            : day as MaintenancePolicyRequestDay?,
+      );
 
-  factory MaintenancePolicyRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MaintenancePolicyRequest(
-    startTime: json['start_time'] as String?,
-    day: json['day'] != null ? MaintenancePolicyRequestDay.fromJson(json['day'] as String) : null,
-  ), json);
+  factory MaintenancePolicyRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MaintenancePolicyRequest(
+            startTime: json['start_time'] as String?,
+            day: json['day'] != null
+                ? MaintenancePolicyRequestDay.fromJson(json['day'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (startTime case final value?) 'start_time': value,
-    if (day case final value?) 'day': value.toJson(),
-  };
+        if (startTime case final value?) 'start_time': value,
+        if (day case final value?) 'day': value.toJson(),
+      };
 }

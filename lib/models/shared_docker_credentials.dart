@@ -9,23 +9,27 @@ class DockerCredentialsAuthsRegistryDigitaloceanCom implements SdkJsonModel {
 
   const DockerCredentialsAuthsRegistryDigitaloceanCom({this.auth});
 
-  DockerCredentialsAuthsRegistryDigitaloceanCom Function({String? auth}) get copyWith => _copyWith;
+  DockerCredentialsAuthsRegistryDigitaloceanCom Function({String? auth})
+      get copyWith => _copyWith;
 
   DockerCredentialsAuthsRegistryDigitaloceanCom _copyWith(
-    {Object? auth = sdkOmittedValue}
-  ) => DockerCredentialsAuthsRegistryDigitaloceanCom(
-    auth: identical(auth, sdkOmittedValue) ? this.auth : auth as String?,
-  );
+          {Object? auth = sdkOmittedValue}) =>
+      DockerCredentialsAuthsRegistryDigitaloceanCom(
+        auth: identical(auth, sdkOmittedValue) ? this.auth : auth as String?,
+      );
 
-  factory DockerCredentialsAuthsRegistryDigitaloceanCom.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DockerCredentialsAuthsRegistryDigitaloceanCom(
-    auth: json['auth'] as String?,
-  ), json);
+  factory DockerCredentialsAuthsRegistryDigitaloceanCom.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DockerCredentialsAuthsRegistryDigitaloceanCom(
+            auth: json['auth'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (auth case final value?) 'auth': value,
-  };
+        if (auth case final value?) 'auth': value,
+      };
 }
 
 class DockerCredentialsAuths implements SdkJsonModel {
@@ -33,28 +37,37 @@ class DockerCredentialsAuths implements SdkJsonModel {
 
   const DockerCredentialsAuths({this.registryDigitaloceanCom});
 
-  DockerCredentialsAuths Function({
-    DockerCredentialsAuthsRegistryDigitaloceanCom? registryDigitaloceanCom
-  }) get copyWith => _copyWith;
+  DockerCredentialsAuths Function(
+      {DockerCredentialsAuthsRegistryDigitaloceanCom?
+          registryDigitaloceanCom}) get copyWith => _copyWith;
 
-  DockerCredentialsAuths _copyWith({Object? registryDigitaloceanCom = sdkOmittedValue}) => DockerCredentialsAuths(
-    registryDigitaloceanCom: identical(
-      registryDigitaloceanCom,
-      sdkOmittedValue,
-    ) ? this.registryDigitaloceanCom : registryDigitaloceanCom as DockerCredentialsAuthsRegistryDigitaloceanCom?,
-  );
+  DockerCredentialsAuths _copyWith(
+          {Object? registryDigitaloceanCom = sdkOmittedValue}) =>
+      DockerCredentialsAuths(
+        registryDigitaloceanCom: identical(
+          registryDigitaloceanCom,
+          sdkOmittedValue,
+        )
+            ? this.registryDigitaloceanCom
+            : registryDigitaloceanCom
+                as DockerCredentialsAuthsRegistryDigitaloceanCom?,
+      );
 
-  factory DockerCredentialsAuths.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DockerCredentialsAuths(
-    registryDigitaloceanCom: json['registry.digitalocean.com'] != null
-      ? DockerCredentialsAuthsRegistryDigitaloceanCom.fromJson(
-      json['registry.digitalocean.com'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DockerCredentialsAuths.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DockerCredentialsAuths(
+            registryDigitaloceanCom: json['registry.digitalocean.com'] != null
+                ? DockerCredentialsAuthsRegistryDigitaloceanCom.fromJson(
+                    json['registry.digitalocean.com'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registryDigitaloceanCom case final value?) 'registry.digitalocean.com': value.toJson(),
-  };
+        if (registryDigitaloceanCom case final value?)
+          'registry.digitalocean.com': value.toJson(),
+      };
 }
 
 class DockerCredentials implements SdkJsonModel {
@@ -62,18 +75,28 @@ class DockerCredentials implements SdkJsonModel {
 
   const DockerCredentials({this.auths});
 
-  DockerCredentials Function({DockerCredentialsAuths? auths}) get copyWith => _copyWith;
+  DockerCredentials Function({DockerCredentialsAuths? auths}) get copyWith =>
+      _copyWith;
 
-  DockerCredentials _copyWith({Object? auths = sdkOmittedValue}) => DockerCredentials(
-    auths: identical(auths, sdkOmittedValue) ? this.auths : auths as DockerCredentialsAuths?,
-  );
+  DockerCredentials _copyWith({Object? auths = sdkOmittedValue}) =>
+      DockerCredentials(
+        auths: identical(auths, sdkOmittedValue)
+            ? this.auths
+            : auths as DockerCredentialsAuths?,
+      );
 
-  factory DockerCredentials.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DockerCredentials(
-    auths: json['auths'] != null ? DockerCredentialsAuths.fromJson(json['auths'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DockerCredentials.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DockerCredentials(
+            auths: json['auths'] != null
+                ? DockerCredentialsAuths.fromJson(
+                    json['auths'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (auths case final value?) 'auths': value.toJson(),
-  };
+        if (auths case final value?) 'auths': value.toJson(),
+      };
 }

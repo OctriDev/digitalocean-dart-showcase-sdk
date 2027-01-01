@@ -6,8 +6,12 @@ part of 'monitoring.dart';
 sealed class MetricsResultValuesItemItem extends SdkUnion {
   const MetricsResultValuesItemItem();
   factory MetricsResultValuesItemItem.fromJson(Object? json) {
-    if (json is String) { return MetricsResultValuesItemItemString(json); }
-    if (json is num) { return MetricsResultValuesItemItemInt(json.toInt()); }
+    if (json is String) {
+      return MetricsResultValuesItemItemString(json);
+    }
+    if (json is num) {
+      return MetricsResultValuesItemItemInt(json.toInt());
+    }
     throw FormatException("No variant matched for MetricsResultValuesItemItem");
   }
 }
@@ -15,11 +19,14 @@ sealed class MetricsResultValuesItemItem extends SdkUnion {
 final class MetricsResultValuesItemItemInt extends MetricsResultValuesItemItem {
   final int value;
   const MetricsResultValuesItemItemInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class MetricsResultValuesItemItemString extends MetricsResultValuesItemItem {
+final class MetricsResultValuesItemItemString
+    extends MetricsResultValuesItemItem {
   final String value;
   const MetricsResultValuesItemItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

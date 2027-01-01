@@ -10,18 +10,28 @@ class ListMcpServersResponse implements SdkJsonModel {
 
   const ListMcpServersResponse({this.mcpServers});
 
-  ListMcpServersResponse Function({List<McpServer>? mcpServers}) get copyWith => _copyWith;
+  ListMcpServersResponse Function({List<McpServer>? mcpServers}) get copyWith =>
+      _copyWith;
 
-  ListMcpServersResponse _copyWith({Object? mcpServers = sdkOmittedValue}) => ListMcpServersResponse(
-    mcpServers: identical(mcpServers, sdkOmittedValue) ? this.mcpServers : mcpServers as List<McpServer>?,
-  );
+  ListMcpServersResponse _copyWith({Object? mcpServers = sdkOmittedValue}) =>
+      ListMcpServersResponse(
+        mcpServers: identical(mcpServers, sdkOmittedValue)
+            ? this.mcpServers
+            : mcpServers as List<McpServer>?,
+      );
 
-  factory ListMcpServersResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListMcpServersResponse(
-    mcpServers: (json['mcpServers'] as List?)?.map((e) => McpServer.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListMcpServersResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListMcpServersResponse(
+            mcpServers: (json['mcpServers'] as List?)
+                ?.map((e) => McpServer.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mcpServers case final value?) 'mcpServers': value.map((item) => item.toJson()).toList(),
-  };
+        if (mcpServers case final value?)
+          'mcpServers': value.map((item) => item.toJson()).toList(),
+      };
 }

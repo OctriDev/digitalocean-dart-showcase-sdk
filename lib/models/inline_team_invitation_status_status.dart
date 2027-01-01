@@ -6,29 +6,32 @@ part of 'inline.dart';
 // Inline operation models
 /// The invitation delivery status for the email address.
 final class TeamInvitationStatusStatus {
-
   final String value;
 
   const TeamInvitationStatusStatus._(this.value);
 
-  factory TeamInvitationStatusStatus.fromJson(String value) => TeamInvitationStatusStatus._(value);
+  factory TeamInvitationStatusStatus.fromJson(String value) =>
+      TeamInvitationStatusStatus._(value);
 
   static const ok = TeamInvitationStatusStatus._('ok');
-  static const dailyInviteLimitReached = TeamInvitationStatusStatus._('daily_invite_limit_reached');
+  static const dailyInviteLimitReached =
+      TeamInvitationStatusStatus._('daily_invite_limit_reached');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TeamInvitationStatusStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TeamInvitationStatusStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// active, or deprecated once the toolbelt is deleted.
 final class ToolbeltStatus {
-
   final String value;
 
   const ToolbeltStatus._(this.value);
@@ -40,38 +43,43 @@ final class ToolbeltStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolbeltStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolbeltStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// active, or deprecated once the toolbelt is deleted.
 final class ToolbeltSummaryStatus {
-
   final String value;
 
   const ToolbeltSummaryStatus._(this.value);
 
-  factory ToolbeltSummaryStatus.fromJson(String value) => ToolbeltSummaryStatus._(value);
+  factory ToolbeltSummaryStatus.fromJson(String value) =>
+      ToolbeltSummaryStatus._(value);
 
   static const active = ToolbeltSummaryStatus._('active');
   static const deprecated = ToolbeltSummaryStatus._('deprecated');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolbeltSummaryStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolbeltSummaryStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ToolResultStatus {
-
   final String value;
 
   const ToolResultStatus._(this.value);
@@ -83,59 +91,69 @@ final class ToolResultStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolResultStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolResultStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ToolResultErrorStatus {
-
   final String value;
 
   const ToolResultErrorStatus._(this.value);
 
-  factory ToolResultErrorStatus.fromJson(String value) => ToolResultErrorStatus._(value);
+  factory ToolResultErrorStatus.fromJson(String value) =>
+      ToolResultErrorStatus._(value);
 
   static const failed = ToolResultErrorStatus._('failed');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolResultErrorStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolResultErrorStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Restricts the lookup to one attribute map (case-insensitive). `resource` (or `resource.attributes`) reads resource
 /// attributes; `attribute` (or `attributes`, `span.attributes`) reads span attributes. Omit to use the built-in column
 /// mapping described for `name`. Ignored in traces `orderBy`.
 final class TracesFieldRefScope {
-
   final String value;
 
   const TracesFieldRefScope._(this.value);
 
-  factory TracesFieldRefScope.fromJson(String value) => TracesFieldRefScope._(value);
+  factory TracesFieldRefScope.fromJson(String value) =>
+      TracesFieldRefScope._(value);
 
   static const resource = TracesFieldRefScope._('resource');
-  static const resourceAttributes = TracesFieldRefScope._('resource.attributes');
+  static const resourceAttributes =
+      TracesFieldRefScope._('resource.attributes');
   static const attribute = TracesFieldRefScope._('attribute');
   static const attributes = TracesFieldRefScope._('attributes');
   static const spanAttributes = TracesFieldRefScope._('span.attributes');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TracesFieldRefScope && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TracesFieldRefScope && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The comparison operator for a `condition` node. Matching is case-insensitive, and the symbol forms `=`, `!=`,
@@ -143,12 +161,12 @@ final class TracesFieldRefScope {
 /// matches spans where the field is present and non-empty and ignores `value`. `in` requires an array `value` with 1 to
 /// 100 entries. `neq` on string fields also matches spans where the field is absent.
 final class TracesFilterExpressionOperator {
-
   final String value;
 
   const TracesFilterExpressionOperator._(this.value);
 
-  factory TracesFilterExpressionOperator.fromJson(String value) => TracesFilterExpressionOperator._(value);
+  factory TracesFilterExpressionOperator.fromJson(String value) =>
+      TracesFilterExpressionOperator._(value);
 
   static const eq = TracesFilterExpressionOperator._('eq');
   static const neq = TracesFilterExpressionOperator._('neq');
@@ -161,22 +179,25 @@ final class TracesFilterExpressionOperator {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TracesFilterExpressionOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TracesFilterExpressionOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The node type. Matching is case-insensitive.
 final class TracesFilterExpressionType {
-
   final String value;
 
   const TracesFilterExpressionType._(this.value);
 
-  factory TracesFilterExpressionType.fromJson(String value) => TracesFilterExpressionType._(value);
+  factory TracesFilterExpressionType.fromJson(String value) =>
+      TracesFilterExpressionType._(value);
 
   static const condition = TracesFilterExpressionType._('condition');
   static const and = TracesFilterExpressionType._('and');
@@ -186,21 +207,24 @@ final class TracesFilterExpressionType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TracesFilterExpressionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TracesFilterExpressionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class TracesFilterValueWithTypeStringType {
-
   final String value;
 
   const TracesFilterValueWithTypeStringType._(this.value);
 
-  factory TracesFilterValueWithTypeStringType.fromJson(String value) => TracesFilterValueWithTypeStringType._(value);
+  factory TracesFilterValueWithTypeStringType.fromJson(String value) =>
+      TracesFilterValueWithTypeStringType._(value);
 
   static const string = TracesFilterValueWithTypeStringType._('string');
   static const number = TracesFilterValueWithTypeStringType._('number');
@@ -208,74 +232,86 @@ final class TracesFilterValueWithTypeStringType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TracesFilterValueWithTypeStringType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TracesFilterValueWithTypeStringType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class TracesFilterValueStringArrayType {
-
   final String value;
 
   const TracesFilterValueStringArrayType._(this.value);
 
-  factory TracesFilterValueStringArrayType.fromJson(String value) => TracesFilterValueStringArrayType._(value);
+  factory TracesFilterValueStringArrayType.fromJson(String value) =>
+      TracesFilterValueStringArrayType._(value);
 
   static const stringArray = TracesFilterValueStringArrayType._('string_array');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TracesFilterValueStringArrayType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TracesFilterValueStringArrayType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The sort direction (case-insensitive). Defaults to `desc`.
 final class TracesOrderByDirection {
-
   final String value;
 
   const TracesOrderByDirection._(this.value);
 
-  factory TracesOrderByDirection.fromJson(String value) => TracesOrderByDirection._(value);
+  factory TracesOrderByDirection.fromJson(String value) =>
+      TracesOrderByDirection._(value);
 
   static const asc = TracesOrderByDirection._('asc');
   static const desc = TracesOrderByDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TracesOrderByDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TracesOrderByDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The rolled-up status of the trace. `Error` if any span has an `Error` status code, otherwise `Ok`.
 final class TracesTraceSummaryStatus {
-
   final String value;
 
   const TracesTraceSummaryStatus._(this.value);
 
-  factory TracesTraceSummaryStatus.fromJson(String value) => TracesTraceSummaryStatus._(value);
+  factory TracesTraceSummaryStatus.fromJson(String value) =>
+      TracesTraceSummaryStatus._(value);
 
   static const ok = TracesTraceSummaryStatus._('Ok');
   static const error = TracesTraceSummaryStatus._('Error');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is TracesTraceSummaryStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is TracesTraceSummaryStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

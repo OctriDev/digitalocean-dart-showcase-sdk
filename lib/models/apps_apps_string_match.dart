@@ -7,40 +7,52 @@ class AppsStringMatch implements SdkJsonModel {
   /// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value and will
   /// be serialized explicitly rather than being omitted from the payload.
   final String? exact;
+
   /// Prefix-based match. Only 1 of `exact`, `prefix`, or `regex` must be set.
   final String? prefix;
+
   /// RE2 style regex-based match. Only 1 of `exact`, `prefix`, or `regex` must be set. For more information about RE2
   /// syntax, see: https://github.com/google/re2/wiki/Syntax
   final String? regex;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const AppsStringMatch({this.exact, this.prefix, this.regex, this.clear = const {}});
+  const AppsStringMatch(
+      {this.exact, this.prefix, this.regex, this.clear = const {}});
 
-  AppsStringMatch Function({String? exact, String? prefix, String? regex}) get copyWith => _copyWith;
+  AppsStringMatch Function({String? exact, String? prefix, String? regex})
+      get copyWith => _copyWith;
 
   AppsStringMatch _copyWith({
     Object? exact = sdkOmittedValue,
     Object? prefix = sdkOmittedValue,
     Object? regex = sdkOmittedValue,
-  }) => AppsStringMatch(
-    exact: identical(exact, sdkOmittedValue) ? this.exact : exact as String?,
-    prefix: identical(prefix, sdkOmittedValue) ? this.prefix : prefix as String?,
-    regex: identical(regex, sdkOmittedValue) ? this.regex : regex as String?,
-    clear: clear,
-  );
+  }) =>
+      AppsStringMatch(
+        exact:
+            identical(exact, sdkOmittedValue) ? this.exact : exact as String?,
+        prefix: identical(prefix, sdkOmittedValue)
+            ? this.prefix
+            : prefix as String?,
+        regex:
+            identical(regex, sdkOmittedValue) ? this.regex : regex as String?,
+        clear: clear,
+      );
 
-  factory AppsStringMatch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsStringMatch(
-    exact: json['exact'] as String?,
-    prefix: json['prefix'] as String?,
-    regex: json['regex'] as String?,
-  ), json);
+  factory AppsStringMatch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppsStringMatch(
+        exact: json['exact'] as String?,
+        prefix: json['prefix'] as String?,
+        regex: json['regex'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'exact', 'prefix'}),
-    if (exact case final value?) 'exact': value,
-    if (prefix case final value?) 'prefix': value,
-    if (regex case final value?) 'regex': value,
-  };
+        ...sdkClearedFields(clear, const {'exact', 'prefix'}),
+        if (exact case final value?) 'exact': value,
+        if (prefix case final value?) 'prefix': value,
+        if (regex case final value?) 'regex': value,
+      };
 }

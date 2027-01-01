@@ -15,15 +15,17 @@ class LoadBalancerIp implements SdkJsonModel {
   LoadBalancerIp Function({String? ip}) get copyWith => _copyWith;
 
   LoadBalancerIp _copyWith({Object? ip = sdkOmittedValue}) => LoadBalancerIp(
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-  );
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+      );
 
-  factory LoadBalancerIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LoadBalancerIp(
-    ip: json['ip'] as String?,
-  ), json);
+  factory LoadBalancerIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LoadBalancerIp(
+        ip: json['ip'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ip case final value?) 'ip': value,
-  };
+        if (ip case final value?) 'ip': value,
+      };
 }

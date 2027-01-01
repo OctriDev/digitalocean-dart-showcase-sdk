@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/dedicated_inference.dart' as dedicated_inference_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/dedicated_inference.dart'
+    as dedicated_inference_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,21 +13,25 @@ void main() {
   groupMethodTests('dedicated_inference', (config) {
     test('dedicatedInferencesCreate', () async {
       final example = MethodExample('dedicatedInferences_create');
-      final actual = await dedicated_inference_methods.dedicatedInferencesCreate(
+      final actual =
+          await dedicated_inference_methods.dedicatedInferencesCreate(
         config,
-        spec: DedicatedInferenceSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+        spec: DedicatedInferenceSpecRequest.fromJson(
+            (example.argument('spec') as Map).cast<String, dynamic>()),
         accessTokens: {'hugging_face_token': '\$HF_TOKEN'},
       );
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesCreate answers 401 with its declared error body', () async {
+    test('dedicatedInferencesCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_create', '401');
       await example.expectError(
         401,
         () => dedicated_inference_methods.dedicatedInferencesCreate(
           config,
-          spec: DedicatedInferenceSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
+          spec: DedicatedInferenceSpecRequest.fromJson(
+              (example.argument('spec') as Map).cast<String, dynamic>()),
           accessTokens: {'hugging_face_token': '\$HF_TOKEN'},
         ),
       );
@@ -33,7 +39,8 @@ void main() {
 
     test('dedicatedInferencesCreateTokens', () async {
       final example = MethodExample('dedicatedInferences_create_tokens');
-      final actual = await dedicated_inference_methods.dedicatedInferencesCreateTokens(
+      final actual =
+          await dedicated_inference_methods.dedicatedInferencesCreateTokens(
         config,
         dedicatedInferenceId: '6b5c619c-359c-44ca-87e2-47e98170c01d',
         name: 'new-inference-token',
@@ -41,7 +48,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesCreateTokens answers 401 with its declared error body', () async {
+    test(
+        'dedicatedInferencesCreateTokens answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_create_tokens', '401');
       await example.expectError(
         401,
@@ -60,7 +69,8 @@ void main() {
       );
     });
 
-    test('dedicatedInferencesDelete answers 401 with its declared error body', () async {
+    test('dedicatedInferencesDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_delete', '401');
       await example.expectError(
         401,
@@ -79,7 +89,9 @@ void main() {
       );
     });
 
-    test('dedicatedInferencesDeleteTokens answers 401 with its declared error body', () async {
+    test(
+        'dedicatedInferencesDeleteTokens answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_delete_tokens', '401');
       await example.expectError(
         401,
@@ -100,7 +112,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesGet answers 401 with its declared error body', () async {
+    test('dedicatedInferencesGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_get', '401');
       await example.expectError(
         401,
@@ -113,7 +126,8 @@ void main() {
 
     test('dedicatedInferencesGetAccelerator', () async {
       final example = MethodExample('dedicatedInferences_get_accelerator');
-      final actual = await dedicated_inference_methods.dedicatedInferencesGetAccelerator(
+      final actual =
+          await dedicated_inference_methods.dedicatedInferencesGetAccelerator(
         config,
         dedicatedInferenceId: '6b5c619c-359c-44ca-87e2-47e98170c01d',
         acceleratorId: '5b5c619c-359c-44ca-87e2-47e98170c02f',
@@ -121,8 +135,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesGetAccelerator answers 401 with its declared error body', () async {
-      final example = MethodExample('dedicatedInferences_get_accelerator', '401');
+    test(
+        'dedicatedInferencesGetAccelerator answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('dedicatedInferences_get_accelerator', '401');
       await example.expectError(
         401,
         () => dedicated_inference_methods.dedicatedInferencesGetAccelerator(
@@ -142,7 +159,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesGetCa answers 401 with its declared error body', () async {
+    test('dedicatedInferencesGetCa answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_get_ca', '401');
       await example.expectError(
         401,
@@ -155,13 +173,20 @@ void main() {
 
     test('dedicatedInferencesGetGpuModelConfig', () async {
       final example = MethodExample('dedicatedInferences_get_gpu_model_config');
-      final actual = await dedicated_inference_methods.dedicatedInferencesGetGpuModelConfig(config);
+      final actual = await dedicated_inference_methods
+          .dedicatedInferencesGetGpuModelConfig(config);
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesGetGpuModelConfig answers 401 with its declared error body', () async {
-      final example = MethodExample('dedicatedInferences_get_gpu_model_config', '401');
-      await example.expectError(401, () => dedicated_inference_methods.dedicatedInferencesGetGpuModelConfig(config));
+    test(
+        'dedicatedInferencesGetGpuModelConfig answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('dedicatedInferences_get_gpu_model_config', '401');
+      await example.expectError(
+          401,
+          () => dedicated_inference_methods
+              .dedicatedInferencesGetGpuModelConfig(config));
     });
 
     test('dedicatedInferencesList', () async {
@@ -175,7 +200,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesList answers 401 with its declared error body', () async {
+    test('dedicatedInferencesList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_list', '401');
       await example.expectError(
         401,
@@ -190,7 +216,8 @@ void main() {
 
     test('dedicatedInferencesListAccelerators', () async {
       final example = MethodExample('dedicatedInferences_list_accelerators');
-      final actual = await dedicated_inference_methods.dedicatedInferencesListAccelerators(
+      final actual =
+          await dedicated_inference_methods.dedicatedInferencesListAccelerators(
         config,
         dedicatedInferenceId: '6b5c619c-359c-44ca-87e2-47e98170c01d',
         perPage: 20,
@@ -200,8 +227,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesListAccelerators answers 401 with its declared error body', () async {
-      final example = MethodExample('dedicatedInferences_list_accelerators', '401');
+    test(
+        'dedicatedInferencesListAccelerators answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('dedicatedInferences_list_accelerators', '401');
       await example.expectError(
         401,
         () => dedicated_inference_methods.dedicatedInferencesListAccelerators(
@@ -216,18 +246,25 @@ void main() {
 
     test('dedicatedInferencesListSizes', () async {
       final example = MethodExample('dedicatedInferences_list_sizes');
-      final actual = await dedicated_inference_methods.dedicatedInferencesListSizes(config);
+      final actual = await dedicated_inference_methods
+          .dedicatedInferencesListSizes(config);
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesListSizes answers 401 with its declared error body', () async {
+    test(
+        'dedicatedInferencesListSizes answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_list_sizes', '401');
-      await example.expectError(401, () => dedicated_inference_methods.dedicatedInferencesListSizes(config));
+      await example.expectError(
+          401,
+          () =>
+              dedicated_inference_methods.dedicatedInferencesListSizes(config));
     });
 
     test('dedicatedInferencesListTokens', () async {
       final example = MethodExample('dedicatedInferences_list_tokens');
-      final actual = await dedicated_inference_methods.dedicatedInferencesListTokens(
+      final actual =
+          await dedicated_inference_methods.dedicatedInferencesListTokens(
         config,
         dedicatedInferenceId: '6b5c619c-359c-44ca-87e2-47e98170c01d',
         perPage: 2,
@@ -236,7 +273,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesListTokens answers 401 with its declared error body', () async {
+    test(
+        'dedicatedInferencesListTokens answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_list_tokens', '401');
       await example.expectError(
         401,
@@ -254,23 +293,28 @@ void main() {
       final actual = await dedicated_inference_methods.dedicatedInferencesPatch(
         config,
         dedicatedInferenceId: '6b5c619c-359c-44ca-87e2-47e98170c01d',
-        spec: DedicatedInferenceSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
-        accessTokens: DedicatedInferenceUpdateRequestRequestAccessTokens.fromJson({'hugging_face_token': '\$HF_TOKEN'}),
+        spec: DedicatedInferenceSpecRequest.fromJson(
+            (example.argument('spec') as Map).cast<String, dynamic>()),
+        accessTokens:
+            DedicatedInferenceUpdateRequestRequestAccessTokens.fromJson(
+                {'hugging_face_token': '\$HF_TOKEN'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('dedicatedInferencesPatch answers 401 with its declared error body', () async {
+    test('dedicatedInferencesPatch answers 401 with its declared error body',
+        () async {
       final example = MethodExample('dedicatedInferences_patch', '401');
       await example.expectError(
         401,
         () => dedicated_inference_methods.dedicatedInferencesPatch(
           config,
           dedicatedInferenceId: '6b5c619c-359c-44ca-87e2-47e98170c01d',
-          spec: DedicatedInferenceSpecRequest.fromJson((example.argument('spec') as Map).cast<String, dynamic>()),
-          accessTokens: DedicatedInferenceUpdateRequestRequestAccessTokens.fromJson(
-            {'hugging_face_token': '\$HF_TOKEN'}
-          ),
+          spec: DedicatedInferenceSpecRequest.fromJson(
+              (example.argument('spec') as Map).cast<String, dynamic>()),
+          accessTokens:
+              DedicatedInferenceUpdateRequestRequestAccessTokens.fromJson(
+                  {'hugging_face_token': '\$HF_TOKEN'}),
         ),
       );
     });

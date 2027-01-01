@@ -33,64 +33,92 @@ class AssociatedResourceStatusResources implements SdkJsonModel {
     Object? snapshots = sdkOmittedValue,
     Object? volumes = sdkOmittedValue,
     Object? volumeSnapshots = sdkOmittedValue,
-  }) => AssociatedResourceStatusResources(
-    reservedIps: identical(
-      reservedIps,
-      sdkOmittedValue,
-    ) ? this.reservedIps : reservedIps as List<DestroyedAssociatedResource>?,
-    floatingIps: identical(
-      floatingIps,
-      sdkOmittedValue,
-    ) ? this.floatingIps : floatingIps as List<DestroyedAssociatedResource>?,
-    snapshots: identical(snapshots, sdkOmittedValue) ? this.snapshots : snapshots as List<DestroyedAssociatedResource>?,
-    volumes: identical(volumes, sdkOmittedValue) ? this.volumes : volumes as List<DestroyedAssociatedResource>?,
-    volumeSnapshots: identical(
-      volumeSnapshots,
-      sdkOmittedValue,
-    ) ? this.volumeSnapshots : volumeSnapshots as List<DestroyedAssociatedResource>?,
-  );
+  }) =>
+      AssociatedResourceStatusResources(
+        reservedIps: identical(
+          reservedIps,
+          sdkOmittedValue,
+        )
+            ? this.reservedIps
+            : reservedIps as List<DestroyedAssociatedResource>?,
+        floatingIps: identical(
+          floatingIps,
+          sdkOmittedValue,
+        )
+            ? this.floatingIps
+            : floatingIps as List<DestroyedAssociatedResource>?,
+        snapshots: identical(snapshots, sdkOmittedValue)
+            ? this.snapshots
+            : snapshots as List<DestroyedAssociatedResource>?,
+        volumes: identical(volumes, sdkOmittedValue)
+            ? this.volumes
+            : volumes as List<DestroyedAssociatedResource>?,
+        volumeSnapshots: identical(
+          volumeSnapshots,
+          sdkOmittedValue,
+        )
+            ? this.volumeSnapshots
+            : volumeSnapshots as List<DestroyedAssociatedResource>?,
+      );
 
-  factory AssociatedResourceStatusResources.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AssociatedResourceStatusResources(
-    reservedIps: (json['reserved_ips'] as List?)?.map(
-      (e) => DestroyedAssociatedResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    floatingIps: (json['floating_ips'] as List?)?.map(
-      (e) => DestroyedAssociatedResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    snapshots: (json['snapshots'] as List?)?.map(
-      (e) => DestroyedAssociatedResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    volumes: (json['volumes'] as List?)?.map(
-      (e) => DestroyedAssociatedResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    volumeSnapshots: (json['volume_snapshots'] as List?)?.map(
-      (e) => DestroyedAssociatedResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AssociatedResourceStatusResources.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssociatedResourceStatusResources(
+            reservedIps: (json['reserved_ips'] as List?)
+                ?.map((e) => DestroyedAssociatedResource.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            floatingIps: (json['floating_ips'] as List?)
+                ?.map((e) => DestroyedAssociatedResource.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            snapshots: (json['snapshots'] as List?)
+                ?.map((e) => DestroyedAssociatedResource.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            volumes: (json['volumes'] as List?)
+                ?.map((e) => DestroyedAssociatedResource.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            volumeSnapshots: (json['volume_snapshots'] as List?)
+                ?.map((e) => DestroyedAssociatedResource.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIps case final value?) 'reserved_ips': value.map((item) => item.toJson()).toList(),
-    if (floatingIps case final value?) 'floating_ips': value.map((item) => item.toJson()).toList(),
-    if (snapshots case final value?) 'snapshots': value.map((item) => item.toJson()).toList(),
-    if (volumes case final value?) 'volumes': value.map((item) => item.toJson()).toList(),
-    if (volumeSnapshots case final value?) 'volume_snapshots': value.map((item) => item.toJson()).toList(),
-  };
+        if (reservedIps case final value?)
+          'reserved_ips': value.map((item) => item.toJson()).toList(),
+        if (floatingIps case final value?)
+          'floating_ips': value.map((item) => item.toJson()).toList(),
+        if (snapshots case final value?)
+          'snapshots': value.map((item) => item.toJson()).toList(),
+        if (volumes case final value?)
+          'volumes': value.map((item) => item.toJson()).toList(),
+        if (volumeSnapshots case final value?)
+          'volume_snapshots': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// An objects containing information about a resources scheduled for deletion.
 class AssociatedResourceStatus implements SdkJsonModel {
   /// An object containing information about a resource scheduled for deletion.
   final DestroyedAssociatedResource? droplet;
+
   /// An object containing additional information about resource related to a Droplet requested to be destroyed.
   final AssociatedResourceStatusResources? resources;
+
   /// A time value given in ISO8601 combined date and time format indicating when the requested action was completed.
   final String? completedAt;
+
   /// A count of the associated resources that failed to be destroyed, if any.
   final int? failures;
 
-  const AssociatedResourceStatus({this.droplet, this.resources, this.completedAt, this.failures});
+  const AssociatedResourceStatus(
+      {this.droplet, this.resources, this.completedAt, this.failures});
 
   AssociatedResourceStatus Function({
     DestroyedAssociatedResource? droplet,
@@ -104,46 +132,64 @@ class AssociatedResourceStatus implements SdkJsonModel {
     Object? resources = sdkOmittedValue,
     Object? completedAt = sdkOmittedValue,
     Object? failures = sdkOmittedValue,
-  }) => AssociatedResourceStatus(
-    droplet: identical(droplet, sdkOmittedValue) ? this.droplet : droplet as DestroyedAssociatedResource?,
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as AssociatedResourceStatusResources?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    failures: identical(failures, sdkOmittedValue) ? this.failures : failures as int?,
-  );
+  }) =>
+      AssociatedResourceStatus(
+        droplet: identical(droplet, sdkOmittedValue)
+            ? this.droplet
+            : droplet as DestroyedAssociatedResource?,
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as AssociatedResourceStatusResources?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        failures: identical(failures, sdkOmittedValue)
+            ? this.failures
+            : failures as int?,
+      );
 
-  factory AssociatedResourceStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssociatedResourceStatus(
-    droplet: json['droplet'] != null
-      ? DestroyedAssociatedResource.fromJson(json['droplet'] as Map<String, dynamic>)
-      : null,
-    resources: json['resources'] != null ? AssociatedResourceStatusResources.fromJson(
-      json['resources'] as Map<String, dynamic>
-    ) : null,
-    completedAt: json['completed_at'] as String?,
-    failures: (json['failures'] as num?)?.toInt(),
-  ), json);
+  factory AssociatedResourceStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssociatedResourceStatus(
+            droplet: json['droplet'] != null
+                ? DestroyedAssociatedResource.fromJson(
+                    json['droplet'] as Map<String, dynamic>)
+                : null,
+            resources: json['resources'] != null
+                ? AssociatedResourceStatusResources.fromJson(
+                    json['resources'] as Map<String, dynamic>)
+                : null,
+            completedAt: json['completed_at'] as String?,
+            failures: (json['failures'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (droplet case final value?) 'droplet': value.toJson(),
-    if (resources case final value?) 'resources': value.toJson(),
-    if (completedAt case final value?) 'completed_at': value,
-    if (failures case final value?) 'failures': value,
-  };
+        if (droplet case final value?) 'droplet': value.toJson(),
+        if (resources case final value?) 'resources': value.toJson(),
+        if (completedAt case final value?) 'completed_at': value,
+        if (failures case final value?) 'failures': value,
+      };
 }
 
 /// An object containing information about a resource scheduled for deletion.
 class DestroyedAssociatedResource implements SdkJsonModel {
   /// The unique identifier for the resource scheduled for deletion.
   final String? id;
+
   /// The name of the resource scheduled for deletion.
   final String? name;
+
   /// A time value given in ISO8601 combined date and time format indicating when the resource was destroyed if the
   /// request was successful.
   final String? destroyedAt;
+
   /// A string indicating that the resource was not successfully destroyed and providing additional information.
   final String? errorMessage;
 
-  const DestroyedAssociatedResource({this.id, this.name, this.destroyedAt, this.errorMessage});
+  const DestroyedAssociatedResource(
+      {this.id, this.name, this.destroyedAt, this.errorMessage});
 
   DestroyedAssociatedResource Function({
     String? id,
@@ -157,25 +203,33 @@ class DestroyedAssociatedResource implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? destroyedAt = sdkOmittedValue,
     Object? errorMessage = sdkOmittedValue,
-  }) => DestroyedAssociatedResource(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    destroyedAt: identical(destroyedAt, sdkOmittedValue) ? this.destroyedAt : destroyedAt as String?,
-    errorMessage: identical(errorMessage, sdkOmittedValue) ? this.errorMessage : errorMessage as String?,
-  );
+  }) =>
+      DestroyedAssociatedResource(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        destroyedAt: identical(destroyedAt, sdkOmittedValue)
+            ? this.destroyedAt
+            : destroyedAt as String?,
+        errorMessage: identical(errorMessage, sdkOmittedValue)
+            ? this.errorMessage
+            : errorMessage as String?,
+      );
 
-  factory DestroyedAssociatedResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DestroyedAssociatedResource(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    destroyedAt: json['destroyed_at'] as String?,
-    errorMessage: json['error_message'] as String?,
-  ), json);
+  factory DestroyedAssociatedResource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DestroyedAssociatedResource(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            destroyedAt: json['destroyed_at'] as String?,
+            errorMessage: json['error_message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (destroyedAt case final value?) 'destroyed_at': value,
-    if (errorMessage case final value?) 'error_message': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (destroyedAt case final value?) 'destroyed_at': value,
+        if (errorMessage case final value?) 'error_message': value,
+      };
 }

@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// Period of time the threshold must be exceeded to trigger the alert.
 final class UptimeUpdateAlertRequestBodyPeriod {
-
   final String value;
 
   const UptimeUpdateAlertRequestBodyPeriod._(this.value);
 
-  factory UptimeUpdateAlertRequestBodyPeriod.fromJson(String value) => UptimeUpdateAlertRequestBodyPeriod._(value);
+  factory UptimeUpdateAlertRequestBodyPeriod.fromJson(String value) =>
+      UptimeUpdateAlertRequestBodyPeriod._(value);
 
   static const v2m = UptimeUpdateAlertRequestBodyPeriod._('2m');
   static const v3m = UptimeUpdateAlertRequestBodyPeriod._('3m');
@@ -23,22 +23,25 @@ final class UptimeUpdateAlertRequestBodyPeriod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeUpdateAlertRequestBodyPeriod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeUpdateAlertRequestBodyPeriod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of alert.
 final class UptimeUpdateAlertRequestBodyType {
-
   final String value;
 
   const UptimeUpdateAlertRequestBodyType._(this.value);
 
-  factory UptimeUpdateAlertRequestBodyType.fromJson(String value) => UptimeUpdateAlertRequestBodyType._(value);
+  factory UptimeUpdateAlertRequestBodyType.fromJson(String value) =>
+      UptimeUpdateAlertRequestBodyType._(value);
 
   static const latency = UptimeUpdateAlertRequestBodyType._('latency');
   static const down = UptimeUpdateAlertRequestBodyType._('down');
@@ -47,12 +50,15 @@ final class UptimeUpdateAlertRequestBodyType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeUpdateAlertRequestBodyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeUpdateAlertRequestBodyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class SshKeysUpdateRequestBody implements SdkJsonModel {
@@ -63,32 +69,41 @@ class SshKeysUpdateRequestBody implements SdkJsonModel {
 
   SshKeysUpdateRequestBody Function({String? name}) get copyWith => _copyWith;
 
-  SshKeysUpdateRequestBody _copyWith({Object? name = sdkOmittedValue}) => SshKeysUpdateRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  SshKeysUpdateRequestBody _copyWith({Object? name = sdkOmittedValue}) =>
+      SshKeysUpdateRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory SshKeysUpdateRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SshKeysUpdateRequestBody(
-    name: json['name'] as String?,
-  ), json);
+  factory SshKeysUpdateRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SshKeysUpdateRequestBody(
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }
 
 class AddonsCreateRequestBody implements SdkJsonModel {
   /// The slug identifier for the application associated with the resource.
   final String appSlug;
+
   /// The slug identifier for the plan associated with the resource.
   final String planSlug;
+
   /// The name of the addon resource.
   final String name;
+
   /// Metadata associated with the resource, set by the user. Metadata expected varies per app, and can be verified with
   /// a GET request to "/v2/add-ons/apps/{app_slug}/metadata"
   final List<AddonsResourceMetadata> metadata;
+
   /// ID of the droplet to be linked to this resource, if applicable.
   final int? linkedDropletId;
+
   /// UUID of the fleet/project to which this resource will belong.
   final String? fleetUuid;
 
@@ -117,36 +132,55 @@ class AddonsCreateRequestBody implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? linkedDropletId = sdkOmittedValue,
     Object? fleetUuid = sdkOmittedValue,
-  }) => AddonsCreateRequestBody(
-    appSlug: identical(appSlug, sdkOmittedValue) ? this.appSlug : appSlug as String,
-    planSlug: identical(planSlug, sdkOmittedValue) ? this.planSlug : planSlug as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as List<AddonsResourceMetadata>,
-    linkedDropletId: identical(linkedDropletId, sdkOmittedValue) ? this.linkedDropletId : linkedDropletId as int?,
-    fleetUuid: identical(fleetUuid, sdkOmittedValue) ? this.fleetUuid : fleetUuid as String?,
-  );
+  }) =>
+      AddonsCreateRequestBody(
+        appSlug: identical(appSlug, sdkOmittedValue)
+            ? this.appSlug
+            : appSlug as String,
+        planSlug: identical(planSlug, sdkOmittedValue)
+            ? this.planSlug
+            : planSlug as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as List<AddonsResourceMetadata>,
+        linkedDropletId: identical(linkedDropletId, sdkOmittedValue)
+            ? this.linkedDropletId
+            : linkedDropletId as int?,
+        fleetUuid: identical(fleetUuid, sdkOmittedValue)
+            ? this.fleetUuid
+            : fleetUuid as String?,
+      );
 
-  factory AddonsCreateRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsCreateRequestBody(
-    appSlug: sdkRequired<String>(json['app_slug'] as String?, 'app_slug'),
-    planSlug: sdkRequired<String>(json['plan_slug'] as String?, 'plan_slug'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    metadata: sdkRequired<List<AddonsResourceMetadata>>(
-      (json['metadata'] as List?)?.map((e) => AddonsResourceMetadata.fromJson(e as Map<String, dynamic>)).toList(),
-      'metadata',
-    ),
-    linkedDropletId: (json['linked_droplet_id'] as num?)?.toInt(),
-    fleetUuid: json['fleet_uuid'] as String?,
-  ), json);
+  factory AddonsCreateRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AddonsCreateRequestBody(
+            appSlug:
+                sdkRequired<String>(json['app_slug'] as String?, 'app_slug'),
+            planSlug:
+                sdkRequired<String>(json['plan_slug'] as String?, 'plan_slug'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            metadata: sdkRequired<List<AddonsResourceMetadata>>(
+              (json['metadata'] as List?)
+                  ?.map((e) => AddonsResourceMetadata.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'metadata',
+            ),
+            linkedDropletId: (json['linked_droplet_id'] as num?)?.toInt(),
+            fleetUuid: json['fleet_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'app_slug': appSlug,
-    'plan_slug': planSlug,
-    'name': name,
-    'metadata': metadata.map((item) => item.toJson()).toList(),
-    if (linkedDropletId case final value?) 'linked_droplet_id': value,
-    if (fleetUuid case final value?) 'fleet_uuid': value,
-  };
+        'app_slug': appSlug,
+        'plan_slug': planSlug,
+        'name': name,
+        'metadata': metadata.map((item) => item.toJson()).toList(),
+        if (linkedDropletId case final value?) 'linked_droplet_id': value,
+        if (fleetUuid case final value?) 'fleet_uuid': value,
+      };
 }
 
 class AddonsPatchRequestBody implements SdkJsonModel {
@@ -157,18 +191,22 @@ class AddonsPatchRequestBody implements SdkJsonModel {
 
   AddonsPatchRequestBody Function({String name}) get copyWith => _copyWith;
 
-  AddonsPatchRequestBody _copyWith({Object? name = sdkOmittedValue}) => AddonsPatchRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  AddonsPatchRequestBody _copyWith({Object? name = sdkOmittedValue}) =>
+      AddonsPatchRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory AddonsPatchRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsPatchRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory AddonsPatchRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AddonsPatchRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class AddonsPatchPlanRequestBody implements SdkJsonModel {
@@ -177,34 +215,47 @@ class AddonsPatchPlanRequestBody implements SdkJsonModel {
 
   const AddonsPatchPlanRequestBody({required this.planSlug});
 
-  AddonsPatchPlanRequestBody Function({String planSlug}) get copyWith => _copyWith;
+  AddonsPatchPlanRequestBody Function({String planSlug}) get copyWith =>
+      _copyWith;
 
-  AddonsPatchPlanRequestBody _copyWith({Object? planSlug = sdkOmittedValue}) => AddonsPatchPlanRequestBody(
-    planSlug: identical(planSlug, sdkOmittedValue) ? this.planSlug : planSlug as String,
-  );
+  AddonsPatchPlanRequestBody _copyWith({Object? planSlug = sdkOmittedValue}) =>
+      AddonsPatchPlanRequestBody(
+        planSlug: identical(planSlug, sdkOmittedValue)
+            ? this.planSlug
+            : planSlug as String,
+      );
 
-  factory AddonsPatchPlanRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsPatchPlanRequestBody(
-    planSlug: sdkRequired<String>(json['plan_slug'] as String?, 'plan_slug'),
-  ), json);
+  factory AddonsPatchPlanRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AddonsPatchPlanRequestBody(
+            planSlug:
+                sdkRequired<String>(json['plan_slug'] as String?, 'plan_slug'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'plan_slug': planSlug,
-  };
+        'plan_slug': planSlug,
+      };
 }
 
 class HarnessCreateSessionWorkspaceTransferRequestBody implements SdkJsonModel {
   /// Transfer direction.
   final HarnessCreateSessionWorkspaceTransferRequestBodyDirection direction;
+
   /// Workspace-relative path. Destination for upload, source for download. Paths that escape the workspace root are
   /// rejected.
   final String path;
+
   /// Upload only. When true, the payload is a tar the guest extracts at `path`.
   final bool? isArchive;
+
   /// Download only. When true, `path` is exported as a tar stream.
   final bool? asArchive;
+
   /// Optional total payload size. Validated against the maximum staged object size (50 GiB); a larger value returns 413.
   final String? sizeBytes;
+
   /// Optional lowercase hex SHA-256 of the full payload. If set on an upload, it must match on commit.
   final String? sha256;
 
@@ -233,42 +284,59 @@ class HarnessCreateSessionWorkspaceTransferRequestBody implements SdkJsonModel {
     Object? asArchive = sdkOmittedValue,
     Object? sizeBytes = sdkOmittedValue,
     Object? sha256 = sdkOmittedValue,
-  }) => HarnessCreateSessionWorkspaceTransferRequestBody(
-    direction: identical(
-      direction,
-      sdkOmittedValue,
-    ) ? this.direction : direction as HarnessCreateSessionWorkspaceTransferRequestBodyDirection,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String,
-    isArchive: identical(isArchive, sdkOmittedValue) ? this.isArchive : isArchive as bool?,
-    asArchive: identical(asArchive, sdkOmittedValue) ? this.asArchive : asArchive as bool?,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as String?,
-    sha256: identical(sha256, sdkOmittedValue) ? this.sha256 : sha256 as String?,
-  );
+  }) =>
+      HarnessCreateSessionWorkspaceTransferRequestBody(
+        direction: identical(
+          direction,
+          sdkOmittedValue,
+        )
+            ? this.direction
+            : direction
+                as HarnessCreateSessionWorkspaceTransferRequestBodyDirection,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String,
+        isArchive: identical(isArchive, sdkOmittedValue)
+            ? this.isArchive
+            : isArchive as bool?,
+        asArchive: identical(asArchive, sdkOmittedValue)
+            ? this.asArchive
+            : asArchive as bool?,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as String?,
+        sha256: identical(sha256, sdkOmittedValue)
+            ? this.sha256
+            : sha256 as String?,
+      );
 
-  factory HarnessCreateSessionWorkspaceTransferRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HarnessCreateSessionWorkspaceTransferRequestBody(
-    direction: sdkRequired<HarnessCreateSessionWorkspaceTransferRequestBodyDirection>(
-      json['direction'] != null
-        ? HarnessCreateSessionWorkspaceTransferRequestBodyDirection.fromJson(json['direction'] as String)
-        : null,
-      'direction',
-    ),
-    path: sdkRequired<String>(json['path'] as String?, 'path'),
-    isArchive: json['is_archive'] as bool?,
-    asArchive: json['as_archive'] as bool?,
-    sizeBytes: json['size_bytes'] as String?,
-    sha256: json['sha256'] as String?,
-  ), json);
+  factory HarnessCreateSessionWorkspaceTransferRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HarnessCreateSessionWorkspaceTransferRequestBody(
+            direction: sdkRequired<
+                HarnessCreateSessionWorkspaceTransferRequestBodyDirection>(
+              json['direction'] != null
+                  ? HarnessCreateSessionWorkspaceTransferRequestBodyDirection
+                      .fromJson(json['direction'] as String)
+                  : null,
+              'direction',
+            ),
+            path: sdkRequired<String>(json['path'] as String?, 'path'),
+            isArchive: json['is_archive'] as bool?,
+            asArchive: json['as_archive'] as bool?,
+            sizeBytes: json['size_bytes'] as String?,
+            sha256: json['sha256'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'direction': direction.toJson(),
-    'path': path,
-    if (isArchive case final value?) 'is_archive': value,
-    if (asArchive case final value?) 'as_archive': value,
-    if (sizeBytes case final value?) 'size_bytes': value,
-    if (sha256 case final value?) 'sha256': value,
-  };
+        'direction': direction.toJson(),
+        'path': path,
+        if (isArchive case final value?) 'is_archive': value,
+        if (asArchive case final value?) 'as_archive': value,
+        if (sizeBytes case final value?) 'size_bytes': value,
+        if (sha256 case final value?) 'sha256': value,
+      };
 }
 
 class HarnessCancelSessionWorkspaceTransferRequestBody implements SdkJsonModel {
@@ -277,23 +345,29 @@ class HarnessCancelSessionWorkspaceTransferRequestBody implements SdkJsonModel {
 
   const HarnessCancelSessionWorkspaceTransferRequestBody({this.reason});
 
-  HarnessCancelSessionWorkspaceTransferRequestBody Function({String? reason}) get copyWith => _copyWith;
+  HarnessCancelSessionWorkspaceTransferRequestBody Function({String? reason})
+      get copyWith => _copyWith;
 
   HarnessCancelSessionWorkspaceTransferRequestBody _copyWith(
-    {Object? reason = sdkOmittedValue}
-  ) => HarnessCancelSessionWorkspaceTransferRequestBody(
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-  );
+          {Object? reason = sdkOmittedValue}) =>
+      HarnessCancelSessionWorkspaceTransferRequestBody(
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+      );
 
-  factory HarnessCancelSessionWorkspaceTransferRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HarnessCancelSessionWorkspaceTransferRequestBody(
-    reason: json['reason'] as String?,
-  ), json);
+  factory HarnessCancelSessionWorkspaceTransferRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HarnessCancelSessionWorkspaceTransferRequestBody(
+            reason: json['reason'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reason case final value?) 'reason': value,
-  };
+        if (reason case final value?) 'reason': value,
+      };
 }
 
 class HarnessCommitSessionWorkspaceTransferRequestBody implements SdkJsonModel {
@@ -302,46 +376,64 @@ class HarnessCommitSessionWorkspaceTransferRequestBody implements SdkJsonModel {
 
   const HarnessCommitSessionWorkspaceTransferRequestBody({this.sha256});
 
-  HarnessCommitSessionWorkspaceTransferRequestBody Function({String? sha256}) get copyWith => _copyWith;
+  HarnessCommitSessionWorkspaceTransferRequestBody Function({String? sha256})
+      get copyWith => _copyWith;
 
   HarnessCommitSessionWorkspaceTransferRequestBody _copyWith(
-    {Object? sha256 = sdkOmittedValue}
-  ) => HarnessCommitSessionWorkspaceTransferRequestBody(
-    sha256: identical(sha256, sdkOmittedValue) ? this.sha256 : sha256 as String?,
-  );
+          {Object? sha256 = sdkOmittedValue}) =>
+      HarnessCommitSessionWorkspaceTransferRequestBody(
+        sha256: identical(sha256, sdkOmittedValue)
+            ? this.sha256
+            : sha256 as String?,
+      );
 
-  factory HarnessCommitSessionWorkspaceTransferRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HarnessCommitSessionWorkspaceTransferRequestBody(
-    sha256: json['sha256'] as String?,
-  ), json);
+  factory HarnessCommitSessionWorkspaceTransferRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HarnessCommitSessionWorkspaceTransferRequestBody(
+            sha256: json['sha256'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sha256 case final value?) 'sha256': value,
-  };
+        if (sha256 case final value?) 'sha256': value,
+      };
 }
 
-class HarnessCreateSessionWorkspacePartUploadUrlsRequestBody implements SdkJsonModel {
+class HarnessCreateSessionWorkspacePartUploadUrlsRequestBody
+    implements SdkJsonModel {
   /// 1-based part indices to presign (single or batched).
   final List<int> partNumbers;
 
-  const HarnessCreateSessionWorkspacePartUploadUrlsRequestBody({required this.partNumbers});
+  const HarnessCreateSessionWorkspacePartUploadUrlsRequestBody(
+      {required this.partNumbers});
 
-  HarnessCreateSessionWorkspacePartUploadUrlsRequestBody Function({List<int> partNumbers}) get copyWith => _copyWith;
+  HarnessCreateSessionWorkspacePartUploadUrlsRequestBody Function(
+      {List<int> partNumbers}) get copyWith => _copyWith;
 
   HarnessCreateSessionWorkspacePartUploadUrlsRequestBody _copyWith(
-    {Object? partNumbers = sdkOmittedValue}
-  ) => HarnessCreateSessionWorkspacePartUploadUrlsRequestBody(
-    partNumbers: identical(partNumbers, sdkOmittedValue) ? this.partNumbers : partNumbers as List<int>,
-  );
+          {Object? partNumbers = sdkOmittedValue}) =>
+      HarnessCreateSessionWorkspacePartUploadUrlsRequestBody(
+        partNumbers: identical(partNumbers, sdkOmittedValue)
+            ? this.partNumbers
+            : partNumbers as List<int>,
+      );
 
-  factory HarnessCreateSessionWorkspacePartUploadUrlsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(HarnessCreateSessionWorkspacePartUploadUrlsRequestBody(
-    partNumbers: sdkRequired<List<int>>((json['part_numbers'] as List?)?.map((e) => (e as num).toInt()).toList(), 'part_numbers'),
-  ), json);
+  factory HarnessCreateSessionWorkspacePartUploadUrlsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          HarnessCreateSessionWorkspacePartUploadUrlsRequestBody(
+            partNumbers: sdkRequired<List<int>>(
+                (json['part_numbers'] as List?)
+                    ?.map((e) => (e as num).toInt())
+                    .toList(),
+                'part_numbers'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'part_numbers': partNumbers,
-  };
+        'part_numbers': partNumbers,
+      };
 }

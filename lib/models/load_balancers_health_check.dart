@@ -8,17 +8,23 @@ class HealthCheck implements SdkJsonModel {
   /// The protocol used for health checks sent to the backend Droplets. The possible values are `http`, `https`, or
   /// `tcp`.
   final HealthCheckProtocol? protocol;
+
   /// An integer representing the port on the backend Droplets on which the health check will attempt a connection.
   final int? port;
+
   /// The path on the backend Droplets to which the load balancer instance will send a request.
   final String? path;
+
   /// The number of seconds between between two consecutive health checks.
   final int? checkIntervalSeconds;
+
   /// The number of seconds the load balancer instance will wait for a response until marking a health check as failed.
   final int? responseTimeoutSeconds;
+
   /// The number of times a health check must fail for a backend Droplet to be marked "unhealthy" and be removed from
   /// the pool.
   final int? unhealthyThreshold;
+
   /// The number of times a health check must pass for a backend Droplet to be marked "healthy" and be re-added to the
   /// pool.
   final int? healthyThreshold;
@@ -51,43 +57,61 @@ class HealthCheck implements SdkJsonModel {
     Object? responseTimeoutSeconds = sdkOmittedValue,
     Object? unhealthyThreshold = sdkOmittedValue,
     Object? healthyThreshold = sdkOmittedValue,
-  }) => HealthCheck(
-    protocol: identical(protocol, sdkOmittedValue) ? this.protocol : protocol as HealthCheckProtocol?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    path: identical(path, sdkOmittedValue) ? this.path : path as String?,
-    checkIntervalSeconds: identical(
-      checkIntervalSeconds,
-      sdkOmittedValue,
-    ) ? this.checkIntervalSeconds : checkIntervalSeconds as int?,
-    responseTimeoutSeconds: identical(
-      responseTimeoutSeconds,
-      sdkOmittedValue,
-    ) ? this.responseTimeoutSeconds : responseTimeoutSeconds as int?,
-    unhealthyThreshold: identical(
-      unhealthyThreshold,
-      sdkOmittedValue,
-    ) ? this.unhealthyThreshold : unhealthyThreshold as int?,
-    healthyThreshold: identical(healthyThreshold, sdkOmittedValue) ? this.healthyThreshold : healthyThreshold as int?,
-  );
+  }) =>
+      HealthCheck(
+        protocol: identical(protocol, sdkOmittedValue)
+            ? this.protocol
+            : protocol as HealthCheckProtocol?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        path: identical(path, sdkOmittedValue) ? this.path : path as String?,
+        checkIntervalSeconds: identical(
+          checkIntervalSeconds,
+          sdkOmittedValue,
+        )
+            ? this.checkIntervalSeconds
+            : checkIntervalSeconds as int?,
+        responseTimeoutSeconds: identical(
+          responseTimeoutSeconds,
+          sdkOmittedValue,
+        )
+            ? this.responseTimeoutSeconds
+            : responseTimeoutSeconds as int?,
+        unhealthyThreshold: identical(
+          unhealthyThreshold,
+          sdkOmittedValue,
+        )
+            ? this.unhealthyThreshold
+            : unhealthyThreshold as int?,
+        healthyThreshold: identical(healthyThreshold, sdkOmittedValue)
+            ? this.healthyThreshold
+            : healthyThreshold as int?,
+      );
 
-  factory HealthCheck.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(HealthCheck(
-    protocol: json['protocol'] != null ? HealthCheckProtocol.fromJson(json['protocol'] as String) : null,
-    port: (json['port'] as num?)?.toInt(),
-    path: json['path'] as String?,
-    checkIntervalSeconds: (json['check_interval_seconds'] as num?)?.toInt(),
-    responseTimeoutSeconds: (json['response_timeout_seconds'] as num?)?.toInt(),
-    unhealthyThreshold: (json['unhealthy_threshold'] as num?)?.toInt(),
-    healthyThreshold: (json['healthy_threshold'] as num?)?.toInt(),
-  ), json);
+  factory HealthCheck.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      HealthCheck(
+        protocol: json['protocol'] != null
+            ? HealthCheckProtocol.fromJson(json['protocol'] as String)
+            : null,
+        port: (json['port'] as num?)?.toInt(),
+        path: json['path'] as String?,
+        checkIntervalSeconds: (json['check_interval_seconds'] as num?)?.toInt(),
+        responseTimeoutSeconds:
+            (json['response_timeout_seconds'] as num?)?.toInt(),
+        unhealthyThreshold: (json['unhealthy_threshold'] as num?)?.toInt(),
+        healthyThreshold: (json['healthy_threshold'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (protocol case final value?) 'protocol': value.toJson(),
-    if (port case final value?) 'port': value,
-    if (path case final value?) 'path': value,
-    if (checkIntervalSeconds case final value?) 'check_interval_seconds': value,
-    if (responseTimeoutSeconds case final value?) 'response_timeout_seconds': value,
-    if (unhealthyThreshold case final value?) 'unhealthy_threshold': value,
-    if (healthyThreshold case final value?) 'healthy_threshold': value,
-  };
+        if (protocol case final value?) 'protocol': value.toJson(),
+        if (port case final value?) 'port': value,
+        if (path case final value?) 'path': value,
+        if (checkIntervalSeconds case final value?)
+          'check_interval_seconds': value,
+        if (responseTimeoutSeconds case final value?)
+          'response_timeout_seconds': value,
+        if (unhealthyThreshold case final value?) 'unhealthy_threshold': value,
+        if (healthyThreshold case final value?) 'healthy_threshold': value,
+      };
 }

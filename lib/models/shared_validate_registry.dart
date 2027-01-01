@@ -12,16 +12,20 @@ class ValidateRegistry implements SdkJsonModel {
 
   ValidateRegistry Function({String name}) get copyWith => _copyWith;
 
-  ValidateRegistry _copyWith({Object? name = sdkOmittedValue}) => ValidateRegistry(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  ValidateRegistry _copyWith({Object? name = sdkOmittedValue}) =>
+      ValidateRegistry(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory ValidateRegistry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ValidateRegistry(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory ValidateRegistry.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ValidateRegistry(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }

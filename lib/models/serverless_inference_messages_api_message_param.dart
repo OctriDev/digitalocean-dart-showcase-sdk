@@ -8,6 +8,7 @@ part of 'serverless_inference_messages.dart';
 class MessagesApiMessageParam implements SdkJsonModel {
   /// Speaker role for this message.
   final MessagesApiMessageParamRole role;
+
   /// Message body as plain text or structured blocks.
   final MessagesApiMessageParamContent content;
 
@@ -21,25 +22,37 @@ class MessagesApiMessageParam implements SdkJsonModel {
   MessagesApiMessageParam _copyWith({
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => MessagesApiMessageParam(
-    role: identical(role, sdkOmittedValue) ? this.role : role as MessagesApiMessageParamRole,
-    content: identical(content, sdkOmittedValue) ? this.content : content as MessagesApiMessageParamContent,
-  );
+  }) =>
+      MessagesApiMessageParam(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as MessagesApiMessageParamRole,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as MessagesApiMessageParamContent,
+      );
 
-  factory MessagesApiMessageParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesApiMessageParam(
-    role: sdkRequired<MessagesApiMessageParamRole>(
-      json['role'] != null ? MessagesApiMessageParamRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-    content: sdkRequired<MessagesApiMessageParamContent>(
-      json['content'] != null ? MessagesApiMessageParamContent.fromJson(json['content']) : null,
-      'content',
-    ),
-  ), json);
+  factory MessagesApiMessageParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesApiMessageParam(
+            role: sdkRequired<MessagesApiMessageParamRole>(
+              json['role'] != null
+                  ? MessagesApiMessageParamRole.fromJson(json['role'] as String)
+                  : null,
+              'role',
+            ),
+            content: sdkRequired<MessagesApiMessageParamContent>(
+              json['content'] != null
+                  ? MessagesApiMessageParamContent.fromJson(json['content'])
+                  : null,
+              'content',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'role': role.toJson(),
-    'content': content.toJson(),
-  };
+        'role': role.toJson(),
+        'content': content.toJson(),
+      };
 }

@@ -6,17 +6,23 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelProviderKeyInfo implements SdkJsonModel {
   /// API key ID
   final String? apiKeyUuid;
+
   /// Key creation date
   final String? createdAt;
+
   /// Created by user id from DO
   final String? createdBy;
+
   /// Key deleted date
   final String? deletedAt;
+
   /// Models supported by the openAI api key
   final List<ApiModel>? models;
+
   /// Name of the key
   final String? name;
   final ApiModelProvider? provider;
+
   /// Key last updated date
   final String? updatedAt;
 
@@ -51,37 +57,60 @@ class ApiModelProviderKeyInfo implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? provider = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ApiModelProviderKeyInfo(
-    apiKeyUuid: identical(apiKeyUuid, sdkOmittedValue) ? this.apiKeyUuid : apiKeyUuid as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-    models: identical(models, sdkOmittedValue) ? this.models : models as List<ApiModel>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as ApiModelProvider?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      ApiModelProviderKeyInfo(
+        apiKeyUuid: identical(apiKeyUuid, sdkOmittedValue)
+            ? this.apiKeyUuid
+            : apiKeyUuid as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+        models: identical(models, sdkOmittedValue)
+            ? this.models
+            : models as List<ApiModel>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as ApiModelProvider?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory ApiModelProviderKeyInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelProviderKeyInfo(
-    apiKeyUuid: json['api_key_uuid'] as String?,
-    createdAt: json['created_at'] as String?,
-    createdBy: json['created_by'] as String?,
-    deletedAt: json['deleted_at'] as String?,
-    models: (json['models'] as List?)?.map((e) => ApiModel.fromJson(e as Map<String, dynamic>)).toList(),
-    name: json['name'] as String?,
-    provider: json['provider'] != null ? ApiModelProvider.fromJson(json['provider'] as String) : null,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory ApiModelProviderKeyInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelProviderKeyInfo(
+            apiKeyUuid: json['api_key_uuid'] as String?,
+            createdAt: json['created_at'] as String?,
+            createdBy: json['created_by'] as String?,
+            deletedAt: json['deleted_at'] as String?,
+            models: (json['models'] as List?)
+                ?.map((e) => ApiModel.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            name: json['name'] as String?,
+            provider: json['provider'] != null
+                ? ApiModelProvider.fromJson(json['provider'] as String)
+                : null,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyUuid case final value?) 'api_key_uuid': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (createdBy case final value?) 'created_by': value,
-    if (deletedAt case final value?) 'deleted_at': value,
-    if (models case final value?) 'models': value.map((item) => item.toJson()).toList(),
-    if (name case final value?) 'name': value,
-    if (provider case final value?) 'provider': value.toJson(),
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (apiKeyUuid case final value?) 'api_key_uuid': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (createdBy case final value?) 'created_by': value,
+        if (deletedAt case final value?) 'deleted_at': value,
+        if (models case final value?)
+          'models': value.map((item) => item.toJson()).toList(),
+        if (name case final value?) 'name': value,
+        if (provider case final value?) 'provider': value.toJson(),
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

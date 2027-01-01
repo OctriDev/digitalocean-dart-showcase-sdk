@@ -10,20 +10,28 @@ class ApiGetModelRouterOutput implements SdkJsonModel {
 
   const ApiGetModelRouterOutput({this.modelRouter});
 
-  ApiGetModelRouterOutput Function({ApiModelRouter? modelRouter}) get copyWith => _copyWith;
+  ApiGetModelRouterOutput Function({ApiModelRouter? modelRouter})
+      get copyWith => _copyWith;
 
-  ApiGetModelRouterOutput _copyWith({Object? modelRouter = sdkOmittedValue}) => ApiGetModelRouterOutput(
-    modelRouter: identical(modelRouter, sdkOmittedValue) ? this.modelRouter : modelRouter as ApiModelRouter?,
-  );
+  ApiGetModelRouterOutput _copyWith({Object? modelRouter = sdkOmittedValue}) =>
+      ApiGetModelRouterOutput(
+        modelRouter: identical(modelRouter, sdkOmittedValue)
+            ? this.modelRouter
+            : modelRouter as ApiModelRouter?,
+      );
 
-  factory ApiGetModelRouterOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetModelRouterOutput(
-    modelRouter: json['model_router'] != null ? ApiModelRouter.fromJson(
-      json['model_router'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiGetModelRouterOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetModelRouterOutput(
+            modelRouter: json['model_router'] != null
+                ? ApiModelRouter.fromJson(
+                    json['model_router'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (modelRouter case final value?) 'model_router': value.toJson(),
-  };
+        if (modelRouter case final value?) 'model_router': value.toJson(),
+      };
 }

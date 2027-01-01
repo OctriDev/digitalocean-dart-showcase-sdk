@@ -6,12 +6,16 @@ part of 'reserved_ips.dart';
 class ReservedIpRegion implements SdkJsonModel {
   /// The display name of the region. This will be a full name that is used in the control panel and other interfaces.
   final String name;
+
   /// A human-readable string that is used as a unique identifier for each region.
   final String slug;
+
   /// This attribute is set to an array which contains features available in this region
   final List<String> features;
+
   /// This is a boolean value that represents whether new Droplets can be created in this region.
   final bool available;
+
   /// This attribute is set to an array which contains the identifying slugs for the sizes available in this region.
   /// sizes:read is required to view.
   final List<String> sizes;
@@ -23,8 +27,7 @@ class ReservedIpRegion implements SdkJsonModel {
     required this.features,
     required this.available,
     required this.sizes,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
   });
 
   ReservedIpRegion Function({
@@ -41,53 +44,77 @@ class ReservedIpRegion implements SdkJsonModel {
     Object? features = sdkOmittedValue,
     Object? available = sdkOmittedValue,
     Object? sizes = sdkOmittedValue,
-  }) => ReservedIpRegion(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    features: identical(features, sdkOmittedValue) ? this.features : features as List<String>,
-    available: identical(available, sdkOmittedValue) ? this.available : available as bool,
-    sizes: identical(sizes, sdkOmittedValue) ? this.sizes : sizes as List<String>,
-    additionalProperties: additionalProperties,
-  );
+  }) =>
+      ReservedIpRegion(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        features: identical(features, sdkOmittedValue)
+            ? this.features
+            : features as List<String>,
+        available: identical(available, sdkOmittedValue)
+            ? this.available
+            : available as bool,
+        sizes: identical(sizes, sdkOmittedValue)
+            ? this.sizes
+            : sizes as List<String>,
+        additionalProperties: additionalProperties,
+      );
 
-  factory ReservedIpRegion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpRegion(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    features: sdkRequired<List<String>>((json['features'] as List?)?.map((e) => e as String).toList(), 'features'),
-    available: sdkRequired<bool>(json['available'] as bool?, 'available'),
-    sizes: sdkRequired<List<String>>((json['sizes'] as List?)?.map((e) => e as String).toList(), 'sizes'),
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{'name', 'slug', 'features', 'available', 'sizes'}.contains(key)
-    ),
-  ), json);
+  factory ReservedIpRegion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpRegion(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+            features: sdkRequired<List<String>>(
+                (json['features'] as List?)?.map((e) => e as String).toList(),
+                'features'),
+            available:
+                sdkRequired<bool>(json['available'] as bool?, 'available'),
+            sizes: sdkRequired<List<String>>(
+                (json['sizes'] as List?)?.map((e) => e as String).toList(),
+                'sizes'),
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'name',
+                    'slug',
+                    'features',
+                    'available',
+                    'sizes'
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    'name': name,
-    'slug': slug,
-    'features': features,
-    'available': available,
-    'sizes': sizes,
-  };
+        ...additionalProperties,
+        'name': name,
+        'slug': slug,
+        'features': features,
+        'available': available,
+        'sizes': sizes,
+      };
 }
 
 class ReservedIp implements SdkJsonModel {
   /// The public IP address of the reserved IP. It also serves as its identifier.
   final String? ip;
   final ReservedIpRegion? region;
+
   /// The Droplet that the reserved IP has been assigned to. When you query a reserved IP, if it is assigned to a
   /// Droplet, the entire Droplet object will be returned. If it is not assigned, the value will be
   /// null.&lt;br&gt;&lt;br&gt;Requires `droplet:read` scope.
   final ReservedIpDroplet? droplet;
+
   /// A boolean value indicating whether or not the reserved IP has pending actions preventing new ones from being
   /// submitted.
   final bool? locked;
+
   /// The UUID of the project to which the reserved IP currently belongs.&lt;br&gt;&lt;br&gt;Requires `project:read`
   /// scope.
   final String? projectId;
 
-  const ReservedIp({this.ip, this.region, this.droplet, this.locked, this.projectId});
+  const ReservedIp(
+      {this.ip, this.region, this.droplet, this.locked, this.projectId});
 
   ReservedIp Function({
     String? ip,
@@ -103,30 +130,44 @@ class ReservedIp implements SdkJsonModel {
     Object? droplet = sdkOmittedValue,
     Object? locked = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => ReservedIp(
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as ReservedIpRegion?,
-    droplet: identical(droplet, sdkOmittedValue) ? this.droplet : droplet as ReservedIpDroplet?,
-    locked: identical(locked, sdkOmittedValue) ? this.locked : locked as bool?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      ReservedIp(
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as ReservedIpRegion?,
+        droplet: identical(droplet, sdkOmittedValue)
+            ? this.droplet
+            : droplet as ReservedIpDroplet?,
+        locked:
+            identical(locked, sdkOmittedValue) ? this.locked : locked as bool?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
-  factory ReservedIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIp(
-    ip: json['ip'] as String?,
-    region: json['region'] != null ? ReservedIpRegion.fromJson(json['region'] as Map<String, dynamic>) : null,
-    droplet: json['droplet'] != null ? ReservedIpDroplet.fromJson(json['droplet']) : null,
-    locked: json['locked'] as bool?,
-    projectId: json['project_id'] as String?,
-  ), json);
+  factory ReservedIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReservedIp(
+        ip: json['ip'] as String?,
+        region: json['region'] != null
+            ? ReservedIpRegion.fromJson(json['region'] as Map<String, dynamic>)
+            : null,
+        droplet: json['droplet'] != null
+            ? ReservedIpDroplet.fromJson(json['droplet'])
+            : null,
+        locked: json['locked'] as bool?,
+        projectId: json['project_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ip case final value?) 'ip': value,
-    if (region case final value?) 'region': value.toJson(),
-    if (droplet case final value?) 'droplet': value.toJson(),
-    if (locked case final value?) 'locked': value,
-    if (projectId case final value?) 'project_id': value,
-  };
+        if (ip case final value?) 'ip': value,
+        if (region case final value?) 'region': value.toJson(),
+        if (droplet case final value?) 'droplet': value.toJson(),
+        if (locked case final value?) 'locked': value,
+        if (projectId case final value?) 'project_id': value,
+      };
 }
 
 class ReservedIpCreateAssignToDroplet implements SdkJsonModel {
@@ -135,52 +176,68 @@ class ReservedIpCreateAssignToDroplet implements SdkJsonModel {
 
   const ReservedIpCreateAssignToDroplet({required this.dropletId});
 
-  ReservedIpCreateAssignToDroplet Function({int dropletId}) get copyWith => _copyWith;
+  ReservedIpCreateAssignToDroplet Function({int dropletId}) get copyWith =>
+      _copyWith;
 
-  ReservedIpCreateAssignToDroplet _copyWith({Object? dropletId = sdkOmittedValue}) => ReservedIpCreateAssignToDroplet(
-    dropletId: identical(dropletId, sdkOmittedValue) ? this.dropletId : dropletId as int,
-  );
+  ReservedIpCreateAssignToDroplet _copyWith(
+          {Object? dropletId = sdkOmittedValue}) =>
+      ReservedIpCreateAssignToDroplet(
+        dropletId: identical(dropletId, sdkOmittedValue)
+            ? this.dropletId
+            : dropletId as int,
+      );
 
   factory ReservedIpCreateAssignToDroplet.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReservedIpCreateAssignToDroplet(
-    dropletId: sdkRequired<int>((json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
-  ), json);
+      sdkKeepRawJson(
+          ReservedIpCreateAssignToDroplet(
+            dropletId: sdkRequired<int>(
+                (json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplet_id': dropletId,
-  };
+        'droplet_id': dropletId,
+      };
 }
 
 class ReservedIpCreateReserveToRegion implements SdkJsonModel {
   /// The slug identifier for the region the reserved IP will be reserved to.
   final String region;
+
   /// The UUID of the project to which the reserved IP will be assigned.
   final String? projectId;
 
   const ReservedIpCreateReserveToRegion({required this.region, this.projectId});
 
-  ReservedIpCreateReserveToRegion Function({String region, String? projectId}) get copyWith => _copyWith;
+  ReservedIpCreateReserveToRegion Function({String region, String? projectId})
+      get copyWith => _copyWith;
 
   ReservedIpCreateReserveToRegion _copyWith({
     Object? region = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => ReservedIpCreateReserveToRegion(
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      ReservedIpCreateReserveToRegion(
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
   factory ReservedIpCreateReserveToRegion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReservedIpCreateReserveToRegion(
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    projectId: json['project_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ReservedIpCreateReserveToRegion(
+            region: sdkRequired<String>(json['region'] as String?, 'region'),
+            projectId: json['project_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'region': region,
-    if (projectId case final value?) 'project_id': value,
-  };
+        'region': region,
+        if (projectId case final value?) 'project_id': value,
+      };
 }
 
 sealed class ReservedIpCreate extends SdkUnion {
@@ -188,10 +245,14 @@ sealed class ReservedIpCreate extends SdkUnion {
   factory ReservedIpCreate.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ReservedIpCreate>(json, [
-        () => ReservedIpCreateAssignToDropletModel(ReservedIpCreateAssignToDroplet.fromJson(json)),
-        () => ReservedIpCreateReserveToRegionModel(ReservedIpCreateReserveToRegion.fromJson(json)),
+        () => ReservedIpCreateAssignToDropletModel(
+            ReservedIpCreateAssignToDroplet.fromJson(json)),
+        () => ReservedIpCreateReserveToRegionModel(
+            ReservedIpCreateReserveToRegion.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for ReservedIpCreate");
   }
@@ -200,13 +261,15 @@ sealed class ReservedIpCreate extends SdkUnion {
 final class ReservedIpCreateAssignToDropletModel extends ReservedIpCreate {
   final ReservedIpCreateAssignToDroplet value;
   const ReservedIpCreateAssignToDropletModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ReservedIpCreateReserveToRegionModel extends ReservedIpCreate {
   final ReservedIpCreateReserveToRegion value;
   const ReservedIpCreateReserveToRegionModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class ReservedIpCreatedLinks implements SdkJsonModel {
@@ -215,26 +278,42 @@ class ReservedIpCreatedLinks implements SdkJsonModel {
 
   const ReservedIpCreatedLinks({this.droplets, this.actions});
 
-  ReservedIpCreatedLinks Function({List<ActionLink>? droplets, List<ActionLink>? actions}) get copyWith => _copyWith;
+  ReservedIpCreatedLinks Function(
+      {List<ActionLink>? droplets,
+      List<ActionLink>? actions}) get copyWith => _copyWith;
 
   ReservedIpCreatedLinks _copyWith({
     Object? droplets = sdkOmittedValue,
     Object? actions = sdkOmittedValue,
-  }) => ReservedIpCreatedLinks(
-    droplets: identical(droplets, sdkOmittedValue) ? this.droplets : droplets as List<ActionLink>?,
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<ActionLink>?,
-  );
+  }) =>
+      ReservedIpCreatedLinks(
+        droplets: identical(droplets, sdkOmittedValue)
+            ? this.droplets
+            : droplets as List<ActionLink>?,
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<ActionLink>?,
+      );
 
-  factory ReservedIpCreatedLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpCreatedLinks(
-    droplets: (json['droplets'] as List?)?.map((e) => ActionLink.fromJson(e as Map<String, dynamic>)).toList(),
-    actions: (json['actions'] as List?)?.map((e) => ActionLink.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ReservedIpCreatedLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpCreatedLinks(
+            droplets: (json['droplets'] as List?)
+                ?.map((e) => ActionLink.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            actions: (json['actions'] as List?)
+                ?.map((e) => ActionLink.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (droplets case final value?) 'droplets': value.map((item) => item.toJson()).toList(),
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-  };
+        if (droplets case final value?)
+          'droplets': value.map((item) => item.toJson()).toList(),
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ReservedIpCreated implements SdkJsonModel {
@@ -243,26 +322,42 @@ class ReservedIpCreated implements SdkJsonModel {
 
   const ReservedIpCreated({this.reservedIp, this.links});
 
-  ReservedIpCreated Function({ReservedIp? reservedIp, ReservedIpCreatedLinks? links}) get copyWith => _copyWith;
+  ReservedIpCreated Function(
+      {ReservedIp? reservedIp,
+      ReservedIpCreatedLinks? links}) get copyWith => _copyWith;
 
   ReservedIpCreated _copyWith({
     Object? reservedIp = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => ReservedIpCreated(
-    reservedIp: identical(reservedIp, sdkOmittedValue) ? this.reservedIp : reservedIp as ReservedIp?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ReservedIpCreatedLinks?,
-  );
+  }) =>
+      ReservedIpCreated(
+        reservedIp: identical(reservedIp, sdkOmittedValue)
+            ? this.reservedIp
+            : reservedIp as ReservedIp?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ReservedIpCreatedLinks?,
+      );
 
-  factory ReservedIpCreated.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpCreated(
-    reservedIp: json['reserved_ip'] != null ? ReservedIp.fromJson(json['reserved_ip'] as Map<String, dynamic>) : null,
-    links: json['links'] != null ? ReservedIpCreatedLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ReservedIpCreated.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpCreated(
+            reservedIp: json['reserved_ip'] != null
+                ? ReservedIp.fromJson(
+                    json['reserved_ip'] as Map<String, dynamic>)
+                : null,
+            links: json['links'] != null
+                ? ReservedIpCreatedLinks.fromJson(
+                    json['links'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIp case final value?) 'reserved_ip': value.toJson(),
-    if (links case final value?) 'links': value.toJson(),
-  };
+        if (reservedIp case final value?) 'reserved_ip': value.toJson(),
+        if (links case final value?) 'links': value.toJson(),
+      };
 }
 
 sealed class ReservedIpDroplet extends SdkUnion {
@@ -271,11 +366,18 @@ sealed class ReservedIpDroplet extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = Droplet.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIpDropletDroplet(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ReservedIpDropletDroplet(value);
+        }
       } catch (_) {}
     }
-    if (json is Map) { return ReservedIpDropletMap(Map<String, Object?>.from(json)); }
-    try { return ReservedIpDropletDroplet(Droplet.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    if (json is Map) {
+      return ReservedIpDropletMap(Map<String, Object?>.from(json));
+    }
+    try {
+      return ReservedIpDropletDroplet(
+          Droplet.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for ReservedIpDroplet");
   }
 }
@@ -283,13 +385,15 @@ sealed class ReservedIpDroplet extends SdkUnion {
 final class ReservedIpDropletMap extends ReservedIpDroplet {
   final Map<String, Object?> value;
   const ReservedIpDropletMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ReservedIpDropletDroplet extends ReservedIpDroplet {
   final Droplet value;
   const ReservedIpDropletDroplet(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class ReservedIpList implements SdkJsonModel {
@@ -309,27 +413,43 @@ class ReservedIpList implements SdkJsonModel {
     Object? reservedIps = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ReservedIpList(
-    reservedIps: identical(reservedIps, sdkOmittedValue) ? this.reservedIps : reservedIps as List<ReservedIp>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      ReservedIpList(
+        reservedIps: identical(reservedIps, sdkOmittedValue)
+            ? this.reservedIps
+            : reservedIps as List<ReservedIp>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory ReservedIpList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpList(
-    reservedIps: (json['reserved_ips'] as List?)?.map((e) => ReservedIp.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory ReservedIpList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReservedIpList(
+        reservedIps: (json['reserved_ips'] as List?)
+            ?.map((e) => ReservedIp.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIps case final value?) 'reserved_ips': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (reservedIps case final value?)
+          'reserved_ips': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class ReservedIpResponse implements SdkJsonModel {
@@ -337,18 +457,28 @@ class ReservedIpResponse implements SdkJsonModel {
 
   const ReservedIpResponse({this.reservedIp});
 
-  ReservedIpResponse Function({ReservedIp? reservedIp}) get copyWith => _copyWith;
+  ReservedIpResponse Function({ReservedIp? reservedIp}) get copyWith =>
+      _copyWith;
 
-  ReservedIpResponse _copyWith({Object? reservedIp = sdkOmittedValue}) => ReservedIpResponse(
-    reservedIp: identical(reservedIp, sdkOmittedValue) ? this.reservedIp : reservedIp as ReservedIp?,
-  );
+  ReservedIpResponse _copyWith({Object? reservedIp = sdkOmittedValue}) =>
+      ReservedIpResponse(
+        reservedIp: identical(reservedIp, sdkOmittedValue)
+            ? this.reservedIp
+            : reservedIp as ReservedIp?,
+      );
 
-  factory ReservedIpResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpResponse(
-    reservedIp: json['reserved_ip'] != null ? ReservedIp.fromJson(json['reserved_ip'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ReservedIpResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpResponse(
+            reservedIp: json['reserved_ip'] != null
+                ? ReservedIp.fromJson(
+                    json['reserved_ip'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIp case final value?) 'reserved_ip': value.toJson(),
-  };
+        if (reservedIp case final value?) 'reserved_ip': value.toJson(),
+      };
 }

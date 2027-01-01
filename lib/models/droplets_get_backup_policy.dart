@@ -8,18 +8,28 @@ class DropletBackupPolicyResponse implements SdkJsonModel {
 
   const DropletBackupPolicyResponse({this.policy});
 
-  DropletBackupPolicyResponse Function({DropletBackupPolicyRecord? policy}) get copyWith => _copyWith;
+  DropletBackupPolicyResponse Function({DropletBackupPolicyRecord? policy})
+      get copyWith => _copyWith;
 
-  DropletBackupPolicyResponse _copyWith({Object? policy = sdkOmittedValue}) => DropletBackupPolicyResponse(
-    policy: identical(policy, sdkOmittedValue) ? this.policy : policy as DropletBackupPolicyRecord?,
-  );
+  DropletBackupPolicyResponse _copyWith({Object? policy = sdkOmittedValue}) =>
+      DropletBackupPolicyResponse(
+        policy: identical(policy, sdkOmittedValue)
+            ? this.policy
+            : policy as DropletBackupPolicyRecord?,
+      );
 
-  factory DropletBackupPolicyResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletBackupPolicyResponse(
-    policy: json['policy'] != null ? DropletBackupPolicyRecord.fromJson(json['policy'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DropletBackupPolicyResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletBackupPolicyResponse(
+            policy: json['policy'] != null
+                ? DropletBackupPolicyRecord.fromJson(
+                    json['policy'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (policy case final value?) 'policy': value.toJson(),
-  };
+        if (policy case final value?) 'policy': value.toJson(),
+      };
 }

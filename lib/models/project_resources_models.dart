@@ -10,20 +10,30 @@ class AssignedResourcesList implements SdkJsonModel {
 
   const AssignedResourcesList({this.resources});
 
-  AssignedResourcesList Function({List<Resource>? resources}) get copyWith => _copyWith;
+  AssignedResourcesList Function({List<Resource>? resources}) get copyWith =>
+      _copyWith;
 
-  AssignedResourcesList _copyWith({Object? resources = sdkOmittedValue}) => AssignedResourcesList(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<Resource>?,
-  );
+  AssignedResourcesList _copyWith({Object? resources = sdkOmittedValue}) =>
+      AssignedResourcesList(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<Resource>?,
+      );
 
-  factory AssignedResourcesList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AssignedResourcesList(
-    resources: (json['resources'] as List?)?.map((e) => Resource.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AssignedResourcesList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AssignedResourcesList(
+            resources: (json['resources'] as List?)
+                ?.map((e) => Resource.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resources case final value?) 'resources': value.map((item) => item.toJson()).toList(),
-  };
+        if (resources case final value?)
+          'resources': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ProjectAssignment implements SdkJsonModel {
@@ -33,20 +43,28 @@ class ProjectAssignment implements SdkJsonModel {
 
   const ProjectAssignment({this.resources});
 
-  ProjectAssignment Function({List<String>? resources}) get copyWith => _copyWith;
+  ProjectAssignment Function({List<String>? resources}) get copyWith =>
+      _copyWith;
 
-  ProjectAssignment _copyWith({Object? resources = sdkOmittedValue}) => ProjectAssignment(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<String>?,
-  );
+  ProjectAssignment _copyWith({Object? resources = sdkOmittedValue}) =>
+      ProjectAssignment(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<String>?,
+      );
 
-  factory ProjectAssignment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProjectAssignment(
-    resources: (json['resources'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ProjectAssignment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProjectAssignment(
+            resources:
+                (json['resources'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resources case final value?) 'resources': value,
-  };
+        if (resources case final value?) 'resources': value,
+      };
 }
 
 /// The links object contains the `self` object, which contains the resource relationship.
@@ -59,26 +77,31 @@ class ResourceLinks implements SdkJsonModel {
   ResourceLinks Function({String? self}) get copyWith => _copyWith;
 
   ResourceLinks _copyWith({Object? self = sdkOmittedValue}) => ResourceLinks(
-    self: identical(self, sdkOmittedValue) ? this.self : self as String?,
-  );
+        self: identical(self, sdkOmittedValue) ? this.self : self as String?,
+      );
 
-  factory ResourceLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResourceLinks(
-    self: json['self'] as String?,
-  ), json);
+  factory ResourceLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ResourceLinks(
+        self: json['self'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (self case final value?) 'self': value,
-  };
+        if (self case final value?) 'self': value,
+      };
 }
 
 class Resource implements SdkJsonModel {
   /// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
   final String? urn;
+
   /// A time value given in ISO8601 combined date and time format that represents when the project was created.
   final String? assignedAt;
+
   /// The links object contains the `self` object, which contains the resource relationship.
   final ResourceLinks? links;
+
   /// The status of assigning and fetching the resources.
   final ResourceStatus? status;
 
@@ -96,27 +119,40 @@ class Resource implements SdkJsonModel {
     Object? assignedAt = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => Resource(
-    urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
-    assignedAt: identical(assignedAt, sdkOmittedValue) ? this.assignedAt : assignedAt as String?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ResourceLinks?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ResourceStatus?,
-  );
+  }) =>
+      Resource(
+        urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
+        assignedAt: identical(assignedAt, sdkOmittedValue)
+            ? this.assignedAt
+            : assignedAt as String?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as ResourceLinks?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ResourceStatus?,
+      );
 
-  factory Resource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Resource(
-    urn: json['urn'] as String?,
-    assignedAt: json['assigned_at'] as String?,
-    links: json['links'] != null ? ResourceLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    status: json['status'] != null ? ResourceStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory Resource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Resource(
+        urn: json['urn'] as String?,
+        assignedAt: json['assigned_at'] as String?,
+        links: json['links'] != null
+            ? ResourceLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        status: json['status'] != null
+            ? ResourceStatus.fromJson(json['status'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (urn case final value?) 'urn': value,
-    if (assignedAt case final value?) 'assigned_at': value,
-    if (links case final value?) 'links': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (urn case final value?) 'urn': value,
+        if (assignedAt case final value?) 'assigned_at': value,
+        if (links case final value?) 'links': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 class ResourcesList implements SdkJsonModel {
@@ -127,31 +163,50 @@ class ResourcesList implements SdkJsonModel {
 
   const ResourcesList({this.resources, this.links, required this.meta});
 
-  ResourcesList Function({List<Resource>? resources, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  ResourcesList Function(
+      {List<Resource>? resources,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   ResourcesList _copyWith({
     Object? resources = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ResourcesList(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<Resource>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      ResourcesList(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<Resource>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory ResourcesList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResourcesList(
-    resources: (json['resources'] as List?)?.map((e) => Resource.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory ResourcesList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ResourcesList(
+        resources: (json['resources'] as List?)
+            ?.map((e) => Resource.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resources case final value?) 'resources': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (resources case final value?)
+          'resources': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

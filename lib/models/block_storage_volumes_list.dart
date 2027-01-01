@@ -11,34 +11,52 @@ class Volumes implements SdkJsonModel {
 
   const Volumes({required this.volumes, this.links, required this.meta});
 
-  Volumes Function({List<VolumeFull> volumes, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  Volumes Function(
+      {List<VolumeFull> volumes,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   Volumes _copyWith({
     Object? volumes = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => Volumes(
-    volumes: identical(volumes, sdkOmittedValue) ? this.volumes : volumes as List<VolumeFull>,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      Volumes(
+        volumes: identical(volumes, sdkOmittedValue)
+            ? this.volumes
+            : volumes as List<VolumeFull>,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory Volumes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Volumes(
-    volumes: sdkRequired<List<VolumeFull>>(
-      (json['volumes'] as List?)?.map((e) => VolumeFull.fromJson(e as Map<String, dynamic>)).toList(),
-      'volumes',
-    ),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory Volumes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Volumes(
+        volumes: sdkRequired<List<VolumeFull>>(
+          (json['volumes'] as List?)
+              ?.map((e) => VolumeFull.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'volumes',
+        ),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'volumes': volumes.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        'volumes': volumes.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

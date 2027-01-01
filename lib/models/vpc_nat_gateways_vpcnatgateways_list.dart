@@ -20,41 +20,55 @@ class VpcNatGateways implements SdkJsonModel {
     Object? vpcNatGateways = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => VpcNatGateways(
-    vpcNatGateways: identical(
-      vpcNatGateways,
-      sdkOmittedValue,
-    ) ? this.vpcNatGateways : vpcNatGateways as List<VpcNatGatewayGet>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      VpcNatGateways(
+        vpcNatGateways: identical(
+          vpcNatGateways,
+          sdkOmittedValue,
+        )
+            ? this.vpcNatGateways
+            : vpcNatGateways as List<VpcNatGatewayGet>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory VpcNatGateways.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcNatGateways(
-    vpcNatGateways: (json['vpc_nat_gateways'] as List?)?.map(
-      (e) => VpcNatGatewayGet.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory VpcNatGateways.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcNatGateways(
+        vpcNatGateways: (json['vpc_nat_gateways'] as List?)
+            ?.map((e) => VpcNatGatewayGet.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcNatGateways case final value?) 'vpc_nat_gateways': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (vpcNatGateways case final value?)
+          'vpc_nat_gateways': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 final class VpcnatgatewaysListRegion {
-
   final String value;
 
   const VpcnatgatewaysListRegion._(this.value);
 
-  factory VpcnatgatewaysListRegion.fromJson(String value) => VpcnatgatewaysListRegion._(value);
+  factory VpcnatgatewaysListRegion.fromJson(String value) =>
+      VpcnatgatewaysListRegion._(value);
 
   static const nyc1 = VpcnatgatewaysListRegion._('nyc1');
   static const nyc2 = VpcnatgatewaysListRegion._('nyc2');
@@ -74,21 +88,24 @@ final class VpcnatgatewaysListRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcnatgatewaysListRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcnatgatewaysListRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class VpcnatgatewaysListState {
-
   final String value;
 
   const VpcnatgatewaysListState._(this.value);
 
-  factory VpcnatgatewaysListState.fromJson(String value) => VpcnatgatewaysListState._(value);
+  factory VpcnatgatewaysListState.fromJson(String value) =>
+      VpcnatgatewaysListState._(value);
 
   static const new_ = VpcnatgatewaysListState._('new');
   static const provisioning = VpcnatgatewaysListState._('provisioning');
@@ -99,30 +116,36 @@ final class VpcnatgatewaysListState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcnatgatewaysListState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcnatgatewaysListState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class VpcnatgatewaysListType {
-
   final String value;
 
   const VpcnatgatewaysListType._(this.value);
 
-  factory VpcnatgatewaysListType.fromJson(String value) => VpcnatgatewaysListType._(value);
+  factory VpcnatgatewaysListType.fromJson(String value) =>
+      VpcnatgatewaysListType._(value);
 
   static const public = VpcnatgatewaysListType._('public');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcnatgatewaysListType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcnatgatewaysListType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

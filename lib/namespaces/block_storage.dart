@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class BlockStorageNamespace {
   final ClientConfig _config;
   BlockStorageNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the block storage volumes available on your account, send a GET request to `/v2/volumes`. ##
   /// Filtering Results ### By Region The `region` may be provided as query parameter in order to restrict results to
   /// volumes available in a specific region. For example: `/v2/volumes?region=nyc1` ### By Name It is also possible to
@@ -40,7 +41,8 @@ class BlockStorageNamespace {
   /// Attaching pre-formatted volumes to Droplets without support for auto-mounting is not recommended.
   Future<Volume> volumesCreate(
       {required VolumesCreateBody body, RequestOptions? requestOptions}) async {
-    return block_storage_methods.volumesCreate(_config, body: body, requestOptions: requestOptions);
+    return block_storage_methods.volumesCreate(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Block storage volumes may also be deleted by name by sending a DELETE request with the volume's **name** and the
@@ -85,7 +87,8 @@ class BlockStorageNamespace {
   /// To show information about a block storage volume, send a GET request to `/v2/volumes/$VOLUME_ID`.
   Future<Volume> volumesGet(
       {required String volumeId, RequestOptions? requestOptions}) async {
-    return block_storage_methods.volumesGet(_config, volumeId: volumeId, requestOptions: requestOptions);
+    return block_storage_methods.volumesGet(_config,
+        volumeId: volumeId, requestOptions: requestOptions);
   }
 
   /// To delete a block storage volume, destroying all data and removing it from your account, send a DELETE request to
@@ -94,7 +97,8 @@ class BlockStorageNamespace {
   /// data.
   Future<void> volumesDelete(
       {required String volumeId, RequestOptions? requestOptions}) async {
-    return block_storage_methods.volumesDelete(_config, volumeId: volumeId, requestOptions: requestOptions);
+    return block_storage_methods.volumesDelete(_config,
+        volumeId: volumeId, requestOptions: requestOptions);
   }
 
   /// To retrieve the snapshots that have been created from a volume, send a GET request to
@@ -127,5 +131,4 @@ class BlockStorageNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

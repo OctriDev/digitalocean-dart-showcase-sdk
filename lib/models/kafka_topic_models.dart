@@ -6,13 +6,16 @@ part of 'kafka_topic.dart';
 class KafkaTopicCreate implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String? name;
+
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
+
   /// The number of partitions available for the topic. On update, this value can only be increased.
   final int? partitionCount;
   final KafkaTopicConfig? config;
 
-  const KafkaTopicCreate({this.name, this.replicationFactor, this.partitionCount, this.config});
+  const KafkaTopicCreate(
+      {this.name, this.replicationFactor, this.partitionCount, this.config});
 
   KafkaTopicCreate Function({
     String? name,
@@ -26,40 +29,55 @@ class KafkaTopicCreate implements SdkJsonModel {
     Object? replicationFactor = sdkOmittedValue,
     Object? partitionCount = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => KafkaTopicCreate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    replicationFactor: identical(
-      replicationFactor,
-      sdkOmittedValue,
-    ) ? this.replicationFactor : replicationFactor as int?,
-    partitionCount: identical(partitionCount, sdkOmittedValue) ? this.partitionCount : partitionCount as int?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as KafkaTopicConfig?,
-  );
+  }) =>
+      KafkaTopicCreate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        replicationFactor: identical(
+          replicationFactor,
+          sdkOmittedValue,
+        )
+            ? this.replicationFactor
+            : replicationFactor as int?,
+        partitionCount: identical(partitionCount, sdkOmittedValue)
+            ? this.partitionCount
+            : partitionCount as int?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as KafkaTopicConfig?,
+      );
 
-  factory KafkaTopicCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaTopicCreate(
-    name: json['name'] as String?,
-    replicationFactor: (json['replication_factor'] as num?)?.toInt(),
-    partitionCount: (json['partition_count'] as num?)?.toInt(),
-    config: json['config'] != null ? KafkaTopicConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-  ), json);
+  factory KafkaTopicCreate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KafkaTopicCreate(
+            name: json['name'] as String?,
+            replicationFactor: (json['replication_factor'] as num?)?.toInt(),
+            partitionCount: (json['partition_count'] as num?)?.toInt(),
+            config: json['config'] != null
+                ? KafkaTopicConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (replicationFactor case final value?) 'replication_factor': value,
-    if (partitionCount case final value?) 'partition_count': value,
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (replicationFactor case final value?) 'replication_factor': value,
+        if (partitionCount case final value?) 'partition_count': value,
+        if (config case final value?) 'config': value.toJson(),
+      };
 }
 
 class KafkaTopicUpdate implements SdkJsonModel {
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
+
   /// The number of partitions available for the topic. On update, this value can only be increased.
   final int? partitionCount;
   final KafkaTopicConfig? config;
 
-  const KafkaTopicUpdate({this.replicationFactor, this.partitionCount, this.config});
+  const KafkaTopicUpdate(
+      {this.replicationFactor, this.partitionCount, this.config});
 
   KafkaTopicUpdate Function({
     int? replicationFactor,
@@ -71,25 +89,38 @@ class KafkaTopicUpdate implements SdkJsonModel {
     Object? replicationFactor = sdkOmittedValue,
     Object? partitionCount = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => KafkaTopicUpdate(
-    replicationFactor: identical(
-      replicationFactor,
-      sdkOmittedValue,
-    ) ? this.replicationFactor : replicationFactor as int?,
-    partitionCount: identical(partitionCount, sdkOmittedValue) ? this.partitionCount : partitionCount as int?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as KafkaTopicConfig?,
-  );
+  }) =>
+      KafkaTopicUpdate(
+        replicationFactor: identical(
+          replicationFactor,
+          sdkOmittedValue,
+        )
+            ? this.replicationFactor
+            : replicationFactor as int?,
+        partitionCount: identical(partitionCount, sdkOmittedValue)
+            ? this.partitionCount
+            : partitionCount as int?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as KafkaTopicConfig?,
+      );
 
-  factory KafkaTopicUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaTopicUpdate(
-    replicationFactor: (json['replication_factor'] as num?)?.toInt(),
-    partitionCount: (json['partition_count'] as num?)?.toInt(),
-    config: json['config'] != null ? KafkaTopicConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-  ), json);
+  factory KafkaTopicUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KafkaTopicUpdate(
+            replicationFactor: (json['replication_factor'] as num?)?.toInt(),
+            partitionCount: (json['partition_count'] as num?)?.toInt(),
+            config: json['config'] != null
+                ? KafkaTopicConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (replicationFactor case final value?) 'replication_factor': value,
-    if (partitionCount case final value?) 'partition_count': value,
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (replicationFactor case final value?) 'replication_factor': value,
+        if (partitionCount case final value?) 'partition_count': value,
+        if (config case final value?) 'config': value.toJson(),
+      };
 }

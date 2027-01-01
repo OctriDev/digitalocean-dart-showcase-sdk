@@ -9,29 +9,40 @@ class ApprovalDecision implements SdkJsonModel {
 
   const ApprovalDecision({required this.decision});
 
-  ApprovalDecision Function({ApprovalDecisionDecision decision}) get copyWith => _copyWith;
+  ApprovalDecision Function({ApprovalDecisionDecision decision}) get copyWith =>
+      _copyWith;
 
-  ApprovalDecision _copyWith({Object? decision = sdkOmittedValue}) => ApprovalDecision(
-    decision: identical(decision, sdkOmittedValue) ? this.decision : decision as ApprovalDecisionDecision,
-  );
+  ApprovalDecision _copyWith({Object? decision = sdkOmittedValue}) =>
+      ApprovalDecision(
+        decision: identical(decision, sdkOmittedValue)
+            ? this.decision
+            : decision as ApprovalDecisionDecision,
+      );
 
-  factory ApprovalDecision.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApprovalDecision(
-    decision: sdkRequired<ApprovalDecisionDecision>(
-      json['decision'] != null ? ApprovalDecisionDecision.fromJson(json['decision'] as String) : null,
-      'decision',
-    ),
-  ), json);
+  factory ApprovalDecision.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApprovalDecision(
+            decision: sdkRequired<ApprovalDecisionDecision>(
+              json['decision'] != null
+                  ? ApprovalDecisionDecision.fromJson(
+                      json['decision'] as String)
+                  : null,
+              'decision',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'decision': decision.toJson(),
-  };
+        'decision': decision.toJson(),
+      };
 }
 
 class ApprovalDecisionResponse implements SdkJsonModel {
   /// The approval ID.
   final String? id;
   final ApprovalDecisionResponseStatus? status;
+
   /// Repeat an approved call with the same arguments before this time.
   final String? expiresAt;
 
@@ -47,38 +58,53 @@ class ApprovalDecisionResponse implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => ApprovalDecisionResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApprovalDecisionResponseStatus?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      ApprovalDecisionResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApprovalDecisionResponseStatus?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory ApprovalDecisionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApprovalDecisionResponse(
-    id: json['id'] as String?,
-    status: json['status'] != null ? ApprovalDecisionResponseStatus.fromJson(json['status'] as String) : null,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory ApprovalDecisionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApprovalDecisionResponse(
+            id: json['id'] as String?,
+            status: json['status'] != null
+                ? ApprovalDecisionResponseStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }
 
 /// Describes why a request or tool call failed and whether retrying can help.
 class ErrorEnvelope implements SdkJsonModel {
   /// The failure class. Branch on this value rather than on `message`, which may change.
   final ErrorEnvelopeClass? class_;
+
   /// A human-readable explanation that is safe to show to an agent or end user.
   final String? message;
+
   /// Whether retrying the same request later can succeed.
   final bool? retriable;
+
   /// The suggested next step.
   final ErrorEnvelopeRecoveryHint? recoveryHint;
 
-  const ErrorEnvelope({this.class_, this.message, this.retriable, this.recoveryHint});
+  const ErrorEnvelope(
+      {this.class_, this.message, this.retriable, this.recoveryHint});
 
   ErrorEnvelope Function({
     ErrorEnvelopeClass? class_,
@@ -92,32 +118,46 @@ class ErrorEnvelope implements SdkJsonModel {
     Object? message = sdkOmittedValue,
     Object? retriable = sdkOmittedValue,
     Object? recoveryHint = sdkOmittedValue,
-  }) => ErrorEnvelope(
-    class_: identical(class_, sdkOmittedValue) ? this.class_ : class_ as ErrorEnvelopeClass?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    retriable: identical(retriable, sdkOmittedValue) ? this.retriable : retriable as bool?,
-    recoveryHint: identical(
-      recoveryHint,
-      sdkOmittedValue,
-    ) ? this.recoveryHint : recoveryHint as ErrorEnvelopeRecoveryHint?,
-  );
+  }) =>
+      ErrorEnvelope(
+        class_: identical(class_, sdkOmittedValue)
+            ? this.class_
+            : class_ as ErrorEnvelopeClass?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        retriable: identical(retriable, sdkOmittedValue)
+            ? this.retriable
+            : retriable as bool?,
+        recoveryHint: identical(
+          recoveryHint,
+          sdkOmittedValue,
+        )
+            ? this.recoveryHint
+            : recoveryHint as ErrorEnvelopeRecoveryHint?,
+      );
 
-  factory ErrorEnvelope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErrorEnvelope(
-    class_: json['class'] != null ? ErrorEnvelopeClass.fromJson(json['class'] as String) : null,
-    message: json['message'] as String?,
-    retriable: json['retriable'] as bool?,
-    recoveryHint: json['recovery_hint'] != null
-      ? ErrorEnvelopeRecoveryHint.fromJson(json['recovery_hint'] as String)
-      : null,
-  ), json);
+  factory ErrorEnvelope.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ErrorEnvelope(
+        class_: json['class'] != null
+            ? ErrorEnvelopeClass.fromJson(json['class'] as String)
+            : null,
+        message: json['message'] as String?,
+        retriable: json['retriable'] as bool?,
+        recoveryHint: json['recovery_hint'] != null
+            ? ErrorEnvelopeRecoveryHint.fromJson(
+                json['recovery_hint'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (class_ case final value?) 'class': value.toJson(),
-    if (message case final value?) 'message': value,
-    if (retriable case final value?) 'retriable': value,
-    if (recoveryHint case final value?) 'recovery_hint': value.toJson(),
-  };
+        if (class_ case final value?) 'class': value.toJson(),
+        if (message case final value?) 'message': value,
+        if (retriable case final value?) 'retriable': value,
+        if (recoveryHint case final value?) 'recovery_hint': value.toJson(),
+      };
 }
 
 sealed class Forbidden extends SdkUnion {
@@ -128,7 +168,9 @@ sealed class Forbidden extends SdkUnion {
         () => ForbiddenToolResultError(ToolResultError.fromJson(json)),
         () => ForbiddenApiError(ApiError.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for Forbidden");
   }
@@ -137,26 +179,32 @@ sealed class Forbidden extends SdkUnion {
 final class ForbiddenToolResultError extends Forbidden {
   final ToolResultError value;
   const ForbiddenToolResultError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ForbiddenApiError extends Forbidden {
   final ApiError value;
   const ForbiddenApiError(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// The result of one tool call. Check `status` before reading `output`. A call that needs approval, authorization, or
 /// connection setup fails with a `_meta.status` that names the step to complete.
 class ToolResult implements SdkJsonModel {
   final ToolResultStatus status;
+
   /// The tool's JSON output. Present when `status` is `succeeded`. Its shape is the tool's output schema, or the output
   /// view bound to the tool in the session.
   final Map<String, Object?>? output;
+
   /// Describes why a request or tool call failed and whether retrying can help.
   final ErrorEnvelope? error;
+
   /// A unique identifier for this call. Include it when contacting support.
   final String callId;
+
   /// Additional result metadata. Keys include:
   /// - `status`: `requires_approval`, `requires_authorization`, or
   ///   `requires_connection_configuration` when the call stopped before
@@ -170,7 +218,12 @@ class ToolResult implements SdkJsonModel {
   /// - `output_view`: the output view applied to the result.
   final Map<String, Object?>? meta;
 
-  const ToolResult({required this.status, this.output, this.error, required this.callId, this.meta});
+  const ToolResult(
+      {required this.status,
+      this.output,
+      this.error,
+      required this.callId,
+      this.meta});
 
   ToolResult Function({
     ToolResultStatus status,
@@ -186,48 +239,69 @@ class ToolResult implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? callId = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ToolResult(
-    status: identical(status, sdkOmittedValue) ? this.status : status as ToolResultStatus,
-    output: identical(output, sdkOmittedValue) ? this.output : output as Map<String, Object?>?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as ErrorEnvelope?,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as Map<String, Object?>?,
-  );
+  }) =>
+      ToolResult(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ToolResultStatus,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as Map<String, Object?>?,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ErrorEnvelope?,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as Map<String, Object?>?,
+      );
 
-  factory ToolResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolResult(
-    status: sdkRequired<ToolResultStatus>(
-      json['status'] != null ? ToolResultStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    output: json['output'] == null
-      ? null
-      : Map<String, dynamic>.from(json['output'] as Map).map((key, value) => MapEntry(key, value)),
-    error: json['error'] != null ? ErrorEnvelope.fromJson(json['error'] as Map<String, dynamic>) : null,
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-    meta: json['_meta'] == null
-      ? null
-      : Map<String, dynamic>.from(json['_meta'] as Map).map((key, value) => MapEntry(key, value)),
-  ), json);
+  factory ToolResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolResult(
+        status: sdkRequired<ToolResultStatus>(
+          json['status'] != null
+              ? ToolResultStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        output: json['output'] == null
+            ? null
+            : Map<String, dynamic>.from(json['output'] as Map)
+                .map((key, value) => MapEntry(key, value)),
+        error: json['error'] != null
+            ? ErrorEnvelope.fromJson(json['error'] as Map<String, dynamic>)
+            : null,
+        callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+        meta: json['_meta'] == null
+            ? null
+            : Map<String, dynamic>.from(json['_meta'] as Map)
+                .map((key, value) => MapEntry(key, value)),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-    if (output case final value?) 'output': value,
-    if (error case final value?) 'error': value.toJson(),
-    'call_id': callId,
-    if (meta case final value?) '_meta': value,
-  };
+        'status': status.toJson(),
+        if (output case final value?) 'output': value,
+        if (error case final value?) 'error': value.toJson(),
+        'call_id': callId,
+        if (meta case final value?) '_meta': value,
+      };
 }
 
 /// A failed request. The body has the same shape as a failed tool result.
 class ToolResultError implements SdkJsonModel {
   final ToolResultErrorStatus status;
+
   /// Describes why a request or tool call failed and whether retrying can help.
   final ErrorEnvelope error;
+
   /// A unique identifier for this request, when one was assigned.
   final String callId;
 
-  const ToolResultError({required this.status, required this.error, required this.callId});
+  const ToolResultError(
+      {required this.status, required this.error, required this.callId});
 
   ToolResultError Function({
     ToolResultErrorStatus status,
@@ -239,28 +313,40 @@ class ToolResultError implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? error = sdkOmittedValue,
     Object? callId = sdkOmittedValue,
-  }) => ToolResultError(
-    status: identical(status, sdkOmittedValue) ? this.status : status as ToolResultErrorStatus,
-    error: identical(error, sdkOmittedValue) ? this.error : error as ErrorEnvelope,
-    callId: identical(callId, sdkOmittedValue) ? this.callId : callId as String,
-  );
+  }) =>
+      ToolResultError(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ToolResultErrorStatus,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as ErrorEnvelope,
+        callId:
+            identical(callId, sdkOmittedValue) ? this.callId : callId as String,
+      );
 
-  factory ToolResultError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolResultError(
-    status: sdkRequired<ToolResultErrorStatus>(
-      json['status'] != null ? ToolResultErrorStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    error: sdkRequired<ErrorEnvelope>(
-      json['error'] != null ? ErrorEnvelope.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-    callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
-  ), json);
+  factory ToolResultError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolResultError(
+        status: sdkRequired<ToolResultErrorStatus>(
+          json['status'] != null
+              ? ToolResultErrorStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        error: sdkRequired<ErrorEnvelope>(
+          json['error'] != null
+              ? ErrorEnvelope.fromJson(json['error'] as Map<String, dynamic>)
+              : null,
+          'error',
+        ),
+        callId: sdkRequired<String>(json['call_id'] as String?, 'call_id'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-    'error': error.toJson(),
-    'call_id': callId,
-  };
+        'status': status.toJson(),
+        'error': error.toJson(),
+        'call_id': callId,
+      };
 }

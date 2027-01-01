@@ -68,64 +68,93 @@ class AppsInstanceSize implements SdkJsonModel {
     Object? tierUpgradeTo = sdkOmittedValue,
     Object? usdPerMonth = sdkOmittedValue,
     Object? usdPerSecond = sdkOmittedValue,
-  }) => AppsInstanceSize(
-    bandwidthAllowanceGib: identical(
-      bandwidthAllowanceGib,
-      sdkOmittedValue,
-    ) ? this.bandwidthAllowanceGib : bandwidthAllowanceGib as String?,
-    cpuType: identical(cpuType, sdkOmittedValue) ? this.cpuType : cpuType as InstanceSizeCpuType?,
-    cpus: identical(cpus, sdkOmittedValue) ? this.cpus : cpus as String?,
-    deprecationIntent: identical(
-      deprecationIntent,
-      sdkOmittedValue,
-    ) ? this.deprecationIntent : deprecationIntent as bool?,
-    memoryBytes: identical(memoryBytes, sdkOmittedValue) ? this.memoryBytes : memoryBytes as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    scalable: identical(scalable, sdkOmittedValue) ? this.scalable : scalable as bool?,
-    singleInstanceOnly: identical(
-      singleInstanceOnly,
-      sdkOmittedValue,
-    ) ? this.singleInstanceOnly : singleInstanceOnly as bool?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    tierDowngradeTo: identical(tierDowngradeTo, sdkOmittedValue) ? this.tierDowngradeTo : tierDowngradeTo as String?,
-    tierSlug: identical(tierSlug, sdkOmittedValue) ? this.tierSlug : tierSlug as String?,
-    tierUpgradeTo: identical(tierUpgradeTo, sdkOmittedValue) ? this.tierUpgradeTo : tierUpgradeTo as String?,
-    usdPerMonth: identical(usdPerMonth, sdkOmittedValue) ? this.usdPerMonth : usdPerMonth as String?,
-    usdPerSecond: identical(usdPerSecond, sdkOmittedValue) ? this.usdPerSecond : usdPerSecond as String?,
-  );
+  }) =>
+      AppsInstanceSize(
+        bandwidthAllowanceGib: identical(
+          bandwidthAllowanceGib,
+          sdkOmittedValue,
+        )
+            ? this.bandwidthAllowanceGib
+            : bandwidthAllowanceGib as String?,
+        cpuType: identical(cpuType, sdkOmittedValue)
+            ? this.cpuType
+            : cpuType as InstanceSizeCpuType?,
+        cpus: identical(cpus, sdkOmittedValue) ? this.cpus : cpus as String?,
+        deprecationIntent: identical(
+          deprecationIntent,
+          sdkOmittedValue,
+        )
+            ? this.deprecationIntent
+            : deprecationIntent as bool?,
+        memoryBytes: identical(memoryBytes, sdkOmittedValue)
+            ? this.memoryBytes
+            : memoryBytes as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        scalable: identical(scalable, sdkOmittedValue)
+            ? this.scalable
+            : scalable as bool?,
+        singleInstanceOnly: identical(
+          singleInstanceOnly,
+          sdkOmittedValue,
+        )
+            ? this.singleInstanceOnly
+            : singleInstanceOnly as bool?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        tierDowngradeTo: identical(tierDowngradeTo, sdkOmittedValue)
+            ? this.tierDowngradeTo
+            : tierDowngradeTo as String?,
+        tierSlug: identical(tierSlug, sdkOmittedValue)
+            ? this.tierSlug
+            : tierSlug as String?,
+        tierUpgradeTo: identical(tierUpgradeTo, sdkOmittedValue)
+            ? this.tierUpgradeTo
+            : tierUpgradeTo as String?,
+        usdPerMonth: identical(usdPerMonth, sdkOmittedValue)
+            ? this.usdPerMonth
+            : usdPerMonth as String?,
+        usdPerSecond: identical(usdPerSecond, sdkOmittedValue)
+            ? this.usdPerSecond
+            : usdPerSecond as String?,
+      );
 
-  factory AppsInstanceSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsInstanceSize(
-    bandwidthAllowanceGib: json['bandwidth_allowance_gib'] as String?,
-    cpuType: json['cpu_type'] != null ? InstanceSizeCpuType.fromJson(json['cpu_type'] as String) : null,
-    cpus: json['cpus'] as String?,
-    deprecationIntent: json['deprecation_intent'] as bool?,
-    memoryBytes: json['memory_bytes'] as String?,
-    name: json['name'] as String?,
-    scalable: json['scalable'] as bool?,
-    singleInstanceOnly: json['single_instance_only'] as bool?,
-    slug: json['slug'] as String?,
-    tierDowngradeTo: json['tier_downgrade_to'] as String?,
-    tierSlug: json['tier_slug'] as String?,
-    tierUpgradeTo: json['tier_upgrade_to'] as String?,
-    usdPerMonth: json['usd_per_month'] as String?,
-    usdPerSecond: json['usd_per_second'] as String?,
-  ), json);
+  factory AppsInstanceSize.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsInstanceSize(
+            bandwidthAllowanceGib: json['bandwidth_allowance_gib'] as String?,
+            cpuType: json['cpu_type'] != null
+                ? InstanceSizeCpuType.fromJson(json['cpu_type'] as String)
+                : null,
+            cpus: json['cpus'] as String?,
+            deprecationIntent: json['deprecation_intent'] as bool?,
+            memoryBytes: json['memory_bytes'] as String?,
+            name: json['name'] as String?,
+            scalable: json['scalable'] as bool?,
+            singleInstanceOnly: json['single_instance_only'] as bool?,
+            slug: json['slug'] as String?,
+            tierDowngradeTo: json['tier_downgrade_to'] as String?,
+            tierSlug: json['tier_slug'] as String?,
+            tierUpgradeTo: json['tier_upgrade_to'] as String?,
+            usdPerMonth: json['usd_per_month'] as String?,
+            usdPerSecond: json['usd_per_second'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bandwidthAllowanceGib case final value?) 'bandwidth_allowance_gib': value,
-    if (cpuType case final value?) 'cpu_type': value.toJson(),
-    if (cpus case final value?) 'cpus': value,
-    if (deprecationIntent case final value?) 'deprecation_intent': value,
-    if (memoryBytes case final value?) 'memory_bytes': value,
-    if (name case final value?) 'name': value,
-    if (scalable case final value?) 'scalable': value,
-    if (singleInstanceOnly case final value?) 'single_instance_only': value,
-    if (slug case final value?) 'slug': value,
-    if (tierDowngradeTo case final value?) 'tier_downgrade_to': value,
-    if (tierSlug case final value?) 'tier_slug': value,
-    if (tierUpgradeTo case final value?) 'tier_upgrade_to': value,
-    if (usdPerMonth case final value?) 'usd_per_month': value,
-    if (usdPerSecond case final value?) 'usd_per_second': value,
-  };
+        if (bandwidthAllowanceGib case final value?)
+          'bandwidth_allowance_gib': value,
+        if (cpuType case final value?) 'cpu_type': value.toJson(),
+        if (cpus case final value?) 'cpus': value,
+        if (deprecationIntent case final value?) 'deprecation_intent': value,
+        if (memoryBytes case final value?) 'memory_bytes': value,
+        if (name case final value?) 'name': value,
+        if (scalable case final value?) 'scalable': value,
+        if (singleInstanceOnly case final value?) 'single_instance_only': value,
+        if (slug case final value?) 'slug': value,
+        if (tierDowngradeTo case final value?) 'tier_downgrade_to': value,
+        if (tierSlug case final value?) 'tier_slug': value,
+        if (tierUpgradeTo case final value?) 'tier_upgrade_to': value,
+        if (usdPerMonth case final value?) 'usd_per_month': value,
+        if (usdPerSecond case final value?) 'usd_per_second': value,
+      };
 }

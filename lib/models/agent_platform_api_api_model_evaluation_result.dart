@@ -8,12 +8,14 @@ class ApiModelEvaluationResult implements SdkJsonModel {
   final String? candidateModelName;
   final String? candidateModelUuid;
   final String? candidateRoutedTask;
+
   /// Which pass over this dataset row produced this result, 1-indexed (1 =
   /// first pass). Always 0 (and omitted from JSON) when the run's epochs is 1
   /// (the default) — per-attempt epoch numbering doesn't apply to
   /// single-pass runs. When epochs &gt; 1, this always reflects epoch 1 (see
   /// epoch_results below).
   final int? epoch;
+
   /// Present only when the run's epochs &gt; 1: every pass over this row —
   /// including epoch 1, duplicated here for convenience — keyed by
   /// 1-indexed "epoch1"/"epoch2"/"epoch3" labels. Mirrors the shape of the
@@ -23,12 +25,16 @@ class ApiModelEvaluationResult implements SdkJsonModel {
   /// difference when epochs &gt; 1.
   final Map<String, ApiModelEvaluationEpochAttempt>? epochResults;
   final String? groundTruth;
+
   /// The input query sent to the candidate model.
   final String? input;
+
   /// Per-metric scores and judge reasoning for this prompt.
   final List<ApiEvaluationMetricResult>? metricResults;
+
   /// The response from the candidate model.
   final String? output;
+
   /// Which dataset row this result came from. Multiple results share a
   /// row_number when epochs &gt; 1: one per pass over that row.
   final int? rowNumber;
@@ -70,62 +76,92 @@ class ApiModelEvaluationResult implements SdkJsonModel {
     Object? metricResults = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? rowNumber = sdkOmittedValue,
-  }) => ApiModelEvaluationResult(
-    candidateModelName: identical(
-      candidateModelName,
-      sdkOmittedValue,
-    ) ? this.candidateModelName : candidateModelName as String?,
-    candidateModelUuid: identical(
-      candidateModelUuid,
-      sdkOmittedValue,
-    ) ? this.candidateModelUuid : candidateModelUuid as String?,
-    candidateRoutedTask: identical(
-      candidateRoutedTask,
-      sdkOmittedValue,
-    ) ? this.candidateRoutedTask : candidateRoutedTask as String?,
-    epoch: identical(epoch, sdkOmittedValue) ? this.epoch : epoch as int?,
-    epochResults: identical(
-      epochResults,
-      sdkOmittedValue,
-    ) ? this.epochResults : epochResults as Map<String, ApiModelEvaluationEpochAttempt>?,
-    groundTruth: identical(groundTruth, sdkOmittedValue) ? this.groundTruth : groundTruth as String?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as String?,
-    metricResults: identical(
-      metricResults,
-      sdkOmittedValue,
-    ) ? this.metricResults : metricResults as List<ApiEvaluationMetricResult>?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String?,
-    rowNumber: identical(rowNumber, sdkOmittedValue) ? this.rowNumber : rowNumber as int?,
-  );
+  }) =>
+      ApiModelEvaluationResult(
+        candidateModelName: identical(
+          candidateModelName,
+          sdkOmittedValue,
+        )
+            ? this.candidateModelName
+            : candidateModelName as String?,
+        candidateModelUuid: identical(
+          candidateModelUuid,
+          sdkOmittedValue,
+        )
+            ? this.candidateModelUuid
+            : candidateModelUuid as String?,
+        candidateRoutedTask: identical(
+          candidateRoutedTask,
+          sdkOmittedValue,
+        )
+            ? this.candidateRoutedTask
+            : candidateRoutedTask as String?,
+        epoch: identical(epoch, sdkOmittedValue) ? this.epoch : epoch as int?,
+        epochResults: identical(
+          epochResults,
+          sdkOmittedValue,
+        )
+            ? this.epochResults
+            : epochResults as Map<String, ApiModelEvaluationEpochAttempt>?,
+        groundTruth: identical(groundTruth, sdkOmittedValue)
+            ? this.groundTruth
+            : groundTruth as String?,
+        input:
+            identical(input, sdkOmittedValue) ? this.input : input as String?,
+        metricResults: identical(
+          metricResults,
+          sdkOmittedValue,
+        )
+            ? this.metricResults
+            : metricResults as List<ApiEvaluationMetricResult>?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as String?,
+        rowNumber: identical(rowNumber, sdkOmittedValue)
+            ? this.rowNumber
+            : rowNumber as int?,
+      );
 
-  factory ApiModelEvaluationResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelEvaluationResult(
-    candidateModelName: json['candidate_model_name'] as String?,
-    candidateModelUuid: json['candidate_model_uuid'] as String?,
-    candidateRoutedTask: json['candidate_routed_task'] as String?,
-    epoch: (json['epoch'] as num?)?.toInt(),
-    epochResults: json['epoch_results'] == null ? null : Map<String, dynamic>.from(json['epoch_results'] as Map).map(
-      (key, value) => MapEntry(key, ApiModelEvaluationEpochAttempt.fromJson(value as Map<String, dynamic>))
-    ),
-    groundTruth: json['ground_truth'] as String?,
-    input: json['input'] as String?,
-    metricResults: (json['metric_results'] as List?)?.map(
-      (e) => ApiEvaluationMetricResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    output: json['output'] as String?,
-    rowNumber: (json['row_number'] as num?)?.toInt(),
-  ), json);
+  factory ApiModelEvaluationResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelEvaluationResult(
+            candidateModelName: json['candidate_model_name'] as String?,
+            candidateModelUuid: json['candidate_model_uuid'] as String?,
+            candidateRoutedTask: json['candidate_routed_task'] as String?,
+            epoch: (json['epoch'] as num?)?.toInt(),
+            epochResults: json['epoch_results'] == null
+                ? null
+                : Map<String, dynamic>.from(json['epoch_results'] as Map).map(
+                    (key, value) => MapEntry(
+                        key,
+                        ApiModelEvaluationEpochAttempt.fromJson(
+                            value as Map<String, dynamic>))),
+            groundTruth: json['ground_truth'] as String?,
+            input: json['input'] as String?,
+            metricResults: (json['metric_results'] as List?)
+                ?.map((e) => ApiEvaluationMetricResult.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            output: json['output'] as String?,
+            rowNumber: (json['row_number'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (candidateModelName case final value?) 'candidate_model_name': value,
-    if (candidateModelUuid case final value?) 'candidate_model_uuid': value,
-    if (candidateRoutedTask case final value?) 'candidate_routed_task': value,
-    if (epoch case final value?) 'epoch': value,
-    if (epochResults case final value?) 'epoch_results': value.map((key, value) => MapEntry(key, value.toJson())),
-    if (groundTruth case final value?) 'ground_truth': value,
-    if (input case final value?) 'input': value,
-    if (metricResults case final value?) 'metric_results': value.map((item) => item.toJson()).toList(),
-    if (output case final value?) 'output': value,
-    if (rowNumber case final value?) 'row_number': value,
-  };
+        if (candidateModelName case final value?) 'candidate_model_name': value,
+        if (candidateModelUuid case final value?) 'candidate_model_uuid': value,
+        if (candidateRoutedTask case final value?)
+          'candidate_routed_task': value,
+        if (epoch case final value?) 'epoch': value,
+        if (epochResults case final value?)
+          'epoch_results':
+              value.map((key, value) => MapEntry(key, value.toJson())),
+        if (groundTruth case final value?) 'ground_truth': value,
+        if (input case final value?) 'input': value,
+        if (metricResults case final value?)
+          'metric_results': value.map((item) => item.toJson()).toList(),
+        if (output case final value?) 'output': value,
+        if (rowNumber case final value?) 'row_number': value,
+      };
 }

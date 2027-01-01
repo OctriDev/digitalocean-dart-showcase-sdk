@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class MonitoringNamespace {
   final ClientConfig _config;
   MonitoringNamespace(ClientConfig config) : _config = config;
+
   /// Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
   /// request to `/v2/monitoring/alerts`.
   Future<MonitoringListAlertPolicyResponse> listAlertPolicy(
@@ -53,7 +54,8 @@ class MonitoringNamespace {
   /// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
   Future<AlertPolicyResponse> getAlertPolicy(
       {required String alertUuid, RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringGetAlertPolicy(_config, alertUuid: alertUuid, requestOptions: requestOptions);
+    return monitoring_methods.monitoringGetAlertPolicy(_config,
+        alertUuid: alertUuid, requestOptions: requestOptions);
   }
 
   /// Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
@@ -567,7 +569,8 @@ class MonitoringNamespace {
       required String start,
       required String end,
       RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
+    return monitoring_methods
+        .monitoringGetLbFrontendTlsConnectionsExceedingRateLimit(
       _config,
       lbId: lbId,
       start: start,
@@ -807,7 +810,8 @@ class MonitoringNamespace {
       required String start,
       required String end,
       RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
+    return monitoring_methods
+        .monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
       _config,
       autoscalePoolId: autoscalePoolId,
       start: start,
@@ -839,7 +843,8 @@ class MonitoringNamespace {
       required String start,
       required String end,
       RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringGetDropletAutoscaleCurrentMemoryUtilization(
+    return monitoring_methods
+        .monitoringGetDropletAutoscaleCurrentMemoryUtilization(
       _config,
       autoscalePoolId: autoscalePoolId,
       start: start,
@@ -855,7 +860,8 @@ class MonitoringNamespace {
       required String start,
       required String end,
       RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringGetDropletAutoscaleTargetMemoryUtilization(
+    return monitoring_methods
+        .monitoringGetDropletAutoscaleTargetMemoryUtilization(
       _config,
       autoscalePoolId: autoscalePoolId,
       start: start,
@@ -1077,7 +1083,8 @@ class MonitoringNamespace {
   /// To list all logging destinations, send a GET request to `/v2/monitoring/sinks/destinations`.
   Future<MonitoringListDestinations> listDestinations(
       {RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringListDestinations(_config, requestOptions: requestOptions);
+    return monitoring_methods.monitoringListDestinations(_config,
+        requestOptions: requestOptions);
   }
 
   /// To get the details of a destination, send a GET request to
@@ -1141,20 +1148,22 @@ class MonitoringNamespace {
   /// To list all sinks, send a GET request to `/v2/monitoring/sinks`.
   Future<ListSinks> listSinks(
       {String? resourceId, RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringListSinks(_config, resourceId: resourceId, requestOptions: requestOptions);
+    return monitoring_methods.monitoringListSinks(_config,
+        resourceId: resourceId, requestOptions: requestOptions);
   }
 
   /// To get the details of a sink (resources and destination), send a GET request to
   /// `/v2/monitoring/sinks/${sink_uuid}`.
   Future<Sinks> getSink(
       {required String sinkUuid, RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringGetSink(_config, sinkUuid: sinkUuid, requestOptions: requestOptions);
+    return monitoring_methods.monitoringGetSink(_config,
+        sinkUuid: sinkUuid, requestOptions: requestOptions);
   }
 
   /// To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`.
   Future<void> deleteSink(
       {required String sinkUuid, RequestOptions? requestOptions}) async {
-    return monitoring_methods.monitoringDeleteSink(_config, sinkUuid: sinkUuid, requestOptions: requestOptions);
+    return monitoring_methods.monitoringDeleteSink(_config,
+        sinkUuid: sinkUuid, requestOptions: requestOptions);
   }
-
 }

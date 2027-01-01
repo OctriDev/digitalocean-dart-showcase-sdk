@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class FirewallsNamespace {
   final ClientConfig _config;
   FirewallsNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the firewalls available on your account, send a GET request to `/v2/firewalls`.
   Future<ListFirewallsResponse> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return firewalls_methods.firewallsList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return firewalls_methods.firewallsList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// Creates a firewall with access rules for controlling traffic to and from attached resources. Provide `name` and at
@@ -20,13 +22,15 @@ class FirewallsNamespace {
   /// outbound access rule.
   Future<CreateFirewallResponse> create(
       {FirewallRequest? body, RequestOptions? requestOptions}) async {
-    return firewalls_methods.firewallsCreate(_config, body: body, requestOptions: requestOptions);
+    return firewalls_methods.firewallsCreate(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To show information about an existing firewall, send a GET request to `/v2/firewalls/$FIREWALL_ID`.
   Future<GetFirewallResponse> get(
       {required String firewallId, RequestOptions? requestOptions}) async {
-    return firewalls_methods.firewallsGet(_config, firewallId: firewallId, requestOptions: requestOptions);
+    return firewalls_methods.firewallsGet(_config,
+        firewallId: firewallId, requestOptions: requestOptions);
   }
 
   /// Replaces the configuration of an existing firewall with the representation you provide. Include `name` and at
@@ -54,7 +58,8 @@ class FirewallsNamespace {
   /// action was successful with no returned body data.
   Future<void> delete(
       {required String firewallId, RequestOptions? requestOptions}) async {
-    return firewalls_methods.firewallsDelete(_config, firewallId: firewallId, requestOptions: requestOptions);
+    return firewalls_methods.firewallsDelete(_config,
+        firewallId: firewallId, requestOptions: requestOptions);
   }
 
   /// To assign a Droplet to a firewall, send a POST request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of
@@ -164,5 +169,4 @@ class FirewallsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

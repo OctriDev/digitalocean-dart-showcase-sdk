@@ -11,7 +11,9 @@ sealed class VolumesCreateBody extends SdkUnion {
         () => VolumesCreateBodyExt4Request(VolumesExt4Request.fromJson(json)),
         () => VolumesCreateBodyXfs(VolumesXfs.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for VolumesCreateBody");
   }
@@ -20,11 +22,13 @@ sealed class VolumesCreateBody extends SdkUnion {
 final class VolumesCreateBodyExt4Request extends VolumesCreateBody {
   final VolumesExt4Request value;
   const VolumesCreateBodyExt4Request(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class VolumesCreateBodyXfs extends VolumesCreateBody {
   final VolumesXfs value;
   const VolumesCreateBodyXfs(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

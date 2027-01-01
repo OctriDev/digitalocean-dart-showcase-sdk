@@ -9,24 +9,32 @@ class AutoscalePoolStaticConfig implements SdkJsonModel {
 
   const AutoscalePoolStaticConfig({required this.targetNumberInstances});
 
-  AutoscalePoolStaticConfig Function({int targetNumberInstances}) get copyWith => _copyWith;
+  AutoscalePoolStaticConfig Function({int targetNumberInstances})
+      get copyWith => _copyWith;
 
-  AutoscalePoolStaticConfig _copyWith({Object? targetNumberInstances = sdkOmittedValue}) => AutoscalePoolStaticConfig(
-    targetNumberInstances: identical(
-      targetNumberInstances,
-      sdkOmittedValue,
-    ) ? this.targetNumberInstances : targetNumberInstances as int,
-  );
+  AutoscalePoolStaticConfig _copyWith(
+          {Object? targetNumberInstances = sdkOmittedValue}) =>
+      AutoscalePoolStaticConfig(
+        targetNumberInstances: identical(
+          targetNumberInstances,
+          sdkOmittedValue,
+        )
+            ? this.targetNumberInstances
+            : targetNumberInstances as int,
+      );
 
-  factory AutoscalePoolStaticConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AutoscalePoolStaticConfig(
-    targetNumberInstances: sdkRequired<int>(
-      (json['target_number_instances'] as num?)?.toInt(),
-      'target_number_instances',
-    ),
-  ), json);
+  factory AutoscalePoolStaticConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AutoscalePoolStaticConfig(
+            targetNumberInstances: sdkRequired<int>(
+              (json['target_number_instances'] as num?)?.toInt(),
+              'target_number_instances',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'target_number_instances': targetNumberInstances,
-  };
+        'target_number_instances': targetNumberInstances,
+      };
 }

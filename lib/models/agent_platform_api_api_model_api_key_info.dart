@@ -7,17 +7,27 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelAPIKeyInfo implements SdkJsonModel {
   /// Creation date
   final String? createdAt;
+
   /// Created by
   final String? createdBy;
+
   /// Deleted date
   final String? deletedAt;
+
   /// Name
   final String? name;
   final String? secretKey;
+
   /// Uuid
   final String? uuid;
 
-  const ApiModelAPIKeyInfo({this.createdAt, this.createdBy, this.deletedAt, this.name, this.secretKey, this.uuid});
+  const ApiModelAPIKeyInfo(
+      {this.createdAt,
+      this.createdBy,
+      this.deletedAt,
+      this.name,
+      this.secretKey,
+      this.uuid});
 
   ApiModelAPIKeyInfo Function({
     String? createdAt,
@@ -35,31 +45,43 @@ class ApiModelAPIKeyInfo implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? secretKey = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiModelAPIKeyInfo(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    secretKey: identical(secretKey, sdkOmittedValue) ? this.secretKey : secretKey as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiModelAPIKeyInfo(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        secretKey: identical(secretKey, sdkOmittedValue)
+            ? this.secretKey
+            : secretKey as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiModelAPIKeyInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelAPIKeyInfo(
-    createdAt: json['created_at'] as String?,
-    createdBy: json['created_by'] as String?,
-    deletedAt: json['deleted_at'] as String?,
-    name: json['name'] as String?,
-    secretKey: json['secret_key'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiModelAPIKeyInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelAPIKeyInfo(
+            createdAt: json['created_at'] as String?,
+            createdBy: json['created_by'] as String?,
+            deletedAt: json['deleted_at'] as String?,
+            name: json['name'] as String?,
+            secretKey: json['secret_key'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (createdBy case final value?) 'created_by': value,
-    if (deletedAt case final value?) 'deleted_at': value,
-    if (name case final value?) 'name': value,
-    if (secretKey case final value?) 'secret_key': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (createdBy case final value?) 'created_by': value,
+        if (deletedAt case final value?) 'deleted_at': value,
+        if (name case final value?) 'name': value,
+        if (secretKey case final value?) 'secret_key': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

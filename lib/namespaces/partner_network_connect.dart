@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class PartnerNetworkConnectNamespace {
   final ClientConfig _config;
   PartnerNetworkConnectNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the Partner Attachments on your account, send a `GET` request to
   /// `/v2/partner_network_connect/attachments`.
   Future<AllPartnerAttachments> partnerAttachmentsList(
@@ -27,7 +28,8 @@ class PartnerNetworkConnectNamespace {
   /// object containing the required configuration details.
   Future<SinglePartnerAttachment> partnerAttachmentsCreate(
       {required String name,
-      required PartnerAttachmentWritableConnectionBandwidthInMbps connectionBandwidthInMbps,
+      required PartnerAttachmentWritableConnectionBandwidthInMbps
+          connectionBandwidthInMbps,
       required PartnerAttachmentWritableRegion region,
       required String naasProvider,
       required List<String> vpcIds,
@@ -53,7 +55,8 @@ class PartnerNetworkConnectNamespace {
   /// `/v2/partner_network_connect/attachments/{pa_id}`.
   Future<SinglePartnerAttachment> partnerAttachmentsGet(
       {required String paId, RequestOptions? requestOptions}) async {
-    return partner_network_connect_methods.partnerAttachmentsGet(_config, paId: paId, requestOptions: requestOptions);
+    return partner_network_connect_methods.partnerAttachmentsGet(_config,
+        paId: paId, requestOptions: requestOptions);
   }
 
   /// Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply the fields you want
@@ -135,5 +138,4 @@ class PartnerNetworkConnectNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

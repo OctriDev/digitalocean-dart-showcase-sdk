@@ -7,17 +7,22 @@ part of 'action_gateway_list.dart';
 class ListOutputViewsResponse implements SdkJsonModel {
   /// Ordered by tool version, then published views before your team's own, then name.
   final List<OutputView>? views;
+
   /// The tool version the views are bound to, echoed so an unpinned request learns which version it resolved. Empty
   /// when the request named no tool.
   final String? toolId;
+
   /// Tool slug of that version. Empty when the request named no tool.
   final String? tool;
+
   /// Version of that tool, for example `v3`. Empty when the request named no tool.
   final String? version;
+
   /// Empty on the last page.
   final String? nextPageToken;
 
-  const ListOutputViewsResponse({this.views, this.toolId, this.tool, this.version, this.nextPageToken});
+  const ListOutputViewsResponse(
+      {this.views, this.toolId, this.tool, this.version, this.nextPageToken});
 
   ListOutputViewsResponse Function({
     List<OutputView>? views,
@@ -33,28 +38,43 @@ class ListOutputViewsResponse implements SdkJsonModel {
     Object? tool = sdkOmittedValue,
     Object? version = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListOutputViewsResponse(
-    views: identical(views, sdkOmittedValue) ? this.views : views as List<OutputView>?,
-    toolId: identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String?,
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListOutputViewsResponse(
+        views: identical(views, sdkOmittedValue)
+            ? this.views
+            : views as List<OutputView>?,
+        toolId: identical(toolId, sdkOmittedValue)
+            ? this.toolId
+            : toolId as String?,
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
-  factory ListOutputViewsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListOutputViewsResponse(
-    views: (json['views'] as List?)?.map((e) => OutputView.fromJson(e as Map<String, dynamic>)).toList(),
-    toolId: json['tool_id'] as String?,
-    tool: json['tool'] as String?,
-    version: json['version'] as String?,
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+  factory ListOutputViewsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListOutputViewsResponse(
+            views: (json['views'] as List?)
+                ?.map((e) => OutputView.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            toolId: json['tool_id'] as String?,
+            tool: json['tool'] as String?,
+            version: json['version'] as String?,
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (views case final value?) 'views': value.map((item) => item.toJson()).toList(),
-    if (toolId case final value?) 'tool_id': value,
-    if (tool case final value?) 'tool': value,
-    if (version case final value?) 'version': value,
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (views case final value?)
+          'views': value.map((item) => item.toJson()).toList(),
+        if (toolId case final value?) 'tool_id': value,
+        if (tool case final value?) 'tool': value,
+        if (version case final value?) 'version': value,
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }

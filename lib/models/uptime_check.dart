@@ -6,18 +6,24 @@ part of 'uptime.dart';
 class Check implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the check.
   final String? id;
+
   /// A human-friendly display name.
   final String? name;
+
   /// The type of health check to perform.
   final CheckUpdatableType? type;
+
   /// The endpoint to perform healthchecks on.
   final String? target;
+
   /// An array containing the selected regions to perform healthchecks from.
   final List<CheckUpdatableRegionsItem>? regions;
+
   /// A boolean value indicating whether the check is enabled/disabled.
   final bool? enabled;
 
-  const Check({this.id, this.name, this.type, this.target, this.regions, this.enabled});
+  const Check(
+      {this.id, this.name, this.type, this.target, this.regions, this.enabled});
 
   Check Function({
     String? id,
@@ -35,31 +41,47 @@ class Check implements SdkJsonModel {
     Object? target = sdkOmittedValue,
     Object? regions = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => Check(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CheckUpdatableType?,
-    target: identical(target, sdkOmittedValue) ? this.target : target as String?,
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<CheckUpdatableRegionsItem>?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+      Check(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CheckUpdatableType?,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as String?,
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<CheckUpdatableRegionsItem>?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory Check.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Check(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    type: json['type'] != null ? CheckUpdatableType.fromJson(json['type'] as String) : null,
-    target: json['target'] as String?,
-    regions: (json['regions'] as List?)?.map((e) => CheckUpdatableRegionsItem.fromJson(e as String)).toList(),
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory Check.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Check(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        type: json['type'] != null
+            ? CheckUpdatableType.fromJson(json['type'] as String)
+            : null,
+        target: json['target'] as String?,
+        regions: (json['regions'] as List?)
+            ?.map((e) => CheckUpdatableRegionsItem.fromJson(e as String))
+            .toList(),
+        enabled: json['enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (target case final value?) 'target': value,
-    if (regions case final value?) 'regions': value.map((item) => item.toJson()).toList(),
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (target case final value?) 'target': value,
+        if (regions case final value?)
+          'regions': value.map((item) => item.toJson()).toList(),
+        if (enabled case final value?) 'enabled': value,
+      };
 }

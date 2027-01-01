@@ -3,7 +3,8 @@
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
 import 'package:octridev_digitalocean/methods/uptime.dart' as uptime_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,15 +17,18 @@ void main() {
         checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         name: 'Landing page degraded performance',
         type: UptimeCreateAlertRequestBodyType.fromJson('latency'),
-        notifications: Notification.fromJson((example.argument('notifications') as Map).cast<String, dynamic>()),
+        notifications: Notification.fromJson(
+            (example.argument('notifications') as Map).cast<String, dynamic>()),
         period: UptimeCreateAlertRequestBodyPeriod.fromJson('2m'),
         threshold: 300,
-        comparison: UptimeCreateAlertRequestBodyComparison.fromJson('greater_than'),
+        comparison:
+            UptimeCreateAlertRequestBodyComparison.fromJson('greater_than'),
       );
       example.expectAnswer(actual);
     });
 
-    test('uptimeCreateAlert answers 401 with its declared error body', () async {
+    test('uptimeCreateAlert answers 401 with its declared error body',
+        () async {
       final example = MethodExample('uptime_create_alert', '401');
       await example.expectError(
         401,
@@ -33,10 +37,13 @@ void main() {
           checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
           name: 'Landing page degraded performance',
           type: UptimeCreateAlertRequestBodyType.fromJson('latency'),
-          notifications: Notification.fromJson((example.argument('notifications') as Map).cast<String, dynamic>()),
+          notifications: Notification.fromJson(
+              (example.argument('notifications') as Map)
+                  .cast<String, dynamic>()),
           period: UptimeCreateAlertRequestBodyPeriod.fromJson('2m'),
           threshold: 300,
-          comparison: UptimeCreateAlertRequestBodyComparison.fromJson('greater_than'),
+          comparison:
+              UptimeCreateAlertRequestBodyComparison.fromJson('greater_than'),
         ),
       );
     });
@@ -48,15 +55,17 @@ void main() {
         name: 'Landing page check',
         type: UptimeCreateCheckRequestBodyType.fromJson('https'),
         target: 'https://www.landingpage.com',
-        regions: (example.argument('regions') as List).map(
-          (element) => UptimeCreateCheckRequestBodyRegionsItem.fromJson(element as String)
-        ).toList(),
+        regions: (example.argument('regions') as List)
+            .map((element) => UptimeCreateCheckRequestBodyRegionsItem.fromJson(
+                element as String))
+            .toList(),
         enabled: true,
       );
       example.expectAnswer(actual);
     });
 
-    test('uptimeCreateCheck answers 401 with its declared error body', () async {
+    test('uptimeCreateCheck answers 401 with its declared error body',
+        () async {
       final example = MethodExample('uptime_create_check', '401');
       await example.expectError(
         401,
@@ -65,9 +74,11 @@ void main() {
           name: 'Landing page check',
           type: UptimeCreateCheckRequestBodyType.fromJson('https'),
           target: 'https://www.landingpage.com',
-          regions: (example.argument('regions') as List).map(
-            (element) => UptimeCreateCheckRequestBodyRegionsItem.fromJson(element as String)
-          ).toList(),
+          regions: (example.argument('regions') as List)
+              .map((element) =>
+                  UptimeCreateCheckRequestBodyRegionsItem.fromJson(
+                      element as String))
+              .toList(),
           enabled: true,
         ),
       );
@@ -81,7 +92,8 @@ void main() {
       );
     });
 
-    test('uptimeDeleteAlert answers 401 with its declared error body', () async {
+    test('uptimeDeleteAlert answers 401 with its declared error body',
+        () async {
       final example = MethodExample('uptime_delete_alert', '401');
       await example.expectError(
         401,
@@ -94,14 +106,17 @@ void main() {
     });
 
     test('uptimeDeleteCheck', () async {
-      await uptime_methods.uptimeDeleteCheck(config, checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      await uptime_methods.uptimeDeleteCheck(config,
+          checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
     });
 
-    test('uptimeDeleteCheck answers 401 with its declared error body', () async {
+    test('uptimeDeleteCheck answers 401 with its declared error body',
+        () async {
       final example = MethodExample('uptime_delete_check', '401');
       await example.expectError(
         401,
-        () => uptime_methods.uptimeDeleteCheck(config, checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => uptime_methods.uptimeDeleteCheck(config,
+            checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
@@ -129,7 +144,8 @@ void main() {
 
     test('uptimeGetCheck', () async {
       final example = MethodExample('uptime_get_check');
-      final actual = await uptime_methods.uptimeGetCheck(config, checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      final actual = await uptime_methods.uptimeGetCheck(config,
+          checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
       example.expectAnswer(actual);
     });
 
@@ -137,21 +153,25 @@ void main() {
       final example = MethodExample('uptime_get_check', '401');
       await example.expectError(
         401,
-        () => uptime_methods.uptimeGetCheck(config, checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => uptime_methods.uptimeGetCheck(config,
+            checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
     test('uptimeGetCheckState', () async {
       final example = MethodExample('uptime_get_checkState');
-      final actual = await uptime_methods.uptimeGetCheckState(config, checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      final actual = await uptime_methods.uptimeGetCheckState(config,
+          checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
       example.expectAnswer(actual);
     });
 
-    test('uptimeGetCheckState answers 401 with its declared error body', () async {
+    test('uptimeGetCheckState answers 401 with its declared error body',
+        () async {
       final example = MethodExample('uptime_get_checkState', '401');
       await example.expectError(
         401,
-        () => uptime_methods.uptimeGetCheckState(config, checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => uptime_methods.uptimeGetCheckState(config,
+            checkId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
@@ -181,13 +201,15 @@ void main() {
 
     test('uptimeListChecks', () async {
       final example = MethodExample('uptime_list_checks');
-      final actual = await uptime_methods.uptimeListChecks(config, perPage: 2, page: 1);
+      final actual =
+          await uptime_methods.uptimeListChecks(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('uptimeListChecks answers 401 with its declared error body', () async {
       final example = MethodExample('uptime_list_checks', '401');
-      await example.expectError(401, () => uptime_methods.uptimeListChecks(config, perPage: 2, page: 1));
+      await example.expectError(401,
+          () => uptime_methods.uptimeListChecks(config, perPage: 2, page: 1));
     });
 
     test('uptimeUpdateAlert', () async {
@@ -198,15 +220,18 @@ void main() {
         alertId: '17f0f0ae-b7e5-4ef6-86e3-aa569db58284',
         name: 'Landing page degraded performance',
         type: UptimeUpdateAlertRequestBodyType.fromJson('latency'),
-        notifications: Notification.fromJson((example.argument('notifications') as Map).cast<String, dynamic>()),
+        notifications: Notification.fromJson(
+            (example.argument('notifications') as Map).cast<String, dynamic>()),
         period: UptimeUpdateAlertRequestBodyPeriod.fromJson('2m'),
         threshold: 300,
-        comparison: UptimeUpdateAlertRequestBodyComparison.fromJson('greater_than'),
+        comparison:
+            UptimeUpdateAlertRequestBodyComparison.fromJson('greater_than'),
       );
       example.expectAnswer(actual);
     });
 
-    test('uptimeUpdateAlert answers 401 with its declared error body', () async {
+    test('uptimeUpdateAlert answers 401 with its declared error body',
+        () async {
       final example = MethodExample('uptime_update_alert', '401');
       await example.expectError(
         401,
@@ -216,10 +241,13 @@ void main() {
           alertId: '17f0f0ae-b7e5-4ef6-86e3-aa569db58284',
           name: 'Landing page degraded performance',
           type: UptimeUpdateAlertRequestBodyType.fromJson('latency'),
-          notifications: Notification.fromJson((example.argument('notifications') as Map).cast<String, dynamic>()),
+          notifications: Notification.fromJson(
+              (example.argument('notifications') as Map)
+                  .cast<String, dynamic>()),
           period: UptimeUpdateAlertRequestBodyPeriod.fromJson('2m'),
           threshold: 300,
-          comparison: UptimeUpdateAlertRequestBodyComparison.fromJson('greater_than'),
+          comparison:
+              UptimeUpdateAlertRequestBodyComparison.fromJson('greater_than'),
         ),
       );
     });
@@ -232,15 +260,17 @@ void main() {
         name: 'Landing page check',
         type: UptimeUpdateCheckRequestBodyType.fromJson('https'),
         target: 'https://www.landingpage.com',
-        regions: (example.argument('regions') as List).map(
-          (element) => UptimeUpdateCheckRequestBodyRegionsItem.fromJson(element as String)
-        ).toList(),
+        regions: (example.argument('regions') as List)
+            .map((element) => UptimeUpdateCheckRequestBodyRegionsItem.fromJson(
+                element as String))
+            .toList(),
         enabled: true,
       );
       example.expectAnswer(actual);
     });
 
-    test('uptimeUpdateCheck answers 401 with its declared error body', () async {
+    test('uptimeUpdateCheck answers 401 with its declared error body',
+        () async {
       final example = MethodExample('uptime_update_check', '401');
       await example.expectError(
         401,
@@ -250,9 +280,11 @@ void main() {
           name: 'Landing page check',
           type: UptimeUpdateCheckRequestBodyType.fromJson('https'),
           target: 'https://www.landingpage.com',
-          regions: (example.argument('regions') as List).map(
-            (element) => UptimeUpdateCheckRequestBodyRegionsItem.fromJson(element as String)
-          ).toList(),
+          regions: (example.argument('regions') as List)
+              .map((element) =>
+                  UptimeUpdateCheckRequestBodyRegionsItem.fromJson(
+                      element as String))
+              .toList(),
           enabled: true,
         ),
       );

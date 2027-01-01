@@ -6,44 +6,62 @@ part of 'agent_platform_api_api_evaluation.dart';
 class ApiEvaluationRun implements SdkJsonModel {
   /// Whether agent is deleted
   final bool? agentDeleted;
+
   /// The agent deployment name
   final String? agentDeploymentName;
+
   /// Agent name
   final String? agentName;
+
   /// Agent UUID.
   final String? agentUuid;
+
   /// Version hash
   final String? agentVersionHash;
+
   /// Agent workspace uuid
   final String? agentWorkspaceUuid;
   final String? createdByUserEmail;
   final String? createdByUserId;
+
   /// The error description
   final String? errorDescription;
+
   /// Evaluation run UUID.
   final String? evaluationRunUuid;
+
   /// Evaluation test case workspace uuid
   final String? evaluationTestCaseWorkspaceUuid;
+
   /// Run end time.
   final String? finishedAt;
+
   /// The pass status of the evaluation run based on the star metric.
   final bool? passStatus;
+
   /// Run queued time.
   final String? queuedAt;
   final List<ApiEvaluationMetricResult>? runLevelMetricResults;
+
   /// Run name.
   final String? runName;
   final ApiEvaluationMetricResult? starMetricResult;
+
   /// Run start time.
   final String? startedAt;
+
   /// Evaluation Run Statuses
   final ApiEvaluationRunStatus? status;
+
   /// Test case description.
   final String? testCaseDescription;
+
   /// Test case name.
   final String? testCaseName;
+
   /// Test-case UUID.
   final String? testCaseUuid;
+
   /// Test-case-version.
   final int? testCaseVersion;
 
@@ -123,116 +141,178 @@ class ApiEvaluationRun implements SdkJsonModel {
     Object? testCaseName = sdkOmittedValue,
     Object? testCaseUuid = sdkOmittedValue,
     Object? testCaseVersion = sdkOmittedValue,
-  }) => ApiEvaluationRun(
-    agentDeleted: identical(agentDeleted, sdkOmittedValue) ? this.agentDeleted : agentDeleted as bool?,
-    agentDeploymentName: identical(
-      agentDeploymentName,
-      sdkOmittedValue,
-    ) ? this.agentDeploymentName : agentDeploymentName as String?,
-    agentName: identical(agentName, sdkOmittedValue) ? this.agentName : agentName as String?,
-    agentUuid: identical(agentUuid, sdkOmittedValue) ? this.agentUuid : agentUuid as String?,
-    agentVersionHash: identical(
-      agentVersionHash,
-      sdkOmittedValue,
-    ) ? this.agentVersionHash : agentVersionHash as String?,
-    agentWorkspaceUuid: identical(
-      agentWorkspaceUuid,
-      sdkOmittedValue,
-    ) ? this.agentWorkspaceUuid : agentWorkspaceUuid as String?,
-    createdByUserEmail: identical(
-      createdByUserEmail,
-      sdkOmittedValue,
-    ) ? this.createdByUserEmail : createdByUserEmail as String?,
-    createdByUserId: identical(createdByUserId, sdkOmittedValue) ? this.createdByUserId : createdByUserId as String?,
-    errorDescription: identical(
-      errorDescription,
-      sdkOmittedValue,
-    ) ? this.errorDescription : errorDescription as String?,
-    evaluationRunUuid: identical(
-      evaluationRunUuid,
-      sdkOmittedValue,
-    ) ? this.evaluationRunUuid : evaluationRunUuid as String?,
-    evaluationTestCaseWorkspaceUuid: identical(
-      evaluationTestCaseWorkspaceUuid,
-      sdkOmittedValue,
-    ) ? this.evaluationTestCaseWorkspaceUuid : evaluationTestCaseWorkspaceUuid as String?,
-    finishedAt: identical(finishedAt, sdkOmittedValue) ? this.finishedAt : finishedAt as String?,
-    passStatus: identical(passStatus, sdkOmittedValue) ? this.passStatus : passStatus as bool?,
-    queuedAt: identical(queuedAt, sdkOmittedValue) ? this.queuedAt : queuedAt as String?,
-    runLevelMetricResults: identical(
-      runLevelMetricResults,
-      sdkOmittedValue,
-    ) ? this.runLevelMetricResults : runLevelMetricResults as List<ApiEvaluationMetricResult>?,
-    runName: identical(runName, sdkOmittedValue) ? this.runName : runName as String?,
-    starMetricResult: identical(
-      starMetricResult,
-      sdkOmittedValue,
-    ) ? this.starMetricResult : starMetricResult as ApiEvaluationMetricResult?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiEvaluationRunStatus?,
-    testCaseDescription: identical(
-      testCaseDescription,
-      sdkOmittedValue,
-    ) ? this.testCaseDescription : testCaseDescription as String?,
-    testCaseName: identical(testCaseName, sdkOmittedValue) ? this.testCaseName : testCaseName as String?,
-    testCaseUuid: identical(testCaseUuid, sdkOmittedValue) ? this.testCaseUuid : testCaseUuid as String?,
-    testCaseVersion: identical(testCaseVersion, sdkOmittedValue) ? this.testCaseVersion : testCaseVersion as int?,
-  );
+  }) =>
+      ApiEvaluationRun(
+        agentDeleted: identical(agentDeleted, sdkOmittedValue)
+            ? this.agentDeleted
+            : agentDeleted as bool?,
+        agentDeploymentName: identical(
+          agentDeploymentName,
+          sdkOmittedValue,
+        )
+            ? this.agentDeploymentName
+            : agentDeploymentName as String?,
+        agentName: identical(agentName, sdkOmittedValue)
+            ? this.agentName
+            : agentName as String?,
+        agentUuid: identical(agentUuid, sdkOmittedValue)
+            ? this.agentUuid
+            : agentUuid as String?,
+        agentVersionHash: identical(
+          agentVersionHash,
+          sdkOmittedValue,
+        )
+            ? this.agentVersionHash
+            : agentVersionHash as String?,
+        agentWorkspaceUuid: identical(
+          agentWorkspaceUuid,
+          sdkOmittedValue,
+        )
+            ? this.agentWorkspaceUuid
+            : agentWorkspaceUuid as String?,
+        createdByUserEmail: identical(
+          createdByUserEmail,
+          sdkOmittedValue,
+        )
+            ? this.createdByUserEmail
+            : createdByUserEmail as String?,
+        createdByUserId: identical(createdByUserId, sdkOmittedValue)
+            ? this.createdByUserId
+            : createdByUserId as String?,
+        errorDescription: identical(
+          errorDescription,
+          sdkOmittedValue,
+        )
+            ? this.errorDescription
+            : errorDescription as String?,
+        evaluationRunUuid: identical(
+          evaluationRunUuid,
+          sdkOmittedValue,
+        )
+            ? this.evaluationRunUuid
+            : evaluationRunUuid as String?,
+        evaluationTestCaseWorkspaceUuid: identical(
+          evaluationTestCaseWorkspaceUuid,
+          sdkOmittedValue,
+        )
+            ? this.evaluationTestCaseWorkspaceUuid
+            : evaluationTestCaseWorkspaceUuid as String?,
+        finishedAt: identical(finishedAt, sdkOmittedValue)
+            ? this.finishedAt
+            : finishedAt as String?,
+        passStatus: identical(passStatus, sdkOmittedValue)
+            ? this.passStatus
+            : passStatus as bool?,
+        queuedAt: identical(queuedAt, sdkOmittedValue)
+            ? this.queuedAt
+            : queuedAt as String?,
+        runLevelMetricResults: identical(
+          runLevelMetricResults,
+          sdkOmittedValue,
+        )
+            ? this.runLevelMetricResults
+            : runLevelMetricResults as List<ApiEvaluationMetricResult>?,
+        runName: identical(runName, sdkOmittedValue)
+            ? this.runName
+            : runName as String?,
+        starMetricResult: identical(
+          starMetricResult,
+          sdkOmittedValue,
+        )
+            ? this.starMetricResult
+            : starMetricResult as ApiEvaluationMetricResult?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiEvaluationRunStatus?,
+        testCaseDescription: identical(
+          testCaseDescription,
+          sdkOmittedValue,
+        )
+            ? this.testCaseDescription
+            : testCaseDescription as String?,
+        testCaseName: identical(testCaseName, sdkOmittedValue)
+            ? this.testCaseName
+            : testCaseName as String?,
+        testCaseUuid: identical(testCaseUuid, sdkOmittedValue)
+            ? this.testCaseUuid
+            : testCaseUuid as String?,
+        testCaseVersion: identical(testCaseVersion, sdkOmittedValue)
+            ? this.testCaseVersion
+            : testCaseVersion as int?,
+      );
 
-  factory ApiEvaluationRun.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiEvaluationRun(
-    agentDeleted: json['agent_deleted'] as bool?,
-    agentDeploymentName: json['agent_deployment_name'] as String?,
-    agentName: json['agent_name'] as String?,
-    agentUuid: json['agent_uuid'] as String?,
-    agentVersionHash: json['agent_version_hash'] as String?,
-    agentWorkspaceUuid: json['agent_workspace_uuid'] as String?,
-    createdByUserEmail: json['created_by_user_email'] as String?,
-    createdByUserId: json['created_by_user_id'] as String?,
-    errorDescription: json['error_description'] as String?,
-    evaluationRunUuid: json['evaluation_run_uuid'] as String?,
-    evaluationTestCaseWorkspaceUuid: json['evaluation_test_case_workspace_uuid'] as String?,
-    finishedAt: json['finished_at'] as String?,
-    passStatus: json['pass_status'] as bool?,
-    queuedAt: json['queued_at'] as String?,
-    runLevelMetricResults: (json['run_level_metric_results'] as List?)?.map(
-      (e) => ApiEvaluationMetricResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    runName: json['run_name'] as String?,
-    starMetricResult: json['star_metric_result'] != null ? ApiEvaluationMetricResult.fromJson(
-      json['star_metric_result'] as Map<String, dynamic>
-    ) : null,
-    startedAt: json['started_at'] as String?,
-    status: json['status'] != null ? ApiEvaluationRunStatus.fromJson(json['status'] as String) : null,
-    testCaseDescription: json['test_case_description'] as String?,
-    testCaseName: json['test_case_name'] as String?,
-    testCaseUuid: json['test_case_uuid'] as String?,
-    testCaseVersion: (json['test_case_version'] as num?)?.toInt(),
-  ), json);
+  factory ApiEvaluationRun.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiEvaluationRun(
+            agentDeleted: json['agent_deleted'] as bool?,
+            agentDeploymentName: json['agent_deployment_name'] as String?,
+            agentName: json['agent_name'] as String?,
+            agentUuid: json['agent_uuid'] as String?,
+            agentVersionHash: json['agent_version_hash'] as String?,
+            agentWorkspaceUuid: json['agent_workspace_uuid'] as String?,
+            createdByUserEmail: json['created_by_user_email'] as String?,
+            createdByUserId: json['created_by_user_id'] as String?,
+            errorDescription: json['error_description'] as String?,
+            evaluationRunUuid: json['evaluation_run_uuid'] as String?,
+            evaluationTestCaseWorkspaceUuid:
+                json['evaluation_test_case_workspace_uuid'] as String?,
+            finishedAt: json['finished_at'] as String?,
+            passStatus: json['pass_status'] as bool?,
+            queuedAt: json['queued_at'] as String?,
+            runLevelMetricResults: (json['run_level_metric_results'] as List?)
+                ?.map((e) => ApiEvaluationMetricResult.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            runName: json['run_name'] as String?,
+            starMetricResult: json['star_metric_result'] != null
+                ? ApiEvaluationMetricResult.fromJson(
+                    json['star_metric_result'] as Map<String, dynamic>)
+                : null,
+            startedAt: json['started_at'] as String?,
+            status: json['status'] != null
+                ? ApiEvaluationRunStatus.fromJson(json['status'] as String)
+                : null,
+            testCaseDescription: json['test_case_description'] as String?,
+            testCaseName: json['test_case_name'] as String?,
+            testCaseUuid: json['test_case_uuid'] as String?,
+            testCaseVersion: (json['test_case_version'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentDeleted case final value?) 'agent_deleted': value,
-    if (agentDeploymentName case final value?) 'agent_deployment_name': value,
-    if (agentName case final value?) 'agent_name': value,
-    if (agentUuid case final value?) 'agent_uuid': value,
-    if (agentVersionHash case final value?) 'agent_version_hash': value,
-    if (agentWorkspaceUuid case final value?) 'agent_workspace_uuid': value,
-    if (createdByUserEmail case final value?) 'created_by_user_email': value,
-    if (createdByUserId case final value?) 'created_by_user_id': value,
-    if (errorDescription case final value?) 'error_description': value,
-    if (evaluationRunUuid case final value?) 'evaluation_run_uuid': value,
-    if (evaluationTestCaseWorkspaceUuid case final value?) 'evaluation_test_case_workspace_uuid': value,
-    if (finishedAt case final value?) 'finished_at': value,
-    if (passStatus case final value?) 'pass_status': value,
-    if (queuedAt case final value?) 'queued_at': value,
-    if (runLevelMetricResults case final value?) 'run_level_metric_results': value.map((item) => item.toJson()).toList(),
-    if (runName case final value?) 'run_name': value,
-    if (starMetricResult case final value?) 'star_metric_result': value.toJson(),
-    if (startedAt case final value?) 'started_at': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (testCaseDescription case final value?) 'test_case_description': value,
-    if (testCaseName case final value?) 'test_case_name': value,
-    if (testCaseUuid case final value?) 'test_case_uuid': value,
-    if (testCaseVersion case final value?) 'test_case_version': value,
-  };
+        if (agentDeleted case final value?) 'agent_deleted': value,
+        if (agentDeploymentName case final value?)
+          'agent_deployment_name': value,
+        if (agentName case final value?) 'agent_name': value,
+        if (agentUuid case final value?) 'agent_uuid': value,
+        if (agentVersionHash case final value?) 'agent_version_hash': value,
+        if (agentWorkspaceUuid case final value?) 'agent_workspace_uuid': value,
+        if (createdByUserEmail case final value?)
+          'created_by_user_email': value,
+        if (createdByUserId case final value?) 'created_by_user_id': value,
+        if (errorDescription case final value?) 'error_description': value,
+        if (evaluationRunUuid case final value?) 'evaluation_run_uuid': value,
+        if (evaluationTestCaseWorkspaceUuid case final value?)
+          'evaluation_test_case_workspace_uuid': value,
+        if (finishedAt case final value?) 'finished_at': value,
+        if (passStatus case final value?) 'pass_status': value,
+        if (queuedAt case final value?) 'queued_at': value,
+        if (runLevelMetricResults case final value?)
+          'run_level_metric_results':
+              value.map((item) => item.toJson()).toList(),
+        if (runName case final value?) 'run_name': value,
+        if (starMetricResult case final value?)
+          'star_metric_result': value.toJson(),
+        if (startedAt case final value?) 'started_at': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (testCaseDescription case final value?)
+          'test_case_description': value,
+        if (testCaseName case final value?) 'test_case_name': value,
+        if (testCaseUuid case final value?) 'test_case_uuid': value,
+        if (testCaseVersion case final value?) 'test_case_version': value,
+      };
 }

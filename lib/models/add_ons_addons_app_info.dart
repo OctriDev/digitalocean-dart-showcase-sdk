@@ -6,44 +6,64 @@ part of 'add_ons.dart';
 class AddonsAppInfo implements SdkJsonModel {
   /// The slug identifier for the application associated with the resource.
   final String appSlug;
+
   /// The Terms of Service URL for the resource.
   final String tos;
+
   /// The End User License Agreement URL for the resource.
   final String eula;
+
   /// A list of plans available for the resource.
   final List<AddonsPlan> plans;
 
-  const AddonsAppInfo({required this.appSlug, required this.tos, required this.eula, required this.plans});
+  const AddonsAppInfo(
+      {required this.appSlug,
+      required this.tos,
+      required this.eula,
+      required this.plans});
 
-  AddonsAppInfo Function({String appSlug, String tos, String eula, List<AddonsPlan> plans}) get copyWith => _copyWith;
+  AddonsAppInfo Function(
+      {String appSlug,
+      String tos,
+      String eula,
+      List<AddonsPlan> plans}) get copyWith => _copyWith;
 
   AddonsAppInfo _copyWith({
     Object? appSlug = sdkOmittedValue,
     Object? tos = sdkOmittedValue,
     Object? eula = sdkOmittedValue,
     Object? plans = sdkOmittedValue,
-  }) => AddonsAppInfo(
-    appSlug: identical(appSlug, sdkOmittedValue) ? this.appSlug : appSlug as String,
-    tos: identical(tos, sdkOmittedValue) ? this.tos : tos as String,
-    eula: identical(eula, sdkOmittedValue) ? this.eula : eula as String,
-    plans: identical(plans, sdkOmittedValue) ? this.plans : plans as List<AddonsPlan>,
-  );
+  }) =>
+      AddonsAppInfo(
+        appSlug: identical(appSlug, sdkOmittedValue)
+            ? this.appSlug
+            : appSlug as String,
+        tos: identical(tos, sdkOmittedValue) ? this.tos : tos as String,
+        eula: identical(eula, sdkOmittedValue) ? this.eula : eula as String,
+        plans: identical(plans, sdkOmittedValue)
+            ? this.plans
+            : plans as List<AddonsPlan>,
+      );
 
-  factory AddonsAppInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsAppInfo(
-    appSlug: sdkRequired<String>(json['app_slug'] as String?, 'app_slug'),
-    tos: sdkRequired<String>(json['tos'] as String?, 'tos'),
-    eula: sdkRequired<String>(json['eula'] as String?, 'eula'),
-    plans: sdkRequired<List<AddonsPlan>>(
-      (json['plans'] as List?)?.map((e) => AddonsPlan.fromJson(e as Map<String, dynamic>)).toList(),
-      'plans',
-    ),
-  ), json);
+  factory AddonsAppInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AddonsAppInfo(
+        appSlug: sdkRequired<String>(json['app_slug'] as String?, 'app_slug'),
+        tos: sdkRequired<String>(json['tos'] as String?, 'tos'),
+        eula: sdkRequired<String>(json['eula'] as String?, 'eula'),
+        plans: sdkRequired<List<AddonsPlan>>(
+          (json['plans'] as List?)
+              ?.map((e) => AddonsPlan.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'plans',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'app_slug': appSlug,
-    'tos': tos,
-    'eula': eula,
-    'plans': plans.map((item) => item.toJson()).toList(),
-  };
+        'app_slug': appSlug,
+        'tos': tos,
+        'eula': eula,
+        'plans': plans.map((item) => item.toJson()).toList(),
+      };
 }

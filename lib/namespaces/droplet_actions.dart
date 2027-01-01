@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class DropletActionsNamespace {
   final ClientConfig _config;
   DropletActionsNamespace(ClientConfig config) : _config = config;
+
   /// To retrieve a list of all actions that have been executed for a Droplet, send a GET request to
   /// `/v2/droplets/$DROPLET_ID/actions`. The results will be returned as a JSON object with an `actions` key. This will
   /// be set to an array filled with `action` objects containing the standard `action` attributes.
@@ -94,5 +95,4 @@ class DropletActionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

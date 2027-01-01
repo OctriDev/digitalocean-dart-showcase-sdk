@@ -5,8 +5,10 @@ part of 'shared_registry.dart';
 
 class RegistrySubscription implements SdkJsonModel {
   final SubscriptionTierBase? tier;
+
   /// The time at which the subscription was created.
   final String? createdAt;
+
   /// The time at which the subscription was last updated.
   final String? updatedAt;
 
@@ -22,36 +24,53 @@ class RegistrySubscription implements SdkJsonModel {
     Object? tier = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => RegistrySubscription(
-    tier: identical(tier, sdkOmittedValue) ? this.tier : tier as SubscriptionTierBase?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      RegistrySubscription(
+        tier: identical(tier, sdkOmittedValue)
+            ? this.tier
+            : tier as SubscriptionTierBase?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory RegistrySubscription.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RegistrySubscription(
-    tier: json['tier'] != null ? SubscriptionTierBase.fromJson(json['tier'] as Map<String, dynamic>) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory RegistrySubscription.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RegistrySubscription(
+            tier: json['tier'] != null
+                ? SubscriptionTierBase.fromJson(
+                    json['tier'] as Map<String, dynamic>)
+                : null,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tier case final value?) 'tier': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (tier case final value?) 'tier': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 class Registry implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
   final String? name;
+
   /// A time value given in ISO8601 combined date and time format that represents when the registry was created.
   final String? createdAt;
+
   /// Slug of the region where registry data is stored
   final String? region;
+
   /// The amount of storage used in the registry in bytes.
   final int? storageUsageBytes;
+
   /// The time at which the storage usage was updated. Storage usage is calculated asynchronously, and may not
   /// immediately reflect pushes to the registry.
   final String? storageUsageBytesUpdatedAt;
@@ -82,58 +101,83 @@ class Registry implements SdkJsonModel {
     Object? storageUsageBytes = sdkOmittedValue,
     Object? storageUsageBytesUpdatedAt = sdkOmittedValue,
     Object? subscription = sdkOmittedValue,
-  }) => Registry(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    storageUsageBytes: identical(
-      storageUsageBytes,
-      sdkOmittedValue,
-    ) ? this.storageUsageBytes : storageUsageBytes as int?,
-    storageUsageBytesUpdatedAt: identical(
-      storageUsageBytesUpdatedAt,
-      sdkOmittedValue,
-    ) ? this.storageUsageBytesUpdatedAt : storageUsageBytesUpdatedAt as String?,
-    subscription: identical(subscription, sdkOmittedValue) ? this.subscription : subscription as Subscription?,
-  );
+  }) =>
+      Registry(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        storageUsageBytes: identical(
+          storageUsageBytes,
+          sdkOmittedValue,
+        )
+            ? this.storageUsageBytes
+            : storageUsageBytes as int?,
+        storageUsageBytesUpdatedAt: identical(
+          storageUsageBytesUpdatedAt,
+          sdkOmittedValue,
+        )
+            ? this.storageUsageBytesUpdatedAt
+            : storageUsageBytesUpdatedAt as String?,
+        subscription: identical(subscription, sdkOmittedValue)
+            ? this.subscription
+            : subscription as Subscription?,
+      );
 
-  factory Registry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Registry(
-    name: json['name'] as String?,
-    createdAt: json['created_at'] as String?,
-    region: json['region'] as String?,
-    storageUsageBytes: (json['storage_usage_bytes'] as num?)?.toInt(),
-    storageUsageBytesUpdatedAt: json['storage_usage_bytes_updated_at'] as String?,
-    subscription: json['subscription'] != null ? Subscription.fromJson(
-      json['subscription'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory Registry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Registry(
+        name: json['name'] as String?,
+        createdAt: json['created_at'] as String?,
+        region: json['region'] as String?,
+        storageUsageBytes: (json['storage_usage_bytes'] as num?)?.toInt(),
+        storageUsageBytesUpdatedAt:
+            json['storage_usage_bytes_updated_at'] as String?,
+        subscription: json['subscription'] != null
+            ? Subscription.fromJson(
+                json['subscription'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (region case final value?) 'region': value,
-    if (storageUsageBytes case final value?) 'storage_usage_bytes': value,
-    if (storageUsageBytesUpdatedAt case final value?) 'storage_usage_bytes_updated_at': value,
-    if (subscription case final value?) 'subscription': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (region case final value?) 'region': value,
+        if (storageUsageBytes case final value?) 'storage_usage_bytes': value,
+        if (storageUsageBytesUpdatedAt case final value?)
+          'storage_usage_bytes_updated_at': value,
+        if (subscription case final value?) 'subscription': value.toJson(),
+      };
 }
 
 class RegistryBase implements SdkJsonModel {
   /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers, letters and
   /// `-`, up to a limit of 63 characters.
   final String? name;
+
   /// A time value given in ISO8601 combined date and time format that represents when the registry was created.
   final String? createdAt;
+
   /// Slug of the region where registry data is stored
   final String? region;
+
   /// The amount of storage used in the registry in bytes.
   final int? storageUsageBytes;
+
   /// The time at which the storage usage was updated. Storage usage is calculated asynchronously, and may not
   /// immediately reflect pushes to the registry.
   final String? storageUsageBytesUpdatedAt;
 
-  const RegistryBase({this.name, this.createdAt, this.region, this.storageUsageBytes, this.storageUsageBytesUpdatedAt});
+  const RegistryBase(
+      {this.name,
+      this.createdAt,
+      this.region,
+      this.storageUsageBytes,
+      this.storageUsageBytesUpdatedAt});
 
   RegistryBase Function({
     String? name,
@@ -149,62 +193,87 @@ class RegistryBase implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? storageUsageBytes = sdkOmittedValue,
     Object? storageUsageBytesUpdatedAt = sdkOmittedValue,
-  }) => RegistryBase(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    storageUsageBytes: identical(
-      storageUsageBytes,
-      sdkOmittedValue,
-    ) ? this.storageUsageBytes : storageUsageBytes as int?,
-    storageUsageBytesUpdatedAt: identical(
-      storageUsageBytesUpdatedAt,
-      sdkOmittedValue,
-    ) ? this.storageUsageBytesUpdatedAt : storageUsageBytesUpdatedAt as String?,
-  );
+  }) =>
+      RegistryBase(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        storageUsageBytes: identical(
+          storageUsageBytes,
+          sdkOmittedValue,
+        )
+            ? this.storageUsageBytes
+            : storageUsageBytes as int?,
+        storageUsageBytesUpdatedAt: identical(
+          storageUsageBytesUpdatedAt,
+          sdkOmittedValue,
+        )
+            ? this.storageUsageBytesUpdatedAt
+            : storageUsageBytesUpdatedAt as String?,
+      );
 
-  factory RegistryBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RegistryBase(
-    name: json['name'] as String?,
-    createdAt: json['created_at'] as String?,
-    region: json['region'] as String?,
-    storageUsageBytes: (json['storage_usage_bytes'] as num?)?.toInt(),
-    storageUsageBytesUpdatedAt: json['storage_usage_bytes_updated_at'] as String?,
-  ), json);
+  factory RegistryBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RegistryBase(
+        name: json['name'] as String?,
+        createdAt: json['created_at'] as String?,
+        region: json['region'] as String?,
+        storageUsageBytes: (json['storage_usage_bytes'] as num?)?.toInt(),
+        storageUsageBytesUpdatedAt:
+            json['storage_usage_bytes_updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (region case final value?) 'region': value,
-    if (storageUsageBytes case final value?) 'storage_usage_bytes': value,
-    if (storageUsageBytesUpdatedAt case final value?) 'storage_usage_bytes_updated_at': value,
-  };
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (region case final value?) 'region': value,
+        if (storageUsageBytes case final value?) 'storage_usage_bytes': value,
+        if (storageUsageBytesUpdatedAt case final value?)
+          'storage_usage_bytes_updated_at': value,
+      };
 }
 
-class RegistryOptionsResponseOptionsSubscriptionTiersItem implements SdkJsonModel {
+class RegistryOptionsResponseOptionsSubscriptionTiersItem
+    implements SdkJsonModel {
   /// The name of the subscription tier.
   final String? name;
+
   /// The slug identifier of the subscription tier.
   final String? slug;
+
   /// The number of repositories included in the subscription tier. `0` indicates that the subscription tier includes
   /// unlimited repositories.
   final int? includedRepositories;
+
   /// The amount of storage included in the subscription tier in bytes.
   final int? includedStorageBytes;
+
   /// A boolean indicating whether the subscription tier supports additional storage above what is included in the base
   /// plan at an additional cost per GiB used.
   final bool? allowStorageOverage;
+
   /// The amount of outbound data transfer included in the subscription tier in bytes.
   final int? includedBandwidthBytes;
+
   /// The monthly cost of the subscription tier in cents.
   final int? monthlyPriceInCents;
+
   /// The price paid in cents per GiB for additional storage beyond what is included in the subscription plan.
   final int? storageOveragePriceInCents;
+
   /// A boolean indicating whether your account it eligible to use a certain subscription tier.
   final bool? eligible;
+
   /// If your account is not eligible to use a certain subscription tier, this will include a list of reasons that
   /// prevent you from using the tier.
-  final List<RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem>? eligibilityReasons;
+  final List<
+          RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem>?
+      eligibilityReasons;
 
   const RegistryOptionsResponseOptionsSubscriptionTiersItem({
     this.name,
@@ -229,7 +298,8 @@ class RegistryOptionsResponseOptionsSubscriptionTiersItem implements SdkJsonMode
     int? monthlyPriceInCents,
     int? storageOveragePriceInCents,
     bool? eligible,
-    List<RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem>? eligibilityReasons,
+    List<RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem>?
+        eligibilityReasons,
   }) get copyWith => _copyWith;
 
   RegistryOptionsResponseOptionsSubscriptionTiersItem _copyWith({
@@ -243,111 +313,159 @@ class RegistryOptionsResponseOptionsSubscriptionTiersItem implements SdkJsonMode
     Object? storageOveragePriceInCents = sdkOmittedValue,
     Object? eligible = sdkOmittedValue,
     Object? eligibilityReasons = sdkOmittedValue,
-  }) => RegistryOptionsResponseOptionsSubscriptionTiersItem(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    includedRepositories: identical(
-      includedRepositories,
-      sdkOmittedValue,
-    ) ? this.includedRepositories : includedRepositories as int?,
-    includedStorageBytes: identical(
-      includedStorageBytes,
-      sdkOmittedValue,
-    ) ? this.includedStorageBytes : includedStorageBytes as int?,
-    allowStorageOverage: identical(
-      allowStorageOverage,
-      sdkOmittedValue,
-    ) ? this.allowStorageOverage : allowStorageOverage as bool?,
-    includedBandwidthBytes: identical(
-      includedBandwidthBytes,
-      sdkOmittedValue,
-    ) ? this.includedBandwidthBytes : includedBandwidthBytes as int?,
-    monthlyPriceInCents: identical(
-      monthlyPriceInCents,
-      sdkOmittedValue,
-    ) ? this.monthlyPriceInCents : monthlyPriceInCents as int?,
-    storageOveragePriceInCents: identical(
-      storageOveragePriceInCents,
-      sdkOmittedValue,
-    ) ? this.storageOveragePriceInCents : storageOveragePriceInCents as int?,
-    eligible: identical(eligible, sdkOmittedValue) ? this.eligible : eligible as bool?,
-    eligibilityReasons: identical(
-      eligibilityReasons,
-      sdkOmittedValue,
-    )
-      ? this.eligibilityReasons
-      : eligibilityReasons as List<RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem>?,
-  );
+  }) =>
+      RegistryOptionsResponseOptionsSubscriptionTiersItem(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        includedRepositories: identical(
+          includedRepositories,
+          sdkOmittedValue,
+        )
+            ? this.includedRepositories
+            : includedRepositories as int?,
+        includedStorageBytes: identical(
+          includedStorageBytes,
+          sdkOmittedValue,
+        )
+            ? this.includedStorageBytes
+            : includedStorageBytes as int?,
+        allowStorageOverage: identical(
+          allowStorageOverage,
+          sdkOmittedValue,
+        )
+            ? this.allowStorageOverage
+            : allowStorageOverage as bool?,
+        includedBandwidthBytes: identical(
+          includedBandwidthBytes,
+          sdkOmittedValue,
+        )
+            ? this.includedBandwidthBytes
+            : includedBandwidthBytes as int?,
+        monthlyPriceInCents: identical(
+          monthlyPriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.monthlyPriceInCents
+            : monthlyPriceInCents as int?,
+        storageOveragePriceInCents: identical(
+          storageOveragePriceInCents,
+          sdkOmittedValue,
+        )
+            ? this.storageOveragePriceInCents
+            : storageOveragePriceInCents as int?,
+        eligible: identical(eligible, sdkOmittedValue)
+            ? this.eligible
+            : eligible as bool?,
+        eligibilityReasons: identical(
+          eligibilityReasons,
+          sdkOmittedValue,
+        )
+            ? this.eligibilityReasons
+            : eligibilityReasons as List<
+                RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem>?,
+      );
 
-  factory RegistryOptionsResponseOptionsSubscriptionTiersItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RegistryOptionsResponseOptionsSubscriptionTiersItem(
-    name: json['name'] as String?,
-    slug: json['slug'] as String?,
-    includedRepositories: (json['included_repositories'] as num?)?.toInt(),
-    includedStorageBytes: (json['included_storage_bytes'] as num?)?.toInt(),
-    allowStorageOverage: json['allow_storage_overage'] as bool?,
-    includedBandwidthBytes: (json['included_bandwidth_bytes'] as num?)?.toInt(),
-    monthlyPriceInCents: (json['monthly_price_in_cents'] as num?)?.toInt(),
-    storageOveragePriceInCents: (json['storage_overage_price_in_cents'] as num?)?.toInt(),
-    eligible: json['eligible'] as bool?,
-    eligibilityReasons: (json['eligibility_reasons'] as List?)?.map(
-      (e) => RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory RegistryOptionsResponseOptionsSubscriptionTiersItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RegistryOptionsResponseOptionsSubscriptionTiersItem(
+            name: json['name'] as String?,
+            slug: json['slug'] as String?,
+            includedRepositories:
+                (json['included_repositories'] as num?)?.toInt(),
+            includedStorageBytes:
+                (json['included_storage_bytes'] as num?)?.toInt(),
+            allowStorageOverage: json['allow_storage_overage'] as bool?,
+            includedBandwidthBytes:
+                (json['included_bandwidth_bytes'] as num?)?.toInt(),
+            monthlyPriceInCents:
+                (json['monthly_price_in_cents'] as num?)?.toInt(),
+            storageOveragePriceInCents:
+                (json['storage_overage_price_in_cents'] as num?)?.toInt(),
+            eligible: json['eligible'] as bool?,
+            eligibilityReasons: (json['eligibility_reasons'] as List?)
+                ?.map((e) =>
+                    RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem
+                        .fromJson(e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (slug case final value?) 'slug': value,
-    if (includedRepositories case final value?) 'included_repositories': value,
-    if (includedStorageBytes case final value?) 'included_storage_bytes': value,
-    if (allowStorageOverage case final value?) 'allow_storage_overage': value,
-    if (includedBandwidthBytes case final value?) 'included_bandwidth_bytes': value,
-    if (monthlyPriceInCents case final value?) 'monthly_price_in_cents': value,
-    if (storageOveragePriceInCents case final value?) 'storage_overage_price_in_cents': value,
-    if (eligible case final value?) 'eligible': value,
-    if (eligibilityReasons case final value?) 'eligibility_reasons': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (slug case final value?) 'slug': value,
+        if (includedRepositories case final value?)
+          'included_repositories': value,
+        if (includedStorageBytes case final value?)
+          'included_storage_bytes': value,
+        if (allowStorageOverage case final value?)
+          'allow_storage_overage': value,
+        if (includedBandwidthBytes case final value?)
+          'included_bandwidth_bytes': value,
+        if (monthlyPriceInCents case final value?)
+          'monthly_price_in_cents': value,
+        if (storageOveragePriceInCents case final value?)
+          'storage_overage_price_in_cents': value,
+        if (eligible case final value?) 'eligible': value,
+        if (eligibilityReasons case final value?)
+          'eligibility_reasons': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class RegistryOptionsResponseOptions implements SdkJsonModel {
   final List<String>? availableRegions;
-  final List<RegistryOptionsResponseOptionsSubscriptionTiersItem>? subscriptionTiers;
+  final List<RegistryOptionsResponseOptionsSubscriptionTiersItem>?
+      subscriptionTiers;
 
-  const RegistryOptionsResponseOptions({this.availableRegions, this.subscriptionTiers});
+  const RegistryOptionsResponseOptions(
+      {this.availableRegions, this.subscriptionTiers});
 
   RegistryOptionsResponseOptions Function({
     List<String>? availableRegions,
-    List<RegistryOptionsResponseOptionsSubscriptionTiersItem>? subscriptionTiers,
+    List<RegistryOptionsResponseOptionsSubscriptionTiersItem>?
+        subscriptionTiers,
   }) get copyWith => _copyWith;
 
   RegistryOptionsResponseOptions _copyWith({
     Object? availableRegions = sdkOmittedValue,
     Object? subscriptionTiers = sdkOmittedValue,
-  }) => RegistryOptionsResponseOptions(
-    availableRegions: identical(
-      availableRegions,
-      sdkOmittedValue,
-    ) ? this.availableRegions : availableRegions as List<String>?,
-    subscriptionTiers: identical(
-      subscriptionTiers,
-      sdkOmittedValue,
-    ) ? this.subscriptionTiers : subscriptionTiers as List<RegistryOptionsResponseOptionsSubscriptionTiersItem>?,
-  );
+  }) =>
+      RegistryOptionsResponseOptions(
+        availableRegions: identical(
+          availableRegions,
+          sdkOmittedValue,
+        )
+            ? this.availableRegions
+            : availableRegions as List<String>?,
+        subscriptionTiers: identical(
+          subscriptionTiers,
+          sdkOmittedValue,
+        )
+            ? this.subscriptionTiers
+            : subscriptionTiers
+                as List<RegistryOptionsResponseOptionsSubscriptionTiersItem>?,
+      );
 
   factory RegistryOptionsResponseOptions.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RegistryOptionsResponseOptions(
-    availableRegions: (json['available_regions'] as List?)?.map((e) => e as String).toList(),
-    subscriptionTiers: (json['subscription_tiers'] as List?)?.map(
-      (e) => RegistryOptionsResponseOptionsSubscriptionTiersItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          RegistryOptionsResponseOptions(
+            availableRegions: (json['available_regions'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            subscriptionTiers: (json['subscription_tiers'] as List?)
+                ?.map((e) => RegistryOptionsResponseOptionsSubscriptionTiersItem
+                    .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (availableRegions case final value?) 'available_regions': value,
-    if (subscriptionTiers case final value?) 'subscription_tiers': value.map((item) => item.toJson()).toList(),
-  };
+        if (availableRegions case final value?) 'available_regions': value,
+        if (subscriptionTiers case final value?)
+          'subscription_tiers': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class RegistryOptionsResponse implements SdkJsonModel {
@@ -355,20 +473,28 @@ class RegistryOptionsResponse implements SdkJsonModel {
 
   const RegistryOptionsResponse({this.options});
 
-  RegistryOptionsResponse Function({RegistryOptionsResponseOptions? options}) get copyWith => _copyWith;
+  RegistryOptionsResponse Function({RegistryOptionsResponseOptions? options})
+      get copyWith => _copyWith;
 
-  RegistryOptionsResponse _copyWith({Object? options = sdkOmittedValue}) => RegistryOptionsResponse(
-    options: identical(options, sdkOmittedValue) ? this.options : options as RegistryOptionsResponseOptions?,
-  );
+  RegistryOptionsResponse _copyWith({Object? options = sdkOmittedValue}) =>
+      RegistryOptionsResponse(
+        options: identical(options, sdkOmittedValue)
+            ? this.options
+            : options as RegistryOptionsResponseOptions?,
+      );
 
-  factory RegistryOptionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RegistryOptionsResponse(
-    options: json['options'] != null
-      ? RegistryOptionsResponseOptions.fromJson(json['options'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory RegistryOptionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RegistryOptionsResponse(
+            options: json['options'] != null
+                ? RegistryOptionsResponseOptions.fromJson(
+                    json['options'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (options case final value?) 'options': value.toJson(),
-  };
+        if (options case final value?) 'options': value.toJson(),
+      };
 }

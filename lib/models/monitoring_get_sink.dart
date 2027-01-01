@@ -11,15 +11,21 @@ class Sinks implements SdkJsonModel {
   Sinks Function({SinksResponse? sink}) get copyWith => _copyWith;
 
   Sinks _copyWith({Object? sink = sdkOmittedValue}) => Sinks(
-    sink: identical(sink, sdkOmittedValue) ? this.sink : sink as SinksResponse?,
-  );
+        sink: identical(sink, sdkOmittedValue)
+            ? this.sink
+            : sink as SinksResponse?,
+      );
 
-  factory Sinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Sinks(
-    sink: json['sink'] != null ? SinksResponse.fromJson(json['sink'] as Map<String, dynamic>) : null,
-  ), json);
+  factory Sinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Sinks(
+        sink: json['sink'] != null
+            ? SinksResponse.fromJson(json['sink'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sink case final value?) 'sink': value.toJson(),
-  };
+        if (sink case final value?) 'sink': value.toJson(),
+      };
 }

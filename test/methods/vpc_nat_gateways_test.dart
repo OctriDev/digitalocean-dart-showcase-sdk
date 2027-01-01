@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/vpc_nat_gateways.dart' as vpc_nat_gateways_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/vpc_nat_gateways.dart'
+    as vpc_nat_gateways_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -17,9 +19,10 @@ void main() {
         type: VpcNatGatewayCreateType.fromJson('PUBLIC'),
         region: VpcNatGatewayCreateRegion.fromJson('tor1'),
         size: 1,
-        vpcs: (example.argument('vpcs') as List).map(
-          (element) => VpcNatGatewayCreateVpcsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        vpcs: (example.argument('vpcs') as List)
+            .map((element) => VpcNatGatewayCreateVpcsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         udpTimeoutSeconds: 30,
         icmpTimeoutSeconds: 30,
         tcpTimeoutSeconds: 30,
@@ -28,7 +31,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vpcnatgatewaysCreate answers 401 with its declared error body', () async {
+    test('vpcnatgatewaysCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcnatgateways_create', '401');
       await example.expectError(
         401,
@@ -38,9 +42,10 @@ void main() {
           type: VpcNatGatewayCreateType.fromJson('PUBLIC'),
           region: VpcNatGatewayCreateRegion.fromJson('tor1'),
           size: 1,
-          vpcs: (example.argument('vpcs') as List).map(
-            (element) => VpcNatGatewayCreateVpcsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          vpcs: (example.argument('vpcs') as List)
+              .map((element) => VpcNatGatewayCreateVpcsItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           udpTimeoutSeconds: 30,
           icmpTimeoutSeconds: 30,
           tcpTimeoutSeconds: 30,
@@ -50,14 +55,17 @@ void main() {
     });
 
     test('vpcnatgatewaysDelete', () async {
-      await vpc_nat_gateways_methods.vpcnatgatewaysDelete(config, id: '70e1b58d-cdec-4e95-b3ee-2d4d95feff51');
+      await vpc_nat_gateways_methods.vpcnatgatewaysDelete(config,
+          id: '70e1b58d-cdec-4e95-b3ee-2d4d95feff51');
     });
 
-    test('vpcnatgatewaysDelete answers 401 with its declared error body', () async {
+    test('vpcnatgatewaysDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcnatgateways_delete', '401');
       await example.expectError(
         401,
-        () => vpc_nat_gateways_methods.vpcnatgatewaysDelete(config, id: '70e1b58d-cdec-4e95-b3ee-2d4d95feff51'),
+        () => vpc_nat_gateways_methods.vpcnatgatewaysDelete(config,
+            id: '70e1b58d-cdec-4e95-b3ee-2d4d95feff51'),
       );
     });
 
@@ -70,11 +78,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vpcnatgatewaysGet answers 401 with its declared error body', () async {
+    test('vpcnatgatewaysGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcnatgateways_get', '401');
       await example.expectError(
         401,
-        () => vpc_nat_gateways_methods.vpcnatgatewaysGet(config, id: '70e1b58d-cdec-4e95-b3ee-2d4d95feff51'),
+        () => vpc_nat_gateways_methods.vpcnatgatewaysGet(config,
+            id: '70e1b58d-cdec-4e95-b3ee-2d4d95feff51'),
       );
     });
 
@@ -92,7 +102,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vpcnatgatewaysList answers 401 with its declared error body', () async {
+    test('vpcnatgatewaysList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcnatgateways_list', '401');
       await example.expectError(
         401,
@@ -128,7 +139,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('vpcnatgatewaysUpdate answers 401 with its declared error body', () async {
+    test('vpcnatgatewaysUpdate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('vpcnatgateways_update', '401');
       await example.expectError(
         401,

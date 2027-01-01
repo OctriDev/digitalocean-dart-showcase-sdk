@@ -8,34 +8,48 @@ sealed class MessagesResponseContentBlock extends SdkUnion {
   factory MessagesResponseContentBlock.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<MessagesResponseContentBlock>(json, [
-        () => MessagesResponseContentBlockText(MessagesResponseTextBlock.fromJson(json)),
-        () => MessagesResponseContentBlockToolUse(MessagesResponseToolUseBlock.fromJson(json)),
+        () => MessagesResponseContentBlockText(
+            MessagesResponseTextBlock.fromJson(json)),
+        () => MessagesResponseContentBlockToolUse(
+            MessagesResponseToolUseBlock.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"text", "tool_use"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"text", "tool_use"}.contains(json["type"])) {
       return UnknownMessagesResponseContentBlock(json);
     }
-    throw FormatException("No variant matched for MessagesResponseContentBlock");
+    throw FormatException(
+        "No variant matched for MessagesResponseContentBlock");
   }
 }
 
-final class MessagesResponseContentBlockText extends MessagesResponseContentBlock {
+final class MessagesResponseContentBlockText
+    extends MessagesResponseContentBlock {
   final MessagesResponseTextBlock value;
   const MessagesResponseContentBlockText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessagesResponseContentBlockToolUse extends MessagesResponseContentBlock {
+final class MessagesResponseContentBlockToolUse
+    extends MessagesResponseContentBlock {
   final MessagesResponseToolUseBlock value;
   const MessagesResponseContentBlockToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessagesResponseContentBlock] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownMessagesResponseContentBlock extends MessagesResponseContentBlock {
+final class UnknownMessagesResponseContentBlock
+    extends MessagesResponseContentBlock {
   final Map<String, dynamic> raw;
   const UnknownMessagesResponseContentBlock(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

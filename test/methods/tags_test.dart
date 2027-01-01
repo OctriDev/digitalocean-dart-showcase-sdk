@@ -3,7 +3,8 @@
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
 import 'package:octridev_digitalocean/methods/tags.dart' as tags_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,35 +15,40 @@ void main() {
       await tags_methods.tagsAssignResources(
         config,
         tagId: 'awesome',
-        resources: (example.argument('resources') as List).map(
-          (element) => TagsResourceResourcesItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        resources: (example.argument('resources') as List)
+            .map((element) => TagsResourceResourcesItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
-    test('tagsAssignResources answers 401 with its declared error body', () async {
+    test('tagsAssignResources answers 401 with its declared error body',
+        () async {
       final example = MethodExample('tags_assign_resources', '401');
       await example.expectError(
         401,
         () => tags_methods.tagsAssignResources(
           config,
           tagId: 'awesome',
-          resources: (example.argument('resources') as List).map(
-            (element) => TagsResourceResourcesItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          resources: (example.argument('resources') as List)
+              .map((element) => TagsResourceResourcesItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
 
     test('tagsCreate', () async {
       final example = MethodExample('tags_create');
-      final actual = await tags_methods.tagsCreate(config, name: 'extra-awesome');
+      final actual =
+          await tags_methods.tagsCreate(config, name: 'extra-awesome');
       example.expectAnswer(actual);
     });
 
     test('tagsCreate answers 400 with its declared error body', () async {
       final example = MethodExample('tags_create', '400');
-      await example.expectError(400, () => tags_methods.tagsCreate(config, name: 'extra-awesome'));
+      await example.expectError(
+          400, () => tags_methods.tagsCreate(config, name: 'extra-awesome'));
     });
 
     test('tagsDelete', () async {
@@ -51,7 +57,8 @@ void main() {
 
     test('tagsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('tags_delete', '401');
-      await example.expectError(401, () => tags_methods.tagsDelete(config, tagId: 'awesome'));
+      await example.expectError(
+          401, () => tags_methods.tagsDelete(config, tagId: 'awesome'));
     });
 
     test('tagsGet', () async {
@@ -62,7 +69,8 @@ void main() {
 
     test('tagsGet answers 401 with its declared error body', () async {
       final example = MethodExample('tags_get', '401');
-      await example.expectError(401, () => tags_methods.tagsGet(config, tagId: 'awesome'));
+      await example.expectError(
+          401, () => tags_methods.tagsGet(config, tagId: 'awesome'));
     });
 
     test('tagsList', () async {
@@ -73,7 +81,8 @@ void main() {
 
     test('tagsList answers 401 with its declared error body', () async {
       final example = MethodExample('tags_list', '401');
-      await example.expectError(401, () => tags_methods.tagsList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401, () => tags_methods.tagsList(config, perPage: 2, page: 1));
     });
 
     test('tagsUnassignResources', () async {
@@ -81,22 +90,25 @@ void main() {
       await tags_methods.tagsUnassignResources(
         config,
         tagId: 'awesome',
-        resources: (example.argument('resources') as List).map(
-          (element) => TagsResourceResourcesItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        resources: (example.argument('resources') as List)
+            .map((element) => TagsResourceResourcesItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
-    test('tagsUnassignResources answers 401 with its declared error body', () async {
+    test('tagsUnassignResources answers 401 with its declared error body',
+        () async {
       final example = MethodExample('tags_unassign_resources', '401');
       await example.expectError(
         401,
         () => tags_methods.tagsUnassignResources(
           config,
           tagId: 'awesome',
-          resources: (example.argument('resources') as List).map(
-            (element) => TagsResourceResourcesItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          resources: (example.argument('resources') as List)
+              .map((element) => TagsResourceResourcesItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });

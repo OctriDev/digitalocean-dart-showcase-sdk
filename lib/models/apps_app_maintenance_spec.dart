@@ -7,35 +7,50 @@ part of 'apps_app.dart';
 class AppMaintenanceSpec implements SdkJsonModel {
   /// Indicates whether maintenance mode should be enabled for the app.
   final bool? enabled;
+
   /// Indicates whether the app should be archived. Setting this to true implies that enabled is set to true.
   final bool? archive;
+
   /// A custom offline page to display when maintenance mode is enabled or the app is archived.
   final String? offlinePageUrl;
 
   const AppMaintenanceSpec({this.enabled, this.archive, this.offlinePageUrl});
 
-  AppMaintenanceSpec Function({bool? enabled, bool? archive, String? offlinePageUrl}) get copyWith => _copyWith;
+  AppMaintenanceSpec Function(
+      {bool? enabled,
+      bool? archive,
+      String? offlinePageUrl}) get copyWith => _copyWith;
 
   AppMaintenanceSpec _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? archive = sdkOmittedValue,
     Object? offlinePageUrl = sdkOmittedValue,
-  }) => AppMaintenanceSpec(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    archive: identical(archive, sdkOmittedValue) ? this.archive : archive as bool?,
-    offlinePageUrl: identical(offlinePageUrl, sdkOmittedValue) ? this.offlinePageUrl : offlinePageUrl as String?,
-  );
+  }) =>
+      AppMaintenanceSpec(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        archive: identical(archive, sdkOmittedValue)
+            ? this.archive
+            : archive as bool?,
+        offlinePageUrl: identical(offlinePageUrl, sdkOmittedValue)
+            ? this.offlinePageUrl
+            : offlinePageUrl as String?,
+      );
 
-  factory AppMaintenanceSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppMaintenanceSpec(
-    enabled: json['enabled'] as bool?,
-    archive: json['archive'] as bool?,
-    offlinePageUrl: json['offline_page_url'] as String?,
-  ), json);
+  factory AppMaintenanceSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppMaintenanceSpec(
+            enabled: json['enabled'] as bool?,
+            archive: json['archive'] as bool?,
+            offlinePageUrl: json['offline_page_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    if (archive case final value?) 'archive': value,
-    if (offlinePageUrl case final value?) 'offline_page_url': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+        if (archive case final value?) 'archive': value,
+        if (offlinePageUrl case final value?) 'offline_page_url': value,
+      };
 }

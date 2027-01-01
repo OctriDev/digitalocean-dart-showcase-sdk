@@ -10,7 +10,8 @@ class AppAlertProgressStep implements SdkJsonModel {
   final String? endedAt;
   final AppAlertProgressStepReason? reason;
 
-  const AppAlertProgressStep({this.name, this.status, this.startedAt, this.endedAt, this.reason});
+  const AppAlertProgressStep(
+      {this.name, this.status, this.startedAt, this.endedAt, this.reason});
 
   AppAlertProgressStep Function({
     String? name,
@@ -26,28 +27,45 @@ class AppAlertProgressStep implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? endedAt = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
-  }) => AppAlertProgressStep(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AppAlertProgressStepStatus?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    endedAt: identical(endedAt, sdkOmittedValue) ? this.endedAt : endedAt as String?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as AppAlertProgressStepReason?,
-  );
+  }) =>
+      AppAlertProgressStep(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AppAlertProgressStepStatus?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        endedAt: identical(endedAt, sdkOmittedValue)
+            ? this.endedAt
+            : endedAt as String?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as AppAlertProgressStepReason?,
+      );
 
-  factory AppAlertProgressStep.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppAlertProgressStep(
-    name: json['name'] as String?,
-    status: json['status'] != null ? AppAlertProgressStepStatus.fromJson(json['status'] as String) : null,
-    startedAt: json['started_at'] as String?,
-    endedAt: json['ended_at'] as String?,
-    reason: json['reason'] != null ? AppAlertProgressStepReason.fromJson(json['reason'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AppAlertProgressStep.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppAlertProgressStep(
+            name: json['name'] as String?,
+            status: json['status'] != null
+                ? AppAlertProgressStepStatus.fromJson(json['status'] as String)
+                : null,
+            startedAt: json['started_at'] as String?,
+            endedAt: json['ended_at'] as String?,
+            reason: json['reason'] != null
+                ? AppAlertProgressStepReason.fromJson(
+                    json['reason'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (startedAt case final value?) 'started_at': value,
-    if (endedAt case final value?) 'ended_at': value,
-    if (reason case final value?) 'reason': value.toJson(),
-  };
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (startedAt case final value?) 'started_at': value,
+        if (endedAt case final value?) 'ended_at': value,
+        if (reason case final value?) 'reason': value.toJson(),
+      };
 }

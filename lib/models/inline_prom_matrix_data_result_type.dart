@@ -5,32 +5,35 @@ part of 'inline.dart';
 
 // Inline operation models
 final class PromMatrixDataResultType {
-
   final String value;
 
   const PromMatrixDataResultType._(this.value);
 
-  factory PromMatrixDataResultType.fromJson(String value) => PromMatrixDataResultType._(value);
+  factory PromMatrixDataResultType.fromJson(String value) =>
+      PromMatrixDataResultType._(value);
 
   static const matrix = PromMatrixDataResultType._('matrix');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromMatrixDataResultType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromMatrixDataResultType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PromQueryDataResultType {
-
   final String value;
 
   const PromQueryDataResultType._(this.value);
 
-  factory PromQueryDataResultType.fromJson(String value) => PromQueryDataResultType._(value);
+  factory PromQueryDataResultType.fromJson(String value) =>
+      PromQueryDataResultType._(value);
 
   static const vector = PromQueryDataResultType._('vector');
   static const matrix = PromQueryDataResultType._('matrix');
@@ -39,92 +42,107 @@ final class PromQueryDataResultType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromQueryDataResultType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromQueryDataResultType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PromQueryRangeResponseStatus {
-
   final String value;
 
   const PromQueryRangeResponseStatus._(this.value);
 
-  factory PromQueryRangeResponseStatus.fromJson(String value) => PromQueryRangeResponseStatus._(value);
+  factory PromQueryRangeResponseStatus.fromJson(String value) =>
+      PromQueryRangeResponseStatus._(value);
 
   static const success = PromQueryRangeResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromQueryRangeResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromQueryRangeResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PromQueryResponseStatus {
-
   final String value;
 
   const PromQueryResponseStatus._(this.value);
 
-  factory PromQueryResponseStatus.fromJson(String value) => PromQueryResponseStatus._(value);
+  factory PromQueryResponseStatus.fromJson(String value) =>
+      PromQueryResponseStatus._(value);
 
   static const success = PromQueryResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromQueryResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromQueryResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PromSeriesResponseStatus {
-
   final String value;
 
   const PromSeriesResponseStatus._(this.value);
 
-  factory PromSeriesResponseStatus.fromJson(String value) => PromSeriesResponseStatus._(value);
+  factory PromSeriesResponseStatus.fromJson(String value) =>
+      PromSeriesResponseStatus._(value);
 
   static const success = PromSeriesResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromSeriesResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromSeriesResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PromStringListResponseStatus {
-
   final String value;
 
   const PromStringListResponseStatus._(this.value);
 
-  factory PromStringListResponseStatus.fromJson(String value) => PromStringListResponseStatus._(value);
+  factory PromStringListResponseStatus.fromJson(String value) =>
+      PromStringListResponseStatus._(value);
 
   static const success = PromStringListResponseStatus._('success');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromStringListResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromStringListResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Comparison operator for the filter. Allowed values:
@@ -135,54 +153,67 @@ final class PromStringListResponseStatus {
 /// - `FILTER_OPERATOR_GREATER_THAN` = `greater_than`
 /// - `FILTER_OPERATOR_GREATER_THAN_OR_EQUAL` = `greater_than_or_equal`
 final class QueryFilterOperator {
-
   final String value;
 
   const QueryFilterOperator._(this.value);
 
-  factory QueryFilterOperator.fromJson(String value) => QueryFilterOperator._(value);
+  factory QueryFilterOperator.fromJson(String value) =>
+      QueryFilterOperator._(value);
 
-  static const filterOperatorEqual = QueryFilterOperator._('FILTER_OPERATOR_EQUAL');
-  static const filterOperatorNotEqual = QueryFilterOperator._('FILTER_OPERATOR_NOT_EQUAL');
-  static const filterOperatorLessThan = QueryFilterOperator._('FILTER_OPERATOR_LESS_THAN');
-  static const filterOperatorLessThanOrEqual = QueryFilterOperator._('FILTER_OPERATOR_LESS_THAN_OR_EQUAL');
-  static const filterOperatorGreaterThan = QueryFilterOperator._('FILTER_OPERATOR_GREATER_THAN');
-  static const filterOperatorGreaterThanOrEqual = QueryFilterOperator._('FILTER_OPERATOR_GREATER_THAN_OR_EQUAL');
+  static const filterOperatorEqual =
+      QueryFilterOperator._('FILTER_OPERATOR_EQUAL');
+  static const filterOperatorNotEqual =
+      QueryFilterOperator._('FILTER_OPERATOR_NOT_EQUAL');
+  static const filterOperatorLessThan =
+      QueryFilterOperator._('FILTER_OPERATOR_LESS_THAN');
+  static const filterOperatorLessThanOrEqual =
+      QueryFilterOperator._('FILTER_OPERATOR_LESS_THAN_OR_EQUAL');
+  static const filterOperatorGreaterThan =
+      QueryFilterOperator._('FILTER_OPERATOR_GREATER_THAN');
+  static const filterOperatorGreaterThanOrEqual =
+      QueryFilterOperator._('FILTER_OPERATOR_GREATER_THAN_OR_EQUAL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is QueryFilterOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is QueryFilterOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined,
 /// all_channels is assumed to keep backward compatibility. This option doesn't affect Caching configuration
 /// acl-pubsub-default.
 final class RedisAdvancedConfigRedisAclChannelsDefault {
-
   final String value;
 
   const RedisAdvancedConfigRedisAclChannelsDefault._(this.value);
 
   factory RedisAdvancedConfigRedisAclChannelsDefault.fromJson(String value) =>
-    RedisAdvancedConfigRedisAclChannelsDefault._(value);
+      RedisAdvancedConfigRedisAclChannelsDefault._(value);
 
-  static const allchannels = RedisAdvancedConfigRedisAclChannelsDefault._('allchannels');
-  static const resetchannels = RedisAdvancedConfigRedisAclChannelsDefault._('resetchannels');
+  static const allchannels =
+      RedisAdvancedConfigRedisAclChannelsDefault._('allchannels');
+  static const resetchannels =
+      RedisAdvancedConfigRedisAclChannelsDefault._('resetchannels');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RedisAdvancedConfigRedisAclChannelsDefault && other.value == value;
+  bool operator ==(Object other) =>
+      other is RedisAdvancedConfigRedisAclChannelsDefault &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string specifying the desired eviction policy for the Caching cluster.
@@ -193,29 +224,37 @@ final class RedisAdvancedConfigRedisAclChannelsDefault {
 /// - `volatile-random`: Evict keys with expiration only in a random order.
 /// - `volatile-ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
 final class RedisAdvancedConfigRedisMaxmemoryPolicy {
-
   final String value;
 
   const RedisAdvancedConfigRedisMaxmemoryPolicy._(this.value);
 
   factory RedisAdvancedConfigRedisMaxmemoryPolicy.fromJson(String value) =>
-    RedisAdvancedConfigRedisMaxmemoryPolicy._(value);
+      RedisAdvancedConfigRedisMaxmemoryPolicy._(value);
 
-  static const noeviction = RedisAdvancedConfigRedisMaxmemoryPolicy._('noeviction');
-  static const allkeysLru = RedisAdvancedConfigRedisMaxmemoryPolicy._('allkeys-lru');
-  static const allkeysRandom = RedisAdvancedConfigRedisMaxmemoryPolicy._('allkeys-random');
-  static const volatileLru = RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-lru');
-  static const volatileRandom = RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-random');
-  static const volatileTtl = RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-ttl');
+  static const noeviction =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('noeviction');
+  static const allkeysLru =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('allkeys-lru');
+  static const allkeysRandom =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('allkeys-random');
+  static const volatileLru =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-lru');
+  static const volatileRandom =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-random');
+  static const volatileTtl =
+      RedisAdvancedConfigRedisMaxmemoryPolicy._('volatile-ttl');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RedisAdvancedConfigRedisMaxmemoryPolicy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RedisAdvancedConfigRedisMaxmemoryPolicy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Creates an RDB dump of the database every 10 minutes that can be used to recover data after a node crash. The
@@ -223,33 +262,36 @@ final class RedisAdvancedConfigRedisMaxmemoryPolicy {
 /// cannot fork services, and data can be lost if a service is restarted or powered off. DigitalOcean Managed Caching
 /// databases do not support the Append Only File (AOF) persistence method.
 final class RedisAdvancedConfigRedisPersistence {
-
   final String value;
 
   const RedisAdvancedConfigRedisPersistence._(this.value);
 
-  factory RedisAdvancedConfigRedisPersistence.fromJson(String value) => RedisAdvancedConfigRedisPersistence._(value);
+  factory RedisAdvancedConfigRedisPersistence.fromJson(String value) =>
+      RedisAdvancedConfigRedisPersistence._(value);
 
   static const off = RedisAdvancedConfigRedisPersistence._('off');
   static const rdb = RedisAdvancedConfigRedisPersistence._('rdb');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RedisAdvancedConfigRedisPersistence && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RedisAdvancedConfigRedisPersistence && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class RegionStateStatus {
-
   final String value;
 
   const RegionStateStatus._(this.value);
 
-  factory RegionStateStatus.fromJson(String value) => RegionStateStatus._(value);
+  factory RegionStateStatus.fromJson(String value) =>
+      RegionStateStatus._(value);
 
   static const down = RegionStateStatus._('DOWN');
   static const up = RegionStateStatus._('UP');
@@ -257,22 +299,25 @@ final class RegionStateStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RegionStateStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RegionStateStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Slug of the region where registry data is stored. When not provided, a region will be selected.
 final class RegistryCreateRegion {
-
   final String value;
 
   const RegistryCreateRegion._(this.value);
 
-  factory RegistryCreateRegion.fromJson(String value) => RegistryCreateRegion._(value);
+  factory RegistryCreateRegion.fromJson(String value) =>
+      RegistryCreateRegion._(value);
 
   static const nyc3 = RegistryCreateRegion._('nyc3');
   static const sfo3 = RegistryCreateRegion._('sfo3');
@@ -282,10 +327,13 @@ final class RegistryCreateRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is RegistryCreateRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is RegistryCreateRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

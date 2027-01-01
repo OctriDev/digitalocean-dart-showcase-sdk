@@ -9,28 +9,35 @@ class ApiListEvaluationTestCasesOutput implements SdkJsonModel {
 
   const ApiListEvaluationTestCasesOutput({this.evaluationTestCases});
 
-  ApiListEvaluationTestCasesOutput Function({
-    List<ApiEvaluationTestCase>? evaluationTestCases
-  }) get copyWith => _copyWith;
+  ApiListEvaluationTestCasesOutput Function(
+          {List<ApiEvaluationTestCase>? evaluationTestCases})
+      get copyWith => _copyWith;
 
-  ApiListEvaluationTestCasesOutput _copyWith({
-    Object? evaluationTestCases = sdkOmittedValue
-  }) => ApiListEvaluationTestCasesOutput(
-    evaluationTestCases: identical(
-      evaluationTestCases,
-      sdkOmittedValue,
-    ) ? this.evaluationTestCases : evaluationTestCases as List<ApiEvaluationTestCase>?,
-  );
+  ApiListEvaluationTestCasesOutput _copyWith(
+          {Object? evaluationTestCases = sdkOmittedValue}) =>
+      ApiListEvaluationTestCasesOutput(
+        evaluationTestCases: identical(
+          evaluationTestCases,
+          sdkOmittedValue,
+        )
+            ? this.evaluationTestCases
+            : evaluationTestCases as List<ApiEvaluationTestCase>?,
+      );
 
-  factory ApiListEvaluationTestCasesOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListEvaluationTestCasesOutput(
-    evaluationTestCases: (json['evaluation_test_cases'] as List?)?.map(
-      (e) => ApiEvaluationTestCase.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiListEvaluationTestCasesOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListEvaluationTestCasesOutput(
+            evaluationTestCases: (json['evaluation_test_cases'] as List?)
+                ?.map((e) =>
+                    ApiEvaluationTestCase.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluationTestCases case final value?) 'evaluation_test_cases': value.map((item) => item.toJson()).toList(),
-  };
+        if (evaluationTestCases case final value?)
+          'evaluation_test_cases': value.map((item) => item.toJson()).toList(),
+      };
 }

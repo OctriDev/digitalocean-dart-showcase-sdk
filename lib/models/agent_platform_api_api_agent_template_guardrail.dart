@@ -6,29 +6,37 @@ part of 'agent_platform_api_api_agent.dart';
 class ApiAgentTemplateGuardrail implements SdkJsonModel {
   /// Priority of the guardrail
   final int? priority;
+
   /// Uuid of the guardrail
   final String? uuid;
 
   const ApiAgentTemplateGuardrail({this.priority, this.uuid});
 
-  ApiAgentTemplateGuardrail Function({int? priority, String? uuid}) get copyWith => _copyWith;
+  ApiAgentTemplateGuardrail Function({int? priority, String? uuid})
+      get copyWith => _copyWith;
 
   ApiAgentTemplateGuardrail _copyWith({
     Object? priority = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiAgentTemplateGuardrail(
-    priority: identical(priority, sdkOmittedValue) ? this.priority : priority as int?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiAgentTemplateGuardrail(
+        priority: identical(priority, sdkOmittedValue)
+            ? this.priority
+            : priority as int?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiAgentTemplateGuardrail.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentTemplateGuardrail(
-    priority: (json['priority'] as num?)?.toInt(),
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiAgentTemplateGuardrail.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAgentTemplateGuardrail(
+            priority: (json['priority'] as num?)?.toInt(),
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (priority case final value?) 'priority': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (priority case final value?) 'priority': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

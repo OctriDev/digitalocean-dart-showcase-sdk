@@ -7,59 +7,86 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelPublic implements SdkJsonModel {
   /// Agreement Description
   final ApiAgreement? agreement;
+
   /// Benchmark scores for this model, stored as arbitrary JSON
   final Map<String, dynamic>? benchmarkScore;
+
   /// Model capabilities (inference, reasoning, vectorization, etc.)
   final List<String>? capabilities;
+
   /// Context window (maximum tokens)
   final String? contextWindow;
+
   /// Creation date / time
   final String? createdAt;
+
   /// Model description
   final String? description;
+
   /// Available endpoints and their capabilities
   final List<ApiModelEndpoint>? endpoints;
+
   /// Human-readable model identifier
   final String? id;
+
   /// True if it is a foundational model provided by do
   final bool? isFoundational;
+
   /// Default chunking size limit to show in UI
   final int? kbDefaultChunkSize;
+
   /// Maximum chunk size limit of model
   final int? kbMaxChunkSize;
+
   /// Minimum chunking size token limits if model supports KNOWLEDGEBASE usecase
   final int? kbMinChunkSize;
+
   /// Lifecycle status of the model (internal, public-preview, active, deprecated, end_of_life)
   final String? lifecycleStatus;
+
   /// Input/output modalities
   final ApiModelModalities? modalities;
+
   /// Model availability (serverless, dedicated, etc.)
   final String? modelAvailability;
+
   /// Display name of the model
   final String? name;
+
   /// Parameter count in billions
   final double? parameterCount;
+
   /// Unique id of the model, this model is based on
   final String? parentUuid;
+
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? pricing;
   final ApiModelProvider? provider;
+
   /// Available reasoning efforts for this model
   final List<String>? reasoningEfforts;
+
   /// Playground settings derived from model metadata
   final List<ApiModelSetting>? settings;
+
   /// Whether this model supports extended thinking (Anthropic models)
   final bool? thinking;
+
   /// Model type (chat, embedding, image, reasoning, coding)
   final String? type;
+
   /// Last modified
   final String? updatedAt;
+
   /// Model has been fully uploaded
   final bool? uploadComplete;
+
   /// Download url
   final String? url;
+
   /// Unique id
   final String? uuid;
+
   /// Version Information about a Model
   final ApiModelVersion? version;
 
@@ -157,114 +184,186 @@ class ApiModelPublic implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => ApiModelPublic(
-    agreement: identical(agreement, sdkOmittedValue) ? this.agreement : agreement as ApiAgreement?,
-    benchmarkScore: identical(
-      benchmarkScore,
-      sdkOmittedValue,
-    ) ? this.benchmarkScore : benchmarkScore as Map<String, dynamic>?,
-    capabilities: identical(capabilities, sdkOmittedValue) ? this.capabilities : capabilities as List<String>?,
-    contextWindow: identical(contextWindow, sdkOmittedValue) ? this.contextWindow : contextWindow as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    endpoints: identical(endpoints, sdkOmittedValue) ? this.endpoints : endpoints as List<ApiModelEndpoint>?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    isFoundational: identical(isFoundational, sdkOmittedValue) ? this.isFoundational : isFoundational as bool?,
-    kbDefaultChunkSize: identical(
-      kbDefaultChunkSize,
-      sdkOmittedValue,
-    ) ? this.kbDefaultChunkSize : kbDefaultChunkSize as int?,
-    kbMaxChunkSize: identical(kbMaxChunkSize, sdkOmittedValue) ? this.kbMaxChunkSize : kbMaxChunkSize as int?,
-    kbMinChunkSize: identical(kbMinChunkSize, sdkOmittedValue) ? this.kbMinChunkSize : kbMinChunkSize as int?,
-    lifecycleStatus: identical(lifecycleStatus, sdkOmittedValue) ? this.lifecycleStatus : lifecycleStatus as String?,
-    modalities: identical(modalities, sdkOmittedValue) ? this.modalities : modalities as ApiModelModalities?,
-    modelAvailability: identical(
-      modelAvailability,
-      sdkOmittedValue,
-    ) ? this.modelAvailability : modelAvailability as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    parameterCount: identical(parameterCount, sdkOmittedValue) ? this.parameterCount : parameterCount as double?,
-    parentUuid: identical(parentUuid, sdkOmittedValue) ? this.parentUuid : parentUuid as String?,
-    pricing: identical(pricing, sdkOmittedValue) ? this.pricing : pricing as ApiModelPricing?,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as ApiModelProvider?,
-    reasoningEfforts: identical(
-      reasoningEfforts,
-      sdkOmittedValue,
-    ) ? this.reasoningEfforts : reasoningEfforts as List<String>?,
-    settings: identical(settings, sdkOmittedValue) ? this.settings : settings as List<ApiModelSetting>?,
-    thinking: identical(thinking, sdkOmittedValue) ? this.thinking : thinking as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uploadComplete: identical(uploadComplete, sdkOmittedValue) ? this.uploadComplete : uploadComplete as bool?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as ApiModelVersion?,
-  );
+  }) =>
+      ApiModelPublic(
+        agreement: identical(agreement, sdkOmittedValue)
+            ? this.agreement
+            : agreement as ApiAgreement?,
+        benchmarkScore: identical(
+          benchmarkScore,
+          sdkOmittedValue,
+        )
+            ? this.benchmarkScore
+            : benchmarkScore as Map<String, dynamic>?,
+        capabilities: identical(capabilities, sdkOmittedValue)
+            ? this.capabilities
+            : capabilities as List<String>?,
+        contextWindow: identical(contextWindow, sdkOmittedValue)
+            ? this.contextWindow
+            : contextWindow as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        endpoints: identical(endpoints, sdkOmittedValue)
+            ? this.endpoints
+            : endpoints as List<ApiModelEndpoint>?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        isFoundational: identical(isFoundational, sdkOmittedValue)
+            ? this.isFoundational
+            : isFoundational as bool?,
+        kbDefaultChunkSize: identical(
+          kbDefaultChunkSize,
+          sdkOmittedValue,
+        )
+            ? this.kbDefaultChunkSize
+            : kbDefaultChunkSize as int?,
+        kbMaxChunkSize: identical(kbMaxChunkSize, sdkOmittedValue)
+            ? this.kbMaxChunkSize
+            : kbMaxChunkSize as int?,
+        kbMinChunkSize: identical(kbMinChunkSize, sdkOmittedValue)
+            ? this.kbMinChunkSize
+            : kbMinChunkSize as int?,
+        lifecycleStatus: identical(lifecycleStatus, sdkOmittedValue)
+            ? this.lifecycleStatus
+            : lifecycleStatus as String?,
+        modalities: identical(modalities, sdkOmittedValue)
+            ? this.modalities
+            : modalities as ApiModelModalities?,
+        modelAvailability: identical(
+          modelAvailability,
+          sdkOmittedValue,
+        )
+            ? this.modelAvailability
+            : modelAvailability as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        parameterCount: identical(parameterCount, sdkOmittedValue)
+            ? this.parameterCount
+            : parameterCount as double?,
+        parentUuid: identical(parentUuid, sdkOmittedValue)
+            ? this.parentUuid
+            : parentUuid as String?,
+        pricing: identical(pricing, sdkOmittedValue)
+            ? this.pricing
+            : pricing as ApiModelPricing?,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as ApiModelProvider?,
+        reasoningEfforts: identical(
+          reasoningEfforts,
+          sdkOmittedValue,
+        )
+            ? this.reasoningEfforts
+            : reasoningEfforts as List<String>?,
+        settings: identical(settings, sdkOmittedValue)
+            ? this.settings
+            : settings as List<ApiModelSetting>?,
+        thinking: identical(thinking, sdkOmittedValue)
+            ? this.thinking
+            : thinking as bool?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uploadComplete: identical(uploadComplete, sdkOmittedValue)
+            ? this.uploadComplete
+            : uploadComplete as bool?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as ApiModelVersion?,
+      );
 
-  factory ApiModelPublic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelPublic(
-    agreement: json['agreement'] != null ? ApiAgreement.fromJson(json['agreement'] as Map<String, dynamic>) : null,
-    benchmarkScore: json['benchmark_score'] == null ? null : json['benchmark_score'] as Map<String, dynamic>,
-    capabilities: (json['capabilities'] as List?)?.map((e) => e as String).toList(),
-    contextWindow: json['context_window'] as String?,
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    endpoints: (json['endpoints'] as List?)?.map((e) => ApiModelEndpoint.fromJson(e as Map<String, dynamic>)).toList(),
-    id: json['id'] as String?,
-    isFoundational: json['is_foundational'] as bool?,
-    kbDefaultChunkSize: (json['kb_default_chunk_size'] as num?)?.toInt(),
-    kbMaxChunkSize: (json['kb_max_chunk_size'] as num?)?.toInt(),
-    kbMinChunkSize: (json['kb_min_chunk_size'] as num?)?.toInt(),
-    lifecycleStatus: json['lifecycle_status'] as String?,
-    modalities: json['modalities'] != null ? ApiModelModalities.fromJson(
-      json['modalities'] as Map<String, dynamic>
-    ) : null,
-    modelAvailability: json['model_availability'] as String?,
-    name: json['name'] as String?,
-    parameterCount: (json['parameter_count'] as num?)?.toDouble(),
-    parentUuid: json['parent_uuid'] as String?,
-    pricing: json['pricing'] != null ? ApiModelPricing.fromJson(json['pricing'] as Map<String, dynamic>) : null,
-    provider: json['provider'] != null ? ApiModelProvider.fromJson(json['provider'] as String) : null,
-    reasoningEfforts: (json['reasoning_efforts'] as List?)?.map((e) => e as String).toList(),
-    settings: (json['settings'] as List?)?.map((e) => ApiModelSetting.fromJson(e as Map<String, dynamic>)).toList(),
-    thinking: json['thinking'] as bool?,
-    type: json['type'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    uploadComplete: json['upload_complete'] as bool?,
-    url: json['url'] as String?,
-    uuid: json['uuid'] as String?,
-    version: json['version'] != null ? ApiModelVersion.fromJson(json['version'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiModelPublic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiModelPublic(
+        agreement: json['agreement'] != null
+            ? ApiAgreement.fromJson(json['agreement'] as Map<String, dynamic>)
+            : null,
+        benchmarkScore: json['benchmark_score'] == null
+            ? null
+            : json['benchmark_score'] as Map<String, dynamic>,
+        capabilities:
+            (json['capabilities'] as List?)?.map((e) => e as String).toList(),
+        contextWindow: json['context_window'] as String?,
+        createdAt: json['created_at'] as String?,
+        description: json['description'] as String?,
+        endpoints: (json['endpoints'] as List?)
+            ?.map((e) => ApiModelEndpoint.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        id: json['id'] as String?,
+        isFoundational: json['is_foundational'] as bool?,
+        kbDefaultChunkSize: (json['kb_default_chunk_size'] as num?)?.toInt(),
+        kbMaxChunkSize: (json['kb_max_chunk_size'] as num?)?.toInt(),
+        kbMinChunkSize: (json['kb_min_chunk_size'] as num?)?.toInt(),
+        lifecycleStatus: json['lifecycle_status'] as String?,
+        modalities: json['modalities'] != null
+            ? ApiModelModalities.fromJson(
+                json['modalities'] as Map<String, dynamic>)
+            : null,
+        modelAvailability: json['model_availability'] as String?,
+        name: json['name'] as String?,
+        parameterCount: (json['parameter_count'] as num?)?.toDouble(),
+        parentUuid: json['parent_uuid'] as String?,
+        pricing: json['pricing'] != null
+            ? ApiModelPricing.fromJson(json['pricing'] as Map<String, dynamic>)
+            : null,
+        provider: json['provider'] != null
+            ? ApiModelProvider.fromJson(json['provider'] as String)
+            : null,
+        reasoningEfforts: (json['reasoning_efforts'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        settings: (json['settings'] as List?)
+            ?.map((e) => ApiModelSetting.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        thinking: json['thinking'] as bool?,
+        type: json['type'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        uploadComplete: json['upload_complete'] as bool?,
+        url: json['url'] as String?,
+        uuid: json['uuid'] as String?,
+        version: json['version'] != null
+            ? ApiModelVersion.fromJson(json['version'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agreement case final value?) 'agreement': value.toJson(),
-    if (benchmarkScore case final value?) 'benchmark_score': value,
-    if (capabilities case final value?) 'capabilities': value,
-    if (contextWindow case final value?) 'context_window': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (description case final value?) 'description': value,
-    if (endpoints case final value?) 'endpoints': value.map((item) => item.toJson()).toList(),
-    if (id case final value?) 'id': value,
-    if (isFoundational case final value?) 'is_foundational': value,
-    if (kbDefaultChunkSize case final value?) 'kb_default_chunk_size': value,
-    if (kbMaxChunkSize case final value?) 'kb_max_chunk_size': value,
-    if (kbMinChunkSize case final value?) 'kb_min_chunk_size': value,
-    if (lifecycleStatus case final value?) 'lifecycle_status': value,
-    if (modalities case final value?) 'modalities': value.toJson(),
-    if (modelAvailability case final value?) 'model_availability': value,
-    if (name case final value?) 'name': value,
-    if (parameterCount case final value?) 'parameter_count': value,
-    if (parentUuid case final value?) 'parent_uuid': value,
-    if (pricing case final value?) 'pricing': value.toJson(),
-    if (provider case final value?) 'provider': value.toJson(),
-    if (reasoningEfforts case final value?) 'reasoning_efforts': value,
-    if (settings case final value?) 'settings': value.map((item) => item.toJson()).toList(),
-    if (thinking case final value?) 'thinking': value,
-    if (type case final value?) 'type': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uploadComplete case final value?) 'upload_complete': value,
-    if (url case final value?) 'url': value,
-    if (uuid case final value?) 'uuid': value,
-    if (version case final value?) 'version': value.toJson(),
-  };
+        if (agreement case final value?) 'agreement': value.toJson(),
+        if (benchmarkScore case final value?) 'benchmark_score': value,
+        if (capabilities case final value?) 'capabilities': value,
+        if (contextWindow case final value?) 'context_window': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (description case final value?) 'description': value,
+        if (endpoints case final value?)
+          'endpoints': value.map((item) => item.toJson()).toList(),
+        if (id case final value?) 'id': value,
+        if (isFoundational case final value?) 'is_foundational': value,
+        if (kbDefaultChunkSize case final value?)
+          'kb_default_chunk_size': value,
+        if (kbMaxChunkSize case final value?) 'kb_max_chunk_size': value,
+        if (kbMinChunkSize case final value?) 'kb_min_chunk_size': value,
+        if (lifecycleStatus case final value?) 'lifecycle_status': value,
+        if (modalities case final value?) 'modalities': value.toJson(),
+        if (modelAvailability case final value?) 'model_availability': value,
+        if (name case final value?) 'name': value,
+        if (parameterCount case final value?) 'parameter_count': value,
+        if (parentUuid case final value?) 'parent_uuid': value,
+        if (pricing case final value?) 'pricing': value.toJson(),
+        if (provider case final value?) 'provider': value.toJson(),
+        if (reasoningEfforts case final value?) 'reasoning_efforts': value,
+        if (settings case final value?)
+          'settings': value.map((item) => item.toJson()).toList(),
+        if (thinking case final value?) 'thinking': value,
+        if (type case final value?) 'type': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uploadComplete case final value?) 'upload_complete': value,
+        if (url case final value?) 'url': value,
+        if (uuid case final value?) 'uuid': value,
+        if (version case final value?) 'version': value.toJson(),
+      };
 }

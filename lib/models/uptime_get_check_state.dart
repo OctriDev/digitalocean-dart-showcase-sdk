@@ -10,18 +10,24 @@ class ExistingCheckState implements SdkJsonModel {
 
   ExistingCheckState Function({State? state}) get copyWith => _copyWith;
 
-  ExistingCheckState _copyWith({Object? state = sdkOmittedValue}) => ExistingCheckState(
-    state: identical(state, sdkOmittedValue) ? this.state : state as State?,
-  );
+  ExistingCheckState _copyWith({Object? state = sdkOmittedValue}) =>
+      ExistingCheckState(
+        state: identical(state, sdkOmittedValue) ? this.state : state as State?,
+      );
 
-  factory ExistingCheckState.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingCheckState(
-    state: json['state'] != null ? State.fromJson(json['state'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingCheckState.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExistingCheckState(
+            state: json['state'] != null
+                ? State.fromJson(json['state'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (state case final value?) 'state': value.toJson(),
-  };
+        if (state case final value?) 'state': value.toJson(),
+      };
 }
 
 class PreviousOutage implements SdkJsonModel {
@@ -30,7 +36,8 @@ class PreviousOutage implements SdkJsonModel {
   final String? endedAt;
   final int? durationSeconds;
 
-  const PreviousOutage({this.region, this.startedAt, this.endedAt, this.durationSeconds});
+  const PreviousOutage(
+      {this.region, this.startedAt, this.endedAt, this.durationSeconds});
 
   PreviousOutage Function({
     String? region,
@@ -44,27 +51,38 @@ class PreviousOutage implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? endedAt = sdkOmittedValue,
     Object? durationSeconds = sdkOmittedValue,
-  }) => PreviousOutage(
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    endedAt: identical(endedAt, sdkOmittedValue) ? this.endedAt : endedAt as String?,
-    durationSeconds: identical(durationSeconds, sdkOmittedValue) ? this.durationSeconds : durationSeconds as int?,
-  );
+  }) =>
+      PreviousOutage(
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        endedAt: identical(endedAt, sdkOmittedValue)
+            ? this.endedAt
+            : endedAt as String?,
+        durationSeconds: identical(durationSeconds, sdkOmittedValue)
+            ? this.durationSeconds
+            : durationSeconds as int?,
+      );
 
-  factory PreviousOutage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PreviousOutage(
-    region: json['region'] as String?,
-    startedAt: json['started_at'] as String?,
-    endedAt: json['ended_at'] as String?,
-    durationSeconds: (json['duration_seconds'] as num?)?.toInt(),
-  ), json);
+  factory PreviousOutage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PreviousOutage(
+        region: json['region'] as String?,
+        startedAt: json['started_at'] as String?,
+        endedAt: json['ended_at'] as String?,
+        durationSeconds: (json['duration_seconds'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (region case final value?) 'region': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (endedAt case final value?) 'ended_at': value,
-    if (durationSeconds case final value?) 'duration_seconds': value,
-  };
+        if (region case final value?) 'region': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (endedAt case final value?) 'ended_at': value,
+        if (durationSeconds case final value?) 'duration_seconds': value,
+      };
 }
 
 /// A map of region to regional state
@@ -74,23 +92,37 @@ class RegionalState implements SdkJsonModel {
 
   const RegionalState({this.usEast, this.euWest});
 
-  RegionalState Function({RegionState? usEast, RegionState? euWest}) get copyWith => _copyWith;
+  RegionalState Function({RegionState? usEast, RegionState? euWest})
+      get copyWith => _copyWith;
 
-  RegionalState _copyWith({Object? usEast = sdkOmittedValue, Object? euWest = sdkOmittedValue}) => RegionalState(
-    usEast: identical(usEast, sdkOmittedValue) ? this.usEast : usEast as RegionState?,
-    euWest: identical(euWest, sdkOmittedValue) ? this.euWest : euWest as RegionState?,
-  );
+  RegionalState _copyWith(
+          {Object? usEast = sdkOmittedValue,
+          Object? euWest = sdkOmittedValue}) =>
+      RegionalState(
+        usEast: identical(usEast, sdkOmittedValue)
+            ? this.usEast
+            : usEast as RegionState?,
+        euWest: identical(euWest, sdkOmittedValue)
+            ? this.euWest
+            : euWest as RegionState?,
+      );
 
-  factory RegionalState.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RegionalState(
-    usEast: json['us_east'] != null ? RegionState.fromJson(json['us_east'] as Map<String, dynamic>) : null,
-    euWest: json['eu_west'] != null ? RegionState.fromJson(json['eu_west'] as Map<String, dynamic>) : null,
-  ), json);
+  factory RegionalState.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RegionalState(
+        usEast: json['us_east'] != null
+            ? RegionState.fromJson(json['us_east'] as Map<String, dynamic>)
+            : null,
+        euWest: json['eu_west'] != null
+            ? RegionState.fromJson(json['eu_west'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (usEast case final value?) 'us_east': value.toJson(),
-    if (euWest case final value?) 'eu_west': value.toJson(),
-  };
+        if (usEast case final value?) 'us_east': value.toJson(),
+        if (euWest case final value?) 'eu_west': value.toJson(),
+      };
 }
 
 class RegionState implements SdkJsonModel {
@@ -98,7 +130,8 @@ class RegionState implements SdkJsonModel {
   final String? statusChangedAt;
   final double? thirtyDayUptimePercentage;
 
-  const RegionState({this.status, this.statusChangedAt, this.thirtyDayUptimePercentage});
+  const RegionState(
+      {this.status, this.statusChangedAt, this.thirtyDayUptimePercentage});
 
   RegionState Function({
     RegionStateStatus? status,
@@ -110,27 +143,40 @@ class RegionState implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? statusChangedAt = sdkOmittedValue,
     Object? thirtyDayUptimePercentage = sdkOmittedValue,
-  }) => RegionState(
-    status: identical(status, sdkOmittedValue) ? this.status : status as RegionStateStatus?,
-    statusChangedAt: identical(statusChangedAt, sdkOmittedValue) ? this.statusChangedAt : statusChangedAt as String?,
-    thirtyDayUptimePercentage: identical(
-      thirtyDayUptimePercentage,
-      sdkOmittedValue,
-    ) ? this.thirtyDayUptimePercentage : thirtyDayUptimePercentage as double?,
-  );
+  }) =>
+      RegionState(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as RegionStateStatus?,
+        statusChangedAt: identical(statusChangedAt, sdkOmittedValue)
+            ? this.statusChangedAt
+            : statusChangedAt as String?,
+        thirtyDayUptimePercentage: identical(
+          thirtyDayUptimePercentage,
+          sdkOmittedValue,
+        )
+            ? this.thirtyDayUptimePercentage
+            : thirtyDayUptimePercentage as double?,
+      );
 
-  factory RegionState.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RegionState(
-    status: json['status'] != null ? RegionStateStatus.fromJson(json['status'] as String) : null,
-    statusChangedAt: json['status_changed_at'] as String?,
-    thirtyDayUptimePercentage: (json['thirty_day_uptime_percentage'] as num?)?.toDouble(),
-  ), json);
+  factory RegionState.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RegionState(
+        status: json['status'] != null
+            ? RegionStateStatus.fromJson(json['status'] as String)
+            : null,
+        statusChangedAt: json['status_changed_at'] as String?,
+        thirtyDayUptimePercentage:
+            (json['thirty_day_uptime_percentage'] as num?)?.toDouble(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-    if (statusChangedAt case final value?) 'status_changed_at': value,
-    if (thirtyDayUptimePercentage case final value?) 'thirty_day_uptime_percentage': value,
-  };
+        if (status case final value?) 'status': value.toJson(),
+        if (statusChangedAt case final value?) 'status_changed_at': value,
+        if (thirtyDayUptimePercentage case final value?)
+          'thirty_day_uptime_percentage': value,
+      };
 }
 
 class State implements SdkJsonModel {
@@ -140,26 +186,39 @@ class State implements SdkJsonModel {
 
   const State({this.regions, this.previousOutage});
 
-  State Function({RegionalState? regions, PreviousOutage? previousOutage}) get copyWith => _copyWith;
+  State Function({RegionalState? regions, PreviousOutage? previousOutage})
+      get copyWith => _copyWith;
 
-  State _copyWith({Object? regions = sdkOmittedValue, Object? previousOutage = sdkOmittedValue}) => State(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as RegionalState?,
-    previousOutage: identical(
-      previousOutage,
-      sdkOmittedValue,
-    ) ? this.previousOutage : previousOutage as PreviousOutage?,
-  );
+  State _copyWith(
+          {Object? regions = sdkOmittedValue,
+          Object? previousOutage = sdkOmittedValue}) =>
+      State(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as RegionalState?,
+        previousOutage: identical(
+          previousOutage,
+          sdkOmittedValue,
+        )
+            ? this.previousOutage
+            : previousOutage as PreviousOutage?,
+      );
 
-  factory State.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(State(
-    regions: json['regions'] != null ? RegionalState.fromJson(json['regions'] as Map<String, dynamic>) : null,
-    previousOutage: json['previous_outage'] != null ? PreviousOutage.fromJson(
-      json['previous_outage'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory State.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      State(
+        regions: json['regions'] != null
+            ? RegionalState.fromJson(json['regions'] as Map<String, dynamic>)
+            : null,
+        previousOutage: json['previous_outage'] != null
+            ? PreviousOutage.fromJson(
+                json['previous_outage'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value.toJson(),
-    if (previousOutage case final value?) 'previous_outage': value.toJson(),
-  };
+        if (regions case final value?) 'regions': value.toJson(),
+        if (previousOutage case final value?) 'previous_outage': value.toJson(),
+      };
 }

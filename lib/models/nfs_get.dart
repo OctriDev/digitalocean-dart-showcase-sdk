@@ -11,15 +11,21 @@ class NfsGetResponse implements SdkJsonModel {
   NfsGetResponse Function({NfsResponse? share}) get copyWith => _copyWith;
 
   NfsGetResponse _copyWith({Object? share = sdkOmittedValue}) => NfsGetResponse(
-    share: identical(share, sdkOmittedValue) ? this.share : share as NfsResponse?,
-  );
+        share: identical(share, sdkOmittedValue)
+            ? this.share
+            : share as NfsResponse?,
+      );
 
-  factory NfsGetResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsGetResponse(
-    share: json['share'] != null ? NfsResponse.fromJson(json['share'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NfsGetResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NfsGetResponse(
+        share: json['share'] != null
+            ? NfsResponse.fromJson(json['share'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (share case final value?) 'share': value.toJson(),
-  };
+        if (share case final value?) 'share': value.toJson(),
+      };
 }

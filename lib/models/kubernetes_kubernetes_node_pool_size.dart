@@ -11,16 +11,20 @@ class KubernetesNodePoolSize implements SdkJsonModel {
 
   KubernetesNodePoolSize Function({String? size}) get copyWith => _copyWith;
 
-  KubernetesNodePoolSize _copyWith({Object? size = sdkOmittedValue}) => KubernetesNodePoolSize(
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-  );
+  KubernetesNodePoolSize _copyWith({Object? size = sdkOmittedValue}) =>
+      KubernetesNodePoolSize(
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+      );
 
-  factory KubernetesNodePoolSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KubernetesNodePoolSize(
-    size: json['size'] as String?,
-  ), json);
+  factory KubernetesNodePoolSize.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KubernetesNodePoolSize(
+            size: json['size'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (size case final value?) 'size': value,
-  };
+        if (size case final value?) 'size': value,
+      };
 }

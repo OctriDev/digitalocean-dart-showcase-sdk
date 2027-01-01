@@ -10,31 +10,50 @@ class AllMicrovms implements SdkJsonModel {
 
   const AllMicrovms({this.microvms, this.links, required this.meta});
 
-  AllMicrovms Function({List<Microvm>? microvms, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllMicrovms Function(
+      {List<Microvm>? microvms,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllMicrovms _copyWith({
     Object? microvms = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllMicrovms(
-    microvms: identical(microvms, sdkOmittedValue) ? this.microvms : microvms as List<Microvm>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllMicrovms(
+        microvms: identical(microvms, sdkOmittedValue)
+            ? this.microvms
+            : microvms as List<Microvm>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllMicrovms.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllMicrovms(
-    microvms: (json['microvms'] as List?)?.map((e) => Microvm.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllMicrovms.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllMicrovms(
+        microvms: (json['microvms'] as List?)
+            ?.map((e) => Microvm.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (microvms case final value?) 'microvms': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (microvms case final value?)
+          'microvms': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

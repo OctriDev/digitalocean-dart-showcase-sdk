@@ -8,20 +8,28 @@ class DatabaseConfig implements SdkJsonModel {
 
   const DatabaseConfig({this.config});
 
-  DatabaseConfig Function({DatabaseConfigConfig? config}) get copyWith => _copyWith;
+  DatabaseConfig Function({DatabaseConfigConfig? config}) get copyWith =>
+      _copyWith;
 
-  DatabaseConfig _copyWith({Object? config = sdkOmittedValue}) => DatabaseConfig(
-    config: identical(config, sdkOmittedValue) ? this.config : config as DatabaseConfigConfig?,
-  );
+  DatabaseConfig _copyWith({Object? config = sdkOmittedValue}) =>
+      DatabaseConfig(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as DatabaseConfigConfig?,
+      );
 
-  factory DatabaseConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseConfig(
-    config: json['config'] != null ? DatabaseConfigConfig.fromJson(json['config']) : null,
-  ), json);
+  factory DatabaseConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DatabaseConfig(
+        config: json['config'] != null
+            ? DatabaseConfigConfig.fromJson(json['config'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (config case final value?) 'config': value.toJson(),
+      };
 }
 
 sealed class DatabaseConfigConfig extends SdkUnion {
@@ -29,15 +37,24 @@ sealed class DatabaseConfigConfig extends SdkUnion {
   factory DatabaseConfigConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<DatabaseConfigConfig>(json, [
-        () => DatabaseConfigConfigMysqlAdvanced(MysqlAdvancedConfig.fromJson(json)),
-        () => DatabaseConfigConfigPostgresAdvanced(PostgresAdvancedConfig.fromJson(json)),
-        () => DatabaseConfigConfigRedisAdvanced(RedisAdvancedConfig.fromJson(json)),
-        () => DatabaseConfigConfigValkeyAdvanced(ValkeyAdvancedConfig.fromJson(json)),
-        () => DatabaseConfigConfigMongoAdvanced(MongoAdvancedConfig.fromJson(json)),
-        () => DatabaseConfigConfigKafkaAdvanced(KafkaAdvancedConfig.fromJson(json)),
-        () => DatabaseConfigConfigOpensearchAdvanced(OpensearchAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigConfigMysqlAdvanced(
+            MysqlAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigConfigPostgresAdvanced(
+            PostgresAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigConfigRedisAdvanced(
+            RedisAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigConfigValkeyAdvanced(
+            ValkeyAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigConfigMongoAdvanced(
+            MongoAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigConfigKafkaAdvanced(
+            KafkaAdvancedConfig.fromJson(json)),
+        () => DatabaseConfigConfigOpensearchAdvanced(
+            OpensearchAdvancedConfig.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for DatabaseConfigConfig");
   }
@@ -46,41 +63,49 @@ sealed class DatabaseConfigConfig extends SdkUnion {
 final class DatabaseConfigConfigMysqlAdvanced extends DatabaseConfigConfig {
   final MysqlAdvancedConfig value;
   const DatabaseConfigConfigMysqlAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigPostgresAdvanced extends DatabaseConfigConfig {
   final PostgresAdvancedConfig value;
   const DatabaseConfigConfigPostgresAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigRedisAdvanced extends DatabaseConfigConfig {
   final RedisAdvancedConfig value;
   const DatabaseConfigConfigRedisAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigValkeyAdvanced extends DatabaseConfigConfig {
   final ValkeyAdvancedConfig value;
   const DatabaseConfigConfigValkeyAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigMongoAdvanced extends DatabaseConfigConfig {
   final MongoAdvancedConfig value;
   const DatabaseConfigConfigMongoAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DatabaseConfigConfigKafkaAdvanced extends DatabaseConfigConfig {
   final KafkaAdvancedConfig value;
   const DatabaseConfigConfigKafkaAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DatabaseConfigConfigOpensearchAdvanced extends DatabaseConfigConfig {
+final class DatabaseConfigConfigOpensearchAdvanced
+    extends DatabaseConfigConfig {
   final OpensearchAdvancedConfig value;
   const DatabaseConfigConfigOpensearchAdvanced(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

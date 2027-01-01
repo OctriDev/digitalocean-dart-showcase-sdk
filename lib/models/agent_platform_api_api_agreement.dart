@@ -12,32 +12,41 @@ class ApiAgreement implements SdkJsonModel {
 
   const ApiAgreement({this.description, this.name, this.url, this.uuid});
 
-  ApiAgreement Function({String? description, String? name, String? url, String? uuid}) get copyWith => _copyWith;
+  ApiAgreement Function(
+      {String? description,
+      String? name,
+      String? url,
+      String? uuid}) get copyWith => _copyWith;
 
   ApiAgreement _copyWith({
     Object? description = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? url = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiAgreement(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiAgreement(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiAgreement.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgreement(
-    description: json['description'] as String?,
-    name: json['name'] as String?,
-    url: json['url'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiAgreement.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiAgreement(
+        description: json['description'] as String?,
+        name: json['name'] as String?,
+        url: json['url'] as String?,
+        uuid: json['uuid'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (name case final value?) 'name': value,
-    if (url case final value?) 'url': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (description case final value?) 'description': value,
+        if (name case final value?) 'name': value,
+        if (url case final value?) 'url': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

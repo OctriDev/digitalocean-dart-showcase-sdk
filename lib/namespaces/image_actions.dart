@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class ImageActionsNamespace {
   final ClientConfig _config;
   ImageActionsNamespace(ClientConfig config) : _config = config;
+
   /// To retrieve all actions that have been executed on an image, send a GET request to `/v2/images/$IMAGE_ID/actions`.
   Future<GetImageActionsResponse> list(
       {required int imageId, RequestOptions? requestOptions}) async {
-    return image_actions_methods.imageActionsList(_config, imageId: imageId, requestOptions: requestOptions);
+    return image_actions_methods.imageActionsList(_config,
+        imageId: imageId, requestOptions: requestOptions);
   }
 
   /// Triggers an action on an image to convert it to a snapshot or transfer it to another region. Set `type` to
@@ -45,5 +47,4 @@ class ImageActionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

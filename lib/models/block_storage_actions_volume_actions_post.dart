@@ -8,12 +8,18 @@ sealed class VolumeActionsPostBody extends SdkUnion {
   factory VolumeActionsPostBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<VolumeActionsPostBody>(json, [
-        () => VolumeActionsPostBodyActionAttach(VolumeActionPostAttach.fromJson(json)),
-        () => VolumeActionsPostBodyActionDetach(VolumeActionPostDetach.fromJson(json)),
+        () => VolumeActionsPostBodyActionAttach(
+            VolumeActionPostAttach.fromJson(json)),
+        () => VolumeActionsPostBodyActionDetach(
+            VolumeActionPostDetach.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (json is Map<String, dynamic> && json["type"] is String && !const {"attach", "detach"}.contains(json["type"])) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"attach", "detach"}.contains(json["type"])) {
       return UnknownVolumeActionsPostBody(json);
     }
     throw FormatException("No variant matched for VolumeActionsPostBody");
@@ -23,19 +29,23 @@ sealed class VolumeActionsPostBody extends SdkUnion {
 final class VolumeActionsPostBodyActionAttach extends VolumeActionsPostBody {
   final VolumeActionPostAttach value;
   const VolumeActionsPostBodyActionAttach(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class VolumeActionsPostBodyActionDetach extends VolumeActionsPostBody {
   final VolumeActionPostDetach value;
   const VolumeActionsPostBodyActionDetach(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [VolumeActionsPostBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownVolumeActionsPostBody extends VolumeActionsPostBody {
   final Map<String, dynamic> raw;
   const UnknownVolumeActionsPostBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

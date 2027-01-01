@@ -7,13 +7,16 @@ part of 'databases_database.dart';
 class DatabaseStorageAutoscaleParams implements SdkJsonModel {
   /// Whether storage autoscaling is enabled for the cluster
   final bool enabled;
+
   /// The storage usage threshold percentage that triggers autoscaling. When storage usage exceeds this percentage,
   /// additional storage will be added automatically.
   final int? thresholdPercent;
+
   /// The amount of additional storage to add (in GiB) when autoscaling is triggered
   final int? incrementGib;
 
-  const DatabaseStorageAutoscaleParams({required this.enabled, this.thresholdPercent, this.incrementGib});
+  const DatabaseStorageAutoscaleParams(
+      {required this.enabled, this.thresholdPercent, this.incrementGib});
 
   DatabaseStorageAutoscaleParams Function({
     bool enabled,
@@ -25,23 +28,32 @@ class DatabaseStorageAutoscaleParams implements SdkJsonModel {
     Object? enabled = sdkOmittedValue,
     Object? thresholdPercent = sdkOmittedValue,
     Object? incrementGib = sdkOmittedValue,
-  }) => DatabaseStorageAutoscaleParams(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    thresholdPercent: identical(thresholdPercent, sdkOmittedValue) ? this.thresholdPercent : thresholdPercent as int?,
-    incrementGib: identical(incrementGib, sdkOmittedValue) ? this.incrementGib : incrementGib as int?,
-  );
+  }) =>
+      DatabaseStorageAutoscaleParams(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        thresholdPercent: identical(thresholdPercent, sdkOmittedValue)
+            ? this.thresholdPercent
+            : thresholdPercent as int?,
+        incrementGib: identical(incrementGib, sdkOmittedValue)
+            ? this.incrementGib
+            : incrementGib as int?,
+      );
 
   factory DatabaseStorageAutoscaleParams.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseStorageAutoscaleParams(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    thresholdPercent: (json['threshold_percent'] as num?)?.toInt(),
-    incrementGib: (json['increment_gib'] as num?)?.toInt(),
-  ), json);
+      sdkKeepRawJson(
+          DatabaseStorageAutoscaleParams(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+            thresholdPercent: (json['threshold_percent'] as num?)?.toInt(),
+            incrementGib: (json['increment_gib'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-    if (thresholdPercent case final value?) 'threshold_percent': value,
-    if (incrementGib case final value?) 'increment_gib': value,
-  };
+        'enabled': enabled,
+        if (thresholdPercent case final value?) 'threshold_percent': value,
+        if (incrementGib case final value?) 'increment_gib': value,
+      };
 }

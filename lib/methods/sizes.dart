@@ -25,13 +25,15 @@ Future<AllSizes> sizesList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'sizesList',
-          fromJsonRaw: (value) => AllSizes.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllSizes.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

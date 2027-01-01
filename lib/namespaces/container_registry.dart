@@ -6,14 +6,17 @@ part of '../digital_ocean.dart';
 class ContainerRegistryNamespace {
   final ClientConfig _config;
   ContainerRegistryNamespace(ClientConfig config) : _config = config;
+
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information about
   /// your container registry, send a GET request to `/v2/registry`. This operation is not compatible with multiple
   /// registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<RegistryInfo> registryGet({RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryGet(_config, requestOptions: requestOptions);
+    return container_registry_methods.registryGet(_config,
+        requestOptions: requestOptions);
   }
 
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To create your container
@@ -22,7 +25,8 @@ class ContainerRegistryNamespace {
   /// `registry.digitalocean.com/example/image:tag`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<RegistryInfo> registryCreate(
       {required String name,
       required RegistryCreateSubscriptionTierSlug subscriptionTierSlug,
@@ -43,9 +47,11 @@ class ContainerRegistryNamespace {
   /// `/v2/registries/{registry_name}` instead.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<void> registryDelete({RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryDelete(_config, requestOptions: requestOptions);
+    return container_registry_methods.registryDelete(_config,
+        requestOptions: requestOptions);
   }
 
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A subscription is
@@ -53,10 +59,12 @@ class ContainerRegistryNamespace {
   /// a GET request to `/v2/registry/subscription`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<SubscriptionResponse> registryGetSubscription(
       {RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryGetSubscription(_config, requestOptions: requestOptions);
+    return container_registry_methods.registryGetSubscription(_config,
+        requestOptions: requestOptions);
   }
 
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** After creating your
@@ -64,7 +72,8 @@ class ContainerRegistryNamespace {
   /// request to `/v2/registry/subscription`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<SubscriptionResponse> registryUpdateSubscription(
       {RegistryUpdateSubscriptionRequestBodyTierSlug? tierSlug,
       RequestOptions? requestOptions}) async {
@@ -89,7 +98,8 @@ class ContainerRegistryNamespace {
   /// hour.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<DockerCredentials> registryGetDockerCredentials(
       {int? expirySeconds,
       bool? readWrite,
@@ -108,10 +118,12 @@ class ContainerRegistryNamespace {
   /// in use, the response will be a 409 Conflict.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<void> registryValidateName(
       {required String name, RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryValidateName(_config, name: name, requestOptions: requestOptions);
+    return container_registry_methods.registryValidateName(_config,
+        name: name, requestOptions: requestOptions);
   }
 
   /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint has been
@@ -119,7 +131,8 @@ class ContainerRegistryNamespace {
   /// your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositories`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<AllRepositories> registryListRepositories(
       {required String registryName,
       int? perPage,
@@ -138,7 +151,8 @@ class ContainerRegistryNamespace {
   /// in your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<AllRepositoriesV2> registryListRepositoriesV2(
       {required String registryName,
       int? perPage,
@@ -162,7 +176,8 @@ class ContainerRegistryNamespace {
   /// `registry.digitalocean.com/example/my/repo`, the path would be `/v2/registry/example/repositories/my%2Frepo/tags`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<RepositoryTags> registryListRepositoryTags(
       {required String registryName,
       required String repositoryName,
@@ -187,7 +202,8 @@ class ContainerRegistryNamespace {
   /// no body in response. This indicates that the request was processed successfully.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<void> registryDeleteRepositoryTag(
       {required String registryName,
       required String repositoryName,
@@ -210,7 +226,8 @@ class ContainerRegistryNamespace {
   /// `/v2/registry/example/repositories/my%2Frepo/digests`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<RepositoryManifests> registryListRepositoryManifests(
       {required String registryName,
       required String repositoryName,
@@ -236,7 +253,8 @@ class ContainerRegistryNamespace {
   /// code with no body in response. This indicates that the request was processed successfully.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<void> registryDeleteRepositoryManifest(
       {required String registryName,
       required String repositoryName,
@@ -267,7 +285,8 @@ class ContainerRegistryNamespace {
   /// clients.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<GarbageCollectionResponse> registryRunGarbageCollection(
       {required String registryName,
       RegistryRunGcType? type,
@@ -285,7 +304,8 @@ class ContainerRegistryNamespace {
   /// `/v2/registry/$REGISTRY_NAME/garbage-collection`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<GarbageCollectionResponse> registryGetGarbageCollection(
       {required String registryName, RequestOptions? requestOptions}) async {
     return container_registry_methods.registryGetGarbageCollection(
@@ -299,7 +319,8 @@ class ContainerRegistryNamespace {
   /// past garbage collections for a registry, send a GET request to `/v2/registry/$REGISTRY_NAME/garbage-collections`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<GarbageCollections> registryListGarbageCollections(
       {required String registryName,
       int? perPage,
@@ -319,7 +340,8 @@ class ContainerRegistryNamespace {
   /// `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<GarbageCollectionResponse> registryUpdateGarbageCollection(
       {required String registryName,
       required String garbageCollectionUuid,
@@ -343,10 +365,11 @@ class ContainerRegistryNamespace {
   /// available options, send a GET request to `/v2/registry/options`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<RegistryOptionsResponse> registryGetOptions(
       {RequestOptions? requestOptions}) async {
-    return container_registry_methods.registryGetOptions(_config, requestOptions: requestOptions);
+    return container_registry_methods.registryGetOptions(_config,
+        requestOptions: requestOptions);
   }
-
 }

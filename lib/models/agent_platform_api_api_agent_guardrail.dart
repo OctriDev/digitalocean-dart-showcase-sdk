@@ -65,52 +65,82 @@ class ApiAgentGuardrail implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiAgentGuardrail(
-    agentUuid: identical(agentUuid, sdkOmittedValue) ? this.agentUuid : agentUuid as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    defaultResponse: identical(defaultResponse, sdkOmittedValue) ? this.defaultResponse : defaultResponse as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    guardrailUuid: identical(guardrailUuid, sdkOmittedValue) ? this.guardrailUuid : guardrailUuid as String?,
-    isAttached: identical(isAttached, sdkOmittedValue) ? this.isAttached : isAttached as bool?,
-    isDefault: identical(isDefault, sdkOmittedValue) ? this.isDefault : isDefault as bool?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, dynamic>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    priority: identical(priority, sdkOmittedValue) ? this.priority : priority as int?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ApiGuardrailType?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiAgentGuardrail(
+        agentUuid: identical(agentUuid, sdkOmittedValue)
+            ? this.agentUuid
+            : agentUuid as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        defaultResponse: identical(defaultResponse, sdkOmittedValue)
+            ? this.defaultResponse
+            : defaultResponse as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        guardrailUuid: identical(guardrailUuid, sdkOmittedValue)
+            ? this.guardrailUuid
+            : guardrailUuid as String?,
+        isAttached: identical(isAttached, sdkOmittedValue)
+            ? this.isAttached
+            : isAttached as bool?,
+        isDefault: identical(isDefault, sdkOmittedValue)
+            ? this.isDefault
+            : isDefault as bool?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, dynamic>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        priority: identical(priority, sdkOmittedValue)
+            ? this.priority
+            : priority as int?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ApiGuardrailType?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiAgentGuardrail.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentGuardrail(
-    agentUuid: json['agent_uuid'] as String?,
-    createdAt: json['created_at'] as String?,
-    defaultResponse: json['default_response'] as String?,
-    description: json['description'] as String?,
-    guardrailUuid: json['guardrail_uuid'] as String?,
-    isAttached: json['is_attached'] as bool?,
-    isDefault: json['is_default'] as bool?,
-    metadata: json['metadata'] == null ? null : json['metadata'] as Map<String, dynamic>,
-    name: json['name'] as String?,
-    priority: (json['priority'] as num?)?.toInt(),
-    type: json['type'] != null ? ApiGuardrailType.fromJson(json['type'] as String) : null,
-    updatedAt: json['updated_at'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiAgentGuardrail.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAgentGuardrail(
+            agentUuid: json['agent_uuid'] as String?,
+            createdAt: json['created_at'] as String?,
+            defaultResponse: json['default_response'] as String?,
+            description: json['description'] as String?,
+            guardrailUuid: json['guardrail_uuid'] as String?,
+            isAttached: json['is_attached'] as bool?,
+            isDefault: json['is_default'] as bool?,
+            metadata: json['metadata'] == null
+                ? null
+                : json['metadata'] as Map<String, dynamic>,
+            name: json['name'] as String?,
+            priority: (json['priority'] as num?)?.toInt(),
+            type: json['type'] != null
+                ? ApiGuardrailType.fromJson(json['type'] as String)
+                : null,
+            updatedAt: json['updated_at'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuid case final value?) 'agent_uuid': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (defaultResponse case final value?) 'default_response': value,
-    if (description case final value?) 'description': value,
-    if (guardrailUuid case final value?) 'guardrail_uuid': value,
-    if (isAttached case final value?) 'is_attached': value,
-    if (isDefault case final value?) 'is_default': value,
-    if (metadata case final value?) 'metadata': value,
-    if (name case final value?) 'name': value,
-    if (priority case final value?) 'priority': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (agentUuid case final value?) 'agent_uuid': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (defaultResponse case final value?) 'default_response': value,
+        if (description case final value?) 'description': value,
+        if (guardrailUuid case final value?) 'guardrail_uuid': value,
+        if (isAttached case final value?) 'is_attached': value,
+        if (isDefault case final value?) 'is_default': value,
+        if (metadata case final value?) 'metadata': value,
+        if (name case final value?) 'name': value,
+        if (priority case final value?) 'priority': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

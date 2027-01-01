@@ -7,12 +7,16 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateLinkedAgentInputPublic implements SdkJsonModel {
   /// Routed agent id
   final String? childAgentUuid;
+
   /// Describes the case in which the child agent should be used
   final String? ifCase;
+
   /// A unique identifier for the parent agent.
   final String? parentAgentUuid;
+
   /// Route name
   final String? routeName;
+
   /// Unique id of linkage
   final String? uuid;
 
@@ -38,44 +42,58 @@ class ApiUpdateLinkedAgentInputPublic implements SdkJsonModel {
     Object? parentAgentUuid = sdkOmittedValue,
     Object? routeName = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiUpdateLinkedAgentInputPublic(
-    childAgentUuid: identical(childAgentUuid, sdkOmittedValue) ? this.childAgentUuid : childAgentUuid as String?,
-    ifCase: identical(ifCase, sdkOmittedValue) ? this.ifCase : ifCase as String?,
-    parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue) ? this.parentAgentUuid : parentAgentUuid as String?,
-    routeName: identical(routeName, sdkOmittedValue) ? this.routeName : routeName as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiUpdateLinkedAgentInputPublic(
+        childAgentUuid: identical(childAgentUuid, sdkOmittedValue)
+            ? this.childAgentUuid
+            : childAgentUuid as String?,
+        ifCase: identical(ifCase, sdkOmittedValue)
+            ? this.ifCase
+            : ifCase as String?,
+        parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue)
+            ? this.parentAgentUuid
+            : parentAgentUuid as String?,
+        routeName: identical(routeName, sdkOmittedValue)
+            ? this.routeName
+            : routeName as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
   factory ApiUpdateLinkedAgentInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateLinkedAgentInputPublic(
-    childAgentUuid: json['child_agent_uuid'] as String?,
-    ifCase: json['if_case'] as String?,
-    parentAgentUuid: json['parent_agent_uuid'] as String?,
-    routeName: json['route_name'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateLinkedAgentInputPublic(
+            childAgentUuid: json['child_agent_uuid'] as String?,
+            ifCase: json['if_case'] as String?,
+            parentAgentUuid: json['parent_agent_uuid'] as String?,
+            routeName: json['route_name'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (childAgentUuid case final value?) 'child_agent_uuid': value,
-    if (ifCase case final value?) 'if_case': value,
-    if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
-    if (routeName case final value?) 'route_name': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (childAgentUuid case final value?) 'child_agent_uuid': value,
+        if (ifCase case final value?) 'if_case': value,
+        if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
+        if (routeName case final value?) 'route_name': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// Information about an updated linkage
 class ApiUpdateLinkedAgentOutput implements SdkJsonModel {
   /// Routed agent id
   final String? childAgentUuid;
+
   /// A unique identifier for the parent agent.
   final String? parentAgentUuid;
   final bool? rollback;
+
   /// Unique id of linkage
   final String? uuid;
 
-  const ApiUpdateLinkedAgentOutput({this.childAgentUuid, this.parentAgentUuid, this.rollback, this.uuid});
+  const ApiUpdateLinkedAgentOutput(
+      {this.childAgentUuid, this.parentAgentUuid, this.rollback, this.uuid});
 
   ApiUpdateLinkedAgentOutput Function({
     String? childAgentUuid,
@@ -89,25 +107,35 @@ class ApiUpdateLinkedAgentOutput implements SdkJsonModel {
     Object? parentAgentUuid = sdkOmittedValue,
     Object? rollback = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiUpdateLinkedAgentOutput(
-    childAgentUuid: identical(childAgentUuid, sdkOmittedValue) ? this.childAgentUuid : childAgentUuid as String?,
-    parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue) ? this.parentAgentUuid : parentAgentUuid as String?,
-    rollback: identical(rollback, sdkOmittedValue) ? this.rollback : rollback as bool?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiUpdateLinkedAgentOutput(
+        childAgentUuid: identical(childAgentUuid, sdkOmittedValue)
+            ? this.childAgentUuid
+            : childAgentUuid as String?,
+        parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue)
+            ? this.parentAgentUuid
+            : parentAgentUuid as String?,
+        rollback: identical(rollback, sdkOmittedValue)
+            ? this.rollback
+            : rollback as bool?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiUpdateLinkedAgentOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiUpdateLinkedAgentOutput(
-    childAgentUuid: json['child_agent_uuid'] as String?,
-    parentAgentUuid: json['parent_agent_uuid'] as String?,
-    rollback: json['rollback'] as bool?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiUpdateLinkedAgentOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateLinkedAgentOutput(
+            childAgentUuid: json['child_agent_uuid'] as String?,
+            parentAgentUuid: json['parent_agent_uuid'] as String?,
+            rollback: json['rollback'] as bool?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (childAgentUuid case final value?) 'child_agent_uuid': value,
-    if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
-    if (rollback case final value?) 'rollback': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (childAgentUuid case final value?) 'child_agent_uuid': value,
+        if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
+        if (rollback case final value?) 'rollback': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

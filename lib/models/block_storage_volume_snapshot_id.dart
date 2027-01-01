@@ -11,16 +11,22 @@ class VolumeSnapshotId implements SdkJsonModel {
 
   VolumeSnapshotId Function({String? snapshotId}) get copyWith => _copyWith;
 
-  VolumeSnapshotId _copyWith({Object? snapshotId = sdkOmittedValue}) => VolumeSnapshotId(
-    snapshotId: identical(snapshotId, sdkOmittedValue) ? this.snapshotId : snapshotId as String?,
-  );
+  VolumeSnapshotId _copyWith({Object? snapshotId = sdkOmittedValue}) =>
+      VolumeSnapshotId(
+        snapshotId: identical(snapshotId, sdkOmittedValue)
+            ? this.snapshotId
+            : snapshotId as String?,
+      );
 
-  factory VolumeSnapshotId.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeSnapshotId(
-    snapshotId: json['snapshot_id'] as String?,
-  ), json);
+  factory VolumeSnapshotId.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumeSnapshotId(
+            snapshotId: json['snapshot_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshotId case final value?) 'snapshot_id': value,
-  };
+        if (snapshotId case final value?) 'snapshot_id': value,
+      };
 }

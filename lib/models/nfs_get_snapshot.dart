@@ -9,18 +9,28 @@ class NfsSnapshotGetResponse implements SdkJsonModel {
 
   const NfsSnapshotGetResponse({this.snapshot});
 
-  NfsSnapshotGetResponse Function({NfsSnapshotResponse? snapshot}) get copyWith => _copyWith;
+  NfsSnapshotGetResponse Function({NfsSnapshotResponse? snapshot})
+      get copyWith => _copyWith;
 
-  NfsSnapshotGetResponse _copyWith({Object? snapshot = sdkOmittedValue}) => NfsSnapshotGetResponse(
-    snapshot: identical(snapshot, sdkOmittedValue) ? this.snapshot : snapshot as NfsSnapshotResponse?,
-  );
+  NfsSnapshotGetResponse _copyWith({Object? snapshot = sdkOmittedValue}) =>
+      NfsSnapshotGetResponse(
+        snapshot: identical(snapshot, sdkOmittedValue)
+            ? this.snapshot
+            : snapshot as NfsSnapshotResponse?,
+      );
 
-  factory NfsSnapshotGetResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsSnapshotGetResponse(
-    snapshot: json['snapshot'] != null ? NfsSnapshotResponse.fromJson(json['snapshot'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NfsSnapshotGetResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NfsSnapshotGetResponse(
+            snapshot: json['snapshot'] != null
+                ? NfsSnapshotResponse.fromJson(
+                    json['snapshot'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshot case final value?) 'snapshot': value.toJson(),
-  };
+        if (snapshot case final value?) 'snapshot': value.toJson(),
+      };
 }

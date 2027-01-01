@@ -9,25 +9,32 @@ class AppsDeploymentProgressStepReason implements SdkJsonModel {
 
   const AppsDeploymentProgressStepReason({this.code, this.message});
 
-  AppsDeploymentProgressStepReason Function({String? code, String? message}) get copyWith => _copyWith;
+  AppsDeploymentProgressStepReason Function({String? code, String? message})
+      get copyWith => _copyWith;
 
   AppsDeploymentProgressStepReason _copyWith({
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AppsDeploymentProgressStepReason(
-    code: identical(code, sdkOmittedValue) ? this.code : code as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AppsDeploymentProgressStepReason(
+        code: identical(code, sdkOmittedValue) ? this.code : code as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AppsDeploymentProgressStepReason.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsDeploymentProgressStepReason(
-    code: json['code'] as String?,
-    message: json['message'] as String?,
-  ), json);
+  factory AppsDeploymentProgressStepReason.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeploymentProgressStepReason(
+            code: json['code'] as String?,
+            message: json['message'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (code case final value?) 'code': value,
-    if (message case final value?) 'message': value,
-  };
+        if (code case final value?) 'code': value,
+        if (message case final value?) 'message': value,
+      };
 }

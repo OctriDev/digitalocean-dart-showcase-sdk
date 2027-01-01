@@ -24,13 +24,15 @@ Future<AllClusters> kubernetesListClusters(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'kubernetesListClusters',
-          fromJsonRaw: (value) => AllClusters.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllClusters.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -175,27 +177,32 @@ Future<ClusterCreate> kubernetesCreateCluster(ClientConfig config,
             'surge_upgrade': SdkUtils.optional(surgeUpgrade),
             'ha': SdkUtils.optional(ha),
             'control_plane_firewall': SdkUtils.optional(controlPlaneFirewall),
-            'cluster_autoscaler_configuration': SdkUtils.optional(clusterAutoscalerConfiguration),
+            'cluster_autoscaler_configuration':
+                SdkUtils.optional(clusterAutoscalerConfiguration),
             'sso': SdkUtils.optional(sso),
             'routing_agent': SdkUtils.optional(routingAgent),
             'p2p_oci_registry_plugin': SdkUtils.optional(p2pOciRegistryPlugin),
             'nfs_csi_plugin': SdkUtils.optional(nfsCsiPlugin),
             'amd_gpu_device_plugin': SdkUtils.optional(amdGpuDevicePlugin),
-            'amd_gpu_device_metrics_exporter_plugin': SdkUtils.optional(amdGpuDeviceMetricsExporterPlugin),
-            'nvidia_gpu_device_plugin': SdkUtils.optional(nvidiaGpuDevicePlugin),
+            'amd_gpu_device_metrics_exporter_plugin':
+                SdkUtils.optional(amdGpuDeviceMetricsExporterPlugin),
+            'nvidia_gpu_device_plugin':
+                SdkUtils.optional(nvidiaGpuDevicePlugin),
             'nvidia_gpu_dra_driver': SdkUtils.optional(nvidiaGpuDraDriver),
             'amd_gpu_dra_driver': SdkUtils.optional(amdGpuDraDriver),
             'rdma_shared_dev_plugin': SdkUtils.optional(rdmaSharedDevPlugin),
             'coredns_autoscaler': SdkUtils.optional(corednsAutoscaler)
           },
           operationId: 'kubernetesCreateCluster',
-          fromJsonRaw: (value) => ClusterCreate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ClusterCreate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -208,20 +215,22 @@ Future<ExistingCluster> kubernetesGetCluster(ClientConfig config,
     {required String clusterId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<ExistingCluster>('GET',
+  return (await sdkRequest<ExistingCluster>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}',
           config: config,
           operationId: 'kubernetesGetCluster',
-          fromJsonRaw: (value) => ExistingCluster.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingCluster.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -307,7 +316,8 @@ Future<UpdatedCluster> kubernetesUpdateCluster(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<UpdatedCluster>('PUT',
+  return (await sdkRequest<UpdatedCluster>(
+          'PUT',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}',
           config: config,
@@ -320,28 +330,33 @@ Future<UpdatedCluster> kubernetesUpdateCluster(ClientConfig config,
             'ha': SdkUtils.optional(ha),
             'gpu_operator_ready': SdkUtils.optional(gpuOperatorReady),
             'control_plane_firewall': SdkUtils.optional(controlPlaneFirewall),
-            'cluster_autoscaler_configuration': SdkUtils.optional(clusterAutoscalerConfiguration),
+            'cluster_autoscaler_configuration':
+                SdkUtils.optional(clusterAutoscalerConfiguration),
             'sso': SdkUtils.optional(sso),
             'routing_agent': SdkUtils.optional(routingAgent),
             'p2p_oci_registry_plugin': SdkUtils.optional(p2pOciRegistryPlugin),
             'nfs_csi_plugin': SdkUtils.optional(nfsCsiPlugin),
             'amd_gpu_device_plugin': SdkUtils.optional(amdGpuDevicePlugin),
-            'amd_gpu_device_metrics_exporter_plugin': SdkUtils.optional(amdGpuDeviceMetricsExporterPlugin),
-            'nvidia_gpu_device_plugin': SdkUtils.optional(nvidiaGpuDevicePlugin),
+            'amd_gpu_device_metrics_exporter_plugin':
+                SdkUtils.optional(amdGpuDeviceMetricsExporterPlugin),
+            'nvidia_gpu_device_plugin':
+                SdkUtils.optional(nvidiaGpuDevicePlugin),
             'nvidia_gpu_dra_driver': SdkUtils.optional(nvidiaGpuDraDriver),
             'amd_gpu_dra_driver': SdkUtils.optional(amdGpuDraDriver),
             'rdma_shared_dev_plugin': SdkUtils.optional(rdmaSharedDevPlugin),
             'coredns_autoscaler': SdkUtils.optional(corednsAutoscaler)
           },
           operationId: 'kubernetesUpdateCluster',
-          fromJsonRaw: (value) => UpdatedCluster.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdatedCluster.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -355,7 +370,8 @@ Future<void> kubernetesDeleteCluster(ClientConfig config,
     {required String clusterId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}',
           config: config,
@@ -363,12 +379,12 @@ Future<void> kubernetesDeleteCluster(ClientConfig config,
           operationId: 'kubernetesDeleteCluster',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -376,25 +392,29 @@ Future<void> kubernetesDeleteCluster(ClientConfig config,
 /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
 ///
 /// [clusterId] A unique ID that can be used to reference a Kubernetes cluster.
-Future<AssociatedKubernetesResources> kubernetesListAssociatedResources(ClientConfig config,
-    {required String clusterId, RequestOptions? requestOptions}) async {
+Future<AssociatedKubernetesResources> kubernetesListAssociatedResources(
+    ClientConfig config,
+    {required String clusterId,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<AssociatedKubernetesResources>('GET',
+  return (await sdkRequest<AssociatedKubernetesResources>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}'
               '/destroy_with_associated_resources',
           config: config,
           operationId: 'kubernetesListAssociatedResources',
-          fromJsonRaw: (value) => AssociatedKubernetesResources.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AssociatedKubernetesResources.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -419,7 +439,8 @@ Future<void> kubernetesDestroyAssociatedResourcesSelective(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}'
               '/destroy_with_associated_resources/selective',
@@ -437,7 +458,8 @@ Future<void> kubernetesDestroyAssociatedResourcesSelective(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -451,7 +473,8 @@ Future<void> kubernetesDestroyAssociatedResourcesDangerous(ClientConfig config,
     {required String clusterId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}'
               '/destroy_with_associated_resources/dangerous',
@@ -460,12 +483,12 @@ Future<void> kubernetesDestroyAssociatedResourcesDangerous(ClientConfig config,
           operationId: 'kubernetesDestroyAssociatedResourcesDangerous',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -503,7 +526,8 @@ Future<List<int>> kubernetesGetKubeconfig(ClientConfig config,
     validateRange('expiry_seconds', expirySeconds, min: 0);
   }
 
-  return (await sdkRequest<List<int>>('GET',
+  return (await sdkRequest<List<int>>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/kubeconfig',
           config: config,
@@ -516,7 +540,8 @@ Future<List<int>> kubernetesGetKubeconfig(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -545,20 +570,23 @@ Future<Credentials> kubernetesGetCredentials(ClientConfig config,
     validateRange('expiry_seconds', expirySeconds, min: 0);
   }
 
-  return (await sdkRequest<Credentials>('GET',
+  return (await sdkRequest<Credentials>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/credentials',
           config: config,
           query: {'expiry_seconds': expirySeconds},
           operationId: 'kubernetesGetCredentials',
-          fromJsonRaw: (value) => Credentials.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Credentials.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -571,20 +599,22 @@ Future<AvailableUpgrades> kubernetesGetAvailableUpgrades(ClientConfig config,
     {required String clusterId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<AvailableUpgrades>('GET',
+  return (await sdkRequest<AvailableUpgrades>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/upgrades',
           config: config,
           operationId: 'kubernetesGetAvailableUpgrades',
-          fromJsonRaw: (value) => AvailableUpgrades.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AvailableUpgrades.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -601,7 +631,8 @@ Future<void> kubernetesUpgradeCluster(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/upgrade',
           config: config,
@@ -614,7 +645,8 @@ Future<void> kubernetesUpgradeCluster(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -627,20 +659,22 @@ Future<AllNodePools> kubernetesListNodePools(ClientConfig config,
     {required String clusterId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<AllNodePools>('GET',
+  return (await sdkRequest<AllNodePools>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools',
           config: config,
           operationId: 'kubernetesListNodePools',
-          fromJsonRaw: (value) => AllNodePools.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllNodePools.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -654,21 +688,23 @@ Future<NodePoolCreate> kubernetesAddNodePool(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<NodePoolCreate>('POST',
+  return (await sdkRequest<NodePoolCreate>(
+          'POST',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools',
           config: config,
           body: body,
           operationId: 'kubernetesAddNodePool',
-          fromJsonRaw: (value) => NodePoolCreate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NodePoolCreate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -685,21 +721,23 @@ Future<ExistingNodePool> kubernetesGetNodePool(ClientConfig config,
   sdkValidateUuid('cluster_id', clusterId);
   sdkValidateUuid('node_pool_id', nodePoolId);
 
-  return (await sdkRequest<ExistingNodePool>('GET',
+  return (await sdkRequest<ExistingNodePool>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
               '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
           config: config,
           operationId: 'kubernetesGetNodePool',
-          fromJsonRaw: (value) => ExistingNodePool.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingNodePool.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -743,7 +781,8 @@ Future<NodePoolUpdate> kubernetesUpdateNodePool(ClientConfig config,
   sdkValidateUuid('cluster_id', clusterId);
   sdkValidateUuid('node_pool_id', nodePoolId);
 
-  return (await sdkRequest<NodePoolUpdate>('PUT',
+  return (await sdkRequest<NodePoolUpdate>(
+          'PUT',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
               '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
@@ -759,14 +798,16 @@ Future<NodePoolUpdate> kubernetesUpdateNodePool(ClientConfig config,
             'max_nodes': SdkUtils.optional(maxNodes)
           },
           operationId: 'kubernetesUpdateNodePool',
-          fromJsonRaw: (value) => NodePoolUpdate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NodePoolUpdate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -785,7 +826,8 @@ Future<void> kubernetesDeleteNodePool(ClientConfig config,
   sdkValidateUuid('cluster_id', clusterId);
   sdkValidateUuid('node_pool_id', nodePoolId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
               '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}',
@@ -794,12 +836,12 @@ Future<void> kubernetesDeleteNodePool(ClientConfig config,
           operationId: 'kubernetesDeleteNodePool',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -840,7 +882,8 @@ Future<void> kubernetesDeleteNode(ClientConfig config,
     validateRange('replace', replace, min: 0, max: 1);
   }
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
               '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}/nodes'
@@ -855,7 +898,8 @@ Future<void> kubernetesDeleteNode(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -872,7 +916,8 @@ Future<void> kubernetesDeleteNode(ClientConfig config,
 ///   pool.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> kubernetesRecycleNodePool(ClientConfig config,
     {required String clusterId,
     required String nodePoolId,
@@ -881,7 +926,8 @@ Future<void> kubernetesRecycleNodePool(ClientConfig config,
   sdkValidateUuid('cluster_id', clusterId);
   sdkValidateUuid('node_pool_id', nodePoolId);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/node_pools'
               '/${SdkUtils.pathSegment('node_pool_id', nodePoolId)}/recycle',
@@ -895,7 +941,8 @@ Future<void> kubernetesRecycleNodePool(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -908,7 +955,8 @@ Future<User2> kubernetesGetClusterUser(ClientConfig config,
     {required String clusterId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<User2>('GET',
+  return (await sdkRequest<User2>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/user',
           config: config,
@@ -916,12 +964,12 @@ Future<User2> kubernetesGetClusterUser(ClientConfig config,
           fromJsonRaw: (value) => User2.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -932,15 +980,16 @@ Future<KubernetesOptions> kubernetesListOptions(ClientConfig config,
   return (await sdkRequest<KubernetesOptions>('GET', '/v2/kubernetes/options',
           config: config,
           operationId: 'kubernetesListOptions',
-          fromJsonRaw: (value) => KubernetesOptions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KubernetesOptions.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -969,7 +1018,8 @@ Future<ClusterlintRun> kubernetesRunClusterLint(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('cluster_id', clusterId);
 
-  return (await sdkRequest<ClusterlintRun>('POST',
+  return (await sdkRequest<ClusterlintRun>(
+          'POST',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/clusterlint',
           config: config,
@@ -980,14 +1030,16 @@ Future<ClusterlintRun> kubernetesRunClusterLint(ClientConfig config,
             'exclude_checks': SdkUtils.optional(excludeChecks)
           },
           operationId: 'kubernetesRunClusterLint',
-          fromJsonRaw: (value) => ClusterlintRun.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ClusterlintRun.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1009,20 +1061,23 @@ Future<ClusterlintResults> kubernetesGetClusterLintResults(ClientConfig config,
     sdkValidateUuid('run_id', runId);
   }
 
-  return (await sdkRequest<ClusterlintResults>('GET',
+  return (await sdkRequest<ClusterlintResults>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/clusterlint',
           config: config,
           query: {'run_id': runId},
           operationId: 'kubernetesGetClusterLintResults',
-          fromJsonRaw: (value) => ClusterlintResults.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ClusterlintResults.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1042,7 +1097,8 @@ Future<void> kubernetesAddRegistry(ClientConfig config,
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1062,7 +1118,8 @@ Future<void> kubernetesRemoveRegistry(ClientConfig config,
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1088,7 +1145,8 @@ Future<void> kubernetesAddRegistries(ClientConfig config,
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1114,7 +1172,8 @@ Future<void> kubernetesRemoveRegistries(ClientConfig config,
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1135,20 +1194,23 @@ Future<StatusMessagesResponse> kubernetesGetStatusMessages(ClientConfig config,
     sdkValidateDateTime('since', since);
   }
 
-  return (await sdkRequest<StatusMessagesResponse>('GET',
+  return (await sdkRequest<StatusMessagesResponse>(
+          'GET',
           '/v2/kubernetes/clusters'
               '/${SdkUtils.pathSegment('cluster_id', clusterId)}/status_messages',
           config: config,
           query: {'since': since},
           operationId: 'kubernetesGetStatusMessages',
-          fromJsonRaw: (value) => StatusMessagesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              StatusMessagesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

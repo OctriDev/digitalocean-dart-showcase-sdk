@@ -7,6 +7,7 @@ part of 'agent_platform_api_api_get.dart';
 class ApiGetAgentUsageOutput implements SdkJsonModel {
   /// Resource Usage Description
   final ApiResourceUsage? logInsightsUsage;
+
   /// Resource Usage Description
   final ApiResourceUsage? usage;
 
@@ -20,24 +21,37 @@ class ApiGetAgentUsageOutput implements SdkJsonModel {
   ApiGetAgentUsageOutput _copyWith({
     Object? logInsightsUsage = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => ApiGetAgentUsageOutput(
-    logInsightsUsage: identical(
-      logInsightsUsage,
-      sdkOmittedValue,
-    ) ? this.logInsightsUsage : logInsightsUsage as ApiResourceUsage?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as ApiResourceUsage?,
-  );
+  }) =>
+      ApiGetAgentUsageOutput(
+        logInsightsUsage: identical(
+          logInsightsUsage,
+          sdkOmittedValue,
+        )
+            ? this.logInsightsUsage
+            : logInsightsUsage as ApiResourceUsage?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as ApiResourceUsage?,
+      );
 
-  factory ApiGetAgentUsageOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetAgentUsageOutput(
-    logInsightsUsage: json['log_insights_usage'] != null ? ApiResourceUsage.fromJson(
-      json['log_insights_usage'] as Map<String, dynamic>
-    ) : null,
-    usage: json['usage'] != null ? ApiResourceUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiGetAgentUsageOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetAgentUsageOutput(
+            logInsightsUsage: json['log_insights_usage'] != null
+                ? ApiResourceUsage.fromJson(
+                    json['log_insights_usage'] as Map<String, dynamic>)
+                : null,
+            usage: json['usage'] != null
+                ? ApiResourceUsage.fromJson(
+                    json['usage'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (logInsightsUsage case final value?) 'log_insights_usage': value.toJson(),
-    if (usage case final value?) 'usage': value.toJson(),
-  };
+        if (logInsightsUsage case final value?)
+          'log_insights_usage': value.toJson(),
+        if (usage case final value?) 'usage': value.toJson(),
+      };
 }

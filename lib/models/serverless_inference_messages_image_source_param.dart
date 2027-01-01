@@ -7,35 +7,46 @@ part of 'serverless_inference_messages.dart';
 class MessagesImageSourceParam implements SdkJsonModel {
   /// Source kind (for example `base64`).
   final String type;
+
   /// MIME type of the image (for example `image/jpeg`).
   final String mediaType;
+
   /// Encoded image data.
   final String data;
 
-  const MessagesImageSourceParam({required this.type, required this.mediaType, required this.data});
+  const MessagesImageSourceParam(
+      {required this.type, required this.mediaType, required this.data});
 
-  MessagesImageSourceParam Function({String type, String mediaType, String data}) get copyWith => _copyWith;
+  MessagesImageSourceParam Function(
+      {String type, String mediaType, String data}) get copyWith => _copyWith;
 
   MessagesImageSourceParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? mediaType = sdkOmittedValue,
     Object? data = sdkOmittedValue,
-  }) => MessagesImageSourceParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    mediaType: identical(mediaType, sdkOmittedValue) ? this.mediaType : mediaType as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as String,
-  );
+  }) =>
+      MessagesImageSourceParam(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        mediaType: identical(mediaType, sdkOmittedValue)
+            ? this.mediaType
+            : mediaType as String,
+        data: identical(data, sdkOmittedValue) ? this.data : data as String,
+      );
 
-  factory MessagesImageSourceParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesImageSourceParam(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    mediaType: sdkRequired<String>(json['media_type'] as String?, 'media_type'),
-    data: sdkRequired<String>(json['data'] as String?, 'data'),
-  ), json);
+  factory MessagesImageSourceParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesImageSourceParam(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            mediaType: sdkRequired<String>(
+                json['media_type'] as String?, 'media_type'),
+            data: sdkRequired<String>(json['data'] as String?, 'data'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'media_type': mediaType,
-    'data': data,
-  };
+        'type': type,
+        'media_type': mediaType,
+        'data': data,
+      };
 }

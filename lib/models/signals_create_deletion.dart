@@ -9,13 +9,16 @@ class CreateDeletionRequest implements SdkJsonModel {
   /// `agent_id`. `inference` deletes Serverless Inference Signals conversations for the whole team (team-wide; omit
   /// `agent_id`).
   final CreateDeletionRequestType type;
+
   /// The team whose data should be deleted. Must match the authenticated team.
   final int teamId;
+
   /// The Harness Runtime Environment Config ID of the environment whose conversations should be deleted. This is the
   /// environment's `agent_id`. Required when `type` is `agent`; must be omitted when `type` is `inference`.
   final String? agentId;
 
-  const CreateDeletionRequest({required this.type, required this.teamId, this.agentId});
+  const CreateDeletionRequest(
+      {required this.type, required this.teamId, this.agentId});
 
   CreateDeletionRequest Function({
     CreateDeletionRequestType type,
@@ -27,25 +30,37 @@ class CreateDeletionRequest implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? teamId = sdkOmittedValue,
     Object? agentId = sdkOmittedValue,
-  }) => CreateDeletionRequest(
-    type: identical(type, sdkOmittedValue) ? this.type : type as CreateDeletionRequestType,
-    teamId: identical(teamId, sdkOmittedValue) ? this.teamId : teamId as int,
-    agentId: identical(agentId, sdkOmittedValue) ? this.agentId : agentId as String?,
-  );
+  }) =>
+      CreateDeletionRequest(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CreateDeletionRequestType,
+        teamId:
+            identical(teamId, sdkOmittedValue) ? this.teamId : teamId as int,
+        agentId: identical(agentId, sdkOmittedValue)
+            ? this.agentId
+            : agentId as String?,
+      );
 
-  factory CreateDeletionRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateDeletionRequest(
-    type: sdkRequired<CreateDeletionRequestType>(
-      json['type'] != null ? CreateDeletionRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    teamId: sdkRequired<int>((json['team_id'] as num?)?.toInt(), 'team_id'),
-    agentId: json['agent_id'] as String?,
-  ), json);
+  factory CreateDeletionRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateDeletionRequest(
+            type: sdkRequired<CreateDeletionRequestType>(
+              json['type'] != null
+                  ? CreateDeletionRequestType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            teamId:
+                sdkRequired<int>((json['team_id'] as num?)?.toInt(), 'team_id'),
+            agentId: json['agent_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'team_id': teamId,
-    if (agentId case final value?) 'agent_id': value,
-  };
+        'type': type.toJson(),
+        'team_id': teamId,
+        if (agentId case final value?) 'agent_id': value,
+      };
 }

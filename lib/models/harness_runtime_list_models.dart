@@ -17,55 +17,82 @@ class ListAgentConfigsResponse implements SdkJsonModel {
   ListAgentConfigsResponse _copyWith({
     Object? configs = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListAgentConfigsResponse(
-    configs: identical(configs, sdkOmittedValue) ? this.configs : configs as List<AgentConfigSummary>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListAgentConfigsResponse(
+        configs: identical(configs, sdkOmittedValue)
+            ? this.configs
+            : configs as List<AgentConfigSummary>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
-  factory ListAgentConfigsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAgentConfigsResponse(
-    configs: (json['configs'] as List?)?.map((e) => AgentConfigSummary.fromJson(e as Map<String, dynamic>)).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+  factory ListAgentConfigsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAgentConfigsResponse(
+            configs: (json['configs'] as List?)
+                ?.map((e) =>
+                    AgentConfigSummary.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (configs case final value?) 'configs': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (configs case final value?)
+          'configs': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 class ListCheckpointsResponse implements SdkJsonModel {
   /// Newest first.
   final List<Checkpoint>? checkpoints;
+
   /// Opaque cursor for the next page. Empty when there are no further pages.
   final String? nextPageToken;
 
   const ListCheckpointsResponse({this.checkpoints, this.nextPageToken});
 
-  ListCheckpointsResponse Function({List<Checkpoint>? checkpoints, String? nextPageToken}) get copyWith => _copyWith;
+  ListCheckpointsResponse Function(
+      {List<Checkpoint>? checkpoints,
+      String? nextPageToken}) get copyWith => _copyWith;
 
   ListCheckpointsResponse _copyWith({
     Object? checkpoints = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListCheckpointsResponse(
-    checkpoints: identical(checkpoints, sdkOmittedValue) ? this.checkpoints : checkpoints as List<Checkpoint>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListCheckpointsResponse(
+        checkpoints: identical(checkpoints, sdkOmittedValue)
+            ? this.checkpoints
+            : checkpoints as List<Checkpoint>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
-  factory ListCheckpointsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListCheckpointsResponse(
-    checkpoints: (json['checkpoints'] as List?)?.map((e) => Checkpoint.fromJson(e as Map<String, dynamic>)).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+  factory ListCheckpointsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListCheckpointsResponse(
+            checkpoints: (json['checkpoints'] as List?)
+                ?.map((e) => Checkpoint.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (checkpoints case final value?) 'checkpoints': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (checkpoints case final value?)
+          'checkpoints': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 class ListReusableSessionsResponse implements SdkJsonModel {
   final List<ReusableSession>? sessions;
+
   /// Opaque cursor for the next page. Empty when there are no further pages.
   final String? nextPageToken;
 
@@ -79,22 +106,33 @@ class ListReusableSessionsResponse implements SdkJsonModel {
   ListReusableSessionsResponse _copyWith({
     Object? sessions = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListReusableSessionsResponse(
-    sessions: identical(sessions, sdkOmittedValue) ? this.sessions : sessions as List<ReusableSession>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListReusableSessionsResponse(
+        sessions: identical(sessions, sdkOmittedValue)
+            ? this.sessions
+            : sessions as List<ReusableSession>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
   factory ListReusableSessionsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListReusableSessionsResponse(
-    sessions: (json['sessions'] as List?)?.map((e) => ReusableSession.fromJson(e as Map<String, dynamic>)).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ListReusableSessionsResponse(
+            sessions: (json['sessions'] as List?)
+                ?.map(
+                    (e) => ReusableSession.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sessions case final value?) 'sessions': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (sessions case final value?)
+          'sessions': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 class ListTemplateBuildsResponse implements SdkJsonModel {
@@ -111,21 +149,33 @@ class ListTemplateBuildsResponse implements SdkJsonModel {
   ListTemplateBuildsResponse _copyWith({
     Object? builds = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListTemplateBuildsResponse(
-    builds: identical(builds, sdkOmittedValue) ? this.builds : builds as List<SandboxTemplateBuild>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListTemplateBuildsResponse(
+        builds: identical(builds, sdkOmittedValue)
+            ? this.builds
+            : builds as List<SandboxTemplateBuild>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
-  factory ListTemplateBuildsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListTemplateBuildsResponse(
-    builds: (json['builds'] as List?)?.map((e) => SandboxTemplateBuild.fromJson(e as Map<String, dynamic>)).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+  factory ListTemplateBuildsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListTemplateBuildsResponse(
+            builds: (json['builds'] as List?)
+                ?.map((e) =>
+                    SandboxTemplateBuild.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (builds case final value?) 'builds': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (builds case final value?)
+          'builds': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 class ListTemplatesResponse implements SdkJsonModel {
@@ -134,30 +184,45 @@ class ListTemplatesResponse implements SdkJsonModel {
 
   const ListTemplatesResponse({this.templates, this.nextPageToken});
 
-  ListTemplatesResponse Function({List<SandboxTemplate>? templates, String? nextPageToken}) get copyWith => _copyWith;
+  ListTemplatesResponse Function(
+      {List<SandboxTemplate>? templates,
+      String? nextPageToken}) get copyWith => _copyWith;
 
   ListTemplatesResponse _copyWith({
     Object? templates = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListTemplatesResponse(
-    templates: identical(templates, sdkOmittedValue) ? this.templates : templates as List<SandboxTemplate>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListTemplatesResponse(
+        templates: identical(templates, sdkOmittedValue)
+            ? this.templates
+            : templates as List<SandboxTemplate>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
-  factory ListTemplatesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListTemplatesResponse(
-    templates: (json['templates'] as List?)?.map((e) => SandboxTemplate.fromJson(e as Map<String, dynamic>)).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+  factory ListTemplatesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListTemplatesResponse(
+            templates: (json['templates'] as List?)
+                ?.map(
+                    (e) => SandboxTemplate.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (templates case final value?) 'templates': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (templates case final value?)
+          'templates': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 class ListTriggerExecutionsResponse implements SdkJsonModel {
   final List<TriggerExecution>? executions;
+
   /// Opaque cursor for the next page. Empty when there are no further pages.
   final String? nextPageToken;
 
@@ -171,53 +236,76 @@ class ListTriggerExecutionsResponse implements SdkJsonModel {
   ListTriggerExecutionsResponse _copyWith({
     Object? executions = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListTriggerExecutionsResponse(
-    executions: identical(executions, sdkOmittedValue) ? this.executions : executions as List<TriggerExecution>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListTriggerExecutionsResponse(
+        executions: identical(executions, sdkOmittedValue)
+            ? this.executions
+            : executions as List<TriggerExecution>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
   factory ListTriggerExecutionsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListTriggerExecutionsResponse(
-    executions: (json['executions'] as List?)?.map(
-      (e) => TriggerExecution.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ListTriggerExecutionsResponse(
+            executions: (json['executions'] as List?)
+                ?.map(
+                    (e) => TriggerExecution.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (executions case final value?) 'executions': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (executions case final value?)
+          'executions': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 class ListTriggersResponse implements SdkJsonModel {
   final List<Trigger>? triggers;
+
   /// Opaque cursor for the next page. Empty when there are no further pages.
   final String? nextPageToken;
 
   const ListTriggersResponse({this.triggers, this.nextPageToken});
 
-  ListTriggersResponse Function({List<Trigger>? triggers, String? nextPageToken}) get copyWith => _copyWith;
+  ListTriggersResponse Function(
+      {List<Trigger>? triggers,
+      String? nextPageToken}) get copyWith => _copyWith;
 
   ListTriggersResponse _copyWith({
     Object? triggers = sdkOmittedValue,
     Object? nextPageToken = sdkOmittedValue,
-  }) => ListTriggersResponse(
-    triggers: identical(triggers, sdkOmittedValue) ? this.triggers : triggers as List<Trigger>?,
-    nextPageToken: identical(nextPageToken, sdkOmittedValue) ? this.nextPageToken : nextPageToken as String?,
-  );
+  }) =>
+      ListTriggersResponse(
+        triggers: identical(triggers, sdkOmittedValue)
+            ? this.triggers
+            : triggers as List<Trigger>?,
+        nextPageToken: identical(nextPageToken, sdkOmittedValue)
+            ? this.nextPageToken
+            : nextPageToken as String?,
+      );
 
-  factory ListTriggersResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListTriggersResponse(
-    triggers: (json['triggers'] as List?)?.map((e) => Trigger.fromJson(e as Map<String, dynamic>)).toList(),
-    nextPageToken: json['next_page_token'] as String?,
-  ), json);
+  factory ListTriggersResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListTriggersResponse(
+            triggers: (json['triggers'] as List?)
+                ?.map((e) => Trigger.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            nextPageToken: json['next_page_token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (triggers case final value?) 'triggers': value.map((item) => item.toJson()).toList(),
-    if (nextPageToken case final value?) 'next_page_token': value,
-  };
+        if (triggers case final value?)
+          'triggers': value.map((item) => item.toJson()).toList(),
+        if (nextPageToken case final value?) 'next_page_token': value,
+      };
 }
 
 class ListWebhookProvidersResponse implements SdkJsonModel {
@@ -225,19 +313,30 @@ class ListWebhookProvidersResponse implements SdkJsonModel {
 
   const ListWebhookProvidersResponse({this.providers});
 
-  ListWebhookProvidersResponse Function({List<WebhookProvider>? providers}) get copyWith => _copyWith;
+  ListWebhookProvidersResponse Function({List<WebhookProvider>? providers})
+      get copyWith => _copyWith;
 
-  ListWebhookProvidersResponse _copyWith({Object? providers = sdkOmittedValue}) => ListWebhookProvidersResponse(
-    providers: identical(providers, sdkOmittedValue) ? this.providers : providers as List<WebhookProvider>?,
-  );
+  ListWebhookProvidersResponse _copyWith(
+          {Object? providers = sdkOmittedValue}) =>
+      ListWebhookProvidersResponse(
+        providers: identical(providers, sdkOmittedValue)
+            ? this.providers
+            : providers as List<WebhookProvider>?,
+      );
 
   factory ListWebhookProvidersResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListWebhookProvidersResponse(
-    providers: (json['providers'] as List?)?.map((e) => WebhookProvider.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ListWebhookProvidersResponse(
+            providers: (json['providers'] as List?)
+                ?.map(
+                    (e) => WebhookProvider.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (providers case final value?) 'providers': value.map((item) => item.toJson()).toList(),
-  };
+        if (providers case final value?)
+          'providers': value.map((item) => item.toJson()).toList(),
+      };
 }

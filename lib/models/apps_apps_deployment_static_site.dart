@@ -9,27 +9,34 @@ class AppsDeploymentStaticSite implements SdkJsonModel {
 
   const AppsDeploymentStaticSite({this.name, this.sourceCommitHash});
 
-  AppsDeploymentStaticSite Function({String? name, String? sourceCommitHash}) get copyWith => _copyWith;
+  AppsDeploymentStaticSite Function({String? name, String? sourceCommitHash})
+      get copyWith => _copyWith;
 
   AppsDeploymentStaticSite _copyWith({
     Object? name = sdkOmittedValue,
     Object? sourceCommitHash = sdkOmittedValue,
-  }) => AppsDeploymentStaticSite(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    sourceCommitHash: identical(
-      sourceCommitHash,
-      sdkOmittedValue,
-    ) ? this.sourceCommitHash : sourceCommitHash as String?,
-  );
+  }) =>
+      AppsDeploymentStaticSite(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        sourceCommitHash: identical(
+          sourceCommitHash,
+          sdkOmittedValue,
+        )
+            ? this.sourceCommitHash
+            : sourceCommitHash as String?,
+      );
 
-  factory AppsDeploymentStaticSite.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeploymentStaticSite(
-    name: json['name'] as String?,
-    sourceCommitHash: json['source_commit_hash'] as String?,
-  ), json);
+  factory AppsDeploymentStaticSite.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeploymentStaticSite(
+            name: json['name'] as String?,
+            sourceCommitHash: json['source_commit_hash'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (sourceCommitHash case final value?) 'source_commit_hash': value,
-  };
+        if (name case final value?) 'name': value,
+        if (sourceCommitHash case final value?) 'source_commit_hash': value,
+      };
 }

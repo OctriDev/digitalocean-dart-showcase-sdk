@@ -7,17 +7,23 @@ class DatabaseClusterRequestPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
   final String? uri;
+
   /// The name of the default database.
   final String? database;
+
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
@@ -49,54 +55,68 @@ class DatabaseClusterRequestPrivateConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseClusterRequestPrivateConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseClusterRequestPrivateConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseClusterRequestPrivateConnection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseClusterRequestPrivateConnection(
-    uri: json['uri'] as String?,
-    database: json['database'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseClusterRequestPrivateConnection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterRequestPrivateConnection(
+            uri: json['uri'] as String?,
+            database: json['database'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (database case final value?) 'database': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (database case final value?) 'database': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 class DatabaseClusterRequestStandbyConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
   final String? uri;
+
   /// The name of the default database.
   final String? database;
+
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
@@ -128,54 +148,68 @@ class DatabaseClusterRequestStandbyConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseClusterRequestStandbyConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseClusterRequestStandbyConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseClusterRequestStandbyConnection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseClusterRequestStandbyConnection(
-    uri: json['uri'] as String?,
-    database: json['database'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseClusterRequestStandbyConnection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterRequestStandbyConnection(
+            uri: json['uri'] as String?,
+            database: json['database'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (database case final value?) 'database': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (database case final value?) 'database': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 class DatabaseClusterRequestStandbyPrivateConnection implements SdkJsonModel {
   /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and should be
   /// able to be constructed by the other attributes.
   final String? uri;
+
   /// The name of the default database.
   final String? database;
+
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The default user for the database.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the default user.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
@@ -207,94 +241,118 @@ class DatabaseClusterRequestStandbyPrivateConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => DatabaseClusterRequestStandbyPrivateConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    database: identical(database, sdkOmittedValue) ? this.database : database as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      DatabaseClusterRequestStandbyPrivateConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        database: identical(database, sdkOmittedValue)
+            ? this.database
+            : database as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory DatabaseClusterRequestStandbyPrivateConnection.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseClusterRequestStandbyPrivateConnection(
-    uri: json['uri'] as String?,
-    database: json['database'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory DatabaseClusterRequestStandbyPrivateConnection.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterRequestStandbyPrivateConnection(
+            uri: json['uri'] as String?,
+            database: json['database'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (database case final value?) 'database': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (database case final value?) 'database': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 class DatabaseClusterRequestMaintenanceWindow implements SdkJsonModel {
   /// The day of the week on which to apply maintenance updates.
   final String day;
+
   /// The hour in UTC at which maintenance updates will be applied in 24 hour format.
   final String hour;
 
-  const DatabaseClusterRequestMaintenanceWindow({required this.day, required this.hour});
+  const DatabaseClusterRequestMaintenanceWindow(
+      {required this.day, required this.hour});
 
-  DatabaseClusterRequestMaintenanceWindow Function({String day, String hour}) get copyWith => _copyWith;
+  DatabaseClusterRequestMaintenanceWindow Function({String day, String hour})
+      get copyWith => _copyWith;
 
   DatabaseClusterRequestMaintenanceWindow _copyWith({
     Object? day = sdkOmittedValue,
     Object? hour = sdkOmittedValue,
-  }) => DatabaseClusterRequestMaintenanceWindow(
-    day: identical(day, sdkOmittedValue) ? this.day : day as String,
-    hour: identical(hour, sdkOmittedValue) ? this.hour : hour as String,
-  );
+  }) =>
+      DatabaseClusterRequestMaintenanceWindow(
+        day: identical(day, sdkOmittedValue) ? this.day : day as String,
+        hour: identical(hour, sdkOmittedValue) ? this.hour : hour as String,
+      );
 
-  factory DatabaseClusterRequestMaintenanceWindow.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseClusterRequestMaintenanceWindow(
-    day: sdkRequired<String>(json['day'] as String?, 'day'),
-    hour: sdkRequired<String>(json['hour'] as String?, 'hour'),
-  ), json);
+  factory DatabaseClusterRequestMaintenanceWindow.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterRequestMaintenanceWindow(
+            day: sdkRequired<String>(json['day'] as String?, 'day'),
+            hour: sdkRequired<String>(json['hour'] as String?, 'hour'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'day': day,
-    'hour': hour,
-  };
+        'day': day,
+        'hour': hour,
+      };
 }
 
 class DatabaseClusterRequest implements SdkJsonModel {
   /// A unique, human-readable name referring to a database cluster.
   final String name;
+
   /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL,
   /// "mysql" for MySQL, "redis" for Caching, "mongodb" for MongoDB, "kafka" for Kafka, "opensearch" for OpenSearch,
   /// "valkey" for Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced
   /// Edition. Advanced Edition engines are currently in public preview.
   final DatabaseClusterRequestEngine engine;
+
   /// A string representing the version of the database engine in use for the cluster.
   final String? version;
+
   /// The number of nodes in the database cluster.
   final int numNodes;
+
   /// The slug identifier representing the size of the nodes in the database cluster.
   final String size;
+
   /// The slug identifier for the region where the database cluster is located.
   final String region;
+
   /// A string specifying the UUID of the VPC to which the database cluster will be assigned. If excluded, the cluster
   /// when creating a new database cluster, it will be assigned to your account's default VPC for the region.
   /// &lt;br&gt;&lt;br&gt;Requires `vpc:read` scope.
   final String? privateNetworkUuid;
+
   /// An array of tags (as strings) to apply to the database cluster. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
   final List<String>? tags;
+
   /// The connection details for OpenSearch dashboard.
   final OpensearchConnectionRequest? uiConnection;
+
   /// The connection details for Schema Registry.
   final SchemaRegistryConnectionRequest? schemaRegistryConnection;
   final DatabaseConnectionRequest? connection;
@@ -302,16 +360,20 @@ class DatabaseClusterRequest implements SdkJsonModel {
   final DatabaseConnection? standbyConnection;
   final DatabaseConnection? standbyPrivateConnection;
   final DatabaseMaintenanceWindowRequest? maintenanceWindow;
+
   /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database cluster,
   /// it will be assigned to your default project.&lt;br&gt;&lt;br&gt;Requires `project:assign_resource` scope.
   final String? projectId;
   final List<FirewallRuleRequest>? rules;
+
   /// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster, beyond
   /// what is provided as a base amount from the 'size' and any previously added additional storage.
   final int? storageSizeMib;
+
   /// Autoscaling configuration for the database cluster. Currently only supports storage autoscaling. If null,
   /// autoscaling is not configured for the cluster.
   final DatabaseAutoscaleParams? autoscale;
+
   /// DigitalOcean-specific settings for the database cluster, including custom service CNAMEs.
   final DoSettings? doSettings;
 
@@ -382,113 +444,176 @@ class DatabaseClusterRequest implements SdkJsonModel {
     Object? storageSizeMib = sdkOmittedValue,
     Object? autoscale = sdkOmittedValue,
     Object? doSettings = sdkOmittedValue,
-  }) => DatabaseClusterRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    engine: identical(engine, sdkOmittedValue) ? this.engine : engine as DatabaseClusterRequestEngine,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    numNodes: identical(numNodes, sdkOmittedValue) ? this.numNodes : numNodes as int,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    privateNetworkUuid: identical(
-      privateNetworkUuid,
-      sdkOmittedValue,
-    ) ? this.privateNetworkUuid : privateNetworkUuid as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    uiConnection: identical(
-      uiConnection,
-      sdkOmittedValue,
-    ) ? this.uiConnection : uiConnection as OpensearchConnectionRequest?,
-    schemaRegistryConnection: identical(
-      schemaRegistryConnection,
-      sdkOmittedValue,
-    ) ? this.schemaRegistryConnection : schemaRegistryConnection as SchemaRegistryConnectionRequest?,
-    connection: identical(connection, sdkOmittedValue) ? this.connection : connection as DatabaseConnectionRequest?,
-    privateConnection: identical(
-      privateConnection,
-      sdkOmittedValue,
-    ) ? this.privateConnection : privateConnection as DatabaseConnection?,
-    standbyConnection: identical(
-      standbyConnection,
-      sdkOmittedValue,
-    ) ? this.standbyConnection : standbyConnection as DatabaseConnection?,
-    standbyPrivateConnection: identical(
-      standbyPrivateConnection,
-      sdkOmittedValue,
-    ) ? this.standbyPrivateConnection : standbyPrivateConnection as DatabaseConnection?,
-    maintenanceWindow: identical(
-      maintenanceWindow,
-      sdkOmittedValue,
-    ) ? this.maintenanceWindow : maintenanceWindow as DatabaseMaintenanceWindowRequest?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    rules: identical(rules, sdkOmittedValue) ? this.rules : rules as List<FirewallRuleRequest>?,
-    storageSizeMib: identical(storageSizeMib, sdkOmittedValue) ? this.storageSizeMib : storageSizeMib as int?,
-    autoscale: identical(autoscale, sdkOmittedValue) ? this.autoscale : autoscale as DatabaseAutoscaleParams?,
-    doSettings: identical(doSettings, sdkOmittedValue) ? this.doSettings : doSettings as DoSettings?,
-  );
+  }) =>
+      DatabaseClusterRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        engine: identical(engine, sdkOmittedValue)
+            ? this.engine
+            : engine as DatabaseClusterRequestEngine,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        numNodes: identical(numNodes, sdkOmittedValue)
+            ? this.numNodes
+            : numNodes as int,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        privateNetworkUuid: identical(
+          privateNetworkUuid,
+          sdkOmittedValue,
+        )
+            ? this.privateNetworkUuid
+            : privateNetworkUuid as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        uiConnection: identical(
+          uiConnection,
+          sdkOmittedValue,
+        )
+            ? this.uiConnection
+            : uiConnection as OpensearchConnectionRequest?,
+        schemaRegistryConnection: identical(
+          schemaRegistryConnection,
+          sdkOmittedValue,
+        )
+            ? this.schemaRegistryConnection
+            : schemaRegistryConnection as SchemaRegistryConnectionRequest?,
+        connection: identical(connection, sdkOmittedValue)
+            ? this.connection
+            : connection as DatabaseConnectionRequest?,
+        privateConnection: identical(
+          privateConnection,
+          sdkOmittedValue,
+        )
+            ? this.privateConnection
+            : privateConnection as DatabaseConnection?,
+        standbyConnection: identical(
+          standbyConnection,
+          sdkOmittedValue,
+        )
+            ? this.standbyConnection
+            : standbyConnection as DatabaseConnection?,
+        standbyPrivateConnection: identical(
+          standbyPrivateConnection,
+          sdkOmittedValue,
+        )
+            ? this.standbyPrivateConnection
+            : standbyPrivateConnection as DatabaseConnection?,
+        maintenanceWindow: identical(
+          maintenanceWindow,
+          sdkOmittedValue,
+        )
+            ? this.maintenanceWindow
+            : maintenanceWindow as DatabaseMaintenanceWindowRequest?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        rules: identical(rules, sdkOmittedValue)
+            ? this.rules
+            : rules as List<FirewallRuleRequest>?,
+        storageSizeMib: identical(storageSizeMib, sdkOmittedValue)
+            ? this.storageSizeMib
+            : storageSizeMib as int?,
+        autoscale: identical(autoscale, sdkOmittedValue)
+            ? this.autoscale
+            : autoscale as DatabaseAutoscaleParams?,
+        doSettings: identical(doSettings, sdkOmittedValue)
+            ? this.doSettings
+            : doSettings as DoSettings?,
+      );
 
-  factory DatabaseClusterRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseClusterRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    engine: sdkRequired<DatabaseClusterRequestEngine>(
-      json['engine'] != null ? DatabaseClusterRequestEngine.fromJson(json['engine'] as String) : null,
-      'engine',
-    ),
-    version: json['version'] as String?,
-    numNodes: sdkRequired<int>((json['num_nodes'] as num?)?.toInt(), 'num_nodes'),
-    size: sdkRequired<String>(json['size'] as String?, 'size'),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    privateNetworkUuid: json['private_network_uuid'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    uiConnection: json['ui_connection'] != null ? OpensearchConnectionRequest.fromJson(
-      json['ui_connection'] as Map<String, dynamic>
-    ) : null,
-    schemaRegistryConnection: json['schema_registry_connection'] != null ? SchemaRegistryConnectionRequest.fromJson(
-      json['schema_registry_connection'] as Map<String, dynamic>
-    ) : null,
-    connection: json['connection'] != null ? DatabaseConnectionRequest.fromJson(
-      json['connection'] as Map<String, dynamic>
-    ) : null,
-    privateConnection: json['private_connection'] != null ? DatabaseConnection.fromJson(
-      json['private_connection'] as Map<String, dynamic>
-    ) : null,
-    standbyConnection: json['standby_connection'] != null ? DatabaseConnection.fromJson(
-      json['standby_connection'] as Map<String, dynamic>
-    ) : null,
-    standbyPrivateConnection: json['standby_private_connection'] != null ? DatabaseConnection.fromJson(
-      json['standby_private_connection'] as Map<String, dynamic>
-    ) : null,
-    maintenanceWindow: json['maintenance_window'] != null ? DatabaseMaintenanceWindowRequest.fromJson(
-      json['maintenance_window'] as Map<String, dynamic>
-    ) : null,
-    projectId: json['project_id'] as String?,
-    rules: (json['rules'] as List?)?.map((e) => FirewallRuleRequest.fromJson(e as Map<String, dynamic>)).toList(),
-    storageSizeMib: (json['storage_size_mib'] as num?)?.toInt(),
-    autoscale: json['autoscale'] != null ? DatabaseAutoscaleParams.fromJson(
-      json['autoscale'] as Map<String, dynamic>
-    ) : null,
-    doSettings: json['do_settings'] != null ? DoSettings.fromJson(json['do_settings'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DatabaseClusterRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseClusterRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            engine: sdkRequired<DatabaseClusterRequestEngine>(
+              json['engine'] != null
+                  ? DatabaseClusterRequestEngine.fromJson(
+                      json['engine'] as String)
+                  : null,
+              'engine',
+            ),
+            version: json['version'] as String?,
+            numNodes: sdkRequired<int>(
+                (json['num_nodes'] as num?)?.toInt(), 'num_nodes'),
+            size: sdkRequired<String>(json['size'] as String?, 'size'),
+            region: sdkRequired<String>(json['region'] as String?, 'region'),
+            privateNetworkUuid: json['private_network_uuid'] as String?,
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            uiConnection: json['ui_connection'] != null
+                ? OpensearchConnectionRequest.fromJson(
+                    json['ui_connection'] as Map<String, dynamic>)
+                : null,
+            schemaRegistryConnection: json['schema_registry_connection'] != null
+                ? SchemaRegistryConnectionRequest.fromJson(
+                    json['schema_registry_connection'] as Map<String, dynamic>)
+                : null,
+            connection: json['connection'] != null
+                ? DatabaseConnectionRequest.fromJson(
+                    json['connection'] as Map<String, dynamic>)
+                : null,
+            privateConnection: json['private_connection'] != null
+                ? DatabaseConnection.fromJson(
+                    json['private_connection'] as Map<String, dynamic>)
+                : null,
+            standbyConnection: json['standby_connection'] != null
+                ? DatabaseConnection.fromJson(
+                    json['standby_connection'] as Map<String, dynamic>)
+                : null,
+            standbyPrivateConnection: json['standby_private_connection'] != null
+                ? DatabaseConnection.fromJson(
+                    json['standby_private_connection'] as Map<String, dynamic>)
+                : null,
+            maintenanceWindow: json['maintenance_window'] != null
+                ? DatabaseMaintenanceWindowRequest.fromJson(
+                    json['maintenance_window'] as Map<String, dynamic>)
+                : null,
+            projectId: json['project_id'] as String?,
+            rules: (json['rules'] as List?)
+                ?.map((e) =>
+                    FirewallRuleRequest.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            storageSizeMib: (json['storage_size_mib'] as num?)?.toInt(),
+            autoscale: json['autoscale'] != null
+                ? DatabaseAutoscaleParams.fromJson(
+                    json['autoscale'] as Map<String, dynamic>)
+                : null,
+            doSettings: json['do_settings'] != null
+                ? DoSettings.fromJson(
+                    json['do_settings'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'engine': engine.toJson(),
-    if (version case final value?) 'version': value,
-    'num_nodes': numNodes,
-    'size': size,
-    'region': region,
-    if (privateNetworkUuid case final value?) 'private_network_uuid': value,
-    if (tags case final value?) 'tags': value,
-    if (uiConnection case final value?) 'ui_connection': value.toJson(),
-    if (schemaRegistryConnection case final value?) 'schema_registry_connection': value.toJson(),
-    if (connection case final value?) 'connection': value.toJson(),
-    if (privateConnection case final value?) 'private_connection': value.toJson(),
-    if (standbyConnection case final value?) 'standby_connection': value.toJson(),
-    if (standbyPrivateConnection case final value?) 'standby_private_connection': value.toJson(),
-    if (maintenanceWindow case final value?) 'maintenance_window': value.toJson(),
-    if (projectId case final value?) 'project_id': value,
-    if (rules case final value?) 'rules': value.map((item) => item.toJson()).toList(),
-    if (storageSizeMib case final value?) 'storage_size_mib': value,
-    if (autoscale case final value?) 'autoscale': value.toJson(),
-    if (doSettings case final value?) 'do_settings': value.toJson(),
-  };
+        'name': name,
+        'engine': engine.toJson(),
+        if (version case final value?) 'version': value,
+        'num_nodes': numNodes,
+        'size': size,
+        'region': region,
+        if (privateNetworkUuid case final value?) 'private_network_uuid': value,
+        if (tags case final value?) 'tags': value,
+        if (uiConnection case final value?) 'ui_connection': value.toJson(),
+        if (schemaRegistryConnection case final value?)
+          'schema_registry_connection': value.toJson(),
+        if (connection case final value?) 'connection': value.toJson(),
+        if (privateConnection case final value?)
+          'private_connection': value.toJson(),
+        if (standbyConnection case final value?)
+          'standby_connection': value.toJson(),
+        if (standbyPrivateConnection case final value?)
+          'standby_private_connection': value.toJson(),
+        if (maintenanceWindow case final value?)
+          'maintenance_window': value.toJson(),
+        if (projectId case final value?) 'project_id': value,
+        if (rules case final value?)
+          'rules': value.map((item) => item.toJson()).toList(),
+        if (storageSizeMib case final value?) 'storage_size_mib': value,
+        if (autoscale case final value?) 'autoscale': value.toJson(),
+        if (doSettings case final value?) 'do_settings': value.toJson(),
+      };
 }

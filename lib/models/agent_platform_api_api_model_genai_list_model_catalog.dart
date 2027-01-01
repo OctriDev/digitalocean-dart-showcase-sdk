@@ -6,32 +6,43 @@ part of 'agent_platform_api_api_model.dart';
 /// List item for ListModelCatalog
 class ApiModelCatalogEntry implements SdkJsonModel {
   final List<String>? availability;
+
   /// Badges for models
   final List<String>? badges;
+
   /// Benchmark scores for this model, stored as arbitrary JSON
   final Map<String, dynamic>? benchmarkScore;
   final List<String>? capabilities;
+
   /// Specs (flat)
   final String? contextWindow;
+
   /// RFC 3339 timestamp indicating when the model was added to the catalog.
   final String? createdAt;
+
   /// Model creator/developer (e.g., "Meta", "Anthropic", "OpenAI")
   final String? creator;
+
   /// The Hugging Face repository ID (e.g. "meta-llama/Llama-3.3-70B-Instruct")
   /// the model is based on, when applicable. Omitted for models not sourced from Hugging Face.
   final String? huggingFaceId;
+
   /// Identity
   final String? id;
+
   /// The maximum number of output tokens the model can generate in a single
   /// response.
   final String? maxOutputTokens;
+
   /// Model identifier used for API calls (e.g., "llama3.1-70b-instruct")
   final String? modelId;
   final String? name;
   final double? parameterCount;
+
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? pricing;
   final ApiModelProvider? provider;
+
   /// True when this model's pricing varies over time. Retrieve the model's
   /// details for the full pricing schedule. False for models with fixed pricing.
   final bool? scaledPricingEnabled;
@@ -99,78 +110,124 @@ class ApiModelCatalogEntry implements SdkJsonModel {
     Object? scaledPricingEnabled = sdkOmittedValue,
     Object? shortDescription = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ApiModelCatalogEntry(
-    availability: identical(availability, sdkOmittedValue) ? this.availability : availability as List<String>?,
-    badges: identical(badges, sdkOmittedValue) ? this.badges : badges as List<String>?,
-    benchmarkScore: identical(
-      benchmarkScore,
-      sdkOmittedValue,
-    ) ? this.benchmarkScore : benchmarkScore as Map<String, dynamic>?,
-    capabilities: identical(capabilities, sdkOmittedValue) ? this.capabilities : capabilities as List<String>?,
-    contextWindow: identical(contextWindow, sdkOmittedValue) ? this.contextWindow : contextWindow as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    creator: identical(creator, sdkOmittedValue) ? this.creator : creator as String?,
-    huggingFaceId: identical(huggingFaceId, sdkOmittedValue) ? this.huggingFaceId : huggingFaceId as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    maxOutputTokens: identical(maxOutputTokens, sdkOmittedValue) ? this.maxOutputTokens : maxOutputTokens as String?,
-    modelId: identical(modelId, sdkOmittedValue) ? this.modelId : modelId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    parameterCount: identical(parameterCount, sdkOmittedValue) ? this.parameterCount : parameterCount as double?,
-    pricing: identical(pricing, sdkOmittedValue) ? this.pricing : pricing as ApiModelPricing?,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as ApiModelProvider?,
-    scaledPricingEnabled: identical(
-      scaledPricingEnabled,
-      sdkOmittedValue,
-    ) ? this.scaledPricingEnabled : scaledPricingEnabled as bool?,
-    shortDescription: identical(
-      shortDescription,
-      sdkOmittedValue,
-    ) ? this.shortDescription : shortDescription as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-  );
+  }) =>
+      ApiModelCatalogEntry(
+        availability: identical(availability, sdkOmittedValue)
+            ? this.availability
+            : availability as List<String>?,
+        badges: identical(badges, sdkOmittedValue)
+            ? this.badges
+            : badges as List<String>?,
+        benchmarkScore: identical(
+          benchmarkScore,
+          sdkOmittedValue,
+        )
+            ? this.benchmarkScore
+            : benchmarkScore as Map<String, dynamic>?,
+        capabilities: identical(capabilities, sdkOmittedValue)
+            ? this.capabilities
+            : capabilities as List<String>?,
+        contextWindow: identical(contextWindow, sdkOmittedValue)
+            ? this.contextWindow
+            : contextWindow as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        creator: identical(creator, sdkOmittedValue)
+            ? this.creator
+            : creator as String?,
+        huggingFaceId: identical(huggingFaceId, sdkOmittedValue)
+            ? this.huggingFaceId
+            : huggingFaceId as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        maxOutputTokens: identical(maxOutputTokens, sdkOmittedValue)
+            ? this.maxOutputTokens
+            : maxOutputTokens as String?,
+        modelId: identical(modelId, sdkOmittedValue)
+            ? this.modelId
+            : modelId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        parameterCount: identical(parameterCount, sdkOmittedValue)
+            ? this.parameterCount
+            : parameterCount as double?,
+        pricing: identical(pricing, sdkOmittedValue)
+            ? this.pricing
+            : pricing as ApiModelPricing?,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as ApiModelProvider?,
+        scaledPricingEnabled: identical(
+          scaledPricingEnabled,
+          sdkOmittedValue,
+        )
+            ? this.scaledPricingEnabled
+            : scaledPricingEnabled as bool?,
+        shortDescription: identical(
+          shortDescription,
+          sdkOmittedValue,
+        )
+            ? this.shortDescription
+            : shortDescription as String?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+      );
 
-  factory ApiModelCatalogEntry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelCatalogEntry(
-    availability: (json['availability'] as List?)?.map((e) => e as String).toList(),
-    badges: (json['badges'] as List?)?.map((e) => e as String).toList(),
-    benchmarkScore: json['benchmark_score'] == null ? null : json['benchmark_score'] as Map<String, dynamic>,
-    capabilities: (json['capabilities'] as List?)?.map((e) => e as String).toList(),
-    contextWindow: json['context_window'] as String?,
-    createdAt: json['created_at'] as String?,
-    creator: json['creator'] as String?,
-    huggingFaceId: json['hugging_face_id'] as String?,
-    id: json['id'] as String?,
-    maxOutputTokens: json['max_output_tokens'] as String?,
-    modelId: json['model_id'] as String?,
-    name: json['name'] as String?,
-    parameterCount: (json['parameter_count'] as num?)?.toDouble(),
-    pricing: json['pricing'] != null ? ApiModelPricing.fromJson(json['pricing'] as Map<String, dynamic>) : null,
-    provider: json['provider'] != null ? ApiModelProvider.fromJson(json['provider'] as String) : null,
-    scaledPricingEnabled: json['scaled_pricing_enabled'] as bool?,
-    shortDescription: json['short_description'] as String?,
-    type: json['type'] as String?,
-  ), json);
+  factory ApiModelCatalogEntry.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelCatalogEntry(
+            availability: (json['availability'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            badges: (json['badges'] as List?)?.map((e) => e as String).toList(),
+            benchmarkScore: json['benchmark_score'] == null
+                ? null
+                : json['benchmark_score'] as Map<String, dynamic>,
+            capabilities: (json['capabilities'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            contextWindow: json['context_window'] as String?,
+            createdAt: json['created_at'] as String?,
+            creator: json['creator'] as String?,
+            huggingFaceId: json['hugging_face_id'] as String?,
+            id: json['id'] as String?,
+            maxOutputTokens: json['max_output_tokens'] as String?,
+            modelId: json['model_id'] as String?,
+            name: json['name'] as String?,
+            parameterCount: (json['parameter_count'] as num?)?.toDouble(),
+            pricing: json['pricing'] != null
+                ? ApiModelPricing.fromJson(
+                    json['pricing'] as Map<String, dynamic>)
+                : null,
+            provider: json['provider'] != null
+                ? ApiModelProvider.fromJson(json['provider'] as String)
+                : null,
+            scaledPricingEnabled: json['scaled_pricing_enabled'] as bool?,
+            shortDescription: json['short_description'] as String?,
+            type: json['type'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (availability case final value?) 'availability': value,
-    if (badges case final value?) 'badges': value,
-    if (benchmarkScore case final value?) 'benchmark_score': value,
-    if (capabilities case final value?) 'capabilities': value,
-    if (contextWindow case final value?) 'context_window': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (creator case final value?) 'creator': value,
-    if (huggingFaceId case final value?) 'hugging_face_id': value,
-    if (id case final value?) 'id': value,
-    if (maxOutputTokens case final value?) 'max_output_tokens': value,
-    if (modelId case final value?) 'model_id': value,
-    if (name case final value?) 'name': value,
-    if (parameterCount case final value?) 'parameter_count': value,
-    if (pricing case final value?) 'pricing': value.toJson(),
-    if (provider case final value?) 'provider': value.toJson(),
-    if (scaledPricingEnabled case final value?) 'scaled_pricing_enabled': value,
-    if (shortDescription case final value?) 'short_description': value,
-    if (type case final value?) 'type': value,
-  };
+        if (availability case final value?) 'availability': value,
+        if (badges case final value?) 'badges': value,
+        if (benchmarkScore case final value?) 'benchmark_score': value,
+        if (capabilities case final value?) 'capabilities': value,
+        if (contextWindow case final value?) 'context_window': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (creator case final value?) 'creator': value,
+        if (huggingFaceId case final value?) 'hugging_face_id': value,
+        if (id case final value?) 'id': value,
+        if (maxOutputTokens case final value?) 'max_output_tokens': value,
+        if (modelId case final value?) 'model_id': value,
+        if (name case final value?) 'name': value,
+        if (parameterCount case final value?) 'parameter_count': value,
+        if (pricing case final value?) 'pricing': value.toJson(),
+        if (provider case final value?) 'provider': value.toJson(),
+        if (scaledPricingEnabled case final value?)
+          'scaled_pricing_enabled': value,
+        if (shortDescription case final value?) 'short_description': value,
+        if (type case final value?) 'type': value,
+      };
 }
 
 /// Field on which to sort model catalog results.
@@ -178,23 +235,29 @@ class ApiModelCatalogEntry implements SdkJsonModel {
 ///  - MODEL_CATALOG_SORT_BY_NAME: Sort by the model's display name (case-insensitive).
 ///  - MODEL_CATALOG_SORT_BY_PRICE: Sort by input token price.
 final class ApiModelCatalogSortBy {
-
   final String value;
 
   const ApiModelCatalogSortBy._(this.value);
 
-  factory ApiModelCatalogSortBy.fromJson(String value) => ApiModelCatalogSortBy._(value);
+  factory ApiModelCatalogSortBy.fromJson(String value) =>
+      ApiModelCatalogSortBy._(value);
 
-  static const modelCatalogSortByCreatedAt = ApiModelCatalogSortBy._('MODEL_CATALOG_SORT_BY_CREATED_AT');
-  static const modelCatalogSortByName = ApiModelCatalogSortBy._('MODEL_CATALOG_SORT_BY_NAME');
-  static const modelCatalogSortByPrice = ApiModelCatalogSortBy._('MODEL_CATALOG_SORT_BY_PRICE');
+  static const modelCatalogSortByCreatedAt =
+      ApiModelCatalogSortBy._('MODEL_CATALOG_SORT_BY_CREATED_AT');
+  static const modelCatalogSortByName =
+      ApiModelCatalogSortBy._('MODEL_CATALOG_SORT_BY_NAME');
+  static const modelCatalogSortByPrice =
+      ApiModelCatalogSortBy._('MODEL_CATALOG_SORT_BY_PRICE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiModelCatalogSortBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiModelCatalogSortBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

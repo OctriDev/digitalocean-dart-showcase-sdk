@@ -7,8 +7,10 @@ part of 'inline.dart';
 class VpcsUpdateRequestBody implements SdkJsonModel {
   /// The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.
   final String name;
+
   /// A free-form text field for describing the VPC's purpose. It may be a maximum of 255 characters.
   final String? description;
+
   /// A boolean value indicating whether or not the VPC is the default network for the region. All applicable resources
   /// are placed into the default VPC network unless otherwise specified during their creation. The `default` field
   /// cannot be unset from `true`. If you want to set a new default VPC network, update the `default` field of another
@@ -16,39 +18,53 @@ class VpcsUpdateRequestBody implements SdkJsonModel {
   /// VPC has been defined.
   final bool? default_;
 
-  const VpcsUpdateRequestBody({required this.name, this.description, this.default_});
+  const VpcsUpdateRequestBody(
+      {required this.name, this.description, this.default_});
 
-  VpcsUpdateRequestBody Function({String name, String? description, bool? default_}) get copyWith => _copyWith;
+  VpcsUpdateRequestBody Function(
+      {String name,
+      String? description,
+      bool? default_}) get copyWith => _copyWith;
 
   VpcsUpdateRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? default_ = sdkOmittedValue,
-  }) => VpcsUpdateRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-  );
+  }) =>
+      VpcsUpdateRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+      );
 
-  factory VpcsUpdateRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcsUpdateRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    default_: json['default'] as bool?,
-  ), json);
+  factory VpcsUpdateRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcsUpdateRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            default_: json['default'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (description case final value?) 'description': value,
-    if (default_ case final value?) 'default': value,
-  };
+        'name': name,
+        if (description case final value?) 'description': value,
+        if (default_ case final value?) 'default': value,
+      };
 }
 
 class VpcsPatchRequestBody implements SdkJsonModel {
   /// The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.
   final String? name;
+
   /// A free-form text field for describing the VPC's purpose. It may be a maximum of 255 characters.
   final String? description;
+
   /// A boolean value indicating whether or not the VPC is the default network for the region. All applicable resources
   /// are placed into the default VPC network unless otherwise specified during their creation. The `default` field
   /// cannot be unset from `true`. If you want to set a new default VPC network, update the `default` field of another
@@ -58,61 +74,78 @@ class VpcsPatchRequestBody implements SdkJsonModel {
 
   const VpcsPatchRequestBody({this.name, this.description, this.default_});
 
-  VpcsPatchRequestBody Function({String? name, String? description, bool? default_}) get copyWith => _copyWith;
+  VpcsPatchRequestBody Function(
+      {String? name,
+      String? description,
+      bool? default_}) get copyWith => _copyWith;
 
   VpcsPatchRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? default_ = sdkOmittedValue,
-  }) => VpcsPatchRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-  );
+  }) =>
+      VpcsPatchRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+      );
 
-  factory VpcsPatchRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcsPatchRequestBody(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    default_: json['default'] as bool?,
-  ), json);
+  factory VpcsPatchRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcsPatchRequestBody(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            default_: json['default'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (default_ case final value?) 'default': value,
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (default_ case final value?) 'default': value,
+      };
 }
 
 class VpcsCreatePeeringsRequestBody implements SdkJsonModel {
   /// The name of the VPC peering. Must be unique and may only contain alphanumeric characters, dashes, and periods.
   final String name;
+
   /// The ID of the VPC to peer with.
   final String vpcId;
 
-  const VpcsCreatePeeringsRequestBody({required this.name, required this.vpcId});
+  const VpcsCreatePeeringsRequestBody(
+      {required this.name, required this.vpcId});
 
-  VpcsCreatePeeringsRequestBody Function({String name, String vpcId}) get copyWith => _copyWith;
+  VpcsCreatePeeringsRequestBody Function({String name, String vpcId})
+      get copyWith => _copyWith;
 
   VpcsCreatePeeringsRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? vpcId = sdkOmittedValue,
-  }) => VpcsCreatePeeringsRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    vpcId: identical(vpcId, sdkOmittedValue) ? this.vpcId : vpcId as String,
-  );
+  }) =>
+      VpcsCreatePeeringsRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        vpcId: identical(vpcId, sdkOmittedValue) ? this.vpcId : vpcId as String,
+      );
 
   factory VpcsCreatePeeringsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VpcsCreatePeeringsRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    vpcId: sdkRequired<String>(json['vpc_id'] as String?, 'vpc_id'),
-  ), json);
+      sdkKeepRawJson(
+          VpcsCreatePeeringsRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            vpcId: sdkRequired<String>(json['vpc_id'] as String?, 'vpc_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'vpc_id': vpcId,
-  };
+        'name': name,
+        'vpc_id': vpcId,
+      };
 }
 
 class VpcsPatchPeeringsRequestBody implements SdkJsonModel {
@@ -122,53 +155,67 @@ class VpcsPatchPeeringsRequestBody implements SdkJsonModel {
 
   const VpcsPatchPeeringsRequestBody({required this.name});
 
-  VpcsPatchPeeringsRequestBody Function({String name}) get copyWith => _copyWith;
+  VpcsPatchPeeringsRequestBody Function({String name}) get copyWith =>
+      _copyWith;
 
-  VpcsPatchPeeringsRequestBody _copyWith({Object? name = sdkOmittedValue}) => VpcsPatchPeeringsRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  VpcsPatchPeeringsRequestBody _copyWith({Object? name = sdkOmittedValue}) =>
+      VpcsPatchPeeringsRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
   factory VpcsPatchPeeringsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VpcsPatchPeeringsRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+      sdkKeepRawJson(
+          VpcsPatchPeeringsRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class VpcPeeringsCreateRequestBody implements SdkJsonModel {
   /// The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and
   /// dashes.
   final String name;
+
   /// An array of the two peered VPCs IDs.
   final List<String> vpcIds;
 
-  const VpcPeeringsCreateRequestBody({required this.name, required this.vpcIds});
+  const VpcPeeringsCreateRequestBody(
+      {required this.name, required this.vpcIds});
 
-  VpcPeeringsCreateRequestBody Function({String name, List<String> vpcIds}) get copyWith => _copyWith;
+  VpcPeeringsCreateRequestBody Function({String name, List<String> vpcIds})
+      get copyWith => _copyWith;
 
   VpcPeeringsCreateRequestBody _copyWith({
     Object? name = sdkOmittedValue,
     Object? vpcIds = sdkOmittedValue,
-  }) => VpcPeeringsCreateRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    vpcIds: identical(vpcIds, sdkOmittedValue) ? this.vpcIds : vpcIds as List<String>,
-  );
+  }) =>
+      VpcPeeringsCreateRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        vpcIds: identical(vpcIds, sdkOmittedValue)
+            ? this.vpcIds
+            : vpcIds as List<String>,
+      );
 
   factory VpcPeeringsCreateRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VpcPeeringsCreateRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    vpcIds: sdkRequired<List<String>>((json['vpc_ids'] as List?)?.map((e) => e as String).toList(), 'vpc_ids'),
-  ), json);
+      sdkKeepRawJson(
+          VpcPeeringsCreateRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            vpcIds: sdkRequired<List<String>>(
+                (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
+                'vpc_ids'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'vpc_ids': vpcIds,
-  };
+        'name': name,
+        'vpc_ids': vpcIds,
+      };
 }
 
 class VpcPeeringsPatchRequestBody implements SdkJsonModel {
@@ -180,29 +227,37 @@ class VpcPeeringsPatchRequestBody implements SdkJsonModel {
 
   VpcPeeringsPatchRequestBody Function({String name}) get copyWith => _copyWith;
 
-  VpcPeeringsPatchRequestBody _copyWith({Object? name = sdkOmittedValue}) => VpcPeeringsPatchRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  VpcPeeringsPatchRequestBody _copyWith({Object? name = sdkOmittedValue}) =>
+      VpcPeeringsPatchRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory VpcPeeringsPatchRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcPeeringsPatchRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory VpcPeeringsPatchRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcPeeringsPatchRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class UptimeCreateCheckRequestBody implements SdkJsonModel {
   /// A human-friendly display name.
   final String name;
+
   /// The type of health check to perform.
   final UptimeCreateCheckRequestBodyType type;
+
   /// The endpoint to perform healthchecks on.
   final String target;
+
   /// An array containing the selected regions to perform healthchecks from.
   final List<UptimeCreateCheckRequestBodyRegionsItem> regions;
+
   /// A boolean value indicating whether the check is enabled/disabled.
   final bool enabled;
 
@@ -228,55 +283,76 @@ class UptimeCreateCheckRequestBody implements SdkJsonModel {
     Object? target = sdkOmittedValue,
     Object? regions = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => UptimeCreateCheckRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as UptimeCreateCheckRequestBodyType,
-    target: identical(target, sdkOmittedValue) ? this.target : target as String,
-    regions: identical(
-      regions,
-      sdkOmittedValue,
-    ) ? this.regions : regions as List<UptimeCreateCheckRequestBodyRegionsItem>,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  }) =>
+      UptimeCreateCheckRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UptimeCreateCheckRequestBodyType,
+        target:
+            identical(target, sdkOmittedValue) ? this.target : target as String,
+        regions: identical(
+          regions,
+          sdkOmittedValue,
+        )
+            ? this.regions
+            : regions as List<UptimeCreateCheckRequestBodyRegionsItem>,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
   factory UptimeCreateCheckRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UptimeCreateCheckRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<UptimeCreateCheckRequestBodyType>(
-      json['type'] != null ? UptimeCreateCheckRequestBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    target: sdkRequired<String>(json['target'] as String?, 'target'),
-    regions: sdkRequired<List<UptimeCreateCheckRequestBodyRegionsItem>>(
-      (json['regions'] as List?)?.map((e) => UptimeCreateCheckRequestBodyRegionsItem.fromJson(e as String)).toList(),
-      'regions',
-    ),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+      sdkKeepRawJson(
+          UptimeCreateCheckRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<UptimeCreateCheckRequestBodyType>(
+              json['type'] != null
+                  ? UptimeCreateCheckRequestBodyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            target: sdkRequired<String>(json['target'] as String?, 'target'),
+            regions: sdkRequired<List<UptimeCreateCheckRequestBodyRegionsItem>>(
+              (json['regions'] as List?)
+                  ?.map((e) => UptimeCreateCheckRequestBodyRegionsItem.fromJson(
+                      e as String))
+                  .toList(),
+              'regions',
+            ),
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'type': type.toJson(),
-    'target': target,
-    'regions': regions.map((item) => item.toJson()).toList(),
-    'enabled': enabled,
-  };
+        'name': name,
+        'type': type.toJson(),
+        'target': target,
+        'regions': regions.map((item) => item.toJson()).toList(),
+        'enabled': enabled,
+      };
 }
 
 class UptimeUpdateCheckRequestBody implements SdkJsonModel {
   /// A human-friendly display name.
   final String? name;
+
   /// The type of health check to perform.
   final UptimeUpdateCheckRequestBodyType? type;
+
   /// The endpoint to perform healthchecks on.
   final String? target;
+
   /// An array containing the selected regions to perform healthchecks from.
   final List<UptimeUpdateCheckRequestBodyRegionsItem>? regions;
+
   /// A boolean value indicating whether the check is enabled/disabled.
   final bool? enabled;
 
-  const UptimeUpdateCheckRequestBody({this.name, this.type, this.target, this.regions, this.enabled});
+  const UptimeUpdateCheckRequestBody(
+      {this.name, this.type, this.target, this.regions, this.enabled});
 
   UptimeUpdateCheckRequestBody Function({
     String? name,
@@ -292,50 +368,71 @@ class UptimeUpdateCheckRequestBody implements SdkJsonModel {
     Object? target = sdkOmittedValue,
     Object? regions = sdkOmittedValue,
     Object? enabled = sdkOmittedValue,
-  }) => UptimeUpdateCheckRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as UptimeUpdateCheckRequestBodyType?,
-    target: identical(target, sdkOmittedValue) ? this.target : target as String?,
-    regions: identical(
-      regions,
-      sdkOmittedValue,
-    ) ? this.regions : regions as List<UptimeUpdateCheckRequestBodyRegionsItem>?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  }) =>
+      UptimeUpdateCheckRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UptimeUpdateCheckRequestBodyType?,
+        target: identical(target, sdkOmittedValue)
+            ? this.target
+            : target as String?,
+        regions: identical(
+          regions,
+          sdkOmittedValue,
+        )
+            ? this.regions
+            : regions as List<UptimeUpdateCheckRequestBodyRegionsItem>?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
   factory UptimeUpdateCheckRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UptimeUpdateCheckRequestBody(
-    name: json['name'] as String?,
-    type: json['type'] != null ? UptimeUpdateCheckRequestBodyType.fromJson(json['type'] as String) : null,
-    target: json['target'] as String?,
-    regions: (json['regions'] as List?)?.map(
-      (e) => UptimeUpdateCheckRequestBodyRegionsItem.fromJson(e as String)
-    ).toList(),
-    enabled: json['enabled'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          UptimeUpdateCheckRequestBody(
+            name: json['name'] as String?,
+            type: json['type'] != null
+                ? UptimeUpdateCheckRequestBodyType.fromJson(
+                    json['type'] as String)
+                : null,
+            target: json['target'] as String?,
+            regions: (json['regions'] as List?)
+                ?.map((e) => UptimeUpdateCheckRequestBodyRegionsItem.fromJson(
+                    e as String))
+                .toList(),
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (target case final value?) 'target': value,
-    if (regions case final value?) 'regions': value.map((item) => item.toJson()).toList(),
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (target case final value?) 'target': value,
+        if (regions case final value?)
+          'regions': value.map((item) => item.toJson()).toList(),
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 class UptimeCreateAlertRequestBody implements SdkJsonModel {
   /// A human-friendly display name.
   final String name;
+
   /// The type of alert.
   final UptimeCreateAlertRequestBodyType type;
+
   /// The threshold at which the alert will enter a trigger state. The specific threshold is dependent on the alert
   /// type.
   final int? threshold;
+
   /// The comparison operator used against the alert's threshold.
   final UptimeCreateAlertRequestBodyComparison? comparison;
+
   /// The notification settings for a trigger alert.
   final Notification notifications;
+
   /// Period of time the threshold must be exceeded to trigger the alert.
   final UptimeCreateAlertRequestBodyPeriod period;
 
@@ -364,46 +461,69 @@ class UptimeCreateAlertRequestBody implements SdkJsonModel {
     Object? comparison = sdkOmittedValue,
     Object? notifications = sdkOmittedValue,
     Object? period = sdkOmittedValue,
-  }) => UptimeCreateAlertRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as UptimeCreateAlertRequestBodyType,
-    threshold: identical(threshold, sdkOmittedValue) ? this.threshold : threshold as int?,
-    comparison: identical(
-      comparison,
-      sdkOmittedValue,
-    ) ? this.comparison : comparison as UptimeCreateAlertRequestBodyComparison?,
-    notifications: identical(notifications, sdkOmittedValue) ? this.notifications : notifications as Notification,
-    period: identical(period, sdkOmittedValue) ? this.period : period as UptimeCreateAlertRequestBodyPeriod,
-  );
+  }) =>
+      UptimeCreateAlertRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as UptimeCreateAlertRequestBodyType,
+        threshold: identical(threshold, sdkOmittedValue)
+            ? this.threshold
+            : threshold as int?,
+        comparison: identical(
+          comparison,
+          sdkOmittedValue,
+        )
+            ? this.comparison
+            : comparison as UptimeCreateAlertRequestBodyComparison?,
+        notifications: identical(notifications, sdkOmittedValue)
+            ? this.notifications
+            : notifications as Notification,
+        period: identical(period, sdkOmittedValue)
+            ? this.period
+            : period as UptimeCreateAlertRequestBodyPeriod,
+      );
 
   factory UptimeCreateAlertRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(UptimeCreateAlertRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<UptimeCreateAlertRequestBodyType>(
-      json['type'] != null ? UptimeCreateAlertRequestBodyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    threshold: (json['threshold'] as num?)?.toInt(),
-    comparison: json['comparison'] != null
-      ? UptimeCreateAlertRequestBodyComparison.fromJson(json['comparison'] as String)
-      : null,
-    notifications: sdkRequired<Notification>(
-      json['notifications'] != null ? Notification.fromJson(json['notifications'] as Map<String, dynamic>) : null,
-      'notifications',
-    ),
-    period: sdkRequired<UptimeCreateAlertRequestBodyPeriod>(
-      json['period'] != null ? UptimeCreateAlertRequestBodyPeriod.fromJson(json['period'] as String) : null,
-      'period',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          UptimeCreateAlertRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: sdkRequired<UptimeCreateAlertRequestBodyType>(
+              json['type'] != null
+                  ? UptimeCreateAlertRequestBodyType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            threshold: (json['threshold'] as num?)?.toInt(),
+            comparison: json['comparison'] != null
+                ? UptimeCreateAlertRequestBodyComparison.fromJson(
+                    json['comparison'] as String)
+                : null,
+            notifications: sdkRequired<Notification>(
+              json['notifications'] != null
+                  ? Notification.fromJson(
+                      json['notifications'] as Map<String, dynamic>)
+                  : null,
+              'notifications',
+            ),
+            period: sdkRequired<UptimeCreateAlertRequestBodyPeriod>(
+              json['period'] != null
+                  ? UptimeCreateAlertRequestBodyPeriod.fromJson(
+                      json['period'] as String)
+                  : null,
+              'period',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'type': type.toJson(),
-    if (threshold case final value?) 'threshold': value,
-    if (comparison case final value?) 'comparison': value.toJson(),
-    'notifications': notifications.toJson(),
-    'period': period.toJson(),
-  };
+        'name': name,
+        'type': type.toJson(),
+        if (threshold case final value?) 'threshold': value,
+        if (comparison case final value?) 'comparison': value.toJson(),
+        'notifications': notifications.toJson(),
+        'period': period.toJson(),
+      };
 }

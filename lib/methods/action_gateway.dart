@@ -16,21 +16,23 @@ Future<GetActorLimitsResponse> actorLimitsGet(ClientConfig config,
     {required String actorId, RequestOptions? requestOptions}) async {
   sdkValidatePattern('actor_id', actorId, '^[A-Za-z0-9._-]{1,64}\$');
 
-  return (await sdkRequest<GetActorLimitsResponse>('GET',
+  return (await sdkRequest<GetActorLimitsResponse>(
+          'GET',
           '/v2/action-gateway/actors'
               '/${SdkUtils.pathSegment('actor_id', actorId)}/limits',
           config: config,
           operationId: 'actorLimitsGet',
-          fromJsonRaw: (value) => GetActorLimitsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetActorLimitsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -47,7 +49,8 @@ Future<Map<String, dynamic>> actorLimitsDelete(ClientConfig config,
   sdkValidatePattern('actor_id', actorId, '^[A-Za-z0-9._-]{1,64}\$');
   validateItems('categories', categories, min: 1);
 
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/v2/action-gateway/actors'
               '/${SdkUtils.pathSegment('actor_id', actorId)}/limits:clear',
           config: config,
@@ -61,7 +64,8 @@ Future<Map<String, dynamic>> actorLimitsDelete(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -80,7 +84,8 @@ Future<Map<String, dynamic>> actorLimitsUpdate(ClientConfig config,
   sdkValidatePattern('actor_id', actorId, '^[A-Za-z0-9._-]{1,64}\$');
   validateItems('overrides', overrides, min: 1);
 
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/v2/action-gateway/actors'
               '/${SdkUtils.pathSegment('actor_id', actorId)}/limits:set',
           config: config,
@@ -94,7 +99,8 @@ Future<Map<String, dynamic>> actorLimitsUpdate(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -142,7 +148,8 @@ Future<ConnectionResponse> connectionsCreate(ClientConfig config,
             'network': SdkUtils.optional(network)
           },
           operationId: 'connectionsCreate',
-          fromJsonRaw: (value) => ConnectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConnectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -150,7 +157,8 @@ Future<ConnectionResponse> connectionsCreate(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -197,14 +205,16 @@ Future<ListConnectionsResponse> connectionsList(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'connectionsList',
-          fromJsonRaw: (value) => ListConnectionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListConnectionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -220,15 +230,16 @@ Future<GetConnectionResponse> connectionsGet(ClientConfig config,
           '/v2/action-gateway/connections/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'connectionsGet',
-          fromJsonRaw: (value) => GetConnectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetConnectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -243,15 +254,16 @@ Future<DeleteConnectionResponse> connectionsDelete(ClientConfig config,
           '/v2/action-gateway/connections/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'connectionsDelete',
-          fromJsonRaw: (value) => DeleteConnectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeleteConnectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -335,10 +347,12 @@ Future<McpServerResponse> mcpServersCreate(ClientConfig config,
             'oauth_authorize_url': SdkUtils.optional(oauthAuthorizeUrl),
             'oauth_token_url': SdkUtils.optional(oauthTokenUrl),
             'oauth_scopes': SdkUtils.optional(oauthScopes),
-            'oauth_authorization_ttl_seconds': SdkUtils.optional(oauthAuthorizationTtlSeconds)
+            'oauth_authorization_ttl_seconds':
+                SdkUtils.optional(oauthAuthorizationTtlSeconds)
           },
           operationId: 'mcpServersCreate',
-          fromJsonRaw: (value) => McpServerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              McpServerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -346,7 +360,8 @@ Future<McpServerResponse> mcpServersCreate(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -358,14 +373,15 @@ Future<ListMcpServersResponse> mcpServersList(ClientConfig config,
           'GET', '/v2/action-gateway/mcp-servers',
           config: config,
           operationId: 'mcpServersList',
-          fromJsonRaw: (value) => ListMcpServersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListMcpServersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -375,20 +391,22 @@ Future<ListMcpServersResponse> mcpServersList(ClientConfig config,
 ///   servers.
 Future<McpServerResponse> mcpServersGet(ClientConfig config,
     {required String serverRef, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<McpServerResponse>('GET',
+  return (await sdkRequest<McpServerResponse>(
+          'GET',
           '/v2/action-gateway/mcp-servers'
               '/${SdkUtils.pathSegment('server_ref', serverRef)}',
           config: config,
           operationId: 'mcpServersGet',
-          fromJsonRaw: (value) => McpServerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              McpServerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -412,13 +430,15 @@ Future<McpServerResponse> mcpServersPatch(ClientConfig config,
     validateLength('description', description, max: 1024);
   }
 
-  return (await sdkRequest<McpServerResponse>('PATCH',
+  return (await sdkRequest<McpServerResponse>(
+          'PATCH',
           '/v2/action-gateway/mcp-servers'
               '/${SdkUtils.pathSegment('server_ref', serverRef)}',
           config: config,
           body: {'description': SdkUtils.optional(description)},
           operationId: 'mcpServersPatch',
-          fromJsonRaw: (value) => McpServerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              McpServerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -426,7 +446,8 @@ Future<McpServerResponse> mcpServersPatch(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -440,20 +461,22 @@ Future<McpServerResponse> mcpServersPatch(ClientConfig config,
 ///   servers.
 Future<McpServerResponse> mcpServersDelete(ClientConfig config,
     {required String serverRef, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<McpServerResponse>('DELETE',
+  return (await sdkRequest<McpServerResponse>(
+          'DELETE',
           '/v2/action-gateway/mcp-servers'
               '/${SdkUtils.pathSegment('server_ref', serverRef)}',
           config: config,
           operationId: 'mcpServersDelete',
-          fromJsonRaw: (value) => McpServerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              McpServerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -475,13 +498,15 @@ Future<ResyncMcpServerResponse> mcpServersRunResync(ClientConfig config,
     {required String serverRef,
     String? userId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ResyncMcpServerResponse>('POST',
+  return (await sdkRequest<ResyncMcpServerResponse>(
+          'POST',
           '/v2/action-gateway/mcp-servers'
               '/${SdkUtils.pathSegment('server_ref', serverRef)}/resync',
           config: config,
           body: {'user_id': SdkUtils.optional(userId)},
           operationId: 'mcpServersRunResync',
-          fromJsonRaw: (value) => ResyncMcpServerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ResyncMcpServerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -489,7 +514,8 @@ Future<ResyncMcpServerResponse> mcpServersRunResync(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -501,20 +527,22 @@ Future<ResyncMcpServerResponse> mcpServersRunResync(ClientConfig config,
 ///   servers.
 Future<ListMcpServerToolsResponse> mcpServersListTools(ClientConfig config,
     {required String serverRef, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListMcpServerToolsResponse>('GET',
+  return (await sdkRequest<ListMcpServerToolsResponse>(
+          'GET',
           '/v2/action-gateway/mcp-servers'
               '/${SdkUtils.pathSegment('server_ref', serverRef)}/tools',
           config: config,
           operationId: 'mcpServersListTools',
-          fromJsonRaw: (value) => ListMcpServerToolsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListMcpServerToolsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -539,7 +567,8 @@ Future<ListMcpServerToolsResponse> mcpServersUpdateTools(ClientConfig config,
     required List<String> enabledToolSlugs,
     String? userId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListMcpServerToolsResponse>('PUT',
+  return (await sdkRequest<ListMcpServerToolsResponse>(
+          'PUT',
           '/v2/action-gateway/mcp-servers'
               '/${SdkUtils.pathSegment('server_ref', serverRef)}/tools',
           config: config,
@@ -548,7 +577,8 @@ Future<ListMcpServerToolsResponse> mcpServersUpdateTools(ClientConfig config,
             'user_id': SdkUtils.optional(userId)
           },
           operationId: 'mcpServersUpdateTools',
-          fromJsonRaw: (value) => ListMcpServerToolsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListMcpServerToolsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -556,7 +586,8 @@ Future<ListMcpServerToolsResponse> mcpServersUpdateTools(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -605,7 +636,8 @@ Future<OutputViewResponse> outputViewsCreate(ClientConfig config,
             'description': SdkUtils.optional(description)
           },
           operationId: 'outputViewsCreate',
-          fromJsonRaw: (value) => OutputViewResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OutputViewResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -614,7 +646,8 @@ Future<OutputViewResponse> outputViewsCreate(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -651,7 +684,8 @@ Future<ListOutputViewsResponse> outputViewsList(ClientConfig config,
             'page_token': pageToken
           },
           operationId: 'outputViewsList',
-          fromJsonRaw: (value) => ListOutputViewsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListOutputViewsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -659,7 +693,8 @@ Future<ListOutputViewsResponse> outputViewsList(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -676,29 +711,32 @@ Future<ListOutputViewsResponse> outputViewsList(ClientConfig config,
 ///   values are rejected with 400.
 /// [pageToken] `next_page_token` from the previous response. Valid only with
 ///   the same tool selection; otherwise the request is rejected with 400.
-Stream<OutputView> outputViewsListPaginated(
-  ClientConfig config,
-  {String? tool, String? toolId, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in outputViewsListPages(
-      config,
-      tool: tool,
-      toolId: toolId,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<OutputView> outputViewsListPaginated(ClientConfig config,
+    {String? tool,
+    String? toolId,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in outputViewsListPages(
+    config,
+    tool: tool,
+    toolId: toolId,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [outputViewsListPaginated], each with the answer it came in.
 Stream<SdkPage<ListOutputViewsResponse, OutputView>> outputViewsListPages(
-  ClientConfig config,
-  {String? tool, String? toolId, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {String? tool,
+    String? toolId,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await outputViewsList(
@@ -746,7 +784,8 @@ Future<OutputViewResponse> outputViewsValidate(ClientConfig config,
             'description': SdkUtils.optional(description)
           },
           operationId: 'outputViewsValidate',
-          fromJsonRaw: (value) => OutputViewResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OutputViewResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -754,7 +793,8 @@ Future<OutputViewResponse> outputViewsValidate(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -765,20 +805,22 @@ Future<OutputViewResponse> outputViewsValidate(ClientConfig config,
 /// [viewId] Output view ID.
 Future<OutputViewResponse> outputViewsGet(ClientConfig config,
     {required String viewId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OutputViewResponse>('GET',
+  return (await sdkRequest<OutputViewResponse>(
+          'GET',
           '/v2/action-gateway/output-views'
               '/${SdkUtils.pathSegment('view_id', viewId)}',
           config: config,
           operationId: 'outputViewsGet',
-          fromJsonRaw: (value) => OutputViewResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OutputViewResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -788,20 +830,22 @@ Future<OutputViewResponse> outputViewsGet(ClientConfig config,
 /// [viewId] Output view ID.
 Future<OutputViewResponse> outputViewsDelete(ClientConfig config,
     {required String viewId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<OutputViewResponse>('DELETE',
+  return (await sdkRequest<OutputViewResponse>(
+          'DELETE',
           '/v2/action-gateway/output-views'
               '/${SdkUtils.pathSegment('view_id', viewId)}',
           config: config,
           operationId: 'outputViewsDelete',
-          fromJsonRaw: (value) => OutputViewResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OutputViewResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -855,14 +899,16 @@ Future<CreateSessionResponse> sessionsCreate(ClientConfig config,
             'insights': SdkUtils.optional(insights)
           },
           operationId: 'sessionsCreate',
-          fromJsonRaw: (value) => CreateSessionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateSessionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -890,13 +936,15 @@ Future<ListSessionsResponse> sessionsList(ClientConfig config,
           config: config,
           query: {'end_user_id': endUserId, 'page': page, 'per_page': perPage},
           operationId: 'sessionsList',
-          fromJsonRaw: (value) => ListSessionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSessionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -937,14 +985,16 @@ Future<SearchSessionsResponse> sessionsListSearch(ClientConfig config,
             'page_token': pageToken
           },
           operationId: 'sessionsListSearch',
-          fromJsonRaw: (value) => SearchSessionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchSessionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -965,29 +1015,32 @@ Future<SearchSessionsResponse> sessionsListSearch(ClientConfig config,
 /// [pageToken] `next_page_token` from the previous response. Valid only with
 ///   the same query and `end_user_id`; otherwise the request is rejected with
 ///   400.
-Stream<Session> sessionsListSearchPaginated(
-  ClientConfig config,
-  {String? query, String? endUserId, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in sessionsListSearchPages(
-      config,
-      query: query,
-      endUserId: endUserId,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<Session> sessionsListSearchPaginated(ClientConfig config,
+    {String? query,
+    String? endUserId,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in sessionsListSearchPages(
+    config,
+    query: query,
+    endUserId: endUserId,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [sessionsListSearchPaginated], each with the answer it came in.
 Stream<SdkPage<SearchSessionsResponse, Session>> sessionsListSearchPages(
-  ClientConfig config,
-  {String? query, String? endUserId, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {String? query,
+    String? endUserId,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await sessionsListSearch(
@@ -1015,7 +1068,8 @@ Stream<SdkPage<SearchSessionsResponse, Session>> sessionsListSearchPages(
 ///   `do:managed_agent_session:&lt;uuid&gt;`.
 Future<Map<String, dynamic>> sessionsDelete(ClientConfig config,
     {required String sessionUrn, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('DELETE',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'DELETE',
           '/v2/action-gateway/sessions'
               '/${SdkUtils.pathSegment('session_urn', sessionUrn)}',
           config: config,
@@ -1023,13 +1077,13 @@ Future<Map<String, dynamic>> sessionsDelete(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1083,7 +1137,8 @@ Future<ToolbeltResponse> toolbeltsCreate(ClientConfig config,
             'tools': SdkUtils.optional(tools)
           },
           operationId: 'toolbeltsCreate',
-          fromJsonRaw: (value) => ToolbeltResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ToolbeltResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1091,7 +1146,8 @@ Future<ToolbeltResponse> toolbeltsCreate(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1119,14 +1175,16 @@ Future<ToolbeltsResponse> toolbeltsList(ClientConfig config,
           config: config,
           query: {'status': status, 'page': page, 'per_page': perPage},
           operationId: 'toolbeltsList',
-          fromJsonRaw: (value) => ToolbeltsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ToolbeltsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1161,14 +1219,16 @@ Future<SearchToolbeltsResponse> toolbeltsListSearch(ClientConfig config,
             'page_token': pageToken
           },
           operationId: 'toolbeltsListSearch',
-          fromJsonRaw: (value) => SearchToolbeltsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchToolbeltsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1183,29 +1243,32 @@ Future<SearchToolbeltsResponse> toolbeltsListSearch(ClientConfig config,
 ///   values are rejected with 400.
 /// [pageToken] `next_page_token` from the previous response. Valid only with
 ///   the same query and status; otherwise the request is rejected with 400.
-Stream<ToolbeltSummary> toolbeltsListSearchPaginated(
-  ClientConfig config,
-  {String? query, ToolbeltsListStatus? status, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in toolbeltsListSearchPages(
-      config,
-      query: query,
-      status: status,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ToolbeltSummary> toolbeltsListSearchPaginated(ClientConfig config,
+    {String? query,
+    ToolbeltsListStatus? status,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in toolbeltsListSearchPages(
+    config,
+    query: query,
+    status: status,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [toolbeltsListSearchPaginated], each with the answer it came in.
-Stream<SdkPage<SearchToolbeltsResponse, ToolbeltSummary>> toolbeltsListSearchPages(
-  ClientConfig config,
-  {String? query, ToolbeltsListStatus? status, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<SearchToolbeltsResponse, ToolbeltSummary>>
+    toolbeltsListSearchPages(ClientConfig config,
+        {String? query,
+        ToolbeltsListStatus? status,
+        int? pageSize,
+        String? pageToken,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await toolbeltsListSearch(
@@ -1265,7 +1328,8 @@ Future<GetToolbeltResponse> toolbeltsGet(ClientConfig config,
             'search': search
           },
           operationId: 'toolbeltsGet',
-          fromJsonRaw: (value) => GetToolbeltResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetToolbeltResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1273,7 +1337,8 @@ Future<GetToolbeltResponse> toolbeltsGet(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1293,43 +1358,37 @@ Future<GetToolbeltResponse> toolbeltsGet(ClientConfig config,
 ///   It does not filter toolbelt.tools. This is a substring match, not a filter
 ///   expression.
 Stream<ToolbeltToolDetail> toolbeltsGetPaginated(
-  ClientConfig config,
-  {
-    required String name,
-    String? version,
-    int? pageSize,
-    String? pageToken,
-    String? search,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in toolbeltsGetPages(
-      config,
-      name: name,
-      version: version,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      search: search,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  required String name,
+  String? version,
+  int? pageSize,
+  String? pageToken,
+  String? search,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in toolbeltsGetPages(
+    config,
+    name: name,
+    version: version,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    search: search,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [toolbeltsGetPaginated], each with the answer it came in.
 Stream<SdkPage<GetToolbeltResponse, ToolbeltToolDetail>> toolbeltsGetPages(
-  ClientConfig config,
-  {
-    required String name,
-    String? version,
-    int? pageSize,
-    String? pageToken,
-    String? search,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  required String name,
+  String? version,
+  int? pageSize,
+  String? pageToken,
+  String? search,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await toolbeltsGet(
@@ -1364,15 +1423,16 @@ Future<ToolbeltUpdateResponse> toolbeltsDelete(ClientConfig config,
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}',
           config: config,
           operationId: 'toolbeltsDelete',
-          fromJsonRaw: (value) => ToolbeltUpdateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ToolbeltUpdateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1385,14 +1445,14 @@ Future<ToolbeltUpdateResponse> toolbeltsDelete(ClientConfig config,
 /// [perPage] Page size. Defaults to 20; values above 100 are capped at 100.
 /// [search] Restricts providers whose ID, name, or description contains this
 ///   value, case-insensitively.
-Future<ListToolbeltProvidersResponse>
-    toolbeltsListProviders(ClientConfig config,
-        {required String name,
-        String? version,
-        int? page,
-        int? perPage,
-        String? search,
-        RequestOptions? requestOptions}) async {
+Future<ListToolbeltProvidersResponse> toolbeltsListProviders(
+    ClientConfig config,
+    {required String name,
+    String? version,
+    int? page,
+    int? perPage,
+    String? search,
+    RequestOptions? requestOptions}) async {
   sdkValidatePattern('name', name, '^[a-z][a-z0-9_-]{0,63}\$');
   if (version != null) {
     sdkValidatePattern('version', version, '^[0-9]+\$');
@@ -1404,7 +1464,8 @@ Future<ListToolbeltProvidersResponse>
     validateRange('per_page', perPage, min: 1, max: 100);
   }
 
-  return (await sdkRequest<ListToolbeltProvidersResponse>('GET',
+  return (await sdkRequest<ListToolbeltProvidersResponse>(
+          'GET',
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}'
               '/providers',
           config: config,
@@ -1415,7 +1476,8 @@ Future<ListToolbeltProvidersResponse>
             'search': search
           },
           operationId: 'toolbeltsListProviders',
-          fromJsonRaw: (value) => ListToolbeltProvidersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListToolbeltProvidersResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1423,7 +1485,8 @@ Future<ListToolbeltProvidersResponse>
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1439,15 +1502,15 @@ Future<ListToolbeltProvidersResponse>
 /// [perPage] Page size. Defaults to 20; values above 100 are capped at 100.
 /// [search] Restricts tools whose slug, name, title, description, provider, or
 ///   category contains this value, case-insensitively, within the provider only.
-Future<ListToolbeltProviderToolsResponse>
-    toolbeltsListProviderTools(ClientConfig config,
-        {required String name,
-        required String provider,
-        String? version,
-        int? page,
-        int? perPage,
-        String? search,
-        RequestOptions? requestOptions}) async {
+Future<ListToolbeltProviderToolsResponse> toolbeltsListProviderTools(
+    ClientConfig config,
+    {required String name,
+    required String provider,
+    String? version,
+    int? page,
+    int? perPage,
+    String? search,
+    RequestOptions? requestOptions}) async {
   sdkValidatePattern('name', name, '^[a-z][a-z0-9_-]{0,63}\$');
   if (version != null) {
     sdkValidatePattern('version', version, '^[0-9]+\$');
@@ -1459,7 +1522,8 @@ Future<ListToolbeltProviderToolsResponse>
     validateRange('per_page', perPage, min: 1, max: 100);
   }
 
-  return (await sdkRequest<ListToolbeltProviderToolsResponse>('GET',
+  return (await sdkRequest<ListToolbeltProviderToolsResponse>(
+          'GET',
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}'
               '/providers/${SdkUtils.pathSegment('provider', provider)}/tools',
           config: config,
@@ -1470,7 +1534,8 @@ Future<ListToolbeltProviderToolsResponse>
             'search': search
           },
           operationId: 'toolbeltsListProviderTools',
-          fromJsonRaw: (value) => ListToolbeltProviderToolsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListToolbeltProviderToolsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1478,7 +1543,8 @@ Future<ListToolbeltProviderToolsResponse>
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1500,13 +1566,15 @@ Future<ToolbeltUpdateResponse> toolbeltsAddTools(ClientConfig config,
   sdkValidatePattern('name', name, '^[a-z][a-z0-9_-]{0,63}\$');
   validateItems('tools', tools, min: 1, max: 500);
 
-  return (await sdkRequest<ToolbeltUpdateResponse>('POST',
+  return (await sdkRequest<ToolbeltUpdateResponse>(
+          'POST',
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}'
               '/tools/add',
           config: config,
           body: {'tools': tools},
           operationId: 'toolbeltsAddTools',
-          fromJsonRaw: (value) => ToolbeltUpdateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ToolbeltUpdateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1514,7 +1582,8 @@ Future<ToolbeltUpdateResponse> toolbeltsAddTools(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1535,13 +1604,15 @@ Future<ToolbeltUpdateResponse> toolbeltsDeleteTools(ClientConfig config,
   sdkValidatePattern('name', name, '^[a-z][a-z0-9_-]{0,63}\$');
   validateItems('tools', tools, min: 1, max: 500);
 
-  return (await sdkRequest<ToolbeltUpdateResponse>('POST',
+  return (await sdkRequest<ToolbeltUpdateResponse>(
+          'POST',
           '/v2/action-gateway/toolbelts/${SdkUtils.pathSegment('name', name)}'
               '/tools/remove',
           config: config,
           body: {'tools': tools},
           operationId: 'toolbeltsDeleteTools',
-          fromJsonRaw: (value) => ToolbeltUpdateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ToolbeltUpdateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1549,7 +1620,8 @@ Future<ToolbeltUpdateResponse> toolbeltsDeleteTools(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1581,13 +1653,15 @@ Future<ListToolsResponse> toolsList(ClientConfig config,
           config: config,
           query: {'toolkit_id': toolkitId, 'page': page, 'per_page': perPage},
           operationId: 'toolsList',
-          fromJsonRaw: (value) => ListToolsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListToolsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1630,14 +1704,16 @@ Future<ListToolHealthResponse> toolsListHealth(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'toolsListHealth',
-          fromJsonRaw: (value) => ListToolHealthResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListToolHealthResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1679,14 +1755,16 @@ Future<ListProviderHealthResponse> toolsListHealthProviders(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'toolsListHealthProviders',
-          fromJsonRaw: (value) => ListProviderHealthResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListProviderHealthResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1709,13 +1787,15 @@ Future<GetToolHealthResponse> toolsGetHealth(ClientConfig config,
     ToolsListHealthWindow? window,
     bool? includeHistory,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GetToolHealthResponse>('GET',
+  return (await sdkRequest<GetToolHealthResponse>(
+          'GET',
           '/v2/action-gateway/tools/health/tools'
               '/${SdkUtils.pathSegment('tool_slug', toolSlug)}',
           config: config,
           query: {'window': window, 'include_history': includeHistory},
           operationId: 'toolsGetHealth',
-          fromJsonRaw: (value) => GetToolHealthResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetToolHealthResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1723,7 +1803,8 @@ Future<GetToolHealthResponse> toolsGetHealth(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1737,14 +1818,15 @@ Future<ListProvidersResponse> toolsListProviders(ClientConfig config,
           'GET', '/v2/action-gateway/tools/providers',
           config: config,
           operationId: 'toolsListProviders',
-          fromJsonRaw: (value) => ListProvidersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListProvidersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1777,14 +1859,16 @@ Future<SearchProvidersResponse> toolsListSearchProviders(ClientConfig config,
             'page_token': pageToken
           },
           operationId: 'toolsListSearchProviders',
-          fromJsonRaw: (value) => SearchProvidersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchProvidersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1800,28 +1884,29 @@ Future<SearchProvidersResponse> toolsListSearchProviders(ClientConfig config,
 ///   values are rejected with 400.
 /// [pageToken] `next_page_token` from the previous response. Valid only with
 ///   the same query; otherwise the request is rejected with 400.
-Stream<ProviderSummary> toolsListSearchProvidersPaginated(
-  ClientConfig config,
-  {String? query, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in toolsListSearchProvidersPages(
-      config,
-      query: query,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<ProviderSummary> toolsListSearchProvidersPaginated(ClientConfig config,
+    {String? query,
+    int? pageSize,
+    String? pageToken,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in toolsListSearchProvidersPages(
+    config,
+    query: query,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [toolsListSearchProvidersPaginated], each with the answer it came in.
-Stream<SdkPage<SearchProvidersResponse, ProviderSummary>> toolsListSearchProvidersPages(
-  ClientConfig config,
-  {String? query, int? pageSize, String? pageToken, RequestOptions? requestOptions}
-) async* {
+Stream<SdkPage<SearchProvidersResponse, ProviderSummary>>
+    toolsListSearchProvidersPages(ClientConfig config,
+        {String? query,
+        int? pageSize,
+        String? pageToken,
+        RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await toolsListSearchProviders(
@@ -1883,7 +1968,8 @@ Future<SearchToolsResponse> toolsListSearch(ClientConfig config,
             'page_token': pageToken
           },
           operationId: 'toolsListSearch',
-          fromJsonRaw: (value) => SearchToolsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SearchToolsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1891,7 +1977,8 @@ Future<SearchToolsResponse> toolsListSearch(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1917,43 +2004,37 @@ Future<SearchToolsResponse> toolsListSearch(ClientConfig config,
 ///   the query and filters that produced it: replaying one against a different
 ///   search is rejected with 400, not a silent restart from the top.
 Stream<ToolSearchResult> toolsListSearchPaginated(
-  ClientConfig config,
-  {
-    String? query,
-    List<String>? provider,
-    String? toolbelt,
-    int? pageSize,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
-  await for (
-    final sdkPage in toolsListSearchPages(
-      config,
-      query: query,
-      provider: provider,
-      toolbelt: toolbelt,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      requestOptions: requestOptions,
-    )
-  ) {
+  ClientConfig config, {
+  String? query,
+  List<String>? provider,
+  String? toolbelt,
+  int? pageSize,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
+  await for (final sdkPage in toolsListSearchPages(
+    config,
+    query: query,
+    provider: provider,
+    toolbelt: toolbelt,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [toolsListSearchPaginated], each with the answer it came in.
 Stream<SdkPage<SearchToolsResponse, ToolSearchResult>> toolsListSearchPages(
-  ClientConfig config,
-  {
-    String? query,
-    List<String>? provider,
-    String? toolbelt,
-    int? pageSize,
-    String? pageToken,
-    RequestOptions? requestOptions,
-  }
-) async* {
+  ClientConfig config, {
+  String? query,
+  List<String>? provider,
+  String? toolbelt,
+  int? pageSize,
+  String? pageToken,
+  RequestOptions? requestOptions,
+}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await toolsListSearch(
@@ -1983,14 +2064,15 @@ Future<ListToolkitsResponse> toolsListToolkits(ClientConfig config,
           'GET', '/v2/action-gateway/tools/toolkits',
           config: config,
           operationId: 'toolsListToolkits',
-          fromJsonRaw: (value) => ListToolkitsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListToolkitsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2029,14 +2111,16 @@ Future<ListUsersResponse> usersList(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'usersList',
-          fromJsonRaw: (value) => ListUsersResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListUsersResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2051,14 +2135,15 @@ Future<GetUserResponse> usersGet(ClientConfig config,
           '/v2/action-gateway/users/${SdkUtils.pathSegment('user_id', userId)}',
           config: config,
           operationId: 'usersGet',
-          fromJsonRaw: (value) => GetUserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetUserResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

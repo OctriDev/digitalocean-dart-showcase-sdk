@@ -7,6 +7,7 @@ part of 'agent_platform_api_api_simulation.dart';
 class ApiSimulationTrajectoryJudgeResult implements SdkJsonModel {
   final List<ApiSimulationTrajectoryJudgeCriterion>? criteriaPassFail;
   final String? reasoning;
+
   /// The judge's verdict for an episode.
   ///  - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the scenario's stopping criteria.
   ///  - SIMULATION_EPISODE_VERDICT_FAILURE: The candidate agent did not satisfy the stopping criteria.
@@ -14,7 +15,8 @@ class ApiSimulationTrajectoryJudgeResult implements SdkJsonModel {
   ///    finishing).
   final ApiSimulationEpisodeVerdict? verdict;
 
-  const ApiSimulationTrajectoryJudgeResult({this.criteriaPassFail, this.reasoning, this.verdict});
+  const ApiSimulationTrajectoryJudgeResult(
+      {this.criteriaPassFail, this.reasoning, this.verdict});
 
   ApiSimulationTrajectoryJudgeResult Function({
     List<ApiSimulationTrajectoryJudgeCriterion>? criteriaPassFail,
@@ -26,28 +28,43 @@ class ApiSimulationTrajectoryJudgeResult implements SdkJsonModel {
     Object? criteriaPassFail = sdkOmittedValue,
     Object? reasoning = sdkOmittedValue,
     Object? verdict = sdkOmittedValue,
-  }) => ApiSimulationTrajectoryJudgeResult(
-    criteriaPassFail: identical(
-      criteriaPassFail,
-      sdkOmittedValue,
-    ) ? this.criteriaPassFail : criteriaPassFail as List<ApiSimulationTrajectoryJudgeCriterion>?,
-    reasoning: identical(reasoning, sdkOmittedValue) ? this.reasoning : reasoning as String?,
-    verdict: identical(verdict, sdkOmittedValue) ? this.verdict : verdict as ApiSimulationEpisodeVerdict?,
-  );
+  }) =>
+      ApiSimulationTrajectoryJudgeResult(
+        criteriaPassFail: identical(
+          criteriaPassFail,
+          sdkOmittedValue,
+        )
+            ? this.criteriaPassFail
+            : criteriaPassFail as List<ApiSimulationTrajectoryJudgeCriterion>?,
+        reasoning: identical(reasoning, sdkOmittedValue)
+            ? this.reasoning
+            : reasoning as String?,
+        verdict: identical(verdict, sdkOmittedValue)
+            ? this.verdict
+            : verdict as ApiSimulationEpisodeVerdict?,
+      );
 
-  factory ApiSimulationTrajectoryJudgeResult.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiSimulationTrajectoryJudgeResult(
-    criteriaPassFail: (json['criteria_pass_fail'] as List?)?.map(
-      (e) => ApiSimulationTrajectoryJudgeCriterion.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    reasoning: json['reasoning'] as String?,
-    verdict: json['verdict'] != null ? ApiSimulationEpisodeVerdict.fromJson(json['verdict'] as String) : null,
-  ), json);
+  factory ApiSimulationTrajectoryJudgeResult.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiSimulationTrajectoryJudgeResult(
+            criteriaPassFail: (json['criteria_pass_fail'] as List?)
+                ?.map((e) => ApiSimulationTrajectoryJudgeCriterion.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            reasoning: json['reasoning'] as String?,
+            verdict: json['verdict'] != null
+                ? ApiSimulationEpisodeVerdict.fromJson(
+                    json['verdict'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (criteriaPassFail case final value?) 'criteria_pass_fail': value.map((item) => item.toJson()).toList(),
-    if (reasoning case final value?) 'reasoning': value,
-    if (verdict case final value?) 'verdict': value.toJson(),
-  };
+        if (criteriaPassFail case final value?)
+          'criteria_pass_fail': value.map((item) => item.toJson()).toList(),
+        if (reasoning case final value?) 'reasoning': value,
+        if (verdict case final value?) 'verdict': value.toJson(),
+      };
 }

@@ -6,12 +6,15 @@ part of 'shared_chat.dart';
 class ChatCompletionTokenLogprob implements SdkJsonModel {
   /// The token.
   final String token;
+
   /// The log probability of this token, if it is within the top 20 most likely tokens. Otherwise, the value -9999.0 is
   /// used to signify that the token is very unlikely.
   final double logprob;
+
   /// A list of integers representing the UTF-8 bytes representation of the token. Can be null if there is no bytes
   /// representation for the token.
   final List<int>? bytes;
+
   /// List of the most likely tokens and their log probability, at this token position.
   final List<ChatCompletionTopLogprobItem> topLogprobs;
 
@@ -34,33 +37,47 @@ class ChatCompletionTokenLogprob implements SdkJsonModel {
     Object? logprob = sdkOmittedValue,
     Object? bytes = sdkOmittedValue,
     Object? topLogprobs = sdkOmittedValue,
-  }) => ChatCompletionTokenLogprob(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String,
-    logprob: identical(logprob, sdkOmittedValue) ? this.logprob : logprob as double,
-    bytes: identical(bytes, sdkOmittedValue) ? this.bytes : bytes as List<int>?,
-    topLogprobs: identical(
-      topLogprobs,
-      sdkOmittedValue,
-    ) ? this.topLogprobs : topLogprobs as List<ChatCompletionTopLogprobItem>,
-  );
+  }) =>
+      ChatCompletionTokenLogprob(
+        token: identical(token, sdkOmittedValue) ? this.token : token as String,
+        logprob: identical(logprob, sdkOmittedValue)
+            ? this.logprob
+            : logprob as double,
+        bytes: identical(bytes, sdkOmittedValue)
+            ? this.bytes
+            : bytes as List<int>?,
+        topLogprobs: identical(
+          topLogprobs,
+          sdkOmittedValue,
+        )
+            ? this.topLogprobs
+            : topLogprobs as List<ChatCompletionTopLogprobItem>,
+      );
 
-  factory ChatCompletionTokenLogprob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionTokenLogprob(
-    token: sdkRequired<String>(json['token'] as String?, 'token'),
-    logprob: sdkRequired<double>((json['logprob'] as num?)?.toDouble(), 'logprob'),
-    bytes: (json['bytes'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    topLogprobs: sdkRequired<List<ChatCompletionTopLogprobItem>>(
-      (json['top_logprobs'] as List?)?.map(
-        (e) => ChatCompletionTopLogprobItem.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'top_logprobs',
-    ),
-  ), json);
+  factory ChatCompletionTokenLogprob.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionTokenLogprob(
+            token: sdkRequired<String>(json['token'] as String?, 'token'),
+            logprob: sdkRequired<double>(
+                (json['logprob'] as num?)?.toDouble(), 'logprob'),
+            bytes: (json['bytes'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            topLogprobs: sdkRequired<List<ChatCompletionTopLogprobItem>>(
+              (json['top_logprobs'] as List?)
+                  ?.map((e) => ChatCompletionTopLogprobItem.fromJson(
+                      e as Map<String, dynamic>))
+                  .toList(),
+              'top_logprobs',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'token': token,
-    'logprob': logprob,
-    'bytes': bytes,
-    'top_logprobs': topLogprobs.map((item) => item.toJson()).toList(),
-  };
+        'token': token,
+        'logprob': logprob,
+        'bytes': bytes,
+        'top_logprobs': topLogprobs.map((item) => item.toJson()).toList(),
+      };
 }

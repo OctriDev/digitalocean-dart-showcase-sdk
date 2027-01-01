@@ -7,25 +7,34 @@ part of 'insights_alert.dart';
 class AlertInstance implements SdkJsonModel {
   /// A unique identifier for the alert instance.
   final String id;
+
   /// ID of the alert rule that fired this alert instance.
   final String ruleId;
+
   /// Severity of the breached threshold.
   final AlertInstanceSeverity severity;
+
   /// Current status of the alert instance.
   final AlertInstanceStatus status;
+
   /// URN of the DigitalOcean resource the alert fired for. May be an empty
   /// string for alerts fired on non-resource-bound signals (for example,
   /// cluster/pod/namespace-scoped Kubernetes alerts).
   final String? resourceUrn;
+
   /// The observed metric value that breached the threshold.
   final double value;
+
   /// Time the alert instance first fired.
   final String triggeredAt;
+
   /// Time the alert instance most recently fired.
   final String lastTriggeredAt;
+
   /// Time the alert instance resolved. Only present when `status` is
   /// `resolved`.
   final String? resolvedAt;
+
   /// Time a notification was last sent for this alert instance.
   final String? lastNotifiedAt;
 
@@ -66,49 +75,74 @@ class AlertInstance implements SdkJsonModel {
     Object? lastTriggeredAt = sdkOmittedValue,
     Object? resolvedAt = sdkOmittedValue,
     Object? lastNotifiedAt = sdkOmittedValue,
-  }) => AlertInstance(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    ruleId: identical(ruleId, sdkOmittedValue) ? this.ruleId : ruleId as String,
-    severity: identical(severity, sdkOmittedValue) ? this.severity : severity as AlertInstanceSeverity,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AlertInstanceStatus,
-    resourceUrn: identical(resourceUrn, sdkOmittedValue) ? this.resourceUrn : resourceUrn as String?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as double,
-    triggeredAt: identical(triggeredAt, sdkOmittedValue) ? this.triggeredAt : triggeredAt as String,
-    lastTriggeredAt: identical(lastTriggeredAt, sdkOmittedValue) ? this.lastTriggeredAt : lastTriggeredAt as String,
-    resolvedAt: identical(resolvedAt, sdkOmittedValue) ? this.resolvedAt : resolvedAt as String?,
-    lastNotifiedAt: identical(lastNotifiedAt, sdkOmittedValue) ? this.lastNotifiedAt : lastNotifiedAt as String?,
-  );
+  }) =>
+      AlertInstance(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        ruleId:
+            identical(ruleId, sdkOmittedValue) ? this.ruleId : ruleId as String,
+        severity: identical(severity, sdkOmittedValue)
+            ? this.severity
+            : severity as AlertInstanceSeverity,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AlertInstanceStatus,
+        resourceUrn: identical(resourceUrn, sdkOmittedValue)
+            ? this.resourceUrn
+            : resourceUrn as String?,
+        value: identical(value, sdkOmittedValue) ? this.value : value as double,
+        triggeredAt: identical(triggeredAt, sdkOmittedValue)
+            ? this.triggeredAt
+            : triggeredAt as String,
+        lastTriggeredAt: identical(lastTriggeredAt, sdkOmittedValue)
+            ? this.lastTriggeredAt
+            : lastTriggeredAt as String,
+        resolvedAt: identical(resolvedAt, sdkOmittedValue)
+            ? this.resolvedAt
+            : resolvedAt as String?,
+        lastNotifiedAt: identical(lastNotifiedAt, sdkOmittedValue)
+            ? this.lastNotifiedAt
+            : lastNotifiedAt as String?,
+      );
 
-  factory AlertInstance.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AlertInstance(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    ruleId: sdkRequired<String>(json['rule_id'] as String?, 'rule_id'),
-    severity: sdkRequired<AlertInstanceSeverity>(
-      json['severity'] != null ? AlertInstanceSeverity.fromJson(json['severity'] as String) : null,
-      'severity',
-    ),
-    status: sdkRequired<AlertInstanceStatus>(
-      json['status'] != null ? AlertInstanceStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    resourceUrn: json['resource_urn'] as String?,
-    value: sdkRequired<double>((json['value'] as num?)?.toDouble(), 'value'),
-    triggeredAt: sdkRequired<String>(json['triggered_at'] as String?, 'triggered_at'),
-    lastTriggeredAt: sdkRequired<String>(json['last_triggered_at'] as String?, 'last_triggered_at'),
-    resolvedAt: json['resolved_at'] as String?,
-    lastNotifiedAt: json['last_notified_at'] as String?,
-  ), json);
+  factory AlertInstance.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AlertInstance(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        ruleId: sdkRequired<String>(json['rule_id'] as String?, 'rule_id'),
+        severity: sdkRequired<AlertInstanceSeverity>(
+          json['severity'] != null
+              ? AlertInstanceSeverity.fromJson(json['severity'] as String)
+              : null,
+          'severity',
+        ),
+        status: sdkRequired<AlertInstanceStatus>(
+          json['status'] != null
+              ? AlertInstanceStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        resourceUrn: json['resource_urn'] as String?,
+        value:
+            sdkRequired<double>((json['value'] as num?)?.toDouble(), 'value'),
+        triggeredAt: sdkRequired<String>(
+            json['triggered_at'] as String?, 'triggered_at'),
+        lastTriggeredAt: sdkRequired<String>(
+            json['last_triggered_at'] as String?, 'last_triggered_at'),
+        resolvedAt: json['resolved_at'] as String?,
+        lastNotifiedAt: json['last_notified_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'rule_id': ruleId,
-    'severity': severity.toJson(),
-    'status': status.toJson(),
-    if (resourceUrn case final value?) 'resource_urn': value,
-    'value': value,
-    'triggered_at': triggeredAt,
-    'last_triggered_at': lastTriggeredAt,
-    if (resolvedAt case final value?) 'resolved_at': value,
-    if (lastNotifiedAt case final value?) 'last_notified_at': value,
-  };
+        'id': id,
+        'rule_id': ruleId,
+        'severity': severity.toJson(),
+        'status': status.toJson(),
+        if (resourceUrn case final value?) 'resource_urn': value,
+        'value': value,
+        'triggered_at': triggeredAt,
+        'last_triggered_at': lastTriggeredAt,
+        if (resolvedAt case final value?) 'resolved_at': value,
+        if (lastNotifiedAt case final value?) 'last_notified_at': value,
+      };
 }

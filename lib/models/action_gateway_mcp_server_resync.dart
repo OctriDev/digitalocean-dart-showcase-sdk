@@ -13,16 +13,21 @@ class McpServerResync implements SdkJsonModel {
 
   McpServerResync Function({String? userId}) get copyWith => _copyWith;
 
-  McpServerResync _copyWith({Object? userId = sdkOmittedValue}) => McpServerResync(
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-  );
+  McpServerResync _copyWith({Object? userId = sdkOmittedValue}) =>
+      McpServerResync(
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+      );
 
-  factory McpServerResync.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpServerResync(
-    userId: json['user_id'] as String?,
-  ), json);
+  factory McpServerResync.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      McpServerResync(
+        userId: json['user_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (userId case final value?) 'user_id': value,
-  };
+        if (userId case final value?) 'user_id': value,
+      };
 }

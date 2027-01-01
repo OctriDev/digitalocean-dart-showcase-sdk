@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/serverless_inference.dart' as serverless_inference_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/serverless_inference.dart'
+    as serverless_inference_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,23 +13,27 @@ void main() {
   groupMethodTests('serverless_inference', (config) {
     test('inferenceCreateAsyncInvoke', () async {
       final example = MethodExample('inference_create_async_invoke');
-      final actual = await serverless_inference_methods.inferenceCreateAsyncInvoke(
+      final actual =
+          await serverless_inference_methods.inferenceCreateAsyncInvoke(
         config,
         modelId: 'fal-ai/flux/schnell',
-        input: AsyncInvokeRequestInput.fromJson({'prompt': 'A futuristic city at sunset'}),
+        input: AsyncInvokeRequestInput.fromJson(
+            {'prompt': 'A futuristic city at sunset'}),
         tags: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateAsyncInvoke answers 401 with its declared error body', () async {
+    test('inferenceCreateAsyncInvoke answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_async_invoke', '401');
       await example.expectError(
         401,
         () => serverless_inference_methods.inferenceCreateAsyncInvoke(
           config,
           modelId: 'fal-ai/flux/schnell',
-          input: AsyncInvokeRequestInput.fromJson({'prompt': 'A futuristic city at sunset'}),
+          input: AsyncInvokeRequestInput.fromJson(
+              {'prompt': 'A futuristic city at sunset'}),
           tags: null,
         ),
       );
@@ -35,20 +41,23 @@ void main() {
 
     test('inferenceCreateChatCompletion', () async {
       final example = MethodExample('inference_create_chat_completion');
-      final actual = await serverless_inference_methods.inferenceCreateChatCompletion(
+      final actual =
+          await serverless_inference_methods.inferenceCreateChatCompletion(
         config,
-        messages: (example.argument('messages') as List).map(
-          (element) => ChatMessage.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        messages: (example.argument('messages') as List)
+            .map((element) =>
+                ChatMessage.fromJson((element as Map).cast<String, dynamic>()))
+            .toList(),
         model: 'llama3-8b-instruct',
         maxTokens: 0,
         maxCompletionTokens: 256,
         frequencyPenalty: 0,
         presencePenalty: 0,
         topLogprobs: 0,
-        tools: (example.argument('tools') as List).map(
-          (element) => ChatCompletionTool.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        tools: (example.argument('tools') as List)
+            .map((element) => ChatCompletionTool.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         toolChoice: ChatCompletionRequestToolChoice.fromJson('none'),
         stream: false,
         stop: ['stop'],
@@ -66,24 +75,28 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateChatCompletion answers 401 with its declared error body', () async {
+    test(
+        'inferenceCreateChatCompletion answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_chat_completion', '401');
       await example.expectError(
         401,
         () => serverless_inference_methods.inferenceCreateChatCompletion(
           config,
-          messages: (example.argument('messages') as List).map(
-            (element) => ChatMessage.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          messages: (example.argument('messages') as List)
+              .map((element) => ChatMessage.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           model: 'llama3-8b-instruct',
           maxTokens: 0,
           maxCompletionTokens: 256,
           frequencyPenalty: 0,
           presencePenalty: 0,
           topLogprobs: 0,
-          tools: (example.argument('tools') as List).map(
-            (element) => ChatCompletionTool.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          tools: (example.argument('tools') as List)
+              .map((element) => ChatCompletionTool.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           toolChoice: ChatCompletionRequestToolChoice.fromJson('none'),
           stream: false,
           stop: ['stop'],
@@ -91,7 +104,8 @@ void main() {
           logprobs: false,
           n: 1,
           streamOptions: null,
-          reasoningEffort: ChatCompletionRequestReasoningEffort.fromJson('none'),
+          reasoningEffort:
+              ChatCompletionRequestReasoningEffort.fromJson('none'),
           seed: 1,
           metadata: {'key': 'key'},
           temperature: 1,
@@ -102,40 +116,47 @@ void main() {
     });
 
     test('inferenceCreateChatCompletionStream', () async {
-      final example = MethodExample('inference_create_chat_completion', 'inferenceCreateChatCompletionStream');
-      final actual = await serverless_inference_methods.inferenceCreateChatCompletionStream(
-        config,
-        messages: (example.argument('messages') as List).map(
-          (element) => ChatMessage.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        model: 'llama3-8b-instruct',
-        maxTokens: 0,
-        maxCompletionTokens: 256,
-        frequencyPenalty: 0,
-        presencePenalty: 0,
-        topLogprobs: 0,
-        tools: (example.argument('tools') as List).map(
-          (element) => ChatCompletionTool.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        toolChoice: ChatCompletionRequestToolChoice.fromJson('none'),
-        stop: ['stop'],
-        logitBias: null,
-        logprobs: false,
-        n: 1,
-        streamOptions: null,
-        reasoningEffort: ChatCompletionRequestReasoningEffort.fromJson('none'),
-        seed: 1,
-        metadata: {'key': 'key'},
-        temperature: 1,
-        topP: 1,
-        user: 'user-1234',
-      ).first;
+      final example = MethodExample('inference_create_chat_completion',
+          'inferenceCreateChatCompletionStream');
+      final actual = await serverless_inference_methods
+          .inferenceCreateChatCompletionStream(
+            config,
+            messages: (example.argument('messages') as List)
+                .map((element) => ChatMessage.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+                .toList(),
+            model: 'llama3-8b-instruct',
+            maxTokens: 0,
+            maxCompletionTokens: 256,
+            frequencyPenalty: 0,
+            presencePenalty: 0,
+            topLogprobs: 0,
+            tools: (example.argument('tools') as List)
+                .map((element) => ChatCompletionTool.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+                .toList(),
+            toolChoice: ChatCompletionRequestToolChoice.fromJson('none'),
+            stop: ['stop'],
+            logitBias: null,
+            logprobs: false,
+            n: 1,
+            streamOptions: null,
+            reasoningEffort:
+                ChatCompletionRequestReasoningEffort.fromJson('none'),
+            seed: 1,
+            metadata: {'key': 'key'},
+            temperature: 1,
+            topP: 1,
+            user: 'user-1234',
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
     test('inferenceCreateEmbedding', () async {
       final example = MethodExample('inference_create_embedding');
-      final actual = await serverless_inference_methods.inferenceCreateEmbedding(
+      final actual =
+          await serverless_inference_methods.inferenceCreateEmbedding(
         config,
         model: 'qwen3-embedding-0.6b',
         input: ['hello world', 'goodbye world'],
@@ -145,7 +166,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateEmbedding answers 401 with its declared error body', () async {
+    test('inferenceCreateEmbedding answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_embedding', '401');
       await example.expectError(
         401,
@@ -179,13 +201,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateImage answers 401 with its declared error body', () async {
+    test('inferenceCreateImage answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_image', '401');
       await example.expectError(
         401,
         () => serverless_inference_methods.inferenceCreateImage(
           config,
-          prompt: 'A cute baby sea otter floating on its back in calm blue water',
+          prompt:
+              'A cute baby sea otter floating on its back in calm blue water',
           model: 'openai-gpt-image-1',
           n: 1,
           moderation: 'auto',
@@ -202,21 +226,25 @@ void main() {
     });
 
     test('inferenceCreateImageStream', () async {
-      final example = MethodExample('inference_create_image', 'inferenceCreateImageStream');
-      final actual = await serverless_inference_methods.inferenceCreateImageStream(
-        config,
-        prompt: 'A cute baby sea otter floating on its back in calm blue water',
-        model: 'openai-gpt-image-1',
-        n: 1,
-        moderation: 'auto',
-        background: 'auto',
-        outputFormat: 'png',
-        outputCompression: 100,
-        quality: 'auto',
-        size: CreateImageRequestSize.fromJson('auto'),
-        partialImages: 1,
-        user: 'user-1234',
-      ).first;
+      final example =
+          MethodExample('inference_create_image', 'inferenceCreateImageStream');
+      final actual = await serverless_inference_methods
+          .inferenceCreateImageStream(
+            config,
+            prompt:
+                'A cute baby sea otter floating on its back in calm blue water',
+            model: 'openai-gpt-image-1',
+            n: 1,
+            moderation: 'auto',
+            background: 'auto',
+            outputFormat: 'png',
+            outputCompression: 100,
+            quality: 'auto',
+            size: CreateImageRequestSize.fromJson('auto'),
+            partialImages: 1,
+            user: 'user-1234',
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -226,18 +254,23 @@ void main() {
         config,
         model: 'claude-opus-4-6',
         maxTokens: 1,
-        messages: [MessagesApiMessageParam.fromJson({'role': 'user', 'content': 'What is the capital of Portugal?'})],
+        messages: [
+          MessagesApiMessageParam.fromJson(
+              {'role': 'user', 'content': 'What is the capital of Portugal?'})
+        ],
         system: MessagesCreateRequestSystem.fromJson('system'),
         stopSequences: ['stop_sequences'],
         stream: false,
         temperature: 0,
         topP: 1,
         topK: 0,
-        tools: (example.argument('tools') as List).map(
-          (element) => MessagesToolDefinitionParam.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        tools: (example.argument('tools') as List)
+            .map((element) => MessagesToolDefinitionParam.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         toolChoice: MessagesToolChoiceParam.fromJson('auto'),
-        metadata: MessagesCreateRequestMetadata.fromJson({'user_id': '550e8400-e29b-41d4-a716-446655440000'}),
+        metadata: MessagesCreateRequestMetadata.fromJson(
+            {'user_id': '550e8400-e29b-41d4-a716-446655440000'}),
         reasoningEffort: MessagesCreateRequestReasoningEffort.fromJson('none'),
         speed: MessagesCreateRequestSpeed.fromJson('standard'),
         thinking: MessagesThinkingConfigParam.fromJson({'type': 'enabled'}),
@@ -245,7 +278,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateMessages answers 400 with its declared error body', () async {
+    test('inferenceCreateMessages answers 400 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_messages', '400');
       await example.expectError(
         400,
@@ -253,19 +287,25 @@ void main() {
           config,
           model: 'claude-opus-4-6',
           maxTokens: 1,
-          messages: [MessagesApiMessageParam.fromJson({'role': 'user', 'content': 'What is the capital of Portugal?'})],
+          messages: [
+            MessagesApiMessageParam.fromJson(
+                {'role': 'user', 'content': 'What is the capital of Portugal?'})
+          ],
           system: MessagesCreateRequestSystem.fromJson('system'),
           stopSequences: ['stop_sequences'],
           stream: false,
           temperature: 0,
           topP: 1,
           topK: 0,
-          tools: (example.argument('tools') as List).map(
-            (element) => MessagesToolDefinitionParam.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          tools: (example.argument('tools') as List)
+              .map((element) => MessagesToolDefinitionParam.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           toolChoice: MessagesToolChoiceParam.fromJson('auto'),
-          metadata: MessagesCreateRequestMetadata.fromJson({'user_id': '550e8400-e29b-41d4-a716-446655440000'}),
-          reasoningEffort: MessagesCreateRequestReasoningEffort.fromJson('none'),
+          metadata: MessagesCreateRequestMetadata.fromJson(
+              {'user_id': '550e8400-e29b-41d4-a716-446655440000'}),
+          reasoningEffort:
+              MessagesCreateRequestReasoningEffort.fromJson('none'),
           speed: MessagesCreateRequestSpeed.fromJson('standard'),
           thinking: MessagesThinkingConfigParam.fromJson({'type': 'enabled'}),
         ),
@@ -273,26 +313,37 @@ void main() {
     });
 
     test('inferenceCreateMessagesStream', () async {
-      final example = MethodExample('inference_create_messages', 'inferenceCreateMessagesStream');
-      final actual = await serverless_inference_methods.inferenceCreateMessagesStream(
-        config,
-        model: 'claude-opus-4-6',
-        maxTokens: 1,
-        messages: [MessagesApiMessageParam.fromJson({'role': 'user', 'content': 'What is the capital of Portugal?'})],
-        system: MessagesCreateRequestSystem.fromJson('system'),
-        stopSequences: ['stop_sequences'],
-        temperature: 0,
-        topP: 1,
-        topK: 0,
-        tools: (example.argument('tools') as List).map(
-          (element) => MessagesToolDefinitionParam.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        toolChoice: MessagesToolChoiceParam.fromJson('auto'),
-        metadata: MessagesCreateRequestMetadata.fromJson({'user_id': '550e8400-e29b-41d4-a716-446655440000'}),
-        reasoningEffort: MessagesCreateRequestReasoningEffort.fromJson('none'),
-        speed: MessagesCreateRequestSpeed.fromJson('standard'),
-        thinking: MessagesThinkingConfigParam.fromJson({'type': 'enabled'}),
-      ).first;
+      final example = MethodExample(
+          'inference_create_messages', 'inferenceCreateMessagesStream');
+      final actual = await serverless_inference_methods
+          .inferenceCreateMessagesStream(
+            config,
+            model: 'claude-opus-4-6',
+            maxTokens: 1,
+            messages: [
+              MessagesApiMessageParam.fromJson({
+                'role': 'user',
+                'content': 'What is the capital of Portugal?'
+              })
+            ],
+            system: MessagesCreateRequestSystem.fromJson('system'),
+            stopSequences: ['stop_sequences'],
+            temperature: 0,
+            topP: 1,
+            topK: 0,
+            tools: (example.argument('tools') as List)
+                .map((element) => MessagesToolDefinitionParam.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+                .toList(),
+            toolChoice: MessagesToolChoiceParam.fromJson('auto'),
+            metadata: MessagesCreateRequestMetadata.fromJson(
+                {'user_id': '550e8400-e29b-41d4-a716-446655440000'}),
+            reasoningEffort:
+                MessagesCreateRequestReasoningEffort.fromJson('none'),
+            speed: MessagesCreateRequestSpeed.fromJson('standard'),
+            thinking: MessagesThinkingConfigParam.fromJson({'type': 'enabled'}),
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -301,16 +352,18 @@ void main() {
       final actual = await serverless_inference_methods.inferenceCreateResponse(
         config,
         model: 'openai-gpt-oss-20b',
-        input: CreateResponseRequestInput.fromJson('What is the capital of France?'),
+        input: CreateResponseRequestInput.fromJson(
+            'What is the capital of France?'),
         maxOutputTokens: 50,
         temperature: 0.7,
         stream: false,
         instructions: 'You are a helpful assistant.',
         topP: 1,
         streamOptions: null,
-        tools: (example.argument('tools') as List).map(
-          (element) => CreateResponseRequestToolsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        tools: (example.argument('tools') as List)
+            .map((element) => CreateResponseRequestToolsItem.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
         toolChoice: CreateResponseRequestToolChoice.fromJson('auto'),
         stop: null,
         metadata: {'session_id': 'abc123'},
@@ -319,23 +372,26 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateResponse answers 401 with its declared error body', () async {
+    test('inferenceCreateResponse answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_response', '401');
       await example.expectError(
         401,
         () => serverless_inference_methods.inferenceCreateResponse(
           config,
           model: 'openai-gpt-oss-20b',
-          input: CreateResponseRequestInput.fromJson('What is the capital of France?'),
+          input: CreateResponseRequestInput.fromJson(
+              'What is the capital of France?'),
           maxOutputTokens: 50,
           temperature: 0.7,
           stream: false,
           instructions: 'You are a helpful assistant.',
           topP: 1,
           streamOptions: null,
-          tools: (example.argument('tools') as List).map(
-            (element) => CreateResponseRequestToolsItem.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          tools: (example.argument('tools') as List)
+              .map((element) => CreateResponseRequestToolsItem.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
           toolChoice: CreateResponseRequestToolChoice.fromJson('auto'),
           stop: null,
           metadata: {'session_id': 'abc123'},
@@ -345,24 +401,29 @@ void main() {
     });
 
     test('inferenceCreateResponseStream', () async {
-      final example = MethodExample('inference_create_response', 'inferenceCreateResponseStream');
-      final actual = await serverless_inference_methods.inferenceCreateResponseStream(
-        config,
-        model: 'openai-gpt-oss-20b',
-        input: CreateResponseRequestInput.fromJson('What is the capital of France?'),
-        maxOutputTokens: 50,
-        temperature: 0.7,
-        instructions: 'You are a helpful assistant.',
-        topP: 1,
-        streamOptions: null,
-        tools: (example.argument('tools') as List).map(
-          (element) => CreateResponseRequestToolsItem.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
-        toolChoice: CreateResponseRequestToolChoice.fromJson('auto'),
-        stop: null,
-        metadata: {'session_id': 'abc123'},
-        user: 'user-1234',
-      ).first;
+      final example = MethodExample(
+          'inference_create_response', 'inferenceCreateResponseStream');
+      final actual = await serverless_inference_methods
+          .inferenceCreateResponseStream(
+            config,
+            model: 'openai-gpt-oss-20b',
+            input: CreateResponseRequestInput.fromJson(
+                'What is the capital of France?'),
+            maxOutputTokens: 50,
+            temperature: 0.7,
+            instructions: 'You are a helpful assistant.',
+            topP: 1,
+            streamOptions: null,
+            tools: (example.argument('tools') as List)
+                .map((element) => CreateResponseRequestToolsItem.fromJson(
+                    (element as Map).cast<String, dynamic>()))
+                .toList(),
+            toolChoice: CreateResponseRequestToolChoice.fromJson('auto'),
+            stop: null,
+            metadata: {'session_id': 'abc123'},
+            user: 'user-1234',
+          )
+          .first;
       example.expectAnswer(actual);
     });
 
@@ -379,7 +440,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateSpeech answers 401 with its declared error body', () async {
+    test('inferenceCreateSpeech answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_speech', '401');
       await example.expectError(
         401,
@@ -396,31 +458,37 @@ void main() {
 
     test('inferenceCreateSystemone', () async {
       final example = MethodExample('inference_create_systemone');
-      final actual = await serverless_inference_methods.inferenceCreateSystemone(
+      final actual =
+          await serverless_inference_methods.inferenceCreateSystemone(
         config,
-        state: 'The customer said the delivery was late but the product quality was excellent.',
+        state:
+            'The customer said the delivery was late but the product quality was excellent.',
         model: 'typesafe-jev-1.13.0',
-        questions: (example.argument('questions') as Map).map(
-          (key, value) => MapEntry((key as String), SystemoneQuestion.fromJson((value as Map).cast<String, dynamic>()))
-        ),
+        questions: (example.argument('questions') as Map).map((key, value) =>
+            MapEntry(
+                (key as String),
+                SystemoneQuestion.fromJson(
+                    (value as Map).cast<String, dynamic>()))),
       );
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateSystemone answers 400 with its declared error body', () async {
+    test('inferenceCreateSystemone answers 400 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_systemone', '400');
       await example.expectError(
         400,
         () => serverless_inference_methods.inferenceCreateSystemone(
           config,
-          state: 'The customer said the delivery was late but the product quality was excellent.',
+          state:
+              'The customer said the delivery was late but the product quality was excellent.',
           model: 'typesafe-jev-1.13.0',
-          questions: (example.argument('questions') as Map).map(
-            (key, value) => MapEntry(
-              (key as String),
-              SystemoneQuestion.fromJson((value as Map).cast<String, dynamic>()),
-            )
-          ),
+          questions: (example.argument('questions') as Map)
+              .map((key, value) => MapEntry(
+                    (key as String),
+                    SystemoneQuestion.fromJson(
+                        (value as Map).cast<String, dynamic>()),
+                  )),
         ),
       );
     });
@@ -430,21 +498,24 @@ void main() {
       final actual = await serverless_inference_methods.inferenceCreateVideo(
         config,
         model: 'wan2-2-t2v-a14b',
-        prompt: 'Two anthropomorphic cats in boxing gear fight intensely on a spotlighted stage',
+        prompt:
+            'Two anthropomorphic cats in boxing gear fight intensely on a spotlighted stage',
         size: '1280x720',
         fps: 16,
       );
       example.expectAnswer(actual);
     });
 
-    test('inferenceCreateVideo answers 401 with its declared error body', () async {
+    test('inferenceCreateVideo answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_create_video', '401');
       await example.expectError(
         401,
         () => serverless_inference_methods.inferenceCreateVideo(
           config,
           model: 'wan2-2-t2v-a14b',
-          prompt: 'Two anthropomorphic cats in boxing gear fight intensely on a spotlighted stage',
+          prompt:
+              'Two anthropomorphic cats in boxing gear fight intensely on a spotlighted stage',
           size: '1280x720',
           fps: 16,
         ),
@@ -460,24 +531,28 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('inferenceGetVideo answers 401 with its declared error body', () async {
+    test('inferenceGetVideo answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_get_video', '401');
       await example.expectError(
         401,
-        () => serverless_inference_methods.inferenceGetVideo(config, videoId: example.argument('videoId') as String),
+        () => serverless_inference_methods.inferenceGetVideo(config,
+            videoId: example.argument('videoId') as String),
       );
     });
 
     test('inferenceGetVideoContent', () async {
       final example = MethodExample('inference_get_video_content');
-      final actual = await serverless_inference_methods.inferenceGetVideoContent(
+      final actual =
+          await serverless_inference_methods.inferenceGetVideoContent(
         config,
         videoId: example.argument('videoId') as String,
       );
       expect(actual.length, 12);
     });
 
-    test('inferenceGetVideoContent answers 401 with its declared error body', () async {
+    test('inferenceGetVideoContent answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_get_video_content', '401');
       await example.expectError(
         401,
@@ -490,13 +565,16 @@ void main() {
 
     test('inferenceListModels', () async {
       final example = MethodExample('inference_list_models');
-      final actual = await serverless_inference_methods.inferenceListModels(config);
+      final actual =
+          await serverless_inference_methods.inferenceListModels(config);
       example.expectAnswer(actual);
     });
 
-    test('inferenceListModels answers 401 with its declared error body', () async {
+    test('inferenceListModels answers 401 with its declared error body',
+        () async {
       final example = MethodExample('inference_list_models', '401');
-      await example.expectError(401, () => serverless_inference_methods.inferenceListModels(config));
+      await example.expectError(
+          401, () => serverless_inference_methods.inferenceListModels(config));
     });
   });
 }

@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class NfsActionsNamespace {
   final ClientConfig _config;
   NfsActionsNamespace(ClientConfig config) : _config = config;
+
   /// Triggers an action on an NFS share, such as resizing it, taking a snapshot, or changing its VPC attachment. Set
   /// `type` to a supported action and supply the corresponding values in `params`, such as `size_gib` for resize or
   /// `vpc_id` for attach and detach. A 201 response returns the submitted action object for tracking its status.
@@ -24,7 +25,7 @@ class NfsActionsNamespace {
       {required String nfsId,
       required NfsCreateActionBody body,
       RequestOptions? requestOptions}) async {
-    return nfs_actions_methods.nfsCreateAction(_config, nfsId: nfsId, body: body, requestOptions: requestOptions);
+    return nfs_actions_methods.nfsCreateAction(_config,
+        nfsId: nfsId, body: body, requestOptions: requestOptions);
   }
-
 }

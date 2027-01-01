@@ -6,6 +6,7 @@ part of 'apps_app_metrics.dart';
 class AppMetricsBandwidthUsage implements SdkJsonModel {
   /// A list of bandwidth usage details by app.
   final List<AppMetricsBandwidthUsageDetails>? appBandwidthUsage;
+
   /// The date for the metrics data.
   final String? date;
 
@@ -19,87 +20,112 @@ class AppMetricsBandwidthUsage implements SdkJsonModel {
   AppMetricsBandwidthUsage _copyWith({
     Object? appBandwidthUsage = sdkOmittedValue,
     Object? date = sdkOmittedValue,
-  }) => AppMetricsBandwidthUsage(
-    appBandwidthUsage: identical(
-      appBandwidthUsage,
-      sdkOmittedValue,
-    ) ? this.appBandwidthUsage : appBandwidthUsage as List<AppMetricsBandwidthUsageDetails>?,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-  );
+  }) =>
+      AppMetricsBandwidthUsage(
+        appBandwidthUsage: identical(
+          appBandwidthUsage,
+          sdkOmittedValue,
+        )
+            ? this.appBandwidthUsage
+            : appBandwidthUsage as List<AppMetricsBandwidthUsageDetails>?,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+      );
 
-  factory AppMetricsBandwidthUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppMetricsBandwidthUsage(
-    appBandwidthUsage: (json['app_bandwidth_usage'] as List?)?.map(
-      (e) => AppMetricsBandwidthUsageDetails.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    date: json['date'] as String?,
-  ), json);
+  factory AppMetricsBandwidthUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppMetricsBandwidthUsage(
+            appBandwidthUsage: (json['app_bandwidth_usage'] as List?)
+                ?.map((e) => AppMetricsBandwidthUsageDetails.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            date: json['date'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (appBandwidthUsage case final value?) 'app_bandwidth_usage': value.map((item) => item.toJson()).toList(),
-    if (date case final value?) 'date': value,
-  };
+        if (appBandwidthUsage case final value?)
+          'app_bandwidth_usage': value.map((item) => item.toJson()).toList(),
+        if (date case final value?) 'date': value,
+      };
 }
 
 /// Bandwidth usage for an app.
 class AppMetricsBandwidthUsageDetails implements SdkJsonModel {
   /// The ID of the app.
   final String? appId;
+
   /// The used bandwidth amount in bytes.
   final String? bandwidthBytes;
 
   const AppMetricsBandwidthUsageDetails({this.appId, this.bandwidthBytes});
 
-  AppMetricsBandwidthUsageDetails Function({String? appId, String? bandwidthBytes}) get copyWith => _copyWith;
+  AppMetricsBandwidthUsageDetails Function(
+      {String? appId, String? bandwidthBytes}) get copyWith => _copyWith;
 
   AppMetricsBandwidthUsageDetails _copyWith({
     Object? appId = sdkOmittedValue,
     Object? bandwidthBytes = sdkOmittedValue,
-  }) => AppMetricsBandwidthUsageDetails(
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as String?,
-    bandwidthBytes: identical(bandwidthBytes, sdkOmittedValue) ? this.bandwidthBytes : bandwidthBytes as String?,
-  );
+  }) =>
+      AppMetricsBandwidthUsageDetails(
+        appId:
+            identical(appId, sdkOmittedValue) ? this.appId : appId as String?,
+        bandwidthBytes: identical(bandwidthBytes, sdkOmittedValue)
+            ? this.bandwidthBytes
+            : bandwidthBytes as String?,
+      );
 
   factory AppMetricsBandwidthUsageDetails.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppMetricsBandwidthUsageDetails(
-    appId: json['app_id'] as String?,
-    bandwidthBytes: json['bandwidth_bytes'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          AppMetricsBandwidthUsageDetails(
+            appId: json['app_id'] as String?,
+            bandwidthBytes: json['bandwidth_bytes'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (appId case final value?) 'app_id': value,
-    if (bandwidthBytes case final value?) 'bandwidth_bytes': value,
-  };
+        if (appId case final value?) 'app_id': value,
+        if (bandwidthBytes case final value?) 'bandwidth_bytes': value,
+      };
 }
 
 class AppMetricsBandwidthUsageRequest implements SdkJsonModel {
   /// A list of app IDs to query bandwidth metrics for.
   final List<String> appIds;
+
   /// Optional day to query. Only the date component of the timestamp will be considered. Default: yesterday.
   final String? date;
 
   const AppMetricsBandwidthUsageRequest({required this.appIds, this.date});
 
-  AppMetricsBandwidthUsageRequest Function({List<String> appIds, String? date}) get copyWith => _copyWith;
+  AppMetricsBandwidthUsageRequest Function({List<String> appIds, String? date})
+      get copyWith => _copyWith;
 
   AppMetricsBandwidthUsageRequest _copyWith({
     Object? appIds = sdkOmittedValue,
     Object? date = sdkOmittedValue,
-  }) => AppMetricsBandwidthUsageRequest(
-    appIds: identical(appIds, sdkOmittedValue) ? this.appIds : appIds as List<String>,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-  );
+  }) =>
+      AppMetricsBandwidthUsageRequest(
+        appIds: identical(appIds, sdkOmittedValue)
+            ? this.appIds
+            : appIds as List<String>,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+      );
 
   factory AppMetricsBandwidthUsageRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppMetricsBandwidthUsageRequest(
-    appIds: sdkRequired<List<String>>((json['app_ids'] as List?)?.map((e) => e as String).toList(), 'app_ids'),
-    date: json['date'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          AppMetricsBandwidthUsageRequest(
+            appIds: sdkRequired<List<String>>(
+                (json['app_ids'] as List?)?.map((e) => e as String).toList(),
+                'app_ids'),
+            date: json['date'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'app_ids': appIds,
-    if (date case final value?) 'date': value,
-  };
+        'app_ids': appIds,
+        if (date case final value?) 'date': value,
+      };
 }

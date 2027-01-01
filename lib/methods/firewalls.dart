@@ -24,13 +24,15 @@ Future<ListFirewallsResponse> firewallsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'firewallsList',
-          fromJsonRaw: (value) => ListFirewallsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListFirewallsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -47,15 +49,16 @@ Future<CreateFirewallResponse> firewallsCreate(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'firewallsCreate',
-          fromJsonRaw: (value) => CreateFirewallResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CreateFirewallResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -71,15 +74,16 @@ Future<GetFirewallResponse> firewallsGet(ClientConfig config,
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}',
           config: config,
           operationId: 'firewallsGet',
-          fromJsonRaw: (value) => GetFirewallResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GetFirewallResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -105,16 +109,17 @@ Future<PutFirewallResponse> firewallsUpdate(ClientConfig config,
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'firewallsUpdate',
-          fromJsonRaw: (value) => PutFirewallResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              PutFirewallResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -135,12 +140,12 @@ Future<void> firewallsDelete(ClientConfig config,
           operationId: 'firewallsDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -159,7 +164,8 @@ Future<void> firewallsAssignDroplets(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('firewall_id', firewallId);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
               '/droplets',
           config: config,
@@ -173,7 +179,8 @@ Future<void> firewallsAssignDroplets(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -193,7 +200,8 @@ Future<void> firewallsDeleteDroplets(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('firewall_id', firewallId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
               '/droplets',
           config: config,
@@ -207,7 +215,8 @@ Future<void> firewallsDeleteDroplets(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -228,7 +237,8 @@ Future<void> firewallsAddTags(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('firewall_id', firewallId);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
               '/tags',
           config: config,
@@ -242,7 +252,8 @@ Future<void> firewallsAddTags(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -263,7 +274,8 @@ Future<void> firewallsDeleteTags(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('firewall_id', firewallId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
               '/tags',
           config: config,
@@ -277,7 +289,8 @@ Future<void> firewallsDeleteTags(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -298,7 +311,8 @@ Future<void> firewallsAddRules(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('firewall_id', firewallId);
 
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
               '/rules',
           config: config,
@@ -307,13 +321,13 @@ Future<void> firewallsAddRules(ClientConfig config,
           operationId: 'firewallsAddRules',
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -333,7 +347,8 @@ Future<void> firewallsDeleteRules(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('firewall_id', firewallId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/firewalls/${SdkUtils.pathSegment('firewall_id', firewallId)}'
               '/rules',
           config: config,
@@ -342,12 +357,12 @@ Future<void> firewallsDeleteRules(ClientConfig config,
           operationId: 'firewallsDeleteRules',
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

@@ -7,38 +7,53 @@ part of 'action_gateway_mcp.dart';
 class McpServer implements SdkJsonModel {
   /// Server identifier, unique within your team. The server's tool slugs are `&lt;server_ref&gt;_&lt;name&gt;`.
   final String? serverRef;
+
   /// HTTPS URL of the server's MCP endpoint.
   final String? endpoint;
+
   /// Always `streamable_http`.
   final McpServerTransport? transport;
+
   /// How requests to the server authenticate: none, secret (a key or token sent in the Authorization header), or
   /// connection (each user's own OAuth authorization).
   final McpServerCredentialRefSource? credentialRefSource;
+
   /// The secret reference supplied at registration when source=secret, or the team's OAuth credential ID when
   /// source=connection. Empty when the server was registered with an `api_key`, whose storage DigitalOcean manages.
   final String? credentialRef;
+
   /// Outcome of the latest discovery: pending (no discovery has finished yet), ok, failed, or `unsupported_protocol`.
   /// It is not reset while a resync runs.
   final McpServerSyncStatus? syncStatus;
+
   /// Why the latest discovery failed; empty after a successful one.
   final String? syncError;
+
   /// When discovery last succeeded, in RFC 3339 format; empty until the first success.
   final String? lastSyncedAt;
+
   /// MCP protocol revision negotiated with the server.
   final String? protocolVersion;
+
   /// Number of tools discovered on the server, whether enabled or not.
   final int? toolCount;
+
   /// When the server was registered, in RFC 3339 format.
   final String? createdAt;
+
   /// When the server was last modified, in RFC 3339 format.
   final String? updatedAt;
+
   /// Team-authored description, shown on the server's catalog card. A resync does not replace it.
   final String? description;
+
   /// OAuth authorization endpoint. Set only when `credentialRefSource` is connection; the client secret is never
   /// returned.
   final String? oauthAuthorizeUrl;
+
   /// OAuth scopes requested from each user. Set only when `credentialRefSource` is connection.
   final List<String>? oauthScopes;
+
   /// How long a user's authorization is reused before re-consent. Echoed so a team can read the window without
   /// re-registering to discover it.
   final String? oauthAuthorizationTtlSeconds;
@@ -98,74 +113,118 @@ class McpServer implements SdkJsonModel {
     Object? oauthAuthorizeUrl = sdkOmittedValue,
     Object? oauthScopes = sdkOmittedValue,
     Object? oauthAuthorizationTtlSeconds = sdkOmittedValue,
-  }) => McpServer(
-    serverRef: identical(serverRef, sdkOmittedValue) ? this.serverRef : serverRef as String?,
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    transport: identical(transport, sdkOmittedValue) ? this.transport : transport as McpServerTransport?,
-    credentialRefSource: identical(
-      credentialRefSource,
-      sdkOmittedValue,
-    ) ? this.credentialRefSource : credentialRefSource as McpServerCredentialRefSource?,
-    credentialRef: identical(credentialRef, sdkOmittedValue) ? this.credentialRef : credentialRef as String?,
-    syncStatus: identical(syncStatus, sdkOmittedValue) ? this.syncStatus : syncStatus as McpServerSyncStatus?,
-    syncError: identical(syncError, sdkOmittedValue) ? this.syncError : syncError as String?,
-    lastSyncedAt: identical(lastSyncedAt, sdkOmittedValue) ? this.lastSyncedAt : lastSyncedAt as String?,
-    protocolVersion: identical(protocolVersion, sdkOmittedValue) ? this.protocolVersion : protocolVersion as String?,
-    toolCount: identical(toolCount, sdkOmittedValue) ? this.toolCount : toolCount as int?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    oauthAuthorizeUrl: identical(
-      oauthAuthorizeUrl,
-      sdkOmittedValue,
-    ) ? this.oauthAuthorizeUrl : oauthAuthorizeUrl as String?,
-    oauthScopes: identical(oauthScopes, sdkOmittedValue) ? this.oauthScopes : oauthScopes as List<String>?,
-    oauthAuthorizationTtlSeconds: identical(
-      oauthAuthorizationTtlSeconds,
-      sdkOmittedValue,
-    ) ? this.oauthAuthorizationTtlSeconds : oauthAuthorizationTtlSeconds as String?,
-  );
+  }) =>
+      McpServer(
+        serverRef: identical(serverRef, sdkOmittedValue)
+            ? this.serverRef
+            : serverRef as String?,
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        transport: identical(transport, sdkOmittedValue)
+            ? this.transport
+            : transport as McpServerTransport?,
+        credentialRefSource: identical(
+          credentialRefSource,
+          sdkOmittedValue,
+        )
+            ? this.credentialRefSource
+            : credentialRefSource as McpServerCredentialRefSource?,
+        credentialRef: identical(credentialRef, sdkOmittedValue)
+            ? this.credentialRef
+            : credentialRef as String?,
+        syncStatus: identical(syncStatus, sdkOmittedValue)
+            ? this.syncStatus
+            : syncStatus as McpServerSyncStatus?,
+        syncError: identical(syncError, sdkOmittedValue)
+            ? this.syncError
+            : syncError as String?,
+        lastSyncedAt: identical(lastSyncedAt, sdkOmittedValue)
+            ? this.lastSyncedAt
+            : lastSyncedAt as String?,
+        protocolVersion: identical(protocolVersion, sdkOmittedValue)
+            ? this.protocolVersion
+            : protocolVersion as String?,
+        toolCount: identical(toolCount, sdkOmittedValue)
+            ? this.toolCount
+            : toolCount as int?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        oauthAuthorizeUrl: identical(
+          oauthAuthorizeUrl,
+          sdkOmittedValue,
+        )
+            ? this.oauthAuthorizeUrl
+            : oauthAuthorizeUrl as String?,
+        oauthScopes: identical(oauthScopes, sdkOmittedValue)
+            ? this.oauthScopes
+            : oauthScopes as List<String>?,
+        oauthAuthorizationTtlSeconds: identical(
+          oauthAuthorizationTtlSeconds,
+          sdkOmittedValue,
+        )
+            ? this.oauthAuthorizationTtlSeconds
+            : oauthAuthorizationTtlSeconds as String?,
+      );
 
-  factory McpServer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpServer(
-    serverRef: json['serverRef'] as String?,
-    endpoint: json['endpoint'] as String?,
-    transport: json['transport'] != null ? McpServerTransport.fromJson(json['transport'] as String) : null,
-    credentialRefSource: json['credentialRefSource'] != null
-      ? McpServerCredentialRefSource.fromJson(json['credentialRefSource'] as String)
-      : null,
-    credentialRef: json['credentialRef'] as String?,
-    syncStatus: json['syncStatus'] != null ? McpServerSyncStatus.fromJson(json['syncStatus'] as String) : null,
-    syncError: json['syncError'] as String?,
-    lastSyncedAt: json['lastSyncedAt'] as String?,
-    protocolVersion: json['protocolVersion'] as String?,
-    toolCount: (json['toolCount'] as num?)?.toInt(),
-    createdAt: json['createdAt'] as String?,
-    updatedAt: json['updatedAt'] as String?,
-    description: json['description'] as String?,
-    oauthAuthorizeUrl: json['oauth_authorize_url'] as String?,
-    oauthScopes: (json['oauth_scopes'] as List?)?.map((e) => e as String).toList(),
-    oauthAuthorizationTtlSeconds: json['oauth_authorization_ttl_seconds'] as String?,
-  ), json);
+  factory McpServer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      McpServer(
+        serverRef: json['serverRef'] as String?,
+        endpoint: json['endpoint'] as String?,
+        transport: json['transport'] != null
+            ? McpServerTransport.fromJson(json['transport'] as String)
+            : null,
+        credentialRefSource: json['credentialRefSource'] != null
+            ? McpServerCredentialRefSource.fromJson(
+                json['credentialRefSource'] as String)
+            : null,
+        credentialRef: json['credentialRef'] as String?,
+        syncStatus: json['syncStatus'] != null
+            ? McpServerSyncStatus.fromJson(json['syncStatus'] as String)
+            : null,
+        syncError: json['syncError'] as String?,
+        lastSyncedAt: json['lastSyncedAt'] as String?,
+        protocolVersion: json['protocolVersion'] as String?,
+        toolCount: (json['toolCount'] as num?)?.toInt(),
+        createdAt: json['createdAt'] as String?,
+        updatedAt: json['updatedAt'] as String?,
+        description: json['description'] as String?,
+        oauthAuthorizeUrl: json['oauth_authorize_url'] as String?,
+        oauthScopes:
+            (json['oauth_scopes'] as List?)?.map((e) => e as String).toList(),
+        oauthAuthorizationTtlSeconds:
+            json['oauth_authorization_ttl_seconds'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (serverRef case final value?) 'serverRef': value,
-    if (endpoint case final value?) 'endpoint': value,
-    if (transport case final value?) 'transport': value.toJson(),
-    if (credentialRefSource case final value?) 'credentialRefSource': value.toJson(),
-    if (credentialRef case final value?) 'credentialRef': value,
-    if (syncStatus case final value?) 'syncStatus': value.toJson(),
-    if (syncError case final value?) 'syncError': value,
-    if (lastSyncedAt case final value?) 'lastSyncedAt': value,
-    if (protocolVersion case final value?) 'protocolVersion': value,
-    if (toolCount case final value?) 'toolCount': value,
-    if (createdAt case final value?) 'createdAt': value,
-    if (updatedAt case final value?) 'updatedAt': value,
-    if (description case final value?) 'description': value,
-    if (oauthAuthorizeUrl case final value?) 'oauth_authorize_url': value,
-    if (oauthScopes case final value?) 'oauth_scopes': value,
-    if (oauthAuthorizationTtlSeconds case final value?) 'oauth_authorization_ttl_seconds': value,
-  };
+        if (serverRef case final value?) 'serverRef': value,
+        if (endpoint case final value?) 'endpoint': value,
+        if (transport case final value?) 'transport': value.toJson(),
+        if (credentialRefSource case final value?)
+          'credentialRefSource': value.toJson(),
+        if (credentialRef case final value?) 'credentialRef': value,
+        if (syncStatus case final value?) 'syncStatus': value.toJson(),
+        if (syncError case final value?) 'syncError': value,
+        if (lastSyncedAt case final value?) 'lastSyncedAt': value,
+        if (protocolVersion case final value?) 'protocolVersion': value,
+        if (toolCount case final value?) 'toolCount': value,
+        if (createdAt case final value?) 'createdAt': value,
+        if (updatedAt case final value?) 'updatedAt': value,
+        if (description case final value?) 'description': value,
+        if (oauthAuthorizeUrl case final value?) 'oauth_authorize_url': value,
+        if (oauthScopes case final value?) 'oauth_scopes': value,
+        if (oauthAuthorizationTtlSeconds case final value?)
+          'oauth_authorization_ttl_seconds': value,
+      };
 }
 
 /// Returns one MCP server.
@@ -177,33 +236,46 @@ class McpServerResponse implements SdkJsonModel {
 
   McpServerResponse Function({McpServer? mcpServer}) get copyWith => _copyWith;
 
-  McpServerResponse _copyWith({Object? mcpServer = sdkOmittedValue}) => McpServerResponse(
-    mcpServer: identical(mcpServer, sdkOmittedValue) ? this.mcpServer : mcpServer as McpServer?,
-  );
+  McpServerResponse _copyWith({Object? mcpServer = sdkOmittedValue}) =>
+      McpServerResponse(
+        mcpServer: identical(mcpServer, sdkOmittedValue)
+            ? this.mcpServer
+            : mcpServer as McpServer?,
+      );
 
-  factory McpServerResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpServerResponse(
-    mcpServer: json['mcpServer'] != null ? McpServer.fromJson(json['mcpServer'] as Map<String, dynamic>) : null,
-  ), json);
+  factory McpServerResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          McpServerResponse(
+            mcpServer: json['mcpServer'] != null
+                ? McpServer.fromJson(json['mcpServer'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mcpServer case final value?) 'mcpServer': value.toJson(),
-  };
+        if (mcpServer case final value?) 'mcpServer': value.toJson(),
+      };
 }
 
 /// One tool discovered on an MCP server.
 class McpServerTool implements SdkJsonModel {
   /// Tool name as the server reports it, normalized to the catalog's naming rules.
   final String? name;
+
   /// `&lt;server_ref&gt;_&lt;name&gt;`: the tool's catalog slug, and the value to list in `enabledToolSlugs`.
   final String? toolSlug;
+
   /// Tool description as the server reports it.
   final String? description;
+
   /// Whether the tool is enabled in your team's catalog.
   final bool? enabled;
+
   /// True when the enabled tool was suspended because it disappeared from the server or its input schema changed
   /// incompatibly. Calls to it fail until it is enabled again.
   final bool? quarantined;
+
   /// Why the tool was quarantined; empty otherwise.
   final String? quarantineReason;
 
@@ -232,34 +304,47 @@ class McpServerTool implements SdkJsonModel {
     Object? enabled = sdkOmittedValue,
     Object? quarantined = sdkOmittedValue,
     Object? quarantineReason = sdkOmittedValue,
-  }) => McpServerTool(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    toolSlug: identical(toolSlug, sdkOmittedValue) ? this.toolSlug : toolSlug as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    quarantined: identical(quarantined, sdkOmittedValue) ? this.quarantined : quarantined as bool?,
-    quarantineReason: identical(
-      quarantineReason,
-      sdkOmittedValue,
-    ) ? this.quarantineReason : quarantineReason as String?,
-  );
+  }) =>
+      McpServerTool(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        toolSlug: identical(toolSlug, sdkOmittedValue)
+            ? this.toolSlug
+            : toolSlug as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        quarantined: identical(quarantined, sdkOmittedValue)
+            ? this.quarantined
+            : quarantined as bool?,
+        quarantineReason: identical(
+          quarantineReason,
+          sdkOmittedValue,
+        )
+            ? this.quarantineReason
+            : quarantineReason as String?,
+      );
 
-  factory McpServerTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpServerTool(
-    name: json['name'] as String?,
-    toolSlug: json['toolSlug'] as String?,
-    description: json['description'] as String?,
-    enabled: json['enabled'] as bool?,
-    quarantined: json['quarantined'] as bool?,
-    quarantineReason: json['quarantineReason'] as String?,
-  ), json);
+  factory McpServerTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      McpServerTool(
+        name: json['name'] as String?,
+        toolSlug: json['toolSlug'] as String?,
+        description: json['description'] as String?,
+        enabled: json['enabled'] as bool?,
+        quarantined: json['quarantined'] as bool?,
+        quarantineReason: json['quarantineReason'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (toolSlug case final value?) 'toolSlug': value,
-    if (description case final value?) 'description': value,
-    if (enabled case final value?) 'enabled': value,
-    if (quarantined case final value?) 'quarantined': value,
-    if (quarantineReason case final value?) 'quarantineReason': value,
-  };
+        if (name case final value?) 'name': value,
+        if (toolSlug case final value?) 'toolSlug': value,
+        if (description case final value?) 'description': value,
+        if (enabled case final value?) 'enabled': value,
+        if (quarantined case final value?) 'quarantined': value,
+        if (quarantineReason case final value?) 'quarantineReason': value,
+      };
 }

@@ -10,13 +10,16 @@ part of 'misc.dart';
 class NotificationChannelRequest implements SdkJsonModel {
   /// A human-readable name for the notification channel.
   final String name;
+
   /// Email notification channel configuration. Recipients must be verified team
   /// member email addresses.
   final EmailNotificationConfig? email;
+
   /// Slack notification channel configuration for create and update requests.
   /// `webhook_url` is write-only: send the full value to set or rotate. Omit
   /// `webhook_url` on update to keep the existing secret.
   final SlackNotificationConfig? slack;
+
   /// Generic HTTPS webhook notification channel configuration for create and
   /// update requests. The URL must use HTTPS and must not include userinfo.
   /// Optionally configure either `basic_auth` or `bearer_token` (not both),
@@ -28,7 +31,8 @@ class NotificationChannelRequest implements SdkJsonModel {
   /// objects instead of secret values.
   final WebhookNotificationConfig? webhook;
 
-  const NotificationChannelRequest({required this.name, this.email, this.slack, this.webhook});
+  const NotificationChannelRequest(
+      {required this.name, this.email, this.slack, this.webhook});
 
   NotificationChannelRequest Function({
     String name,
@@ -42,27 +46,44 @@ class NotificationChannelRequest implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? slack = sdkOmittedValue,
     Object? webhook = sdkOmittedValue,
-  }) => NotificationChannelRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as EmailNotificationConfig?,
-    slack: identical(slack, sdkOmittedValue) ? this.slack : slack as SlackNotificationConfig?,
-    webhook: identical(webhook, sdkOmittedValue) ? this.webhook : webhook as WebhookNotificationConfig?,
-  );
+  }) =>
+      NotificationChannelRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email: identical(email, sdkOmittedValue)
+            ? this.email
+            : email as EmailNotificationConfig?,
+        slack: identical(slack, sdkOmittedValue)
+            ? this.slack
+            : slack as SlackNotificationConfig?,
+        webhook: identical(webhook, sdkOmittedValue)
+            ? this.webhook
+            : webhook as WebhookNotificationConfig?,
+      );
 
-  factory NotificationChannelRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NotificationChannelRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: json['email'] != null ? EmailNotificationConfig.fromJson(json['email'] as Map<String, dynamic>) : null,
-    slack: json['slack'] != null ? SlackNotificationConfig.fromJson(json['slack'] as Map<String, dynamic>) : null,
-    webhook: json['webhook'] != null
-      ? WebhookNotificationConfig.fromJson(json['webhook'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory NotificationChannelRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NotificationChannelRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            email: json['email'] != null
+                ? EmailNotificationConfig.fromJson(
+                    json['email'] as Map<String, dynamic>)
+                : null,
+            slack: json['slack'] != null
+                ? SlackNotificationConfig.fromJson(
+                    json['slack'] as Map<String, dynamic>)
+                : null,
+            webhook: json['webhook'] != null
+                ? WebhookNotificationConfig.fromJson(
+                    json['webhook'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (email case final value?) 'email': value.toJson(),
-    if (slack case final value?) 'slack': value.toJson(),
-    if (webhook case final value?) 'webhook': value.toJson(),
-  };
+        'name': name,
+        if (email case final value?) 'email': value.toJson(),
+        if (slack case final value?) 'slack': value.toJson(),
+        if (webhook case final value?) 'webhook': value.toJson(),
+      };
 }

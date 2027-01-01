@@ -6,32 +6,39 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateModelAPIKeyInputPublic implements SdkJsonModel {
   /// API key ID
   final String? apiKeyUuid;
+
   /// Name
   final String? name;
 
   const ApiUpdateModelAPIKeyInputPublic({this.apiKeyUuid, this.name});
 
-  ApiUpdateModelAPIKeyInputPublic Function({String? apiKeyUuid, String? name}) get copyWith => _copyWith;
+  ApiUpdateModelAPIKeyInputPublic Function({String? apiKeyUuid, String? name})
+      get copyWith => _copyWith;
 
   ApiUpdateModelAPIKeyInputPublic _copyWith({
     Object? apiKeyUuid = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiUpdateModelAPIKeyInputPublic(
-    apiKeyUuid: identical(apiKeyUuid, sdkOmittedValue) ? this.apiKeyUuid : apiKeyUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiUpdateModelAPIKeyInputPublic(
+        apiKeyUuid: identical(apiKeyUuid, sdkOmittedValue)
+            ? this.apiKeyUuid
+            : apiKeyUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory ApiUpdateModelAPIKeyInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateModelAPIKeyInputPublic(
-    apiKeyUuid: json['api_key_uuid'] as String?,
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateModelAPIKeyInputPublic(
+            apiKeyUuid: json['api_key_uuid'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyUuid case final value?) 'api_key_uuid': value,
-    if (name case final value?) 'name': value,
-  };
+        if (apiKeyUuid case final value?) 'api_key_uuid': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class ApiUpdateModelAPIKeyOutput implements SdkJsonModel {
@@ -40,20 +47,29 @@ class ApiUpdateModelAPIKeyOutput implements SdkJsonModel {
 
   const ApiUpdateModelAPIKeyOutput({this.apiKeyInfo});
 
-  ApiUpdateModelAPIKeyOutput Function({ApiModelAPIKeyInfo? apiKeyInfo}) get copyWith => _copyWith;
+  ApiUpdateModelAPIKeyOutput Function({ApiModelAPIKeyInfo? apiKeyInfo})
+      get copyWith => _copyWith;
 
-  ApiUpdateModelAPIKeyOutput _copyWith({Object? apiKeyInfo = sdkOmittedValue}) => ApiUpdateModelAPIKeyOutput(
-    apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue) ? this.apiKeyInfo : apiKeyInfo as ApiModelAPIKeyInfo?,
-  );
+  ApiUpdateModelAPIKeyOutput _copyWith(
+          {Object? apiKeyInfo = sdkOmittedValue}) =>
+      ApiUpdateModelAPIKeyOutput(
+        apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue)
+            ? this.apiKeyInfo
+            : apiKeyInfo as ApiModelAPIKeyInfo?,
+      );
 
-  factory ApiUpdateModelAPIKeyOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiUpdateModelAPIKeyOutput(
-    apiKeyInfo: json['api_key_info'] != null ? ApiModelAPIKeyInfo.fromJson(
-      json['api_key_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiUpdateModelAPIKeyOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateModelAPIKeyOutput(
+            apiKeyInfo: json['api_key_info'] != null
+                ? ApiModelAPIKeyInfo.fromJson(
+                    json['api_key_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
-  };
+        if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
+      };
 }

@@ -10,21 +10,28 @@ class ApiGetKnowledgeBaseIndexingJobOutput implements SdkJsonModel {
 
   const ApiGetKnowledgeBaseIndexingJobOutput({this.job});
 
-  ApiGetKnowledgeBaseIndexingJobOutput Function({ApiIndexingJob? job}) get copyWith => _copyWith;
+  ApiGetKnowledgeBaseIndexingJobOutput Function({ApiIndexingJob? job})
+      get copyWith => _copyWith;
 
   ApiGetKnowledgeBaseIndexingJobOutput _copyWith(
-    {Object? job = sdkOmittedValue}
-  ) => ApiGetKnowledgeBaseIndexingJobOutput(
-    job: identical(job, sdkOmittedValue) ? this.job : job as ApiIndexingJob?,
-  );
+          {Object? job = sdkOmittedValue}) =>
+      ApiGetKnowledgeBaseIndexingJobOutput(
+        job:
+            identical(job, sdkOmittedValue) ? this.job : job as ApiIndexingJob?,
+      );
 
-  factory ApiGetKnowledgeBaseIndexingJobOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetKnowledgeBaseIndexingJobOutput(
-    job: json['job'] != null ? ApiIndexingJob.fromJson(json['job'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiGetKnowledgeBaseIndexingJobOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetKnowledgeBaseIndexingJobOutput(
+            job: json['job'] != null
+                ? ApiIndexingJob.fromJson(json['job'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (job case final value?) 'job': value.toJson(),
-  };
+        if (job case final value?) 'job': value.toJson(),
+      };
 }

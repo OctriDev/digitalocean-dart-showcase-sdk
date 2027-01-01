@@ -7,37 +7,51 @@ part of 'agent_platform_api_api_token.dart';
 class ApiTokenPricing implements SdkJsonModel {
   /// Cost of input tokens.
   final double? inputCost;
+
   /// Cost of output tokens.
   final double? outputCost;
+
   /// Total cost (input + output).
   final double? totalCost;
 
   const ApiTokenPricing({this.inputCost, this.outputCost, this.totalCost});
 
-  ApiTokenPricing Function({double? inputCost, double? outputCost, double? totalCost}) get copyWith => _copyWith;
+  ApiTokenPricing Function(
+      {double? inputCost,
+      double? outputCost,
+      double? totalCost}) get copyWith => _copyWith;
 
   ApiTokenPricing _copyWith({
     Object? inputCost = sdkOmittedValue,
     Object? outputCost = sdkOmittedValue,
     Object? totalCost = sdkOmittedValue,
-  }) => ApiTokenPricing(
-    inputCost: identical(inputCost, sdkOmittedValue) ? this.inputCost : inputCost as double?,
-    outputCost: identical(outputCost, sdkOmittedValue) ? this.outputCost : outputCost as double?,
-    totalCost: identical(totalCost, sdkOmittedValue) ? this.totalCost : totalCost as double?,
-  );
+  }) =>
+      ApiTokenPricing(
+        inputCost: identical(inputCost, sdkOmittedValue)
+            ? this.inputCost
+            : inputCost as double?,
+        outputCost: identical(outputCost, sdkOmittedValue)
+            ? this.outputCost
+            : outputCost as double?,
+        totalCost: identical(totalCost, sdkOmittedValue)
+            ? this.totalCost
+            : totalCost as double?,
+      );
 
-  factory ApiTokenPricing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiTokenPricing(
-    inputCost: (json['input_cost'] as num?)?.toDouble(),
-    outputCost: (json['output_cost'] as num?)?.toDouble(),
-    totalCost: (json['total_cost'] as num?)?.toDouble(),
-  ), json);
+  factory ApiTokenPricing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiTokenPricing(
+        inputCost: (json['input_cost'] as num?)?.toDouble(),
+        outputCost: (json['output_cost'] as num?)?.toDouble(),
+        totalCost: (json['total_cost'] as num?)?.toDouble(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (inputCost case final value?) 'input_cost': value,
-    if (outputCost case final value?) 'output_cost': value,
-    if (totalCost case final value?) 'total_cost': value,
-  };
+        if (inputCost case final value?) 'input_cost': value,
+        if (outputCost case final value?) 'output_cost': value,
+        if (totalCost case final value?) 'total_cost': value,
+      };
 }
 
 class ApiTokenUsage implements SdkJsonModel {
@@ -73,49 +87,71 @@ class ApiTokenUsage implements SdkJsonModel {
     Object? totalJudgeInputTokens = sdkOmittedValue,
     Object? totalJudgeOutputTokens = sdkOmittedValue,
     Object? totalJudgeTokens = sdkOmittedValue,
-  }) => ApiTokenUsage(
-    totalCandidateInputTokens: identical(
-      totalCandidateInputTokens,
-      sdkOmittedValue,
-    ) ? this.totalCandidateInputTokens : totalCandidateInputTokens as String?,
-    totalCandidateOutputTokens: identical(
-      totalCandidateOutputTokens,
-      sdkOmittedValue,
-    ) ? this.totalCandidateOutputTokens : totalCandidateOutputTokens as String?,
-    totalCandidateTokens: identical(
-      totalCandidateTokens,
-      sdkOmittedValue,
-    ) ? this.totalCandidateTokens : totalCandidateTokens as String?,
-    totalJudgeInputTokens: identical(
-      totalJudgeInputTokens,
-      sdkOmittedValue,
-    ) ? this.totalJudgeInputTokens : totalJudgeInputTokens as String?,
-    totalJudgeOutputTokens: identical(
-      totalJudgeOutputTokens,
-      sdkOmittedValue,
-    ) ? this.totalJudgeOutputTokens : totalJudgeOutputTokens as String?,
-    totalJudgeTokens: identical(
-      totalJudgeTokens,
-      sdkOmittedValue,
-    ) ? this.totalJudgeTokens : totalJudgeTokens as String?,
-  );
+  }) =>
+      ApiTokenUsage(
+        totalCandidateInputTokens: identical(
+          totalCandidateInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.totalCandidateInputTokens
+            : totalCandidateInputTokens as String?,
+        totalCandidateOutputTokens: identical(
+          totalCandidateOutputTokens,
+          sdkOmittedValue,
+        )
+            ? this.totalCandidateOutputTokens
+            : totalCandidateOutputTokens as String?,
+        totalCandidateTokens: identical(
+          totalCandidateTokens,
+          sdkOmittedValue,
+        )
+            ? this.totalCandidateTokens
+            : totalCandidateTokens as String?,
+        totalJudgeInputTokens: identical(
+          totalJudgeInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.totalJudgeInputTokens
+            : totalJudgeInputTokens as String?,
+        totalJudgeOutputTokens: identical(
+          totalJudgeOutputTokens,
+          sdkOmittedValue,
+        )
+            ? this.totalJudgeOutputTokens
+            : totalJudgeOutputTokens as String?,
+        totalJudgeTokens: identical(
+          totalJudgeTokens,
+          sdkOmittedValue,
+        )
+            ? this.totalJudgeTokens
+            : totalJudgeTokens as String?,
+      );
 
-  factory ApiTokenUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiTokenUsage(
-    totalCandidateInputTokens: json['total_candidate_input_tokens'] as String?,
-    totalCandidateOutputTokens: json['total_candidate_output_tokens'] as String?,
-    totalCandidateTokens: json['total_candidate_tokens'] as String?,
-    totalJudgeInputTokens: json['total_judge_input_tokens'] as String?,
-    totalJudgeOutputTokens: json['total_judge_output_tokens'] as String?,
-    totalJudgeTokens: json['total_judge_tokens'] as String?,
-  ), json);
+  factory ApiTokenUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiTokenUsage(
+        totalCandidateInputTokens:
+            json['total_candidate_input_tokens'] as String?,
+        totalCandidateOutputTokens:
+            json['total_candidate_output_tokens'] as String?,
+        totalCandidateTokens: json['total_candidate_tokens'] as String?,
+        totalJudgeInputTokens: json['total_judge_input_tokens'] as String?,
+        totalJudgeOutputTokens: json['total_judge_output_tokens'] as String?,
+        totalJudgeTokens: json['total_judge_tokens'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (totalCandidateInputTokens case final value?) 'total_candidate_input_tokens': value,
-    if (totalCandidateOutputTokens case final value?) 'total_candidate_output_tokens': value,
-    if (totalCandidateTokens case final value?) 'total_candidate_tokens': value,
-    if (totalJudgeInputTokens case final value?) 'total_judge_input_tokens': value,
-    if (totalJudgeOutputTokens case final value?) 'total_judge_output_tokens': value,
-    if (totalJudgeTokens case final value?) 'total_judge_tokens': value,
-  };
+        if (totalCandidateInputTokens case final value?)
+          'total_candidate_input_tokens': value,
+        if (totalCandidateOutputTokens case final value?)
+          'total_candidate_output_tokens': value,
+        if (totalCandidateTokens case final value?)
+          'total_candidate_tokens': value,
+        if (totalJudgeInputTokens case final value?)
+          'total_judge_input_tokens': value,
+        if (totalJudgeOutputTokens case final value?)
+          'total_judge_output_tokens': value,
+        if (totalJudgeTokens case final value?) 'total_judge_tokens': value,
+      };
 }

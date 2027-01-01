@@ -7,8 +7,10 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListModelRoutersOutput implements SdkJsonModel {
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// The model routers
   final List<ApiModelRouter>? modelRouters;
 
@@ -24,24 +26,36 @@ class ApiListModelRoutersOutput implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? modelRouters = sdkOmittedValue,
-  }) => ApiListModelRoutersOutput(
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    modelRouters: identical(modelRouters, sdkOmittedValue) ? this.modelRouters : modelRouters as List<ApiModelRouter>?,
-  );
+  }) =>
+      ApiListModelRoutersOutput(
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        modelRouters: identical(modelRouters, sdkOmittedValue)
+            ? this.modelRouters
+            : modelRouters as List<ApiModelRouter>?,
+      );
 
-  factory ApiListModelRoutersOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiListModelRoutersOutput(
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    modelRouters: (json['model_routers'] as List?)?.map(
-      (e) => ApiModelRouter.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiListModelRoutersOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListModelRoutersOutput(
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            modelRouters: (json['model_routers'] as List?)
+                ?.map((e) => ApiModelRouter.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (modelRouters case final value?) 'model_routers': value.map((item) => item.toJson()).toList(),
-  };
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (modelRouters case final value?)
+          'model_routers': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -6,6 +6,7 @@ part of 'serverless_inference_create.dart';
 class CreateResponseRequestInputItem implements SdkJsonModel {
   /// The role of the message author.
   final CreateResponseRequestInputItemRole? role;
+
   /// The content of the message.
   final String content;
 
@@ -19,43 +20,59 @@ class CreateResponseRequestInputItem implements SdkJsonModel {
   CreateResponseRequestInputItem _copyWith({
     Object? role = sdkOmittedValue,
     Object? content = sdkOmittedValue,
-  }) => CreateResponseRequestInputItem(
-    role: identical(role, sdkOmittedValue) ? this.role : role as CreateResponseRequestInputItemRole?,
-    content: identical(content, sdkOmittedValue) ? this.content : content as String,
-  );
+  }) =>
+      CreateResponseRequestInputItem(
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as CreateResponseRequestInputItemRole?,
+        content: identical(content, sdkOmittedValue)
+            ? this.content
+            : content as String,
+      );
 
   factory CreateResponseRequestInputItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CreateResponseRequestInputItem(
-    role: json['role'] != null ? CreateResponseRequestInputItemRole.fromJson(json['role'] as String) : null,
-    content: sdkRequired<String>(json['content'] as String?, 'content'),
-  ), json);
+      sdkKeepRawJson(
+          CreateResponseRequestInputItem(
+            role: json['role'] != null
+                ? CreateResponseRequestInputItemRole.fromJson(
+                    json['role'] as String)
+                : null,
+            content: sdkRequired<String>(json['content'] as String?, 'content'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (role case final value?) 'role': value.toJson(),
-    'content': content,
-  };
+        if (role case final value?) 'role': value.toJson(),
+        'content': content,
+      };
 }
 
 sealed class CreateResponseRequestInput extends SdkUnion {
   const CreateResponseRequestInput();
   factory CreateResponseRequestInput.fromJson(Object? json) {
-    if (json is String) { return CreateResponseRequestInputString(json); }
+    if (json is String) {
+      return CreateResponseRequestInputString(json);
+    }
     if (json is List) {
-      return CreateResponseRequestInputList(json.map((item) => item as Map<String, dynamic>).toList());
+      return CreateResponseRequestInputList(
+          json.map((item) => item as Map<String, dynamic>).toList());
     }
     throw FormatException("No variant matched for CreateResponseRequestInput");
   }
 }
 
-final class CreateResponseRequestInputString extends CreateResponseRequestInput {
+final class CreateResponseRequestInputString
+    extends CreateResponseRequestInput {
   final String value;
   const CreateResponseRequestInputString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class CreateResponseRequestInputList extends CreateResponseRequestInput {
   final List<Map<String, dynamic>> value;
   const CreateResponseRequestInputList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

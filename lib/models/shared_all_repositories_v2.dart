@@ -20,27 +20,43 @@ class AllRepositoriesV2 implements SdkJsonModel {
     Object? repositories = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllRepositoriesV2(
-    repositories: identical(repositories, sdkOmittedValue) ? this.repositories : repositories as List<RepositoryV2>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllRepositoriesV2(
+        repositories: identical(repositories, sdkOmittedValue)
+            ? this.repositories
+            : repositories as List<RepositoryV2>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllRepositoriesV2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllRepositoriesV2(
-    repositories: (json['repositories'] as List?)?.map(
-      (e) => RepositoryV2.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllRepositoriesV2.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllRepositoriesV2(
+            repositories: (json['repositories'] as List?)
+                ?.map((e) => RepositoryV2.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (repositories case final value?) 'repositories': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (repositories case final value?)
+          'repositories': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

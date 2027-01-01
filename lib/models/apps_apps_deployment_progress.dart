@@ -40,41 +40,63 @@ class AppsDeploymentProgress implements SdkJsonModel {
     Object? successSteps = sdkOmittedValue,
     Object? summarySteps = sdkOmittedValue,
     Object? totalSteps = sdkOmittedValue,
-  }) => AppsDeploymentProgress(
-    errorSteps: identical(errorSteps, sdkOmittedValue) ? this.errorSteps : errorSteps as int?,
-    pendingSteps: identical(pendingSteps, sdkOmittedValue) ? this.pendingSteps : pendingSteps as int?,
-    runningSteps: identical(runningSteps, sdkOmittedValue) ? this.runningSteps : runningSteps as int?,
-    steps: identical(steps, sdkOmittedValue) ? this.steps : steps as List<AppsDeploymentProgressStep>?,
-    successSteps: identical(successSteps, sdkOmittedValue) ? this.successSteps : successSteps as int?,
-    summarySteps: identical(
-      summarySteps,
-      sdkOmittedValue,
-    ) ? this.summarySteps : summarySteps as List<AppsDeploymentProgressStep>?,
-    totalSteps: identical(totalSteps, sdkOmittedValue) ? this.totalSteps : totalSteps as int?,
-  );
+  }) =>
+      AppsDeploymentProgress(
+        errorSteps: identical(errorSteps, sdkOmittedValue)
+            ? this.errorSteps
+            : errorSteps as int?,
+        pendingSteps: identical(pendingSteps, sdkOmittedValue)
+            ? this.pendingSteps
+            : pendingSteps as int?,
+        runningSteps: identical(runningSteps, sdkOmittedValue)
+            ? this.runningSteps
+            : runningSteps as int?,
+        steps: identical(steps, sdkOmittedValue)
+            ? this.steps
+            : steps as List<AppsDeploymentProgressStep>?,
+        successSteps: identical(successSteps, sdkOmittedValue)
+            ? this.successSteps
+            : successSteps as int?,
+        summarySteps: identical(
+          summarySteps,
+          sdkOmittedValue,
+        )
+            ? this.summarySteps
+            : summarySteps as List<AppsDeploymentProgressStep>?,
+        totalSteps: identical(totalSteps, sdkOmittedValue)
+            ? this.totalSteps
+            : totalSteps as int?,
+      );
 
-  factory AppsDeploymentProgress.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeploymentProgress(
-    errorSteps: (json['error_steps'] as num?)?.toInt(),
-    pendingSteps: (json['pending_steps'] as num?)?.toInt(),
-    runningSteps: (json['running_steps'] as num?)?.toInt(),
-    steps: (json['steps'] as List?)?.map(
-      (e) => AppsDeploymentProgressStep.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    successSteps: (json['success_steps'] as num?)?.toInt(),
-    summarySteps: (json['summary_steps'] as List?)?.map(
-      (e) => AppsDeploymentProgressStep.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    totalSteps: (json['total_steps'] as num?)?.toInt(),
-  ), json);
+  factory AppsDeploymentProgress.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeploymentProgress(
+            errorSteps: (json['error_steps'] as num?)?.toInt(),
+            pendingSteps: (json['pending_steps'] as num?)?.toInt(),
+            runningSteps: (json['running_steps'] as num?)?.toInt(),
+            steps: (json['steps'] as List?)
+                ?.map((e) => AppsDeploymentProgressStep.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            successSteps: (json['success_steps'] as num?)?.toInt(),
+            summarySteps: (json['summary_steps'] as List?)
+                ?.map((e) => AppsDeploymentProgressStep.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            totalSteps: (json['total_steps'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (errorSteps case final value?) 'error_steps': value,
-    if (pendingSteps case final value?) 'pending_steps': value,
-    if (runningSteps case final value?) 'running_steps': value,
-    if (steps case final value?) 'steps': value.map((item) => item.toJson()).toList(),
-    if (successSteps case final value?) 'success_steps': value,
-    if (summarySteps case final value?) 'summary_steps': value.map((item) => item.toJson()).toList(),
-    if (totalSteps case final value?) 'total_steps': value,
-  };
+        if (errorSteps case final value?) 'error_steps': value,
+        if (pendingSteps case final value?) 'pending_steps': value,
+        if (runningSteps case final value?) 'running_steps': value,
+        if (steps case final value?)
+          'steps': value.map((item) => item.toJson()).toList(),
+        if (successSteps case final value?) 'success_steps': value,
+        if (summarySteps case final value?)
+          'summary_steps': value.map((item) => item.toJson()).toList(),
+        if (totalSteps case final value?) 'total_steps': value,
+      };
 }

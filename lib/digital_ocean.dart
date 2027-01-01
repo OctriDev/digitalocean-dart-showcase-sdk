@@ -5,8 +5,10 @@ import 'sdk_config.dart';
 import 'types.dart';
 
 import 'methods/action_gateway.dart' as action_gateway_methods;
-import 'methods/action_gateway_data_plane.dart' as action_gateway_data_plane_methods;
-import 'methods/sdk_1_click_applications.dart' as sdk_1_click_applications_methods;
+import 'methods/action_gateway_data_plane.dart'
+    as action_gateway_data_plane_methods;
+import 'methods/sdk_1_click_applications.dart'
+    as sdk_1_click_applications_methods;
 import 'methods/account.dart' as account_methods;
 import 'methods/ssh_keys.dart' as ssh_keys_methods;
 import 'methods/actions.dart' as actions_methods;
@@ -22,7 +24,8 @@ import 'methods/domains.dart' as domains_methods;
 import 'methods/domain_records.dart' as domain_records_methods;
 import 'methods/droplets.dart' as droplets_methods;
 import 'methods/droplet_actions.dart' as droplet_actions_methods;
-import 'methods/droplet_autoscale_pools.dart' as droplet_autoscale_pools_methods;
+import 'methods/droplet_autoscale_pools.dart'
+    as droplet_autoscale_pools_methods;
 import 'methods/firewalls.dart' as firewalls_methods;
 import 'methods/floating_ips.dart' as floating_ips_methods;
 import 'methods/floating_ip_actions.dart' as floating_ip_actions_methods;
@@ -33,12 +36,14 @@ import 'methods/insights.dart' as insights_methods;
 import 'methods/signals.dart' as signals_methods;
 import 'methods/kubernetes.dart' as kubernetes_methods;
 import 'methods/load_balancers.dart' as load_balancers_methods;
-import 'methods/micro_vms_public_preview.dart' as micro_vms_public_preview_methods;
+import 'methods/micro_vms_public_preview.dart'
+    as micro_vms_public_preview_methods;
 import 'methods/monitoring.dart' as monitoring_methods;
 import 'methods/nfs.dart' as nfs_methods;
 import 'methods/nfs_actions.dart' as nfs_actions_methods;
 import 'methods/organizations.dart' as organizations_methods;
-import 'methods/partner_network_connect.dart' as partner_network_connect_methods;
+import 'methods/partner_network_connect.dart'
+    as partner_network_connect_methods;
 import 'methods/projects.dart' as projects_methods;
 import 'methods/project_resources.dart' as project_resources_methods;
 import 'methods/regions.dart' as regions_methods;
@@ -58,8 +63,10 @@ import 'methods/vector_databases.dart' as vector_databases_methods;
 import 'methods/block_storage.dart' as block_storage_methods;
 import 'methods/block_storage_actions.dart' as block_storage_actions_methods;
 import 'methods/vpcs.dart' as vpcs_methods;
-import 'methods/vpc_routes_public_preview.dart' as vpc_routes_public_preview_methods;
-import 'methods/vpc_subnets_public_preview.dart' as vpc_subnets_public_preview_methods;
+import 'methods/vpc_routes_public_preview.dart'
+    as vpc_routes_public_preview_methods;
+import 'methods/vpc_subnets_public_preview.dart'
+    as vpc_subnets_public_preview_methods;
 import 'methods/vpc_peerings.dart' as vpc_peerings_methods;
 import 'methods/vpc_nat_gateways.dart' as vpc_nat_gateways_methods;
 import 'methods/uptime.dart' as uptime_methods;
@@ -289,5 +296,4 @@ class DigitalOcean {
     logging.enabled = enabled ?? true;
     return logging;
   }
-
 }

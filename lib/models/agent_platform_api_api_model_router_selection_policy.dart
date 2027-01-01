@@ -10,19 +10,25 @@ class ApiModelRouterSelectionPolicy implements SdkJsonModel {
 
   const ApiModelRouterSelectionPolicy({this.prefer});
 
-  ApiModelRouterSelectionPolicy Function({String? prefer}) get copyWith => _copyWith;
+  ApiModelRouterSelectionPolicy Function({String? prefer}) get copyWith =>
+      _copyWith;
 
-  ApiModelRouterSelectionPolicy _copyWith({Object? prefer = sdkOmittedValue}) => ApiModelRouterSelectionPolicy(
-    prefer: identical(prefer, sdkOmittedValue) ? this.prefer : prefer as String?,
-  );
+  ApiModelRouterSelectionPolicy _copyWith({Object? prefer = sdkOmittedValue}) =>
+      ApiModelRouterSelectionPolicy(
+        prefer: identical(prefer, sdkOmittedValue)
+            ? this.prefer
+            : prefer as String?,
+      );
 
   factory ApiModelRouterSelectionPolicy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiModelRouterSelectionPolicy(
-    prefer: json['prefer'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiModelRouterSelectionPolicy(
+            prefer: json['prefer'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (prefer case final value?) 'prefer': value,
-  };
+        if (prefer case final value?) 'prefer': value,
+      };
 }

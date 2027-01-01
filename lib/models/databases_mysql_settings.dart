@@ -13,21 +13,29 @@ class MysqlSettings implements SdkJsonModel {
 
   const MysqlSettings({required this.authPlugin});
 
-  MysqlSettings Function({MysqlSettingsAuthPlugin authPlugin}) get copyWith => _copyWith;
+  MysqlSettings Function({MysqlSettingsAuthPlugin authPlugin}) get copyWith =>
+      _copyWith;
 
-  MysqlSettings _copyWith({Object? authPlugin = sdkOmittedValue}) => MysqlSettings(
-    authPlugin: identical(authPlugin, sdkOmittedValue) ? this.authPlugin : authPlugin as MysqlSettingsAuthPlugin,
-  );
+  MysqlSettings _copyWith({Object? authPlugin = sdkOmittedValue}) =>
+      MysqlSettings(
+        authPlugin: identical(authPlugin, sdkOmittedValue)
+            ? this.authPlugin
+            : authPlugin as MysqlSettingsAuthPlugin,
+      );
 
-  factory MysqlSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MysqlSettings(
-    authPlugin: sdkRequired<MysqlSettingsAuthPlugin>(
-      json['auth_plugin'] != null ? MysqlSettingsAuthPlugin.fromJson(json['auth_plugin'] as String) : null,
-      'auth_plugin',
-    ),
-  ), json);
+  factory MysqlSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MysqlSettings(
+        authPlugin: sdkRequired<MysqlSettingsAuthPlugin>(
+          json['auth_plugin'] != null
+              ? MysqlSettingsAuthPlugin.fromJson(json['auth_plugin'] as String)
+              : null,
+          'auth_plugin',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'auth_plugin': authPlugin.toJson(),
-  };
+        'auth_plugin': authPlugin.toJson(),
+      };
 }

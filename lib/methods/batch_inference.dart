@@ -22,7 +22,8 @@ Future<BatchFileCreateResponse> inferenceCreateBatchFile(ClientConfig config,
           config: config,
           body: {'file_name': fileName},
           operationId: 'inferenceCreateBatchFile',
-          fromJsonRaw: (value) => BatchFileCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BatchFileCreateResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -31,7 +32,8 @@ Future<BatchFileCreateResponse> inferenceCreateBatchFile(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -58,11 +60,11 @@ Future<void> inferenceUploadBatchFile(ClientConfig config,
           operationId: 'inferenceUploadBatchFile',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -115,7 +117,8 @@ Future<Batch> inferenceCreateBatch(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -144,14 +147,16 @@ Future<BatchListResponse> inferenceListBatches(ClientConfig config,
           config: config,
           query: {'after': after, 'limit': limit, 'status': status},
           operationId: 'inferenceListBatches',
-          fromJsonRaw: (value) => BatchListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BatchListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -164,28 +169,29 @@ Future<BatchListResponse> inferenceListBatches(ClientConfig config,
 /// [limit] Maximum number of batches to return per page.
 /// [status] Optional filter restricting results to batches in the given
 ///   lifecycle state.
-Stream<Batch> inferenceListBatchesPaginated(
-  ClientConfig config,
-  {String? after, int? limit, InferenceListBatchesStatus? status, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in inferenceListBatchesPages(
-      config,
-      after: after,
-      limit: limit,
-      status: status,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<Batch> inferenceListBatchesPaginated(ClientConfig config,
+    {String? after,
+    int? limit,
+    InferenceListBatchesStatus? status,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in inferenceListBatchesPages(
+    config,
+    after: after,
+    limit: limit,
+    status: status,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [inferenceListBatchesPaginated], each with the answer it came in.
 Stream<SdkPage<BatchListResponse, Batch>> inferenceListBatchesPages(
-  ClientConfig config,
-  {String? after, int? limit, InferenceListBatchesStatus? status, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {String? after,
+    int? limit,
+    InferenceListBatchesStatus? status,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = after;
   while (true) {
     final sdkPage = await inferenceListBatches(
@@ -220,13 +226,13 @@ Future<Batch> inferenceGetBatch(ClientConfig config,
           fromJsonRaw: (value) => Batch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -244,17 +250,18 @@ Future<BatchResultsResponse> inferenceGetBatchResults(ClientConfig config,
           '/v1/batches/${SdkUtils.pathSegment('batch_id', batchId)}/results',
           config: config,
           operationId: 'inferenceGetBatchResults',
-          fromJsonRaw: (value) => BatchResultsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              BatchResultsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -276,13 +283,13 @@ Future<Batch> inferenceCancelBatch(ClientConfig config,
           fromJsonRaw: (value) => Batch.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

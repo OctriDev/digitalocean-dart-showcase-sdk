@@ -9,21 +9,31 @@ class AlertInstanceResponse implements SdkJsonModel {
 
   const AlertInstanceResponse({required this.alertInstance});
 
-  AlertInstanceResponse Function({AlertInstance alertInstance}) get copyWith => _copyWith;
+  AlertInstanceResponse Function({AlertInstance alertInstance}) get copyWith =>
+      _copyWith;
 
-  AlertInstanceResponse _copyWith({Object? alertInstance = sdkOmittedValue}) => AlertInstanceResponse(
-    alertInstance: identical(alertInstance, sdkOmittedValue) ? this.alertInstance : alertInstance as AlertInstance,
-  );
+  AlertInstanceResponse _copyWith({Object? alertInstance = sdkOmittedValue}) =>
+      AlertInstanceResponse(
+        alertInstance: identical(alertInstance, sdkOmittedValue)
+            ? this.alertInstance
+            : alertInstance as AlertInstance,
+      );
 
-  factory AlertInstanceResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AlertInstanceResponse(
-    alertInstance: sdkRequired<AlertInstance>(
-      json['alert_instance'] != null ? AlertInstance.fromJson(json['alert_instance'] as Map<String, dynamic>) : null,
-      'alert_instance',
-    ),
-  ), json);
+  factory AlertInstanceResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AlertInstanceResponse(
+            alertInstance: sdkRequired<AlertInstance>(
+              json['alert_instance'] != null
+                  ? AlertInstance.fromJson(
+                      json['alert_instance'] as Map<String, dynamic>)
+                  : null,
+              'alert_instance',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'alert_instance': alertInstance.toJson(),
-  };
+        'alert_instance': alertInstance.toJson(),
+      };
 }

@@ -10,23 +10,27 @@ class ApiCancelKnowledgeBaseIndexingJobInputPublic implements SdkJsonModel {
 
   const ApiCancelKnowledgeBaseIndexingJobInputPublic({this.uuid});
 
-  ApiCancelKnowledgeBaseIndexingJobInputPublic Function({String? uuid}) get copyWith => _copyWith;
+  ApiCancelKnowledgeBaseIndexingJobInputPublic Function({String? uuid})
+      get copyWith => _copyWith;
 
   ApiCancelKnowledgeBaseIndexingJobInputPublic _copyWith(
-    {Object? uuid = sdkOmittedValue}
-  ) => ApiCancelKnowledgeBaseIndexingJobInputPublic(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+          {Object? uuid = sdkOmittedValue}) =>
+      ApiCancelKnowledgeBaseIndexingJobInputPublic(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiCancelKnowledgeBaseIndexingJobInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCancelKnowledgeBaseIndexingJobInputPublic(
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiCancelKnowledgeBaseIndexingJobInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCancelKnowledgeBaseIndexingJobInputPublic(
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// CancelKnowledgeBaseIndexingJobOutput description
@@ -36,23 +40,30 @@ class ApiCancelKnowledgeBaseIndexingJobOutput implements SdkJsonModel {
 
   const ApiCancelKnowledgeBaseIndexingJobOutput({this.job});
 
-  ApiCancelKnowledgeBaseIndexingJobOutput Function({ApiIndexingJob? job}) get copyWith => _copyWith;
+  ApiCancelKnowledgeBaseIndexingJobOutput Function({ApiIndexingJob? job})
+      get copyWith => _copyWith;
 
   ApiCancelKnowledgeBaseIndexingJobOutput _copyWith(
-    {Object? job = sdkOmittedValue}
-  ) => ApiCancelKnowledgeBaseIndexingJobOutput(
-    job: identical(job, sdkOmittedValue) ? this.job : job as ApiIndexingJob?,
-  );
+          {Object? job = sdkOmittedValue}) =>
+      ApiCancelKnowledgeBaseIndexingJobOutput(
+        job:
+            identical(job, sdkOmittedValue) ? this.job : job as ApiIndexingJob?,
+      );
 
-  factory ApiCancelKnowledgeBaseIndexingJobOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCancelKnowledgeBaseIndexingJobOutput(
-    job: json['job'] != null ? ApiIndexingJob.fromJson(json['job'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiCancelKnowledgeBaseIndexingJobOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCancelKnowledgeBaseIndexingJobOutput(
+            job: json['job'] != null
+                ? ApiIndexingJob.fromJson(json['job'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (job case final value?) 'job': value.toJson(),
-  };
+        if (job case final value?) 'job': value.toJson(),
+      };
 }
 
 class ApiCancelModelEvaluationRunInputPublic implements SdkJsonModel {
@@ -64,23 +75,29 @@ class ApiCancelModelEvaluationRunInputPublic implements SdkJsonModel {
 
   const ApiCancelModelEvaluationRunInputPublic({this.evalRunUuid});
 
-  ApiCancelModelEvaluationRunInputPublic Function({String? evalRunUuid}) get copyWith => _copyWith;
+  ApiCancelModelEvaluationRunInputPublic Function({String? evalRunUuid})
+      get copyWith => _copyWith;
 
   ApiCancelModelEvaluationRunInputPublic _copyWith(
-    {Object? evalRunUuid = sdkOmittedValue}
-  ) => ApiCancelModelEvaluationRunInputPublic(
-    evalRunUuid: identical(evalRunUuid, sdkOmittedValue) ? this.evalRunUuid : evalRunUuid as String?,
-  );
+          {Object? evalRunUuid = sdkOmittedValue}) =>
+      ApiCancelModelEvaluationRunInputPublic(
+        evalRunUuid: identical(evalRunUuid, sdkOmittedValue)
+            ? this.evalRunUuid
+            : evalRunUuid as String?,
+      );
 
-  factory ApiCancelModelEvaluationRunInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCancelModelEvaluationRunInputPublic(
-    evalRunUuid: json['eval_run_uuid'] as String?,
-  ), json);
+  factory ApiCancelModelEvaluationRunInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCancelModelEvaluationRunInputPublic(
+            evalRunUuid: json['eval_run_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evalRunUuid case final value?) 'eval_run_uuid': value,
-  };
+        if (evalRunUuid case final value?) 'eval_run_uuid': value,
+      };
 }
 
 class ApiCancelModelEvaluationRunOutput implements SdkJsonModel {
@@ -89,21 +106,32 @@ class ApiCancelModelEvaluationRunOutput implements SdkJsonModel {
 
   const ApiCancelModelEvaluationRunOutput({this.run});
 
-  ApiCancelModelEvaluationRunOutput Function({ApiModelEvaluationRunSummary? run}) get copyWith => _copyWith;
+  ApiCancelModelEvaluationRunOutput Function(
+      {ApiModelEvaluationRunSummary? run}) get copyWith => _copyWith;
 
-  ApiCancelModelEvaluationRunOutput _copyWith({Object? run = sdkOmittedValue}) => ApiCancelModelEvaluationRunOutput(
-    run: identical(run, sdkOmittedValue) ? this.run : run as ApiModelEvaluationRunSummary?,
-  );
+  ApiCancelModelEvaluationRunOutput _copyWith(
+          {Object? run = sdkOmittedValue}) =>
+      ApiCancelModelEvaluationRunOutput(
+        run: identical(run, sdkOmittedValue)
+            ? this.run
+            : run as ApiModelEvaluationRunSummary?,
+      );
 
-  factory ApiCancelModelEvaluationRunOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCancelModelEvaluationRunOutput(
-    run: json['run'] != null ? ApiModelEvaluationRunSummary.fromJson(json['run'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiCancelModelEvaluationRunOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCancelModelEvaluationRunOutput(
+            run: json['run'] != null
+                ? ApiModelEvaluationRunSummary.fromJson(
+                    json['run'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (run case final value?) 'run': value.toJson(),
-  };
+        if (run case final value?) 'run': value.toJson(),
+      };
 }
 
 /// Public parameters for cancelling a simulation run.
@@ -113,21 +141,29 @@ class ApiCancelSimulationRunInputPublic implements SdkJsonModel {
 
   const ApiCancelSimulationRunInputPublic({this.runUuid});
 
-  ApiCancelSimulationRunInputPublic Function({String? runUuid}) get copyWith => _copyWith;
+  ApiCancelSimulationRunInputPublic Function({String? runUuid}) get copyWith =>
+      _copyWith;
 
-  ApiCancelSimulationRunInputPublic _copyWith({Object? runUuid = sdkOmittedValue}) => ApiCancelSimulationRunInputPublic(
-    runUuid: identical(runUuid, sdkOmittedValue) ? this.runUuid : runUuid as String?,
-  );
+  ApiCancelSimulationRunInputPublic _copyWith(
+          {Object? runUuid = sdkOmittedValue}) =>
+      ApiCancelSimulationRunInputPublic(
+        runUuid: identical(runUuid, sdkOmittedValue)
+            ? this.runUuid
+            : runUuid as String?,
+      );
 
-  factory ApiCancelSimulationRunInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCancelSimulationRunInputPublic(
-    runUuid: json['run_uuid'] as String?,
-  ), json);
+  factory ApiCancelSimulationRunInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCancelSimulationRunInputPublic(
+            runUuid: json['run_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (runUuid case final value?) 'run_uuid': value,
-  };
+        if (runUuid case final value?) 'run_uuid': value,
+      };
 }
 
 /// Output for cancelling a simulation run.
@@ -137,21 +173,29 @@ class ApiCancelSimulationRunOutput implements SdkJsonModel {
 
   const ApiCancelSimulationRunOutput({this.simulationRun});
 
-  ApiCancelSimulationRunOutput Function({ApiSimulationRun? simulationRun}) get copyWith => _copyWith;
+  ApiCancelSimulationRunOutput Function({ApiSimulationRun? simulationRun})
+      get copyWith => _copyWith;
 
-  ApiCancelSimulationRunOutput _copyWith({Object? simulationRun = sdkOmittedValue}) => ApiCancelSimulationRunOutput(
-    simulationRun: identical(simulationRun, sdkOmittedValue) ? this.simulationRun : simulationRun as ApiSimulationRun?,
-  );
+  ApiCancelSimulationRunOutput _copyWith(
+          {Object? simulationRun = sdkOmittedValue}) =>
+      ApiCancelSimulationRunOutput(
+        simulationRun: identical(simulationRun, sdkOmittedValue)
+            ? this.simulationRun
+            : simulationRun as ApiSimulationRun?,
+      );
 
   factory ApiCancelSimulationRunOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCancelSimulationRunOutput(
-    simulationRun: json['simulation_run'] != null ? ApiSimulationRun.fromJson(
-      json['simulation_run'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiCancelSimulationRunOutput(
+            simulationRun: json['simulation_run'] != null
+                ? ApiSimulationRun.fromJson(
+                    json['simulation_run'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (simulationRun case final value?) 'simulation_run': value.toJson(),
-  };
+        if (simulationRun case final value?) 'simulation_run': value.toJson(),
+      };
 }

@@ -8,19 +8,30 @@ class Toolkit implements SdkJsonModel {
   /// Provider ID. For one of your team's MCP servers it is normally the server's `serverRef`; `provider_kind` tells the
   /// two kinds apart.
   final String? id;
+
   /// Human-readable provider name.
   final String? name;
+
   /// Provider description.
   final String? description;
+
   /// Distinct categories of the provider's released tools, sorted.
   final List<String>? categories;
+
   /// When the provider was added.
   final String? createdAt;
+
   /// Classifies the provider, for example `managed_api` or `byo_mcp` (one of your team's MCP servers). It is the same
   /// value as PublicToolDefinition.provider_kind for the provider's tools.
   final String? providerKind;
 
-  const Toolkit({this.id, this.name, this.description, this.categories, this.createdAt, this.providerKind});
+  const Toolkit(
+      {this.id,
+      this.name,
+      this.description,
+      this.categories,
+      this.createdAt,
+      this.providerKind});
 
   Toolkit Function({
     String? id,
@@ -38,31 +49,43 @@ class Toolkit implements SdkJsonModel {
     Object? categories = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? providerKind = sdkOmittedValue,
-  }) => Toolkit(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    categories: identical(categories, sdkOmittedValue) ? this.categories : categories as List<String>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    providerKind: identical(providerKind, sdkOmittedValue) ? this.providerKind : providerKind as String?,
-  );
+  }) =>
+      Toolkit(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        categories: identical(categories, sdkOmittedValue)
+            ? this.categories
+            : categories as List<String>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        providerKind: identical(providerKind, sdkOmittedValue)
+            ? this.providerKind
+            : providerKind as String?,
+      );
 
-  factory Toolkit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Toolkit(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    categories: (json['categories'] as List?)?.map((e) => e as String).toList(),
-    createdAt: json['created_at'] as String?,
-    providerKind: json['provider_kind'] as String?,
-  ), json);
+  factory Toolkit.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Toolkit(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        categories:
+            (json['categories'] as List?)?.map((e) => e as String).toList(),
+        createdAt: json['created_at'] as String?,
+        providerKind: json['provider_kind'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (categories case final value?) 'categories': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (providerKind case final value?) 'provider_kind': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (categories case final value?) 'categories': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (providerKind case final value?) 'provider_kind': value,
+      };
 }

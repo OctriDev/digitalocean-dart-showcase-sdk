@@ -7,8 +7,10 @@ part of 'action_gateway_list.dart';
 class ListToolHealthResponse implements SdkJsonModel {
   /// When the metrics were computed and the window they cover.
   final HealthSnapshot? snapshot;
+
   /// Tools sorted by provider, then tool slug.
   final List<ToolHealth>? tools;
+
   /// Paging applied to this response and the total number of tools.
   final Pagination? pagination;
 
@@ -24,22 +26,41 @@ class ListToolHealthResponse implements SdkJsonModel {
     Object? snapshot = sdkOmittedValue,
     Object? tools = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => ListToolHealthResponse(
-    snapshot: identical(snapshot, sdkOmittedValue) ? this.snapshot : snapshot as HealthSnapshot?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<ToolHealth>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as Pagination?,
-  );
+  }) =>
+      ListToolHealthResponse(
+        snapshot: identical(snapshot, sdkOmittedValue)
+            ? this.snapshot
+            : snapshot as HealthSnapshot?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<ToolHealth>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as Pagination?,
+      );
 
-  factory ListToolHealthResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListToolHealthResponse(
-    snapshot: json['snapshot'] != null ? HealthSnapshot.fromJson(json['snapshot'] as Map<String, dynamic>) : null,
-    tools: (json['tools'] as List?)?.map((e) => ToolHealth.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ListToolHealthResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListToolHealthResponse(
+            snapshot: json['snapshot'] != null
+                ? HealthSnapshot.fromJson(
+                    json['snapshot'] as Map<String, dynamic>)
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) => ToolHealth.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? Pagination.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshot case final value?) 'snapshot': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (snapshot case final value?) 'snapshot': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

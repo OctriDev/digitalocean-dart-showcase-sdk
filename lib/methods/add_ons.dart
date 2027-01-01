@@ -13,14 +13,15 @@ Future<AddonsGetApp> addonsGetApp(ClientConfig config,
   return (await sdkRequest<AddonsGetApp>('GET', '/v2/add-ons/apps',
           config: config,
           operationId: 'addonsGetApp',
-          fromJsonRaw: (value) => AddonsGetApp.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AddonsGetApp.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -31,20 +32,22 @@ Future<AddonsGetApp> addonsGetApp(ClientConfig config,
 ///   requested.
 Future<AddonsGetAppMetadata> addonsGetAppMetadata(ClientConfig config,
     {required String appSlug, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AddonsGetAppMetadata>('GET',
+  return (await sdkRequest<AddonsGetAppMetadata>(
+          'GET',
           '/v2/add-ons/apps/${SdkUtils.pathSegment('app_slug', appSlug)}'
               '/metadata',
           config: config,
           operationId: 'addonsGetAppMetadata',
-          fromJsonRaw: (value) => AddonsGetAppMetadata.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AddonsGetAppMetadata.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -54,14 +57,15 @@ Future<AddonsList> addonsList(ClientConfig config,
   return (await sdkRequest<AddonsList>('GET', '/v2/add-ons/saas',
           config: config,
           operationId: 'addonsList',
-          fromJsonRaw: (value) => AddonsList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AddonsList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -98,13 +102,15 @@ Future<AddonsCreate> addonsCreate(ClientConfig config,
             'fleet_uuid': SdkUtils.optional(fleetUuid)
           },
           operationId: 'addonsCreate',
-          fromJsonRaw: (value) => AddonsCreate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AddonsCreate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -115,20 +121,22 @@ Future<AddonsCreate> addonsCreate(ClientConfig config,
 /// [resourceUuid] The UUID of the add-on resource to retrieve.
 Future<AddonsGet> addonsGet(ClientConfig config,
     {required String resourceUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AddonsGet>('GET',
+  return (await sdkRequest<AddonsGet>(
+          'GET',
           '/v2/add-ons/saas'
               '/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
           config: config,
           operationId: 'addonsGet',
-          fromJsonRaw: (value) => AddonsGet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AddonsGet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -141,7 +149,8 @@ Future<void> addonsDelete(ClientConfig config,
     {required String resourceUuid, RequestOptions? requestOptions}) async {
   sdkValidateUuid('resource_uuid', resourceUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/add-ons/saas'
               '/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
           config: config,
@@ -149,12 +158,12 @@ Future<void> addonsDelete(ClientConfig config,
           operationId: 'addonsDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -167,20 +176,23 @@ Future<AddonsUpdate> addonsPatch(ClientConfig config,
     {required String resourceUuid,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AddonsUpdate>('PATCH',
+  return (await sdkRequest<AddonsUpdate>(
+          'PATCH',
           '/v2/add-ons/saas'
               '/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}',
           config: config,
           body: {'name': name},
           operationId: 'addonsPatch',
-          fromJsonRaw: (value) => AddonsUpdate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AddonsUpdate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -196,20 +208,23 @@ Future<AddonsUpdate> addonsPatchPlan(ClientConfig config,
     {required String resourceUuid,
     required String planSlug,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AddonsUpdate>('PATCH',
+  return (await sdkRequest<AddonsUpdate>(
+          'PATCH',
           '/v2/add-ons/saas'
               '/${SdkUtils.pathSegment('resource_uuid', resourceUuid)}/plan',
           config: config,
           body: {'plan_slug': planSlug},
           operationId: 'addonsPatchPlan',
-          fromJsonRaw: (value) => AddonsUpdate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AddonsUpdate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

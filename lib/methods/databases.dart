@@ -14,15 +14,16 @@ Future<Options> databasesListOptions(ClientConfig config,
   return (await sdkRequest<Options>('GET', '/v2/databases/options',
           config: config,
           operationId: 'databasesListOptions',
-          fromJsonRaw: (value) => Options.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Options.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -43,14 +44,16 @@ Future<DatabaseClusters> databasesListClusters(ClientConfig config,
           config: config,
           query: {'tag_name': tagName},
           operationId: 'databasesListClusters',
-          fromJsonRaw: (value) => DatabaseClusters.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseClusters.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -156,11 +159,13 @@ Future<DatabaseClusterResponse> databasesCreateCluster(ClientConfig config,
             'private_network_uuid': SdkUtils.optional(privateNetworkUuid),
             'tags': SdkUtils.optional(tags),
             'ui_connection': SdkUtils.optional(uiConnection),
-            'schema_registry_connection': SdkUtils.optional(schemaRegistryConnection),
+            'schema_registry_connection':
+                SdkUtils.optional(schemaRegistryConnection),
             'connection': SdkUtils.optional(connection),
             'private_connection': SdkUtils.optional(privateConnection),
             'standby_connection': SdkUtils.optional(standbyConnection),
-            'standby_private_connection': SdkUtils.optional(standbyPrivateConnection),
+            'standby_private_connection':
+                SdkUtils.optional(standbyPrivateConnection),
             'maintenance_window': SdkUtils.optional(maintenanceWindow),
             'project_id': SdkUtils.optional(projectId),
             'rules': SdkUtils.optional(rules),
@@ -170,14 +175,16 @@ Future<DatabaseClusterResponse> databasesCreateCluster(ClientConfig config,
             'backup_restore': SdkUtils.optional(backupRestore)
           },
           operationId: 'databasesCreateCluster',
-          fromJsonRaw: (value) => DatabaseClusterResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseClusterResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -195,20 +202,22 @@ Future<DatabaseClusterResponse> databasesGetCluster(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseClusterResponse>('GET',
+  return (await sdkRequest<DatabaseClusterResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}',
           config: config,
           operationId: 'databasesGetCluster',
-          fromJsonRaw: (value) => DatabaseClusterResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseClusterResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -221,7 +230,8 @@ Future<void> databasesDestroyCluster(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}',
           config: config,
@@ -229,12 +239,12 @@ Future<void> databasesDestroyCluster(ClientConfig config,
           operationId: 'databasesDestroyCluster',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -248,21 +258,23 @@ Future<DatabaseConfigResponse> databasesGetConfig(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseConfigResponse>('GET',
+  return (await sdkRequest<DatabaseConfigResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/config',
           config: config,
           operationId: 'databasesGetConfig',
-          fromJsonRaw: (value) => DatabaseConfigResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseConfigResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -280,7 +292,8 @@ Future<void> databasesPatchConfig(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PATCH',
+  return (await sdkRequest<void>(
+          'PATCH',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/config',
@@ -294,7 +307,8 @@ Future<void> databasesPatchConfig(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -309,21 +323,23 @@ Future<CaResponse> databasesGetCa(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<CaResponse>('GET',
+  return (await sdkRequest<CaResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/ca',
           config: config,
           operationId: 'databasesGetCa',
-          fromJsonRaw: (value) => CaResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              CaResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -336,21 +352,23 @@ Future<OnlineMigration> databasesGetMigrationStatus(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<OnlineMigration>('GET',
+  return (await sdkRequest<OnlineMigration>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/online-migration',
           config: config,
           operationId: 'databasesGetMigrationStatus',
-          fromJsonRaw: (value) => OnlineMigration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OnlineMigration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -380,7 +398,8 @@ Future<OnlineMigration> databasesUpdateOnlineMigration(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<OnlineMigration>('PUT',
+  return (await sdkRequest<OnlineMigration>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/online-migration',
@@ -391,14 +410,16 @@ Future<OnlineMigration> databasesUpdateOnlineMigration(ClientConfig config,
             'ignore_dbs': SdkUtils.optional(ignoreDbs)
           },
           operationId: 'databasesUpdateOnlineMigration',
-          fromJsonRaw: (value) => OnlineMigration.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OnlineMigration.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -415,7 +436,8 @@ Future<void> databasesDeleteOnlineMigration(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/online-migration'
@@ -425,12 +447,12 @@ Future<void> databasesDeleteOnlineMigration(ClientConfig config,
           operationId: 'databasesDeleteOnlineMigration',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -448,7 +470,8 @@ Future<void> databasesUpdateRegion(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/migrate',
@@ -462,7 +485,8 @@ Future<void> databasesUpdateRegion(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -489,7 +513,8 @@ Future<void> databasesUpdateClusterSize(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/resize',
@@ -507,7 +532,8 @@ Future<void> databasesUpdateClusterSize(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -521,21 +547,23 @@ Future<FirewallRulesResponse> databasesListFirewallRules(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<FirewallRulesResponse>('GET',
+  return (await sdkRequest<FirewallRulesResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/firewall',
           config: config,
           operationId: 'databasesListFirewallRules',
-          fromJsonRaw: (value) => FirewallRulesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              FirewallRulesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -559,7 +587,8 @@ Future<void> databasesUpdateFirewallRules(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/firewall',
@@ -573,7 +602,8 @@ Future<void> databasesUpdateFirewallRules(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -587,21 +617,23 @@ Future<DoSettingsResponse> databasesGetDoSettings(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DoSettingsResponse>('GET',
+  return (await sdkRequest<DoSettingsResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/do_settings',
           config: config,
           operationId: 'databasesGetDoSettings',
-          fromJsonRaw: (value) => DoSettingsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DoSettingsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -620,7 +652,8 @@ Future<void> databasesUpdateDoSettings(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/do_settings',
@@ -636,7 +669,8 @@ Future<void> databasesUpdateDoSettings(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -656,7 +690,8 @@ Future<void> databasesUpdateMaintenanceWindow(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/maintenance',
@@ -670,7 +705,8 @@ Future<void> databasesUpdateMaintenanceWindow(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -685,7 +721,8 @@ Future<void> databasesInstallUpdate(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/install_update',
@@ -694,12 +731,12 @@ Future<void> databasesInstallUpdate(ClientConfig config,
           operationId: 'databasesInstallUpdate',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -714,21 +751,23 @@ Future<DatabaseBackups> databasesListBackups(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseBackups>('GET',
+  return (await sdkRequest<DatabaseBackups>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/backups',
           config: config,
           operationId: 'databasesListBackups',
-          fromJsonRaw: (value) => DatabaseBackups.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseBackups.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -743,21 +782,23 @@ Future<DatabaseReplicas> databasesListReplicas(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseReplicas>('GET',
+  return (await sdkRequest<DatabaseReplicas>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/replicas',
           config: config,
           operationId: 'databasesListReplicas',
-          fromJsonRaw: (value) => DatabaseReplicas.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseReplicas.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -806,7 +847,8 @@ Future<DatabaseReplicaResponse> databasesCreateReplica(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseReplicaResponse>('POST',
+  return (await sdkRequest<DatabaseReplicaResponse>(
+          'POST',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/replicas',
@@ -823,14 +865,16 @@ Future<DatabaseReplicaResponse> databasesCreateReplica(ClientConfig config,
             'do_settings': SdkUtils.optional(doSettings)
           },
           operationId: 'databasesCreateReplica',
-          fromJsonRaw: (value) => DatabaseReplicaResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseReplicaResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -844,21 +888,23 @@ Future<EventsLogsResponse> databasesListEventsLogs(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<EventsLogsResponse>('GET',
+  return (await sdkRequest<EventsLogsResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/events',
           config: config,
           operationId: 'databasesListEventsLogs',
-          fromJsonRaw: (value) => EventsLogsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              EventsLogsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -875,21 +921,23 @@ Future<DatabaseReplicaResponse> databasesGetReplica(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseReplicaResponse>('GET',
+  return (await sdkRequest<DatabaseReplicaResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}',
           config: config,
           operationId: 'databasesGetReplica',
-          fromJsonRaw: (value) => DatabaseReplicaResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseReplicaResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -906,7 +954,8 @@ Future<void> databasesDestroyReplica(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}',
@@ -915,12 +964,12 @@ Future<void> databasesDestroyReplica(ClientConfig config,
           operationId: 'databasesDestroyReplica',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -937,7 +986,8 @@ Future<void> databasesPromoteReplica(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/replicas/${SdkUtils.pathSegment('replica_name', replicaName)}'
@@ -947,12 +997,12 @@ Future<void> databasesPromoteReplica(ClientConfig config,
           operationId: 'databasesPromoteReplica',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -971,7 +1021,8 @@ Future<Users> databasesListUsers(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<Users>('GET',
+  return (await sdkRequest<Users>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/users',
@@ -980,12 +1031,12 @@ Future<Users> databasesListUsers(ClientConfig config,
           fromJsonRaw: (value) => Users.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1019,7 +1070,8 @@ Future<UserResponse> databasesAddUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<UserResponse>('POST',
+  return (await sdkRequest<UserResponse>(
+          'POST',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/users',
@@ -1031,14 +1083,16 @@ Future<UserResponse> databasesAddUser(ClientConfig config,
             'readonly': SdkUtils.optional(readonly)
           },
           operationId: 'databasesAddUser',
-          fromJsonRaw: (value) => UserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UserResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1060,21 +1114,23 @@ Future<UserResponse> databasesGetUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<UserResponse>('GET',
+  return (await sdkRequest<UserResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/users/${SdkUtils.pathSegment('username', username)}',
           config: config,
           operationId: 'databasesGetUser',
-          fromJsonRaw: (value) => UserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UserResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1090,7 +1146,8 @@ Future<void> databasesDeleteUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/users/${SdkUtils.pathSegment('username', username)}',
@@ -1099,12 +1156,12 @@ Future<void> databasesDeleteUser(ClientConfig config,
           operationId: 'databasesDeleteUser',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1133,14 +1190,16 @@ Future<UserResponse> databasesUpdateUser(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<UserResponse>('PUT',
+  return (await sdkRequest<UserResponse>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/users/${SdkUtils.pathSegment('username', username)}',
           config: config,
           body: {'settings': settings},
           operationId: 'databasesUpdateUser',
-          fromJsonRaw: (value) => UserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UserResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -1148,7 +1207,8 @@ Future<UserResponse> databasesUpdateUser(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1172,21 +1232,24 @@ Future<UserResponse> databasesResetAuth(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<UserResponse>('POST',
+  return (await sdkRequest<UserResponse>(
+          'POST',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/users/${SdkUtils.pathSegment('username', username)}/reset_auth',
           config: config,
           body: {'mysql_settings': SdkUtils.optional(mysqlSettings)},
           operationId: 'databasesResetAuth',
-          fromJsonRaw: (value) => UserResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UserResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1201,21 +1264,23 @@ Future<Databases> databasesList(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<Databases>('GET',
+  return (await sdkRequest<Databases>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/dbs',
           config: config,
           operationId: 'databasesList',
-          fromJsonRaw: (value) => Databases.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Databases.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1231,21 +1296,24 @@ Future<DatabaseResponse> databasesAdd(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseResponse>('POST',
+  return (await sdkRequest<DatabaseResponse>(
+          'POST',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/dbs',
           config: config,
           body: {'name': name},
           operationId: 'databasesAdd',
-          fromJsonRaw: (value) => DatabaseResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1263,21 +1331,23 @@ Future<DatabaseResponse> databasesGet(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseResponse>('GET',
+  return (await sdkRequest<DatabaseResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/dbs/${SdkUtils.pathSegment('database_name', databaseName)}',
           config: config,
           operationId: 'databasesGet',
-          fromJsonRaw: (value) => DatabaseResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1293,7 +1363,8 @@ Future<void> databasesDelete(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/dbs/${SdkUtils.pathSegment('database_name', databaseName)}',
@@ -1302,12 +1373,12 @@ Future<void> databasesDelete(ClientConfig config,
           operationId: 'databasesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1321,21 +1392,23 @@ Future<ConnectionPools> databasesListConnectionPools(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<ConnectionPools>('GET',
+  return (await sdkRequest<ConnectionPools>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/pools',
           config: config,
           operationId: 'databasesListConnectionPools',
-          fromJsonRaw: (value) => ConnectionPools.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConnectionPools.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1380,7 +1453,8 @@ Future<ConnectionPoolResponse> databasesAddConnectionPool(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<ConnectionPoolResponse>('POST',
+  return (await sdkRequest<ConnectionPoolResponse>(
+          'POST',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/pools',
@@ -1394,17 +1468,20 @@ Future<ConnectionPoolResponse> databasesAddConnectionPool(ClientConfig config,
             'connection': SdkUtils.optional(connection),
             'private_connection': SdkUtils.optional(privateConnection),
             'standby_connection': SdkUtils.optional(standbyConnection),
-            'standby_private_connection': SdkUtils.optional(standbyPrivateConnection)
+            'standby_private_connection':
+                SdkUtils.optional(standbyPrivateConnection)
           },
           operationId: 'databasesAddConnectionPool',
-          fromJsonRaw: (value) => ConnectionPoolResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConnectionPoolResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1420,21 +1497,23 @@ Future<ConnectionPoolResponse> databasesGetConnectionPool(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<ConnectionPoolResponse>('GET',
+  return (await sdkRequest<ConnectionPoolResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
           config: config,
           operationId: 'databasesGetConnectionPool',
-          fromJsonRaw: (value) => ConnectionPoolResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ConnectionPoolResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1465,7 +1544,8 @@ Future<void> databasesUpdateConnectionPool(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
@@ -1484,7 +1564,8 @@ Future<void> databasesUpdateConnectionPool(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1501,7 +1582,8 @@ Future<void> databasesDeleteConnectionPool(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/pools/${SdkUtils.pathSegment('pool_name', poolName)}',
@@ -1510,12 +1592,12 @@ Future<void> databasesDeleteConnectionPool(ClientConfig config,
           operationId: 'databasesDeleteConnectionPool',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1529,21 +1611,23 @@ Future<EvictionPolicyResponse> databasesGetEvictionPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<EvictionPolicyResponse>('GET',
+  return (await sdkRequest<EvictionPolicyResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/eviction_policy',
           config: config,
           operationId: 'databasesGetEvictionPolicy',
-          fromJsonRaw: (value) => EvictionPolicyResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              EvictionPolicyResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1565,7 +1649,8 @@ Future<void> databasesUpdateEvictionPolicy(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/eviction_policy',
@@ -1579,7 +1664,8 @@ Future<void> databasesUpdateEvictionPolicy(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1594,21 +1680,23 @@ Future<SqlMode> databasesGetSqlMode(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<SqlMode>('GET',
+  return (await sdkRequest<SqlMode>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/sql_mode',
           config: config,
           operationId: 'databasesGetSqlMode',
-          fromJsonRaw: (value) => SqlMode.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SqlMode.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1626,7 +1714,8 @@ Future<void> databasesUpdateSqlMode(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/sql_mode',
@@ -1640,7 +1729,8 @@ Future<void> databasesUpdateSqlMode(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1657,7 +1747,8 @@ Future<void> databasesUpdateMajorVersion(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/upgrade',
@@ -1671,7 +1762,8 @@ Future<void> databasesUpdateMajorVersion(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1685,21 +1777,23 @@ Future<Autoscale> databasesGetAutoscale(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<Autoscale>('GET',
+  return (await sdkRequest<Autoscale>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/autoscale',
           config: config,
           operationId: 'databasesGetAutoscale',
-          fromJsonRaw: (value) => Autoscale.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Autoscale.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1718,7 +1812,8 @@ Future<void> databasesUpdateAutoscale(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/autoscale',
@@ -1733,7 +1828,8 @@ Future<void> databasesUpdateAutoscale(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1747,21 +1843,23 @@ Future<KafkaTopics> databasesListKafkaTopics(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<KafkaTopics>('GET',
+  return (await sdkRequest<KafkaTopics>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/topics',
           config: config,
           operationId: 'databasesListKafkaTopics',
-          fromJsonRaw: (value) => KafkaTopics.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KafkaTopics.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1787,7 +1885,8 @@ Future<KafkaTopicResponse> databasesCreateKafkaTopic(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<KafkaTopicResponse>('POST',
+  return (await sdkRequest<KafkaTopicResponse>(
+          'POST',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/topics',
@@ -1799,14 +1898,16 @@ Future<KafkaTopicResponse> databasesCreateKafkaTopic(ClientConfig config,
             'config': SdkUtils.optional(config_)
           },
           operationId: 'databasesCreateKafkaTopic',
-          fromJsonRaw: (value) => KafkaTopicResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KafkaTopicResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1822,21 +1923,23 @@ Future<KafkaTopicResponse> databasesGetKafkaTopic(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<KafkaTopicResponse>('GET',
+  return (await sdkRequest<KafkaTopicResponse>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
           config: config,
           operationId: 'databasesGetKafkaTopic',
-          fromJsonRaw: (value) => KafkaTopicResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KafkaTopicResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1862,7 +1965,8 @@ Future<KafkaTopicResponse> databasesUpdateKafkaTopic(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<KafkaTopicResponse>('PUT',
+  return (await sdkRequest<KafkaTopicResponse>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
@@ -1873,14 +1977,16 @@ Future<KafkaTopicResponse> databasesUpdateKafkaTopic(ClientConfig config,
             'config': SdkUtils.optional(config_)
           },
           operationId: 'databasesUpdateKafkaTopic',
-          fromJsonRaw: (value) => KafkaTopicResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KafkaTopicResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1897,7 +2003,8 @@ Future<void> databasesDeleteKafkaTopic(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/topics/${SdkUtils.pathSegment('topic_name', topicName)}',
@@ -1906,12 +2013,12 @@ Future<void> databasesDeleteKafkaTopic(ClientConfig config,
           operationId: 'databasesDeleteKafkaTopic',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1923,21 +2030,23 @@ Future<Logsinks> databasesListLogsink(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<Logsinks>('GET',
+  return (await sdkRequest<Logsinks>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/logsink',
           config: config,
           operationId: 'databasesListLogsink',
-          fromJsonRaw: (value) => Logsinks.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Logsinks.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1962,7 +2071,8 @@ Future<Logsink> databasesCreateLogsink(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<Logsink>('POST',
+  return (await sdkRequest<Logsink>(
+          'POST',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/logsink',
@@ -1973,14 +2083,16 @@ Future<Logsink> databasesCreateLogsink(ClientConfig config,
             'config': config_
           },
           operationId: 'databasesCreateLogsink',
-          fromJsonRaw: (value) => Logsink.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Logsink.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1995,21 +2107,23 @@ Future<LogsinkSchema> databasesGetLogsink(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<LogsinkSchema>('GET',
+  return (await sdkRequest<LogsinkSchema>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
           config: config,
           operationId: 'databasesGetLogsink',
-          fromJsonRaw: (value) => LogsinkSchema.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              LogsinkSchema.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2028,7 +2142,8 @@ Future<void> databasesUpdateLogsink(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('PUT',
+  return (await sdkRequest<void>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
@@ -2042,7 +2157,8 @@ Future<void> databasesUpdateLogsink(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2058,7 +2174,8 @@ Future<void> databasesDeleteLogsink(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/logsink/${SdkUtils.pathSegment('logsink_id', logsinkId)}',
@@ -2067,12 +2184,12 @@ Future<void> databasesDeleteLogsink(ClientConfig config,
           operationId: 'databasesDeleteLogsink',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2084,21 +2201,23 @@ Future<KafkaSchemas> databasesListKafkaSchemas(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<KafkaSchemas>('GET',
+  return (await sdkRequest<KafkaSchemas>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry',
           config: config,
           operationId: 'databasesListKafkaSchemas',
-          fromJsonRaw: (value) => KafkaSchemas.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KafkaSchemas.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2117,7 +2236,8 @@ Future<KafkaSchema> databasesCreateKafkaSchema(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<KafkaSchema>('POST',
+  return (await sdkRequest<KafkaSchema>(
+          'POST',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry',
@@ -2128,14 +2248,16 @@ Future<KafkaSchema> databasesCreateKafkaSchema(ClientConfig config,
             'schema': schema
           },
           operationId: 'databasesCreateKafkaSchema',
-          fromJsonRaw: (value) => KafkaSchema.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KafkaSchema.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2151,21 +2273,23 @@ Future<KafkaSchemaVersion> databasesGetKafkaSchema(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<KafkaSchemaVersion>('GET',
+  return (await sdkRequest<KafkaSchemaVersion>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry'
               '/${SdkUtils.pathSegment('subject_name', subjectName)}',
           config: config,
           operationId: 'databasesGetKafkaSchema',
-          fromJsonRaw: (value) => KafkaSchemaVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KafkaSchemaVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2180,7 +2304,8 @@ Future<void> databasesDeleteKafkaSchema(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry'
@@ -2190,11 +2315,11 @@ Future<void> databasesDeleteKafkaSchema(ClientConfig config,
           operationId: 'databasesDeleteKafkaSchema',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2211,7 +2336,8 @@ Future<KafkaSchemaVersion> databasesGetKafkaSchemaVersion(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<KafkaSchemaVersion>('GET',
+  return (await sdkRequest<KafkaSchemaVersion>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry'
@@ -2219,14 +2345,15 @@ Future<KafkaSchemaVersion> databasesGetKafkaSchemaVersion(ClientConfig config,
               '/${SdkUtils.pathSegment('version', version)}',
           config: config,
           operationId: 'databasesGetKafkaSchemaVersion',
-          fromJsonRaw: (value) => KafkaSchemaVersion.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KafkaSchemaVersion.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2235,27 +2362,29 @@ Future<KafkaSchemaVersion> databasesGetKafkaSchemaVersion(ClientConfig config,
 /// which is set to an object containing any database configuration parameters.
 ///
 /// [databaseClusterUuid] A unique identifier for a database cluster.
-Future<DatabaseSchemaRegistryConfig>
-    databasesGetKafkaSchemaConfig(ClientConfig config,
-        {required String databaseClusterUuid,
-        RequestOptions? requestOptions}) async {
+Future<DatabaseSchemaRegistryConfig> databasesGetKafkaSchemaConfig(
+    ClientConfig config,
+    {required String databaseClusterUuid,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseSchemaRegistryConfig>('GET',
+  return (await sdkRequest<DatabaseSchemaRegistryConfig>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry/config',
           config: config,
           operationId: 'databasesGetKafkaSchemaConfig',
-          fromJsonRaw: (value) => DatabaseSchemaRegistryConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DatabaseSchemaRegistryConfig.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2265,28 +2394,32 @@ Future<DatabaseSchemaRegistryConfig>
 ///
 /// [databaseClusterUuid] A unique identifier for a database cluster.
 /// [compatibilityLevel] The compatibility level of the schema registry.
-Future<DatabaseSchemaRegistryConfig>
-    databasesUpdateKafkaSchemaConfig(ClientConfig config,
-        {required String databaseClusterUuid,
-        required DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel compatibilityLevel,
-        RequestOptions? requestOptions}) async {
+Future<DatabaseSchemaRegistryConfig> databasesUpdateKafkaSchemaConfig(
+    ClientConfig config,
+    {required String databaseClusterUuid,
+    required DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel
+        compatibilityLevel,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseSchemaRegistryConfig>('PUT',
+  return (await sdkRequest<DatabaseSchemaRegistryConfig>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry/config',
           config: config,
           body: {'compatibility_level': compatibilityLevel},
           operationId: 'databasesUpdateKafkaSchemaConfig',
-          fromJsonRaw: (value) => DatabaseSchemaRegistryConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DatabaseSchemaRegistryConfig.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2304,22 +2437,24 @@ Future<DatabaseSchemaRegistrySubjectConfig>
         RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseSchemaRegistrySubjectConfig>('GET',
+  return (await sdkRequest<DatabaseSchemaRegistrySubjectConfig>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry/config'
               '/${SdkUtils.pathSegment('subject_name', subjectName)}',
           config: config,
           operationId: 'databasesGetKafkaSchemaSubjectConfig',
-          fromJsonRaw: (value) => DatabaseSchemaRegistrySubjectConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DatabaseSchemaRegistrySubjectConfig.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2330,15 +2465,17 @@ Future<DatabaseSchemaRegistrySubjectConfig>
 /// [databaseClusterUuid] A unique identifier for a database cluster.
 /// [subjectName] The name of the Kafka schema subject.
 /// [compatibilityLevel] The compatibility level of the schema registry.
-Future<DatabaseSchemaRegistrySubjectConfig>
-    databasesUpdateKafkaSchemaSubjectConfig(ClientConfig config,
-        {required String databaseClusterUuid,
-        required String subjectName,
-        required DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel compatibilityLevel,
-        RequestOptions? requestOptions}) async {
+Future<DatabaseSchemaRegistrySubjectConfig> databasesUpdateKafkaSchemaSubjectConfig(
+    ClientConfig config,
+    {required String databaseClusterUuid,
+    required String subjectName,
+    required DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel
+        compatibilityLevel,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<DatabaseSchemaRegistrySubjectConfig>('PUT',
+  return (await sdkRequest<DatabaseSchemaRegistrySubjectConfig>(
+          'PUT',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/schema-registry/config'
@@ -2346,35 +2483,39 @@ Future<DatabaseSchemaRegistrySubjectConfig>
           config: config,
           body: {'compatibility_level': compatibilityLevel},
           operationId: 'databasesUpdateKafkaSchemaSubjectConfig',
-          fromJsonRaw: (value) => DatabaseSchemaRegistrySubjectConfig.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DatabaseSchemaRegistrySubjectConfig.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
 
 /// To show the credentials for all database clusters' metrics endpoints, send a GET request to
 /// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
-Future<DatabaseMetricsAuth> databasesGetClusterMetricsCredentials(ClientConfig config,
+Future<DatabaseMetricsAuth> databasesGetClusterMetricsCredentials(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<DatabaseMetricsAuth>(
           'GET', '/v2/databases/metrics/credentials',
           config: config,
           operationId: 'databasesGetClusterMetricsCredentials',
-          fromJsonRaw: (value) => DatabaseMetricsAuth.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DatabaseMetricsAuth.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2398,7 +2539,8 @@ Future<void> databasesUpdateClusterMetricsCredentials(ClientConfig config,
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2412,21 +2554,23 @@ Future<OpensearchIndexes> databasesListOpeasearchIndexes(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<OpensearchIndexes>('GET',
+  return (await sdkRequest<OpensearchIndexes>(
+          'GET',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/indexes',
           config: config,
           operationId: 'databasesListOpeasearchIndexes',
-          fromJsonRaw: (value) => OpensearchIndexes.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              OpensearchIndexes.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2442,7 +2586,8 @@ Future<void> databasesDeleteOpensearchIndex(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('database_cluster_uuid', databaseClusterUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/databases'
               '/${SdkUtils.pathSegment('database_cluster_uuid', databaseClusterUuid)}'
               '/indexes/${SdkUtils.pathSegment('index_name', indexName)}',
@@ -2451,11 +2596,11 @@ Future<void> databasesDeleteOpensearchIndex(ClientConfig config,
           operationId: 'databasesDeleteOpensearchIndex',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

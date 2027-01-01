@@ -6,6 +6,7 @@ part of 'apps_apps.dart';
 class AppsRegion implements SdkJsonModel {
   final String? continent;
   final List<String>? dataCenters;
+
   /// Whether or not the region is presented as the default.
   final bool? default_;
   final bool? disabled;
@@ -45,37 +46,52 @@ class AppsRegion implements SdkJsonModel {
     Object? label = sdkOmittedValue,
     Object? reason = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
-  }) => AppsRegion(
-    continent: identical(continent, sdkOmittedValue) ? this.continent : continent as String?,
-    dataCenters: identical(dataCenters, sdkOmittedValue) ? this.dataCenters : dataCenters as List<String>?,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-    disabled: identical(disabled, sdkOmittedValue) ? this.disabled : disabled as bool?,
-    flag: identical(flag, sdkOmittedValue) ? this.flag : flag as String?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-  );
+  }) =>
+      AppsRegion(
+        continent: identical(continent, sdkOmittedValue)
+            ? this.continent
+            : continent as String?,
+        dataCenters: identical(dataCenters, sdkOmittedValue)
+            ? this.dataCenters
+            : dataCenters as List<String>?,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+        disabled: identical(disabled, sdkOmittedValue)
+            ? this.disabled
+            : disabled as bool?,
+        flag: identical(flag, sdkOmittedValue) ? this.flag : flag as String?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+      );
 
-  factory AppsRegion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsRegion(
-    continent: json['continent'] as String?,
-    dataCenters: (json['data_centers'] as List?)?.map((e) => e as String).toList(),
-    default_: json['default'] as bool?,
-    disabled: json['disabled'] as bool?,
-    flag: json['flag'] as String?,
-    label: json['label'] as String?,
-    reason: json['reason'] as String?,
-    slug: json['slug'] as String?,
-  ), json);
+  factory AppsRegion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppsRegion(
+        continent: json['continent'] as String?,
+        dataCenters:
+            (json['data_centers'] as List?)?.map((e) => e as String).toList(),
+        default_: json['default'] as bool?,
+        disabled: json['disabled'] as bool?,
+        flag: json['flag'] as String?,
+        label: json['label'] as String?,
+        reason: json['reason'] as String?,
+        slug: json['slug'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (continent case final value?) 'continent': value,
-    if (dataCenters case final value?) 'data_centers': value,
-    if (default_ case final value?) 'default': value,
-    if (disabled case final value?) 'disabled': value,
-    if (flag case final value?) 'flag': value,
-    if (label case final value?) 'label': value,
-    if (reason case final value?) 'reason': value,
-    if (slug case final value?) 'slug': value,
-  };
+        if (continent case final value?) 'continent': value,
+        if (dataCenters case final value?) 'data_centers': value,
+        if (default_ case final value?) 'default': value,
+        if (disabled case final value?) 'disabled': value,
+        if (flag case final value?) 'flag': value,
+        if (label case final value?) 'label': value,
+        if (reason case final value?) 'reason': value,
+        if (slug case final value?) 'slug': value,
+      };
 }

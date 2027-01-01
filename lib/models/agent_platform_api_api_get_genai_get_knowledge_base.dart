@@ -6,6 +6,7 @@ part of 'agent_platform_api_api_get.dart';
 /// The knowledge base
 class ApiGetKnowledgeBaseOutput implements SdkJsonModel {
   final DbaasClusterStatus? databaseStatus;
+
   /// Knowledgebase Description
   final ApiKnowledgeBase? knowledgeBase;
 
@@ -19,26 +20,35 @@ class ApiGetKnowledgeBaseOutput implements SdkJsonModel {
   ApiGetKnowledgeBaseOutput _copyWith({
     Object? databaseStatus = sdkOmittedValue,
     Object? knowledgeBase = sdkOmittedValue,
-  }) => ApiGetKnowledgeBaseOutput(
-    databaseStatus: identical(
-      databaseStatus,
-      sdkOmittedValue,
-    ) ? this.databaseStatus : databaseStatus as DbaasClusterStatus?,
-    knowledgeBase: identical(knowledgeBase, sdkOmittedValue) ? this.knowledgeBase : knowledgeBase as ApiKnowledgeBase?,
-  );
+  }) =>
+      ApiGetKnowledgeBaseOutput(
+        databaseStatus: identical(
+          databaseStatus,
+          sdkOmittedValue,
+        )
+            ? this.databaseStatus
+            : databaseStatus as DbaasClusterStatus?,
+        knowledgeBase: identical(knowledgeBase, sdkOmittedValue)
+            ? this.knowledgeBase
+            : knowledgeBase as ApiKnowledgeBase?,
+      );
 
-  factory ApiGetKnowledgeBaseOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetKnowledgeBaseOutput(
-    databaseStatus: json['database_status'] != null
-      ? DbaasClusterStatus.fromJson(json['database_status'] as String)
-      : null,
-    knowledgeBase: json['knowledge_base'] != null ? ApiKnowledgeBase.fromJson(
-      json['knowledge_base'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiGetKnowledgeBaseOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetKnowledgeBaseOutput(
+            databaseStatus: json['database_status'] != null
+                ? DbaasClusterStatus.fromJson(json['database_status'] as String)
+                : null,
+            knowledgeBase: json['knowledge_base'] != null
+                ? ApiKnowledgeBase.fromJson(
+                    json['knowledge_base'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (databaseStatus case final value?) 'database_status': value.toJson(),
-    if (knowledgeBase case final value?) 'knowledge_base': value.toJson(),
-  };
+        if (databaseStatus case final value?) 'database_status': value.toJson(),
+        if (knowledgeBase case final value?) 'knowledge_base': value.toJson(),
+      };
 }

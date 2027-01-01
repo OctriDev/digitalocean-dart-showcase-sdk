@@ -10,31 +10,47 @@ class TagsAll implements SdkJsonModel {
 
   const TagsAll({this.tags, this.links, required this.meta});
 
-  TagsAll Function({List<Tags>? tags, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  TagsAll Function({List<Tags>? tags, PageLinks? links, MetaProperties meta})
+      get copyWith => _copyWith;
 
   TagsAll _copyWith({
     Object? tags = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => TagsAll(
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<Tags>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      TagsAll(
+        tags:
+            identical(tags, sdkOmittedValue) ? this.tags : tags as List<Tags>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory TagsAll.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagsAll(
-    tags: (json['tags'] as List?)?.map((e) => Tags.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory TagsAll.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagsAll(
+        tags: (json['tags'] as List?)
+            ?.map((e) => Tags.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tags case final value?) 'tags': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (tags case final value?)
+          'tags': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

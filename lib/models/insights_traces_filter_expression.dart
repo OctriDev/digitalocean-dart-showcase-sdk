@@ -14,25 +14,36 @@ part of 'insights_traces.dart';
 class TracesFilterExpression implements SdkJsonModel {
   /// The node type. Matching is case-insensitive.
   final TracesFilterExpressionType? type;
+
   /// Child nodes for `and`, `or`, and `not`. `and` and `or` accept 1 to 32 children; `not` requires exactly one.
   final List<TracesFilterExpression>? expressions;
+
   /// A reference to a span field, used in filters and `orderBy`.
   final TracesFieldRef? field;
+
   /// The comparison operator for a `condition` node. Matching is case-insensitive, and the symbol forms `=`, `!=`,
   /// `&gt;`, `&gt;=`, `&lt;`, and `&lt;=` are accepted as aliases for `eq`, `neq`, `gt`, `gte`, `lt`, and `lte`.
   /// `exists` matches spans where the field is present and non-empty and ignores `value`. `in` requires an array
   /// `value` with 1 to 100 entries. `neq` on string fields also matches spans where the field is absent.
   final TracesFilterExpressionOperator? operator_;
+
   /// The comparison value for a filter `condition`. Pass either a bare JSON literal (string, number, boolean, or array
   /// for `in`) or a typed object `{"type": "...", "value": ...}`. String values are coerced to the field's type:
   /// numeric fields such as `durationNs` parse the string as a number, and time fields such as `startTime` accept the
   /// same absolute formats as `timeRange` (RFC3339 or Unix seconds/milliseconds/microseconds/nanoseconds).
   final TracesFilterValue? value;
+
   /// The search string for a `text_search` node. Leading and trailing whitespace is trimmed; the trimmed string must be
   /// non-empty.
   final String? query;
 
-  const TracesFilterExpression({this.type, this.expressions, this.field, this.operator_, this.value, this.query});
+  const TracesFilterExpression(
+      {this.type,
+      this.expressions,
+      this.field,
+      this.operator_,
+      this.value,
+      this.query});
 
   TracesFilterExpression Function({
     TracesFilterExpressionType? type,
@@ -50,36 +61,62 @@ class TracesFilterExpression implements SdkJsonModel {
     Object? operator_ = sdkOmittedValue,
     Object? value = sdkOmittedValue,
     Object? query = sdkOmittedValue,
-  }) => TracesFilterExpression(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TracesFilterExpressionType?,
-    expressions: identical(
-      expressions,
-      sdkOmittedValue,
-    ) ? this.expressions : expressions as List<TracesFilterExpression>?,
-    field: identical(field, sdkOmittedValue) ? this.field : field as TracesFieldRef?,
-    operator_: identical(operator_, sdkOmittedValue) ? this.operator_ : operator_ as TracesFilterExpressionOperator?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as TracesFilterValue?,
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-  );
+  }) =>
+      TracesFilterExpression(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TracesFilterExpressionType?,
+        expressions: identical(
+          expressions,
+          sdkOmittedValue,
+        )
+            ? this.expressions
+            : expressions as List<TracesFilterExpression>?,
+        field: identical(field, sdkOmittedValue)
+            ? this.field
+            : field as TracesFieldRef?,
+        operator_: identical(operator_, sdkOmittedValue)
+            ? this.operator_
+            : operator_ as TracesFilterExpressionOperator?,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as TracesFilterValue?,
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+      );
 
-  factory TracesFilterExpression.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesFilterExpression(
-    type: json['type'] != null ? TracesFilterExpressionType.fromJson(json['type'] as String) : null,
-    expressions: (json['expressions'] as List?)?.map(
-      (e) => TracesFilterExpression.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    field: json['field'] != null ? TracesFieldRef.fromJson(json['field'] as Map<String, dynamic>) : null,
-    operator_: json['operator'] != null ? TracesFilterExpressionOperator.fromJson(json['operator'] as String) : null,
-    value: json['value'] != null ? TracesFilterValue.fromJson(json['value']) : null,
-    query: json['query'] as String?,
-  ), json);
+  factory TracesFilterExpression.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesFilterExpression(
+            type: json['type'] != null
+                ? TracesFilterExpressionType.fromJson(json['type'] as String)
+                : null,
+            expressions: (json['expressions'] as List?)
+                ?.map((e) =>
+                    TracesFilterExpression.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            field: json['field'] != null
+                ? TracesFieldRef.fromJson(json['field'] as Map<String, dynamic>)
+                : null,
+            operator_: json['operator'] != null
+                ? TracesFilterExpressionOperator.fromJson(
+                    json['operator'] as String)
+                : null,
+            value: json['value'] != null
+                ? TracesFilterValue.fromJson(json['value'])
+                : null,
+            query: json['query'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (expressions case final value?) 'expressions': value.map((item) => item.toJson()).toList(),
-    if (field case final value?) 'field': value.toJson(),
-    if (operator_ case final value?) 'operator': value.toJson(),
-    if (value case final value?) 'value': value.toJson(),
-    if (query case final value?) 'query': value,
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (expressions case final value?)
+          'expressions': value.map((item) => item.toJson()).toList(),
+        if (field case final value?) 'field': value.toJson(),
+        if (operator_ case final value?) 'operator': value.toJson(),
+        if (value case final value?) 'value': value.toJson(),
+        if (query case final value?) 'query': value,
+      };
 }

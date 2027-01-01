@@ -10,19 +10,28 @@ class RollbackToCheckpointResponse implements SdkJsonModel {
 
   const RollbackToCheckpointResponse({this.session});
 
-  RollbackToCheckpointResponse Function({DefinitionsSession? session}) get copyWith => _copyWith;
+  RollbackToCheckpointResponse Function({DefinitionsSession? session})
+      get copyWith => _copyWith;
 
-  RollbackToCheckpointResponse _copyWith({Object? session = sdkOmittedValue}) => RollbackToCheckpointResponse(
-    session: identical(session, sdkOmittedValue) ? this.session : session as DefinitionsSession?,
-  );
+  RollbackToCheckpointResponse _copyWith({Object? session = sdkOmittedValue}) =>
+      RollbackToCheckpointResponse(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as DefinitionsSession?,
+      );
 
   factory RollbackToCheckpointResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(RollbackToCheckpointResponse(
-    session: json['session'] != null ? DefinitionsSession.fromJson(json['session'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          RollbackToCheckpointResponse(
+            session: json['session'] != null
+                ? DefinitionsSession.fromJson(
+                    json['session'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (session case final value?) 'session': value.toJson(),
-  };
+        if (session case final value?) 'session': value.toJson(),
+      };
 }

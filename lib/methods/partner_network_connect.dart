@@ -26,14 +26,16 @@ Future<AllPartnerAttachments> partnerAttachmentsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'partnerAttachmentsList',
-          fromJsonRaw: (value) => AllPartnerAttachments.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllPartnerAttachments.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -56,7 +58,8 @@ Future<AllPartnerAttachments> partnerAttachmentsList(ClientConfig config,
 /// [redundancyZone] Optional redundancy zone for the partner attachment.
 Future<SinglePartnerAttachment> partnerAttachmentsCreate(ClientConfig config,
     {required String name,
-    required PartnerAttachmentWritableConnectionBandwidthInMbps connectionBandwidthInMbps,
+    required PartnerAttachmentWritableConnectionBandwidthInMbps
+        connectionBandwidthInMbps,
     required PartnerAttachmentWritableRegion region,
     required String naasProvider,
     required List<String> vpcIds,
@@ -81,7 +84,8 @@ Future<SinglePartnerAttachment> partnerAttachmentsCreate(ClientConfig config,
             'redundancy_zone': SdkUtils.optional(redundancyZone)
           },
           operationId: 'partnerAttachmentsCreate',
-          fromJsonRaw: (value) => SinglePartnerAttachment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SinglePartnerAttachment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -89,7 +93,8 @@ Future<SinglePartnerAttachment> partnerAttachmentsCreate(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -100,20 +105,22 @@ Future<SinglePartnerAttachment> partnerAttachmentsCreate(ClientConfig config,
 /// [paId] A unique identifier for a partner attachment.
 Future<SinglePartnerAttachment> partnerAttachmentsGet(ClientConfig config,
     {required String paId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SinglePartnerAttachment>('GET',
+  return (await sdkRequest<SinglePartnerAttachment>(
+          'GET',
           '/v2/partner_network_connect/attachments'
               '/${SdkUtils.pathSegment('pa_id', paId)}',
           config: config,
           operationId: 'partnerAttachmentsGet',
-          fromJsonRaw: (value) => SinglePartnerAttachment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SinglePartnerAttachment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -130,21 +137,23 @@ Future<SinglePartnerAttachment> partnerAttachmentsPatch(ClientConfig config,
     {required String paId,
     PartnerAttachmentUpdatable? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SinglePartnerAttachment>('PATCH',
+  return (await sdkRequest<SinglePartnerAttachment>(
+          'PATCH',
           '/v2/partner_network_connect/attachments'
               '/${SdkUtils.pathSegment('pa_id', paId)}',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'partnerAttachmentsPatch',
-          fromJsonRaw: (value) => SinglePartnerAttachment.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SinglePartnerAttachment.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -152,22 +161,26 @@ Future<SinglePartnerAttachment> partnerAttachmentsPatch(ClientConfig config,
 /// `/v2/partner_network_connect/attachments/{pa_id}`.
 ///
 /// [paId] A unique identifier for a partner attachment.
-Future<SinglePartnerAttachmentDeleting> partnerAttachmentsDelete(ClientConfig config,
-    {required String paId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SinglePartnerAttachmentDeleting>('DELETE',
+Future<SinglePartnerAttachmentDeleting> partnerAttachmentsDelete(
+    ClientConfig config,
+    {required String paId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SinglePartnerAttachmentDeleting>(
+          'DELETE',
           '/v2/partner_network_connect/attachments'
               '/${SdkUtils.pathSegment('pa_id', paId)}',
           config: config,
           operationId: 'partnerAttachmentsDelete',
-          fromJsonRaw: (value) => SinglePartnerAttachmentDeleting.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SinglePartnerAttachmentDeleting.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -175,22 +188,26 @@ Future<SinglePartnerAttachmentDeleting> partnerAttachmentsDelete(ClientConfig co
 /// `/v2/partner_network_connect/attachments/{pa_id}/bgp_auth_key`.
 ///
 /// [paId] A unique identifier for a partner attachment.
-Future<SinglePartnerAttachmentBgpAuthKey> partnerAttachmentsGetBgpAuthKey(ClientConfig config,
-    {required String paId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SinglePartnerAttachmentBgpAuthKey>('GET',
+Future<SinglePartnerAttachmentBgpAuthKey> partnerAttachmentsGetBgpAuthKey(
+    ClientConfig config,
+    {required String paId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SinglePartnerAttachmentBgpAuthKey>(
+          'GET',
           '/v2/partner_network_connect/attachments'
               '/${SdkUtils.pathSegment('pa_id', paId)}/bgp_auth_key',
           config: config,
           operationId: 'partnerAttachmentsGetBgpAuthKey',
-          fromJsonRaw: (value) => SinglePartnerAttachmentBgpAuthKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SinglePartnerAttachmentBgpAuthKey.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -200,12 +217,12 @@ Future<SinglePartnerAttachmentBgpAuthKey> partnerAttachmentsGetBgpAuthKey(Client
 /// [paId] A unique identifier for a partner attachment.
 /// [perPage] Number of items returned per page
 /// [page] Which 'page' of paginated results to return.
-Future<AllPartnerAttachmentRemoteRoutes>
-    partnerAttachmentsListRemoteRoutes(ClientConfig config,
-        {required String paId,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<AllPartnerAttachmentRemoteRoutes> partnerAttachmentsListRemoteRoutes(
+    ClientConfig config,
+    {required String paId,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   if (perPage != null) {
     validateRange('per_page', perPage, min: 1, max: 200);
   }
@@ -213,20 +230,23 @@ Future<AllPartnerAttachmentRemoteRoutes>
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllPartnerAttachmentRemoteRoutes>('GET',
+  return (await sdkRequest<AllPartnerAttachmentRemoteRoutes>(
+          'GET',
           '/v2/partner_network_connect/attachments'
               '/${SdkUtils.pathSegment('pa_id', paId)}/remote_routes',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'partnerAttachmentsListRemoteRoutes',
-          fromJsonRaw: (value) => AllPartnerAttachmentRemoteRoutes.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => AllPartnerAttachmentRemoteRoutes.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -235,22 +255,26 @@ Future<AllPartnerAttachmentRemoteRoutes>
 /// `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
 ///
 /// [paId] A unique identifier for a partner attachment.
-Future<SinglePartnerAttachmentServiceKey> partnerAttachmentsGetServiceKey(ClientConfig config,
-    {required String paId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<SinglePartnerAttachmentServiceKey>('GET',
+Future<SinglePartnerAttachmentServiceKey> partnerAttachmentsGetServiceKey(
+    ClientConfig config,
+    {required String paId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<SinglePartnerAttachmentServiceKey>(
+          'GET',
           '/v2/partner_network_connect/attachments'
               '/${SdkUtils.pathSegment('pa_id', paId)}/service_key',
           config: config,
           operationId: 'partnerAttachmentsGetServiceKey',
-          fromJsonRaw: (value) => SinglePartnerAttachmentServiceKey.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => SinglePartnerAttachmentServiceKey.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -259,9 +283,12 @@ Future<SinglePartnerAttachmentServiceKey> partnerAttachmentsGetServiceKey(Client
 /// request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
 ///
 /// [paId] A unique identifier for a partner attachment.
-Future<Map<String, dynamic>> partnerAttachmentsCreateServiceKey(ClientConfig config,
-    {required String paId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('POST',
+Future<Map<String, dynamic>> partnerAttachmentsCreateServiceKey(
+    ClientConfig config,
+    {required String paId,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'POST',
           '/v2/partner_network_connect/attachments'
               '/${SdkUtils.pathSegment('pa_id', paId)}/service_key',
           config: config,
@@ -269,11 +296,11 @@ Future<Map<String, dynamic>> partnerAttachmentsCreateServiceKey(ClientConfig con
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

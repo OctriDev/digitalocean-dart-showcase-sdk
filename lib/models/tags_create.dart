@@ -6,12 +6,15 @@ part of 'tags.dart';
 class ErrorWithRootCauses implements SdkJsonModel {
   /// A message providing information about the error.
   final String error;
+
   /// A list of error messages.
   final List<String>? messages;
+
   /// A list of underlying causes for the error, including details to help resolve it when possible.
   final List<String> rootCauses;
 
-  const ErrorWithRootCauses({required this.error, this.messages, required this.rootCauses});
+  const ErrorWithRootCauses(
+      {required this.error, this.messages, required this.rootCauses});
 
   ErrorWithRootCauses Function({
     String error,
@@ -23,27 +26,36 @@ class ErrorWithRootCauses implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? messages = sdkOmittedValue,
     Object? rootCauses = sdkOmittedValue,
-  }) => ErrorWithRootCauses(
-    error: identical(error, sdkOmittedValue) ? this.error : error as String,
-    messages: identical(messages, sdkOmittedValue) ? this.messages : messages as List<String>?,
-    rootCauses: identical(rootCauses, sdkOmittedValue) ? this.rootCauses : rootCauses as List<String>,
-  );
+  }) =>
+      ErrorWithRootCauses(
+        error: identical(error, sdkOmittedValue) ? this.error : error as String,
+        messages: identical(messages, sdkOmittedValue)
+            ? this.messages
+            : messages as List<String>?,
+        rootCauses: identical(rootCauses, sdkOmittedValue)
+            ? this.rootCauses
+            : rootCauses as List<String>,
+      );
 
-  factory ErrorWithRootCauses.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ErrorWithRootCauses(
-    error: sdkRequired<String>(json['error'] as String?, 'error'),
-    messages: (json['messages'] as List?)?.map((e) => e as String).toList(),
-    rootCauses: sdkRequired<List<String>>(
-      (json['root_causes'] as List?)?.map((e) => e as String).toList(),
-      'root_causes',
-    ),
-  ), json);
+  factory ErrorWithRootCauses.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ErrorWithRootCauses(
+            error: sdkRequired<String>(json['error'] as String?, 'error'),
+            messages:
+                (json['messages'] as List?)?.map((e) => e as String).toList(),
+            rootCauses: sdkRequired<List<String>>(
+              (json['root_causes'] as List?)?.map((e) => e as String).toList(),
+              'root_causes',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'error': error,
-    if (messages case final value?) 'messages': value,
-    'root_causes': rootCauses,
-  };
+        'error': error,
+        if (messages case final value?) 'messages': value,
+        'root_causes': rootCauses,
+      };
 }
 
 class TagsNew implements SdkJsonModel {
@@ -58,17 +70,21 @@ class TagsNew implements SdkJsonModel {
   TagsNew Function({Tags? tag}) get copyWith => _copyWith;
 
   TagsNew _copyWith({Object? tag = sdkOmittedValue}) => TagsNew(
-    tag: identical(tag, sdkOmittedValue) ? this.tag : tag as Tags?,
-  );
+        tag: identical(tag, sdkOmittedValue) ? this.tag : tag as Tags?,
+      );
 
-  factory TagsNew.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagsNew(
-    tag: json['tag'] != null ? Tags.fromJson(json['tag'] as Map<String, dynamic>) : null,
-  ), json);
+  factory TagsNew.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagsNew(
+        tag: json['tag'] != null
+            ? Tags.fromJson(json['tag'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tag case final value?) 'tag': value.toJson(),
-  };
+        if (tag case final value?) 'tag': value.toJson(),
+      };
 }
 
 /// A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots, and
@@ -93,15 +109,17 @@ class TagsRequest implements SdkJsonModel {
   TagsRequest Function({String? name}) get copyWith => _copyWith;
 
   TagsRequest _copyWith({Object? name = sdkOmittedValue}) => TagsRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory TagsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TagsRequest(
-    name: json['name'] as String?,
-  ), json);
+  factory TagsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TagsRequest(
+        name: json['name'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-  };
+        if (name case final value?) 'name': value,
+      };
 }

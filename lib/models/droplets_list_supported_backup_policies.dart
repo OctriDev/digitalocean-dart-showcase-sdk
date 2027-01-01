@@ -8,42 +8,52 @@ class DropletsSupportedBackupPolicies implements SdkJsonModel {
 
   const DropletsSupportedBackupPolicies({this.supportedPolicies});
 
-  DropletsSupportedBackupPolicies Function({
-    List<SupportedDropletBackupPolicy>? supportedPolicies
-  }) get copyWith => _copyWith;
+  DropletsSupportedBackupPolicies Function(
+          {List<SupportedDropletBackupPolicy>? supportedPolicies})
+      get copyWith => _copyWith;
 
-  DropletsSupportedBackupPolicies _copyWith({
-    Object? supportedPolicies = sdkOmittedValue
-  }) => DropletsSupportedBackupPolicies(
-    supportedPolicies: identical(
-      supportedPolicies,
-      sdkOmittedValue,
-    ) ? this.supportedPolicies : supportedPolicies as List<SupportedDropletBackupPolicy>?,
-  );
+  DropletsSupportedBackupPolicies _copyWith(
+          {Object? supportedPolicies = sdkOmittedValue}) =>
+      DropletsSupportedBackupPolicies(
+        supportedPolicies: identical(
+          supportedPolicies,
+          sdkOmittedValue,
+        )
+            ? this.supportedPolicies
+            : supportedPolicies as List<SupportedDropletBackupPolicy>?,
+      );
 
   factory DropletsSupportedBackupPolicies.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DropletsSupportedBackupPolicies(
-    supportedPolicies: (json['supported_policies'] as List?)?.map(
-      (e) => SupportedDropletBackupPolicy.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          DropletsSupportedBackupPolicies(
+            supportedPolicies: (json['supported_policies'] as List?)
+                ?.map((e) => SupportedDropletBackupPolicy.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (supportedPolicies case final value?) 'supported_policies': value.map((item) => item.toJson()).toList(),
-  };
+        if (supportedPolicies case final value?)
+          'supported_policies': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class SupportedDropletBackupPolicy implements SdkJsonModel {
   /// The name of the Droplet backup plan.
   final String? name;
+
   /// An array of integers representing the hours of the day that a backup can
   /// start.
   final List<int>? possibleWindowStarts;
+
   /// The number of hours that a backup window is open.
   final int? windowLengthHours;
+
   /// The number of days that a backup will be kept.
   final int? retentionPeriodDays;
+
   /// The day of the week the backup will occur.
   final List<String>? possibleDays;
 
@@ -69,38 +79,56 @@ class SupportedDropletBackupPolicy implements SdkJsonModel {
     Object? windowLengthHours = sdkOmittedValue,
     Object? retentionPeriodDays = sdkOmittedValue,
     Object? possibleDays = sdkOmittedValue,
-  }) => SupportedDropletBackupPolicy(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    possibleWindowStarts: identical(
-      possibleWindowStarts,
-      sdkOmittedValue,
-    ) ? this.possibleWindowStarts : possibleWindowStarts as List<int>?,
-    windowLengthHours: identical(
-      windowLengthHours,
-      sdkOmittedValue,
-    ) ? this.windowLengthHours : windowLengthHours as int?,
-    retentionPeriodDays: identical(
-      retentionPeriodDays,
-      sdkOmittedValue,
-    ) ? this.retentionPeriodDays : retentionPeriodDays as int?,
-    possibleDays: identical(possibleDays, sdkOmittedValue) ? this.possibleDays : possibleDays as List<String>?,
-  );
+  }) =>
+      SupportedDropletBackupPolicy(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        possibleWindowStarts: identical(
+          possibleWindowStarts,
+          sdkOmittedValue,
+        )
+            ? this.possibleWindowStarts
+            : possibleWindowStarts as List<int>?,
+        windowLengthHours: identical(
+          windowLengthHours,
+          sdkOmittedValue,
+        )
+            ? this.windowLengthHours
+            : windowLengthHours as int?,
+        retentionPeriodDays: identical(
+          retentionPeriodDays,
+          sdkOmittedValue,
+        )
+            ? this.retentionPeriodDays
+            : retentionPeriodDays as int?,
+        possibleDays: identical(possibleDays, sdkOmittedValue)
+            ? this.possibleDays
+            : possibleDays as List<String>?,
+      );
 
   factory SupportedDropletBackupPolicy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SupportedDropletBackupPolicy(
-    name: json['name'] as String?,
-    possibleWindowStarts: (json['possible_window_starts'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    windowLengthHours: (json['window_length_hours'] as num?)?.toInt(),
-    retentionPeriodDays: (json['retention_period_days'] as num?)?.toInt(),
-    possibleDays: (json['possible_days'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          SupportedDropletBackupPolicy(
+            name: json['name'] as String?,
+            possibleWindowStarts: (json['possible_window_starts'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+            windowLengthHours: (json['window_length_hours'] as num?)?.toInt(),
+            retentionPeriodDays:
+                (json['retention_period_days'] as num?)?.toInt(),
+            possibleDays: (json['possible_days'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (possibleWindowStarts case final value?) 'possible_window_starts': value,
-    if (windowLengthHours case final value?) 'window_length_hours': value,
-    if (retentionPeriodDays case final value?) 'retention_period_days': value,
-    if (possibleDays case final value?) 'possible_days': value,
-  };
+        if (name case final value?) 'name': value,
+        if (possibleWindowStarts case final value?)
+          'possible_window_starts': value,
+        if (windowLengthHours case final value?) 'window_length_hours': value,
+        if (retentionPeriodDays case final value?)
+          'retention_period_days': value,
+        if (possibleDays case final value?) 'possible_days': value,
+      };
 }

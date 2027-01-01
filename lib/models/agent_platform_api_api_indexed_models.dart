@@ -6,29 +6,41 @@ part of 'agent_platform_api_api_indexed.dart';
 class ApiIndexedDataSource implements SdkJsonModel {
   /// Timestamp when data source completed indexing
   final String? completedAt;
+
   /// Uuid of the indexed data source
   final String? dataSourceUuid;
+
   /// A detailed error description
   final String? errorDetails;
+
   /// A string code provinding a hint which part of the system experienced an error
   final String? errorMsg;
+
   /// Total count of files that have failed
   final String? failedItemCount;
+
   /// Total count of files that have been indexed
   final String? indexedFileCount;
+
   /// Total count of files that have been indexed
   final String? indexedItemCount;
+
   /// Total count of files that have been removed
   final String? removedItemCount;
+
   /// Total count of files that have been skipped
   final String? skippedItemCount;
+
   /// Timestamp when data source started indexing
   final String? startedAt;
   final ApiIndexedDataSourceStatus? status;
+
   /// Total size of files in data source in bytes
   final String? totalBytes;
+
   /// Total size of files in data source in bytes that have been indexed
   final String? totalBytesIndexed;
+
   /// Total file count in the data source
   final String? totalFileCount;
 
@@ -81,96 +93,140 @@ class ApiIndexedDataSource implements SdkJsonModel {
     Object? totalBytes = sdkOmittedValue,
     Object? totalBytesIndexed = sdkOmittedValue,
     Object? totalFileCount = sdkOmittedValue,
-  }) => ApiIndexedDataSource(
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    dataSourceUuid: identical(dataSourceUuid, sdkOmittedValue) ? this.dataSourceUuid : dataSourceUuid as String?,
-    errorDetails: identical(errorDetails, sdkOmittedValue) ? this.errorDetails : errorDetails as String?,
-    errorMsg: identical(errorMsg, sdkOmittedValue) ? this.errorMsg : errorMsg as String?,
-    failedItemCount: identical(failedItemCount, sdkOmittedValue) ? this.failedItemCount : failedItemCount as String?,
-    indexedFileCount: identical(
-      indexedFileCount,
-      sdkOmittedValue,
-    ) ? this.indexedFileCount : indexedFileCount as String?,
-    indexedItemCount: identical(
-      indexedItemCount,
-      sdkOmittedValue,
-    ) ? this.indexedItemCount : indexedItemCount as String?,
-    removedItemCount: identical(
-      removedItemCount,
-      sdkOmittedValue,
-    ) ? this.removedItemCount : removedItemCount as String?,
-    skippedItemCount: identical(
-      skippedItemCount,
-      sdkOmittedValue,
-    ) ? this.skippedItemCount : skippedItemCount as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiIndexedDataSourceStatus?,
-    totalBytes: identical(totalBytes, sdkOmittedValue) ? this.totalBytes : totalBytes as String?,
-    totalBytesIndexed: identical(
-      totalBytesIndexed,
-      sdkOmittedValue,
-    ) ? this.totalBytesIndexed : totalBytesIndexed as String?,
-    totalFileCount: identical(totalFileCount, sdkOmittedValue) ? this.totalFileCount : totalFileCount as String?,
-  );
+  }) =>
+      ApiIndexedDataSource(
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        dataSourceUuid: identical(dataSourceUuid, sdkOmittedValue)
+            ? this.dataSourceUuid
+            : dataSourceUuid as String?,
+        errorDetails: identical(errorDetails, sdkOmittedValue)
+            ? this.errorDetails
+            : errorDetails as String?,
+        errorMsg: identical(errorMsg, sdkOmittedValue)
+            ? this.errorMsg
+            : errorMsg as String?,
+        failedItemCount: identical(failedItemCount, sdkOmittedValue)
+            ? this.failedItemCount
+            : failedItemCount as String?,
+        indexedFileCount: identical(
+          indexedFileCount,
+          sdkOmittedValue,
+        )
+            ? this.indexedFileCount
+            : indexedFileCount as String?,
+        indexedItemCount: identical(
+          indexedItemCount,
+          sdkOmittedValue,
+        )
+            ? this.indexedItemCount
+            : indexedItemCount as String?,
+        removedItemCount: identical(
+          removedItemCount,
+          sdkOmittedValue,
+        )
+            ? this.removedItemCount
+            : removedItemCount as String?,
+        skippedItemCount: identical(
+          skippedItemCount,
+          sdkOmittedValue,
+        )
+            ? this.skippedItemCount
+            : skippedItemCount as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiIndexedDataSourceStatus?,
+        totalBytes: identical(totalBytes, sdkOmittedValue)
+            ? this.totalBytes
+            : totalBytes as String?,
+        totalBytesIndexed: identical(
+          totalBytesIndexed,
+          sdkOmittedValue,
+        )
+            ? this.totalBytesIndexed
+            : totalBytesIndexed as String?,
+        totalFileCount: identical(totalFileCount, sdkOmittedValue)
+            ? this.totalFileCount
+            : totalFileCount as String?,
+      );
 
-  factory ApiIndexedDataSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiIndexedDataSource(
-    completedAt: json['completed_at'] as String?,
-    dataSourceUuid: json['data_source_uuid'] as String?,
-    errorDetails: json['error_details'] as String?,
-    errorMsg: json['error_msg'] as String?,
-    failedItemCount: json['failed_item_count'] as String?,
-    indexedFileCount: json['indexed_file_count'] as String?,
-    indexedItemCount: json['indexed_item_count'] as String?,
-    removedItemCount: json['removed_item_count'] as String?,
-    skippedItemCount: json['skipped_item_count'] as String?,
-    startedAt: json['started_at'] as String?,
-    status: json['status'] != null ? ApiIndexedDataSourceStatus.fromJson(json['status'] as String) : null,
-    totalBytes: json['total_bytes'] as String?,
-    totalBytesIndexed: json['total_bytes_indexed'] as String?,
-    totalFileCount: json['total_file_count'] as String?,
-  ), json);
+  factory ApiIndexedDataSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiIndexedDataSource(
+            completedAt: json['completed_at'] as String?,
+            dataSourceUuid: json['data_source_uuid'] as String?,
+            errorDetails: json['error_details'] as String?,
+            errorMsg: json['error_msg'] as String?,
+            failedItemCount: json['failed_item_count'] as String?,
+            indexedFileCount: json['indexed_file_count'] as String?,
+            indexedItemCount: json['indexed_item_count'] as String?,
+            removedItemCount: json['removed_item_count'] as String?,
+            skippedItemCount: json['skipped_item_count'] as String?,
+            startedAt: json['started_at'] as String?,
+            status: json['status'] != null
+                ? ApiIndexedDataSourceStatus.fromJson(json['status'] as String)
+                : null,
+            totalBytes: json['total_bytes'] as String?,
+            totalBytesIndexed: json['total_bytes_indexed'] as String?,
+            totalFileCount: json['total_file_count'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (completedAt case final value?) 'completed_at': value,
-    if (dataSourceUuid case final value?) 'data_source_uuid': value,
-    if (errorDetails case final value?) 'error_details': value,
-    if (errorMsg case final value?) 'error_msg': value,
-    if (failedItemCount case final value?) 'failed_item_count': value,
-    if (indexedFileCount case final value?) 'indexed_file_count': value,
-    if (indexedItemCount case final value?) 'indexed_item_count': value,
-    if (removedItemCount case final value?) 'removed_item_count': value,
-    if (skippedItemCount case final value?) 'skipped_item_count': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (totalBytes case final value?) 'total_bytes': value,
-    if (totalBytesIndexed case final value?) 'total_bytes_indexed': value,
-    if (totalFileCount case final value?) 'total_file_count': value,
-  };
+        if (completedAt case final value?) 'completed_at': value,
+        if (dataSourceUuid case final value?) 'data_source_uuid': value,
+        if (errorDetails case final value?) 'error_details': value,
+        if (errorMsg case final value?) 'error_msg': value,
+        if (failedItemCount case final value?) 'failed_item_count': value,
+        if (indexedFileCount case final value?) 'indexed_file_count': value,
+        if (indexedItemCount case final value?) 'indexed_item_count': value,
+        if (removedItemCount case final value?) 'removed_item_count': value,
+        if (skippedItemCount case final value?) 'skipped_item_count': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (totalBytes case final value?) 'total_bytes': value,
+        if (totalBytesIndexed case final value?) 'total_bytes_indexed': value,
+        if (totalFileCount case final value?) 'total_file_count': value,
+      };
 }
 
 final class ApiIndexedDataSourceStatus {
-
   final String value;
 
   const ApiIndexedDataSourceStatus._(this.value);
 
-  factory ApiIndexedDataSourceStatus.fromJson(String value) => ApiIndexedDataSourceStatus._(value);
+  factory ApiIndexedDataSourceStatus.fromJson(String value) =>
+      ApiIndexedDataSourceStatus._(value);
 
-  static const dataSourceStatusUnknown = ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_UNKNOWN');
-  static const dataSourceStatusInProgress = ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_IN_PROGRESS');
-  static const dataSourceStatusUpdated = ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_UPDATED');
-  static const dataSourceStatusPartiallyUpdated = ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_PARTIALLY_UPDATED');
-  static const dataSourceStatusNotUpdated = ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_NOT_UPDATED');
-  static const dataSourceStatusFailed = ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_FAILED');
-  static const dataSourceStatusCancelled = ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_CANCELLED');
+  static const dataSourceStatusUnknown =
+      ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_UNKNOWN');
+  static const dataSourceStatusInProgress =
+      ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_IN_PROGRESS');
+  static const dataSourceStatusUpdated =
+      ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_UPDATED');
+  static const dataSourceStatusPartiallyUpdated =
+      ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_PARTIALLY_UPDATED');
+  static const dataSourceStatusNotUpdated =
+      ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_NOT_UPDATED');
+  static const dataSourceStatusFailed =
+      ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_FAILED');
+  static const dataSourceStatusCancelled =
+      ApiIndexedDataSourceStatus._('DATA_SOURCE_STATUS_CANCELLED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiIndexedDataSourceStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiIndexedDataSourceStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

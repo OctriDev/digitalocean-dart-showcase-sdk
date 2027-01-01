@@ -4,13 +4,12 @@
 part of 'monitoring.dart';
 
 final class MonitoringGetDatabaseMysqlCpuUsageAggregate {
-
   final String value;
 
   const MonitoringGetDatabaseMysqlCpuUsageAggregate._(this.value);
 
   factory MonitoringGetDatabaseMysqlCpuUsageAggregate.fromJson(String value) =>
-    MonitoringGetDatabaseMysqlCpuUsageAggregate._(value);
+      MonitoringGetDatabaseMysqlCpuUsageAggregate._(value);
 
   static const avg = MonitoringGetDatabaseMysqlCpuUsageAggregate._('avg');
   static const max = MonitoringGetDatabaseMysqlCpuUsageAggregate._('max');
@@ -18,11 +17,14 @@ final class MonitoringGetDatabaseMysqlCpuUsageAggregate {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is MonitoringGetDatabaseMysqlCpuUsageAggregate && other.value == value;
+  bool operator ==(Object other) =>
+      other is MonitoringGetDatabaseMysqlCpuUsageAggregate &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

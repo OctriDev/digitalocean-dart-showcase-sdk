@@ -7,19 +7,26 @@ class VolumeAction implements SdkJsonModel {
   /// This is the type of action that the object represents. For example, this could be "transfer" to represent the
   /// state of an image transfer action.
   final String? type;
+
   /// A unique identifier for the resource that the action is associated with.
   final int? resourceId;
+
   /// A unique numeric ID that can be used to identify and reference an action.
   final int? id;
+
   /// The current status of the action. This can be "in-progress", "completed", or "errored".
   final ActionStatus? status;
+
   /// A time value given in ISO8601 combined date and time format that represents when the action was initiated.
   final String? startedAt;
+
   /// A time value given in ISO8601 combined date and time format that represents when the action was completed.
   final String? completedAt;
+
   /// The type of resource that the action is associated with.
   final String? resourceType;
   final Region? region;
+
   /// A human-readable string that is used as a unique identifier for each region.
   final String? regionSlug;
 
@@ -57,42 +64,63 @@ class VolumeAction implements SdkJsonModel {
     Object? resourceType = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? regionSlug = sdkOmittedValue,
-  }) => VolumeAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as int?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ActionStatus?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as Region?,
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String?,
-  );
+  }) =>
+      VolumeAction(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as int?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ActionStatus?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as Region?,
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String?,
+      );
 
-  factory VolumeAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeAction(
-    type: json['type'] as String?,
-    resourceId: (json['resource_id'] as num?)?.toInt(),
-    id: (json['id'] as num?)?.toInt(),
-    status: json['status'] != null ? ActionStatus.fromJson(json['status'] as String) : null,
-    startedAt: json['started_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    resourceType: json['resource_type'] as String?,
-    region: json['region'] != null ? Region.fromJson(json['region'] as Map<String, dynamic>) : null,
-    regionSlug: json['region_slug'] as String?,
-  ), json);
+  factory VolumeAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VolumeAction(
+        type: json['type'] as String?,
+        resourceId: (json['resource_id'] as num?)?.toInt(),
+        id: (json['id'] as num?)?.toInt(),
+        status: json['status'] != null
+            ? ActionStatus.fromJson(json['status'] as String)
+            : null,
+        startedAt: json['started_at'] as String?,
+        completedAt: json['completed_at'] as String?,
+        resourceType: json['resource_type'] as String?,
+        region: json['region'] != null
+            ? Region.fromJson(json['region'] as Map<String, dynamic>)
+            : null,
+        regionSlug: json['region_slug'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (resourceType case final value?) 'resource_type': value,
-    if (region case final value?) 'region': value.toJson(),
-    if (regionSlug case final value?) 'region_slug': value,
-  };
+        if (type case final value?) 'type': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (resourceType case final value?) 'resource_type': value,
+        if (region case final value?) 'region': value.toJson(),
+        if (regionSlug case final value?) 'region_slug': value,
+      };
 }
 
 // VolumeActionDropletId = int
@@ -100,13 +128,17 @@ class VolumeAction implements SdkJsonModel {
 class VolumeActionPostAttach implements SdkJsonModel {
   /// The volume action to initiate.
   final VolumeActionPostBaseType type;
+
   /// The slug identifier for the region where the resource will initially be available.
   final RegionSlug? region;
+
   /// The unique identifier for the Droplet the volume will be attached or detached from.
   final int dropletId;
+
   /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new
   /// tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
   final List<String>? tags;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -130,76 +162,111 @@ class VolumeActionPostAttach implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? dropletId = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => VolumeActionPostAttach(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VolumeActionPostBaseType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as RegionSlug?,
-    dropletId: identical(dropletId, sdkOmittedValue) ? this.dropletId : dropletId as int,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      VolumeActionPostAttach(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VolumeActionPostBaseType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as RegionSlug?,
+        dropletId: identical(dropletId, sdkOmittedValue)
+            ? this.dropletId
+            : dropletId as int,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        clear: clear,
+      );
 
-  factory VolumeActionPostAttach.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeActionPostAttach(
-    type: sdkRequired<VolumeActionPostBaseType>(
-      json['type'] != null ? VolumeActionPostBaseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: json['region'] != null ? RegionSlug.fromJson(json['region'] as String) : null,
-    dropletId: sdkRequired<int>((json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory VolumeActionPostAttach.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumeActionPostAttach(
+            type: sdkRequired<VolumeActionPostBaseType>(
+              json['type'] != null
+                  ? VolumeActionPostBaseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            region: json['region'] != null
+                ? RegionSlug.fromJson(json['region'] as String)
+                : null,
+            dropletId: sdkRequired<int>(
+                (json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'tags'}),
-    'type': type.toJson(),
-    if (region case final value?) 'region': value.toJson(),
-    'droplet_id': dropletId,
-    if (tags case final value?) 'tags': value,
-  };
+        ...sdkClearedFields(clear, const {'tags'}),
+        'type': type.toJson(),
+        if (region case final value?) 'region': value.toJson(),
+        'droplet_id': dropletId,
+        if (tags case final value?) 'tags': value,
+      };
 }
 
 class VolumeActionPostBase implements SdkJsonModel {
   /// The volume action to initiate.
   final VolumeActionPostBaseType type;
+
   /// The slug identifier for the region where the resource will initially be available.
   final RegionSlug? region;
 
   const VolumeActionPostBase({required this.type, this.region});
 
-  VolumeActionPostBase Function({VolumeActionPostBaseType type, RegionSlug? region}) get copyWith => _copyWith;
+  VolumeActionPostBase Function(
+      {VolumeActionPostBaseType type,
+      RegionSlug? region}) get copyWith => _copyWith;
 
   VolumeActionPostBase _copyWith({
     Object? type = sdkOmittedValue,
     Object? region = sdkOmittedValue,
-  }) => VolumeActionPostBase(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VolumeActionPostBaseType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as RegionSlug?,
-  );
+  }) =>
+      VolumeActionPostBase(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VolumeActionPostBaseType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as RegionSlug?,
+      );
 
-  factory VolumeActionPostBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeActionPostBase(
-    type: sdkRequired<VolumeActionPostBaseType>(
-      json['type'] != null ? VolumeActionPostBaseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: json['region'] != null ? RegionSlug.fromJson(json['region'] as String) : null,
-  ), json);
+  factory VolumeActionPostBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumeActionPostBase(
+            type: sdkRequired<VolumeActionPostBaseType>(
+              json['type'] != null
+                  ? VolumeActionPostBaseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            region: json['region'] != null
+                ? RegionSlug.fromJson(json['region'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (region case final value?) 'region': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (region case final value?) 'region': value.toJson(),
+      };
 }
 
 class VolumeActionPostDetach implements SdkJsonModel {
   /// The volume action to initiate.
   final VolumeActionPostBaseType type;
+
   /// The slug identifier for the region where the resource will initially be available.
   final RegionSlug? region;
+
   /// The unique identifier for the Droplet the volume will be attached or detached from.
   final int dropletId;
 
-  const VolumeActionPostDetach({required this.type, this.region, required this.dropletId});
+  const VolumeActionPostDetach(
+      {required this.type, this.region, required this.dropletId});
 
   VolumeActionPostDetach Function({
     VolumeActionPostBaseType type,
@@ -211,27 +278,42 @@ class VolumeActionPostDetach implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? dropletId = sdkOmittedValue,
-  }) => VolumeActionPostDetach(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VolumeActionPostBaseType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as RegionSlug?,
-    dropletId: identical(dropletId, sdkOmittedValue) ? this.dropletId : dropletId as int,
-  );
+  }) =>
+      VolumeActionPostDetach(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VolumeActionPostBaseType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as RegionSlug?,
+        dropletId: identical(dropletId, sdkOmittedValue)
+            ? this.dropletId
+            : dropletId as int,
+      );
 
-  factory VolumeActionPostDetach.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeActionPostDetach(
-    type: sdkRequired<VolumeActionPostBaseType>(
-      json['type'] != null ? VolumeActionPostBaseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: json['region'] != null ? RegionSlug.fromJson(json['region'] as String) : null,
-    dropletId: sdkRequired<int>((json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
-  ), json);
+  factory VolumeActionPostDetach.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumeActionPostDetach(
+            type: sdkRequired<VolumeActionPostBaseType>(
+              json['type'] != null
+                  ? VolumeActionPostBaseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            region: json['region'] != null
+                ? RegionSlug.fromJson(json['region'] as String)
+                : null,
+            dropletId: sdkRequired<int>(
+                (json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (region case final value?) 'region': value.toJson(),
-    'droplet_id': dropletId,
-  };
+        'type': type.toJson(),
+        if (region case final value?) 'region': value.toJson(),
+        'droplet_id': dropletId,
+      };
 }
 
 class VolumeActionResponse implements SdkJsonModel {
@@ -239,18 +321,27 @@ class VolumeActionResponse implements SdkJsonModel {
 
   const VolumeActionResponse({this.action});
 
-  VolumeActionResponse Function({VolumeAction? action}) get copyWith => _copyWith;
+  VolumeActionResponse Function({VolumeAction? action}) get copyWith =>
+      _copyWith;
 
-  VolumeActionResponse _copyWith({Object? action = sdkOmittedValue}) => VolumeActionResponse(
-    action: identical(action, sdkOmittedValue) ? this.action : action as VolumeAction?,
-  );
+  VolumeActionResponse _copyWith({Object? action = sdkOmittedValue}) =>
+      VolumeActionResponse(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as VolumeAction?,
+      );
 
-  factory VolumeActionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeActionResponse(
-    action: json['action'] != null ? VolumeAction.fromJson(json['action'] as Map<String, dynamic>) : null,
-  ), json);
+  factory VolumeActionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumeActionResponse(
+            action: json['action'] != null
+                ? VolumeAction.fromJson(json['action'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (action case final value?) 'action': value.toJson(),
-  };
+        if (action case final value?) 'action': value.toJson(),
+      };
 }

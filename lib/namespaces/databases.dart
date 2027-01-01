@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class DatabasesNamespace {
   final ClientConfig _config;
   DatabasesNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the options available for the offered database engines, send a GET request to
   /// `/v2/databases/options`. The result will be a JSON object with an `options` key.
   Future<Options> listOptions({RequestOptions? requestOptions}) async {
-    return databases_methods.databasesListOptions(_config, requestOptions: requestOptions);
+    return databases_methods.databasesListOptions(_config,
+        requestOptions: requestOptions);
   }
 
   /// To list all of the database clusters available on your account, send a GET request to `/v2/databases`. To limit
@@ -22,7 +24,8 @@ class DatabasesNamespace {
   /// contain information about any scheduled maintenance for the database cluster.
   Future<DatabaseClusters> listClusters(
       {String? tagName, RequestOptions? requestOptions}) async {
-    return databases_methods.databasesListClusters(_config, tagName: tagName, requestOptions: requestOptions);
+    return databases_methods.databasesListClusters(_config,
+        tagName: tagName, requestOptions: requestOptions);
   }
 
   /// Creates a database cluster with the selected engine, size, region, and node count. Supply `name`, `engine`,
@@ -1140,7 +1143,8 @@ class DatabasesNamespace {
   /// key, which is set to an object containing any database configuration parameters.
   Future<DatabaseSchemaRegistryConfig> updateKafkaSchemaConfig(
       {required String databaseClusterUuid,
-      required DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel compatibilityLevel,
+      required DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel
+          compatibilityLevel,
       RequestOptions? requestOptions}) async {
     return databases_methods.databasesUpdateKafkaSchemaConfig(
       _config,
@@ -1153,11 +1157,10 @@ class DatabasesNamespace {
   /// To retrieve the Schema Registry configuration for a Subject of a Kafka cluster, send a GET request to
   /// `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
   /// `compatibility_level` key, which is set to an object containing any database configuration parameters.
-  Future<DatabaseSchemaRegistrySubjectConfig>
-      getKafkaSchemaSubjectConfig(
-          {required String databaseClusterUuid,
-          required String subjectName,
-          RequestOptions? requestOptions}) async {
+  Future<DatabaseSchemaRegistrySubjectConfig> getKafkaSchemaSubjectConfig(
+      {required String databaseClusterUuid,
+      required String subjectName,
+      RequestOptions? requestOptions}) async {
     return databases_methods.databasesGetKafkaSchemaSubjectConfig(
       _config,
       databaseClusterUuid: databaseClusterUuid,
@@ -1169,12 +1172,12 @@ class DatabasesNamespace {
   /// To update the Schema Registry configuration for a Subject of a Kafka cluster, send a PUT request to
   /// `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
   /// `compatibility_level` key, which is set to an object containing any database configuration parameters.
-  Future<DatabaseSchemaRegistrySubjectConfig>
-      updateKafkaSchemaSubjectConfig(
-          {required String databaseClusterUuid,
-          required String subjectName,
-          required DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel compatibilityLevel,
-          RequestOptions? requestOptions}) async {
+  Future<DatabaseSchemaRegistrySubjectConfig> updateKafkaSchemaSubjectConfig(
+      {required String databaseClusterUuid,
+      required String subjectName,
+      required DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel
+          compatibilityLevel,
+      RequestOptions? requestOptions}) async {
     return databases_methods.databasesUpdateKafkaSchemaSubjectConfig(
       _config,
       databaseClusterUuid: databaseClusterUuid,
@@ -1188,7 +1191,8 @@ class DatabasesNamespace {
   /// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
   Future<DatabaseMetricsAuth> getClusterMetricsCredentials(
       {RequestOptions? requestOptions}) async {
-    return databases_methods.databasesGetClusterMetricsCredentials(_config, requestOptions: requestOptions);
+    return databases_methods.databasesGetClusterMetricsCredentials(_config,
+        requestOptions: requestOptions);
   }
 
   /// Replaces the metrics endpoint credentials for all database clusters. Include `credentials` to set the basic-auth
@@ -1234,5 +1238,4 @@ class DatabasesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

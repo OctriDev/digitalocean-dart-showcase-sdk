@@ -20,44 +20,67 @@ class AllCertificates implements SdkJsonModel {
     Object? certificates = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllCertificates(
-    certificates: identical(certificates, sdkOmittedValue) ? this.certificates : certificates as List<Certificate>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllCertificates(
+        certificates: identical(certificates, sdkOmittedValue)
+            ? this.certificates
+            : certificates as List<Certificate>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllCertificates.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllCertificates(
-    certificates: (json['certificates'] as List?)?.map((e) => Certificate.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllCertificates.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllCertificates(
+        certificates: (json['certificates'] as List?)
+            ?.map((e) => Certificate.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (certificates case final value?) 'certificates': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (certificates case final value?)
+          'certificates': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class Certificate implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a certificate.
   final String? id;
+
   /// A unique human-readable name referring to a certificate.
   final String? name;
+
   /// A time value given in ISO8601 combined date and time format that represents the certificate's expiration date.
   final String? notAfter;
+
   /// A unique identifier generated from the SHA-1 fingerprint of the certificate.
   final String? sha1Fingerprint;
+
   /// A time value given in ISO8601 combined date and time format that represents when the certificate was created.
   final String? createdAt;
+
   /// An array of fully qualified domain names (FQDNs) for which the certificate was issued.
   final List<String>? dnsNames;
+
   /// A string representing the current state of the certificate. It may be `pending`, `verified`, or `error`.
   final CertificateState? state;
+
   /// A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
   /// `lets_encrypt` for one automatically generated with Let's Encrypt.
   final CertificateType? type;
@@ -93,82 +116,116 @@ class Certificate implements SdkJsonModel {
     Object? dnsNames = sdkOmittedValue,
     Object? state = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => Certificate(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    notAfter: identical(notAfter, sdkOmittedValue) ? this.notAfter : notAfter as String?,
-    sha1Fingerprint: identical(sha1Fingerprint, sdkOmittedValue) ? this.sha1Fingerprint : sha1Fingerprint as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    dnsNames: identical(dnsNames, sdkOmittedValue) ? this.dnsNames : dnsNames as List<String>?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as CertificateState?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CertificateType?,
-  );
+  }) =>
+      Certificate(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        notAfter: identical(notAfter, sdkOmittedValue)
+            ? this.notAfter
+            : notAfter as String?,
+        sha1Fingerprint: identical(sha1Fingerprint, sdkOmittedValue)
+            ? this.sha1Fingerprint
+            : sha1Fingerprint as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        dnsNames: identical(dnsNames, sdkOmittedValue)
+            ? this.dnsNames
+            : dnsNames as List<String>?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as CertificateState?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CertificateType?,
+      );
 
-  factory Certificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Certificate(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    notAfter: json['not_after'] as String?,
-    sha1Fingerprint: json['sha1_fingerprint'] as String?,
-    createdAt: json['created_at'] as String?,
-    dnsNames: (json['dns_names'] as List?)?.map((e) => e as String).toList(),
-    state: json['state'] != null ? CertificateState.fromJson(json['state'] as String) : null,
-    type: json['type'] != null ? CertificateType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory Certificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Certificate(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        notAfter: json['not_after'] as String?,
+        sha1Fingerprint: json['sha1_fingerprint'] as String?,
+        createdAt: json['created_at'] as String?,
+        dnsNames:
+            (json['dns_names'] as List?)?.map((e) => e as String).toList(),
+        state: json['state'] != null
+            ? CertificateState.fromJson(json['state'] as String)
+            : null,
+        type: json['type'] != null
+            ? CertificateType.fromJson(json['type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (notAfter case final value?) 'not_after': value,
-    if (sha1Fingerprint case final value?) 'sha1_fingerprint': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (dnsNames case final value?) 'dns_names': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (notAfter case final value?) 'not_after': value,
+        if (sha1Fingerprint case final value?) 'sha1_fingerprint': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (dnsNames case final value?) 'dns_names': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 class CertificateCreateBase implements SdkJsonModel {
   /// A unique human-readable name referring to a certificate.
   final String name;
+
   /// A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
   /// `lets_encrypt` for one automatically generated with Let's Encrypt.
   final CertificateCreateBaseType? type;
 
   const CertificateCreateBase({required this.name, this.type});
 
-  CertificateCreateBase Function({String name, CertificateCreateBaseType? type}) get copyWith => _copyWith;
+  CertificateCreateBase Function({String name, CertificateCreateBaseType? type})
+      get copyWith => _copyWith;
 
   CertificateCreateBase _copyWith({
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => CertificateCreateBase(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CertificateCreateBaseType?,
-  );
+  }) =>
+      CertificateCreateBase(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CertificateCreateBaseType?,
+      );
 
-  factory CertificateCreateBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CertificateCreateBase(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: json['type'] != null ? CertificateCreateBaseType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory CertificateCreateBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CertificateCreateBase(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: json['type'] != null
+                ? CertificateCreateBaseType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        'name': name,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 class CertificateRequestCustom implements SdkJsonModel {
   /// A unique human-readable name referring to a certificate.
   final String name;
+
   /// A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
   /// `lets_encrypt` for one automatically generated with Let's Encrypt.
   final CertificateCreateBaseType? type;
+
   /// The contents of a PEM-formatted private-key corresponding to the SSL certificate.
   final String privateKey;
+
   /// The contents of a PEM-formatted public SSL certificate.
   final String leafCertificate;
+
   /// The full PEM-formatted trust chain between the certificate authority's certificate and your domain's SSL
   /// certificate.
   final String? certificateChain;
@@ -195,46 +252,65 @@ class CertificateRequestCustom implements SdkJsonModel {
     Object? privateKey = sdkOmittedValue,
     Object? leafCertificate = sdkOmittedValue,
     Object? certificateChain = sdkOmittedValue,
-  }) => CertificateRequestCustom(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CertificateCreateBaseType?,
-    privateKey: identical(privateKey, sdkOmittedValue) ? this.privateKey : privateKey as String,
-    leafCertificate: identical(leafCertificate, sdkOmittedValue) ? this.leafCertificate : leafCertificate as String,
-    certificateChain: identical(
-      certificateChain,
-      sdkOmittedValue,
-    ) ? this.certificateChain : certificateChain as String?,
-  );
+  }) =>
+      CertificateRequestCustom(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CertificateCreateBaseType?,
+        privateKey: identical(privateKey, sdkOmittedValue)
+            ? this.privateKey
+            : privateKey as String,
+        leafCertificate: identical(leafCertificate, sdkOmittedValue)
+            ? this.leafCertificate
+            : leafCertificate as String,
+        certificateChain: identical(
+          certificateChain,
+          sdkOmittedValue,
+        )
+            ? this.certificateChain
+            : certificateChain as String?,
+      );
 
-  factory CertificateRequestCustom.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CertificateRequestCustom(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: json['type'] != null ? CertificateCreateBaseType.fromJson(json['type'] as String) : null,
-    privateKey: sdkRequired<String>(json['private_key'] as String?, 'private_key'),
-    leafCertificate: sdkRequired<String>(json['leaf_certificate'] as String?, 'leaf_certificate'),
-    certificateChain: json['certificate_chain'] as String?,
-  ), json);
+  factory CertificateRequestCustom.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CertificateRequestCustom(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: json['type'] != null
+                ? CertificateCreateBaseType.fromJson(json['type'] as String)
+                : null,
+            privateKey: sdkRequired<String>(
+                json['private_key'] as String?, 'private_key'),
+            leafCertificate: sdkRequired<String>(
+                json['leaf_certificate'] as String?, 'leaf_certificate'),
+            certificateChain: json['certificate_chain'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (type case final value?) 'type': value.toJson(),
-    'private_key': privateKey,
-    'leaf_certificate': leafCertificate,
-    if (certificateChain case final value?) 'certificate_chain': value,
-  };
+        'name': name,
+        if (type case final value?) 'type': value.toJson(),
+        'private_key': privateKey,
+        'leaf_certificate': leafCertificate,
+        if (certificateChain case final value?) 'certificate_chain': value,
+      };
 }
 
 class CertificateRequestLetsEncrypt implements SdkJsonModel {
   /// A unique human-readable name referring to a certificate.
   final String name;
+
   /// A string representing the type of the certificate. The value will be `custom` for a user-uploaded certificate or
   /// `lets_encrypt` for one automatically generated with Let's Encrypt.
   final CertificateCreateBaseType? type;
+
   /// An array of fully qualified domain names (FQDNs) for which the certificate was issued. A certificate covering all
   /// subdomains can be issued using a wildcard (e.g. `*.example.com`).
   final List<String> dnsNames;
 
-  const CertificateRequestLetsEncrypt({required this.name, this.type, required this.dnsNames});
+  const CertificateRequestLetsEncrypt(
+      {required this.name, this.type, required this.dnsNames});
 
   CertificateRequestLetsEncrypt Function({
     String name,
@@ -246,25 +322,36 @@ class CertificateRequestLetsEncrypt implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? dnsNames = sdkOmittedValue,
-  }) => CertificateRequestLetsEncrypt(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as CertificateCreateBaseType?,
-    dnsNames: identical(dnsNames, sdkOmittedValue) ? this.dnsNames : dnsNames as List<String>,
-  );
+  }) =>
+      CertificateRequestLetsEncrypt(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as CertificateCreateBaseType?,
+        dnsNames: identical(dnsNames, sdkOmittedValue)
+            ? this.dnsNames
+            : dnsNames as List<String>,
+      );
 
   factory CertificateRequestLetsEncrypt.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(CertificateRequestLetsEncrypt(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: json['type'] != null ? CertificateCreateBaseType.fromJson(json['type'] as String) : null,
-    dnsNames: sdkRequired<List<String>>((json['dns_names'] as List?)?.map((e) => e as String).toList(), 'dns_names'),
-  ), json);
+      sdkKeepRawJson(
+          CertificateRequestLetsEncrypt(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            type: json['type'] != null
+                ? CertificateCreateBaseType.fromJson(json['type'] as String)
+                : null,
+            dnsNames: sdkRequired<List<String>>(
+                (json['dns_names'] as List?)?.map((e) => e as String).toList(),
+                'dns_names'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (type case final value?) 'type': value.toJson(),
-    'dns_names': dnsNames,
-  };
+        'name': name,
+        if (type case final value?) 'type': value.toJson(),
+        'dns_names': dnsNames,
+      };
 }
 
 sealed class CertificatesCreateBody extends SdkUnion {
@@ -272,25 +359,33 @@ sealed class CertificatesCreateBody extends SdkUnion {
   factory CertificatesCreateBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<CertificatesCreateBody>(json, [
-        () => CertificatesCreateBodyCertificateRequestLetsEncrypt(CertificateRequestLetsEncrypt.fromJson(json)),
-        () => CertificatesCreateBodyCertificateRequestCustom(CertificateRequestCustom.fromJson(json)),
+        () => CertificatesCreateBodyCertificateRequestLetsEncrypt(
+            CertificateRequestLetsEncrypt.fromJson(json)),
+        () => CertificatesCreateBodyCertificateRequestCustom(
+            CertificateRequestCustom.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for CertificatesCreateBody");
   }
 }
 
-final class CertificatesCreateBodyCertificateRequestLetsEncrypt extends CertificatesCreateBody {
+final class CertificatesCreateBodyCertificateRequestLetsEncrypt
+    extends CertificatesCreateBody {
   final CertificateRequestLetsEncrypt value;
   const CertificatesCreateBodyCertificateRequestLetsEncrypt(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class CertificatesCreateBodyCertificateRequestCustom extends CertificatesCreateBody {
+final class CertificatesCreateBodyCertificateRequestCustom
+    extends CertificatesCreateBody {
   final CertificateRequestCustom value;
   const CertificatesCreateBodyCertificateRequestCustom(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class ExistingCertificate implements SdkJsonModel {
@@ -298,20 +393,30 @@ class ExistingCertificate implements SdkJsonModel {
 
   const ExistingCertificate({this.certificate});
 
-  ExistingCertificate Function({Certificate? certificate}) get copyWith => _copyWith;
+  ExistingCertificate Function({Certificate? certificate}) get copyWith =>
+      _copyWith;
 
-  ExistingCertificate _copyWith({Object? certificate = sdkOmittedValue}) => ExistingCertificate(
-    certificate: identical(certificate, sdkOmittedValue) ? this.certificate : certificate as Certificate?,
-  );
+  ExistingCertificate _copyWith({Object? certificate = sdkOmittedValue}) =>
+      ExistingCertificate(
+        certificate: identical(certificate, sdkOmittedValue)
+            ? this.certificate
+            : certificate as Certificate?,
+      );
 
-  factory ExistingCertificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingCertificate(
-    certificate: json['certificate'] != null ? Certificate.fromJson(json['certificate'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingCertificate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExistingCertificate(
+            certificate: json['certificate'] != null
+                ? Certificate.fromJson(
+                    json['certificate'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (certificate case final value?) 'certificate': value.toJson(),
-  };
+        if (certificate case final value?) 'certificate': value.toJson(),
+      };
 }
 
 class NewCertificate implements SdkJsonModel {
@@ -321,16 +426,23 @@ class NewCertificate implements SdkJsonModel {
 
   NewCertificate Function({Certificate? certificate}) get copyWith => _copyWith;
 
-  NewCertificate _copyWith({Object? certificate = sdkOmittedValue}) => NewCertificate(
-    certificate: identical(certificate, sdkOmittedValue) ? this.certificate : certificate as Certificate?,
-  );
+  NewCertificate _copyWith({Object? certificate = sdkOmittedValue}) =>
+      NewCertificate(
+        certificate: identical(certificate, sdkOmittedValue)
+            ? this.certificate
+            : certificate as Certificate?,
+      );
 
-  factory NewCertificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NewCertificate(
-    certificate: json['certificate'] != null ? Certificate.fromJson(json['certificate'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NewCertificate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NewCertificate(
+        certificate: json['certificate'] != null
+            ? Certificate.fromJson(json['certificate'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (certificate case final value?) 'certificate': value.toJson(),
-  };
+        if (certificate case final value?) 'certificate': value.toJson(),
+      };
 }

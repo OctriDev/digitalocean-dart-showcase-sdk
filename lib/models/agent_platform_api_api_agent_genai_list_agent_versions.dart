@@ -6,12 +6,16 @@ part of 'agent_platform_api_api_agent.dart';
 class ApiAgentChildRelationshipVerion implements SdkJsonModel {
   /// Name of the child agent
   final String? agentName;
+
   /// Child agent unique identifier
   final String? childAgentUuid;
+
   /// If case
   final String? ifCase;
+
   /// Child agent is deleted
   final bool? isDeleted;
+
   /// Route name
   final String? routeName;
 
@@ -37,47 +41,69 @@ class ApiAgentChildRelationshipVerion implements SdkJsonModel {
     Object? ifCase = sdkOmittedValue,
     Object? isDeleted = sdkOmittedValue,
     Object? routeName = sdkOmittedValue,
-  }) => ApiAgentChildRelationshipVerion(
-    agentName: identical(agentName, sdkOmittedValue) ? this.agentName : agentName as String?,
-    childAgentUuid: identical(childAgentUuid, sdkOmittedValue) ? this.childAgentUuid : childAgentUuid as String?,
-    ifCase: identical(ifCase, sdkOmittedValue) ? this.ifCase : ifCase as String?,
-    isDeleted: identical(isDeleted, sdkOmittedValue) ? this.isDeleted : isDeleted as bool?,
-    routeName: identical(routeName, sdkOmittedValue) ? this.routeName : routeName as String?,
-  );
+  }) =>
+      ApiAgentChildRelationshipVerion(
+        agentName: identical(agentName, sdkOmittedValue)
+            ? this.agentName
+            : agentName as String?,
+        childAgentUuid: identical(childAgentUuid, sdkOmittedValue)
+            ? this.childAgentUuid
+            : childAgentUuid as String?,
+        ifCase: identical(ifCase, sdkOmittedValue)
+            ? this.ifCase
+            : ifCase as String?,
+        isDeleted: identical(isDeleted, sdkOmittedValue)
+            ? this.isDeleted
+            : isDeleted as bool?,
+        routeName: identical(routeName, sdkOmittedValue)
+            ? this.routeName
+            : routeName as String?,
+      );
 
   factory ApiAgentChildRelationshipVerion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiAgentChildRelationshipVerion(
-    agentName: json['agent_name'] as String?,
-    childAgentUuid: json['child_agent_uuid'] as String?,
-    ifCase: json['if_case'] as String?,
-    isDeleted: json['is_deleted'] as bool?,
-    routeName: json['route_name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiAgentChildRelationshipVerion(
+            agentName: json['agent_name'] as String?,
+            childAgentUuid: json['child_agent_uuid'] as String?,
+            ifCase: json['if_case'] as String?,
+            isDeleted: json['is_deleted'] as bool?,
+            routeName: json['route_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentName case final value?) 'agent_name': value,
-    if (childAgentUuid case final value?) 'child_agent_uuid': value,
-    if (ifCase case final value?) 'if_case': value,
-    if (isDeleted case final value?) 'is_deleted': value,
-    if (routeName case final value?) 'route_name': value,
-  };
+        if (agentName case final value?) 'agent_name': value,
+        if (childAgentUuid case final value?) 'child_agent_uuid': value,
+        if (ifCase case final value?) 'if_case': value,
+        if (isDeleted case final value?) 'is_deleted': value,
+        if (routeName case final value?) 'route_name': value,
+      };
 }
 
 /// Function represents a function configuration for an agent
 class ApiAgentFunctionVersion implements SdkJsonModel {
   /// Description of the function
   final String? description;
+
   /// FaaS name of the function
   final String? faasName;
+
   /// FaaS namespace of the function
   final String? faasNamespace;
+
   /// Whether the function is deleted
   final bool? isDeleted;
+
   /// Name of the function
   final String? name;
 
-  const ApiAgentFunctionVersion({this.description, this.faasName, this.faasNamespace, this.isDeleted, this.name});
+  const ApiAgentFunctionVersion(
+      {this.description,
+      this.faasName,
+      this.faasNamespace,
+      this.isDeleted,
+      this.name});
 
   ApiAgentFunctionVersion Function({
     String? description,
@@ -93,44 +119,60 @@ class ApiAgentFunctionVersion implements SdkJsonModel {
     Object? faasNamespace = sdkOmittedValue,
     Object? isDeleted = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiAgentFunctionVersion(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    faasName: identical(faasName, sdkOmittedValue) ? this.faasName : faasName as String?,
-    faasNamespace: identical(faasNamespace, sdkOmittedValue) ? this.faasNamespace : faasNamespace as String?,
-    isDeleted: identical(isDeleted, sdkOmittedValue) ? this.isDeleted : isDeleted as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiAgentFunctionVersion(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        faasName: identical(faasName, sdkOmittedValue)
+            ? this.faasName
+            : faasName as String?,
+        faasNamespace: identical(faasNamespace, sdkOmittedValue)
+            ? this.faasNamespace
+            : faasNamespace as String?,
+        isDeleted: identical(isDeleted, sdkOmittedValue)
+            ? this.isDeleted
+            : isDeleted as bool?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ApiAgentFunctionVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentFunctionVersion(
-    description: json['description'] as String?,
-    faasName: json['faas_name'] as String?,
-    faasNamespace: json['faas_namespace'] as String?,
-    isDeleted: json['is_deleted'] as bool?,
-    name: json['name'] as String?,
-  ), json);
+  factory ApiAgentFunctionVersion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAgentFunctionVersion(
+            description: json['description'] as String?,
+            faasName: json['faas_name'] as String?,
+            faasNamespace: json['faas_namespace'] as String?,
+            isDeleted: json['is_deleted'] as bool?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (faasName case final value?) 'faas_name': value,
-    if (faasNamespace case final value?) 'faas_namespace': value,
-    if (isDeleted case final value?) 'is_deleted': value,
-    if (name case final value?) 'name': value,
-  };
+        if (description case final value?) 'description': value,
+        if (faasName case final value?) 'faas_name': value,
+        if (faasNamespace case final value?) 'faas_namespace': value,
+        if (isDeleted case final value?) 'is_deleted': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Agent Guardrail version
 class ApiAgentGuardrailVersion implements SdkJsonModel {
   /// Whether the guardrail is deleted
   final bool? isDeleted;
+
   /// Guardrail Name
   final String? name;
+
   /// Guardrail Priority
   final int? priority;
+
   /// Guardrail UUID
   final String? uuid;
 
-  const ApiAgentGuardrailVersion({this.isDeleted, this.name, this.priority, this.uuid});
+  const ApiAgentGuardrailVersion(
+      {this.isDeleted, this.name, this.priority, this.uuid});
 
   ApiAgentGuardrailVersion Function({
     bool? isDeleted,
@@ -144,116 +186,154 @@ class ApiAgentGuardrailVersion implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? priority = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiAgentGuardrailVersion(
-    isDeleted: identical(isDeleted, sdkOmittedValue) ? this.isDeleted : isDeleted as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    priority: identical(priority, sdkOmittedValue) ? this.priority : priority as int?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiAgentGuardrailVersion(
+        isDeleted: identical(isDeleted, sdkOmittedValue)
+            ? this.isDeleted
+            : isDeleted as bool?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        priority: identical(priority, sdkOmittedValue)
+            ? this.priority
+            : priority as int?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiAgentGuardrailVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentGuardrailVersion(
-    isDeleted: json['is_deleted'] as bool?,
-    name: json['name'] as String?,
-    priority: (json['priority'] as num?)?.toInt(),
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiAgentGuardrailVersion.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAgentGuardrailVersion(
+            isDeleted: json['is_deleted'] as bool?,
+            name: json['name'] as String?,
+            priority: (json['priority'] as num?)?.toInt(),
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (isDeleted case final value?) 'is_deleted': value,
-    if (name case final value?) 'name': value,
-    if (priority case final value?) 'priority': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (isDeleted case final value?) 'is_deleted': value,
+        if (name case final value?) 'name': value,
+        if (priority case final value?) 'priority': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 class ApiAgentKnowledgeBaseVersion implements SdkJsonModel {
   /// Deletet at date / time
   final bool? isDeleted;
+
   /// Name of the knowledge base
   final String? name;
+
   /// Unique id of the knowledge base
   final String? uuid;
 
   const ApiAgentKnowledgeBaseVersion({this.isDeleted, this.name, this.uuid});
 
-  ApiAgentKnowledgeBaseVersion Function({bool? isDeleted, String? name, String? uuid}) get copyWith => _copyWith;
+  ApiAgentKnowledgeBaseVersion Function(
+      {bool? isDeleted, String? name, String? uuid}) get copyWith => _copyWith;
 
   ApiAgentKnowledgeBaseVersion _copyWith({
     Object? isDeleted = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiAgentKnowledgeBaseVersion(
-    isDeleted: identical(isDeleted, sdkOmittedValue) ? this.isDeleted : isDeleted as bool?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiAgentKnowledgeBaseVersion(
+        isDeleted: identical(isDeleted, sdkOmittedValue)
+            ? this.isDeleted
+            : isDeleted as bool?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
   factory ApiAgentKnowledgeBaseVersion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiAgentKnowledgeBaseVersion(
-    isDeleted: json['is_deleted'] as bool?,
-    name: json['name'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiAgentKnowledgeBaseVersion(
+            isDeleted: json['is_deleted'] as bool?,
+            name: json['name'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (isDeleted case final value?) 'is_deleted': value,
-    if (name case final value?) 'name': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (isDeleted case final value?) 'is_deleted': value,
+        if (name case final value?) 'name': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// Represents an AgentVersion entity
 class ApiAgentVersion implements SdkJsonModel {
   /// Uuid of the agent this version belongs to
   final String? agentUuid;
+
   /// List of child agent relationships
   final List<ApiAgentChildRelationshipVerion>? attachedChildAgents;
+
   /// List of function versions
   final List<ApiAgentFunctionVersion>? attachedFunctions;
+
   /// List of guardrail version
   final List<ApiAgentGuardrailVersion>? attachedGuardrails;
+
   /// List of knowledge base agent versions
   final List<ApiAgentKnowledgeBaseVersion>? attachedKnowledgebases;
+
   /// Whether the version is able to be rolled back to
   final bool? canRollback;
+
   /// Creation date
   final String? createdAt;
+
   /// User who created this version
   final String? createdByEmail;
+
   /// Whether this is the currently applied configuration
   final bool? currentlyApplied;
+
   /// Description of the agent
   final String? description;
+
   /// Unique identifier
   final String? id;
+
   /// Instruction for the agent
   final String? instruction;
+
   /// K value for the agent's configuration
   final int? k;
+
   /// Max tokens setting for the agent
   final int? maxTokens;
+
   /// Name of model associated to the agent version
   final String? modelName;
+
   /// Name of the agent
   final String? name;
+
   /// Whether the agent should provide in-response citations
   final bool? provideCitations;
+
   /// - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown
   ///  - RETRIEVAL_METHOD_REWRITE: The retrieval method is rewrite
   ///  - RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step back
   ///  - RETRIEVAL_METHOD_SUB_QUERIES: The retrieval method is sub queries
   ///  - RETRIEVAL_METHOD_NONE: The retrieval method is none
   final ApiRetrievalMethod? retrievalMethod;
+
   /// Tags associated with the agent
   final List<String>? tags;
+
   /// Temperature setting for the agent
   final double? temperature;
+
   /// Top_p setting for the agent
   final double? topP;
+
   /// Action triggering the configuration update
   final String? triggerAction;
+
   /// Version hash
   final String? versionHash;
 
@@ -333,109 +413,158 @@ class ApiAgentVersion implements SdkJsonModel {
     Object? topP = sdkOmittedValue,
     Object? triggerAction = sdkOmittedValue,
     Object? versionHash = sdkOmittedValue,
-  }) => ApiAgentVersion(
-    agentUuid: identical(agentUuid, sdkOmittedValue) ? this.agentUuid : agentUuid as String?,
-    attachedChildAgents: identical(
-      attachedChildAgents,
-      sdkOmittedValue,
-    ) ? this.attachedChildAgents : attachedChildAgents as List<ApiAgentChildRelationshipVerion>?,
-    attachedFunctions: identical(
-      attachedFunctions,
-      sdkOmittedValue,
-    ) ? this.attachedFunctions : attachedFunctions as List<ApiAgentFunctionVersion>?,
-    attachedGuardrails: identical(
-      attachedGuardrails,
-      sdkOmittedValue,
-    ) ? this.attachedGuardrails : attachedGuardrails as List<ApiAgentGuardrailVersion>?,
-    attachedKnowledgebases: identical(
-      attachedKnowledgebases,
-      sdkOmittedValue,
-    ) ? this.attachedKnowledgebases : attachedKnowledgebases as List<ApiAgentKnowledgeBaseVersion>?,
-    canRollback: identical(canRollback, sdkOmittedValue) ? this.canRollback : canRollback as bool?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    createdByEmail: identical(createdByEmail, sdkOmittedValue) ? this.createdByEmail : createdByEmail as String?,
-    currentlyApplied: identical(currentlyApplied, sdkOmittedValue) ? this.currentlyApplied : currentlyApplied as bool?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    instruction: identical(instruction, sdkOmittedValue) ? this.instruction : instruction as String?,
-    k: identical(k, sdkOmittedValue) ? this.k : k as int?,
-    maxTokens: identical(maxTokens, sdkOmittedValue) ? this.maxTokens : maxTokens as int?,
-    modelName: identical(modelName, sdkOmittedValue) ? this.modelName : modelName as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    provideCitations: identical(provideCitations, sdkOmittedValue) ? this.provideCitations : provideCitations as bool?,
-    retrievalMethod: identical(
-      retrievalMethod,
-      sdkOmittedValue,
-    ) ? this.retrievalMethod : retrievalMethod as ApiRetrievalMethod?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    triggerAction: identical(triggerAction, sdkOmittedValue) ? this.triggerAction : triggerAction as String?,
-    versionHash: identical(versionHash, sdkOmittedValue) ? this.versionHash : versionHash as String?,
-  );
+  }) =>
+      ApiAgentVersion(
+        agentUuid: identical(agentUuid, sdkOmittedValue)
+            ? this.agentUuid
+            : agentUuid as String?,
+        attachedChildAgents: identical(
+          attachedChildAgents,
+          sdkOmittedValue,
+        )
+            ? this.attachedChildAgents
+            : attachedChildAgents as List<ApiAgentChildRelationshipVerion>?,
+        attachedFunctions: identical(
+          attachedFunctions,
+          sdkOmittedValue,
+        )
+            ? this.attachedFunctions
+            : attachedFunctions as List<ApiAgentFunctionVersion>?,
+        attachedGuardrails: identical(
+          attachedGuardrails,
+          sdkOmittedValue,
+        )
+            ? this.attachedGuardrails
+            : attachedGuardrails as List<ApiAgentGuardrailVersion>?,
+        attachedKnowledgebases: identical(
+          attachedKnowledgebases,
+          sdkOmittedValue,
+        )
+            ? this.attachedKnowledgebases
+            : attachedKnowledgebases as List<ApiAgentKnowledgeBaseVersion>?,
+        canRollback: identical(canRollback, sdkOmittedValue)
+            ? this.canRollback
+            : canRollback as bool?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        createdByEmail: identical(createdByEmail, sdkOmittedValue)
+            ? this.createdByEmail
+            : createdByEmail as String?,
+        currentlyApplied: identical(currentlyApplied, sdkOmittedValue)
+            ? this.currentlyApplied
+            : currentlyApplied as bool?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        instruction: identical(instruction, sdkOmittedValue)
+            ? this.instruction
+            : instruction as String?,
+        k: identical(k, sdkOmittedValue) ? this.k : k as int?,
+        maxTokens: identical(maxTokens, sdkOmittedValue)
+            ? this.maxTokens
+            : maxTokens as int?,
+        modelName: identical(modelName, sdkOmittedValue)
+            ? this.modelName
+            : modelName as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        provideCitations: identical(provideCitations, sdkOmittedValue)
+            ? this.provideCitations
+            : provideCitations as bool?,
+        retrievalMethod: identical(
+          retrievalMethod,
+          sdkOmittedValue,
+        )
+            ? this.retrievalMethod
+            : retrievalMethod as ApiRetrievalMethod?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        triggerAction: identical(triggerAction, sdkOmittedValue)
+            ? this.triggerAction
+            : triggerAction as String?,
+        versionHash: identical(versionHash, sdkOmittedValue)
+            ? this.versionHash
+            : versionHash as String?,
+      );
 
-  factory ApiAgentVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentVersion(
-    agentUuid: json['agent_uuid'] as String?,
-    attachedChildAgents: (json['attached_child_agents'] as List?)?.map(
-      (e) => ApiAgentChildRelationshipVerion.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    attachedFunctions: (json['attached_functions'] as List?)?.map(
-      (e) => ApiAgentFunctionVersion.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    attachedGuardrails: (json['attached_guardrails'] as List?)?.map(
-      (e) => ApiAgentGuardrailVersion.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    attachedKnowledgebases: (json['attached_knowledgebases'] as List?)?.map(
-      (e) => ApiAgentKnowledgeBaseVersion.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    canRollback: json['can_rollback'] as bool?,
-    createdAt: json['created_at'] as String?,
-    createdByEmail: json['created_by_email'] as String?,
-    currentlyApplied: json['currently_applied'] as bool?,
-    description: json['description'] as String?,
-    id: json['id'] as String?,
-    instruction: json['instruction'] as String?,
-    k: (json['k'] as num?)?.toInt(),
-    maxTokens: (json['max_tokens'] as num?)?.toInt(),
-    modelName: json['model_name'] as String?,
-    name: json['name'] as String?,
-    provideCitations: json['provide_citations'] as bool?,
-    retrievalMethod: json['retrieval_method'] != null
-      ? ApiRetrievalMethod.fromJson(json['retrieval_method'] as String)
-      : null,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    topP: (json['top_p'] as num?)?.toDouble(),
-    triggerAction: json['trigger_action'] as String?,
-    versionHash: json['version_hash'] as String?,
-  ), json);
+  factory ApiAgentVersion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiAgentVersion(
+        agentUuid: json['agent_uuid'] as String?,
+        attachedChildAgents: (json['attached_child_agents'] as List?)
+            ?.map((e) => ApiAgentChildRelationshipVerion.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        attachedFunctions: (json['attached_functions'] as List?)
+            ?.map((e) =>
+                ApiAgentFunctionVersion.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        attachedGuardrails: (json['attached_guardrails'] as List?)
+            ?.map((e) =>
+                ApiAgentGuardrailVersion.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        attachedKnowledgebases: (json['attached_knowledgebases'] as List?)
+            ?.map((e) => ApiAgentKnowledgeBaseVersion.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        canRollback: json['can_rollback'] as bool?,
+        createdAt: json['created_at'] as String?,
+        createdByEmail: json['created_by_email'] as String?,
+        currentlyApplied: json['currently_applied'] as bool?,
+        description: json['description'] as String?,
+        id: json['id'] as String?,
+        instruction: json['instruction'] as String?,
+        k: (json['k'] as num?)?.toInt(),
+        maxTokens: (json['max_tokens'] as num?)?.toInt(),
+        modelName: json['model_name'] as String?,
+        name: json['name'] as String?,
+        provideCitations: json['provide_citations'] as bool?,
+        retrievalMethod: json['retrieval_method'] != null
+            ? ApiRetrievalMethod.fromJson(json['retrieval_method'] as String)
+            : null,
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+        temperature: (json['temperature'] as num?)?.toDouble(),
+        topP: (json['top_p'] as num?)?.toDouble(),
+        triggerAction: json['trigger_action'] as String?,
+        versionHash: json['version_hash'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuid case final value?) 'agent_uuid': value,
-    if (attachedChildAgents case final value?) 'attached_child_agents': value.map((item) => item.toJson()).toList(),
-    if (attachedFunctions case final value?) 'attached_functions': value.map((item) => item.toJson()).toList(),
-    if (attachedGuardrails case final value?) 'attached_guardrails': value.map((item) => item.toJson()).toList(),
-    if (
-      attachedKnowledgebases case final value?
-    ) 'attached_knowledgebases': value.map((item) => item.toJson()).toList(),
-    if (canRollback case final value?) 'can_rollback': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (createdByEmail case final value?) 'created_by_email': value,
-    if (currentlyApplied case final value?) 'currently_applied': value,
-    if (description case final value?) 'description': value,
-    if (id case final value?) 'id': value,
-    if (instruction case final value?) 'instruction': value,
-    if (k case final value?) 'k': value,
-    if (maxTokens case final value?) 'max_tokens': value,
-    if (modelName case final value?) 'model_name': value,
-    if (name case final value?) 'name': value,
-    if (provideCitations case final value?) 'provide_citations': value,
-    if (retrievalMethod case final value?) 'retrieval_method': value.toJson(),
-    if (tags case final value?) 'tags': value,
-    if (temperature case final value?) 'temperature': value,
-    if (topP case final value?) 'top_p': value,
-    if (triggerAction case final value?) 'trigger_action': value,
-    if (versionHash case final value?) 'version_hash': value,
-  };
+        if (agentUuid case final value?) 'agent_uuid': value,
+        if (attachedChildAgents case final value?)
+          'attached_child_agents': value.map((item) => item.toJson()).toList(),
+        if (attachedFunctions case final value?)
+          'attached_functions': value.map((item) => item.toJson()).toList(),
+        if (attachedGuardrails case final value?)
+          'attached_guardrails': value.map((item) => item.toJson()).toList(),
+        if (attachedKnowledgebases case final value?)
+          'attached_knowledgebases':
+              value.map((item) => item.toJson()).toList(),
+        if (canRollback case final value?) 'can_rollback': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (createdByEmail case final value?) 'created_by_email': value,
+        if (currentlyApplied case final value?) 'currently_applied': value,
+        if (description case final value?) 'description': value,
+        if (id case final value?) 'id': value,
+        if (instruction case final value?) 'instruction': value,
+        if (k case final value?) 'k': value,
+        if (maxTokens case final value?) 'max_tokens': value,
+        if (modelName case final value?) 'model_name': value,
+        if (name case final value?) 'name': value,
+        if (provideCitations case final value?) 'provide_citations': value,
+        if (retrievalMethod case final value?)
+          'retrieval_method': value.toJson(),
+        if (tags case final value?) 'tags': value,
+        if (temperature case final value?) 'temperature': value,
+        if (topP case final value?) 'top_p': value,
+        if (triggerAction case final value?) 'trigger_action': value,
+        if (versionHash case final value?) 'version_hash': value,
+      };
 }

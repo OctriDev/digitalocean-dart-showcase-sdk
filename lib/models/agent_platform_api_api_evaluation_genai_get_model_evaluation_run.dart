@@ -7,14 +7,21 @@ part of 'agent_platform_api_api_evaluation.dart';
 class ApiEvaluationPricing implements SdkJsonModel {
   /// Currency code (e.g., "USD").
   final String? currency;
+
   /// Token pricing breakdown for a single model.
   final ApiTokenPricing? judgeModelPricing;
+
   /// Pricing per candidate model.
   final List<ApiModelPricingEntry>? perCandidateModelPricing;
+
   /// Total cost of the evaluation run (all candidates + judge).
   final double? totalCost;
 
-  const ApiEvaluationPricing({this.currency, this.judgeModelPricing, this.perCandidateModelPricing, this.totalCost});
+  const ApiEvaluationPricing(
+      {this.currency,
+      this.judgeModelPricing,
+      this.perCandidateModelPricing,
+      this.totalCost});
 
   ApiEvaluationPricing Function({
     String? currency,
@@ -28,37 +35,53 @@ class ApiEvaluationPricing implements SdkJsonModel {
     Object? judgeModelPricing = sdkOmittedValue,
     Object? perCandidateModelPricing = sdkOmittedValue,
     Object? totalCost = sdkOmittedValue,
-  }) => ApiEvaluationPricing(
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String?,
-    judgeModelPricing: identical(
-      judgeModelPricing,
-      sdkOmittedValue,
-    ) ? this.judgeModelPricing : judgeModelPricing as ApiTokenPricing?,
-    perCandidateModelPricing: identical(
-      perCandidateModelPricing,
-      sdkOmittedValue,
-    ) ? this.perCandidateModelPricing : perCandidateModelPricing as List<ApiModelPricingEntry>?,
-    totalCost: identical(totalCost, sdkOmittedValue) ? this.totalCost : totalCost as double?,
-  );
+  }) =>
+      ApiEvaluationPricing(
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String?,
+        judgeModelPricing: identical(
+          judgeModelPricing,
+          sdkOmittedValue,
+        )
+            ? this.judgeModelPricing
+            : judgeModelPricing as ApiTokenPricing?,
+        perCandidateModelPricing: identical(
+          perCandidateModelPricing,
+          sdkOmittedValue,
+        )
+            ? this.perCandidateModelPricing
+            : perCandidateModelPricing as List<ApiModelPricingEntry>?,
+        totalCost: identical(totalCost, sdkOmittedValue)
+            ? this.totalCost
+            : totalCost as double?,
+      );
 
-  factory ApiEvaluationPricing.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiEvaluationPricing(
-    currency: json['currency'] as String?,
-    judgeModelPricing: json['judge_model_pricing'] != null ? ApiTokenPricing.fromJson(
-      json['judge_model_pricing'] as Map<String, dynamic>
-    ) : null,
-    perCandidateModelPricing: (json['per_candidate_model_pricing'] as List?)?.map(
-      (e) => ApiModelPricingEntry.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    totalCost: (json['total_cost'] as num?)?.toDouble(),
-  ), json);
+  factory ApiEvaluationPricing.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiEvaluationPricing(
+            currency: json['currency'] as String?,
+            judgeModelPricing: json['judge_model_pricing'] != null
+                ? ApiTokenPricing.fromJson(
+                    json['judge_model_pricing'] as Map<String, dynamic>)
+                : null,
+            perCandidateModelPricing: (json['per_candidate_model_pricing']
+                    as List?)
+                ?.map((e) =>
+                    ApiModelPricingEntry.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            totalCost: (json['total_cost'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (currency case final value?) 'currency': value,
-    if (judgeModelPricing case final value?) 'judge_model_pricing': value.toJson(),
-    if (
-      perCandidateModelPricing case final value?
-    ) 'per_candidate_model_pricing': value.map((item) => item.toJson()).toList(),
-    if (totalCost case final value?) 'total_cost': value,
-  };
+        if (currency case final value?) 'currency': value,
+        if (judgeModelPricing case final value?)
+          'judge_model_pricing': value.toJson(),
+        if (perCandidateModelPricing case final value?)
+          'per_candidate_model_pricing':
+              value.map((item) => item.toJson()).toList(),
+        if (totalCost case final value?) 'total_cost': value,
+      };
 }

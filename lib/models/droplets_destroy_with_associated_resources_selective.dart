@@ -7,12 +7,16 @@ part of 'droplets.dart';
 class SelectiveDestroyAssociatedResource implements SdkJsonModel {
   /// An array of unique identifiers for the floating IPs to be scheduled for deletion.
   final List<String>? floatingIps;
+
   /// An array of unique identifiers for the reserved IPs to be scheduled for deletion.
   final List<String>? reservedIps;
+
   /// An array of unique identifiers for the snapshots to be scheduled for deletion.
   final List<String>? snapshots;
+
   /// An array of unique identifiers for the volumes to be scheduled for deletion.
   final List<String>? volumes;
+
   /// An array of unique identifiers for the volume snapshots to be scheduled for deletion.
   final List<String>? volumeSnapshots;
 
@@ -38,32 +42,54 @@ class SelectiveDestroyAssociatedResource implements SdkJsonModel {
     Object? snapshots = sdkOmittedValue,
     Object? volumes = sdkOmittedValue,
     Object? volumeSnapshots = sdkOmittedValue,
-  }) => SelectiveDestroyAssociatedResource(
-    floatingIps: identical(floatingIps, sdkOmittedValue) ? this.floatingIps : floatingIps as List<String>?,
-    reservedIps: identical(reservedIps, sdkOmittedValue) ? this.reservedIps : reservedIps as List<String>?,
-    snapshots: identical(snapshots, sdkOmittedValue) ? this.snapshots : snapshots as List<String>?,
-    volumes: identical(volumes, sdkOmittedValue) ? this.volumes : volumes as List<String>?,
-    volumeSnapshots: identical(
-      volumeSnapshots,
-      sdkOmittedValue,
-    ) ? this.volumeSnapshots : volumeSnapshots as List<String>?,
-  );
+  }) =>
+      SelectiveDestroyAssociatedResource(
+        floatingIps: identical(floatingIps, sdkOmittedValue)
+            ? this.floatingIps
+            : floatingIps as List<String>?,
+        reservedIps: identical(reservedIps, sdkOmittedValue)
+            ? this.reservedIps
+            : reservedIps as List<String>?,
+        snapshots: identical(snapshots, sdkOmittedValue)
+            ? this.snapshots
+            : snapshots as List<String>?,
+        volumes: identical(volumes, sdkOmittedValue)
+            ? this.volumes
+            : volumes as List<String>?,
+        volumeSnapshots: identical(
+          volumeSnapshots,
+          sdkOmittedValue,
+        )
+            ? this.volumeSnapshots
+            : volumeSnapshots as List<String>?,
+      );
 
-  factory SelectiveDestroyAssociatedResource.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SelectiveDestroyAssociatedResource(
-    floatingIps: (json['floating_ips'] as List?)?.map((e) => e as String).toList(),
-    reservedIps: (json['reserved_ips'] as List?)?.map((e) => e as String).toList(),
-    snapshots: (json['snapshots'] as List?)?.map((e) => e as String).toList(),
-    volumes: (json['volumes'] as List?)?.map((e) => e as String).toList(),
-    volumeSnapshots: (json['volume_snapshots'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory SelectiveDestroyAssociatedResource.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SelectiveDestroyAssociatedResource(
+            floatingIps: (json['floating_ips'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            reservedIps: (json['reserved_ips'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            snapshots:
+                (json['snapshots'] as List?)?.map((e) => e as String).toList(),
+            volumes:
+                (json['volumes'] as List?)?.map((e) => e as String).toList(),
+            volumeSnapshots: (json['volume_snapshots'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (floatingIps case final value?) 'floating_ips': value,
-    if (reservedIps case final value?) 'reserved_ips': value,
-    if (snapshots case final value?) 'snapshots': value,
-    if (volumes case final value?) 'volumes': value,
-    if (volumeSnapshots case final value?) 'volume_snapshots': value,
-  };
+        if (floatingIps case final value?) 'floating_ips': value,
+        if (reservedIps case final value?) 'reserved_ips': value,
+        if (snapshots case final value?) 'snapshots': value,
+        if (volumes case final value?) 'volumes': value,
+        if (volumeSnapshots case final value?) 'volume_snapshots': value,
+      };
 }

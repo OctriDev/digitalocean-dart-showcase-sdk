@@ -9,18 +9,26 @@ class DatabaseVersionOptions implements SdkJsonModel {
 
   const DatabaseVersionOptions({this.versions});
 
-  DatabaseVersionOptions Function({List<String>? versions}) get copyWith => _copyWith;
+  DatabaseVersionOptions Function({List<String>? versions}) get copyWith =>
+      _copyWith;
 
-  DatabaseVersionOptions _copyWith({Object? versions = sdkOmittedValue}) => DatabaseVersionOptions(
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-  );
+  DatabaseVersionOptions _copyWith({Object? versions = sdkOmittedValue}) =>
+      DatabaseVersionOptions(
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+      );
 
-  factory DatabaseVersionOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseVersionOptions(
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory DatabaseVersionOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseVersionOptions(
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (versions case final value?) 'versions': value,
-  };
+        if (versions case final value?) 'versions': value,
+      };
 }

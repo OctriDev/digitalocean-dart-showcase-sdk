@@ -9,18 +9,27 @@ class LoadBalancerDropletIds implements SdkJsonModel {
 
   const LoadBalancerDropletIds({this.dropletIds});
 
-  LoadBalancerDropletIds Function({List<int>? dropletIds}) get copyWith => _copyWith;
+  LoadBalancerDropletIds Function({List<int>? dropletIds}) get copyWith =>
+      _copyWith;
 
-  LoadBalancerDropletIds _copyWith({Object? dropletIds = sdkOmittedValue}) => LoadBalancerDropletIds(
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>?,
-  );
+  LoadBalancerDropletIds _copyWith({Object? dropletIds = sdkOmittedValue}) =>
+      LoadBalancerDropletIds(
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>?,
+      );
 
-  factory LoadBalancerDropletIds.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LoadBalancerDropletIds(
-    dropletIds: (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-  ), json);
+  factory LoadBalancerDropletIds.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LoadBalancerDropletIds(
+            dropletIds: (json['droplet_ids'] as List?)
+                ?.map((e) => (e as num).toInt())
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dropletIds case final value?) 'droplet_ids': value,
-  };
+        if (dropletIds case final value?) 'droplet_ids': value,
+      };
 }

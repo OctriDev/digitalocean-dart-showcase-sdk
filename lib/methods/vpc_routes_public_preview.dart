@@ -31,14 +31,16 @@ Future<AllVpcRoutes> vpcRoutesList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'vpcRoutesList',
-          fromJsonRaw: (value) => AllVpcRoutes.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllVpcRoutes.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -65,20 +67,23 @@ Future<AllVpcSubnetRoutes> vpcSubnetRoutesList(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllVpcSubnetRoutes>('GET',
+  return (await sdkRequest<AllVpcSubnetRoutes>(
+          'GET',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
               '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'vpcSubnetRoutesList',
-          fromJsonRaw: (value) => AllVpcSubnetRoutes.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllVpcSubnetRoutes.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -103,7 +108,8 @@ Future<SingleRoute> vpcSubnetRoutesCreate(ClientConfig config,
   sdkValidateUuid('vpc_uuid', vpcUuid);
   sdkValidateUuid('subnet_uuid', subnetUuid);
 
-  return (await sdkRequest<SingleRoute>('POST',
+  return (await sdkRequest<SingleRoute>(
+          'POST',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
               '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes',
           config: config,
@@ -112,7 +118,8 @@ Future<SingleRoute> vpcSubnetRoutesCreate(ClientConfig config,
             'target_urns': targetUrns
           },
           operationId: 'vpcSubnetRoutesCreate',
-          fromJsonRaw: (value) => SingleRoute.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SingleRoute.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -121,7 +128,8 @@ Future<SingleRoute> vpcSubnetRoutesCreate(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -146,14 +154,16 @@ Future<SingleRoute> vpcSubnetRoutesUpdate(ClientConfig config,
   sdkValidateUuid('subnet_uuid', subnetUuid);
   sdkValidateUuid('route_uuid', routeUuid);
 
-  return (await sdkRequest<SingleRoute>('PATCH',
+  return (await sdkRequest<SingleRoute>(
+          'PATCH',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
               '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes'
               '/${SdkUtils.pathSegment('route_uuid', routeUuid)}',
           config: config,
           body: {'target_urns': targetUrns},
           operationId: 'vpcSubnetRoutesUpdate',
-          fromJsonRaw: (value) => SingleRoute.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SingleRoute.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -162,7 +172,8 @@ Future<SingleRoute> vpcSubnetRoutesUpdate(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -183,7 +194,8 @@ Future<void> vpcSubnetRoutesDelete(ClientConfig config,
   sdkValidateUuid('subnet_uuid', subnetUuid);
   sdkValidateUuid('route_uuid', routeUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
               '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/routes'
               '/${SdkUtils.pathSegment('route_uuid', routeUuid)}',
@@ -192,11 +204,11 @@ Future<void> vpcSubnetRoutesDelete(ClientConfig config,
           operationId: 'vpcSubnetRoutesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

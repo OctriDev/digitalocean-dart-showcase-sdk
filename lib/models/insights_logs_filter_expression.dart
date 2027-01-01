@@ -8,23 +8,33 @@ class LogsFilterExpressionAnd implements SdkJsonModel {
 
   const LogsFilterExpressionAnd({required this.expressions});
 
-  LogsFilterExpressionAnd Function({List<LogsFilterExpression> expressions}) get copyWith => _copyWith;
+  LogsFilterExpressionAnd Function({List<LogsFilterExpression> expressions})
+      get copyWith => _copyWith;
 
-  LogsFilterExpressionAnd _copyWith({Object? expressions = sdkOmittedValue}) => LogsFilterExpressionAnd(
-    expressions: identical(expressions, sdkOmittedValue) ? this.expressions : expressions as List<LogsFilterExpression>,
-  );
+  LogsFilterExpressionAnd _copyWith({Object? expressions = sdkOmittedValue}) =>
+      LogsFilterExpressionAnd(
+        expressions: identical(expressions, sdkOmittedValue)
+            ? this.expressions
+            : expressions as List<LogsFilterExpression>,
+      );
 
-  factory LogsFilterExpressionAnd.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsFilterExpressionAnd(
-    expressions: sdkRequired<List<LogsFilterExpression>>(
-      (json['expressions'] as List?)?.map((e) => LogsFilterExpression.fromJson(e as Map<String, dynamic>)).toList(),
-      'expressions',
-    ),
-  ), json);
+  factory LogsFilterExpressionAnd.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LogsFilterExpressionAnd(
+            expressions: sdkRequired<List<LogsFilterExpression>>(
+              (json['expressions'] as List?)
+                  ?.map((e) =>
+                      LogsFilterExpression.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'expressions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'expressions': expressions.map((item) => item.toJson()).toList(),
-  };
+        'expressions': expressions.map((item) => item.toJson()).toList(),
+      };
 }
 
 class LogsFilterExpressionOr implements SdkJsonModel {
@@ -32,23 +42,33 @@ class LogsFilterExpressionOr implements SdkJsonModel {
 
   const LogsFilterExpressionOr({required this.expressions});
 
-  LogsFilterExpressionOr Function({List<LogsFilterExpression> expressions}) get copyWith => _copyWith;
+  LogsFilterExpressionOr Function({List<LogsFilterExpression> expressions})
+      get copyWith => _copyWith;
 
-  LogsFilterExpressionOr _copyWith({Object? expressions = sdkOmittedValue}) => LogsFilterExpressionOr(
-    expressions: identical(expressions, sdkOmittedValue) ? this.expressions : expressions as List<LogsFilterExpression>,
-  );
+  LogsFilterExpressionOr _copyWith({Object? expressions = sdkOmittedValue}) =>
+      LogsFilterExpressionOr(
+        expressions: identical(expressions, sdkOmittedValue)
+            ? this.expressions
+            : expressions as List<LogsFilterExpression>,
+      );
 
-  factory LogsFilterExpressionOr.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsFilterExpressionOr(
-    expressions: sdkRequired<List<LogsFilterExpression>>(
-      (json['expressions'] as List?)?.map((e) => LogsFilterExpression.fromJson(e as Map<String, dynamic>)).toList(),
-      'expressions',
-    ),
-  ), json);
+  factory LogsFilterExpressionOr.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LogsFilterExpressionOr(
+            expressions: sdkRequired<List<LogsFilterExpression>>(
+              (json['expressions'] as List?)
+                  ?.map((e) =>
+                      LogsFilterExpression.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'expressions',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'expressions': expressions.map((item) => item.toJson()).toList(),
-  };
+        'expressions': expressions.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A substring search across the log body, service name, and resource URN.
@@ -58,21 +78,25 @@ class LogsFilterExpressionTextSearch implements SdkJsonModel {
 
   const LogsFilterExpressionTextSearch({required this.query});
 
-  LogsFilterExpressionTextSearch Function({String query}) get copyWith => _copyWith;
+  LogsFilterExpressionTextSearch Function({String query}) get copyWith =>
+      _copyWith;
 
-  LogsFilterExpressionTextSearch _copyWith({Object? query = sdkOmittedValue}) => LogsFilterExpressionTextSearch(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String,
-  );
+  LogsFilterExpressionTextSearch _copyWith({Object? query = sdkOmittedValue}) =>
+      LogsFilterExpressionTextSearch(
+        query: identical(query, sdkOmittedValue) ? this.query : query as String,
+      );
 
   factory LogsFilterExpressionTextSearch.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LogsFilterExpressionTextSearch(
-    query: sdkRequired<String>(json['query'] as String?, 'query'),
-  ), json);
+      sdkKeepRawJson(
+          LogsFilterExpressionTextSearch(
+            query: sdkRequired<String>(json['query'] as String?, 'query'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'query': query,
-  };
+        'query': query,
+      };
 }
 
 /// A boolean filter tree for logs queries. Exactly one node is set per message.
@@ -81,12 +105,15 @@ class LogsFilterExpression implements SdkJsonModel {
   final LogsFilterCondition? condition;
   final LogsFilterExpressionAnd? and;
   final LogsFilterExpressionOr? or;
+
   /// A boolean filter tree for logs queries. Exactly one node is set per message.
   final LogsFilterExpression? not;
+
   /// A substring search across the log body, service name, and resource URN.
   final LogsFilterExpressionTextSearch? textSearch;
 
-  const LogsFilterExpression({this.condition, this.and, this.or, this.not, this.textSearch});
+  const LogsFilterExpression(
+      {this.condition, this.and, this.or, this.not, this.textSearch});
 
   LogsFilterExpression Function({
     LogsFilterCondition? condition,
@@ -102,35 +129,60 @@ class LogsFilterExpression implements SdkJsonModel {
     Object? or = sdkOmittedValue,
     Object? not = sdkOmittedValue,
     Object? textSearch = sdkOmittedValue,
-  }) => LogsFilterExpression(
-    condition: identical(condition, sdkOmittedValue) ? this.condition : condition as LogsFilterCondition?,
-    and: identical(and, sdkOmittedValue) ? this.and : and as LogsFilterExpressionAnd?,
-    or: identical(or, sdkOmittedValue) ? this.or : or as LogsFilterExpressionOr?,
-    not: identical(not, sdkOmittedValue) ? this.not : not as LogsFilterExpression?,
-    textSearch: identical(
-      textSearch,
-      sdkOmittedValue,
-    ) ? this.textSearch : textSearch as LogsFilterExpressionTextSearch?,
-  );
+  }) =>
+      LogsFilterExpression(
+        condition: identical(condition, sdkOmittedValue)
+            ? this.condition
+            : condition as LogsFilterCondition?,
+        and: identical(and, sdkOmittedValue)
+            ? this.and
+            : and as LogsFilterExpressionAnd?,
+        or: identical(or, sdkOmittedValue)
+            ? this.or
+            : or as LogsFilterExpressionOr?,
+        not: identical(not, sdkOmittedValue)
+            ? this.not
+            : not as LogsFilterExpression?,
+        textSearch: identical(
+          textSearch,
+          sdkOmittedValue,
+        )
+            ? this.textSearch
+            : textSearch as LogsFilterExpressionTextSearch?,
+      );
 
-  factory LogsFilterExpression.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsFilterExpression(
-    condition: json['condition'] != null ? LogsFilterCondition.fromJson(
-      json['condition'] as Map<String, dynamic>
-    ) : null,
-    and: json['and'] != null ? LogsFilterExpressionAnd.fromJson(json['and'] as Map<String, dynamic>) : null,
-    or: json['or'] != null ? LogsFilterExpressionOr.fromJson(json['or'] as Map<String, dynamic>) : null,
-    not: json['not'] != null ? LogsFilterExpression.fromJson(json['not'] as Map<String, dynamic>) : null,
-    textSearch: json['text_search'] != null ? LogsFilterExpressionTextSearch.fromJson(
-      json['text_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory LogsFilterExpression.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LogsFilterExpression(
+            condition: json['condition'] != null
+                ? LogsFilterCondition.fromJson(
+                    json['condition'] as Map<String, dynamic>)
+                : null,
+            and: json['and'] != null
+                ? LogsFilterExpressionAnd.fromJson(
+                    json['and'] as Map<String, dynamic>)
+                : null,
+            or: json['or'] != null
+                ? LogsFilterExpressionOr.fromJson(
+                    json['or'] as Map<String, dynamic>)
+                : null,
+            not: json['not'] != null
+                ? LogsFilterExpression.fromJson(
+                    json['not'] as Map<String, dynamic>)
+                : null,
+            textSearch: json['text_search'] != null
+                ? LogsFilterExpressionTextSearch.fromJson(
+                    json['text_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (condition case final value?) 'condition': value.toJson(),
-    if (and case final value?) 'and': value.toJson(),
-    if (or case final value?) 'or': value.toJson(),
-    if (not case final value?) 'not': value.toJson(),
-    if (textSearch case final value?) 'text_search': value.toJson(),
-  };
+        if (condition case final value?) 'condition': value.toJson(),
+        if (and case final value?) 'and': value.toJson(),
+        if (or case final value?) 'or': value.toJson(),
+        if (not case final value?) 'not': value.toJson(),
+        if (textSearch case final value?) 'text_search': value.toJson(),
+      };
 }

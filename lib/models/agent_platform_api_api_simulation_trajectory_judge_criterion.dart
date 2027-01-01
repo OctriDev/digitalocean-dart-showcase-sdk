@@ -9,7 +9,8 @@ class ApiSimulationTrajectoryJudgeCriterion implements SdkJsonModel {
   final bool? passed;
   final String? reasoning;
 
-  const ApiSimulationTrajectoryJudgeCriterion({this.criterion, this.passed, this.reasoning});
+  const ApiSimulationTrajectoryJudgeCriterion(
+      {this.criterion, this.passed, this.reasoning});
 
   ApiSimulationTrajectoryJudgeCriterion Function({
     String? criterion,
@@ -21,23 +22,32 @@ class ApiSimulationTrajectoryJudgeCriterion implements SdkJsonModel {
     Object? criterion = sdkOmittedValue,
     Object? passed = sdkOmittedValue,
     Object? reasoning = sdkOmittedValue,
-  }) => ApiSimulationTrajectoryJudgeCriterion(
-    criterion: identical(criterion, sdkOmittedValue) ? this.criterion : criterion as String?,
-    passed: identical(passed, sdkOmittedValue) ? this.passed : passed as bool?,
-    reasoning: identical(reasoning, sdkOmittedValue) ? this.reasoning : reasoning as String?,
-  );
+  }) =>
+      ApiSimulationTrajectoryJudgeCriterion(
+        criterion: identical(criterion, sdkOmittedValue)
+            ? this.criterion
+            : criterion as String?,
+        passed:
+            identical(passed, sdkOmittedValue) ? this.passed : passed as bool?,
+        reasoning: identical(reasoning, sdkOmittedValue)
+            ? this.reasoning
+            : reasoning as String?,
+      );
 
-  factory ApiSimulationTrajectoryJudgeCriterion.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiSimulationTrajectoryJudgeCriterion(
-    criterion: json['criterion'] as String?,
-    passed: json['passed'] as bool?,
-    reasoning: json['reasoning'] as String?,
-  ), json);
+  factory ApiSimulationTrajectoryJudgeCriterion.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiSimulationTrajectoryJudgeCriterion(
+            criterion: json['criterion'] as String?,
+            passed: json['passed'] as bool?,
+            reasoning: json['reasoning'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (criterion case final value?) 'criterion': value,
-    if (passed case final value?) 'passed': value,
-    if (reasoning case final value?) 'reasoning': value,
-  };
+        if (criterion case final value?) 'criterion': value,
+        if (passed case final value?) 'passed': value,
+        if (reasoning case final value?) 'reasoning': value,
+      };
 }

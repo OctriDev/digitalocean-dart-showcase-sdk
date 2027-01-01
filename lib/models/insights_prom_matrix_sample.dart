@@ -12,27 +12,47 @@ class PromMatrixSample implements SdkJsonModel {
 
   const PromMatrixSample({required this.metric, required this.values});
 
-  PromMatrixSample Function({Map<String, dynamic> metric, List<List<PromSampleItem>> values}) get copyWith => _copyWith;
+  PromMatrixSample Function(
+      {Map<String, dynamic> metric,
+      List<List<PromSampleItem>> values}) get copyWith => _copyWith;
 
-  PromMatrixSample _copyWith({Object? metric = sdkOmittedValue, Object? values = sdkOmittedValue}) => PromMatrixSample(
-    metric: identical(metric, sdkOmittedValue) ? this.metric : metric as Map<String, dynamic>,
-    values: identical(values, sdkOmittedValue) ? this.values : values as List<List<PromSampleItem>>,
-  );
+  PromMatrixSample _copyWith(
+          {Object? metric = sdkOmittedValue,
+          Object? values = sdkOmittedValue}) =>
+      PromMatrixSample(
+        metric: identical(metric, sdkOmittedValue)
+            ? this.metric
+            : metric as Map<String, dynamic>,
+        values: identical(values, sdkOmittedValue)
+            ? this.values
+            : values as List<List<PromSampleItem>>,
+      );
 
-  factory PromMatrixSample.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PromMatrixSample(
-    metric: sdkRequired<Map<String, dynamic>>(
-      json['metric'] == null ? null : json['metric'] as Map<String, dynamic>,
-      'metric',
-    ),
-    values: sdkRequired<List<List<PromSampleItem>>>(
-      (json['values'] as List?)?.map((e) => (e as List).map((item) => PromSampleItem.fromJson(item)).toList()).toList(),
-      'values',
-    ),
-  ), json);
+  factory PromMatrixSample.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PromMatrixSample(
+            metric: sdkRequired<Map<String, dynamic>>(
+              json['metric'] == null
+                  ? null
+                  : json['metric'] as Map<String, dynamic>,
+              'metric',
+            ),
+            values: sdkRequired<List<List<PromSampleItem>>>(
+              (json['values'] as List?)
+                  ?.map((e) => (e as List)
+                      .map((item) => PromSampleItem.fromJson(item))
+                      .toList())
+                  .toList(),
+              'values',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'metric': metric,
-    'values': values.map((item) => item.map((item) => item.toJson()).toList()).toList(),
-  };
+        'metric': metric,
+        'values': values
+            .map((item) => item.map((item) => item.toJson()).toList())
+            .toList(),
+      };
 }

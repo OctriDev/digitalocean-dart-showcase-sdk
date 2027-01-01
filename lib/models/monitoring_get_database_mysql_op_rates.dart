@@ -4,13 +4,12 @@
 part of 'monitoring.dart';
 
 final class MonitoringGetDatabaseMysqlOpRatesMetric {
-
   final String value;
 
   const MonitoringGetDatabaseMysqlOpRatesMetric._(this.value);
 
   factory MonitoringGetDatabaseMysqlOpRatesMetric.fromJson(String value) =>
-    MonitoringGetDatabaseMysqlOpRatesMetric._(value);
+      MonitoringGetDatabaseMysqlOpRatesMetric._(value);
 
   static const select = MonitoringGetDatabaseMysqlOpRatesMetric._('select');
   static const insert = MonitoringGetDatabaseMysqlOpRatesMetric._('insert');
@@ -19,10 +18,13 @@ final class MonitoringGetDatabaseMysqlOpRatesMetric {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MonitoringGetDatabaseMysqlOpRatesMetric && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MonitoringGetDatabaseMysqlOpRatesMetric && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

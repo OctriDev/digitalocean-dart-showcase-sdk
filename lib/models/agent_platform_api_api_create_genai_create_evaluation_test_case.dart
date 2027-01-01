@@ -5,15 +5,20 @@ part of 'agent_platform_api_api_create.dart';
 
 class ApiCreateEvaluationTestCaseInputPublic implements SdkJsonModel {
   final String? agentWorkspaceName;
+
   /// Dataset against which the test‑case is executed.
   final String? datasetUuid;
+
   /// Description of the test case.
   final String? description;
+
   /// Full metric list to use for evaluation test case.
   final List<String>? metrics;
+
   /// Name of the test case.
   final String? name;
   final ApiStarMetric? starMetric;
+
   /// The workspace uuid.
   final String? workspaceUuid;
 
@@ -45,42 +50,60 @@ class ApiCreateEvaluationTestCaseInputPublic implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? starMetric = sdkOmittedValue,
     Object? workspaceUuid = sdkOmittedValue,
-  }) => ApiCreateEvaluationTestCaseInputPublic(
-    agentWorkspaceName: identical(
-      agentWorkspaceName,
-      sdkOmittedValue,
-    ) ? this.agentWorkspaceName : agentWorkspaceName as String?,
-    datasetUuid: identical(datasetUuid, sdkOmittedValue) ? this.datasetUuid : datasetUuid as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    metrics: identical(metrics, sdkOmittedValue) ? this.metrics : metrics as List<String>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    starMetric: identical(starMetric, sdkOmittedValue) ? this.starMetric : starMetric as ApiStarMetric?,
-    workspaceUuid: identical(workspaceUuid, sdkOmittedValue) ? this.workspaceUuid : workspaceUuid as String?,
-  );
+  }) =>
+      ApiCreateEvaluationTestCaseInputPublic(
+        agentWorkspaceName: identical(
+          agentWorkspaceName,
+          sdkOmittedValue,
+        )
+            ? this.agentWorkspaceName
+            : agentWorkspaceName as String?,
+        datasetUuid: identical(datasetUuid, sdkOmittedValue)
+            ? this.datasetUuid
+            : datasetUuid as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        metrics: identical(metrics, sdkOmittedValue)
+            ? this.metrics
+            : metrics as List<String>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        starMetric: identical(starMetric, sdkOmittedValue)
+            ? this.starMetric
+            : starMetric as ApiStarMetric?,
+        workspaceUuid: identical(workspaceUuid, sdkOmittedValue)
+            ? this.workspaceUuid
+            : workspaceUuid as String?,
+      );
 
-  factory ApiCreateEvaluationTestCaseInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateEvaluationTestCaseInputPublic(
-    agentWorkspaceName: json['agent_workspace_name'] as String?,
-    datasetUuid: json['dataset_uuid'] as String?,
-    description: json['description'] as String?,
-    metrics: (json['metrics'] as List?)?.map((e) => e as String).toList(),
-    name: json['name'] as String?,
-    starMetric: json['star_metric'] != null ? ApiStarMetric.fromJson(
-      json['star_metric'] as Map<String, dynamic>
-    ) : null,
-    workspaceUuid: json['workspace_uuid'] as String?,
-  ), json);
+  factory ApiCreateEvaluationTestCaseInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateEvaluationTestCaseInputPublic(
+            agentWorkspaceName: json['agent_workspace_name'] as String?,
+            datasetUuid: json['dataset_uuid'] as String?,
+            description: json['description'] as String?,
+            metrics:
+                (json['metrics'] as List?)?.map((e) => e as String).toList(),
+            name: json['name'] as String?,
+            starMetric: json['star_metric'] != null
+                ? ApiStarMetric.fromJson(
+                    json['star_metric'] as Map<String, dynamic>)
+                : null,
+            workspaceUuid: json['workspace_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentWorkspaceName case final value?) 'agent_workspace_name': value,
-    if (datasetUuid case final value?) 'dataset_uuid': value,
-    if (description case final value?) 'description': value,
-    if (metrics case final value?) 'metrics': value,
-    if (name case final value?) 'name': value,
-    if (starMetric case final value?) 'star_metric': value.toJson(),
-    if (workspaceUuid case final value?) 'workspace_uuid': value,
-  };
+        if (agentWorkspaceName case final value?) 'agent_workspace_name': value,
+        if (datasetUuid case final value?) 'dataset_uuid': value,
+        if (description case final value?) 'description': value,
+        if (metrics case final value?) 'metrics': value,
+        if (name case final value?) 'name': value,
+        if (starMetric case final value?) 'star_metric': value.toJson(),
+        if (workspaceUuid case final value?) 'workspace_uuid': value,
+      };
 }
 
 class ApiCreateEvaluationTestCaseOutput implements SdkJsonModel {
@@ -89,21 +112,27 @@ class ApiCreateEvaluationTestCaseOutput implements SdkJsonModel {
 
   const ApiCreateEvaluationTestCaseOutput({this.testCaseUuid});
 
-  ApiCreateEvaluationTestCaseOutput Function({String? testCaseUuid}) get copyWith => _copyWith;
+  ApiCreateEvaluationTestCaseOutput Function({String? testCaseUuid})
+      get copyWith => _copyWith;
 
   ApiCreateEvaluationTestCaseOutput _copyWith(
-    {Object? testCaseUuid = sdkOmittedValue}
-  ) => ApiCreateEvaluationTestCaseOutput(
-    testCaseUuid: identical(testCaseUuid, sdkOmittedValue) ? this.testCaseUuid : testCaseUuid as String?,
-  );
+          {Object? testCaseUuid = sdkOmittedValue}) =>
+      ApiCreateEvaluationTestCaseOutput(
+        testCaseUuid: identical(testCaseUuid, sdkOmittedValue)
+            ? this.testCaseUuid
+            : testCaseUuid as String?,
+      );
 
-  factory ApiCreateEvaluationTestCaseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateEvaluationTestCaseOutput(
-    testCaseUuid: json['test_case_uuid'] as String?,
-  ), json);
+  factory ApiCreateEvaluationTestCaseOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateEvaluationTestCaseOutput(
+            testCaseUuid: json['test_case_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (testCaseUuid case final value?) 'test_case_uuid': value,
-  };
+        if (testCaseUuid case final value?) 'test_case_uuid': value,
+      };
 }

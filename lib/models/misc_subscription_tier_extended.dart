@@ -6,9 +6,11 @@ part of 'misc.dart';
 class SubscriptionTierExtended implements SdkJsonModel {
   /// A boolean indicating whether your account it eligible to use a certain subscription tier.
   final bool? eligible;
+
   /// If your account is not eligible to use a certain subscription tier, this will include a list of reasons that
   /// prevent you from using the tier.
-  final List<SubscriptionTierExtendedEligibilityReasonsItem>? eligibilityReasons;
+  final List<SubscriptionTierExtendedEligibilityReasonsItem>?
+      eligibilityReasons;
 
   const SubscriptionTierExtended({this.eligible, this.eligibilityReasons});
 
@@ -20,24 +22,36 @@ class SubscriptionTierExtended implements SdkJsonModel {
   SubscriptionTierExtended _copyWith({
     Object? eligible = sdkOmittedValue,
     Object? eligibilityReasons = sdkOmittedValue,
-  }) => SubscriptionTierExtended(
-    eligible: identical(eligible, sdkOmittedValue) ? this.eligible : eligible as bool?,
-    eligibilityReasons: identical(
-      eligibilityReasons,
-      sdkOmittedValue,
-    ) ? this.eligibilityReasons : eligibilityReasons as List<SubscriptionTierExtendedEligibilityReasonsItem>?,
-  );
+  }) =>
+      SubscriptionTierExtended(
+        eligible: identical(eligible, sdkOmittedValue)
+            ? this.eligible
+            : eligible as bool?,
+        eligibilityReasons: identical(
+          eligibilityReasons,
+          sdkOmittedValue,
+        )
+            ? this.eligibilityReasons
+            : eligibilityReasons
+                as List<SubscriptionTierExtendedEligibilityReasonsItem>?,
+      );
 
-  factory SubscriptionTierExtended.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SubscriptionTierExtended(
-    eligible: json['eligible'] as bool?,
-    eligibilityReasons: (json['eligibility_reasons'] as List?)?.map(
-      (e) => SubscriptionTierExtendedEligibilityReasonsItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory SubscriptionTierExtended.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SubscriptionTierExtended(
+            eligible: json['eligible'] as bool?,
+            eligibilityReasons: (json['eligibility_reasons'] as List?)
+                ?.map((e) =>
+                    SubscriptionTierExtendedEligibilityReasonsItem.fromJson(
+                        e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (eligible case final value?) 'eligible': value,
-    if (eligibilityReasons case final value?) 'eligibility_reasons': value.map((item) => item.toJson()).toList(),
-  };
+        if (eligible case final value?) 'eligible': value,
+        if (eligibilityReasons case final value?)
+          'eligibility_reasons': value.map((item) => item.toJson()).toList(),
+      };
 }

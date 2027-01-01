@@ -9,24 +9,32 @@ class ApiGetScheduledIndexingOutput implements SdkJsonModel {
 
   const ApiGetScheduledIndexingOutput({this.indexingInfo});
 
-  ApiGetScheduledIndexingOutput Function({ApiScheduledIndexingInfo? indexingInfo}) get copyWith => _copyWith;
+  ApiGetScheduledIndexingOutput Function(
+      {ApiScheduledIndexingInfo? indexingInfo}) get copyWith => _copyWith;
 
-  ApiGetScheduledIndexingOutput _copyWith({Object? indexingInfo = sdkOmittedValue}) => ApiGetScheduledIndexingOutput(
-    indexingInfo: identical(
-      indexingInfo,
-      sdkOmittedValue,
-    ) ? this.indexingInfo : indexingInfo as ApiScheduledIndexingInfo?,
-  );
+  ApiGetScheduledIndexingOutput _copyWith(
+          {Object? indexingInfo = sdkOmittedValue}) =>
+      ApiGetScheduledIndexingOutput(
+        indexingInfo: identical(
+          indexingInfo,
+          sdkOmittedValue,
+        )
+            ? this.indexingInfo
+            : indexingInfo as ApiScheduledIndexingInfo?,
+      );
 
   factory ApiGetScheduledIndexingOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetScheduledIndexingOutput(
-    indexingInfo: json['indexing_info'] != null ? ApiScheduledIndexingInfo.fromJson(
-      json['indexing_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiGetScheduledIndexingOutput(
+            indexingInfo: json['indexing_info'] != null
+                ? ApiScheduledIndexingInfo.fromJson(
+                    json['indexing_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (indexingInfo case final value?) 'indexing_info': value.toJson(),
-  };
+        if (indexingInfo case final value?) 'indexing_info': value.toJson(),
+      };
 }

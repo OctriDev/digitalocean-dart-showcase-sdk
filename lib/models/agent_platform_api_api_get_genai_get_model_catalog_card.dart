@@ -9,19 +9,28 @@ class ApiGetModelCatalogCardOutput implements SdkJsonModel {
 
   const ApiGetModelCatalogCardOutput({this.data});
 
-  ApiGetModelCatalogCardOutput Function({ApiModelCatalogCard? data}) get copyWith => _copyWith;
+  ApiGetModelCatalogCardOutput Function({ApiModelCatalogCard? data})
+      get copyWith => _copyWith;
 
-  ApiGetModelCatalogCardOutput _copyWith({Object? data = sdkOmittedValue}) => ApiGetModelCatalogCardOutput(
-    data: identical(data, sdkOmittedValue) ? this.data : data as ApiModelCatalogCard?,
-  );
+  ApiGetModelCatalogCardOutput _copyWith({Object? data = sdkOmittedValue}) =>
+      ApiGetModelCatalogCardOutput(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as ApiModelCatalogCard?,
+      );
 
   factory ApiGetModelCatalogCardOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetModelCatalogCardOutput(
-    data: json['data'] != null ? ApiModelCatalogCard.fromJson(json['data'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiGetModelCatalogCardOutput(
+            data: json['data'] != null
+                ? ApiModelCatalogCard.fromJson(
+                    json['data'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.toJson(),
-  };
+        if (data case final value?) 'data': value.toJson(),
+      };
 }

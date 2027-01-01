@@ -10,29 +10,41 @@ class NfsCreateResponse implements SdkJsonModel {
 
   NfsCreateResponse Function({NfsResponse? share}) get copyWith => _copyWith;
 
-  NfsCreateResponse _copyWith({Object? share = sdkOmittedValue}) => NfsCreateResponse(
-    share: identical(share, sdkOmittedValue) ? this.share : share as NfsResponse?,
-  );
+  NfsCreateResponse _copyWith({Object? share = sdkOmittedValue}) =>
+      NfsCreateResponse(
+        share: identical(share, sdkOmittedValue)
+            ? this.share
+            : share as NfsResponse?,
+      );
 
-  factory NfsCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsCreateResponse(
-    share: json['share'] != null ? NfsResponse.fromJson(json['share'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NfsCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NfsCreateResponse(
+            share: json['share'] != null
+                ? NfsResponse.fromJson(json['share'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (share case final value?) 'share': value.toJson(),
-  };
+        if (share case final value?) 'share': value.toJson(),
+      };
 }
 
 class NfsRequest implements SdkJsonModel {
   /// The human-readable name of the share.
   final String name;
+
   /// The desired/provisioned size of the share in GiB (Gibibytes). Must be &gt;= 50.
   final int sizeGib;
+
   /// The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS share resides.
   final String region;
+
   /// List of VPC IDs that should be able to access the share.
   final List<String> vpcIds;
+
   /// The performance tier of the share.
   final String? performanceTier;
 
@@ -58,28 +70,40 @@ class NfsRequest implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? vpcIds = sdkOmittedValue,
     Object? performanceTier = sdkOmittedValue,
-  }) => NfsRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    sizeGib: identical(sizeGib, sdkOmittedValue) ? this.sizeGib : sizeGib as int,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    vpcIds: identical(vpcIds, sdkOmittedValue) ? this.vpcIds : vpcIds as List<String>,
-    performanceTier: identical(performanceTier, sdkOmittedValue) ? this.performanceTier : performanceTier as String?,
-  );
+  }) =>
+      NfsRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        sizeGib:
+            identical(sizeGib, sdkOmittedValue) ? this.sizeGib : sizeGib as int,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        vpcIds: identical(vpcIds, sdkOmittedValue)
+            ? this.vpcIds
+            : vpcIds as List<String>,
+        performanceTier: identical(performanceTier, sdkOmittedValue)
+            ? this.performanceTier
+            : performanceTier as String?,
+      );
 
-  factory NfsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    sizeGib: sdkRequired<int>((json['size_gib'] as num?)?.toInt(), 'size_gib'),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    vpcIds: sdkRequired<List<String>>((json['vpc_ids'] as List?)?.map((e) => e as String).toList(), 'vpc_ids'),
-    performanceTier: json['performance_tier'] as String?,
-  ), json);
+  factory NfsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NfsRequest(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        sizeGib:
+            sdkRequired<int>((json['size_gib'] as num?)?.toInt(), 'size_gib'),
+        region: sdkRequired<String>(json['region'] as String?, 'region'),
+        vpcIds: sdkRequired<List<String>>(
+            (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
+            'vpc_ids'),
+        performanceTier: json['performance_tier'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'size_gib': sizeGib,
-    'region': region,
-    'vpc_ids': vpcIds,
-    if (performanceTier case final value?) 'performance_tier': value,
-  };
+        'name': name,
+        'size_gib': sizeGib,
+        'region': region,
+        'vpc_ids': vpcIds,
+        if (performanceTier case final value?) 'performance_tier': value,
+      };
 }

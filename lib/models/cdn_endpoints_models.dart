@@ -20,44 +20,66 @@ class AllCdnEndpoints implements SdkJsonModel {
     Object? endpoints = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllCdnEndpoints(
-    endpoints: identical(endpoints, sdkOmittedValue) ? this.endpoints : endpoints as List<CdnEndpoint>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllCdnEndpoints(
+        endpoints: identical(endpoints, sdkOmittedValue)
+            ? this.endpoints
+            : endpoints as List<CdnEndpoint>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllCdnEndpoints.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllCdnEndpoints(
-    endpoints: (json['endpoints'] as List?)?.map((e) => CdnEndpoint.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllCdnEndpoints.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllCdnEndpoints(
+        endpoints: (json['endpoints'] as List?)
+            ?.map((e) => CdnEndpoint.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (endpoints case final value?) 'endpoints': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (endpoints case final value?)
+          'endpoints': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class CdnEndpoint implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference a CDN endpoint.
   final String? id;
+
   /// The fully qualified domain name (FQDN) for the origin server which provides the content for the CDN. This is
   /// currently restricted to a Space.
   final String origin;
+
   /// The fully qualified domain name (FQDN) from which the CDN-backed content is served.
   final String? endpoint;
+
   /// The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
   /// 86400, or 604800. Defaults to 3600 (one hour) when excluded.
   final CdnEndpointTtl? ttl;
+
   /// The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
   final String? certificateId;
+
   /// The fully qualified domain name (FQDN) of the custom subdomain used with the CDN endpoint.
   final String? customDomain;
+
   /// A time value given in ISO8601 combined date and time format that represents when the CDN endpoint was created.
   final String? createdAt;
 
@@ -89,51 +111,70 @@ class CdnEndpoint implements SdkJsonModel {
     Object? certificateId = sdkOmittedValue,
     Object? customDomain = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => CdnEndpoint(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    origin: identical(origin, sdkOmittedValue) ? this.origin : origin as String,
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as CdnEndpointTtl?,
-    certificateId: identical(certificateId, sdkOmittedValue) ? this.certificateId : certificateId as String?,
-    customDomain: identical(customDomain, sdkOmittedValue) ? this.customDomain : customDomain as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      CdnEndpoint(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        origin:
+            identical(origin, sdkOmittedValue) ? this.origin : origin as String,
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        ttl:
+            identical(ttl, sdkOmittedValue) ? this.ttl : ttl as CdnEndpointTtl?,
+        certificateId: identical(certificateId, sdkOmittedValue)
+            ? this.certificateId
+            : certificateId as String?,
+        customDomain: identical(customDomain, sdkOmittedValue)
+            ? this.customDomain
+            : customDomain as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory CdnEndpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CdnEndpoint(
-    id: json['id'] as String?,
-    origin: sdkRequired<String>(json['origin'] as String?, 'origin'),
-    endpoint: json['endpoint'] as String?,
-    ttl: json['ttl'] != null ? CdnEndpointTtl.fromJson((json['ttl'] as num).toInt()) : null,
-    certificateId: json['certificate_id'] as String?,
-    customDomain: json['custom_domain'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory CdnEndpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CdnEndpoint(
+        id: json['id'] as String?,
+        origin: sdkRequired<String>(json['origin'] as String?, 'origin'),
+        endpoint: json['endpoint'] as String?,
+        ttl: json['ttl'] != null
+            ? CdnEndpointTtl.fromJson((json['ttl'] as num).toInt())
+            : null,
+        certificateId: json['certificate_id'] as String?,
+        customDomain: json['custom_domain'] as String?,
+        createdAt: json['created_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'origin': origin,
-    if (endpoint case final value?) 'endpoint': value,
-    if (ttl case final value?) 'ttl': value.toJson(),
-    if (certificateId case final value?) 'certificate_id': value,
-    if (customDomain case final value?) 'custom_domain': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        'origin': origin,
+        if (endpoint case final value?) 'endpoint': value,
+        if (ttl case final value?) 'ttl': value.toJson(),
+        if (certificateId case final value?) 'certificate_id': value,
+        if (customDomain case final value?) 'custom_domain': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class CdnEndpointRequest implements SdkJsonModel {
   /// The fully qualified domain name (FQDN) for the origin server which provides the content for the CDN. This is
   /// currently restricted to a Space.
   final String origin;
+
   /// The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
   /// 86400, or 604800. Defaults to 3600 (one hour) when excluded.
   final CdnEndpointRequestTtl? ttl;
+
   /// The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
   final String? certificateId;
+
   /// The fully qualified domain name (FQDN) of the custom subdomain used with the CDN endpoint.
   final String? customDomain;
 
-  const CdnEndpointRequest({required this.origin, this.ttl, this.certificateId, this.customDomain});
+  const CdnEndpointRequest(
+      {required this.origin, this.ttl, this.certificateId, this.customDomain});
 
   CdnEndpointRequest Function({
     String origin,
@@ -147,27 +188,40 @@ class CdnEndpointRequest implements SdkJsonModel {
     Object? ttl = sdkOmittedValue,
     Object? certificateId = sdkOmittedValue,
     Object? customDomain = sdkOmittedValue,
-  }) => CdnEndpointRequest(
-    origin: identical(origin, sdkOmittedValue) ? this.origin : origin as String,
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as CdnEndpointRequestTtl?,
-    certificateId: identical(certificateId, sdkOmittedValue) ? this.certificateId : certificateId as String?,
-    customDomain: identical(customDomain, sdkOmittedValue) ? this.customDomain : customDomain as String?,
-  );
+  }) =>
+      CdnEndpointRequest(
+        origin:
+            identical(origin, sdkOmittedValue) ? this.origin : origin as String,
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as CdnEndpointRequestTtl?,
+        certificateId: identical(certificateId, sdkOmittedValue)
+            ? this.certificateId
+            : certificateId as String?,
+        customDomain: identical(customDomain, sdkOmittedValue)
+            ? this.customDomain
+            : customDomain as String?,
+      );
 
-  factory CdnEndpointRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CdnEndpointRequest(
-    origin: sdkRequired<String>(json['origin'] as String?, 'origin'),
-    ttl: json['ttl'] != null ? CdnEndpointRequestTtl.fromJson((json['ttl'] as num).toInt()) : null,
-    certificateId: json['certificate_id'] as String?,
-    customDomain: json['custom_domain'] as String?,
-  ), json);
+  factory CdnEndpointRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CdnEndpointRequest(
+            origin: sdkRequired<String>(json['origin'] as String?, 'origin'),
+            ttl: json['ttl'] != null
+                ? CdnEndpointRequestTtl.fromJson((json['ttl'] as num).toInt())
+                : null,
+            certificateId: json['certificate_id'] as String?,
+            customDomain: json['custom_domain'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'origin': origin,
-    if (ttl case final value?) 'ttl': value.toJson(),
-    if (certificateId case final value?) 'certificate_id': value,
-    if (customDomain case final value?) 'custom_domain': value,
-  };
+        'origin': origin,
+        if (ttl case final value?) 'ttl': value.toJson(),
+        if (certificateId case final value?) 'certificate_id': value,
+        if (customDomain case final value?) 'custom_domain': value,
+      };
 }
 
 class ExistingEndpoint implements SdkJsonModel {
@@ -177,18 +231,26 @@ class ExistingEndpoint implements SdkJsonModel {
 
   ExistingEndpoint Function({CdnEndpoint? endpoint}) get copyWith => _copyWith;
 
-  ExistingEndpoint _copyWith({Object? endpoint = sdkOmittedValue}) => ExistingEndpoint(
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as CdnEndpoint?,
-  );
+  ExistingEndpoint _copyWith({Object? endpoint = sdkOmittedValue}) =>
+      ExistingEndpoint(
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as CdnEndpoint?,
+      );
 
-  factory ExistingEndpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingEndpoint(
-    endpoint: json['endpoint'] != null ? CdnEndpoint.fromJson(json['endpoint'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingEndpoint.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExistingEndpoint(
+            endpoint: json['endpoint'] != null
+                ? CdnEndpoint.fromJson(json['endpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (endpoint case final value?) 'endpoint': value.toJson(),
-  };
+        if (endpoint case final value?) 'endpoint': value.toJson(),
+      };
 }
 
 class PurgeCache implements SdkJsonModel {
@@ -200,25 +262,33 @@ class PurgeCache implements SdkJsonModel {
   PurgeCache Function({List<String> files}) get copyWith => _copyWith;
 
   PurgeCache _copyWith({Object? files = sdkOmittedValue}) => PurgeCache(
-    files: identical(files, sdkOmittedValue) ? this.files : files as List<String>,
-  );
+        files: identical(files, sdkOmittedValue)
+            ? this.files
+            : files as List<String>,
+      );
 
-  factory PurgeCache.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PurgeCache(
-    files: sdkRequired<List<String>>((json['files'] as List?)?.map((e) => e as String).toList(), 'files'),
-  ), json);
+  factory PurgeCache.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PurgeCache(
+        files: sdkRequired<List<String>>(
+            (json['files'] as List?)?.map((e) => e as String).toList(),
+            'files'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'files': files,
-  };
+        'files': files,
+      };
 }
 
 class UpdateEndpoint implements SdkJsonModel {
   /// The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
   /// 86400, or 604800. Defaults to 3600 (one hour) when excluded.
   final UpdateEndpointTtl? ttl;
+
   /// The ID of a DigitalOcean managed TLS certificate used for SSL when a custom subdomain is provided.
   final String? certificateId;
+
   /// The fully qualified domain name (FQDN) of the custom subdomain used with the CDN endpoint.
   final String? customDomain;
 
@@ -234,22 +304,33 @@ class UpdateEndpoint implements SdkJsonModel {
     Object? ttl = sdkOmittedValue,
     Object? certificateId = sdkOmittedValue,
     Object? customDomain = sdkOmittedValue,
-  }) => UpdateEndpoint(
-    ttl: identical(ttl, sdkOmittedValue) ? this.ttl : ttl as UpdateEndpointTtl?,
-    certificateId: identical(certificateId, sdkOmittedValue) ? this.certificateId : certificateId as String?,
-    customDomain: identical(customDomain, sdkOmittedValue) ? this.customDomain : customDomain as String?,
-  );
+  }) =>
+      UpdateEndpoint(
+        ttl: identical(ttl, sdkOmittedValue)
+            ? this.ttl
+            : ttl as UpdateEndpointTtl?,
+        certificateId: identical(certificateId, sdkOmittedValue)
+            ? this.certificateId
+            : certificateId as String?,
+        customDomain: identical(customDomain, sdkOmittedValue)
+            ? this.customDomain
+            : customDomain as String?,
+      );
 
-  factory UpdateEndpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdateEndpoint(
-    ttl: json['ttl'] != null ? UpdateEndpointTtl.fromJson((json['ttl'] as num).toInt()) : null,
-    certificateId: json['certificate_id'] as String?,
-    customDomain: json['custom_domain'] as String?,
-  ), json);
+  factory UpdateEndpoint.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UpdateEndpoint(
+        ttl: json['ttl'] != null
+            ? UpdateEndpointTtl.fromJson((json['ttl'] as num).toInt())
+            : null,
+        certificateId: json['certificate_id'] as String?,
+        customDomain: json['custom_domain'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ttl case final value?) 'ttl': value.toJson(),
-    if (certificateId case final value?) 'certificate_id': value,
-    if (customDomain case final value?) 'custom_domain': value,
-  };
+        if (ttl case final value?) 'ttl': value.toJson(),
+        if (certificateId case final value?) 'certificate_id': value,
+        if (customDomain case final value?) 'custom_domain': value,
+      };
 }

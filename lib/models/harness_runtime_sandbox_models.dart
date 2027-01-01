@@ -7,16 +7,25 @@ part of 'harness_runtime_sandbox.dart';
 class SandboxSize implements SdkJsonModel {
   /// DO size slug; submit as spec.sandbox.sizeSlug on CreateSession. e.g. "mars-2vcpu-4gb".
   final String? slug;
+
   /// vCPU count (for display).
   final int? vcpus;
+
   /// Memory in MB (for display).
   final int? memoryMb;
+
   /// Hourly on-demand price in USD (for display).
   final double? pricePerHourUsd;
+
   /// Monthly on-demand price in USD, assuming continuous usage (for display).
   final double? pricePerMonthUsd;
 
-  const SandboxSize({this.slug, this.vcpus, this.memoryMb, this.pricePerHourUsd, this.pricePerMonthUsd});
+  const SandboxSize(
+      {this.slug,
+      this.vcpus,
+      this.memoryMb,
+      this.pricePerHourUsd,
+      this.pricePerMonthUsd});
 
   SandboxSize Function({
     String? slug,
@@ -32,33 +41,42 @@ class SandboxSize implements SdkJsonModel {
     Object? memoryMb = sdkOmittedValue,
     Object? pricePerHourUsd = sdkOmittedValue,
     Object? pricePerMonthUsd = sdkOmittedValue,
-  }) => SandboxSize(
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    vcpus: identical(vcpus, sdkOmittedValue) ? this.vcpus : vcpus as int?,
-    memoryMb: identical(memoryMb, sdkOmittedValue) ? this.memoryMb : memoryMb as int?,
-    pricePerHourUsd: identical(pricePerHourUsd, sdkOmittedValue) ? this.pricePerHourUsd : pricePerHourUsd as double?,
-    pricePerMonthUsd: identical(
-      pricePerMonthUsd,
-      sdkOmittedValue,
-    ) ? this.pricePerMonthUsd : pricePerMonthUsd as double?,
-  );
+  }) =>
+      SandboxSize(
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        vcpus: identical(vcpus, sdkOmittedValue) ? this.vcpus : vcpus as int?,
+        memoryMb: identical(memoryMb, sdkOmittedValue)
+            ? this.memoryMb
+            : memoryMb as int?,
+        pricePerHourUsd: identical(pricePerHourUsd, sdkOmittedValue)
+            ? this.pricePerHourUsd
+            : pricePerHourUsd as double?,
+        pricePerMonthUsd: identical(
+          pricePerMonthUsd,
+          sdkOmittedValue,
+        )
+            ? this.pricePerMonthUsd
+            : pricePerMonthUsd as double?,
+      );
 
-  factory SandboxSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SandboxSize(
-    slug: json['slug'] as String?,
-    vcpus: (json['vcpus'] as num?)?.toInt(),
-    memoryMb: (json['memory_mb'] as num?)?.toInt(),
-    pricePerHourUsd: (json['price_per_hour_usd'] as num?)?.toDouble(),
-    pricePerMonthUsd: (json['price_per_month_usd'] as num?)?.toDouble(),
-  ), json);
+  factory SandboxSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SandboxSize(
+        slug: json['slug'] as String?,
+        vcpus: (json['vcpus'] as num?)?.toInt(),
+        memoryMb: (json['memory_mb'] as num?)?.toInt(),
+        pricePerHourUsd: (json['price_per_hour_usd'] as num?)?.toDouble(),
+        pricePerMonthUsd: (json['price_per_month_usd'] as num?)?.toDouble(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (slug case final value?) 'slug': value,
-    if (vcpus case final value?) 'vcpus': value,
-    if (memoryMb case final value?) 'memory_mb': value,
-    if (pricePerHourUsd case final value?) 'price_per_hour_usd': value,
-    if (pricePerMonthUsd case final value?) 'price_per_month_usd': value,
-  };
+        if (slug case final value?) 'slug': value,
+        if (vcpus case final value?) 'vcpus': value,
+        if (memoryMb case final value?) 'memory_mb': value,
+        if (pricePerHourUsd case final value?) 'price_per_hour_usd': value,
+        if (pricePerMonthUsd case final value?) 'price_per_month_usd': value,
+      };
 }
 
 /// Response for ListSandboxSizes.
@@ -68,20 +86,30 @@ class SandboxSizesResponse implements SdkJsonModel {
 
   const SandboxSizesResponse({this.sizes});
 
-  SandboxSizesResponse Function({List<SandboxSize>? sizes}) get copyWith => _copyWith;
+  SandboxSizesResponse Function({List<SandboxSize>? sizes}) get copyWith =>
+      _copyWith;
 
-  SandboxSizesResponse _copyWith({Object? sizes = sdkOmittedValue}) => SandboxSizesResponse(
-    sizes: identical(sizes, sdkOmittedValue) ? this.sizes : sizes as List<SandboxSize>?,
-  );
+  SandboxSizesResponse _copyWith({Object? sizes = sdkOmittedValue}) =>
+      SandboxSizesResponse(
+        sizes: identical(sizes, sdkOmittedValue)
+            ? this.sizes
+            : sizes as List<SandboxSize>?,
+      );
 
-  factory SandboxSizesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SandboxSizesResponse(
-    sizes: (json['sizes'] as List?)?.map((e) => SandboxSize.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory SandboxSizesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SandboxSizesResponse(
+            sizes: (json['sizes'] as List?)
+                ?.map((e) => SandboxSize.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sizes case final value?) 'sizes': value.map((item) => item.toJson()).toList(),
-  };
+        if (sizes case final value?)
+          'sizes': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class SandboxTemplate implements SdkJsonModel {
@@ -117,36 +145,56 @@ class SandboxTemplate implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => SandboxTemplate(
-    templateId: identical(templateId, sdkOmittedValue) ? this.templateId : templateId as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as SandboxTemplateSpec?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as SandboxTemplateStatus,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      SandboxTemplate(
+        templateId: identical(templateId, sdkOmittedValue)
+            ? this.templateId
+            : templateId as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as SandboxTemplateSpec?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as SandboxTemplateStatus,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory SandboxTemplate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SandboxTemplate(
-    templateId: sdkRequired<String>(json['template_id'] as String?, 'template_id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    spec: json['spec'] != null ? SandboxTemplateSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-    status: sdkRequired<SandboxTemplateStatus>(
-      json['status'] != null ? SandboxTemplateStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory SandboxTemplate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SandboxTemplate(
+        templateId:
+            sdkRequired<String>(json['template_id'] as String?, 'template_id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        spec: json['spec'] != null
+            ? SandboxTemplateSpec.fromJson(json['spec'] as Map<String, dynamic>)
+            : null,
+        status: sdkRequired<SandboxTemplateStatus>(
+          json['status'] != null
+              ? SandboxTemplateStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'template_id': templateId,
-    'name': name,
-    if (spec case final value?) 'spec': value.toJson(),
-    'status': status.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'template_id': templateId,
+        'name': name,
+        if (spec case final value?) 'spec': value.toJson(),
+        'status': status.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }
 
 class SandboxTemplateBuild implements SdkJsonModel {
@@ -190,42 +238,68 @@ class SandboxTemplateBuild implements SdkJsonModel {
     Object? error = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => SandboxTemplateBuild(
-    buildId: identical(buildId, sdkOmittedValue) ? this.buildId : buildId as String,
-    templateId: identical(templateId, sdkOmittedValue) ? this.templateId : templateId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as SandboxTemplateSpec?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as SandboxTemplateBuildStatus,
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      SandboxTemplateBuild(
+        buildId: identical(buildId, sdkOmittedValue)
+            ? this.buildId
+            : buildId as String,
+        templateId: identical(templateId, sdkOmittedValue)
+            ? this.templateId
+            : templateId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as SandboxTemplateSpec?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as SandboxTemplateBuildStatus,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory SandboxTemplateBuild.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SandboxTemplateBuild(
-    buildId: sdkRequired<String>(json['build_id'] as String?, 'build_id'),
-    templateId: json['template_id'] as String?,
-    name: json['name'] as String?,
-    spec: json['spec'] != null ? SandboxTemplateSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-    status: sdkRequired<SandboxTemplateBuildStatus>(
-      json['status'] != null ? SandboxTemplateBuildStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    error: json['error'] as String?,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory SandboxTemplateBuild.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SandboxTemplateBuild(
+            buildId:
+                sdkRequired<String>(json['build_id'] as String?, 'build_id'),
+            templateId: json['template_id'] as String?,
+            name: json['name'] as String?,
+            spec: json['spec'] != null
+                ? SandboxTemplateSpec.fromJson(
+                    json['spec'] as Map<String, dynamic>)
+                : null,
+            status: sdkRequired<SandboxTemplateBuildStatus>(
+              json['status'] != null
+                  ? SandboxTemplateBuildStatus.fromJson(
+                      json['status'] as String)
+                  : null,
+              'status',
+            ),
+            error: json['error'] as String?,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'build_id': buildId,
-    if (templateId case final value?) 'template_id': value,
-    if (name case final value?) 'name': value,
-    if (spec case final value?) 'spec': value.toJson(),
-    'status': status.toJson(),
-    if (error case final value?) 'error': value,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'build_id': buildId,
+        if (templateId case final value?) 'template_id': value,
+        if (name case final value?) 'name': value,
+        if (spec case final value?) 'spec': value.toJson(),
+        'status': status.toJson(),
+        if (error case final value?) 'error': value,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }
 
 class SandboxTemplateImageSource implements SdkJsonModel {
@@ -234,7 +308,8 @@ class SandboxTemplateImageSource implements SdkJsonModel {
   final String? tag;
   final String? digest;
 
-  const SandboxTemplateImageSource({this.registry, this.repository, this.tag, this.digest});
+  const SandboxTemplateImageSource(
+      {this.registry, this.repository, this.tag, this.digest});
 
   SandboxTemplateImageSource Function({
     String? registry,
@@ -248,27 +323,37 @@ class SandboxTemplateImageSource implements SdkJsonModel {
     Object? repository = sdkOmittedValue,
     Object? tag = sdkOmittedValue,
     Object? digest = sdkOmittedValue,
-  }) => SandboxTemplateImageSource(
-    registry: identical(registry, sdkOmittedValue) ? this.registry : registry as String?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as String?,
-    tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String?,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String?,
-  );
+  }) =>
+      SandboxTemplateImageSource(
+        registry: identical(registry, sdkOmittedValue)
+            ? this.registry
+            : registry as String?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as String?,
+        tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String?,
+        digest: identical(digest, sdkOmittedValue)
+            ? this.digest
+            : digest as String?,
+      );
 
-  factory SandboxTemplateImageSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SandboxTemplateImageSource(
-    registry: json['registry'] as String?,
-    repository: json['repository'] as String?,
-    tag: json['tag'] as String?,
-    digest: json['digest'] as String?,
-  ), json);
+  factory SandboxTemplateImageSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SandboxTemplateImageSource(
+            registry: json['registry'] as String?,
+            repository: json['repository'] as String?,
+            tag: json['tag'] as String?,
+            digest: json['digest'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registry case final value?) 'registry': value,
-    if (repository case final value?) 'repository': value,
-    if (tag case final value?) 'tag': value,
-    if (digest case final value?) 'digest': value,
-  };
+        if (registry case final value?) 'registry': value,
+        if (repository case final value?) 'repository': value,
+        if (tag case final value?) 'tag': value,
+        if (digest case final value?) 'digest': value,
+      };
 }
 
 class SandboxTemplateSpec implements SdkJsonModel {
@@ -279,24 +364,37 @@ class SandboxTemplateSpec implements SdkJsonModel {
 
   const SandboxTemplateSpec({this.baseTemplate, this.image});
 
-  SandboxTemplateSpec Function({String? baseTemplate, SandboxTemplateImageSource? image}) get copyWith => _copyWith;
+  SandboxTemplateSpec Function(
+      {String? baseTemplate,
+      SandboxTemplateImageSource? image}) get copyWith => _copyWith;
 
   SandboxTemplateSpec _copyWith({
     Object? baseTemplate = sdkOmittedValue,
     Object? image = sdkOmittedValue,
-  }) => SandboxTemplateSpec(
-    baseTemplate: identical(baseTemplate, sdkOmittedValue) ? this.baseTemplate : baseTemplate as String?,
-    image: identical(image, sdkOmittedValue) ? this.image : image as SandboxTemplateImageSource?,
-  );
+  }) =>
+      SandboxTemplateSpec(
+        baseTemplate: identical(baseTemplate, sdkOmittedValue)
+            ? this.baseTemplate
+            : baseTemplate as String?,
+        image: identical(image, sdkOmittedValue)
+            ? this.image
+            : image as SandboxTemplateImageSource?,
+      );
 
-  factory SandboxTemplateSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SandboxTemplateSpec(
-    baseTemplate: json['base_template'] as String?,
-    image: json['image'] != null ? SandboxTemplateImageSource.fromJson(json['image'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SandboxTemplateSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SandboxTemplateSpec(
+            baseTemplate: json['base_template'] as String?,
+            image: json['image'] != null
+                ? SandboxTemplateImageSource.fromJson(
+                    json['image'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (baseTemplate case final value?) 'base_template': value,
-    if (image case final value?) 'image': value.toJson(),
-  };
+        if (baseTemplate case final value?) 'base_template': value,
+        if (image case final value?) 'image': value.toJson(),
+      };
 }

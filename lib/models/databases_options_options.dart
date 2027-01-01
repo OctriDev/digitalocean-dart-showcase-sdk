@@ -48,70 +48,117 @@ class OptionsOptions implements SdkJsonModel {
     Object? opensearch = sdkOmittedValue,
     Object? advancedPg = sdkOmittedValue,
     Object? advancedMysql = sdkOmittedValue,
-  }) => OptionsOptions(
-    kafka: identical(kafka, sdkOmittedValue) ? this.kafka : kafka as OptionsOptionsKafka?,
-    mongodb: identical(mongodb, sdkOmittedValue) ? this.mongodb : mongodb as OptionsOptionsMongodb?,
-    pg: identical(pg, sdkOmittedValue) ? this.pg : pg as OptionsOptionsPg?,
-    mysql: identical(mysql, sdkOmittedValue) ? this.mysql : mysql as OptionsOptionsMysql?,
-    redis: identical(redis, sdkOmittedValue) ? this.redis : redis as OptionsOptionsRedis?,
-    valkey: identical(valkey, sdkOmittedValue) ? this.valkey : valkey as OptionsOptionsValkey?,
-    opensearch: identical(opensearch, sdkOmittedValue) ? this.opensearch : opensearch as OptionsOptionsOpensearch?,
-    advancedPg: identical(advancedPg, sdkOmittedValue) ? this.advancedPg : advancedPg as OptionsOptionsAdvancedPg?,
-    advancedMysql: identical(
-      advancedMysql,
-      sdkOmittedValue,
-    ) ? this.advancedMysql : advancedMysql as OptionsOptionsAdvancedMysql?,
-  );
+  }) =>
+      OptionsOptions(
+        kafka: identical(kafka, sdkOmittedValue)
+            ? this.kafka
+            : kafka as OptionsOptionsKafka?,
+        mongodb: identical(mongodb, sdkOmittedValue)
+            ? this.mongodb
+            : mongodb as OptionsOptionsMongodb?,
+        pg: identical(pg, sdkOmittedValue) ? this.pg : pg as OptionsOptionsPg?,
+        mysql: identical(mysql, sdkOmittedValue)
+            ? this.mysql
+            : mysql as OptionsOptionsMysql?,
+        redis: identical(redis, sdkOmittedValue)
+            ? this.redis
+            : redis as OptionsOptionsRedis?,
+        valkey: identical(valkey, sdkOmittedValue)
+            ? this.valkey
+            : valkey as OptionsOptionsValkey?,
+        opensearch: identical(opensearch, sdkOmittedValue)
+            ? this.opensearch
+            : opensearch as OptionsOptionsOpensearch?,
+        advancedPg: identical(advancedPg, sdkOmittedValue)
+            ? this.advancedPg
+            : advancedPg as OptionsOptionsAdvancedPg?,
+        advancedMysql: identical(
+          advancedMysql,
+          sdkOmittedValue,
+        )
+            ? this.advancedMysql
+            : advancedMysql as OptionsOptionsAdvancedMysql?,
+      );
 
-  factory OptionsOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptions(
-    kafka: json['kafka'] != null ? OptionsOptionsKafka.fromJson(json['kafka'] as Map<String, dynamic>) : null,
-    mongodb: json['mongodb'] != null ? OptionsOptionsMongodb.fromJson(json['mongodb'] as Map<String, dynamic>) : null,
-    pg: json['pg'] != null ? OptionsOptionsPg.fromJson(json['pg'] as Map<String, dynamic>) : null,
-    mysql: json['mysql'] != null ? OptionsOptionsMysql.fromJson(json['mysql'] as Map<String, dynamic>) : null,
-    redis: json['redis'] != null ? OptionsOptionsRedis.fromJson(json['redis'] as Map<String, dynamic>) : null,
-    valkey: json['valkey'] != null ? OptionsOptionsValkey.fromJson(json['valkey'] as Map<String, dynamic>) : null,
-    opensearch: json['opensearch'] != null ? OptionsOptionsOpensearch.fromJson(
-      json['opensearch'] as Map<String, dynamic>
-    ) : null,
-    advancedPg: json['advanced_pg'] != null ? OptionsOptionsAdvancedPg.fromJson(
-      json['advanced_pg'] as Map<String, dynamic>
-    ) : null,
-    advancedMysql: json['advanced_mysql'] != null ? OptionsOptionsAdvancedMysql.fromJson(
-      json['advanced_mysql'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory OptionsOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OptionsOptions(
+        kafka: json['kafka'] != null
+            ? OptionsOptionsKafka.fromJson(
+                json['kafka'] as Map<String, dynamic>)
+            : null,
+        mongodb: json['mongodb'] != null
+            ? OptionsOptionsMongodb.fromJson(
+                json['mongodb'] as Map<String, dynamic>)
+            : null,
+        pg: json['pg'] != null
+            ? OptionsOptionsPg.fromJson(json['pg'] as Map<String, dynamic>)
+            : null,
+        mysql: json['mysql'] != null
+            ? OptionsOptionsMysql.fromJson(
+                json['mysql'] as Map<String, dynamic>)
+            : null,
+        redis: json['redis'] != null
+            ? OptionsOptionsRedis.fromJson(
+                json['redis'] as Map<String, dynamic>)
+            : null,
+        valkey: json['valkey'] != null
+            ? OptionsOptionsValkey.fromJson(
+                json['valkey'] as Map<String, dynamic>)
+            : null,
+        opensearch: json['opensearch'] != null
+            ? OptionsOptionsOpensearch.fromJson(
+                json['opensearch'] as Map<String, dynamic>)
+            : null,
+        advancedPg: json['advanced_pg'] != null
+            ? OptionsOptionsAdvancedPg.fromJson(
+                json['advanced_pg'] as Map<String, dynamic>)
+            : null,
+        advancedMysql: json['advanced_mysql'] != null
+            ? OptionsOptionsAdvancedMysql.fromJson(
+                json['advanced_mysql'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (kafka case final value?) 'kafka': value.toJson(),
-    if (mongodb case final value?) 'mongodb': value.toJson(),
-    if (pg case final value?) 'pg': value.toJson(),
-    if (mysql case final value?) 'mysql': value.toJson(),
-    if (redis case final value?) 'redis': value.toJson(),
-    if (valkey case final value?) 'valkey': value.toJson(),
-    if (opensearch case final value?) 'opensearch': value.toJson(),
-    if (advancedPg case final value?) 'advanced_pg': value.toJson(),
-    if (advancedMysql case final value?) 'advanced_mysql': value.toJson(),
-  };
+        if (kafka case final value?) 'kafka': value.toJson(),
+        if (mongodb case final value?) 'mongodb': value.toJson(),
+        if (pg case final value?) 'pg': value.toJson(),
+        if (mysql case final value?) 'mysql': value.toJson(),
+        if (redis case final value?) 'redis': value.toJson(),
+        if (valkey case final value?) 'valkey': value.toJson(),
+        if (opensearch case final value?) 'opensearch': value.toJson(),
+        if (advancedPg case final value?) 'advanced_pg': value.toJson(),
+        if (advancedMysql case final value?) 'advanced_mysql': value.toJson(),
+      };
 }
 
 class OptionsVersionAvailability implements SdkJsonModel {
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? kafka;
+
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? pg;
+
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? mysql;
+
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? redis;
+
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? valkey;
+
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? mongodb;
+
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? opensearch;
+
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? advancedPg;
+
   /// An array of objects, each indicating the version end-of-life, end-of-availability for various database engines
   final List<DatabaseVersionAvailability>? advancedMysql;
 
@@ -149,67 +196,109 @@ class OptionsVersionAvailability implements SdkJsonModel {
     Object? opensearch = sdkOmittedValue,
     Object? advancedPg = sdkOmittedValue,
     Object? advancedMysql = sdkOmittedValue,
-  }) => OptionsVersionAvailability(
-    kafka: identical(kafka, sdkOmittedValue) ? this.kafka : kafka as List<DatabaseVersionAvailability>?,
-    pg: identical(pg, sdkOmittedValue) ? this.pg : pg as List<DatabaseVersionAvailability>?,
-    mysql: identical(mysql, sdkOmittedValue) ? this.mysql : mysql as List<DatabaseVersionAvailability>?,
-    redis: identical(redis, sdkOmittedValue) ? this.redis : redis as List<DatabaseVersionAvailability>?,
-    valkey: identical(valkey, sdkOmittedValue) ? this.valkey : valkey as List<DatabaseVersionAvailability>?,
-    mongodb: identical(mongodb, sdkOmittedValue) ? this.mongodb : mongodb as List<DatabaseVersionAvailability>?,
-    opensearch: identical(
-      opensearch,
-      sdkOmittedValue,
-    ) ? this.opensearch : opensearch as List<DatabaseVersionAvailability>?,
-    advancedPg: identical(
-      advancedPg,
-      sdkOmittedValue,
-    ) ? this.advancedPg : advancedPg as List<DatabaseVersionAvailability>?,
-    advancedMysql: identical(
-      advancedMysql,
-      sdkOmittedValue,
-    ) ? this.advancedMysql : advancedMysql as List<DatabaseVersionAvailability>?,
-  );
+  }) =>
+      OptionsVersionAvailability(
+        kafka: identical(kafka, sdkOmittedValue)
+            ? this.kafka
+            : kafka as List<DatabaseVersionAvailability>?,
+        pg: identical(pg, sdkOmittedValue)
+            ? this.pg
+            : pg as List<DatabaseVersionAvailability>?,
+        mysql: identical(mysql, sdkOmittedValue)
+            ? this.mysql
+            : mysql as List<DatabaseVersionAvailability>?,
+        redis: identical(redis, sdkOmittedValue)
+            ? this.redis
+            : redis as List<DatabaseVersionAvailability>?,
+        valkey: identical(valkey, sdkOmittedValue)
+            ? this.valkey
+            : valkey as List<DatabaseVersionAvailability>?,
+        mongodb: identical(mongodb, sdkOmittedValue)
+            ? this.mongodb
+            : mongodb as List<DatabaseVersionAvailability>?,
+        opensearch: identical(
+          opensearch,
+          sdkOmittedValue,
+        )
+            ? this.opensearch
+            : opensearch as List<DatabaseVersionAvailability>?,
+        advancedPg: identical(
+          advancedPg,
+          sdkOmittedValue,
+        )
+            ? this.advancedPg
+            : advancedPg as List<DatabaseVersionAvailability>?,
+        advancedMysql: identical(
+          advancedMysql,
+          sdkOmittedValue,
+        )
+            ? this.advancedMysql
+            : advancedMysql as List<DatabaseVersionAvailability>?,
+      );
 
-  factory OptionsVersionAvailability.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsVersionAvailability(
-    kafka: (json['kafka'] as List?)?.map(
-      (e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    pg: (json['pg'] as List?)?.map((e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)).toList(),
-    mysql: (json['mysql'] as List?)?.map(
-      (e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    redis: (json['redis'] as List?)?.map(
-      (e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    valkey: (json['valkey'] as List?)?.map(
-      (e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    mongodb: (json['mongodb'] as List?)?.map(
-      (e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    opensearch: (json['opensearch'] as List?)?.map(
-      (e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    advancedPg: (json['advanced_pg'] as List?)?.map(
-      (e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    advancedMysql: (json['advanced_mysql'] as List?)?.map(
-      (e) => DatabaseVersionAvailability.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory OptionsVersionAvailability.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsVersionAvailability(
+            kafka: (json['kafka'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            pg: (json['pg'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            mysql: (json['mysql'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            redis: (json['redis'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            valkey: (json['valkey'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            mongodb: (json['mongodb'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            opensearch: (json['opensearch'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            advancedPg: (json['advanced_pg'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            advancedMysql: (json['advanced_mysql'] as List?)
+                ?.map((e) => DatabaseVersionAvailability.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (kafka case final value?) 'kafka': value.map((item) => item.toJson()).toList(),
-    if (pg case final value?) 'pg': value.map((item) => item.toJson()).toList(),
-    if (mysql case final value?) 'mysql': value.map((item) => item.toJson()).toList(),
-    if (redis case final value?) 'redis': value.map((item) => item.toJson()).toList(),
-    if (valkey case final value?) 'valkey': value.map((item) => item.toJson()).toList(),
-    if (mongodb case final value?) 'mongodb': value.map((item) => item.toJson()).toList(),
-    if (opensearch case final value?) 'opensearch': value.map((item) => item.toJson()).toList(),
-    if (advancedPg case final value?) 'advanced_pg': value.map((item) => item.toJson()).toList(),
-    if (advancedMysql case final value?) 'advanced_mysql': value.map((item) => item.toJson()).toList(),
-  };
+        if (kafka case final value?)
+          'kafka': value.map((item) => item.toJson()).toList(),
+        if (pg case final value?)
+          'pg': value.map((item) => item.toJson()).toList(),
+        if (mysql case final value?)
+          'mysql': value.map((item) => item.toJson()).toList(),
+        if (redis case final value?)
+          'redis': value.map((item) => item.toJson()).toList(),
+        if (valkey case final value?)
+          'valkey': value.map((item) => item.toJson()).toList(),
+        if (mongodb case final value?)
+          'mongodb': value.map((item) => item.toJson()).toList(),
+        if (opensearch case final value?)
+          'opensearch': value.map((item) => item.toJson()).toList(),
+        if (advancedPg case final value?)
+          'advanced_pg': value.map((item) => item.toJson()).toList(),
+        if (advancedMysql case final value?)
+          'advanced_mysql': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class Options implements SdkJsonModel {
@@ -223,24 +312,37 @@ class Options implements SdkJsonModel {
     OptionsVersionAvailability? versionAvailability,
   }) get copyWith => _copyWith;
 
-  Options _copyWith({Object? options = sdkOmittedValue, Object? versionAvailability = sdkOmittedValue}) => Options(
-    options: identical(options, sdkOmittedValue) ? this.options : options as OptionsOptions?,
-    versionAvailability: identical(
-      versionAvailability,
-      sdkOmittedValue,
-    ) ? this.versionAvailability : versionAvailability as OptionsVersionAvailability?,
-  );
+  Options _copyWith(
+          {Object? options = sdkOmittedValue,
+          Object? versionAvailability = sdkOmittedValue}) =>
+      Options(
+        options: identical(options, sdkOmittedValue)
+            ? this.options
+            : options as OptionsOptions?,
+        versionAvailability: identical(
+          versionAvailability,
+          sdkOmittedValue,
+        )
+            ? this.versionAvailability
+            : versionAvailability as OptionsVersionAvailability?,
+      );
 
-  factory Options.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Options(
-    options: json['options'] != null ? OptionsOptions.fromJson(json['options'] as Map<String, dynamic>) : null,
-    versionAvailability: json['version_availability'] != null ? OptionsVersionAvailability.fromJson(
-      json['version_availability'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory Options.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Options(
+        options: json['options'] != null
+            ? OptionsOptions.fromJson(json['options'] as Map<String, dynamic>)
+            : null,
+        versionAvailability: json['version_availability'] != null
+            ? OptionsVersionAvailability.fromJson(
+                json['version_availability'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (options case final value?) 'options': value.toJson(),
-    if (versionAvailability case final value?) 'version_availability': value.toJson(),
-  };
+        if (options case final value?) 'options': value.toJson(),
+        if (versionAvailability case final value?)
+          'version_availability': value.toJson(),
+      };
 }

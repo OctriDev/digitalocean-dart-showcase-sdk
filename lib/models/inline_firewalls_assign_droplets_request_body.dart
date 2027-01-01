@@ -10,26 +10,34 @@ class FirewallsAssignDropletsRequestBody implements SdkJsonModel {
 
   const FirewallsAssignDropletsRequestBody({required this.dropletIds});
 
-  FirewallsAssignDropletsRequestBody Function({List<int> dropletIds}) get copyWith => _copyWith;
+  FirewallsAssignDropletsRequestBody Function({List<int> dropletIds})
+      get copyWith => _copyWith;
 
   FirewallsAssignDropletsRequestBody _copyWith(
-    {Object? dropletIds = sdkOmittedValue}
-  ) => FirewallsAssignDropletsRequestBody(
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>,
-  );
+          {Object? dropletIds = sdkOmittedValue}) =>
+      FirewallsAssignDropletsRequestBody(
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>,
+      );
 
-  factory FirewallsAssignDropletsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FirewallsAssignDropletsRequestBody(
-    dropletIds: sdkRequired<List<int>>(
-      (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'droplet_ids',
-    ),
-  ), json);
+  factory FirewallsAssignDropletsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FirewallsAssignDropletsRequestBody(
+            dropletIds: sdkRequired<List<int>>(
+              (json['droplet_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'droplet_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplet_ids': dropletIds,
-  };
+        'droplet_ids': dropletIds,
+      };
 }
 
 class FirewallsDeleteDropletsRequestBody implements SdkJsonModel {
@@ -38,26 +46,34 @@ class FirewallsDeleteDropletsRequestBody implements SdkJsonModel {
 
   const FirewallsDeleteDropletsRequestBody({required this.dropletIds});
 
-  FirewallsDeleteDropletsRequestBody Function({List<int> dropletIds}) get copyWith => _copyWith;
+  FirewallsDeleteDropletsRequestBody Function({List<int> dropletIds})
+      get copyWith => _copyWith;
 
   FirewallsDeleteDropletsRequestBody _copyWith(
-    {Object? dropletIds = sdkOmittedValue}
-  ) => FirewallsDeleteDropletsRequestBody(
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>,
-  );
+          {Object? dropletIds = sdkOmittedValue}) =>
+      FirewallsDeleteDropletsRequestBody(
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>,
+      );
 
-  factory FirewallsDeleteDropletsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FirewallsDeleteDropletsRequestBody(
-    dropletIds: sdkRequired<List<int>>(
-      (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-      'droplet_ids',
-    ),
-  ), json);
+  factory FirewallsDeleteDropletsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FirewallsDeleteDropletsRequestBody(
+            dropletIds: sdkRequired<List<int>>(
+              (json['droplet_ids'] as List?)
+                  ?.map((e) => (e as num).toInt())
+                  .toList(),
+              'droplet_ids',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplet_ids': dropletIds,
-  };
+        'droplet_ids': dropletIds,
+      };
 }
 
 class FirewallsAddTagsRequestBody implements SdkJsonModel {
@@ -65,20 +81,28 @@ class FirewallsAddTagsRequestBody implements SdkJsonModel {
 
   const FirewallsAddTagsRequestBody({required this.tags});
 
-  FirewallsAddTagsRequestBody Function({List<String> tags}) get copyWith => _copyWith;
+  FirewallsAddTagsRequestBody Function({List<String> tags}) get copyWith =>
+      _copyWith;
 
-  FirewallsAddTagsRequestBody _copyWith({Object? tags = sdkOmittedValue}) => FirewallsAddTagsRequestBody(
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
-  );
+  FirewallsAddTagsRequestBody _copyWith({Object? tags = sdkOmittedValue}) =>
+      FirewallsAddTagsRequestBody(
+        tags:
+            identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
+      );
 
-  factory FirewallsAddTagsRequestBody.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallsAddTagsRequestBody(
-    tags: sdkRequired<List<String>>((json['tags'] as List?)?.map((e) => e as String).toList(), 'tags'),
-  ), json);
+  factory FirewallsAddTagsRequestBody.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FirewallsAddTagsRequestBody(
+            tags: sdkRequired<List<String>>(
+                (json['tags'] as List?)?.map((e) => e as String).toList(),
+                'tags'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tags': tags,
-  };
+        'tags': tags,
+      };
 }
 
 class FirewallsDeleteTagsRequestBody implements SdkJsonModel {
@@ -86,21 +110,28 @@ class FirewallsDeleteTagsRequestBody implements SdkJsonModel {
 
   const FirewallsDeleteTagsRequestBody({required this.tags});
 
-  FirewallsDeleteTagsRequestBody Function({List<String> tags}) get copyWith => _copyWith;
+  FirewallsDeleteTagsRequestBody Function({List<String> tags}) get copyWith =>
+      _copyWith;
 
-  FirewallsDeleteTagsRequestBody _copyWith({Object? tags = sdkOmittedValue}) => FirewallsDeleteTagsRequestBody(
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
-  );
+  FirewallsDeleteTagsRequestBody _copyWith({Object? tags = sdkOmittedValue}) =>
+      FirewallsDeleteTagsRequestBody(
+        tags:
+            identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
+      );
 
   factory FirewallsDeleteTagsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FirewallsDeleteTagsRequestBody(
-    tags: sdkRequired<List<String>>((json['tags'] as List?)?.map((e) => e as String).toList(), 'tags'),
-  ), json);
+      sdkKeepRawJson(
+          FirewallsDeleteTagsRequestBody(
+            tags: sdkRequired<List<String>>(
+                (json['tags'] as List?)?.map((e) => e as String).toList(),
+                'tags'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tags': tags,
-  };
+        'tags': tags,
+      };
 }
 
 class FunctionsAccessKeyUpdateRequestBody implements SdkJsonModel {
@@ -109,71 +140,89 @@ class FunctionsAccessKeyUpdateRequestBody implements SdkJsonModel {
 
   const FunctionsAccessKeyUpdateRequestBody({required this.name});
 
-  FunctionsAccessKeyUpdateRequestBody Function({String name}) get copyWith => _copyWith;
+  FunctionsAccessKeyUpdateRequestBody Function({String name}) get copyWith =>
+      _copyWith;
 
   FunctionsAccessKeyUpdateRequestBody _copyWith(
-    {Object? name = sdkOmittedValue}
-  ) => FunctionsAccessKeyUpdateRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+          {Object? name = sdkOmittedValue}) =>
+      FunctionsAccessKeyUpdateRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory FunctionsAccessKeyUpdateRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(FunctionsAccessKeyUpdateRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory FunctionsAccessKeyUpdateRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FunctionsAccessKeyUpdateRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class InsightsPostPromQueryRequestBody implements SdkJsonModel {
   /// A PromQL expression to evaluate.
   final String query;
+
   /// Evaluation timestamp. RFC3339 or UNIX timestamp.
   final String? time;
+
   /// Optional evaluation timeout duration.
   final String? timeout;
 
-  const InsightsPostPromQueryRequestBody({required this.query, this.time, this.timeout});
+  const InsightsPostPromQueryRequestBody(
+      {required this.query, this.time, this.timeout});
 
-  InsightsPostPromQueryRequestBody Function({String query, String? time, String? timeout}) get copyWith => _copyWith;
+  InsightsPostPromQueryRequestBody Function(
+      {String query, String? time, String? timeout}) get copyWith => _copyWith;
 
   InsightsPostPromQueryRequestBody _copyWith({
     Object? query = sdkOmittedValue,
     Object? time = sdkOmittedValue,
     Object? timeout = sdkOmittedValue,
-  }) => InsightsPostPromQueryRequestBody(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String,
-    time: identical(time, sdkOmittedValue) ? this.time : time as String?,
-    timeout: identical(timeout, sdkOmittedValue) ? this.timeout : timeout as String?,
-  );
+  }) =>
+      InsightsPostPromQueryRequestBody(
+        query: identical(query, sdkOmittedValue) ? this.query : query as String,
+        time: identical(time, sdkOmittedValue) ? this.time : time as String?,
+        timeout: identical(timeout, sdkOmittedValue)
+            ? this.timeout
+            : timeout as String?,
+      );
 
-  factory InsightsPostPromQueryRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InsightsPostPromQueryRequestBody(
-    query: sdkRequired<String>(json['query'] as String?, 'query'),
-    time: json['time'] as String?,
-    timeout: json['timeout'] as String?,
-  ), json);
+  factory InsightsPostPromQueryRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InsightsPostPromQueryRequestBody(
+            query: sdkRequired<String>(json['query'] as String?, 'query'),
+            time: json['time'] as String?,
+            timeout: json['timeout'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'query': query,
-    if (time case final value?) 'time': value,
-    if (timeout case final value?) 'timeout': value,
-  };
+        'query': query,
+        if (time case final value?) 'time': value,
+        if (timeout case final value?) 'timeout': value,
+      };
 }
 
 class InsightsPostPromQueryRangeRequestBody implements SdkJsonModel {
   /// A PromQL expression to evaluate.
   final String query;
+
   /// Start timestamp. RFC3339 or UNIX timestamp.
   final String start;
+
   /// End timestamp. RFC3339 or UNIX timestamp.
   final String end;
+
   /// Query resolution step width.
   final String step;
+
   /// Optional evaluation timeout duration.
   final String? timeout;
 
@@ -199,38 +248,46 @@ class InsightsPostPromQueryRangeRequestBody implements SdkJsonModel {
     Object? end = sdkOmittedValue,
     Object? step = sdkOmittedValue,
     Object? timeout = sdkOmittedValue,
-  }) => InsightsPostPromQueryRangeRequestBody(
-    query: identical(query, sdkOmittedValue) ? this.query : query as String,
-    start: identical(start, sdkOmittedValue) ? this.start : start as String,
-    end: identical(end, sdkOmittedValue) ? this.end : end as String,
-    step: identical(step, sdkOmittedValue) ? this.step : step as String,
-    timeout: identical(timeout, sdkOmittedValue) ? this.timeout : timeout as String?,
-  );
+  }) =>
+      InsightsPostPromQueryRangeRequestBody(
+        query: identical(query, sdkOmittedValue) ? this.query : query as String,
+        start: identical(start, sdkOmittedValue) ? this.start : start as String,
+        end: identical(end, sdkOmittedValue) ? this.end : end as String,
+        step: identical(step, sdkOmittedValue) ? this.step : step as String,
+        timeout: identical(timeout, sdkOmittedValue)
+            ? this.timeout
+            : timeout as String?,
+      );
 
-  factory InsightsPostPromQueryRangeRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InsightsPostPromQueryRangeRequestBody(
-    query: sdkRequired<String>(json['query'] as String?, 'query'),
-    start: sdkRequired<String>(json['start'] as String?, 'start'),
-    end: sdkRequired<String>(json['end'] as String?, 'end'),
-    step: sdkRequired<String>(json['step'] as String?, 'step'),
-    timeout: json['timeout'] as String?,
-  ), json);
+  factory InsightsPostPromQueryRangeRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InsightsPostPromQueryRangeRequestBody(
+            query: sdkRequired<String>(json['query'] as String?, 'query'),
+            start: sdkRequired<String>(json['start'] as String?, 'start'),
+            end: sdkRequired<String>(json['end'] as String?, 'end'),
+            step: sdkRequired<String>(json['step'] as String?, 'step'),
+            timeout: json['timeout'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'query': query,
-    'start': start,
-    'end': end,
-    'step': step,
-    if (timeout case final value?) 'timeout': value,
-  };
+        'query': query,
+        'start': start,
+        'end': end,
+        'step': step,
+        if (timeout case final value?) 'timeout': value,
+      };
 }
 
 class InsightsPostPromLabelsRequestBody implements SdkJsonModel {
   /// Optional start timestamp.
   final String? start;
+
   /// Optional end timestamp.
   final String? end;
+
   /// Optional series selectors.
   final List<String>? match;
 
@@ -246,36 +303,46 @@ class InsightsPostPromLabelsRequestBody implements SdkJsonModel {
     Object? start = sdkOmittedValue,
     Object? end = sdkOmittedValue,
     Object? match = sdkOmittedValue,
-  }) => InsightsPostPromLabelsRequestBody(
-    start: identical(start, sdkOmittedValue) ? this.start : start as String?,
-    end: identical(end, sdkOmittedValue) ? this.end : end as String?,
-    match: identical(match, sdkOmittedValue) ? this.match : match as List<String>?,
-  );
+  }) =>
+      InsightsPostPromLabelsRequestBody(
+        start:
+            identical(start, sdkOmittedValue) ? this.start : start as String?,
+        end: identical(end, sdkOmittedValue) ? this.end : end as String?,
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as List<String>?,
+      );
 
-  factory InsightsPostPromLabelsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InsightsPostPromLabelsRequestBody(
-    start: json['start'] as String?,
-    end: json['end'] as String?,
-    match: (json['match[]'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory InsightsPostPromLabelsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InsightsPostPromLabelsRequestBody(
+            start: json['start'] as String?,
+            end: json['end'] as String?,
+            match: (json['match[]'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (start case final value?) 'start': value,
-    if (end case final value?) 'end': value,
-    if (match case final value?) 'match[]': value,
-  };
+        if (start case final value?) 'start': value,
+        if (end case final value?) 'end': value,
+        if (match case final value?) 'match[]': value,
+      };
 }
 
 class InsightsPostPromSeriesRequestBody implements SdkJsonModel {
   /// One or more series selectors.
   final List<String> match;
+
   /// Optional start timestamp.
   final String? start;
+
   /// Optional end timestamp.
   final String? end;
 
-  const InsightsPostPromSeriesRequestBody({required this.match, this.start, this.end});
+  const InsightsPostPromSeriesRequestBody(
+      {required this.match, this.start, this.end});
 
   InsightsPostPromSeriesRequestBody Function({
     List<String> match,
@@ -287,25 +354,34 @@ class InsightsPostPromSeriesRequestBody implements SdkJsonModel {
     Object? match = sdkOmittedValue,
     Object? start = sdkOmittedValue,
     Object? end = sdkOmittedValue,
-  }) => InsightsPostPromSeriesRequestBody(
-    match: identical(match, sdkOmittedValue) ? this.match : match as List<String>,
-    start: identical(start, sdkOmittedValue) ? this.start : start as String?,
-    end: identical(end, sdkOmittedValue) ? this.end : end as String?,
-  );
+  }) =>
+      InsightsPostPromSeriesRequestBody(
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as List<String>,
+        start:
+            identical(start, sdkOmittedValue) ? this.start : start as String?,
+        end: identical(end, sdkOmittedValue) ? this.end : end as String?,
+      );
 
-  factory InsightsPostPromSeriesRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(InsightsPostPromSeriesRequestBody(
-    match: sdkRequired<List<String>>((json['match[]'] as List?)?.map((e) => e as String).toList(), 'match[]'),
-    start: json['start'] as String?,
-    end: json['end'] as String?,
-  ), json);
+  factory InsightsPostPromSeriesRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          InsightsPostPromSeriesRequestBody(
+            match: sdkRequired<List<String>>(
+                (json['match[]'] as List?)?.map((e) => e as String).toList(),
+                'match[]'),
+            start: json['start'] as String?,
+            end: json['end'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'match[]': match,
-    if (start case final value?) 'start': value,
-    if (end case final value?) 'end': value,
-  };
+        'match[]': match,
+        if (start case final value?) 'start': value,
+        if (end case final value?) 'end': value,
+      };
 }
 
 class SignalsUpdateTeamConsentRequestBody implements SdkJsonModel {
@@ -314,23 +390,29 @@ class SignalsUpdateTeamConsentRequestBody implements SdkJsonModel {
 
   const SignalsUpdateTeamConsentRequestBody({required this.enabled});
 
-  SignalsUpdateTeamConsentRequestBody Function({bool enabled}) get copyWith => _copyWith;
+  SignalsUpdateTeamConsentRequestBody Function({bool enabled}) get copyWith =>
+      _copyWith;
 
   SignalsUpdateTeamConsentRequestBody _copyWith(
-    {Object? enabled = sdkOmittedValue}
-  ) => SignalsUpdateTeamConsentRequestBody(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+          {Object? enabled = sdkOmittedValue}) =>
+      SignalsUpdateTeamConsentRequestBody(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
-  factory SignalsUpdateTeamConsentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SignalsUpdateTeamConsentRequestBody(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+  factory SignalsUpdateTeamConsentRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SignalsUpdateTeamConsentRequestBody(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }
 
 class SignalsUpdateConsentRequestBody implements SdkJsonModel {
@@ -339,19 +421,26 @@ class SignalsUpdateConsentRequestBody implements SdkJsonModel {
 
   const SignalsUpdateConsentRequestBody({required this.enabled});
 
-  SignalsUpdateConsentRequestBody Function({bool enabled}) get copyWith => _copyWith;
+  SignalsUpdateConsentRequestBody Function({bool enabled}) get copyWith =>
+      _copyWith;
 
-  SignalsUpdateConsentRequestBody _copyWith({Object? enabled = sdkOmittedValue}) => SignalsUpdateConsentRequestBody(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-  );
+  SignalsUpdateConsentRequestBody _copyWith(
+          {Object? enabled = sdkOmittedValue}) =>
+      SignalsUpdateConsentRequestBody(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+      );
 
   factory SignalsUpdateConsentRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SignalsUpdateConsentRequestBody(
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-  ), json);
+      sdkKeepRawJson(
+          SignalsUpdateConsentRequestBody(
+            enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabled': enabled,
-  };
+        'enabled': enabled,
+      };
 }

@@ -7,8 +7,10 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListOpenAIAPIKeysOutput implements SdkJsonModel {
   /// Api key infos
   final List<ApiOpenAIAPIKeyInfo>? apiKeyInfos;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
 
@@ -24,24 +26,37 @@ class ApiListOpenAIAPIKeysOutput implements SdkJsonModel {
     Object? apiKeyInfos = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ApiListOpenAIAPIKeysOutput(
-    apiKeyInfos: identical(apiKeyInfos, sdkOmittedValue) ? this.apiKeyInfos : apiKeyInfos as List<ApiOpenAIAPIKeyInfo>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-  );
+  }) =>
+      ApiListOpenAIAPIKeysOutput(
+        apiKeyInfos: identical(apiKeyInfos, sdkOmittedValue)
+            ? this.apiKeyInfos
+            : apiKeyInfos as List<ApiOpenAIAPIKeyInfo>?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+      );
 
-  factory ApiListOpenAIAPIKeysOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiListOpenAIAPIKeysOutput(
-    apiKeyInfos: (json['api_key_infos'] as List?)?.map(
-      (e) => ApiOpenAIAPIKeyInfo.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiListOpenAIAPIKeysOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListOpenAIAPIKeysOutput(
+            apiKeyInfos: (json['api_key_infos'] as List?)
+                ?.map((e) =>
+                    ApiOpenAIAPIKeyInfo.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfos case final value?) 'api_key_infos': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-  };
+        if (apiKeyInfos case final value?)
+          'api_key_infos': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+      };
 }

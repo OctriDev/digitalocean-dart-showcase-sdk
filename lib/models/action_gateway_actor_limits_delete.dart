@@ -10,21 +10,30 @@ class ClearActorLimits implements SdkJsonModel {
 
   const ClearActorLimits({required this.categories});
 
-  ClearActorLimits Function({List<LimitCategory> categories}) get copyWith => _copyWith;
+  ClearActorLimits Function({List<LimitCategory> categories}) get copyWith =>
+      _copyWith;
 
-  ClearActorLimits _copyWith({Object? categories = sdkOmittedValue}) => ClearActorLimits(
-    categories: identical(categories, sdkOmittedValue) ? this.categories : categories as List<LimitCategory>,
-  );
+  ClearActorLimits _copyWith({Object? categories = sdkOmittedValue}) =>
+      ClearActorLimits(
+        categories: identical(categories, sdkOmittedValue)
+            ? this.categories
+            : categories as List<LimitCategory>,
+      );
 
-  factory ClearActorLimits.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ClearActorLimits(
-    categories: sdkRequired<List<LimitCategory>>(
-      (json['categories'] as List?)?.map((e) => LimitCategory.fromJson(e as String)).toList(),
-      'categories',
-    ),
-  ), json);
+  factory ClearActorLimits.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ClearActorLimits(
+            categories: sdkRequired<List<LimitCategory>>(
+              (json['categories'] as List?)
+                  ?.map((e) => LimitCategory.fromJson(e as String))
+                  .toList(),
+              'categories',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'categories': categories.map((item) => item.toJson()).toList(),
-  };
+        'categories': categories.map((item) => item.toJson()).toList(),
+      };
 }

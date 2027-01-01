@@ -6,34 +6,51 @@ part of 'insights_spans.dart';
 sealed class SpansFilterValueObjectValue extends SdkUnion {
   const SpansFilterValueObjectValue();
   factory SpansFilterValueObjectValue.fromJson(Object? json) {
-    if (json is String) { return SpansFilterValueObjectValueString(json); }
-    if (json is num) { return SpansFilterValueObjectValueDouble(json.toDouble()); }
-    if (json is bool) { return SpansFilterValueObjectValueBool(json); }
-    if (json is List) { return SpansFilterValueObjectValueList(json.map((item) => item as String).toList()); }
+    if (json is String) {
+      return SpansFilterValueObjectValueString(json);
+    }
+    if (json is num) {
+      return SpansFilterValueObjectValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return SpansFilterValueObjectValueBool(json);
+    }
+    if (json is List) {
+      return SpansFilterValueObjectValueList(
+          json.map((item) => item as String).toList());
+    }
     throw FormatException("No variant matched for SpansFilterValueObjectValue");
   }
 }
 
-final class SpansFilterValueObjectValueString extends SpansFilterValueObjectValue {
+final class SpansFilterValueObjectValueString
+    extends SpansFilterValueObjectValue {
   final String value;
   const SpansFilterValueObjectValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class SpansFilterValueObjectValueDouble extends SpansFilterValueObjectValue {
+final class SpansFilterValueObjectValueDouble
+    extends SpansFilterValueObjectValue {
   final double value;
   const SpansFilterValueObjectValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class SpansFilterValueObjectValueBool extends SpansFilterValueObjectValue {
+final class SpansFilterValueObjectValueBool
+    extends SpansFilterValueObjectValue {
   final bool value;
   const SpansFilterValueObjectValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class SpansFilterValueObjectValueList extends SpansFilterValueObjectValue {
+final class SpansFilterValueObjectValueList
+    extends SpansFilterValueObjectValue {
   final List<String> value;
   const SpansFilterValueObjectValueList(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

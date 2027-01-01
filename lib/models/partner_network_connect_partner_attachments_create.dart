@@ -7,10 +7,13 @@ part of 'partner_network_connect.dart';
 class PartnerAttachmentWritableBgp implements SdkJsonModel {
   /// IP of the DO router
   final String localRouterIp;
+
   /// IP of the Naas Provider router
   final String peerRouterIp;
+
   /// ASN of the peer router
   final int peerRouterAsn;
+
   /// BGP Auth Key
   final String authKey;
 
@@ -33,45 +36,67 @@ class PartnerAttachmentWritableBgp implements SdkJsonModel {
     Object? peerRouterIp = sdkOmittedValue,
     Object? peerRouterAsn = sdkOmittedValue,
     Object? authKey = sdkOmittedValue,
-  }) => PartnerAttachmentWritableBgp(
-    localRouterIp: identical(localRouterIp, sdkOmittedValue) ? this.localRouterIp : localRouterIp as String,
-    peerRouterIp: identical(peerRouterIp, sdkOmittedValue) ? this.peerRouterIp : peerRouterIp as String,
-    peerRouterAsn: identical(peerRouterAsn, sdkOmittedValue) ? this.peerRouterAsn : peerRouterAsn as int,
-    authKey: identical(authKey, sdkOmittedValue) ? this.authKey : authKey as String,
-  );
+  }) =>
+      PartnerAttachmentWritableBgp(
+        localRouterIp: identical(localRouterIp, sdkOmittedValue)
+            ? this.localRouterIp
+            : localRouterIp as String,
+        peerRouterIp: identical(peerRouterIp, sdkOmittedValue)
+            ? this.peerRouterIp
+            : peerRouterIp as String,
+        peerRouterAsn: identical(peerRouterAsn, sdkOmittedValue)
+            ? this.peerRouterAsn
+            : peerRouterAsn as int,
+        authKey: identical(authKey, sdkOmittedValue)
+            ? this.authKey
+            : authKey as String,
+      );
 
   factory PartnerAttachmentWritableBgp.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(PartnerAttachmentWritableBgp(
-    localRouterIp: sdkRequired<String>(json['local_router_ip'] as String?, 'local_router_ip'),
-    peerRouterIp: sdkRequired<String>(json['peer_router_ip'] as String?, 'peer_router_ip'),
-    peerRouterAsn: sdkRequired<int>((json['peer_router_asn'] as num?)?.toInt(), 'peer_router_asn'),
-    authKey: sdkRequired<String>(json['auth_key'] as String?, 'auth_key'),
-  ), json);
+      sdkKeepRawJson(
+          PartnerAttachmentWritableBgp(
+            localRouterIp: sdkRequired<String>(
+                json['local_router_ip'] as String?, 'local_router_ip'),
+            peerRouterIp: sdkRequired<String>(
+                json['peer_router_ip'] as String?, 'peer_router_ip'),
+            peerRouterAsn: sdkRequired<int>(
+                (json['peer_router_asn'] as num?)?.toInt(), 'peer_router_asn'),
+            authKey:
+                sdkRequired<String>(json['auth_key'] as String?, 'auth_key'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'local_router_ip': localRouterIp,
-    'peer_router_ip': peerRouterIp,
-    'peer_router_asn': peerRouterAsn,
-    'auth_key': authKey,
-  };
+        'local_router_ip': localRouterIp,
+        'peer_router_ip': peerRouterIp,
+        'peer_router_asn': peerRouterAsn,
+        'auth_key': authKey,
+      };
 }
 
 class PartnerAttachmentWritable implements SdkJsonModel {
   /// The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and
   /// periods.
   final String name;
+
   /// Bandwidth (in Mbps) of the connection.
-  final PartnerAttachmentWritableConnectionBandwidthInMbps connectionBandwidthInMbps;
+  final PartnerAttachmentWritableConnectionBandwidthInMbps
+      connectionBandwidthInMbps;
+
   /// The region to create the partner attachment.
   final PartnerAttachmentWritableRegion region;
   final String naasProvider;
+
   /// An array of VPCs IDs.
   final List<String> vpcIds;
+
   /// Optional associated partner attachment UUID
   final String? parentUuid;
+
   /// Optional BGP configurations
   final PartnerAttachmentWritableBgp? bgp;
+
   /// Optional redundancy zone for the partner attachment.
   final PartnerAttachmentWritableRedundancyZone? redundancyZone;
 
@@ -88,7 +113,8 @@ class PartnerAttachmentWritable implements SdkJsonModel {
 
   PartnerAttachmentWritable Function({
     String name,
-    PartnerAttachmentWritableConnectionBandwidthInMbps connectionBandwidthInMbps,
+    PartnerAttachmentWritableConnectionBandwidthInMbps
+        connectionBandwidthInMbps,
     PartnerAttachmentWritableRegion region,
     String naasProvider,
     List<String> vpcIds,
@@ -106,55 +132,84 @@ class PartnerAttachmentWritable implements SdkJsonModel {
     Object? parentUuid = sdkOmittedValue,
     Object? bgp = sdkOmittedValue,
     Object? redundancyZone = sdkOmittedValue,
-  }) => PartnerAttachmentWritable(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    connectionBandwidthInMbps: identical(
-      connectionBandwidthInMbps,
-      sdkOmittedValue,
-    )
-      ? this.connectionBandwidthInMbps
-      : connectionBandwidthInMbps as PartnerAttachmentWritableConnectionBandwidthInMbps,
-    region: identical(region, sdkOmittedValue) ? this.region : region as PartnerAttachmentWritableRegion,
-    naasProvider: identical(naasProvider, sdkOmittedValue) ? this.naasProvider : naasProvider as String,
-    vpcIds: identical(vpcIds, sdkOmittedValue) ? this.vpcIds : vpcIds as List<String>,
-    parentUuid: identical(parentUuid, sdkOmittedValue) ? this.parentUuid : parentUuid as String?,
-    bgp: identical(bgp, sdkOmittedValue) ? this.bgp : bgp as PartnerAttachmentWritableBgp?,
-    redundancyZone: identical(
-      redundancyZone,
-      sdkOmittedValue,
-    ) ? this.redundancyZone : redundancyZone as PartnerAttachmentWritableRedundancyZone?,
-  );
+  }) =>
+      PartnerAttachmentWritable(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        connectionBandwidthInMbps: identical(
+          connectionBandwidthInMbps,
+          sdkOmittedValue,
+        )
+            ? this.connectionBandwidthInMbps
+            : connectionBandwidthInMbps
+                as PartnerAttachmentWritableConnectionBandwidthInMbps,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as PartnerAttachmentWritableRegion,
+        naasProvider: identical(naasProvider, sdkOmittedValue)
+            ? this.naasProvider
+            : naasProvider as String,
+        vpcIds: identical(vpcIds, sdkOmittedValue)
+            ? this.vpcIds
+            : vpcIds as List<String>,
+        parentUuid: identical(parentUuid, sdkOmittedValue)
+            ? this.parentUuid
+            : parentUuid as String?,
+        bgp: identical(bgp, sdkOmittedValue)
+            ? this.bgp
+            : bgp as PartnerAttachmentWritableBgp?,
+        redundancyZone: identical(
+          redundancyZone,
+          sdkOmittedValue,
+        )
+            ? this.redundancyZone
+            : redundancyZone as PartnerAttachmentWritableRedundancyZone?,
+      );
 
-  factory PartnerAttachmentWritable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PartnerAttachmentWritable(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    connectionBandwidthInMbps: sdkRequired<PartnerAttachmentWritableConnectionBandwidthInMbps>(
-      json['connection_bandwidth_in_mbps'] != null ? PartnerAttachmentWritableConnectionBandwidthInMbps.fromJson(
-        (json['connection_bandwidth_in_mbps'] as num).toInt()
-      ) : null,
-      'connection_bandwidth_in_mbps',
-    ),
-    region: sdkRequired<PartnerAttachmentWritableRegion>(
-      json['region'] != null ? PartnerAttachmentWritableRegion.fromJson(json['region'] as String) : null,
-      'region',
-    ),
-    naasProvider: sdkRequired<String>(json['naas_provider'] as String?, 'naas_provider'),
-    vpcIds: sdkRequired<List<String>>((json['vpc_ids'] as List?)?.map((e) => e as String).toList(), 'vpc_ids'),
-    parentUuid: json['parent_uuid'] as String?,
-    bgp: json['bgp'] != null ? PartnerAttachmentWritableBgp.fromJson(json['bgp'] as Map<String, dynamic>) : null,
-    redundancyZone: json['redundancy_zone'] != null
-      ? PartnerAttachmentWritableRedundancyZone.fromJson(json['redundancy_zone'] as String)
-      : null,
-  ), json);
+  factory PartnerAttachmentWritable.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PartnerAttachmentWritable(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            connectionBandwidthInMbps:
+                sdkRequired<PartnerAttachmentWritableConnectionBandwidthInMbps>(
+              json['connection_bandwidth_in_mbps'] != null
+                  ? PartnerAttachmentWritableConnectionBandwidthInMbps.fromJson(
+                      (json['connection_bandwidth_in_mbps'] as num).toInt())
+                  : null,
+              'connection_bandwidth_in_mbps',
+            ),
+            region: sdkRequired<PartnerAttachmentWritableRegion>(
+              json['region'] != null
+                  ? PartnerAttachmentWritableRegion.fromJson(
+                      json['region'] as String)
+                  : null,
+              'region',
+            ),
+            naasProvider: sdkRequired<String>(
+                json['naas_provider'] as String?, 'naas_provider'),
+            vpcIds: sdkRequired<List<String>>(
+                (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
+                'vpc_ids'),
+            parentUuid: json['parent_uuid'] as String?,
+            bgp: json['bgp'] != null
+                ? PartnerAttachmentWritableBgp.fromJson(
+                    json['bgp'] as Map<String, dynamic>)
+                : null,
+            redundancyZone: json['redundancy_zone'] != null
+                ? PartnerAttachmentWritableRedundancyZone.fromJson(
+                    json['redundancy_zone'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'connection_bandwidth_in_mbps': connectionBandwidthInMbps.toJson(),
-    'region': region.toJson(),
-    'naas_provider': naasProvider,
-    'vpc_ids': vpcIds,
-    if (parentUuid case final value?) 'parent_uuid': value,
-    if (bgp case final value?) 'bgp': value.toJson(),
-    if (redundancyZone case final value?) 'redundancy_zone': value.toJson(),
-  };
+        'name': name,
+        'connection_bandwidth_in_mbps': connectionBandwidthInMbps.toJson(),
+        'region': region.toJson(),
+        'naas_provider': naasProvider,
+        'vpc_ids': vpcIds,
+        if (parentUuid case final value?) 'parent_uuid': value,
+        if (bgp case final value?) 'bgp': value.toJson(),
+        if (redundancyZone case final value?) 'redundancy_zone': value.toJson(),
+      };
 }

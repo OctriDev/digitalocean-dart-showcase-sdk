@@ -12,16 +12,20 @@ class MessagesThinkingConfigParam implements SdkJsonModel {
 
   MessagesThinkingConfigParam Function({String type}) get copyWith => _copyWith;
 
-  MessagesThinkingConfigParam _copyWith({Object? type = sdkOmittedValue}) => MessagesThinkingConfigParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-  );
+  MessagesThinkingConfigParam _copyWith({Object? type = sdkOmittedValue}) =>
+      MessagesThinkingConfigParam(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+      );
 
-  factory MessagesThinkingConfigParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesThinkingConfigParam(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-  ), json);
+  factory MessagesThinkingConfigParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesThinkingConfigParam(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-  };
+        'type': type,
+      };
 }

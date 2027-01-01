@@ -24,13 +24,15 @@ Future<AllCdnEndpoints> cdnListEndpoints(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'cdnListEndpoints',
-          fromJsonRaw: (value) => AllCdnEndpoints.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllCdnEndpoints.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -68,13 +70,15 @@ Future<ExistingEndpoint> cdnCreateEndpoint(ClientConfig config,
             'custom_domain': SdkUtils.optional(customDomain)
           },
           operationId: 'cdnCreateEndpoint',
-          fromJsonRaw: (value) => ExistingEndpoint.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingEndpoint.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -90,15 +94,16 @@ Future<ExistingEndpoint> cdnGetEndpoint(ClientConfig config,
           'GET', '/v2/cdn/endpoints/${SdkUtils.pathSegment('cdn_id', cdnId)}',
           config: config,
           operationId: 'cdnGetEndpoint',
-          fromJsonRaw: (value) => ExistingEndpoint.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingEndpoint.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -133,14 +138,16 @@ Future<ExistingEndpoint> cdnUpdateEndpoints(ClientConfig config,
             'custom_domain': SdkUtils.optional(customDomain)
           },
           operationId: 'cdnUpdateEndpoints',
-          fromJsonRaw: (value) => ExistingEndpoint.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingEndpoint.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -160,12 +167,12 @@ Future<void> cdnDeleteEndpoint(ClientConfig config,
           operationId: 'cdnDeleteEndpoint',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -197,7 +204,8 @@ Future<void> cdnPurgeCache(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

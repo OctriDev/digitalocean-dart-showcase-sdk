@@ -8,20 +8,28 @@ class ExistingLoadBalancer implements SdkJsonModel {
 
   const ExistingLoadBalancer({this.loadBalancer});
 
-  ExistingLoadBalancer Function({LoadBalancer? loadBalancer}) get copyWith => _copyWith;
+  ExistingLoadBalancer Function({LoadBalancer? loadBalancer}) get copyWith =>
+      _copyWith;
 
-  ExistingLoadBalancer _copyWith({Object? loadBalancer = sdkOmittedValue}) => ExistingLoadBalancer(
-    loadBalancer: identical(loadBalancer, sdkOmittedValue) ? this.loadBalancer : loadBalancer as LoadBalancer?,
-  );
+  ExistingLoadBalancer _copyWith({Object? loadBalancer = sdkOmittedValue}) =>
+      ExistingLoadBalancer(
+        loadBalancer: identical(loadBalancer, sdkOmittedValue)
+            ? this.loadBalancer
+            : loadBalancer as LoadBalancer?,
+      );
 
-  factory ExistingLoadBalancer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingLoadBalancer(
-    loadBalancer: json['load_balancer'] != null ? LoadBalancer.fromJson(
-      json['load_balancer'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ExistingLoadBalancer.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ExistingLoadBalancer(
+            loadBalancer: json['load_balancer'] != null
+                ? LoadBalancer.fromJson(
+                    json['load_balancer'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (loadBalancer case final value?) 'load_balancer': value.toJson(),
-  };
+        if (loadBalancer case final value?) 'load_balancer': value.toJson(),
+      };
 }

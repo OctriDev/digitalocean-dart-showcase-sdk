@@ -10,30 +10,45 @@ class ChatCompletionTool implements SdkJsonModel {
 
   const ChatCompletionTool({required this.type, required this.function});
 
-  ChatCompletionTool Function({ChatCompletionToolType type, FunctionObject function}) get copyWith => _copyWith;
+  ChatCompletionTool Function(
+      {ChatCompletionToolType type,
+      FunctionObject function}) get copyWith => _copyWith;
 
   ChatCompletionTool _copyWith({
     Object? type = sdkOmittedValue,
     Object? function = sdkOmittedValue,
-  }) => ChatCompletionTool(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ChatCompletionToolType,
-    function: identical(function, sdkOmittedValue) ? this.function : function as FunctionObject,
-  );
+  }) =>
+      ChatCompletionTool(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ChatCompletionToolType,
+        function: identical(function, sdkOmittedValue)
+            ? this.function
+            : function as FunctionObject,
+      );
 
-  factory ChatCompletionTool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ChatCompletionTool(
-    type: sdkRequired<ChatCompletionToolType>(
-      json['type'] != null ? ChatCompletionToolType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    function: sdkRequired<FunctionObject>(
-      json['function'] != null ? FunctionObject.fromJson(json['function'] as Map<String, dynamic>) : null,
-      'function',
-    ),
-  ), json);
+  factory ChatCompletionTool.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ChatCompletionTool(
+            type: sdkRequired<ChatCompletionToolType>(
+              json['type'] != null
+                  ? ChatCompletionToolType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            function: sdkRequired<FunctionObject>(
+              json['function'] != null
+                  ? FunctionObject.fromJson(
+                      json['function'] as Map<String, dynamic>)
+                  : null,
+              'function',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'function': function.toJson(),
-  };
+        'type': type.toJson(),
+        'function': function.toJson(),
+      };
 }

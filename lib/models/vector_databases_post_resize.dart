@@ -6,32 +6,37 @@ part of 'vector_databases.dart';
 class VectordbResizeVectorDBRequest implements SdkJsonModel {
   /// Required. ID of the vector database to resize.
   final String? id;
+
   /// Required. Target resource tier: small, medium, or large.
   final String? size;
 
   const VectordbResizeVectorDBRequest({this.id, this.size});
 
-  VectordbResizeVectorDBRequest Function({String? id, String? size}) get copyWith => _copyWith;
+  VectordbResizeVectorDBRequest Function({String? id, String? size})
+      get copyWith => _copyWith;
 
   VectordbResizeVectorDBRequest _copyWith({
     Object? id = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => VectordbResizeVectorDBRequest(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-  );
+  }) =>
+      VectordbResizeVectorDBRequest(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+      );
 
   factory VectordbResizeVectorDBRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbResizeVectorDBRequest(
-    id: json['id'] as String?,
-    size: json['size'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          VectordbResizeVectorDBRequest(
+            id: json['id'] as String?,
+            size: json['size'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (size case final value?) 'size': value,
-  };
+        if (id case final value?) 'id': value,
+        if (size case final value?) 'size': value,
+      };
 }
 
 class VectordbResizeVectorDBResponse implements SdkJsonModel {
@@ -40,19 +45,29 @@ class VectordbResizeVectorDBResponse implements SdkJsonModel {
 
   const VectordbResizeVectorDBResponse({this.vectorDb});
 
-  VectordbResizeVectorDBResponse Function({VectordbVectorDB? vectorDb}) get copyWith => _copyWith;
+  VectordbResizeVectorDBResponse Function({VectordbVectorDB? vectorDb})
+      get copyWith => _copyWith;
 
-  VectordbResizeVectorDBResponse _copyWith({Object? vectorDb = sdkOmittedValue}) => VectordbResizeVectorDBResponse(
-    vectorDb: identical(vectorDb, sdkOmittedValue) ? this.vectorDb : vectorDb as VectordbVectorDB?,
-  );
+  VectordbResizeVectorDBResponse _copyWith(
+          {Object? vectorDb = sdkOmittedValue}) =>
+      VectordbResizeVectorDBResponse(
+        vectorDb: identical(vectorDb, sdkOmittedValue)
+            ? this.vectorDb
+            : vectorDb as VectordbVectorDB?,
+      );
 
   factory VectordbResizeVectorDBResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbResizeVectorDBResponse(
-    vectorDb: json['vector_db'] != null ? VectordbVectorDB.fromJson(json['vector_db'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          VectordbResizeVectorDBResponse(
+            vectorDb: json['vector_db'] != null
+                ? VectordbVectorDB.fromJson(
+                    json['vector_db'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorDb case final value?) 'vector_db': value.toJson(),
-  };
+        if (vectorDb case final value?) 'vector_db': value.toJson(),
+      };
 }

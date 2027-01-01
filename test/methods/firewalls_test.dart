@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/firewalls.dart' as firewalls_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/firewalls.dart'
+    as firewalls_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,18 +16,21 @@ void main() {
       await firewalls_methods.firewallsAddRules(
         config,
         firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-        body: FirewallRules.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: FirewallRules.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
     });
 
-    test('firewallsAddRules answers 400 with its declared error body', () async {
+    test('firewallsAddRules answers 400 with its declared error body',
+        () async {
       final example = MethodExample('firewalls_add_rules', '400');
       await example.expectError(
         400,
         () => firewalls_methods.firewallsAddRules(
           config,
           firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-          body: FirewallRules.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: FirewallRules.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -55,18 +60,23 @@ void main() {
       await firewalls_methods.firewallsAssignDroplets(
         config,
         firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-        dropletIds: (example.argument('dropletIds') as List).map((element) => (element as num).toInt()).toList(),
+        dropletIds: (example.argument('dropletIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
     });
 
-    test('firewallsAssignDroplets answers 400 with its declared error body', () async {
+    test('firewallsAssignDroplets answers 400 with its declared error body',
+        () async {
       final example = MethodExample('firewalls_assign_droplets', '400');
       await example.expectError(
         400,
         () => firewalls_methods.firewallsAssignDroplets(
           config,
           firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-          dropletIds: (example.argument('dropletIds') as List).map((element) => (element as num).toInt()).toList(),
+          dropletIds: (example.argument('dropletIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });
@@ -75,7 +85,8 @@ void main() {
       final example = MethodExample('firewalls_create');
       final actual = await firewalls_methods.firewallsCreate(
         config,
-        body: FirewallRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: FirewallRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -86,20 +97,23 @@ void main() {
         400,
         () => firewalls_methods.firewallsCreate(
           config,
-          body: FirewallRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: FirewallRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
     test('firewallsDelete', () async {
-      await firewalls_methods.firewallsDelete(config, firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c');
+      await firewalls_methods.firewallsDelete(config,
+          firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c');
     });
 
     test('firewallsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('firewalls_delete', '401');
       await example.expectError(
         401,
-        () => firewalls_methods.firewallsDelete(config, firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c'),
+        () => firewalls_methods.firewallsDelete(config,
+            firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c'),
       );
     });
 
@@ -108,18 +122,23 @@ void main() {
       await firewalls_methods.firewallsDeleteDroplets(
         config,
         firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-        dropletIds: (example.argument('dropletIds') as List).map((element) => (element as num).toInt()).toList(),
+        dropletIds: (example.argument('dropletIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
     });
 
-    test('firewallsDeleteDroplets answers 400 with its declared error body', () async {
+    test('firewallsDeleteDroplets answers 400 with its declared error body',
+        () async {
       final example = MethodExample('firewalls_delete_droplets', '400');
       await example.expectError(
         400,
         () => firewalls_methods.firewallsDeleteDroplets(
           config,
           firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-          dropletIds: (example.argument('dropletIds') as List).map((element) => (element as num).toInt()).toList(),
+          dropletIds: (example.argument('dropletIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });
@@ -129,18 +148,21 @@ void main() {
       await firewalls_methods.firewallsDeleteRules(
         config,
         firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-        body: FirewallRules.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: FirewallRules.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
     });
 
-    test('firewallsDeleteRules answers 400 with its declared error body', () async {
+    test('firewallsDeleteRules answers 400 with its declared error body',
+        () async {
       final example = MethodExample('firewalls_delete_rules', '400');
       await example.expectError(
         400,
         () => firewalls_methods.firewallsDeleteRules(
           config,
           firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-          body: FirewallRules.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: FirewallRules.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -153,7 +175,8 @@ void main() {
       );
     });
 
-    test('firewallsDeleteTags answers 400 with its declared error body', () async {
+    test('firewallsDeleteTags answers 400 with its declared error body',
+        () async {
       final example = MethodExample('firewalls_delete_tags', '400');
       await example.expectError(
         400,
@@ -167,7 +190,8 @@ void main() {
 
     test('firewallsGet', () async {
       final example = MethodExample('firewalls_get');
-      final actual = await firewalls_methods.firewallsGet(config, firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c');
+      final actual = await firewalls_methods.firewallsGet(config,
+          firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c');
       example.expectAnswer(actual);
     });
 
@@ -175,19 +199,22 @@ void main() {
       final example = MethodExample('firewalls_get', '401');
       await example.expectError(
         401,
-        () => firewalls_methods.firewallsGet(config, firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c'),
+        () => firewalls_methods.firewallsGet(config,
+            firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c'),
       );
     });
 
     test('firewallsList', () async {
       final example = MethodExample('firewalls_list');
-      final actual = await firewalls_methods.firewallsList(config, perPage: 2, page: 1);
+      final actual =
+          await firewalls_methods.firewallsList(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('firewallsList answers 401 with its declared error body', () async {
       final example = MethodExample('firewalls_list', '401');
-      await example.expectError(401, () => firewalls_methods.firewallsList(config, perPage: 2, page: 1));
+      await example.expectError(401,
+          () => firewalls_methods.firewallsList(config, perPage: 2, page: 1));
     });
 
     test('firewallsUpdate', () async {
@@ -195,7 +222,8 @@ void main() {
       final actual = await firewalls_methods.firewallsUpdate(
         config,
         firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-        body: FirewallRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: FirewallRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -207,7 +235,8 @@ void main() {
         () => firewalls_methods.firewallsUpdate(
           config,
           firewallId: 'bb4b2611-3d72-467b-8602-280330ecd65c',
-          body: FirewallRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: FirewallRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });

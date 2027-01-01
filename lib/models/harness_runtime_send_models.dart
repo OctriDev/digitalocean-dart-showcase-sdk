@@ -11,18 +11,22 @@ class SendInputRequest implements SdkJsonModel {
 
   SendInputRequest Function({String text}) get copyWith => _copyWith;
 
-  SendInputRequest _copyWith({Object? text = sdkOmittedValue}) => SendInputRequest(
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  SendInputRequest _copyWith({Object? text = sdkOmittedValue}) =>
+      SendInputRequest(
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory SendInputRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SendInputRequest(
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory SendInputRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SendInputRequest(
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'text': text,
-  };
+        'text': text,
+      };
 }
 
 class SendInputResponse implements SdkJsonModel {
@@ -34,16 +38,21 @@ class SendInputResponse implements SdkJsonModel {
 
   SendInputResponse Function({String? runId}) get copyWith => _copyWith;
 
-  SendInputResponse _copyWith({Object? runId = sdkOmittedValue}) => SendInputResponse(
-    runId: identical(runId, sdkOmittedValue) ? this.runId : runId as String?,
-  );
+  SendInputResponse _copyWith({Object? runId = sdkOmittedValue}) =>
+      SendInputResponse(
+        runId:
+            identical(runId, sdkOmittedValue) ? this.runId : runId as String?,
+      );
 
-  factory SendInputResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SendInputResponse(
-    runId: json['run_id'] as String?,
-  ), json);
+  factory SendInputResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SendInputResponse(
+            runId: json['run_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (runId case final value?) 'run_id': value,
-  };
+        if (runId case final value?) 'run_id': value,
+      };
 }

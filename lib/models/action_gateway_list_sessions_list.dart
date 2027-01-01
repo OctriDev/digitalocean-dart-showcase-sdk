@@ -7,29 +7,46 @@ part of 'action_gateway_list.dart';
 class ListSessionsResponse implements SdkJsonModel {
   /// Sessions, newest first.
   final List<Session>? sessions;
+
   /// Paging applied to this response and the total number of sessions.
   final Pagination? pagination;
 
   const ListSessionsResponse({this.sessions, this.pagination});
 
-  ListSessionsResponse Function({List<Session>? sessions, Pagination? pagination}) get copyWith => _copyWith;
+  ListSessionsResponse Function(
+      {List<Session>? sessions,
+      Pagination? pagination}) get copyWith => _copyWith;
 
   ListSessionsResponse _copyWith({
     Object? sessions = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => ListSessionsResponse(
-    sessions: identical(sessions, sdkOmittedValue) ? this.sessions : sessions as List<Session>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as Pagination?,
-  );
+  }) =>
+      ListSessionsResponse(
+        sessions: identical(sessions, sdkOmittedValue)
+            ? this.sessions
+            : sessions as List<Session>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as Pagination?,
+      );
 
-  factory ListSessionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListSessionsResponse(
-    sessions: (json['sessions'] as List?)?.map((e) => Session.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ListSessionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListSessionsResponse(
+            sessions: (json['sessions'] as List?)
+                ?.map((e) => Session.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? Pagination.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sessions case final value?) 'sessions': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (sessions case final value?)
+          'sessions': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

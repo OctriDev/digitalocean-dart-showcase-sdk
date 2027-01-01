@@ -10,47 +10,71 @@ class AllMembers implements SdkJsonModel {
 
   const AllMembers({this.droplets, this.links, required this.meta});
 
-  AllMembers Function({List<Member>? droplets, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllMembers Function(
+      {List<Member>? droplets,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllMembers _copyWith({
     Object? droplets = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllMembers(
-    droplets: identical(droplets, sdkOmittedValue) ? this.droplets : droplets as List<Member>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllMembers(
+        droplets: identical(droplets, sdkOmittedValue)
+            ? this.droplets
+            : droplets as List<Member>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllMembers.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllMembers(
-    droplets: (json['droplets'] as List?)?.map((e) => Member.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllMembers.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllMembers(
+        droplets: (json['droplets'] as List?)
+            ?.map((e) => Member.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (droplets case final value?) 'droplets': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (droplets case final value?)
+          'droplets': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class Member implements SdkJsonModel {
   /// The unique identifier of the Droplet.
   final int dropletId;
+
   /// The creation time of the Droplet in ISO8601 combined date and time format.
   final String createdAt;
+
   /// The last updated time of the Droplet in ISO8601 combined date and time format.
   final String updatedAt;
+
   /// The health status of the Droplet.
   final MemberHealthStatus healthStatus;
+
   /// A human-readable description of why the Droplet is unhealthy. Only
   /// present when `health_status` is `unhealthy`.
   final String? unhealthyReason;
+
   /// The power status of the Droplet.
   final MemberStatus status;
   final MemberCurrentUtilization currentUtilization;
@@ -83,78 +107,111 @@ class Member implements SdkJsonModel {
     Object? unhealthyReason = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? currentUtilization = sdkOmittedValue,
-  }) => Member(
-    dropletId: identical(dropletId, sdkOmittedValue) ? this.dropletId : dropletId as int,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    healthStatus: identical(healthStatus, sdkOmittedValue) ? this.healthStatus : healthStatus as MemberHealthStatus,
-    unhealthyReason: identical(unhealthyReason, sdkOmittedValue) ? this.unhealthyReason : unhealthyReason as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as MemberStatus,
-    currentUtilization: identical(
-      currentUtilization,
-      sdkOmittedValue,
-    ) ? this.currentUtilization : currentUtilization as MemberCurrentUtilization,
-  );
+  }) =>
+      Member(
+        dropletId: identical(dropletId, sdkOmittedValue)
+            ? this.dropletId
+            : dropletId as int,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        healthStatus: identical(healthStatus, sdkOmittedValue)
+            ? this.healthStatus
+            : healthStatus as MemberHealthStatus,
+        unhealthyReason: identical(unhealthyReason, sdkOmittedValue)
+            ? this.unhealthyReason
+            : unhealthyReason as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as MemberStatus,
+        currentUtilization: identical(
+          currentUtilization,
+          sdkOmittedValue,
+        )
+            ? this.currentUtilization
+            : currentUtilization as MemberCurrentUtilization,
+      );
 
-  factory Member.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Member(
-    dropletId: sdkRequired<int>((json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    healthStatus: sdkRequired<MemberHealthStatus>(
-      json['health_status'] != null ? MemberHealthStatus.fromJson(json['health_status'] as String) : null,
-      'health_status',
-    ),
-    unhealthyReason: json['unhealthy_reason'] as String?,
-    status: sdkRequired<MemberStatus>(
-      json['status'] != null ? MemberStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    currentUtilization: sdkRequired<MemberCurrentUtilization>(
-      json['current_utilization'] != null ? MemberCurrentUtilization.fromJson(
-        json['current_utilization'] as Map<String, dynamic>
-      ) : null,
-      'current_utilization',
-    ),
-  ), json);
+  factory Member.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Member(
+        dropletId: sdkRequired<int>(
+            (json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        healthStatus: sdkRequired<MemberHealthStatus>(
+          json['health_status'] != null
+              ? MemberHealthStatus.fromJson(json['health_status'] as String)
+              : null,
+          'health_status',
+        ),
+        unhealthyReason: json['unhealthy_reason'] as String?,
+        status: sdkRequired<MemberStatus>(
+          json['status'] != null
+              ? MemberStatus.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        currentUtilization: sdkRequired<MemberCurrentUtilization>(
+          json['current_utilization'] != null
+              ? MemberCurrentUtilization.fromJson(
+                  json['current_utilization'] as Map<String, dynamic>)
+              : null,
+          'current_utilization',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'droplet_id': dropletId,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'health_status': healthStatus.toJson(),
-    if (unhealthyReason case final value?) 'unhealthy_reason': value,
-    'status': status.toJson(),
-    'current_utilization': currentUtilization.toJson(),
-  };
+        'droplet_id': dropletId,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'health_status': healthStatus.toJson(),
+        if (unhealthyReason case final value?) 'unhealthy_reason': value,
+        'status': status.toJson(),
+        'current_utilization': currentUtilization.toJson(),
+      };
 }
 
 class MemberCurrentUtilization implements SdkJsonModel {
   /// The memory utilization average of the individual Droplet.
   final double? memory;
+
   /// The CPU utilization average of the individual Droplet.
   final double? cpu;
 
   const MemberCurrentUtilization({this.memory, this.cpu});
 
-  MemberCurrentUtilization Function({double? memory, double? cpu}) get copyWith => _copyWith;
+  MemberCurrentUtilization Function({double? memory, double? cpu})
+      get copyWith => _copyWith;
 
   MemberCurrentUtilization _copyWith({
     Object? memory = sdkOmittedValue,
     Object? cpu = sdkOmittedValue,
-  }) => MemberCurrentUtilization(
-    memory: identical(memory, sdkOmittedValue) ? this.memory : memory as double?,
-    cpu: identical(cpu, sdkOmittedValue) ? this.cpu : cpu as double?,
-  );
+  }) =>
+      MemberCurrentUtilization(
+        memory: identical(memory, sdkOmittedValue)
+            ? this.memory
+            : memory as double?,
+        cpu: identical(cpu, sdkOmittedValue) ? this.cpu : cpu as double?,
+      );
 
-  factory MemberCurrentUtilization.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MemberCurrentUtilization(
-    memory: (json['memory'] as num?)?.toDouble(),
-    cpu: (json['cpu'] as num?)?.toDouble(),
-  ), json);
+  factory MemberCurrentUtilization.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MemberCurrentUtilization(
+            memory: (json['memory'] as num?)?.toDouble(),
+            cpu: (json['cpu'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (memory case final value?) 'memory': value,
-    if (cpu case final value?) 'cpu': value,
-  };
+        if (memory case final value?) 'memory': value,
+        if (cpu case final value?) 'cpu': value,
+      };
 }

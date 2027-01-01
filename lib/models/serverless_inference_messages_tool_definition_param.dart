@@ -7,12 +7,15 @@ part of 'serverless_inference_messages.dart';
 class MessagesToolDefinitionParam implements SdkJsonModel {
   /// Tool name referenced in `tool_use` blocks.
   final String name;
+
   /// Human-readable description of what the tool does.
   final String? description;
+
   /// JSON Schema (draft 2020-12 style) describing the tool input object.
   final Map<String, Object?> inputSchema;
 
-  const MessagesToolDefinitionParam({required this.name, this.description, required this.inputSchema});
+  const MessagesToolDefinitionParam(
+      {required this.name, this.description, required this.inputSchema});
 
   MessagesToolDefinitionParam Function({
     String name,
@@ -24,27 +27,36 @@ class MessagesToolDefinitionParam implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? description = sdkOmittedValue,
     Object? inputSchema = sdkOmittedValue,
-  }) => MessagesToolDefinitionParam(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, Object?>,
-  );
+  }) =>
+      MessagesToolDefinitionParam(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, Object?>,
+      );
 
-  factory MessagesToolDefinitionParam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesToolDefinitionParam(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    description: json['description'] as String?,
-    inputSchema: sdkRequired<Map<String, Object?>>(
-      json['input_schema'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input_schema'] as Map).map((key, value) => MapEntry(key, value)),
-      'input_schema',
-    ),
-  ), json);
+  factory MessagesToolDefinitionParam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesToolDefinitionParam(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            description: json['description'] as String?,
+            inputSchema: sdkRequired<Map<String, Object?>>(
+              json['input_schema'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input_schema'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input_schema',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (description case final value?) 'description': value,
-    'input_schema': inputSchema,
-  };
+        'name': name,
+        if (description case final value?) 'description': value,
+        'input_schema': inputSchema,
+      };
 }

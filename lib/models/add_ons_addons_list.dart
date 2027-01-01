@@ -8,18 +8,26 @@ class AddonsList implements SdkJsonModel {
 
   const AddonsList({this.resources});
 
-  AddonsList Function({List<AddonsResource>? resources}) get copyWith => _copyWith;
+  AddonsList Function({List<AddonsResource>? resources}) get copyWith =>
+      _copyWith;
 
   AddonsList _copyWith({Object? resources = sdkOmittedValue}) => AddonsList(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<AddonsResource>?,
-  );
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<AddonsResource>?,
+      );
 
-  factory AddonsList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsList(
-    resources: (json['resources'] as List?)?.map((e) => AddonsResource.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AddonsList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AddonsList(
+        resources: (json['resources'] as List?)
+            ?.map((e) => AddonsResource.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resources case final value?) 'resources': value.map((item) => item.toJson()).toList(),
-  };
+        if (resources case final value?)
+          'resources': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -7,17 +7,22 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelPricingVariant implements SdkJsonModel {
   /// Currency code for this variant's rates (e.g. `USD`).
   final String? currency;
+
   /// Display name for the variant (e.g. `Standard`, `Fast Mode`, `1M Context`).
   final String? label;
+
   /// Whether rates apply to real-time or batch requests.
   ///  - MODEL_BILLING_MODE_INTERACTIVE: Real-time request pricing.
   ///  - MODEL_BILLING_MODE_BATCH: Discounted pricing for asynchronous batch requests.
   final ApiModelBillingMode? mode;
+
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? prices;
+
   /// Pricing that varies over time. When present, the rates move between the low
   /// and high bounds below across the intervals in the schedule.
   final ApiModelScaledPricing? scaledPricing;
+
   /// A pricing variant of a model, such as a faster serving option or a larger
   /// context window.
   ///  - MODEL_PRICING_TIER_STANDARD: Default pricing.
@@ -27,7 +32,13 @@ class ApiModelPricingVariant implements SdkJsonModel {
   ///  - MODEL_PRICING_TIER_BYOK: Pricing when using your own model API key.
   final ApiModelPricingTier? tier;
 
-  const ApiModelPricingVariant({this.currency, this.label, this.mode, this.prices, this.scaledPricing, this.tier});
+  const ApiModelPricingVariant(
+      {this.currency,
+      this.label,
+      this.mode,
+      this.prices,
+      this.scaledPricing,
+      this.tier});
 
   ApiModelPricingVariant Function({
     String? currency,
@@ -45,36 +56,59 @@ class ApiModelPricingVariant implements SdkJsonModel {
     Object? prices = sdkOmittedValue,
     Object? scaledPricing = sdkOmittedValue,
     Object? tier = sdkOmittedValue,
-  }) => ApiModelPricingVariant(
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String?,
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as ApiModelBillingMode?,
-    prices: identical(prices, sdkOmittedValue) ? this.prices : prices as ApiModelPricing?,
-    scaledPricing: identical(
-      scaledPricing,
-      sdkOmittedValue,
-    ) ? this.scaledPricing : scaledPricing as ApiModelScaledPricing?,
-    tier: identical(tier, sdkOmittedValue) ? this.tier : tier as ApiModelPricingTier?,
-  );
+  }) =>
+      ApiModelPricingVariant(
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String?,
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as ApiModelBillingMode?,
+        prices: identical(prices, sdkOmittedValue)
+            ? this.prices
+            : prices as ApiModelPricing?,
+        scaledPricing: identical(
+          scaledPricing,
+          sdkOmittedValue,
+        )
+            ? this.scaledPricing
+            : scaledPricing as ApiModelScaledPricing?,
+        tier: identical(tier, sdkOmittedValue)
+            ? this.tier
+            : tier as ApiModelPricingTier?,
+      );
 
-  factory ApiModelPricingVariant.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelPricingVariant(
-    currency: json['currency'] as String?,
-    label: json['label'] as String?,
-    mode: json['mode'] != null ? ApiModelBillingMode.fromJson(json['mode'] as String) : null,
-    prices: json['prices'] != null ? ApiModelPricing.fromJson(json['prices'] as Map<String, dynamic>) : null,
-    scaledPricing: json['scaled_pricing'] != null ? ApiModelScaledPricing.fromJson(
-      json['scaled_pricing'] as Map<String, dynamic>
-    ) : null,
-    tier: json['tier'] != null ? ApiModelPricingTier.fromJson(json['tier'] as String) : null,
-  ), json);
+  factory ApiModelPricingVariant.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelPricingVariant(
+            currency: json['currency'] as String?,
+            label: json['label'] as String?,
+            mode: json['mode'] != null
+                ? ApiModelBillingMode.fromJson(json['mode'] as String)
+                : null,
+            prices: json['prices'] != null
+                ? ApiModelPricing.fromJson(
+                    json['prices'] as Map<String, dynamic>)
+                : null,
+            scaledPricing: json['scaled_pricing'] != null
+                ? ApiModelScaledPricing.fromJson(
+                    json['scaled_pricing'] as Map<String, dynamic>)
+                : null,
+            tier: json['tier'] != null
+                ? ApiModelPricingTier.fromJson(json['tier'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (currency case final value?) 'currency': value,
-    if (label case final value?) 'label': value,
-    if (mode case final value?) 'mode': value.toJson(),
-    if (prices case final value?) 'prices': value.toJson(),
-    if (scaledPricing case final value?) 'scaled_pricing': value.toJson(),
-    if (tier case final value?) 'tier': value.toJson(),
-  };
+        if (currency case final value?) 'currency': value,
+        if (label case final value?) 'label': value,
+        if (mode case final value?) 'mode': value.toJson(),
+        if (prices case final value?) 'prices': value.toJson(),
+        if (scaledPricing case final value?) 'scaled_pricing': value.toJson(),
+        if (tier case final value?) 'tier': value.toJson(),
+      };
 }

@@ -16,26 +16,35 @@ part of 'agent_platform_api_api.dart';
 ///  - PRESET_SAVE_SECTION_SYSTEM_PROMPT: The candidate's `system_prompt` only. Independent of CANDIDATE so the
 /// model + params and the prompt can be saved/replayed separately.
 final class ApiPresetSaveSection {
-
   final String value;
 
   const ApiPresetSaveSection._(this.value);
 
-  factory ApiPresetSaveSection.fromJson(String value) => ApiPresetSaveSection._(value);
+  factory ApiPresetSaveSection.fromJson(String value) =>
+      ApiPresetSaveSection._(value);
 
-  static const presetSaveSectionUnspecified = ApiPresetSaveSection._('PRESET_SAVE_SECTION_UNSPECIFIED');
-  static const presetSaveSectionCandidate = ApiPresetSaveSection._('PRESET_SAVE_SECTION_CANDIDATE');
-  static const presetSaveSectionMetrics = ApiPresetSaveSection._('PRESET_SAVE_SECTION_METRICS');
-  static const presetSaveSectionJudge = ApiPresetSaveSection._('PRESET_SAVE_SECTION_JUDGE');
-  static const presetSaveSectionDataset = ApiPresetSaveSection._('PRESET_SAVE_SECTION_DATASET');
-  static const presetSaveSectionSystemPrompt = ApiPresetSaveSection._('PRESET_SAVE_SECTION_SYSTEM_PROMPT');
+  static const presetSaveSectionUnspecified =
+      ApiPresetSaveSection._('PRESET_SAVE_SECTION_UNSPECIFIED');
+  static const presetSaveSectionCandidate =
+      ApiPresetSaveSection._('PRESET_SAVE_SECTION_CANDIDATE');
+  static const presetSaveSectionMetrics =
+      ApiPresetSaveSection._('PRESET_SAVE_SECTION_METRICS');
+  static const presetSaveSectionJudge =
+      ApiPresetSaveSection._('PRESET_SAVE_SECTION_JUDGE');
+  static const presetSaveSectionDataset =
+      ApiPresetSaveSection._('PRESET_SAVE_SECTION_DATASET');
+  static const presetSaveSectionSystemPrompt =
+      ApiPresetSaveSection._('PRESET_SAVE_SECTION_SYSTEM_PROMPT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiPresetSaveSection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiPresetSaveSection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

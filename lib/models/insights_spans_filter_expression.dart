@@ -9,15 +9,20 @@ part of 'insights_spans.dart';
 class SpansFilterExpression implements SdkJsonModel {
   /// The node kind.
   final SpansFilterExpressionType type;
+
   /// A reference to a searchable span field.
   final SpansFilterField? field;
+
   /// The comparison operator for a `condition` node.
   final SpansFilterExpressionOperator? operator_;
+
   /// A filter comparison value. Provide either a bare JSON scalar or string array, or a typed wrapper of the form `{
   /// "type": "string", "value": "..." }`.
   final SpansFilterValue? value;
+
   /// Child expressions for `and`, `or`, and `not` nodes.
   final List<SpansFilterExpression>? expressions;
+
   /// The substring to match for a `text_search` node.
   final String? query;
 
@@ -46,39 +51,66 @@ class SpansFilterExpression implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? expressions = sdkOmittedValue,
     Object? query = sdkOmittedValue,
-  }) => SpansFilterExpression(
-    type: identical(type, sdkOmittedValue) ? this.type : type as SpansFilterExpressionType,
-    field: identical(field, sdkOmittedValue) ? this.field : field as SpansFilterField?,
-    operator_: identical(operator_, sdkOmittedValue) ? this.operator_ : operator_ as SpansFilterExpressionOperator?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as SpansFilterValue?,
-    expressions: identical(
-      expressions,
-      sdkOmittedValue,
-    ) ? this.expressions : expressions as List<SpansFilterExpression>?,
-    query: identical(query, sdkOmittedValue) ? this.query : query as String?,
-  );
+  }) =>
+      SpansFilterExpression(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as SpansFilterExpressionType,
+        field: identical(field, sdkOmittedValue)
+            ? this.field
+            : field as SpansFilterField?,
+        operator_: identical(operator_, sdkOmittedValue)
+            ? this.operator_
+            : operator_ as SpansFilterExpressionOperator?,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as SpansFilterValue?,
+        expressions: identical(
+          expressions,
+          sdkOmittedValue,
+        )
+            ? this.expressions
+            : expressions as List<SpansFilterExpression>?,
+        query:
+            identical(query, sdkOmittedValue) ? this.query : query as String?,
+      );
 
-  factory SpansFilterExpression.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpansFilterExpression(
-    type: sdkRequired<SpansFilterExpressionType>(
-      json['type'] != null ? SpansFilterExpressionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    field: json['field'] != null ? SpansFilterField.fromJson(json['field'] as Map<String, dynamic>) : null,
-    operator_: json['operator'] != null ? SpansFilterExpressionOperator.fromJson(json['operator'] as String) : null,
-    value: json['value'] != null ? SpansFilterValue.fromJson(json['value']) : null,
-    expressions: (json['expressions'] as List?)?.map(
-      (e) => SpansFilterExpression.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    query: json['query'] as String?,
-  ), json);
+  factory SpansFilterExpression.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpansFilterExpression(
+            type: sdkRequired<SpansFilterExpressionType>(
+              json['type'] != null
+                  ? SpansFilterExpressionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            field: json['field'] != null
+                ? SpansFilterField.fromJson(
+                    json['field'] as Map<String, dynamic>)
+                : null,
+            operator_: json['operator'] != null
+                ? SpansFilterExpressionOperator.fromJson(
+                    json['operator'] as String)
+                : null,
+            value: json['value'] != null
+                ? SpansFilterValue.fromJson(json['value'])
+                : null,
+            expressions: (json['expressions'] as List?)
+                ?.map((e) =>
+                    SpansFilterExpression.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            query: json['query'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (field case final value?) 'field': value.toJson(),
-    if (operator_ case final value?) 'operator': value.toJson(),
-    if (value case final value?) 'value': value.toJson(),
-    if (expressions case final value?) 'expressions': value.map((item) => item.toJson()).toList(),
-    if (query case final value?) 'query': value,
-  };
+        'type': type.toJson(),
+        if (field case final value?) 'field': value.toJson(),
+        if (operator_ case final value?) 'operator': value.toJson(),
+        if (value case final value?) 'value': value.toJson(),
+        if (expressions case final value?)
+          'expressions': value.map((item) => item.toJson()).toList(),
+        if (query case final value?) 'query': value,
+      };
 }

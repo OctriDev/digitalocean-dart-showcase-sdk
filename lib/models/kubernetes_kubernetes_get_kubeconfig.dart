@@ -4,22 +4,25 @@
 part of 'kubernetes_kubernetes.dart';
 
 final class KubernetesGetKubeconfigType {
-
   final String value;
 
   const KubernetesGetKubeconfigType._(this.value);
 
-  factory KubernetesGetKubeconfigType.fromJson(String value) => KubernetesGetKubeconfigType._(value);
+  factory KubernetesGetKubeconfigType.fromJson(String value) =>
+      KubernetesGetKubeconfigType._(value);
 
   static const token = KubernetesGetKubeconfigType._('token');
   static const sso = KubernetesGetKubeconfigType._('sso');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is KubernetesGetKubeconfigType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is KubernetesGetKubeconfigType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

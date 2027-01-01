@@ -6,16 +6,21 @@ part of 'databases.dart';
 class SourceDatabaseSource implements SdkJsonModel {
   /// The FQDN pointing to the database cluster's current primary node.
   final String? host;
+
   /// The port on which the database cluster is listening.
   final int? port;
+
   /// The name of the default database.
   final String? dbname;
+
   /// The default user for the database.
   final String? username;
+
   /// The randomly generated password for the default user.
   final String? password;
 
-  const SourceDatabaseSource({this.host, this.port, this.dbname, this.username, this.password});
+  const SourceDatabaseSource(
+      {this.host, this.port, this.dbname, this.username, this.password});
 
   SourceDatabaseSource Function({
     String? host,
@@ -31,36 +36,48 @@ class SourceDatabaseSource implements SdkJsonModel {
     Object? dbname = sdkOmittedValue,
     Object? username = sdkOmittedValue,
     Object? password = sdkOmittedValue,
-  }) => SourceDatabaseSource(
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    dbname: identical(dbname, sdkOmittedValue) ? this.dbname : dbname as String?,
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-  );
+  }) =>
+      SourceDatabaseSource(
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        dbname: identical(dbname, sdkOmittedValue)
+            ? this.dbname
+            : dbname as String?,
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+      );
 
-  factory SourceDatabaseSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SourceDatabaseSource(
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    dbname: json['dbname'] as String?,
-    username: json['username'] as String?,
-    password: json['password'] as String?,
-  ), json);
+  factory SourceDatabaseSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SourceDatabaseSource(
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            dbname: json['dbname'] as String?,
+            username: json['username'] as String?,
+            password: json['password'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (dbname case final value?) 'dbname': value,
-    if (username case final value?) 'username': value,
-    if (password case final value?) 'password': value,
-  };
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (dbname case final value?) 'dbname': value,
+        if (username case final value?) 'username': value,
+        if (password case final value?) 'password': value,
+      };
 }
 
 class SourceDatabase implements SdkJsonModel {
   final SourceDatabaseSource source;
+
   /// Enables SSL encryption when connecting to the source database.
   final bool? disableSsl;
+
   /// List of databases that should be ignored during migration.
   final List<String>? ignoreDbs;
 
@@ -76,25 +93,38 @@ class SourceDatabase implements SdkJsonModel {
     Object? source = sdkOmittedValue,
     Object? disableSsl = sdkOmittedValue,
     Object? ignoreDbs = sdkOmittedValue,
-  }) => SourceDatabase(
-    source: identical(source, sdkOmittedValue) ? this.source : source as SourceDatabaseSource,
-    disableSsl: identical(disableSsl, sdkOmittedValue) ? this.disableSsl : disableSsl as bool?,
-    ignoreDbs: identical(ignoreDbs, sdkOmittedValue) ? this.ignoreDbs : ignoreDbs as List<String>?,
-  );
+  }) =>
+      SourceDatabase(
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as SourceDatabaseSource,
+        disableSsl: identical(disableSsl, sdkOmittedValue)
+            ? this.disableSsl
+            : disableSsl as bool?,
+        ignoreDbs: identical(ignoreDbs, sdkOmittedValue)
+            ? this.ignoreDbs
+            : ignoreDbs as List<String>?,
+      );
 
-  factory SourceDatabase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SourceDatabase(
-    source: sdkRequired<SourceDatabaseSource>(
-      json['source'] != null ? SourceDatabaseSource.fromJson(json['source'] as Map<String, dynamic>) : null,
-      'source',
-    ),
-    disableSsl: json['disable_ssl'] as bool?,
-    ignoreDbs: (json['ignore_dbs'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory SourceDatabase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SourceDatabase(
+        source: sdkRequired<SourceDatabaseSource>(
+          json['source'] != null
+              ? SourceDatabaseSource.fromJson(
+                  json['source'] as Map<String, dynamic>)
+              : null,
+          'source',
+        ),
+        disableSsl: json['disable_ssl'] as bool?,
+        ignoreDbs:
+            (json['ignore_dbs'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'source': source.toJson(),
-    if (disableSsl case final value?) 'disable_ssl': value,
-    if (ignoreDbs case final value?) 'ignore_dbs': value,
-  };
+        'source': source.toJson(),
+        if (disableSsl case final value?) 'disable_ssl': value,
+        if (ignoreDbs case final value?) 'ignore_dbs': value,
+      };
 }

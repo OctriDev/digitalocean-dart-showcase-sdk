@@ -14,15 +14,19 @@ class Version2 implements SdkJsonModel {
   Version2 Function({String? version}) get copyWith => _copyWith;
 
   Version2 _copyWith({Object? version = sdkOmittedValue}) => Version2(
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory Version2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Version2(
-    version: json['version'] as String?,
-  ), json);
+  factory Version2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Version2(
+        version: json['version'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (version case final value?) 'version': value,
-  };
+        if (version case final value?) 'version': value,
+      };
 }

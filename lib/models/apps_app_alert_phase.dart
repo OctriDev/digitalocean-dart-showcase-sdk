@@ -4,7 +4,6 @@
 part of 'apps_app_alert.dart';
 
 final class AppAlertPhase {
-
   final String value;
 
   const AppAlertPhase._(this.value);
@@ -19,10 +18,13 @@ final class AppAlertPhase {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppAlertPhase && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppAlertPhase && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

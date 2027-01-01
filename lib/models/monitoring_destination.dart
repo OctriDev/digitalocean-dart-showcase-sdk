@@ -6,8 +6,10 @@ part of 'monitoring.dart';
 class Destination implements SdkJsonModel {
   /// A unique identifier for a destination.
   final String? id;
+
   /// destination name
   final String? name;
+
   /// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch
   /// cluster or `opensearch_ext` for an externally managed one.
   final DestinationType? type;
@@ -27,28 +29,40 @@ class Destination implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? type = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => Destination(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as DestinationType?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as OpensearchConfig,
-  );
+  }) =>
+      Destination(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DestinationType?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as OpensearchConfig,
+      );
 
-  factory Destination.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Destination(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    type: json['type'] != null ? DestinationType.fromJson(json['type'] as String) : null,
-    config: sdkRequired<OpensearchConfig>(
-      json['config'] != null ? OpensearchConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-      'config',
-    ),
-  ), json);
+  factory Destination.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Destination(
+        id: json['id'] as String?,
+        name: json['name'] as String?,
+        type: json['type'] != null
+            ? DestinationType.fromJson(json['type'] as String)
+            : null,
+        config: sdkRequired<OpensearchConfig>(
+          json['config'] != null
+              ? OpensearchConfig.fromJson(
+                  json['config'] as Map<String, dynamic>)
+              : null,
+          'config',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (type case final value?) 'type': value.toJson(),
-    'config': config.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (type case final value?) 'type': value.toJson(),
+        'config': config.toJson(),
+      };
 }

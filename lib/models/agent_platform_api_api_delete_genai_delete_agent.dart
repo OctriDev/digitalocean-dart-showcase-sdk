@@ -12,16 +12,23 @@ class ApiDeleteAgentOutput implements SdkJsonModel {
 
   ApiDeleteAgentOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
 
-  ApiDeleteAgentOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiDeleteAgentOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiDeleteAgentOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiDeleteAgentOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
-  factory ApiDeleteAgentOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiDeleteAgentOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiDeleteAgentOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDeleteAgentOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }

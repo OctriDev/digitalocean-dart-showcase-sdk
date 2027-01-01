@@ -11,15 +11,19 @@ class ScanResponse implements SdkJsonModel {
   ScanResponse Function({Scan? scan}) get copyWith => _copyWith;
 
   ScanResponse _copyWith({Object? scan = sdkOmittedValue}) => ScanResponse(
-    scan: identical(scan, sdkOmittedValue) ? this.scan : scan as Scan?,
-  );
+        scan: identical(scan, sdkOmittedValue) ? this.scan : scan as Scan?,
+      );
 
-  factory ScanResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ScanResponse(
-    scan: json['scan'] != null ? Scan.fromJson(json['scan'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ScanResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ScanResponse(
+        scan: json['scan'] != null
+            ? Scan.fromJson(json['scan'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scan case final value?) 'scan': value.toJson(),
-  };
+        if (scan case final value?) 'scan': value.toJson(),
+      };
 }

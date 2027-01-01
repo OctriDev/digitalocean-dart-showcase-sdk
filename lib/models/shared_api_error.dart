@@ -7,36 +7,46 @@ class ApiError implements SdkJsonModel {
   /// A short identifier corresponding to the HTTP status code returned. For example, the ID for a response returning a
   /// 404 status code would be "not_found."
   final String id;
+
   /// A message providing additional information about the error, including details to help resolve it when possible.
   final String message;
+
   /// Optionally, some endpoints may include a request ID that should be provided when reporting bugs or opening support
   /// tickets to help identify the issue.
   final String? requestId;
 
   const ApiError({required this.id, required this.message, this.requestId});
 
-  ApiError Function({String id, String message, String? requestId}) get copyWith => _copyWith;
+  ApiError Function({String id, String message, String? requestId})
+      get copyWith => _copyWith;
 
   ApiError _copyWith({
     Object? id = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? requestId = sdkOmittedValue,
-  }) => ApiError(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-    requestId: identical(requestId, sdkOmittedValue) ? this.requestId : requestId as String?,
-  );
+  }) =>
+      ApiError(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+        requestId: identical(requestId, sdkOmittedValue)
+            ? this.requestId
+            : requestId as String?,
+      );
 
-  factory ApiError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiError(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-    requestId: json['request_id'] as String?,
-  ), json);
+  factory ApiError.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiError(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        message: sdkRequired<String>(json['message'] as String?, 'message'),
+        requestId: json['request_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'message': message,
-    if (requestId case final value?) 'request_id': value,
-  };
+        'id': id,
+        'message': message,
+        if (requestId case final value?) 'request_id': value,
+      };
 }

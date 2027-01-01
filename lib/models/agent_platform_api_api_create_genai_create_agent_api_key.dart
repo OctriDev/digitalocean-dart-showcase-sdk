@@ -6,32 +6,39 @@ part of 'agent_platform_api_api_create.dart';
 class ApiCreateAgentAPIKeyInputPublic implements SdkJsonModel {
   /// Agent id
   final String? agentUuid;
+
   /// A human friendly name to identify the key
   final String? name;
 
   const ApiCreateAgentAPIKeyInputPublic({this.agentUuid, this.name});
 
-  ApiCreateAgentAPIKeyInputPublic Function({String? agentUuid, String? name}) get copyWith => _copyWith;
+  ApiCreateAgentAPIKeyInputPublic Function({String? agentUuid, String? name})
+      get copyWith => _copyWith;
 
   ApiCreateAgentAPIKeyInputPublic _copyWith({
     Object? agentUuid = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiCreateAgentAPIKeyInputPublic(
-    agentUuid: identical(agentUuid, sdkOmittedValue) ? this.agentUuid : agentUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiCreateAgentAPIKeyInputPublic(
+        agentUuid: identical(agentUuid, sdkOmittedValue)
+            ? this.agentUuid
+            : agentUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory ApiCreateAgentAPIKeyInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateAgentAPIKeyInputPublic(
-    agentUuid: json['agent_uuid'] as String?,
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiCreateAgentAPIKeyInputPublic(
+            agentUuid: json['agent_uuid'] as String?,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuid case final value?) 'agent_uuid': value,
-    if (name case final value?) 'name': value,
-  };
+        if (agentUuid case final value?) 'agent_uuid': value,
+        if (name case final value?) 'name': value,
+      };
 }
 
 class ApiCreateAgentAPIKeyOutput implements SdkJsonModel {
@@ -40,20 +47,29 @@ class ApiCreateAgentAPIKeyOutput implements SdkJsonModel {
 
   const ApiCreateAgentAPIKeyOutput({this.apiKeyInfo});
 
-  ApiCreateAgentAPIKeyOutput Function({ApiAgentAPIKeyInfo? apiKeyInfo}) get copyWith => _copyWith;
+  ApiCreateAgentAPIKeyOutput Function({ApiAgentAPIKeyInfo? apiKeyInfo})
+      get copyWith => _copyWith;
 
-  ApiCreateAgentAPIKeyOutput _copyWith({Object? apiKeyInfo = sdkOmittedValue}) => ApiCreateAgentAPIKeyOutput(
-    apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue) ? this.apiKeyInfo : apiKeyInfo as ApiAgentAPIKeyInfo?,
-  );
+  ApiCreateAgentAPIKeyOutput _copyWith(
+          {Object? apiKeyInfo = sdkOmittedValue}) =>
+      ApiCreateAgentAPIKeyOutput(
+        apiKeyInfo: identical(apiKeyInfo, sdkOmittedValue)
+            ? this.apiKeyInfo
+            : apiKeyInfo as ApiAgentAPIKeyInfo?,
+      );
 
-  factory ApiCreateAgentAPIKeyOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCreateAgentAPIKeyOutput(
-    apiKeyInfo: json['api_key_info'] != null ? ApiAgentAPIKeyInfo.fromJson(
-      json['api_key_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiCreateAgentAPIKeyOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateAgentAPIKeyOutput(
+            apiKeyInfo: json['api_key_info'] != null
+                ? ApiAgentAPIKeyInfo.fromJson(
+                    json['api_key_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
-  };
+        if (apiKeyInfo case final value?) 'api_key_info': value.toJson(),
+      };
 }

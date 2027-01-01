@@ -14,16 +14,22 @@ class SlackNotificationConfig implements SdkJsonModel {
 
   SlackNotificationConfig Function({String channel}) get copyWith => _copyWith;
 
-  SlackNotificationConfig _copyWith({Object? channel = sdkOmittedValue}) => SlackNotificationConfig(
-    channel: identical(channel, sdkOmittedValue) ? this.channel : channel as String,
-  );
+  SlackNotificationConfig _copyWith({Object? channel = sdkOmittedValue}) =>
+      SlackNotificationConfig(
+        channel: identical(channel, sdkOmittedValue)
+            ? this.channel
+            : channel as String,
+      );
 
-  factory SlackNotificationConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SlackNotificationConfig(
-    channel: sdkRequired<String>(json['channel'] as String?, 'channel'),
-  ), json);
+  factory SlackNotificationConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SlackNotificationConfig(
+            channel: sdkRequired<String>(json['channel'] as String?, 'channel'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'channel': channel,
-  };
+        'channel': channel,
+      };
 }

@@ -7,18 +7,29 @@ part of 'agent_platform_api_api.dart';
 class ApiAnthropicAPIKeyInfo implements SdkJsonModel {
   /// Key creation date
   final String? createdAt;
+
   /// Created by user id from DO
   final String? createdBy;
+
   /// Key deleted date
   final String? deletedAt;
+
   /// Name
   final String? name;
+
   /// Key last updated date
   final String? updatedAt;
+
   /// Uuid
   final String? uuid;
 
-  const ApiAnthropicAPIKeyInfo({this.createdAt, this.createdBy, this.deletedAt, this.name, this.updatedAt, this.uuid});
+  const ApiAnthropicAPIKeyInfo(
+      {this.createdAt,
+      this.createdBy,
+      this.deletedAt,
+      this.name,
+      this.updatedAt,
+      this.uuid});
 
   ApiAnthropicAPIKeyInfo Function({
     String? createdAt,
@@ -36,31 +47,43 @@ class ApiAnthropicAPIKeyInfo implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiAnthropicAPIKeyInfo(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String?,
-    deletedAt: identical(deletedAt, sdkOmittedValue) ? this.deletedAt : deletedAt as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiAnthropicAPIKeyInfo(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String?,
+        deletedAt: identical(deletedAt, sdkOmittedValue)
+            ? this.deletedAt
+            : deletedAt as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiAnthropicAPIKeyInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAnthropicAPIKeyInfo(
-    createdAt: json['created_at'] as String?,
-    createdBy: json['created_by'] as String?,
-    deletedAt: json['deleted_at'] as String?,
-    name: json['name'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiAnthropicAPIKeyInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAnthropicAPIKeyInfo(
+            createdAt: json['created_at'] as String?,
+            createdBy: json['created_by'] as String?,
+            deletedAt: json['deleted_at'] as String?,
+            name: json['name'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (createdBy case final value?) 'created_by': value,
-    if (deletedAt case final value?) 'deleted_at': value,
-    if (name case final value?) 'name': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (createdBy case final value?) 'created_by': value,
+        if (deletedAt case final value?) 'deleted_at': value,
+        if (name case final value?) 'name': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

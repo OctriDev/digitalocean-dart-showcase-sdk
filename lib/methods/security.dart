@@ -31,7 +31,8 @@ Future<Scans> securityListScans(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -42,16 +43,17 @@ Future<ScanResponse> securityCreateScan(ClientConfig config,
   return (await sdkRequest<ScanResponse>('POST', '/v2/security/scans',
           config: config,
           operationId: 'securityCreateScan',
-          fromJsonRaw: (value) => ScanResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ScanResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -87,14 +89,16 @@ Future<ScanResponse> securityGetScan(ClientConfig config,
             'type': type
           },
           operationId: 'securityGetScan',
-          fromJsonRaw: (value) => ScanResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ScanResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -127,14 +131,16 @@ Future<ScanResponse> securityGetLatestScan(ClientConfig config,
             'type': type
           },
           operationId: 'securityGetLatestScan',
-          fromJsonRaw: (value) => ScanResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ScanResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -157,7 +163,8 @@ Future<void> securityCreateScanRule(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -169,13 +176,13 @@ Future<void> securityCreateScanRule(ClientConfig config,
 /// [findingUuid] The finding UUID.
 /// [perPage] Number of items returned per page
 /// [page] Which 'page' of paginated results to return.
-Future<AffectedResources>
-    securityListScanFindingAffectedResources(ClientConfig config,
-        {required String scanId,
-        required String findingUuid,
-        int? perPage,
-        int? page,
-        RequestOptions? requestOptions}) async {
+Future<AffectedResources> securityListScanFindingAffectedResources(
+    ClientConfig config,
+    {required String scanId,
+    required String findingUuid,
+    int? perPage,
+    int? page,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('scan_id', scanId);
   sdkValidateUuid('finding_uuid', findingUuid);
   if (perPage != null) {
@@ -185,21 +192,24 @@ Future<AffectedResources>
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AffectedResources>('GET',
+  return (await sdkRequest<AffectedResources>(
+          'GET',
           '/v2/security/scans/${SdkUtils.pathSegment('scan_id', scanId)}'
               '/findings/${SdkUtils.pathSegment('finding_uuid', findingUuid)}'
               '/affected_resources',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'securityListScanFindingAffectedResources',
-          fromJsonRaw: (value) => AffectedResources.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AffectedResources.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -221,14 +231,16 @@ Future<Settings> securityListSettings(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'securityListSettings',
-          fromJsonRaw: (value) => Settings.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              Settings.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -237,13 +249,15 @@ Future<Settings> securityListSettings(ClientConfig config,
 ///
 /// [tierCoverage] Scan coverage for each available plan tier.
 Future<TierCoverage> securityUpdateSettingsPlan(ClientConfig config,
-    {Map<String, SecurityUpdateSettingsPlanRequestBodyTierCoverageValue>? tierCoverage,
+    {Map<String, SecurityUpdateSettingsPlanRequestBodyTierCoverageValue>?
+        tierCoverage,
     RequestOptions? requestOptions}) async {
   return (await sdkRequest<TierCoverage>('PUT', '/v2/security/settings/plan',
           config: config,
           body: {'tier_coverage': SdkUtils.optional(tierCoverage)},
           operationId: 'securityUpdateSettingsPlan',
-          fromJsonRaw: (value) => TierCoverage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TierCoverage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -251,7 +265,8 @@ Future<TierCoverage> securityUpdateSettingsPlan(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -272,7 +287,8 @@ Future<SuppressedResourceRoot> securityCreateSuppression(ClientConfig config,
             'resources': SdkUtils.optional(resources)
           },
           operationId: 'securityCreateSuppression',
-          fromJsonRaw: (value) => SuppressedResourceRoot.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SuppressedResourceRoot.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -280,7 +296,8 @@ Future<SuppressedResourceRoot> securityCreateSuppression(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -292,7 +309,8 @@ Future<void> securityDeleteSuppression(ClientConfig config,
     {required String suppressionUuid, RequestOptions? requestOptions}) async {
   sdkValidateUuid('suppression_uuid', suppressionUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/security/settings/suppressions'
               '/${SdkUtils.pathSegment('suppression_uuid', suppressionUuid)}',
           config: config,
@@ -300,11 +318,11 @@ Future<void> securityDeleteSuppression(ClientConfig config,
           operationId: 'securityDeleteSuppression',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

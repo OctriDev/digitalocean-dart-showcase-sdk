@@ -11,20 +11,30 @@ class GetCheckpointResponse implements SdkJsonModel {
 
   const GetCheckpointResponse({this.checkpoint});
 
-  GetCheckpointResponse Function({Checkpoint? checkpoint}) get copyWith => _copyWith;
+  GetCheckpointResponse Function({Checkpoint? checkpoint}) get copyWith =>
+      _copyWith;
 
-  GetCheckpointResponse _copyWith({Object? checkpoint = sdkOmittedValue}) => GetCheckpointResponse(
-    checkpoint: identical(checkpoint, sdkOmittedValue) ? this.checkpoint : checkpoint as Checkpoint?,
-  );
+  GetCheckpointResponse _copyWith({Object? checkpoint = sdkOmittedValue}) =>
+      GetCheckpointResponse(
+        checkpoint: identical(checkpoint, sdkOmittedValue)
+            ? this.checkpoint
+            : checkpoint as Checkpoint?,
+      );
 
-  factory GetCheckpointResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetCheckpointResponse(
-    checkpoint: json['checkpoint'] != null ? Checkpoint.fromJson(json['checkpoint'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetCheckpointResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetCheckpointResponse(
+            checkpoint: json['checkpoint'] != null
+                ? Checkpoint.fromJson(
+                    json['checkpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (checkpoint case final value?) 'checkpoint': value.toJson(),
-  };
+        if (checkpoint case final value?) 'checkpoint': value.toJson(),
+      };
 }
 
 class GetIngressUrlResponse implements SdkJsonModel {
@@ -35,22 +45,30 @@ class GetIngressUrlResponse implements SdkJsonModel {
 
   const GetIngressUrlResponse({this.ingressUrl});
 
-  GetIngressUrlResponse Function({SessionIngressUrl? ingressUrl}) get copyWith => _copyWith;
+  GetIngressUrlResponse Function({SessionIngressUrl? ingressUrl})
+      get copyWith => _copyWith;
 
-  GetIngressUrlResponse _copyWith({Object? ingressUrl = sdkOmittedValue}) => GetIngressUrlResponse(
-    ingressUrl: identical(ingressUrl, sdkOmittedValue) ? this.ingressUrl : ingressUrl as SessionIngressUrl?,
-  );
+  GetIngressUrlResponse _copyWith({Object? ingressUrl = sdkOmittedValue}) =>
+      GetIngressUrlResponse(
+        ingressUrl: identical(ingressUrl, sdkOmittedValue)
+            ? this.ingressUrl
+            : ingressUrl as SessionIngressUrl?,
+      );
 
-  factory GetIngressUrlResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetIngressUrlResponse(
-    ingressUrl: json['ingress_url'] != null ? SessionIngressUrl.fromJson(
-      json['ingress_url'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory GetIngressUrlResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetIngressUrlResponse(
+            ingressUrl: json['ingress_url'] != null
+                ? SessionIngressUrl.fromJson(
+                    json['ingress_url'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ingressUrl case final value?) 'ingress_url': value.toJson(),
-  };
+        if (ingressUrl case final value?) 'ingress_url': value.toJson(),
+      };
 }
 
 class GetSessionResponse implements SdkJsonModel {
@@ -59,20 +77,30 @@ class GetSessionResponse implements SdkJsonModel {
 
   const GetSessionResponse({this.session});
 
-  GetSessionResponse Function({DefinitionsSession? session}) get copyWith => _copyWith;
+  GetSessionResponse Function({DefinitionsSession? session}) get copyWith =>
+      _copyWith;
 
-  GetSessionResponse _copyWith({Object? session = sdkOmittedValue}) => GetSessionResponse(
-    session: identical(session, sdkOmittedValue) ? this.session : session as DefinitionsSession?,
-  );
+  GetSessionResponse _copyWith({Object? session = sdkOmittedValue}) =>
+      GetSessionResponse(
+        session: identical(session, sdkOmittedValue)
+            ? this.session
+            : session as DefinitionsSession?,
+      );
 
-  factory GetSessionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetSessionResponse(
-    session: json['session'] != null ? DefinitionsSession.fromJson(json['session'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetSessionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetSessionResponse(
+            session: json['session'] != null
+                ? DefinitionsSession.fromJson(
+                    json['session'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (session case final value?) 'session': value.toJson(),
-  };
+        if (session case final value?) 'session': value.toJson(),
+      };
 }
 
 class GetTemplateBuildResponse implements SdkJsonModel {
@@ -80,20 +108,30 @@ class GetTemplateBuildResponse implements SdkJsonModel {
 
   const GetTemplateBuildResponse({this.build});
 
-  GetTemplateBuildResponse Function({SandboxTemplateBuild? build}) get copyWith => _copyWith;
+  GetTemplateBuildResponse Function({SandboxTemplateBuild? build})
+      get copyWith => _copyWith;
 
-  GetTemplateBuildResponse _copyWith({Object? build = sdkOmittedValue}) => GetTemplateBuildResponse(
-    build: identical(build, sdkOmittedValue) ? this.build : build as SandboxTemplateBuild?,
-  );
+  GetTemplateBuildResponse _copyWith({Object? build = sdkOmittedValue}) =>
+      GetTemplateBuildResponse(
+        build: identical(build, sdkOmittedValue)
+            ? this.build
+            : build as SandboxTemplateBuild?,
+      );
 
-  factory GetTemplateBuildResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetTemplateBuildResponse(
-    build: json['build'] != null ? SandboxTemplateBuild.fromJson(json['build'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetTemplateBuildResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetTemplateBuildResponse(
+            build: json['build'] != null
+                ? SandboxTemplateBuild.fromJson(
+                    json['build'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (build case final value?) 'build': value.toJson(),
-  };
+        if (build case final value?) 'build': value.toJson(),
+      };
 }
 
 class GetTemplateResponse implements SdkJsonModel {
@@ -101,20 +139,30 @@ class GetTemplateResponse implements SdkJsonModel {
 
   const GetTemplateResponse({this.template});
 
-  GetTemplateResponse Function({SandboxTemplate? template}) get copyWith => _copyWith;
+  GetTemplateResponse Function({SandboxTemplate? template}) get copyWith =>
+      _copyWith;
 
-  GetTemplateResponse _copyWith({Object? template = sdkOmittedValue}) => GetTemplateResponse(
-    template: identical(template, sdkOmittedValue) ? this.template : template as SandboxTemplate?,
-  );
+  GetTemplateResponse _copyWith({Object? template = sdkOmittedValue}) =>
+      GetTemplateResponse(
+        template: identical(template, sdkOmittedValue)
+            ? this.template
+            : template as SandboxTemplate?,
+      );
 
-  factory GetTemplateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetTemplateResponse(
-    template: json['template'] != null ? SandboxTemplate.fromJson(json['template'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetTemplateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetTemplateResponse(
+            template: json['template'] != null
+                ? SandboxTemplate.fromJson(
+                    json['template'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (template case final value?) 'template': value.toJson(),
-  };
+        if (template case final value?) 'template': value.toJson(),
+      };
 }
 
 class GetTriggerExecutionResponse implements SdkJsonModel {
@@ -123,20 +171,31 @@ class GetTriggerExecutionResponse implements SdkJsonModel {
 
   const GetTriggerExecutionResponse({this.execution});
 
-  GetTriggerExecutionResponse Function({TriggerExecution? execution}) get copyWith => _copyWith;
+  GetTriggerExecutionResponse Function({TriggerExecution? execution})
+      get copyWith => _copyWith;
 
-  GetTriggerExecutionResponse _copyWith({Object? execution = sdkOmittedValue}) => GetTriggerExecutionResponse(
-    execution: identical(execution, sdkOmittedValue) ? this.execution : execution as TriggerExecution?,
-  );
+  GetTriggerExecutionResponse _copyWith(
+          {Object? execution = sdkOmittedValue}) =>
+      GetTriggerExecutionResponse(
+        execution: identical(execution, sdkOmittedValue)
+            ? this.execution
+            : execution as TriggerExecution?,
+      );
 
-  factory GetTriggerExecutionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetTriggerExecutionResponse(
-    execution: json['execution'] != null ? TriggerExecution.fromJson(json['execution'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetTriggerExecutionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetTriggerExecutionResponse(
+            execution: json['execution'] != null
+                ? TriggerExecution.fromJson(
+                    json['execution'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (execution case final value?) 'execution': value.toJson(),
-  };
+        if (execution case final value?) 'execution': value.toJson(),
+      };
 }
 
 class GetTriggerResponse implements SdkJsonModel {
@@ -150,16 +209,24 @@ class GetTriggerResponse implements SdkJsonModel {
 
   GetTriggerResponse Function({Trigger? trigger}) get copyWith => _copyWith;
 
-  GetTriggerResponse _copyWith({Object? trigger = sdkOmittedValue}) => GetTriggerResponse(
-    trigger: identical(trigger, sdkOmittedValue) ? this.trigger : trigger as Trigger?,
-  );
+  GetTriggerResponse _copyWith({Object? trigger = sdkOmittedValue}) =>
+      GetTriggerResponse(
+        trigger: identical(trigger, sdkOmittedValue)
+            ? this.trigger
+            : trigger as Trigger?,
+      );
 
-  factory GetTriggerResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetTriggerResponse(
-    trigger: json['trigger'] != null ? Trigger.fromJson(json['trigger'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetTriggerResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetTriggerResponse(
+            trigger: json['trigger'] != null
+                ? Trigger.fromJson(json['trigger'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (trigger case final value?) 'trigger': value.toJson(),
-  };
+        if (trigger case final value?) 'trigger': value.toJson(),
+      };
 }

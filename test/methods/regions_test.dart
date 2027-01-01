@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/methods/regions.dart' as regions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -10,13 +11,15 @@ void main() {
   groupMethodTests('regions', (config) {
     test('regionsList', () async {
       final example = MethodExample('regions_list');
-      final actual = await regions_methods.regionsList(config, perPage: 2, page: 1);
+      final actual =
+          await regions_methods.regionsList(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('regionsList answers 401 with its declared error body', () async {
       final example = MethodExample('regions_list', '401');
-      await example.expectError(401, () => regions_methods.regionsList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401, () => regions_methods.regionsList(config, perPage: 2, page: 1));
     });
   });
 }

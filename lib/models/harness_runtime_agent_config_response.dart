@@ -12,16 +12,24 @@ class AgentConfigResponse implements SdkJsonModel {
 
   AgentConfigResponse Function({AgentConfig? config}) get copyWith => _copyWith;
 
-  AgentConfigResponse _copyWith({Object? config = sdkOmittedValue}) => AgentConfigResponse(
-    config: identical(config, sdkOmittedValue) ? this.config : config as AgentConfig?,
-  );
+  AgentConfigResponse _copyWith({Object? config = sdkOmittedValue}) =>
+      AgentConfigResponse(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as AgentConfig?,
+      );
 
-  factory AgentConfigResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentConfigResponse(
-    config: json['config'] != null ? AgentConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AgentConfigResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentConfigResponse(
+            config: json['config'] != null
+                ? AgentConfig.fromJson(json['config'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (config case final value?) 'config': value.toJson(),
+      };
 }

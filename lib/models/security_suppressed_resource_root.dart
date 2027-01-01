@@ -10,30 +10,35 @@ class SuppressedResourceRootMeta implements SdkJsonModel {
 
   const SuppressedResourceRootMeta({this.page, this.pages, this.total});
 
-  SuppressedResourceRootMeta Function({int? page, int? pages, int? total}) get copyWith => _copyWith;
+  SuppressedResourceRootMeta Function({int? page, int? pages, int? total})
+      get copyWith => _copyWith;
 
   SuppressedResourceRootMeta _copyWith({
     Object? page = sdkOmittedValue,
     Object? pages = sdkOmittedValue,
     Object? total = sdkOmittedValue,
-  }) => SuppressedResourceRootMeta(
-    page: identical(page, sdkOmittedValue) ? this.page : page as int?,
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as int?,
-    total: identical(total, sdkOmittedValue) ? this.total : total as int?,
-  );
+  }) =>
+      SuppressedResourceRootMeta(
+        page: identical(page, sdkOmittedValue) ? this.page : page as int?,
+        pages: identical(pages, sdkOmittedValue) ? this.pages : pages as int?,
+        total: identical(total, sdkOmittedValue) ? this.total : total as int?,
+      );
 
-  factory SuppressedResourceRootMeta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SuppressedResourceRootMeta(
-    page: (json['page'] as num?)?.toInt(),
-    pages: (json['pages'] as num?)?.toInt(),
-    total: (json['total'] as num?)?.toInt(),
-  ), json);
+  factory SuppressedResourceRootMeta.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SuppressedResourceRootMeta(
+            page: (json['page'] as num?)?.toInt(),
+            pages: (json['pages'] as num?)?.toInt(),
+            total: (json['total'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (page case final value?) 'page': value,
-    if (pages case final value?) 'pages': value,
-    if (total case final value?) 'total': value,
-  };
+        if (page case final value?) 'page': value,
+        if (pages case final value?) 'pages': value,
+        if (total case final value?) 'total': value,
+      };
 }
 
 class SuppressedResourceRootLinksPages implements SdkJsonModel {
@@ -42,7 +47,8 @@ class SuppressedResourceRootLinksPages implements SdkJsonModel {
   final String? next;
   final String? last;
 
-  const SuppressedResourceRootLinksPages({this.first, this.prev, this.next, this.last});
+  const SuppressedResourceRootLinksPages(
+      {this.first, this.prev, this.next, this.last});
 
   SuppressedResourceRootLinksPages Function({
     String? first,
@@ -56,28 +62,33 @@ class SuppressedResourceRootLinksPages implements SdkJsonModel {
     Object? prev = sdkOmittedValue,
     Object? next = sdkOmittedValue,
     Object? last = sdkOmittedValue,
-  }) => SuppressedResourceRootLinksPages(
-    first: identical(first, sdkOmittedValue) ? this.first : first as String?,
-    prev: identical(prev, sdkOmittedValue) ? this.prev : prev as String?,
-    next: identical(next, sdkOmittedValue) ? this.next : next as String?,
-    last: identical(last, sdkOmittedValue) ? this.last : last as String?,
-  );
+  }) =>
+      SuppressedResourceRootLinksPages(
+        first:
+            identical(first, sdkOmittedValue) ? this.first : first as String?,
+        prev: identical(prev, sdkOmittedValue) ? this.prev : prev as String?,
+        next: identical(next, sdkOmittedValue) ? this.next : next as String?,
+        last: identical(last, sdkOmittedValue) ? this.last : last as String?,
+      );
 
-  factory SuppressedResourceRootLinksPages.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SuppressedResourceRootLinksPages(
-    first: json['first'] as String?,
-    prev: json['prev'] as String?,
-    next: json['next'] as String?,
-    last: json['last'] as String?,
-  ), json);
+  factory SuppressedResourceRootLinksPages.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SuppressedResourceRootLinksPages(
+            first: json['first'] as String?,
+            prev: json['prev'] as String?,
+            next: json['next'] as String?,
+            last: json['last'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (first case final value?) 'first': value,
-    if (prev case final value?) 'prev': value,
-    if (next case final value?) 'next': value,
-    if (last case final value?) 'last': value,
-  };
+        if (first case final value?) 'first': value,
+        if (prev case final value?) 'prev': value,
+        if (next case final value?) 'next': value,
+        if (last case final value?) 'last': value,
+      };
 }
 
 class SuppressedResourceRootLinks implements SdkJsonModel {
@@ -85,22 +96,30 @@ class SuppressedResourceRootLinks implements SdkJsonModel {
 
   const SuppressedResourceRootLinks({this.pages});
 
-  SuppressedResourceRootLinks Function({SuppressedResourceRootLinksPages? pages}) get copyWith => _copyWith;
+  SuppressedResourceRootLinks Function(
+      {SuppressedResourceRootLinksPages? pages}) get copyWith => _copyWith;
 
-  SuppressedResourceRootLinks _copyWith({Object? pages = sdkOmittedValue}) => SuppressedResourceRootLinks(
-    pages: identical(pages, sdkOmittedValue) ? this.pages : pages as SuppressedResourceRootLinksPages?,
-  );
+  SuppressedResourceRootLinks _copyWith({Object? pages = sdkOmittedValue}) =>
+      SuppressedResourceRootLinks(
+        pages: identical(pages, sdkOmittedValue)
+            ? this.pages
+            : pages as SuppressedResourceRootLinksPages?,
+      );
 
-  factory SuppressedResourceRootLinks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SuppressedResourceRootLinks(
-    pages: json['pages'] != null
-      ? SuppressedResourceRootLinksPages.fromJson(json['pages'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory SuppressedResourceRootLinks.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SuppressedResourceRootLinks(
+            pages: json['pages'] != null
+                ? SuppressedResourceRootLinksPages.fromJson(
+                    json['pages'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (pages case final value?) 'pages': value.toJson(),
-  };
+        if (pages case final value?) 'pages': value.toJson(),
+      };
 }
 
 class SuppressedResourceRoot implements SdkJsonModel {
@@ -120,24 +139,42 @@ class SuppressedResourceRoot implements SdkJsonModel {
     Object? resources = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? links = sdkOmittedValue,
-  }) => SuppressedResourceRoot(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<SuppressedResource>?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as SuppressedResourceRootMeta?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as SuppressedResourceRootLinks?,
-  );
+  }) =>
+      SuppressedResourceRoot(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<SuppressedResource>?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as SuppressedResourceRootMeta?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as SuppressedResourceRootLinks?,
+      );
 
-  factory SuppressedResourceRoot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SuppressedResourceRoot(
-    resources: (json['resources'] as List?)?.map(
-      (e) => SuppressedResource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    meta: json['meta'] != null ? SuppressedResourceRootMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    links: json['links'] != null ? SuppressedResourceRootLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SuppressedResourceRoot.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SuppressedResourceRoot(
+            resources: (json['resources'] as List?)
+                ?.map((e) =>
+                    SuppressedResource.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            meta: json['meta'] != null
+                ? SuppressedResourceRootMeta.fromJson(
+                    json['meta'] as Map<String, dynamic>)
+                : null,
+            links: json['links'] != null
+                ? SuppressedResourceRootLinks.fromJson(
+                    json['links'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resources case final value?) 'resources': value.map((item) => item.toJson()).toList(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (links case final value?) 'links': value.toJson(),
-  };
+        if (resources case final value?)
+          'resources': value.map((item) => item.toJson()).toList(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (links case final value?) 'links': value.toJson(),
+      };
 }

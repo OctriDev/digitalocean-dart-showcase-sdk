@@ -7,31 +7,41 @@ part of 'security.dart';
 class PlanDowngrades implements SdkJsonModel {
   /// URNs of resources that will be downgraded.
   final List<String>? resources;
+
   /// When the coverage downgrade takes effect.
   final String? effectiveAt;
 
   const PlanDowngrades({this.resources, this.effectiveAt});
 
-  PlanDowngrades Function({List<String>? resources, String? effectiveAt}) get copyWith => _copyWith;
+  PlanDowngrades Function({List<String>? resources, String? effectiveAt})
+      get copyWith => _copyWith;
 
   PlanDowngrades _copyWith({
     Object? resources = sdkOmittedValue,
     Object? effectiveAt = sdkOmittedValue,
-  }) => PlanDowngrades(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<String>?,
-    effectiveAt: identical(effectiveAt, sdkOmittedValue) ? this.effectiveAt : effectiveAt as String?,
-  );
+  }) =>
+      PlanDowngrades(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<String>?,
+        effectiveAt: identical(effectiveAt, sdkOmittedValue)
+            ? this.effectiveAt
+            : effectiveAt as String?,
+      );
 
-  factory PlanDowngrades.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PlanDowngrades(
-    resources: (json['resources'] as List?)?.map((e) => e as String).toList(),
-    effectiveAt: json['effective_at'] as String?,
-  ), json);
+  factory PlanDowngrades.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PlanDowngrades(
+        resources:
+            (json['resources'] as List?)?.map((e) => e as String).toList(),
+        effectiveAt: json['effective_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resources case final value?) 'resources': value,
-    if (effectiveAt case final value?) 'effective_at': value,
-  };
+        if (resources case final value?) 'resources': value,
+        if (effectiveAt case final value?) 'effective_at': value,
+      };
 }
 
 class SettingsSettings implements SdkJsonModel {
@@ -39,25 +49,33 @@ class SettingsSettings implements SdkJsonModel {
 
   const SettingsSettings({this.suppressions});
 
-  SettingsSettings Function({SuppressedResourceRoot? suppressions}) get copyWith => _copyWith;
+  SettingsSettings Function({SuppressedResourceRoot? suppressions})
+      get copyWith => _copyWith;
 
-  SettingsSettings _copyWith({Object? suppressions = sdkOmittedValue}) => SettingsSettings(
-    suppressions: identical(
-      suppressions,
-      sdkOmittedValue,
-    ) ? this.suppressions : suppressions as SuppressedResourceRoot?,
-  );
+  SettingsSettings _copyWith({Object? suppressions = sdkOmittedValue}) =>
+      SettingsSettings(
+        suppressions: identical(
+          suppressions,
+          sdkOmittedValue,
+        )
+            ? this.suppressions
+            : suppressions as SuppressedResourceRoot?,
+      );
 
-  factory SettingsSettings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SettingsSettings(
-    suppressions: json['suppressions'] != null ? SuppressedResourceRoot.fromJson(
-      json['suppressions'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory SettingsSettings.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SettingsSettings(
+            suppressions: json['suppressions'] != null
+                ? SuppressedResourceRoot.fromJson(
+                    json['suppressions'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (suppressions case final value?) 'suppressions': value.toJson(),
-  };
+        if (suppressions case final value?) 'suppressions': value.toJson(),
+      };
 }
 
 class SettingsTierCoverageValue implements SdkJsonModel {
@@ -66,26 +84,36 @@ class SettingsTierCoverageValue implements SdkJsonModel {
 
   const SettingsTierCoverageValue({this.resources, this.tags});
 
-  SettingsTierCoverageValue Function({List<String>? resources, List<String>? tags}) get copyWith => _copyWith;
+  SettingsTierCoverageValue Function(
+      {List<String>? resources, List<String>? tags}) get copyWith => _copyWith;
 
   SettingsTierCoverageValue _copyWith({
     Object? resources = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => SettingsTierCoverageValue(
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<String>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  }) =>
+      SettingsTierCoverageValue(
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<String>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
-  factory SettingsTierCoverageValue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SettingsTierCoverageValue(
-    resources: (json['resources'] as List?)?.map((e) => e as String).toList(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory SettingsTierCoverageValue.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SettingsTierCoverageValue(
+            resources:
+                (json['resources'] as List?)?.map((e) => e as String).toList(),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resources case final value?) 'resources': value,
-    if (tags case final value?) 'tags': value,
-  };
+        if (resources case final value?) 'resources': value,
+        if (tags case final value?) 'tags': value,
+      };
 }
 
 class Settings implements SdkJsonModel {
@@ -105,34 +133,54 @@ class Settings implements SdkJsonModel {
     Object? settings = sdkOmittedValue,
     Object? tierCoverage = sdkOmittedValue,
     Object? planDowngrades = sdkOmittedValue,
-  }) => Settings(
-    settings: identical(settings, sdkOmittedValue) ? this.settings : settings as SettingsSettings?,
-    tierCoverage: identical(
-      tierCoverage,
-      sdkOmittedValue,
-    ) ? this.tierCoverage : tierCoverage as Map<String, SettingsTierCoverageValue>?,
-    planDowngrades: identical(
-      planDowngrades,
-      sdkOmittedValue,
-    ) ? this.planDowngrades : planDowngrades as Map<String, PlanDowngrades>?,
-  );
+  }) =>
+      Settings(
+        settings: identical(settings, sdkOmittedValue)
+            ? this.settings
+            : settings as SettingsSettings?,
+        tierCoverage: identical(
+          tierCoverage,
+          sdkOmittedValue,
+        )
+            ? this.tierCoverage
+            : tierCoverage as Map<String, SettingsTierCoverageValue>?,
+        planDowngrades: identical(
+          planDowngrades,
+          sdkOmittedValue,
+        )
+            ? this.planDowngrades
+            : planDowngrades as Map<String, PlanDowngrades>?,
+      );
 
-  factory Settings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Settings(
-    settings: json['settings'] != null ? SettingsSettings.fromJson(json['settings'] as Map<String, dynamic>) : null,
-    tierCoverage: json['tier_coverage'] == null ? null : Map<String, dynamic>.from(json['tier_coverage'] as Map).map(
-      (key, value) => MapEntry(key, SettingsTierCoverageValue.fromJson(value as Map<String, dynamic>))
-    ),
-    planDowngrades: json['plan_downgrades'] == null
-      ? null
-      : Map<String, dynamic>.from(json['plan_downgrades'] as Map).map(
-      (key, value) => MapEntry(key, PlanDowngrades.fromJson(value as Map<String, dynamic>))
-    ),
-  ), json);
+  factory Settings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Settings(
+        settings: json['settings'] != null
+            ? SettingsSettings.fromJson(
+                json['settings'] as Map<String, dynamic>)
+            : null,
+        tierCoverage: json['tier_coverage'] == null
+            ? null
+            : Map<String, dynamic>.from(json['tier_coverage'] as Map).map(
+                (key, value) => MapEntry(
+                    key,
+                    SettingsTierCoverageValue.fromJson(
+                        value as Map<String, dynamic>))),
+        planDowngrades: json['plan_downgrades'] == null
+            ? null
+            : Map<String, dynamic>.from(json['plan_downgrades'] as Map).map(
+                (key, value) => MapEntry(key,
+                    PlanDowngrades.fromJson(value as Map<String, dynamic>))),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (settings case final value?) 'settings': value.toJson(),
-    if (tierCoverage case final value?) 'tier_coverage': value.map((key, value) => MapEntry(key, value.toJson())),
-    if (planDowngrades case final value?) 'plan_downgrades': value.map((key, value) => MapEntry(key, value.toJson())),
-  };
+        if (settings case final value?) 'settings': value.toJson(),
+        if (tierCoverage case final value?)
+          'tier_coverage':
+              value.map((key, value) => MapEntry(key, value.toJson())),
+        if (planDowngrades case final value?)
+          'plan_downgrades':
+              value.map((key, value) => MapEntry(key, value.toJson())),
+      };
 }

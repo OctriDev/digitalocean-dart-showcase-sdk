@@ -8,14 +8,22 @@ class ApiAWSDataSource implements SdkJsonModel {
   /// Spaces bucket name
   final String? bucketName;
   final String? itemPath;
+
   /// The AWS Key ID
   final String? keyId;
+
   /// Region of bucket
   final String? region;
+
   /// The AWS Secret Key
   final String? secretKey;
 
-  const ApiAWSDataSource({this.bucketName, this.itemPath, this.keyId, this.region, this.secretKey});
+  const ApiAWSDataSource(
+      {this.bucketName,
+      this.itemPath,
+      this.keyId,
+      this.region,
+      this.secretKey});
 
   ApiAWSDataSource Function({
     String? bucketName,
@@ -31,30 +39,43 @@ class ApiAWSDataSource implements SdkJsonModel {
     Object? keyId = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? secretKey = sdkOmittedValue,
-  }) => ApiAWSDataSource(
-    bucketName: identical(bucketName, sdkOmittedValue) ? this.bucketName : bucketName as String?,
-    itemPath: identical(itemPath, sdkOmittedValue) ? this.itemPath : itemPath as String?,
-    keyId: identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    secretKey: identical(secretKey, sdkOmittedValue) ? this.secretKey : secretKey as String?,
-  );
+  }) =>
+      ApiAWSDataSource(
+        bucketName: identical(bucketName, sdkOmittedValue)
+            ? this.bucketName
+            : bucketName as String?,
+        itemPath: identical(itemPath, sdkOmittedValue)
+            ? this.itemPath
+            : itemPath as String?,
+        keyId:
+            identical(keyId, sdkOmittedValue) ? this.keyId : keyId as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        secretKey: identical(secretKey, sdkOmittedValue)
+            ? this.secretKey
+            : secretKey as String?,
+      );
 
-  factory ApiAWSDataSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAWSDataSource(
-    bucketName: json['bucket_name'] as String?,
-    itemPath: json['item_path'] as String?,
-    keyId: json['key_id'] as String?,
-    region: json['region'] as String?,
-    secretKey: json['secret_key'] as String?,
-  ), json);
+  factory ApiAWSDataSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAWSDataSource(
+            bucketName: json['bucket_name'] as String?,
+            itemPath: json['item_path'] as String?,
+            keyId: json['key_id'] as String?,
+            region: json['region'] as String?,
+            secretKey: json['secret_key'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bucketName case final value?) 'bucket_name': value,
-    if (itemPath case final value?) 'item_path': value,
-    if (keyId case final value?) 'key_id': value,
-    if (region case final value?) 'region': value,
-    if (secretKey case final value?) 'secret_key': value,
-  };
+        if (bucketName case final value?) 'bucket_name': value,
+        if (itemPath case final value?) 'item_path': value,
+        if (keyId case final value?) 'key_id': value,
+        if (region case final value?) 'region': value,
+        if (secretKey case final value?) 'secret_key': value,
+      };
 }
 
 /// AWS S3 Data Source for Display
@@ -62,33 +83,47 @@ class ApiAWSDataSourceDisplay implements SdkJsonModel {
   /// Spaces bucket name
   final String? bucketName;
   final String? itemPath;
+
   /// Region of bucket
   final String? region;
 
   const ApiAWSDataSourceDisplay({this.bucketName, this.itemPath, this.region});
 
-  ApiAWSDataSourceDisplay Function({String? bucketName, String? itemPath, String? region}) get copyWith => _copyWith;
+  ApiAWSDataSourceDisplay Function(
+      {String? bucketName,
+      String? itemPath,
+      String? region}) get copyWith => _copyWith;
 
   ApiAWSDataSourceDisplay _copyWith({
     Object? bucketName = sdkOmittedValue,
     Object? itemPath = sdkOmittedValue,
     Object? region = sdkOmittedValue,
-  }) => ApiAWSDataSourceDisplay(
-    bucketName: identical(bucketName, sdkOmittedValue) ? this.bucketName : bucketName as String?,
-    itemPath: identical(itemPath, sdkOmittedValue) ? this.itemPath : itemPath as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-  );
+  }) =>
+      ApiAWSDataSourceDisplay(
+        bucketName: identical(bucketName, sdkOmittedValue)
+            ? this.bucketName
+            : bucketName as String?,
+        itemPath: identical(itemPath, sdkOmittedValue)
+            ? this.itemPath
+            : itemPath as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+      );
 
-  factory ApiAWSDataSourceDisplay.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAWSDataSourceDisplay(
-    bucketName: json['bucket_name'] as String?,
-    itemPath: json['item_path'] as String?,
-    region: json['region'] as String?,
-  ), json);
+  factory ApiAWSDataSourceDisplay.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAWSDataSourceDisplay(
+            bucketName: json['bucket_name'] as String?,
+            itemPath: json['item_path'] as String?,
+            region: json['region'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (bucketName case final value?) 'bucket_name': value,
-    if (itemPath case final value?) 'item_path': value,
-    if (region case final value?) 'region': value,
-  };
+        if (bucketName case final value?) 'bucket_name': value,
+        if (itemPath case final value?) 'item_path': value,
+        if (region case final value?) 'region': value,
+      };
 }

@@ -9,7 +9,8 @@ class DatabaseUserRequest implements SdkJsonModel {
   final MysqlSettings? mysqlSettings;
   final UserSettings? settings;
 
-  const DatabaseUserRequest({required this.name, this.mysqlSettings, this.settings});
+  const DatabaseUserRequest(
+      {required this.name, this.mysqlSettings, this.settings});
 
   DatabaseUserRequest Function({
     String name,
@@ -21,24 +22,36 @@ class DatabaseUserRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? mysqlSettings = sdkOmittedValue,
     Object? settings = sdkOmittedValue,
-  }) => DatabaseUserRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    mysqlSettings: identical(mysqlSettings, sdkOmittedValue) ? this.mysqlSettings : mysqlSettings as MysqlSettings?,
-    settings: identical(settings, sdkOmittedValue) ? this.settings : settings as UserSettings?,
-  );
+  }) =>
+      DatabaseUserRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        mysqlSettings: identical(mysqlSettings, sdkOmittedValue)
+            ? this.mysqlSettings
+            : mysqlSettings as MysqlSettings?,
+        settings: identical(settings, sdkOmittedValue)
+            ? this.settings
+            : settings as UserSettings?,
+      );
 
-  factory DatabaseUserRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseUserRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    mysqlSettings: json['mysql_settings'] != null ? MysqlSettings.fromJson(
-      json['mysql_settings'] as Map<String, dynamic>
-    ) : null,
-    settings: json['settings'] != null ? UserSettings.fromJson(json['settings'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DatabaseUserRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseUserRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            mysqlSettings: json['mysql_settings'] != null
+                ? MysqlSettings.fromJson(
+                    json['mysql_settings'] as Map<String, dynamic>)
+                : null,
+            settings: json['settings'] != null
+                ? UserSettings.fromJson(
+                    json['settings'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (mysqlSettings case final value?) 'mysql_settings': value.toJson(),
-    if (settings case final value?) 'settings': value.toJson(),
-  };
+        'name': name,
+        if (mysqlSettings case final value?) 'mysql_settings': value.toJson(),
+        if (settings case final value?) 'settings': value.toJson(),
+      };
 }

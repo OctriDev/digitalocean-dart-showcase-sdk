@@ -12,12 +12,12 @@ part of 'inline.dart';
 /// You can resize load balancers after creation up to once per hour. You cannot resize a load balancer within the first
 /// hour of its creation.
 final class LoadBalancerBaseRequestSize {
-
   final String value;
 
   const LoadBalancerBaseRequestSize._(this.value);
 
-  factory LoadBalancerBaseRequestSize.fromJson(String value) => LoadBalancerBaseRequestSize._(value);
+  factory LoadBalancerBaseRequestSize.fromJson(String value) =>
+      LoadBalancerBaseRequestSize._(value);
 
   static const lbSmall = LoadBalancerBaseRequestSize._('lb-small');
   static const lbMedium = LoadBalancerBaseRequestSize._('lb-medium');
@@ -25,109 +25,131 @@ final class LoadBalancerBaseRequestSize {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseRequestSize && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseRequestSize && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating the policy for the TLS cipher suites used by the load balancer. The possible values are
 /// `DEFAULT` or `STRONG`. The default value is `DEFAULT`.
 final class LoadBalancerBaseRequestTlsCipherPolicy {
-
   final String value;
 
   const LoadBalancerBaseRequestTlsCipherPolicy._(this.value);
 
   factory LoadBalancerBaseRequestTlsCipherPolicy.fromJson(String value) =>
-    LoadBalancerBaseRequestTlsCipherPolicy._(value);
+      LoadBalancerBaseRequestTlsCipherPolicy._(value);
 
   static const default_ = LoadBalancerBaseRequestTlsCipherPolicy._('DEFAULT');
   static const strong = LoadBalancerBaseRequestTlsCipherPolicy._('STRONG');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseRequestTlsCipherPolicy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseRequestTlsCipherPolicy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating whether the load balancer should be a standard regional HTTP load balancer, a regional network
 /// load balancer that routes traffic at the TCP/UDP transport layer, or a global load balancer.
 final class LoadBalancerBaseRequestType {
-
   final String value;
 
   const LoadBalancerBaseRequestType._(this.value);
 
-  factory LoadBalancerBaseRequestType.fromJson(String value) => LoadBalancerBaseRequestType._(value);
+  factory LoadBalancerBaseRequestType.fromJson(String value) =>
+      LoadBalancerBaseRequestType._(value);
 
   static const regional = LoadBalancerBaseRequestType._('REGIONAL');
-  static const regionalNetwork = LoadBalancerBaseRequestType._('REGIONAL_NETWORK');
+  static const regionalNetwork =
+      LoadBalancerBaseRequestType._('REGIONAL_NETWORK');
   static const global = LoadBalancerBaseRequestType._('GLOBAL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LoadBalancerBaseRequestType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LoadBalancerBaseRequestType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The attribute scope to resolve the field against. Omit to let the server apply its default mapping for the field
 /// name.
 final class LogsFieldRefScope {
-
   final String value;
 
   const LogsFieldRefScope._(this.value);
 
-  factory LogsFieldRefScope.fromJson(String value) => LogsFieldRefScope._(value);
+  factory LogsFieldRefScope.fromJson(String value) =>
+      LogsFieldRefScope._(value);
 
   static const fieldScopeResource = LogsFieldRefScope._('FIELD_SCOPE_RESOURCE');
-  static const fieldScopeAttributes = LogsFieldRefScope._('FIELD_SCOPE_ATTRIBUTES');
+  static const fieldScopeAttributes =
+      LogsFieldRefScope._('FIELD_SCOPE_ATTRIBUTES');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LogsFieldRefScope && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LogsFieldRefScope && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The comparison operator.
 final class LogsFilterConditionOperator {
-
   final String value;
 
   const LogsFilterConditionOperator._(this.value);
 
-  factory LogsFilterConditionOperator.fromJson(String value) => LogsFilterConditionOperator._(value);
+  factory LogsFilterConditionOperator.fromJson(String value) =>
+      LogsFilterConditionOperator._(value);
 
-  static const filterOperatorEq = LogsFilterConditionOperator._('FILTER_OPERATOR_EQ');
-  static const filterOperatorNeq = LogsFilterConditionOperator._('FILTER_OPERATOR_NEQ');
-  static const filterOperatorIn = LogsFilterConditionOperator._('FILTER_OPERATOR_IN');
-  static const filterOperatorExists = LogsFilterConditionOperator._('FILTER_OPERATOR_EXISTS');
-  static const filterOperatorGte = LogsFilterConditionOperator._('FILTER_OPERATOR_GTE');
-  static const filterOperatorLte = LogsFilterConditionOperator._('FILTER_OPERATOR_LTE');
+  static const filterOperatorEq =
+      LogsFilterConditionOperator._('FILTER_OPERATOR_EQ');
+  static const filterOperatorNeq =
+      LogsFilterConditionOperator._('FILTER_OPERATOR_NEQ');
+  static const filterOperatorIn =
+      LogsFilterConditionOperator._('FILTER_OPERATOR_IN');
+  static const filterOperatorExists =
+      LogsFilterConditionOperator._('FILTER_OPERATOR_EXISTS');
+  static const filterOperatorGte =
+      LogsFilterConditionOperator._('FILTER_OPERATOR_GTE');
+  static const filterOperatorLte =
+      LogsFilterConditionOperator._('FILTER_OPERATOR_LTE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LogsFilterConditionOperator && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LogsFilterConditionOperator && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of logsink integration.
@@ -136,12 +158,12 @@ final class LogsFilterConditionOperator {
 /// - Other supported types include `elasticsearch` and `opensearch`.
 /// More details about the configuration can be found in the `config` property.
 final class LogsinkBaseSinkType {
-
   final String value;
 
   const LogsinkBaseSinkType._(this.value);
 
-  factory LogsinkBaseSinkType.fromJson(String value) => LogsinkBaseSinkType._(value);
+  factory LogsinkBaseSinkType.fromJson(String value) =>
+      LogsinkBaseSinkType._(value);
 
   static const rsyslog = LogsinkBaseSinkType._('rsyslog');
   static const elasticsearch = LogsinkBaseSinkType._('elasticsearch');
@@ -150,21 +172,24 @@ final class LogsinkBaseSinkType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LogsinkBaseSinkType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LogsinkBaseSinkType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class LogsinkBaseVerboseSinkType {
-
   final String value;
 
   const LogsinkBaseVerboseSinkType._(this.value);
 
-  factory LogsinkBaseVerboseSinkType.fromJson(String value) => LogsinkBaseVerboseSinkType._(value);
+  factory LogsinkBaseVerboseSinkType.fromJson(String value) =>
+      LogsinkBaseVerboseSinkType._(value);
 
   static const rsyslog = LogsinkBaseVerboseSinkType._('rsyslog');
   static const elasticsearch = LogsinkBaseVerboseSinkType._('elasticsearch');
@@ -172,21 +197,24 @@ final class LogsinkBaseVerboseSinkType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LogsinkBaseVerboseSinkType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LogsinkBaseVerboseSinkType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class LogsinkSchemaSinkType {
-
   final String value;
 
   const LogsinkSchemaSinkType._(this.value);
 
-  factory LogsinkSchemaSinkType.fromJson(String value) => LogsinkSchemaSinkType._(value);
+  factory LogsinkSchemaSinkType.fromJson(String value) =>
+      LogsinkSchemaSinkType._(value);
 
   static const rsyslog = LogsinkSchemaSinkType._('rsyslog');
   static const elasticsearch = LogsinkSchemaSinkType._('elasticsearch');
@@ -194,45 +222,52 @@ final class LogsinkSchemaSinkType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LogsinkSchemaSinkType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LogsinkSchemaSinkType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The sort direction. Omit to use the server default.
 final class LogsOrderByDirection {
-
   final String value;
 
   const LogsOrderByDirection._(this.value);
 
-  factory LogsOrderByDirection.fromJson(String value) => LogsOrderByDirection._(value);
+  factory LogsOrderByDirection.fromJson(String value) =>
+      LogsOrderByDirection._(value);
 
   static const sortDirectionAsc = LogsOrderByDirection._('SORT_DIRECTION_ASC');
-  static const sortDirectionDesc = LogsOrderByDirection._('SORT_DIRECTION_DESC');
+  static const sortDirectionDesc =
+      LogsOrderByDirection._('SORT_DIRECTION_DESC');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is LogsOrderByDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is LogsOrderByDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an arbitrary
 /// week day.
 final class MaintenancePolicyDay {
-
   final String value;
 
   const MaintenancePolicyDay._(this.value);
 
-  factory MaintenancePolicyDay.fromJson(String value) => MaintenancePolicyDay._(value);
+  factory MaintenancePolicyDay.fromJson(String value) =>
+      MaintenancePolicyDay._(value);
 
   static const any = MaintenancePolicyDay._('any');
   static const monday = MaintenancePolicyDay._('monday');
@@ -245,23 +280,26 @@ final class MaintenancePolicyDay {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MaintenancePolicyDay && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MaintenancePolicyDay && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The day of the maintenance window policy. May be one of `monday` through `sunday`, or `any` to indicate an arbitrary
 /// week day.
 final class MaintenancePolicyRequestDay {
-
   final String value;
 
   const MaintenancePolicyRequestDay._(this.value);
 
-  factory MaintenancePolicyRequestDay.fromJson(String value) => MaintenancePolicyRequestDay._(value);
+  factory MaintenancePolicyRequestDay.fromJson(String value) =>
+      MaintenancePolicyRequestDay._(value);
 
   static const any = MaintenancePolicyRequestDay._('any');
   static const monday = MaintenancePolicyRequestDay._('monday');
@@ -274,10 +312,13 @@ final class MaintenancePolicyRequestDay {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MaintenancePolicyRequestDay && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MaintenancePolicyRequestDay && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

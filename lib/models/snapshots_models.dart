@@ -10,25 +10,37 @@ class SnapshotsExisting implements SdkJsonModel {
 
   SnapshotsExisting Function({Snapshots? snapshot}) get copyWith => _copyWith;
 
-  SnapshotsExisting _copyWith({Object? snapshot = sdkOmittedValue}) => SnapshotsExisting(
-    snapshot: identical(snapshot, sdkOmittedValue) ? this.snapshot : snapshot as Snapshots?,
-  );
+  SnapshotsExisting _copyWith({Object? snapshot = sdkOmittedValue}) =>
+      SnapshotsExisting(
+        snapshot: identical(snapshot, sdkOmittedValue)
+            ? this.snapshot
+            : snapshot as Snapshots?,
+      );
 
-  factory SnapshotsExisting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SnapshotsExisting(
-    snapshot: json['snapshot'] != null ? Snapshots.fromJson(json['snapshot'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SnapshotsExisting.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SnapshotsExisting(
+            snapshot: json['snapshot'] != null
+                ? Snapshots.fromJson(json['snapshot'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshot case final value?) 'snapshot': value.toJson(),
-  };
+        if (snapshot case final value?) 'snapshot': value.toJson(),
+      };
 }
 
 sealed class SnapshotsGetSnapshotId extends SdkUnion {
   const SnapshotsGetSnapshotId();
   factory SnapshotsGetSnapshotId.fromJson(Object? json) {
-    if (json is String) { return SnapshotsGetSnapshotIdString(json); }
-    if (json is num) { return SnapshotsGetSnapshotIdInt(json.toInt()); }
+    if (json is String) {
+      return SnapshotsGetSnapshotIdString(json);
+    }
+    if (json is num) {
+      return SnapshotsGetSnapshotIdInt(json.toInt());
+    }
     throw FormatException("No variant matched for SnapshotsGetSnapshotId");
   }
 }
@@ -36,34 +48,39 @@ sealed class SnapshotsGetSnapshotId extends SdkUnion {
 final class SnapshotsGetSnapshotIdInt extends SnapshotsGetSnapshotId {
   final int value;
   const SnapshotsGetSnapshotIdInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class SnapshotsGetSnapshotIdString extends SnapshotsGetSnapshotId {
   final String value;
   const SnapshotsGetSnapshotIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class SnapshotsListResourceType {
-
   final String value;
 
   const SnapshotsListResourceType._(this.value);
 
-  factory SnapshotsListResourceType.fromJson(String value) => SnapshotsListResourceType._(value);
+  factory SnapshotsListResourceType.fromJson(String value) =>
+      SnapshotsListResourceType._(value);
 
   static const droplet = SnapshotsListResourceType._('droplet');
   static const volume = SnapshotsListResourceType._('volume');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SnapshotsListResourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SnapshotsListResourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class SnapshotsResponse implements SdkJsonModel {
@@ -83,25 +100,43 @@ class SnapshotsResponse implements SdkJsonModel {
     Object? snapshots = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => SnapshotsResponse(
-    snapshots: identical(snapshots, sdkOmittedValue) ? this.snapshots : snapshots as List<Snapshots>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      SnapshotsResponse(
+        snapshots: identical(snapshots, sdkOmittedValue)
+            ? this.snapshots
+            : snapshots as List<Snapshots>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory SnapshotsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SnapshotsResponse(
-    snapshots: (json['snapshots'] as List?)?.map((e) => Snapshots.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory SnapshotsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SnapshotsResponse(
+            snapshots: (json['snapshots'] as List?)
+                ?.map((e) => Snapshots.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (snapshots case final value?) 'snapshots': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (snapshots case final value?)
+          'snapshots': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

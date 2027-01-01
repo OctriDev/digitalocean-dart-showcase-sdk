@@ -9,20 +9,26 @@ class Autoscale implements SdkJsonModel {
 
   const Autoscale({this.autoscale});
 
-  Autoscale Function({DatabaseAutoscaleParams? autoscale}) get copyWith => _copyWith;
+  Autoscale Function({DatabaseAutoscaleParams? autoscale}) get copyWith =>
+      _copyWith;
 
   Autoscale _copyWith({Object? autoscale = sdkOmittedValue}) => Autoscale(
-    autoscale: identical(autoscale, sdkOmittedValue) ? this.autoscale : autoscale as DatabaseAutoscaleParams?,
-  );
+        autoscale: identical(autoscale, sdkOmittedValue)
+            ? this.autoscale
+            : autoscale as DatabaseAutoscaleParams?,
+      );
 
-  factory Autoscale.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Autoscale(
-    autoscale: json['autoscale'] != null ? DatabaseAutoscaleParams.fromJson(
-      json['autoscale'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory Autoscale.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Autoscale(
+        autoscale: json['autoscale'] != null
+            ? DatabaseAutoscaleParams.fromJson(
+                json['autoscale'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (autoscale case final value?) 'autoscale': value.toJson(),
-  };
+        if (autoscale case final value?) 'autoscale': value.toJson(),
+      };
 }

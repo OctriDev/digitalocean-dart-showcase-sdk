@@ -6,32 +6,46 @@ part of 'add_ons.dart';
 class AddonsPlan implements SdkJsonModel {
   /// ID of a given plan.
   final int id;
+
   /// ID of the app associated with this plan.
   final int appId;
+
   /// Display name for a given plan.
   final String displayName;
+
   /// Description of an app plan.
   final String? description;
+
   /// Slug identifier for the plan.
   final String slug;
+
   /// Price of a month's usage of the plan in US dollars.
   final int pricePerMonth;
+
   /// Indicates if the plan is currently active.
   final bool active;
+
   /// Current state of the plan.
   final AddonsPlanState state;
+
   /// List of features included in the plan.
   final List<AddonsFeature>? features;
+
   /// Timestamp when the plan was created.
   final String createdAt;
+
   /// Timestamp when the plan was last updated.
   final String updatedAt;
+
   /// Indicates if the plan is available for selection.
   final bool available;
+
   /// Unique identifier for the plan.
   final String uuid;
+
   /// Indicates if this plan is the default option for the app.
   final bool byDefault;
+
   /// List of dimensions associated with the plan, each with its own pricing.
   final List<AddonsDimensionWithPrice>? dimensions;
 
@@ -87,66 +101,101 @@ class AddonsPlan implements SdkJsonModel {
     Object? uuid = sdkOmittedValue,
     Object? byDefault = sdkOmittedValue,
     Object? dimensions = sdkOmittedValue,
-  }) => AddonsPlan(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
-    pricePerMonth: identical(pricePerMonth, sdkOmittedValue) ? this.pricePerMonth : pricePerMonth as int,
-    active: identical(active, sdkOmittedValue) ? this.active : active as bool,
-    state: identical(state, sdkOmittedValue) ? this.state : state as AddonsPlanState,
-    features: identical(features, sdkOmittedValue) ? this.features : features as List<AddonsFeature>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    available: identical(available, sdkOmittedValue) ? this.available : available as bool,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-    byDefault: identical(byDefault, sdkOmittedValue) ? this.byDefault : byDefault as bool,
-    dimensions: identical(
-      dimensions,
-      sdkOmittedValue,
-    ) ? this.dimensions : dimensions as List<AddonsDimensionWithPrice>?,
-  );
+  }) =>
+      AddonsPlan(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        appId: identical(appId, sdkOmittedValue) ? this.appId : appId as int,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String,
+        pricePerMonth: identical(pricePerMonth, sdkOmittedValue)
+            ? this.pricePerMonth
+            : pricePerMonth as int,
+        active:
+            identical(active, sdkOmittedValue) ? this.active : active as bool,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as AddonsPlanState,
+        features: identical(features, sdkOmittedValue)
+            ? this.features
+            : features as List<AddonsFeature>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        available: identical(available, sdkOmittedValue)
+            ? this.available
+            : available as bool,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+        byDefault: identical(byDefault, sdkOmittedValue)
+            ? this.byDefault
+            : byDefault as bool,
+        dimensions: identical(
+          dimensions,
+          sdkOmittedValue,
+        )
+            ? this.dimensions
+            : dimensions as List<AddonsDimensionWithPrice>?,
+      );
 
-  factory AddonsPlan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsPlan(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    appId: sdkRequired<int>((json['app_id'] as num?)?.toInt(), 'app_id'),
-    displayName: sdkRequired<String>(json['display_name'] as String?, 'display_name'),
-    description: json['description'] as String?,
-    slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
-    pricePerMonth: sdkRequired<int>((json['price_per_month'] as num?)?.toInt(), 'price_per_month'),
-    active: sdkRequired<bool>(json['active'] as bool?, 'active'),
-    state: sdkRequired<AddonsPlanState>(
-      json['state'] != null ? AddonsPlanState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    features: (json['features'] as List?)?.map((e) => AddonsFeature.fromJson(e as Map<String, dynamic>)).toList(),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    available: sdkRequired<bool>(json['available'] as bool?, 'available'),
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-    byDefault: sdkRequired<bool>(json['by_default'] as bool?, 'by_default'),
-    dimensions: (json['dimensions'] as List?)?.map(
-      (e) => AddonsDimensionWithPrice.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AddonsPlan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AddonsPlan(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        appId: sdkRequired<int>((json['app_id'] as num?)?.toInt(), 'app_id'),
+        displayName: sdkRequired<String>(
+            json['display_name'] as String?, 'display_name'),
+        description: json['description'] as String?,
+        slug: sdkRequired<String>(json['slug'] as String?, 'slug'),
+        pricePerMonth: sdkRequired<int>(
+            (json['price_per_month'] as num?)?.toInt(), 'price_per_month'),
+        active: sdkRequired<bool>(json['active'] as bool?, 'active'),
+        state: sdkRequired<AddonsPlanState>(
+          json['state'] != null
+              ? AddonsPlanState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+        features: (json['features'] as List?)
+            ?.map((e) => AddonsFeature.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        available: sdkRequired<bool>(json['available'] as bool?, 'available'),
+        uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+        byDefault: sdkRequired<bool>(json['by_default'] as bool?, 'by_default'),
+        dimensions: (json['dimensions'] as List?)
+            ?.map((e) =>
+                AddonsDimensionWithPrice.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'app_id': appId,
-    'display_name': displayName,
-    if (description case final value?) 'description': value,
-    'slug': slug,
-    'price_per_month': pricePerMonth,
-    'active': active,
-    'state': state.toJson(),
-    if (features case final value?) 'features': value.map((item) => item.toJson()).toList(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    'available': available,
-    'uuid': uuid,
-    'by_default': byDefault,
-    if (dimensions case final value?) 'dimensions': value.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'app_id': appId,
+        'display_name': displayName,
+        if (description case final value?) 'description': value,
+        'slug': slug,
+        'price_per_month': pricePerMonth,
+        'active': active,
+        'state': state.toJson(),
+        if (features case final value?)
+          'features': value.map((item) => item.toJson()).toList(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        'available': available,
+        'uuid': uuid,
+        'by_default': byDefault,
+        if (dimensions case final value?)
+          'dimensions': value.map((item) => item.toJson()).toList(),
+      };
 }

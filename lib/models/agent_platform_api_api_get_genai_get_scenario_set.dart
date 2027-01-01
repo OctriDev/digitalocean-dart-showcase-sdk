@@ -10,20 +10,28 @@ class ApiGetScenarioSetOutput implements SdkJsonModel {
 
   const ApiGetScenarioSetOutput({this.scenarioSet});
 
-  ApiGetScenarioSetOutput Function({ApiScenarioSet? scenarioSet}) get copyWith => _copyWith;
+  ApiGetScenarioSetOutput Function({ApiScenarioSet? scenarioSet})
+      get copyWith => _copyWith;
 
-  ApiGetScenarioSetOutput _copyWith({Object? scenarioSet = sdkOmittedValue}) => ApiGetScenarioSetOutput(
-    scenarioSet: identical(scenarioSet, sdkOmittedValue) ? this.scenarioSet : scenarioSet as ApiScenarioSet?,
-  );
+  ApiGetScenarioSetOutput _copyWith({Object? scenarioSet = sdkOmittedValue}) =>
+      ApiGetScenarioSetOutput(
+        scenarioSet: identical(scenarioSet, sdkOmittedValue)
+            ? this.scenarioSet
+            : scenarioSet as ApiScenarioSet?,
+      );
 
-  factory ApiGetScenarioSetOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetScenarioSetOutput(
-    scenarioSet: json['scenario_set'] != null ? ApiScenarioSet.fromJson(
-      json['scenario_set'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiGetScenarioSetOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetScenarioSetOutput(
+            scenarioSet: json['scenario_set'] != null
+                ? ApiScenarioSet.fromJson(
+                    json['scenario_set'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioSet case final value?) 'scenario_set': value.toJson(),
-  };
+        if (scenarioSet case final value?) 'scenario_set': value.toJson(),
+      };
 }

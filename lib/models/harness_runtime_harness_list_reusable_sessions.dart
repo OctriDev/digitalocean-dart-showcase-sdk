@@ -8,6 +8,7 @@ part of 'harness_runtime.dart';
 class ReusableSession implements SdkJsonModel {
   final String? sessionId;
   final String? name;
+
   /// AgentKind identifies what runs inside the session sandbox. CreateSession accepts CLAUDE_CODE, OPENCODE, CODEX_CLI,
   /// CURSOR_CLI, OPENAI_CODEX, LANGGRAPH, and CREWAI (the supported set is overridable via
   /// HARNESS_SUPPORTED_AGENT_KINDS); other values are rejected with 400. AGENT_KIND_OPENAI_CODEX is the OpenAI
@@ -16,6 +17,7 @@ class ReusableSession implements SdkJsonModel {
   /// bakes no agent code, so spec.env must supply FRAMEWORK_REPO and FRAMEWORK_REPO_SHA; a Crew kickoff is one-shot and
   /// exposes no HITL surface. CREWAI is additionally gated per team and returns 400 for teams it is not enabled for.
   final AgentKind? agentKind;
+
   /// SessionStatus is the lifecycle state of the sandbox + agent pair. SESSION_STATUS_ALL is a ListSessions
   /// status-filter value only -- no session is ever actually in this status. SESSION_STATUS_LOCKED is reserved for
   /// internal use and never appears in an end-user-facing response.
@@ -23,7 +25,13 @@ class ReusableSession implements SdkJsonModel {
   final String? createdAt;
   final String? lastEventAt;
 
-  const ReusableSession({this.sessionId, this.name, this.agentKind, this.status, this.createdAt, this.lastEventAt});
+  const ReusableSession(
+      {this.sessionId,
+      this.name,
+      this.agentKind,
+      this.status,
+      this.createdAt,
+      this.lastEventAt});
 
   ReusableSession Function({
     String? sessionId,
@@ -41,31 +49,48 @@ class ReusableSession implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? lastEventAt = sdkOmittedValue,
-  }) => ReusableSession(
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    agentKind: identical(agentKind, sdkOmittedValue) ? this.agentKind : agentKind as AgentKind?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as SessionStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    lastEventAt: identical(lastEventAt, sdkOmittedValue) ? this.lastEventAt : lastEventAt as String?,
-  );
+  }) =>
+      ReusableSession(
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        agentKind: identical(agentKind, sdkOmittedValue)
+            ? this.agentKind
+            : agentKind as AgentKind?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as SessionStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        lastEventAt: identical(lastEventAt, sdkOmittedValue)
+            ? this.lastEventAt
+            : lastEventAt as String?,
+      );
 
-  factory ReusableSession.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReusableSession(
-    sessionId: json['session_id'] as String?,
-    name: json['name'] as String?,
-    agentKind: json['agent_kind'] != null ? AgentKind.fromJson(json['agent_kind'] as String) : null,
-    status: json['status'] != null ? SessionStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    lastEventAt: json['last_event_at'] as String?,
-  ), json);
+  factory ReusableSession.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReusableSession(
+        sessionId: json['session_id'] as String?,
+        name: json['name'] as String?,
+        agentKind: json['agent_kind'] != null
+            ? AgentKind.fromJson(json['agent_kind'] as String)
+            : null,
+        status: json['status'] != null
+            ? SessionStatus.fromJson(json['status'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        lastEventAt: json['last_event_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sessionId case final value?) 'session_id': value,
-    if (name case final value?) 'name': value,
-    if (agentKind case final value?) 'agent_kind': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (lastEventAt case final value?) 'last_event_at': value,
-  };
+        if (sessionId case final value?) 'session_id': value,
+        if (name case final value?) 'name': value,
+        if (agentKind case final value?) 'agent_kind': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (lastEventAt case final value?) 'last_event_at': value,
+      };
 }

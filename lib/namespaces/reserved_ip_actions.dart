@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class ReservedIpActionsNamespace {
   final ClientConfig _config;
   ReservedIpActionsNamespace(ClientConfig config) : _config = config;
+
   /// To retrieve all actions that have been executed on a reserved IP, send a GET request to
   /// `/v2/reserved_ips/$RESERVED_IP/actions`.
   Future<ReservedIpActions> list(
@@ -49,5 +50,4 @@ class ReservedIpActionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

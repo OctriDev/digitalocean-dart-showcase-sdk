@@ -7,39 +7,56 @@ part of 'agent_platform_api_api_agent.dart';
 class ApiAgentTemplate implements SdkJsonModel {
   /// The agent template's creation date
   final String? createdAt;
+
   /// Deprecated - Use summary instead
   final String? description;
+
   /// List of guardrails associated with the agent template
   final List<ApiAgentTemplateGuardrail>? guardrails;
+
   /// Instructions for the agent template
   final String? instruction;
+
   /// The 'k' value for the agent template
   final int? k;
+
   /// List of knowledge bases associated with the agent template
   final List<ApiKnowledgeBase>? knowledgeBases;
+
   /// The long description of the agent template
   final String? longDescription;
+
   /// The max_tokens setting for the agent template
   final int? maxTokens;
+
   /// Description of a Model
   final ApiModel? model;
+
   /// Name of the agent template
   final String? name;
+
   /// The short description of the agent template
   final String? shortDescription;
+
   /// The summary of the agent template
   final String? summary;
+
   /// List of tags associated with the agent template
   final List<String>? tags;
+
   /// The temperature setting for the agent template
   final double? temperature;
+
   /// - AGENT_TEMPLATE_TYPE_STANDARD: The standard agent template
   ///  - AGENT_TEMPLATE_TYPE_ONE_CLICK: The one click agent template
   final ApiAgentTemplateType? templateType;
+
   /// The top_p setting for the agent template
   final double? topP;
+
   /// The agent template's last updated date
   final String? updatedAt;
+
   /// Unique id
   final String? uuid;
 
@@ -104,80 +121,119 @@ class ApiAgentTemplate implements SdkJsonModel {
     Object? topP = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiAgentTemplate(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    guardrails: identical(
-      guardrails,
-      sdkOmittedValue,
-    ) ? this.guardrails : guardrails as List<ApiAgentTemplateGuardrail>?,
-    instruction: identical(instruction, sdkOmittedValue) ? this.instruction : instruction as String?,
-    k: identical(k, sdkOmittedValue) ? this.k : k as int?,
-    knowledgeBases: identical(
-      knowledgeBases,
-      sdkOmittedValue,
-    ) ? this.knowledgeBases : knowledgeBases as List<ApiKnowledgeBase>?,
-    longDescription: identical(longDescription, sdkOmittedValue) ? this.longDescription : longDescription as String?,
-    maxTokens: identical(maxTokens, sdkOmittedValue) ? this.maxTokens : maxTokens as int?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as ApiModel?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    shortDescription: identical(
-      shortDescription,
-      sdkOmittedValue,
-    ) ? this.shortDescription : shortDescription as String?,
-    summary: identical(summary, sdkOmittedValue) ? this.summary : summary as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    temperature: identical(temperature, sdkOmittedValue) ? this.temperature : temperature as double?,
-    templateType: identical(templateType, sdkOmittedValue) ? this.templateType : templateType as ApiAgentTemplateType?,
-    topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiAgentTemplate(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        guardrails: identical(
+          guardrails,
+          sdkOmittedValue,
+        )
+            ? this.guardrails
+            : guardrails as List<ApiAgentTemplateGuardrail>?,
+        instruction: identical(instruction, sdkOmittedValue)
+            ? this.instruction
+            : instruction as String?,
+        k: identical(k, sdkOmittedValue) ? this.k : k as int?,
+        knowledgeBases: identical(
+          knowledgeBases,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBases
+            : knowledgeBases as List<ApiKnowledgeBase>?,
+        longDescription: identical(longDescription, sdkOmittedValue)
+            ? this.longDescription
+            : longDescription as String?,
+        maxTokens: identical(maxTokens, sdkOmittedValue)
+            ? this.maxTokens
+            : maxTokens as int?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as ApiModel?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        shortDescription: identical(
+          shortDescription,
+          sdkOmittedValue,
+        )
+            ? this.shortDescription
+            : shortDescription as String?,
+        summary: identical(summary, sdkOmittedValue)
+            ? this.summary
+            : summary as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        temperature: identical(temperature, sdkOmittedValue)
+            ? this.temperature
+            : temperature as double?,
+        templateType: identical(templateType, sdkOmittedValue)
+            ? this.templateType
+            : templateType as ApiAgentTemplateType?,
+        topP: identical(topP, sdkOmittedValue) ? this.topP : topP as double?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiAgentTemplate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentTemplate(
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    guardrails: (json['guardrails'] as List?)?.map(
-      (e) => ApiAgentTemplateGuardrail.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    instruction: json['instruction'] as String?,
-    k: (json['k'] as num?)?.toInt(),
-    knowledgeBases: (json['knowledge_bases'] as List?)?.map(
-      (e) => ApiKnowledgeBase.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    longDescription: json['long_description'] as String?,
-    maxTokens: (json['max_tokens'] as num?)?.toInt(),
-    model: json['model'] != null ? ApiModel.fromJson(json['model'] as Map<String, dynamic>) : null,
-    name: json['name'] as String?,
-    shortDescription: json['short_description'] as String?,
-    summary: json['summary'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    temperature: (json['temperature'] as num?)?.toDouble(),
-    templateType: json['template_type'] != null ? ApiAgentTemplateType.fromJson(json['template_type'] as String) : null,
-    topP: (json['top_p'] as num?)?.toDouble(),
-    updatedAt: json['updated_at'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiAgentTemplate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiAgentTemplate(
+            createdAt: json['created_at'] as String?,
+            description: json['description'] as String?,
+            guardrails: (json['guardrails'] as List?)
+                ?.map((e) => ApiAgentTemplateGuardrail.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            instruction: json['instruction'] as String?,
+            k: (json['k'] as num?)?.toInt(),
+            knowledgeBases: (json['knowledge_bases'] as List?)
+                ?.map(
+                    (e) => ApiKnowledgeBase.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            longDescription: json['long_description'] as String?,
+            maxTokens: (json['max_tokens'] as num?)?.toInt(),
+            model: json['model'] != null
+                ? ApiModel.fromJson(json['model'] as Map<String, dynamic>)
+                : null,
+            name: json['name'] as String?,
+            shortDescription: json['short_description'] as String?,
+            summary: json['summary'] as String?,
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            temperature: (json['temperature'] as num?)?.toDouble(),
+            templateType: json['template_type'] != null
+                ? ApiAgentTemplateType.fromJson(json['template_type'] as String)
+                : null,
+            topP: (json['top_p'] as num?)?.toDouble(),
+            updatedAt: json['updated_at'] as String?,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (description case final value?) 'description': value,
-    if (guardrails case final value?) 'guardrails': value.map((item) => item.toJson()).toList(),
-    if (instruction case final value?) 'instruction': value,
-    if (k case final value?) 'k': value,
-    if (knowledgeBases case final value?) 'knowledge_bases': value.map((item) => item.toJson()).toList(),
-    if (longDescription case final value?) 'long_description': value,
-    if (maxTokens case final value?) 'max_tokens': value,
-    if (model case final value?) 'model': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (shortDescription case final value?) 'short_description': value,
-    if (summary case final value?) 'summary': value,
-    if (tags case final value?) 'tags': value,
-    if (temperature case final value?) 'temperature': value,
-    if (templateType case final value?) 'template_type': value.toJson(),
-    if (topP case final value?) 'top_p': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (description case final value?) 'description': value,
+        if (guardrails case final value?)
+          'guardrails': value.map((item) => item.toJson()).toList(),
+        if (instruction case final value?) 'instruction': value,
+        if (k case final value?) 'k': value,
+        if (knowledgeBases case final value?)
+          'knowledge_bases': value.map((item) => item.toJson()).toList(),
+        if (longDescription case final value?) 'long_description': value,
+        if (maxTokens case final value?) 'max_tokens': value,
+        if (model case final value?) 'model': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (shortDescription case final value?) 'short_description': value,
+        if (summary case final value?) 'summary': value,
+        if (tags case final value?) 'tags': value,
+        if (temperature case final value?) 'temperature': value,
+        if (templateType case final value?) 'template_type': value.toJson(),
+        if (topP case final value?) 'top_p': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

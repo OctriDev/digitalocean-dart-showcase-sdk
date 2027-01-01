@@ -8,8 +8,10 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelPricingInterval implements SdkJsonModel {
   /// End of the interval, exclusive. Always on the hour.
   final String? endTime;
+
   /// Pricing per million tokens (aligns with existing ModelPrice pattern)
   final ApiModelPricing? prices;
+
   /// Start of the interval, inclusive. Always on the hour.
   final String? startTime;
 
@@ -25,22 +27,35 @@ class ApiModelPricingInterval implements SdkJsonModel {
     Object? endTime = sdkOmittedValue,
     Object? prices = sdkOmittedValue,
     Object? startTime = sdkOmittedValue,
-  }) => ApiModelPricingInterval(
-    endTime: identical(endTime, sdkOmittedValue) ? this.endTime : endTime as String?,
-    prices: identical(prices, sdkOmittedValue) ? this.prices : prices as ApiModelPricing?,
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as String?,
-  );
+  }) =>
+      ApiModelPricingInterval(
+        endTime: identical(endTime, sdkOmittedValue)
+            ? this.endTime
+            : endTime as String?,
+        prices: identical(prices, sdkOmittedValue)
+            ? this.prices
+            : prices as ApiModelPricing?,
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as String?,
+      );
 
-  factory ApiModelPricingInterval.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelPricingInterval(
-    endTime: json['end_time'] as String?,
-    prices: json['prices'] != null ? ApiModelPricing.fromJson(json['prices'] as Map<String, dynamic>) : null,
-    startTime: json['start_time'] as String?,
-  ), json);
+  factory ApiModelPricingInterval.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelPricingInterval(
+            endTime: json['end_time'] as String?,
+            prices: json['prices'] != null
+                ? ApiModelPricing.fromJson(
+                    json['prices'] as Map<String, dynamic>)
+                : null,
+            startTime: json['start_time'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (endTime case final value?) 'end_time': value,
-    if (prices case final value?) 'prices': value.toJson(),
-    if (startTime case final value?) 'start_time': value,
-  };
+        if (endTime case final value?) 'end_time': value,
+        if (prices case final value?) 'prices': value.toJson(),
+        if (startTime case final value?) 'start_time': value,
+      };
 }

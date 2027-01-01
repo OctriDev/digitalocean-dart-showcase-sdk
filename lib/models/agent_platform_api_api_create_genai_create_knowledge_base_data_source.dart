@@ -9,10 +9,13 @@ class ApiCreateKnowledgeBaseDataSourceInputPublic implements SdkJsonModel {
   final ApiAWSDataSource? awsDataSource;
   final ApiChunkingAlgorithm? chunkingAlgorithm;
   final ApiChunkingOptions? chunkingOptions;
+
   /// Knowledge base id
   final String? knowledgeBaseUuid;
+
   /// Spaces Bucket Data Source
   final ApiSpacesDataSource? spacesDataSource;
+
   /// WebCrawlerDataSource
   final ApiWebCrawlerDataSource? webCrawlerDataSource;
 
@@ -41,59 +44,84 @@ class ApiCreateKnowledgeBaseDataSourceInputPublic implements SdkJsonModel {
     Object? knowledgeBaseUuid = sdkOmittedValue,
     Object? spacesDataSource = sdkOmittedValue,
     Object? webCrawlerDataSource = sdkOmittedValue,
-  }) => ApiCreateKnowledgeBaseDataSourceInputPublic(
-    awsDataSource: identical(awsDataSource, sdkOmittedValue) ? this.awsDataSource : awsDataSource as ApiAWSDataSource?,
-    chunkingAlgorithm: identical(
-      chunkingAlgorithm,
-      sdkOmittedValue,
-    ) ? this.chunkingAlgorithm : chunkingAlgorithm as ApiChunkingAlgorithm?,
-    chunkingOptions: identical(
-      chunkingOptions,
-      sdkOmittedValue,
-    ) ? this.chunkingOptions : chunkingOptions as ApiChunkingOptions?,
-    knowledgeBaseUuid: identical(
-      knowledgeBaseUuid,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseUuid : knowledgeBaseUuid as String?,
-    spacesDataSource: identical(
-      spacesDataSource,
-      sdkOmittedValue,
-    ) ? this.spacesDataSource : spacesDataSource as ApiSpacesDataSource?,
-    webCrawlerDataSource: identical(
-      webCrawlerDataSource,
-      sdkOmittedValue,
-    ) ? this.webCrawlerDataSource : webCrawlerDataSource as ApiWebCrawlerDataSource?,
-  );
+  }) =>
+      ApiCreateKnowledgeBaseDataSourceInputPublic(
+        awsDataSource: identical(awsDataSource, sdkOmittedValue)
+            ? this.awsDataSource
+            : awsDataSource as ApiAWSDataSource?,
+        chunkingAlgorithm: identical(
+          chunkingAlgorithm,
+          sdkOmittedValue,
+        )
+            ? this.chunkingAlgorithm
+            : chunkingAlgorithm as ApiChunkingAlgorithm?,
+        chunkingOptions: identical(
+          chunkingOptions,
+          sdkOmittedValue,
+        )
+            ? this.chunkingOptions
+            : chunkingOptions as ApiChunkingOptions?,
+        knowledgeBaseUuid: identical(
+          knowledgeBaseUuid,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseUuid
+            : knowledgeBaseUuid as String?,
+        spacesDataSource: identical(
+          spacesDataSource,
+          sdkOmittedValue,
+        )
+            ? this.spacesDataSource
+            : spacesDataSource as ApiSpacesDataSource?,
+        webCrawlerDataSource: identical(
+          webCrawlerDataSource,
+          sdkOmittedValue,
+        )
+            ? this.webCrawlerDataSource
+            : webCrawlerDataSource as ApiWebCrawlerDataSource?,
+      );
 
-  factory ApiCreateKnowledgeBaseDataSourceInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateKnowledgeBaseDataSourceInputPublic(
-    awsDataSource: json['aws_data_source'] != null ? ApiAWSDataSource.fromJson(
-      json['aws_data_source'] as Map<String, dynamic>
-    ) : null,
-    chunkingAlgorithm: json['chunking_algorithm'] != null
-      ? ApiChunkingAlgorithm.fromJson(json['chunking_algorithm'] as String)
-      : null,
-    chunkingOptions: json['chunking_options'] != null ? ApiChunkingOptions.fromJson(
-      json['chunking_options'] as Map<String, dynamic>
-    ) : null,
-    knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
-    spacesDataSource: json['spaces_data_source'] != null ? ApiSpacesDataSource.fromJson(
-      json['spaces_data_source'] as Map<String, dynamic>
-    ) : null,
-    webCrawlerDataSource: json['web_crawler_data_source'] != null ? ApiWebCrawlerDataSource.fromJson(
-      json['web_crawler_data_source'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiCreateKnowledgeBaseDataSourceInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateKnowledgeBaseDataSourceInputPublic(
+            awsDataSource: json['aws_data_source'] != null
+                ? ApiAWSDataSource.fromJson(
+                    json['aws_data_source'] as Map<String, dynamic>)
+                : null,
+            chunkingAlgorithm: json['chunking_algorithm'] != null
+                ? ApiChunkingAlgorithm.fromJson(
+                    json['chunking_algorithm'] as String)
+                : null,
+            chunkingOptions: json['chunking_options'] != null
+                ? ApiChunkingOptions.fromJson(
+                    json['chunking_options'] as Map<String, dynamic>)
+                : null,
+            knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
+            spacesDataSource: json['spaces_data_source'] != null
+                ? ApiSpacesDataSource.fromJson(
+                    json['spaces_data_source'] as Map<String, dynamic>)
+                : null,
+            webCrawlerDataSource: json['web_crawler_data_source'] != null
+                ? ApiWebCrawlerDataSource.fromJson(
+                    json['web_crawler_data_source'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (awsDataSource case final value?) 'aws_data_source': value.toJson(),
-    if (chunkingAlgorithm case final value?) 'chunking_algorithm': value.toJson(),
-    if (chunkingOptions case final value?) 'chunking_options': value.toJson(),
-    if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
-    if (spacesDataSource case final value?) 'spaces_data_source': value.toJson(),
-    if (webCrawlerDataSource case final value?) 'web_crawler_data_source': value.toJson(),
-  };
+        if (awsDataSource case final value?) 'aws_data_source': value.toJson(),
+        if (chunkingAlgorithm case final value?)
+          'chunking_algorithm': value.toJson(),
+        if (chunkingOptions case final value?)
+          'chunking_options': value.toJson(),
+        if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
+        if (spacesDataSource case final value?)
+          'spaces_data_source': value.toJson(),
+        if (webCrawlerDataSource case final value?)
+          'web_crawler_data_source': value.toJson(),
+      };
 }
 
 /// Information about a newly created knowldege base data source
@@ -103,28 +131,35 @@ class ApiCreateKnowledgeBaseDataSourceOutput implements SdkJsonModel {
 
   const ApiCreateKnowledgeBaseDataSourceOutput({this.knowledgeBaseDataSource});
 
-  ApiCreateKnowledgeBaseDataSourceOutput Function({
-    ApiKnowledgeBaseDataSource? knowledgeBaseDataSource
-  }) get copyWith => _copyWith;
+  ApiCreateKnowledgeBaseDataSourceOutput Function(
+          {ApiKnowledgeBaseDataSource? knowledgeBaseDataSource})
+      get copyWith => _copyWith;
 
-  ApiCreateKnowledgeBaseDataSourceOutput _copyWith({
-    Object? knowledgeBaseDataSource = sdkOmittedValue
-  }) => ApiCreateKnowledgeBaseDataSourceOutput(
-    knowledgeBaseDataSource: identical(
-      knowledgeBaseDataSource,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseDataSource : knowledgeBaseDataSource as ApiKnowledgeBaseDataSource?,
-  );
+  ApiCreateKnowledgeBaseDataSourceOutput _copyWith(
+          {Object? knowledgeBaseDataSource = sdkOmittedValue}) =>
+      ApiCreateKnowledgeBaseDataSourceOutput(
+        knowledgeBaseDataSource: identical(
+          knowledgeBaseDataSource,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseDataSource
+            : knowledgeBaseDataSource as ApiKnowledgeBaseDataSource?,
+      );
 
-  factory ApiCreateKnowledgeBaseDataSourceOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateKnowledgeBaseDataSourceOutput(
-    knowledgeBaseDataSource: json['knowledge_base_data_source'] != null ? ApiKnowledgeBaseDataSource.fromJson(
-      json['knowledge_base_data_source'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiCreateKnowledgeBaseDataSourceOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateKnowledgeBaseDataSourceOutput(
+            knowledgeBaseDataSource: json['knowledge_base_data_source'] != null
+                ? ApiKnowledgeBaseDataSource.fromJson(
+                    json['knowledge_base_data_source'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (knowledgeBaseDataSource case final value?) 'knowledge_base_data_source': value.toJson(),
-  };
+        if (knowledgeBaseDataSource case final value?)
+          'knowledge_base_data_source': value.toJson(),
+      };
 }

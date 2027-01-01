@@ -11,17 +11,21 @@ class ExistingVpc implements SdkJsonModel {
   ExistingVpc Function({Vpc? vpc}) get copyWith => _copyWith;
 
   ExistingVpc _copyWith({Object? vpc = sdkOmittedValue}) => ExistingVpc(
-    vpc: identical(vpc, sdkOmittedValue) ? this.vpc : vpc as Vpc?,
-  );
+        vpc: identical(vpc, sdkOmittedValue) ? this.vpc : vpc as Vpc?,
+      );
 
-  factory ExistingVpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingVpc(
-    vpc: json['vpc'] != null ? Vpc.fromJson(json['vpc'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingVpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExistingVpc(
+        vpc: json['vpc'] != null
+            ? Vpc.fromJson(json['vpc'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpc case final value?) 'vpc': value.toJson(),
-  };
+        if (vpc case final value?) 'vpc': value.toJson(),
+      };
 }
 
 // Urn2 = String
@@ -29,29 +33,44 @@ class ExistingVpc implements SdkJsonModel {
 class Vpc implements SdkJsonModel {
   /// The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.
   final String? name;
+
   /// A free-form text field for describing the VPC's purpose. It may be a maximum of 255 characters.
   final String? description;
+
   /// The slug identifier for the region where the VPC will be created.
   final String? region;
+
   /// The range of IP addresses in the VPC in CIDR notation. Network ranges cannot overlap with other networks in the
   /// same account and must be in range of private addresses as defined in RFC1918. It may not be smaller than `/28` nor
   /// larger than `/16`. If no IP range is specified, a `/20` network range is generated that won't conflict with other
   /// VPC networks in your account.
   final String? ipRange;
+
   /// A boolean value indicating whether or not the VPC is the default network for the region. All applicable resources
   /// are placed into the default VPC network unless otherwise specified during their creation. The `default` field
   /// cannot be unset from `true`. If you want to set a new default VPC network, update the `default` field of another
   /// VPC network in the same region. The previous network's `default` field will be set to `false` when a new default
   /// VPC has been defined.
   final bool? default_;
+
   /// A unique ID that can be used to identify and reference the VPC.
   final String? id;
+
   /// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
   final String? urn;
+
   /// A time value given in ISO8601 combined date and time format.
   final String? createdAt;
 
-  const Vpc({this.name, this.description, this.region, this.ipRange, this.default_, this.id, this.urn, this.createdAt});
+  const Vpc(
+      {this.name,
+      this.description,
+      this.region,
+      this.ipRange,
+      this.default_,
+      this.id,
+      this.urn,
+      this.createdAt});
 
   Vpc Function({
     String? name,
@@ -73,80 +92,102 @@ class Vpc implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? urn = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => Vpc(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    ipRange: identical(ipRange, sdkOmittedValue) ? this.ipRange : ipRange as String?,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      Vpc(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        ipRange: identical(ipRange, sdkOmittedValue)
+            ? this.ipRange
+            : ipRange as String?,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory Vpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Vpc(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    region: json['region'] as String?,
-    ipRange: json['ip_range'] as String?,
-    default_: json['default'] as bool?,
-    id: json['id'] as String?,
-    urn: json['urn'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory Vpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Vpc(
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+        region: json['region'] as String?,
+        ipRange: json['ip_range'] as String?,
+        default_: json['default'] as bool?,
+        id: json['id'] as String?,
+        urn: json['urn'] as String?,
+        createdAt: json['created_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (region case final value?) 'region': value,
-    if (ipRange case final value?) 'ip_range': value,
-    if (default_ case final value?) 'default': value,
-    if (id case final value?) 'id': value,
-    if (urn case final value?) 'urn': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (region case final value?) 'region': value,
+        if (ipRange case final value?) 'ip_range': value,
+        if (default_ case final value?) 'default': value,
+        if (id case final value?) 'id': value,
+        if (urn case final value?) 'urn': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class VpcBase implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the VPC.
   final String? id;
+
   /// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
   final String? urn;
+
   /// A time value given in ISO8601 combined date and time format.
   final String? createdAt;
 
   const VpcBase({this.id, this.urn, this.createdAt});
 
-  VpcBase Function({String? id, String? urn, String? createdAt}) get copyWith => _copyWith;
+  VpcBase Function({String? id, String? urn, String? createdAt}) get copyWith =>
+      _copyWith;
 
   VpcBase _copyWith({
     Object? id = sdkOmittedValue,
     Object? urn = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => VpcBase(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      VpcBase(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory VpcBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcBase(
-    id: json['id'] as String?,
-    urn: json['urn'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory VpcBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcBase(
+        id: json['id'] as String?,
+        urn: json['urn'] as String?,
+        createdAt: json['created_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (urn case final value?) 'urn': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (urn case final value?) 'urn': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 class VpcCreate implements SdkJsonModel {
   /// The slug identifier for the region where the VPC will be created.
   final String? region;
+
   /// The range of IP addresses in the VPC in CIDR notation. Network ranges cannot overlap with other networks in the
   /// same account and must be in range of private addresses as defined in RFC1918. It may not be smaller than `/28` nor
   /// larger than `/16`. If no IP range is specified, a `/20` network range is generated that won't conflict with other
@@ -155,23 +196,33 @@ class VpcCreate implements SdkJsonModel {
 
   const VpcCreate({this.region, this.ipRange});
 
-  VpcCreate Function({String? region, String? ipRange}) get copyWith => _copyWith;
+  VpcCreate Function({String? region, String? ipRange}) get copyWith =>
+      _copyWith;
 
-  VpcCreate _copyWith({Object? region = sdkOmittedValue, Object? ipRange = sdkOmittedValue}) => VpcCreate(
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    ipRange: identical(ipRange, sdkOmittedValue) ? this.ipRange : ipRange as String?,
-  );
+  VpcCreate _copyWith(
+          {Object? region = sdkOmittedValue,
+          Object? ipRange = sdkOmittedValue}) =>
+      VpcCreate(
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        ipRange: identical(ipRange, sdkOmittedValue)
+            ? this.ipRange
+            : ipRange as String?,
+      );
 
-  factory VpcCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcCreate(
-    region: json['region'] as String?,
-    ipRange: json['ip_range'] as String?,
-  ), json);
+  factory VpcCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcCreate(
+        region: json['region'] as String?,
+        ipRange: json['ip_range'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (region case final value?) 'region': value,
-    if (ipRange case final value?) 'ip_range': value,
-  };
+        if (region case final value?) 'region': value,
+        if (ipRange case final value?) 'ip_range': value,
+      };
 }
 
 class VpcDefault implements SdkJsonModel {
@@ -187,17 +238,21 @@ class VpcDefault implements SdkJsonModel {
   VpcDefault Function({bool? default_}) get copyWith => _copyWith;
 
   VpcDefault _copyWith({Object? default_ = sdkOmittedValue}) => VpcDefault(
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-  );
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+      );
 
-  factory VpcDefault.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcDefault(
-    default_: json['default'] as bool?,
-  ), json);
+  factory VpcDefault.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcDefault(
+        default_: json['default'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (default_ case final value?) 'default': value,
-  };
+        if (default_ case final value?) 'default': value,
+      };
 }
 
 class VpcPeeringResponse implements SdkJsonModel {
@@ -207,43 +262,60 @@ class VpcPeeringResponse implements SdkJsonModel {
 
   VpcPeeringResponse Function({VpcPeering? peering}) get copyWith => _copyWith;
 
-  VpcPeeringResponse _copyWith({Object? peering = sdkOmittedValue}) => VpcPeeringResponse(
-    peering: identical(peering, sdkOmittedValue) ? this.peering : peering as VpcPeering?,
-  );
+  VpcPeeringResponse _copyWith({Object? peering = sdkOmittedValue}) =>
+      VpcPeeringResponse(
+        peering: identical(peering, sdkOmittedValue)
+            ? this.peering
+            : peering as VpcPeering?,
+      );
 
-  factory VpcPeeringResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcPeeringResponse(
-    peering: json['peering'] != null ? VpcPeering.fromJson(json['peering'] as Map<String, dynamic>) : null,
-  ), json);
+  factory VpcPeeringResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcPeeringResponse(
+            peering: json['peering'] != null
+                ? VpcPeering.fromJson(json['peering'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (peering case final value?) 'peering': value.toJson(),
-  };
+        if (peering case final value?) 'peering': value.toJson(),
+      };
 }
 
 class VpcUpdatable implements SdkJsonModel {
   /// The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.
   final String? name;
+
   /// A free-form text field for describing the VPC's purpose. It may be a maximum of 255 characters.
   final String? description;
 
   const VpcUpdatable({this.name, this.description});
 
-  VpcUpdatable Function({String? name, String? description}) get copyWith => _copyWith;
+  VpcUpdatable Function({String? name, String? description}) get copyWith =>
+      _copyWith;
 
-  VpcUpdatable _copyWith({Object? name = sdkOmittedValue, Object? description = sdkOmittedValue}) => VpcUpdatable(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  VpcUpdatable _copyWith(
+          {Object? name = sdkOmittedValue,
+          Object? description = sdkOmittedValue}) =>
+      VpcUpdatable(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory VpcUpdatable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcUpdatable(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-  ), json);
+  factory VpcUpdatable.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcUpdatable(
+        name: json['name'] as String?,
+        description: json['description'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-  };
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+      };
 }

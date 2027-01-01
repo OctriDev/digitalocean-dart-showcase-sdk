@@ -7,19 +7,26 @@ part of 'agent_platform_api_api_evaluation.dart';
 class ApiEvaluationTraceSpan implements SdkJsonModel {
   /// When the span was created
   final String? createdAt;
+
   /// Input data for the span (flexible structure - can be messages array, string, etc.)
   final Map<String, dynamic>? input;
+
   /// Name/identifier for the span
   final String? name;
+
   /// Output data from the span (flexible structure - can be message, string, etc.)
   final Map<String, dynamic>? output;
+
   /// Any retriever span chunks that were included as part of the span.
   final List<ApiPromptChunk>? retrieverChunks;
+
   /// The span-level metric results.
   final List<ApiEvaluationMetricResult>? spanLevelMetricResults;
+
   /// Child spans - must contain between 1 and 999 spans
   /// Allowed types: agent, llm, tool, retriever (not workflow)
   final List<ApiTraceSpan>? spans;
+
   /// Types of spans in a trace
   final ApiTraceSpanType? type;
 
@@ -54,49 +61,78 @@ class ApiEvaluationTraceSpan implements SdkJsonModel {
     Object? spanLevelMetricResults = sdkOmittedValue,
     Object? spans = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => ApiEvaluationTraceSpan(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, dynamic>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as Map<String, dynamic>?,
-    retrieverChunks: identical(
-      retrieverChunks,
-      sdkOmittedValue,
-    ) ? this.retrieverChunks : retrieverChunks as List<ApiPromptChunk>?,
-    spanLevelMetricResults: identical(
-      spanLevelMetricResults,
-      sdkOmittedValue,
-    ) ? this.spanLevelMetricResults : spanLevelMetricResults as List<ApiEvaluationMetricResult>?,
-    spans: identical(spans, sdkOmittedValue) ? this.spans : spans as List<ApiTraceSpan>?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as ApiTraceSpanType?,
-  );
+  }) =>
+      ApiEvaluationTraceSpan(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, dynamic>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as Map<String, dynamic>?,
+        retrieverChunks: identical(
+          retrieverChunks,
+          sdkOmittedValue,
+        )
+            ? this.retrieverChunks
+            : retrieverChunks as List<ApiPromptChunk>?,
+        spanLevelMetricResults: identical(
+          spanLevelMetricResults,
+          sdkOmittedValue,
+        )
+            ? this.spanLevelMetricResults
+            : spanLevelMetricResults as List<ApiEvaluationMetricResult>?,
+        spans: identical(spans, sdkOmittedValue)
+            ? this.spans
+            : spans as List<ApiTraceSpan>?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ApiTraceSpanType?,
+      );
 
-  factory ApiEvaluationTraceSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiEvaluationTraceSpan(
-    createdAt: json['created_at'] as String?,
-    input: json['input'] == null ? null : json['input'] as Map<String, dynamic>,
-    name: json['name'] as String?,
-    output: json['output'] == null ? null : json['output'] as Map<String, dynamic>,
-    retrieverChunks: (json['retriever_chunks'] as List?)?.map(
-      (e) => ApiPromptChunk.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    spanLevelMetricResults: (json['span_level_metric_results'] as List?)?.map(
-      (e) => ApiEvaluationMetricResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    spans: (json['spans'] as List?)?.map((e) => ApiTraceSpan.fromJson(e as Map<String, dynamic>)).toList(),
-    type: json['type'] != null ? ApiTraceSpanType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory ApiEvaluationTraceSpan.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiEvaluationTraceSpan(
+            createdAt: json['created_at'] as String?,
+            input: json['input'] == null
+                ? null
+                : json['input'] as Map<String, dynamic>,
+            name: json['name'] as String?,
+            output: json['output'] == null
+                ? null
+                : json['output'] as Map<String, dynamic>,
+            retrieverChunks: (json['retriever_chunks'] as List?)
+                ?.map((e) => ApiPromptChunk.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            spanLevelMetricResults: (json['span_level_metric_results'] as List?)
+                ?.map((e) => ApiEvaluationMetricResult.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            spans: (json['spans'] as List?)
+                ?.map((e) => ApiTraceSpan.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            type: json['type'] != null
+                ? ApiTraceSpanType.fromJson(json['type'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (input case final value?) 'input': value,
-    if (name case final value?) 'name': value,
-    if (output case final value?) 'output': value,
-    if (retrieverChunks case final value?) 'retriever_chunks': value.map((item) => item.toJson()).toList(),
-    if (
-      spanLevelMetricResults case final value?
-    ) 'span_level_metric_results': value.map((item) => item.toJson()).toList(),
-    if (spans case final value?) 'spans': value.map((item) => item.toJson()).toList(),
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (input case final value?) 'input': value,
+        if (name case final value?) 'name': value,
+        if (output case final value?) 'output': value,
+        if (retrieverChunks case final value?)
+          'retriever_chunks': value.map((item) => item.toJson()).toList(),
+        if (spanLevelMetricResults case final value?)
+          'span_level_metric_results':
+              value.map((item) => item.toJson()).toList(),
+        if (spans case final value?)
+          'spans': value.map((item) => item.toJson()).toList(),
+        if (type case final value?) 'type': value.toJson(),
+      };
 }

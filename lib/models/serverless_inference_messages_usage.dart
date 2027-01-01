@@ -7,12 +7,16 @@ part of 'serverless_inference_messages.dart';
 class MessagesUsage implements SdkJsonModel {
   /// Number of input tokens billed for this request.
   final int inputTokens;
+
   /// Number of output tokens generated.
   final int outputTokens;
+
   /// Input tokens used to create a prompt cache entry, if applicable.
   final int? cacheCreationInputTokens;
+
   /// Input tokens read from a prompt cache, if applicable.
   final int? cacheReadInputTokens;
+
   /// Inference speed tier reflected in billing or routing.
   final MessagesUsageSpeed? speed;
 
@@ -38,34 +42,55 @@ class MessagesUsage implements SdkJsonModel {
     Object? cacheCreationInputTokens = sdkOmittedValue,
     Object? cacheReadInputTokens = sdkOmittedValue,
     Object? speed = sdkOmittedValue,
-  }) => MessagesUsage(
-    inputTokens: identical(inputTokens, sdkOmittedValue) ? this.inputTokens : inputTokens as int,
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int,
-    cacheCreationInputTokens: identical(
-      cacheCreationInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheCreationInputTokens : cacheCreationInputTokens as int?,
-    cacheReadInputTokens: identical(
-      cacheReadInputTokens,
-      sdkOmittedValue,
-    ) ? this.cacheReadInputTokens : cacheReadInputTokens as int?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as MessagesUsageSpeed?,
-  );
+  }) =>
+      MessagesUsage(
+        inputTokens: identical(inputTokens, sdkOmittedValue)
+            ? this.inputTokens
+            : inputTokens as int,
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int,
+        cacheCreationInputTokens: identical(
+          cacheCreationInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheCreationInputTokens
+            : cacheCreationInputTokens as int?,
+        cacheReadInputTokens: identical(
+          cacheReadInputTokens,
+          sdkOmittedValue,
+        )
+            ? this.cacheReadInputTokens
+            : cacheReadInputTokens as int?,
+        speed: identical(speed, sdkOmittedValue)
+            ? this.speed
+            : speed as MessagesUsageSpeed?,
+      );
 
-  factory MessagesUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesUsage(
-    inputTokens: sdkRequired<int>((json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
-    outputTokens: sdkRequired<int>((json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
-    cacheCreationInputTokens: (json['cache_creation_input_tokens'] as num?)?.toInt(),
-    cacheReadInputTokens: (json['cache_read_input_tokens'] as num?)?.toInt(),
-    speed: json['speed'] != null ? MessagesUsageSpeed.fromJson(json['speed'] as String) : null,
-  ), json);
+  factory MessagesUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MessagesUsage(
+        inputTokens: sdkRequired<int>(
+            (json['input_tokens'] as num?)?.toInt(), 'input_tokens'),
+        outputTokens: sdkRequired<int>(
+            (json['output_tokens'] as num?)?.toInt(), 'output_tokens'),
+        cacheCreationInputTokens:
+            (json['cache_creation_input_tokens'] as num?)?.toInt(),
+        cacheReadInputTokens:
+            (json['cache_read_input_tokens'] as num?)?.toInt(),
+        speed: json['speed'] != null
+            ? MessagesUsageSpeed.fromJson(json['speed'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'input_tokens': inputTokens,
-    'output_tokens': outputTokens,
-    if (cacheCreationInputTokens case final value?) 'cache_creation_input_tokens': value,
-    if (cacheReadInputTokens case final value?) 'cache_read_input_tokens': value,
-    if (speed case final value?) 'speed': value.toJson(),
-  };
+        'input_tokens': inputTokens,
+        'output_tokens': outputTokens,
+        if (cacheCreationInputTokens case final value?)
+          'cache_creation_input_tokens': value,
+        if (cacheReadInputTokens case final value?)
+          'cache_read_input_tokens': value,
+        if (speed case final value?) 'speed': value.toJson(),
+      };
 }

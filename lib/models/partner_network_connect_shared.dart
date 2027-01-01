@@ -7,14 +7,18 @@ part of 'partner_network_connect.dart';
 class PartnerAttachmentBgp implements SdkJsonModel {
   /// ASN of the local router.
   final int? localAsn;
+
   /// ASN of the peer router
   final int? peerAsn;
+
   /// IP of the DigitalOcean router
   final String? localRouterIp;
+
   /// IP of the peer router
   final String? peerRouterIp;
 
-  const PartnerAttachmentBgp({this.localAsn, this.peerAsn, this.localRouterIp, this.peerRouterIp});
+  const PartnerAttachmentBgp(
+      {this.localAsn, this.peerAsn, this.localRouterIp, this.peerRouterIp});
 
   PartnerAttachmentBgp Function({
     int? localAsn,
@@ -28,51 +32,73 @@ class PartnerAttachmentBgp implements SdkJsonModel {
     Object? peerAsn = sdkOmittedValue,
     Object? localRouterIp = sdkOmittedValue,
     Object? peerRouterIp = sdkOmittedValue,
-  }) => PartnerAttachmentBgp(
-    localAsn: identical(localAsn, sdkOmittedValue) ? this.localAsn : localAsn as int?,
-    peerAsn: identical(peerAsn, sdkOmittedValue) ? this.peerAsn : peerAsn as int?,
-    localRouterIp: identical(localRouterIp, sdkOmittedValue) ? this.localRouterIp : localRouterIp as String?,
-    peerRouterIp: identical(peerRouterIp, sdkOmittedValue) ? this.peerRouterIp : peerRouterIp as String?,
-  );
+  }) =>
+      PartnerAttachmentBgp(
+        localAsn: identical(localAsn, sdkOmittedValue)
+            ? this.localAsn
+            : localAsn as int?,
+        peerAsn: identical(peerAsn, sdkOmittedValue)
+            ? this.peerAsn
+            : peerAsn as int?,
+        localRouterIp: identical(localRouterIp, sdkOmittedValue)
+            ? this.localRouterIp
+            : localRouterIp as String?,
+        peerRouterIp: identical(peerRouterIp, sdkOmittedValue)
+            ? this.peerRouterIp
+            : peerRouterIp as String?,
+      );
 
-  factory PartnerAttachmentBgp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PartnerAttachmentBgp(
-    localAsn: (json['local_asn'] as num?)?.toInt(),
-    peerAsn: (json['peer_asn'] as num?)?.toInt(),
-    localRouterIp: json['local_router_ip'] as String?,
-    peerRouterIp: json['peer_router_ip'] as String?,
-  ), json);
+  factory PartnerAttachmentBgp.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PartnerAttachmentBgp(
+            localAsn: (json['local_asn'] as num?)?.toInt(),
+            peerAsn: (json['peer_asn'] as num?)?.toInt(),
+            localRouterIp: json['local_router_ip'] as String?,
+            peerRouterIp: json['peer_router_ip'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (localAsn case final value?) 'local_asn': value,
-    if (peerAsn case final value?) 'peer_asn': value,
-    if (localRouterIp case final value?) 'local_router_ip': value,
-    if (peerRouterIp case final value?) 'peer_router_ip': value,
-  };
+        if (localAsn case final value?) 'local_asn': value,
+        if (peerAsn case final value?) 'peer_asn': value,
+        if (localRouterIp case final value?) 'local_router_ip': value,
+        if (peerRouterIp case final value?) 'peer_router_ip': value,
+      };
 }
 
 class PartnerAttachment implements SdkJsonModel {
   /// A unique ID that can be used to identify and reference the partner attachment.
   final String? id;
+
   /// The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and
   /// periods.
   final String? name;
+
   /// The current operational state of the attachment.
   final String? state;
+
   /// The bandwidth (in Mbps) of the connection.
   final int? connectionBandwidthInMbps;
+
   /// The region where the partner attachment is located.
   final String? region;
+
   /// The Network as a Service (NaaS) provider for the partner attachment.
   final String? naasProvider;
+
   /// An array of VPC network IDs.
   final List<String>? vpcIds;
+
   /// The BGP configuration for the partner attachment.
   final PartnerAttachmentBgp? bgp;
+
   /// A time value given in ISO8601 combined date and time format.
   final String? createdAt;
+
   /// Associated partner attachment UUID
   final String? parentUuid;
+
   /// An array of associated partner attachment UUIDs.
   final List<String>? children;
 
@@ -116,51 +142,79 @@ class PartnerAttachment implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? parentUuid = sdkOmittedValue,
     Object? children = sdkOmittedValue,
-  }) => PartnerAttachment(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as String?,
-    connectionBandwidthInMbps: identical(
-      connectionBandwidthInMbps,
-      sdkOmittedValue,
-    ) ? this.connectionBandwidthInMbps : connectionBandwidthInMbps as int?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    naasProvider: identical(naasProvider, sdkOmittedValue) ? this.naasProvider : naasProvider as String?,
-    vpcIds: identical(vpcIds, sdkOmittedValue) ? this.vpcIds : vpcIds as List<String>?,
-    bgp: identical(bgp, sdkOmittedValue) ? this.bgp : bgp as PartnerAttachmentBgp?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    parentUuid: identical(parentUuid, sdkOmittedValue) ? this.parentUuid : parentUuid as String?,
-    children: identical(children, sdkOmittedValue) ? this.children : children as List<String>?,
-  );
+  }) =>
+      PartnerAttachment(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        state:
+            identical(state, sdkOmittedValue) ? this.state : state as String?,
+        connectionBandwidthInMbps: identical(
+          connectionBandwidthInMbps,
+          sdkOmittedValue,
+        )
+            ? this.connectionBandwidthInMbps
+            : connectionBandwidthInMbps as int?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        naasProvider: identical(naasProvider, sdkOmittedValue)
+            ? this.naasProvider
+            : naasProvider as String?,
+        vpcIds: identical(vpcIds, sdkOmittedValue)
+            ? this.vpcIds
+            : vpcIds as List<String>?,
+        bgp: identical(bgp, sdkOmittedValue)
+            ? this.bgp
+            : bgp as PartnerAttachmentBgp?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        parentUuid: identical(parentUuid, sdkOmittedValue)
+            ? this.parentUuid
+            : parentUuid as String?,
+        children: identical(children, sdkOmittedValue)
+            ? this.children
+            : children as List<String>?,
+      );
 
-  factory PartnerAttachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PartnerAttachment(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    state: json['state'] as String?,
-    connectionBandwidthInMbps: (json['connection_bandwidth_in_mbps'] as num?)?.toInt(),
-    region: json['region'] as String?,
-    naasProvider: json['naas_provider'] as String?,
-    vpcIds: (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
-    bgp: json['bgp'] != null ? PartnerAttachmentBgp.fromJson(json['bgp'] as Map<String, dynamic>) : null,
-    createdAt: json['created_at'] as String?,
-    parentUuid: json['parent_uuid'] as String?,
-    children: (json['children'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory PartnerAttachment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PartnerAttachment(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            state: json['state'] as String?,
+            connectionBandwidthInMbps:
+                (json['connection_bandwidth_in_mbps'] as num?)?.toInt(),
+            region: json['region'] as String?,
+            naasProvider: json['naas_provider'] as String?,
+            vpcIds:
+                (json['vpc_ids'] as List?)?.map((e) => e as String).toList(),
+            bgp: json['bgp'] != null
+                ? PartnerAttachmentBgp.fromJson(
+                    json['bgp'] as Map<String, dynamic>)
+                : null,
+            createdAt: json['created_at'] as String?,
+            parentUuid: json['parent_uuid'] as String?,
+            children:
+                (json['children'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (state case final value?) 'state': value,
-    if (connectionBandwidthInMbps case final value?) 'connection_bandwidth_in_mbps': value,
-    if (region case final value?) 'region': value,
-    if (naasProvider case final value?) 'naas_provider': value,
-    if (vpcIds case final value?) 'vpc_ids': value,
-    if (bgp case final value?) 'bgp': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (parentUuid case final value?) 'parent_uuid': value,
-    if (children case final value?) 'children': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (state case final value?) 'state': value,
+        if (connectionBandwidthInMbps case final value?)
+          'connection_bandwidth_in_mbps': value,
+        if (region case final value?) 'region': value,
+        if (naasProvider case final value?) 'naas_provider': value,
+        if (vpcIds case final value?) 'vpc_ids': value,
+        if (bgp case final value?) 'bgp': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (parentUuid case final value?) 'parent_uuid': value,
+        if (children case final value?) 'children': value,
+      };
 }
 
 class SinglePartnerAttachment implements SdkJsonModel {
@@ -168,18 +222,30 @@ class SinglePartnerAttachment implements SdkJsonModel {
 
   const SinglePartnerAttachment({this.partnerAttachment});
 
-  SinglePartnerAttachment Function({PartnerAttachment? partnerAttachment}) get copyWith => _copyWith;
+  SinglePartnerAttachment Function({PartnerAttachment? partnerAttachment})
+      get copyWith => _copyWith;
 
-  SinglePartnerAttachment _copyWith({Object? partnerAttachment = sdkOmittedValue}) => SinglePartnerAttachment(
-    partnerAttachment: identical(partnerAttachment, sdkOmittedValue) ? this.partnerAttachment : partnerAttachment as PartnerAttachment?,
-  );
+  SinglePartnerAttachment _copyWith(
+          {Object? partnerAttachment = sdkOmittedValue}) =>
+      SinglePartnerAttachment(
+        partnerAttachment: identical(partnerAttachment, sdkOmittedValue)
+            ? this.partnerAttachment
+            : partnerAttachment as PartnerAttachment?,
+      );
 
-  factory SinglePartnerAttachment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SinglePartnerAttachment(
-    partnerAttachment: json['partner_attachment'] != null ? PartnerAttachment.fromJson(json['partner_attachment'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SinglePartnerAttachment.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SinglePartnerAttachment(
+            partnerAttachment: json['partner_attachment'] != null
+                ? PartnerAttachment.fromJson(
+                    json['partner_attachment'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (partnerAttachment case final value?) 'partner_attachment': value.toJson(),
-  };
+        if (partnerAttachment case final value?)
+          'partner_attachment': value.toJson(),
+      };
 }

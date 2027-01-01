@@ -7,14 +7,19 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListSimulationRunsOutput implements SdkJsonModel {
   /// Sort-by values available for this list request.
   final List<ApiSimulationRunSortField>? availableSortBy;
+
   /// Sort-direction values available for this list request.
   final List<ApiSortDirection>? availableSortDirections;
+
   /// Statuses available for filtering this list request.
   final List<ApiSimulationRunStatus>? availableStatuses;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// The simulation runs for the current page.
   final List<ApiSimulationRun>? simulationRuns;
 
@@ -43,53 +48,75 @@ class ApiListSimulationRunsOutput implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? simulationRuns = sdkOmittedValue,
-  }) => ApiListSimulationRunsOutput(
-    availableSortBy: identical(
-      availableSortBy,
-      sdkOmittedValue,
-    ) ? this.availableSortBy : availableSortBy as List<ApiSimulationRunSortField>?,
-    availableSortDirections: identical(
-      availableSortDirections,
-      sdkOmittedValue,
-    ) ? this.availableSortDirections : availableSortDirections as List<ApiSortDirection>?,
-    availableStatuses: identical(
-      availableStatuses,
-      sdkOmittedValue,
-    ) ? this.availableStatuses : availableStatuses as List<ApiSimulationRunStatus>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    simulationRuns: identical(
-      simulationRuns,
-      sdkOmittedValue,
-    ) ? this.simulationRuns : simulationRuns as List<ApiSimulationRun>?,
-  );
+  }) =>
+      ApiListSimulationRunsOutput(
+        availableSortBy: identical(
+          availableSortBy,
+          sdkOmittedValue,
+        )
+            ? this.availableSortBy
+            : availableSortBy as List<ApiSimulationRunSortField>?,
+        availableSortDirections: identical(
+          availableSortDirections,
+          sdkOmittedValue,
+        )
+            ? this.availableSortDirections
+            : availableSortDirections as List<ApiSortDirection>?,
+        availableStatuses: identical(
+          availableStatuses,
+          sdkOmittedValue,
+        )
+            ? this.availableStatuses
+            : availableStatuses as List<ApiSimulationRunStatus>?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        simulationRuns: identical(
+          simulationRuns,
+          sdkOmittedValue,
+        )
+            ? this.simulationRuns
+            : simulationRuns as List<ApiSimulationRun>?,
+      );
 
-  factory ApiListSimulationRunsOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiListSimulationRunsOutput(
-    availableSortBy: (json['available_sort_by'] as List?)?.map(
-      (e) => ApiSimulationRunSortField.fromJson(e as String)
-    ).toList(),
-    availableSortDirections: (json['available_sort_directions'] as List?)?.map(
-      (e) => ApiSortDirection.fromJson(e as String)
-    ).toList(),
-    availableStatuses: (json['available_statuses'] as List?)?.map(
-      (e) => ApiSimulationRunStatus.fromJson(e as String)
-    ).toList(),
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    simulationRuns: (json['simulation_runs'] as List?)?.map(
-      (e) => ApiSimulationRun.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiListSimulationRunsOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListSimulationRunsOutput(
+            availableSortBy: (json['available_sort_by'] as List?)
+                ?.map((e) => ApiSimulationRunSortField.fromJson(e as String))
+                .toList(),
+            availableSortDirections:
+                (json['available_sort_directions'] as List?)
+                    ?.map((e) => ApiSortDirection.fromJson(e as String))
+                    .toList(),
+            availableStatuses: (json['available_statuses'] as List?)
+                ?.map((e) => ApiSimulationRunStatus.fromJson(e as String))
+                .toList(),
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            simulationRuns: (json['simulation_runs'] as List?)
+                ?.map(
+                    (e) => ApiSimulationRun.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (availableSortBy case final value?) 'available_sort_by': value.map((item) => item.toJson()).toList(),
-    if (
-      availableSortDirections case final value?
-    ) 'available_sort_directions': value.map((item) => item.toJson()).toList(),
-    if (availableStatuses case final value?) 'available_statuses': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (simulationRuns case final value?) 'simulation_runs': value.map((item) => item.toJson()).toList(),
-  };
+        if (availableSortBy case final value?)
+          'available_sort_by': value.map((item) => item.toJson()).toList(),
+        if (availableSortDirections case final value?)
+          'available_sort_directions':
+              value.map((item) => item.toJson()).toList(),
+        if (availableStatuses case final value?)
+          'available_statuses': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (simulationRuns case final value?)
+          'simulation_runs': value.map((item) => item.toJson()).toList(),
+      };
 }

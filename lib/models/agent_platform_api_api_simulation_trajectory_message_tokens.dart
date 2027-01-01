@@ -10,25 +10,31 @@ class ApiSimulationTrajectoryMessageTokens implements SdkJsonModel {
 
   const ApiSimulationTrajectoryMessageTokens({this.input, this.output});
 
-  ApiSimulationTrajectoryMessageTokens Function({int? input, int? output}) get copyWith => _copyWith;
+  ApiSimulationTrajectoryMessageTokens Function({int? input, int? output})
+      get copyWith => _copyWith;
 
   ApiSimulationTrajectoryMessageTokens _copyWith({
     Object? input = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => ApiSimulationTrajectoryMessageTokens(
-    input: identical(input, sdkOmittedValue) ? this.input : input as int?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as int?,
-  );
+  }) =>
+      ApiSimulationTrajectoryMessageTokens(
+        input: identical(input, sdkOmittedValue) ? this.input : input as int?,
+        output:
+            identical(output, sdkOmittedValue) ? this.output : output as int?,
+      );
 
-  factory ApiSimulationTrajectoryMessageTokens.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiSimulationTrajectoryMessageTokens(
-    input: (json['input'] as num?)?.toInt(),
-    output: (json['output'] as num?)?.toInt(),
-  ), json);
+  factory ApiSimulationTrajectoryMessageTokens.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiSimulationTrajectoryMessageTokens(
+            input: (json['input'] as num?)?.toInt(),
+            output: (json['output'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (input case final value?) 'input': value,
-    if (output case final value?) 'output': value,
-  };
+        if (input case final value?) 'input': value,
+        if (output case final value?) 'output': value,
+      };
 }

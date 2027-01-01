@@ -9,7 +9,8 @@ class DedicatedInferenceSize implements SdkJsonModel {
   final String? region;
   final String? currency;
 
-  const DedicatedInferenceSize({this.gpuSlug, this.pricePerHour, this.region, this.currency});
+  const DedicatedInferenceSize(
+      {this.gpuSlug, this.pricePerHour, this.region, this.currency});
 
   DedicatedInferenceSize Function({
     String? gpuSlug,
@@ -23,27 +24,39 @@ class DedicatedInferenceSize implements SdkJsonModel {
     Object? pricePerHour = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? currency = sdkOmittedValue,
-  }) => DedicatedInferenceSize(
-    gpuSlug: identical(gpuSlug, sdkOmittedValue) ? this.gpuSlug : gpuSlug as String?,
-    pricePerHour: identical(pricePerHour, sdkOmittedValue) ? this.pricePerHour : pricePerHour as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    currency: identical(currency, sdkOmittedValue) ? this.currency : currency as String?,
-  );
+  }) =>
+      DedicatedInferenceSize(
+        gpuSlug: identical(gpuSlug, sdkOmittedValue)
+            ? this.gpuSlug
+            : gpuSlug as String?,
+        pricePerHour: identical(pricePerHour, sdkOmittedValue)
+            ? this.pricePerHour
+            : pricePerHour as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        currency: identical(currency, sdkOmittedValue)
+            ? this.currency
+            : currency as String?,
+      );
 
-  factory DedicatedInferenceSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DedicatedInferenceSize(
-    gpuSlug: json['gpu_slug'] as String?,
-    pricePerHour: json['price_per_hour'] as String?,
-    region: json['region'] as String?,
-    currency: json['currency'] as String?,
-  ), json);
+  factory DedicatedInferenceSize.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceSize(
+            gpuSlug: json['gpu_slug'] as String?,
+            pricePerHour: json['price_per_hour'] as String?,
+            region: json['region'] as String?,
+            currency: json['currency'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (gpuSlug case final value?) 'gpu_slug': value,
-    if (pricePerHour case final value?) 'price_per_hour': value,
-    if (region case final value?) 'region': value,
-    if (currency case final value?) 'currency': value,
-  };
+        if (gpuSlug case final value?) 'gpu_slug': value,
+        if (pricePerHour case final value?) 'price_per_hour': value,
+        if (region case final value?) 'region': value,
+        if (currency case final value?) 'currency': value,
+      };
 }
 
 /// Available Dedicated Inference sizes and pricing.
@@ -62,20 +75,33 @@ class DedicatedInferenceSizesResponse implements SdkJsonModel {
   DedicatedInferenceSizesResponse _copyWith({
     Object? enabledRegions = sdkOmittedValue,
     Object? sizes = sdkOmittedValue,
-  }) => DedicatedInferenceSizesResponse(
-    enabledRegions: identical(enabledRegions, sdkOmittedValue) ? this.enabledRegions : enabledRegions as List<String>?,
-    sizes: identical(sizes, sdkOmittedValue) ? this.sizes : sizes as List<DedicatedInferenceSize>?,
-  );
+  }) =>
+      DedicatedInferenceSizesResponse(
+        enabledRegions: identical(enabledRegions, sdkOmittedValue)
+            ? this.enabledRegions
+            : enabledRegions as List<String>?,
+        sizes: identical(sizes, sdkOmittedValue)
+            ? this.sizes
+            : sizes as List<DedicatedInferenceSize>?,
+      );
 
   factory DedicatedInferenceSizesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceSizesResponse(
-    enabledRegions: (json['enabled_regions'] as List?)?.map((e) => e as String).toList(),
-    sizes: (json['sizes'] as List?)?.map((e) => DedicatedInferenceSize.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          DedicatedInferenceSizesResponse(
+            enabledRegions: (json['enabled_regions'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            sizes: (json['sizes'] as List?)
+                ?.map((e) =>
+                    DedicatedInferenceSize.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabledRegions case final value?) 'enabled_regions': value,
-    if (sizes case final value?) 'sizes': value.map((item) => item.toJson()).toList(),
-  };
+        if (enabledRegions case final value?) 'enabled_regions': value,
+        if (sizes case final value?)
+          'sizes': value.map((item) => item.toJson()).toList(),
+      };
 }

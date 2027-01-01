@@ -6,39 +6,52 @@ part of 'droplet_actions.dart';
 class DropletActionResize implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;
+
   /// When `true`, the Droplet's disk will be resized in addition to its RAM and CPU. This is a permanent change and
   /// cannot be reversed as a Droplet's disk size cannot be decreased.
   final bool? disk;
+
   /// The slug identifier for the size to which you wish to resize the Droplet.
   final String? size;
 
   const DropletActionResize({required this.type, this.disk, this.size});
 
-  DropletActionResize Function({DropletActionType type, bool? disk, String? size}) get copyWith => _copyWith;
+  DropletActionResize Function(
+      {DropletActionType type,
+      bool? disk,
+      String? size}) get copyWith => _copyWith;
 
   DropletActionResize _copyWith({
     Object? type = sdkOmittedValue,
     Object? disk = sdkOmittedValue,
     Object? size = sdkOmittedValue,
-  }) => DropletActionResize(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DropletActionType,
-    disk: identical(disk, sdkOmittedValue) ? this.disk : disk as bool?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String?,
-  );
+  }) =>
+      DropletActionResize(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DropletActionType,
+        disk: identical(disk, sdkOmittedValue) ? this.disk : disk as bool?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String?,
+      );
 
-  factory DropletActionResize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletActionResize(
-    type: sdkRequired<DropletActionType>(
-      json['type'] != null ? DropletActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    disk: json['disk'] as bool?,
-    size: json['size'] as String?,
-  ), json);
+  factory DropletActionResize.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletActionResize(
+            type: sdkRequired<DropletActionType>(
+              json['type'] != null
+                  ? DropletActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            disk: json['disk'] as bool?,
+            size: json['size'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (disk case final value?) 'disk': value,
-    if (size case final value?) 'size': value,
-  };
+        'type': type.toJson(),
+        if (disk case final value?) 'disk': value,
+        if (size case final value?) 'size': value,
+      };
 }

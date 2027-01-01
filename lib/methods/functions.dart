@@ -13,14 +13,15 @@ Future<ListNamespaces> functionsListNamespaces(ClientConfig config,
   return (await sdkRequest<ListNamespaces>('GET', '/v2/functions/namespaces',
           config: config,
           operationId: 'functionsListNamespaces',
-          fromJsonRaw: (value) => ListNamespaces.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListNamespaces.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -40,7 +41,8 @@ Future<NamespaceCreated> functionsCreateNamespace(ClientConfig config,
           config: config,
           body: {'region': region, 'label': label},
           operationId: 'functionsCreateNamespace',
-          fromJsonRaw: (value) => NamespaceCreated.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NamespaceCreated.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -48,7 +50,8 @@ Future<NamespaceCreated> functionsCreateNamespace(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -59,21 +62,23 @@ Future<NamespaceCreated> functionsCreateNamespace(ClientConfig config,
 /// [namespaceId] The ID of the namespace to be managed.
 Future<NamespaceCreated> functionsGetNamespace(ClientConfig config,
     {required String namespaceId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<NamespaceCreated>('GET',
+  return (await sdkRequest<NamespaceCreated>(
+          'GET',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}',
           config: config,
           operationId: 'functionsGetNamespace',
-          fromJsonRaw: (value) => NamespaceCreated.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NamespaceCreated.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '403': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -86,7 +91,8 @@ Future<NamespaceCreated> functionsGetNamespace(ClientConfig config,
 /// [namespaceId] The ID of the namespace to be managed.
 Future<void> functionsDeleteNamespace(ClientConfig config,
     {required String namespaceId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}',
           config: config,
@@ -94,12 +100,12 @@ Future<void> functionsDeleteNamespace(ClientConfig config,
           operationId: 'functionsDeleteNamespace',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -109,20 +115,22 @@ Future<void> functionsDeleteNamespace(ClientConfig config,
 /// [namespaceId] The ID of the namespace to be managed.
 Future<ListTriggers> functionsListTriggers(ClientConfig config,
     {required String namespaceId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ListTriggers>('GET',
+  return (await sdkRequest<ListTriggers>(
+          'GET',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers',
           config: config,
           operationId: 'functionsListTriggers',
-          fromJsonRaw: (value) => ListTriggers.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListTriggers.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -146,7 +154,8 @@ Future<TriggerResponse> functionsCreateTrigger(ClientConfig config,
     required bool isEnabled,
     required ScheduledDetails scheduledDetails,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TriggerResponse>('POST',
+  return (await sdkRequest<TriggerResponse>(
+          'POST',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers',
           config: config,
@@ -158,7 +167,8 @@ Future<TriggerResponse> functionsCreateTrigger(ClientConfig config,
             'scheduled_details': scheduledDetails
           },
           operationId: 'functionsCreateTrigger',
-          fromJsonRaw: (value) => TriggerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TriggerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -167,7 +177,8 @@ Future<TriggerResponse> functionsCreateTrigger(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -181,21 +192,23 @@ Future<TriggerResponse> functionsGetTrigger(ClientConfig config,
     {required String namespaceId,
     required String triggerName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TriggerResponse>('GET',
+  return (await sdkRequest<TriggerResponse>(
+          'GET',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
               '/${SdkUtils.pathSegment('trigger_name', triggerName)}',
           config: config,
           operationId: 'functionsGetTrigger',
-          fromJsonRaw: (value) => TriggerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TriggerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -214,7 +227,8 @@ Future<TriggerResponse> functionsUpdateTrigger(ClientConfig config,
     bool? isEnabled,
     ScheduledDetails? scheduledDetails,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<TriggerResponse>('PUT',
+  return (await sdkRequest<TriggerResponse>(
+          'PUT',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
               '/${SdkUtils.pathSegment('trigger_name', triggerName)}',
@@ -224,7 +238,8 @@ Future<TriggerResponse> functionsUpdateTrigger(ClientConfig config,
             'scheduled_details': SdkUtils.optional(scheduledDetails)
           },
           operationId: 'functionsUpdateTrigger',
-          fromJsonRaw: (value) => TriggerResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              TriggerResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -232,7 +247,8 @@ Future<TriggerResponse> functionsUpdateTrigger(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -246,7 +262,8 @@ Future<void> functionsDeleteTrigger(ClientConfig config,
     {required String namespaceId,
     required String triggerName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/triggers'
               '/${SdkUtils.pathSegment('trigger_name', triggerName)}',
@@ -255,12 +272,12 @@ Future<void> functionsDeleteTrigger(ClientConfig config,
           operationId: 'functionsDeleteTrigger',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -270,20 +287,22 @@ Future<void> functionsDeleteTrigger(ClientConfig config,
 /// [namespaceId] The ID of the namespace to be managed.
 Future<AccessKeyList> functionsAccessKeyList(ClientConfig config,
     {required String namespaceId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AccessKeyList>('GET',
+  return (await sdkRequest<AccessKeyList>(
+          'GET',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys',
           config: config,
           operationId: 'functionsAccessKeyList',
-          fromJsonRaw: (value) => AccessKeyList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AccessKeyList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -302,13 +321,15 @@ Future<AccessKeyCreate> functionsAccessKeyCreate(ClientConfig config,
     required String name,
     String? expiresIn,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AccessKeyCreate>('POST',
+  return (await sdkRequest<AccessKeyCreate>(
+          'POST',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys',
           config: config,
           body: {'name': name, 'expires_in': SdkUtils.optional(expiresIn)},
           operationId: 'functionsAccessKeyCreate',
-          fromJsonRaw: (value) => AccessKeyCreate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AccessKeyCreate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -317,7 +338,8 @@ Future<AccessKeyCreate> functionsAccessKeyCreate(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -333,14 +355,16 @@ Future<AccessKeyUpdate> functionsAccessKeyUpdate(ClientConfig config,
     required String keyId,
     required String name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<AccessKeyUpdate>('PUT',
+  return (await sdkRequest<AccessKeyUpdate>(
+          'PUT',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys'
               '/${SdkUtils.pathSegment('key_id', keyId)}',
           config: config,
           body: {'name': name},
           operationId: 'functionsAccessKeyUpdate',
-          fromJsonRaw: (value) => AccessKeyUpdate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AccessKeyUpdate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -349,7 +373,8 @@ Future<AccessKeyUpdate> functionsAccessKeyUpdate(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -363,7 +388,8 @@ Future<Map<String, dynamic>> functionsAccessKeyDelete(ClientConfig config,
     {required String namespaceId,
     required String keyId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('DELETE',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'DELETE',
           '/v2/functions/namespaces'
               '/${SdkUtils.pathSegment('namespace_id', namespaceId)}/keys'
               '/${SdkUtils.pathSegment('key_id', keyId)}',
@@ -372,11 +398,11 @@ Future<Map<String, dynamic>> functionsAccessKeyDelete(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

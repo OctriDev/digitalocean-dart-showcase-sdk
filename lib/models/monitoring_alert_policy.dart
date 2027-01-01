@@ -52,55 +52,85 @@ class AlertPolicy implements SdkJsonModel {
     Object? uuid = sdkOmittedValue,
     Object? value = sdkOmittedValue,
     Object? window = sdkOmittedValue,
-  }) => AlertPolicy(
-    alerts: identical(alerts, sdkOmittedValue) ? this.alerts : alerts as Alerts,
-    compare: identical(compare, sdkOmittedValue) ? this.compare : compare as AlertPolicyCompare,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String,
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool,
-    entities: identical(entities, sdkOmittedValue) ? this.entities : entities as List<String>,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AlertPolicyType,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as double,
-    window: identical(window, sdkOmittedValue) ? this.window : window as AlertPolicyWindow,
-  );
+  }) =>
+      AlertPolicy(
+        alerts:
+            identical(alerts, sdkOmittedValue) ? this.alerts : alerts as Alerts,
+        compare: identical(compare, sdkOmittedValue)
+            ? this.compare
+            : compare as AlertPolicyCompare,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String,
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool,
+        entities: identical(entities, sdkOmittedValue)
+            ? this.entities
+            : entities as List<String>,
+        tags:
+            identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AlertPolicyType,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as double,
+        window: identical(window, sdkOmittedValue)
+            ? this.window
+            : window as AlertPolicyWindow,
+      );
 
-  factory AlertPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AlertPolicy(
-    alerts: sdkRequired<Alerts>(
-      json['alerts'] != null ? Alerts.fromJson(json['alerts'] as Map<String, dynamic>) : null,
-      'alerts',
-    ),
-    compare: sdkRequired<AlertPolicyCompare>(
-      json['compare'] != null ? AlertPolicyCompare.fromJson(json['compare'] as String) : null,
-      'compare',
-    ),
-    description: sdkRequired<String>(json['description'] as String?, 'description'),
-    enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
-    entities: sdkRequired<List<String>>((json['entities'] as List?)?.map((e) => e as String).toList(), 'entities'),
-    tags: sdkRequired<List<String>>((json['tags'] as List?)?.map((e) => e as String).toList(), 'tags'),
-    type: sdkRequired<AlertPolicyType>(
-      json['type'] != null ? AlertPolicyType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-    value: sdkRequired<double>((json['value'] as num?)?.toDouble(), 'value'),
-    window: sdkRequired<AlertPolicyWindow>(
-      json['window'] != null ? AlertPolicyWindow.fromJson(json['window'] as String) : null,
-      'window',
-    ),
-  ), json);
+  factory AlertPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AlertPolicy(
+        alerts: sdkRequired<Alerts>(
+          json['alerts'] != null
+              ? Alerts.fromJson(json['alerts'] as Map<String, dynamic>)
+              : null,
+          'alerts',
+        ),
+        compare: sdkRequired<AlertPolicyCompare>(
+          json['compare'] != null
+              ? AlertPolicyCompare.fromJson(json['compare'] as String)
+              : null,
+          'compare',
+        ),
+        description:
+            sdkRequired<String>(json['description'] as String?, 'description'),
+        enabled: sdkRequired<bool>(json['enabled'] as bool?, 'enabled'),
+        entities: sdkRequired<List<String>>(
+            (json['entities'] as List?)?.map((e) => e as String).toList(),
+            'entities'),
+        tags: sdkRequired<List<String>>(
+            (json['tags'] as List?)?.map((e) => e as String).toList(), 'tags'),
+        type: sdkRequired<AlertPolicyType>(
+          json['type'] != null
+              ? AlertPolicyType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+        value:
+            sdkRequired<double>((json['value'] as num?)?.toDouble(), 'value'),
+        window: sdkRequired<AlertPolicyWindow>(
+          json['window'] != null
+              ? AlertPolicyWindow.fromJson(json['window'] as String)
+              : null,
+          'window',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'alerts': alerts.toJson(),
-    'compare': compare.toJson(),
-    'description': description,
-    'enabled': enabled,
-    'entities': entities,
-    'tags': tags,
-    'type': type.toJson(),
-    'uuid': uuid,
-    'value': value,
-    'window': window.toJson(),
-  };
+        'alerts': alerts.toJson(),
+        'compare': compare.toJson(),
+        'description': description,
+        'enabled': enabled,
+        'entities': entities,
+        'tags': tags,
+        'type': type.toJson(),
+        'uuid': uuid,
+        'value': value,
+        'window': window.toJson(),
+      };
 }

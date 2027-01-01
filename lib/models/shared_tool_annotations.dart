@@ -8,16 +8,25 @@ part of 'shared.dart';
 class ToolAnnotations implements SdkJsonModel {
   /// Human-readable tool title.
   final String? title;
+
   /// The tool does not modify anything.
   final bool? readOnlyHint;
+
   /// Repeating a call with the same arguments has no additional effect.
   final bool? idempotentHint;
+
   /// The tool interacts with external systems beyond the provider's own data.
   final bool? openWorldHint;
+
   /// The tool may perform destructive updates.
   final bool? destructiveHint;
 
-  const ToolAnnotations({this.title, this.readOnlyHint, this.idempotentHint, this.openWorldHint, this.destructiveHint});
+  const ToolAnnotations(
+      {this.title,
+      this.readOnlyHint,
+      this.idempotentHint,
+      this.openWorldHint,
+      this.destructiveHint});
 
   ToolAnnotations Function({
     String? title,
@@ -33,28 +42,40 @@ class ToolAnnotations implements SdkJsonModel {
     Object? idempotentHint = sdkOmittedValue,
     Object? openWorldHint = sdkOmittedValue,
     Object? destructiveHint = sdkOmittedValue,
-  }) => ToolAnnotations(
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    readOnlyHint: identical(readOnlyHint, sdkOmittedValue) ? this.readOnlyHint : readOnlyHint as bool?,
-    idempotentHint: identical(idempotentHint, sdkOmittedValue) ? this.idempotentHint : idempotentHint as bool?,
-    openWorldHint: identical(openWorldHint, sdkOmittedValue) ? this.openWorldHint : openWorldHint as bool?,
-    destructiveHint: identical(destructiveHint, sdkOmittedValue) ? this.destructiveHint : destructiveHint as bool?,
-  );
+  }) =>
+      ToolAnnotations(
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        readOnlyHint: identical(readOnlyHint, sdkOmittedValue)
+            ? this.readOnlyHint
+            : readOnlyHint as bool?,
+        idempotentHint: identical(idempotentHint, sdkOmittedValue)
+            ? this.idempotentHint
+            : idempotentHint as bool?,
+        openWorldHint: identical(openWorldHint, sdkOmittedValue)
+            ? this.openWorldHint
+            : openWorldHint as bool?,
+        destructiveHint: identical(destructiveHint, sdkOmittedValue)
+            ? this.destructiveHint
+            : destructiveHint as bool?,
+      );
 
-  factory ToolAnnotations.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolAnnotations(
-    title: json['title'] as String?,
-    readOnlyHint: json['readOnlyHint'] as bool?,
-    idempotentHint: json['idempotentHint'] as bool?,
-    openWorldHint: json['openWorldHint'] as bool?,
-    destructiveHint: json['destructiveHint'] as bool?,
-  ), json);
+  factory ToolAnnotations.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolAnnotations(
+        title: json['title'] as String?,
+        readOnlyHint: json['readOnlyHint'] as bool?,
+        idempotentHint: json['idempotentHint'] as bool?,
+        openWorldHint: json['openWorldHint'] as bool?,
+        destructiveHint: json['destructiveHint'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (title case final value?) 'title': value,
-    if (readOnlyHint case final value?) 'readOnlyHint': value,
-    if (idempotentHint case final value?) 'idempotentHint': value,
-    if (openWorldHint case final value?) 'openWorldHint': value,
-    if (destructiveHint case final value?) 'destructiveHint': value,
-  };
+        if (title case final value?) 'title': value,
+        if (readOnlyHint case final value?) 'readOnlyHint': value,
+        if (idempotentHint case final value?) 'idempotentHint': value,
+        if (openWorldHint case final value?) 'openWorldHint': value,
+        if (destructiveHint case final value?) 'destructiveHint': value,
+      };
 }

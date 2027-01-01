@@ -8,10 +8,14 @@ sealed class AutoscalePoolConfig extends SdkUnion {
   factory AutoscalePoolConfig.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<AutoscalePoolConfig>(json, [
-        () => AutoscalePoolConfigStatic(AutoscalePoolStaticConfig.fromJson(json)),
-        () => AutoscalePoolConfigDynamic(AutoscalePoolDynamicConfig.fromJson(json)),
+        () =>
+            AutoscalePoolConfigStatic(AutoscalePoolStaticConfig.fromJson(json)),
+        () => AutoscalePoolConfigDynamic(
+            AutoscalePoolDynamicConfig.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for AutoscalePoolConfig");
   }
@@ -20,11 +24,13 @@ sealed class AutoscalePoolConfig extends SdkUnion {
 final class AutoscalePoolConfigStatic extends AutoscalePoolConfig {
   final AutoscalePoolStaticConfig value;
   const AutoscalePoolConfigStatic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class AutoscalePoolConfigDynamic extends AutoscalePoolConfig {
   final AutoscalePoolDynamicConfig value;
   const AutoscalePoolConfigDynamic(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

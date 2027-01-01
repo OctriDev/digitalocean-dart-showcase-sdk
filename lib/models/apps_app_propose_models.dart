@@ -6,47 +6,66 @@ part of 'apps_app_propose.dart';
 class AppProposeRequest implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpecRequest spec;
+
   /// An optional ID of an existing app. If set, the spec will be treated as a proposed update to the specified app. The
   /// existing app is not modified using this method.
   final String? appId;
 
   const AppProposeRequest({required this.spec, this.appId});
 
-  AppProposeRequest Function({AppSpecRequest spec, String? appId}) get copyWith => _copyWith;
+  AppProposeRequest Function({AppSpecRequest spec, String? appId})
+      get copyWith => _copyWith;
 
-  AppProposeRequest _copyWith({Object? spec = sdkOmittedValue, Object? appId = sdkOmittedValue}) => AppProposeRequest(
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpecRequest,
-    appId: identical(appId, sdkOmittedValue) ? this.appId : appId as String?,
-  );
+  AppProposeRequest _copyWith(
+          {Object? spec = sdkOmittedValue, Object? appId = sdkOmittedValue}) =>
+      AppProposeRequest(
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as AppSpecRequest,
+        appId:
+            identical(appId, sdkOmittedValue) ? this.appId : appId as String?,
+      );
 
-  factory AppProposeRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppProposeRequest(
-    spec: sdkRequired<AppSpecRequest>(
-      json['spec'] != null ? AppSpecRequest.fromJson(json['spec'] as Map<String, dynamic>) : null,
-      'spec',
-    ),
-    appId: json['app_id'] as String?,
-  ), json);
+  factory AppProposeRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppProposeRequest(
+            spec: sdkRequired<AppSpecRequest>(
+              json['spec'] != null
+                  ? AppSpecRequest.fromJson(
+                      json['spec'] as Map<String, dynamic>)
+                  : null,
+              'spec',
+            ),
+            appId: json['app_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'spec': spec.toJson(),
-    if (appId case final value?) 'app_id': value,
-  };
+        'spec': spec.toJson(),
+        if (appId case final value?) 'app_id': value,
+      };
 }
 
 class AppProposeResponse implements SdkJsonModel {
   /// Indicates whether the app is a static app.
   final bool? appIsStatic;
+
   /// Indicates whether the app name is available.
   final bool? appNameAvailable;
+
   /// The suggested name if the proposed app name is unavailable.
   final String? appNameSuggestion;
+
   /// The maximum number of free static apps the account can have. We will charge you for any additional static apps.
   final String? existingStaticApps;
+
   /// The desired configuration of an application.
   final AppSpec? spec;
+
   /// The monthly cost of the proposed app in USD.
   final int? appCost;
+
   /// The monthly cost of the proposed app in USD using the previous pricing plan tier. For example, if you propose an
   /// app that uses the Professional tier, the `app_tier_downgrade_cost` field displays the monthly cost of the app if
   /// it were to use the Basic tier. If the proposed app already uses the lest expensive tier, the field is empty.
@@ -80,43 +99,63 @@ class AppProposeResponse implements SdkJsonModel {
     Object? spec = sdkOmittedValue,
     Object? appCost = sdkOmittedValue,
     Object? appTierDowngradeCost = sdkOmittedValue,
-  }) => AppProposeResponse(
-    appIsStatic: identical(appIsStatic, sdkOmittedValue) ? this.appIsStatic : appIsStatic as bool?,
-    appNameAvailable: identical(appNameAvailable, sdkOmittedValue) ? this.appNameAvailable : appNameAvailable as bool?,
-    appNameSuggestion: identical(
-      appNameSuggestion,
-      sdkOmittedValue,
-    ) ? this.appNameSuggestion : appNameSuggestion as String?,
-    existingStaticApps: identical(
-      existingStaticApps,
-      sdkOmittedValue,
-    ) ? this.existingStaticApps : existingStaticApps as String?,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpec?,
-    appCost: identical(appCost, sdkOmittedValue) ? this.appCost : appCost as int?,
-    appTierDowngradeCost: identical(
-      appTierDowngradeCost,
-      sdkOmittedValue,
-    ) ? this.appTierDowngradeCost : appTierDowngradeCost as int?,
-  );
+  }) =>
+      AppProposeResponse(
+        appIsStatic: identical(appIsStatic, sdkOmittedValue)
+            ? this.appIsStatic
+            : appIsStatic as bool?,
+        appNameAvailable: identical(appNameAvailable, sdkOmittedValue)
+            ? this.appNameAvailable
+            : appNameAvailable as bool?,
+        appNameSuggestion: identical(
+          appNameSuggestion,
+          sdkOmittedValue,
+        )
+            ? this.appNameSuggestion
+            : appNameSuggestion as String?,
+        existingStaticApps: identical(
+          existingStaticApps,
+          sdkOmittedValue,
+        )
+            ? this.existingStaticApps
+            : existingStaticApps as String?,
+        spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpec?,
+        appCost: identical(appCost, sdkOmittedValue)
+            ? this.appCost
+            : appCost as int?,
+        appTierDowngradeCost: identical(
+          appTierDowngradeCost,
+          sdkOmittedValue,
+        )
+            ? this.appTierDowngradeCost
+            : appTierDowngradeCost as int?,
+      );
 
-  factory AppProposeResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppProposeResponse(
-    appIsStatic: json['app_is_static'] as bool?,
-    appNameAvailable: json['app_name_available'] as bool?,
-    appNameSuggestion: json['app_name_suggestion'] as String?,
-    existingStaticApps: json['existing_static_apps'] as String?,
-    spec: json['spec'] != null ? AppSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-    appCost: (json['app_cost'] as num?)?.toInt(),
-    appTierDowngradeCost: (json['app_tier_downgrade_cost'] as num?)?.toInt(),
-  ), json);
+  factory AppProposeResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppProposeResponse(
+            appIsStatic: json['app_is_static'] as bool?,
+            appNameAvailable: json['app_name_available'] as bool?,
+            appNameSuggestion: json['app_name_suggestion'] as String?,
+            existingStaticApps: json['existing_static_apps'] as String?,
+            spec: json['spec'] != null
+                ? AppSpec.fromJson(json['spec'] as Map<String, dynamic>)
+                : null,
+            appCost: (json['app_cost'] as num?)?.toInt(),
+            appTierDowngradeCost:
+                (json['app_tier_downgrade_cost'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (appIsStatic case final value?) 'app_is_static': value,
-    if (appNameAvailable case final value?) 'app_name_available': value,
-    if (appNameSuggestion case final value?) 'app_name_suggestion': value,
-    if (existingStaticApps case final value?) 'existing_static_apps': value,
-    if (spec case final value?) 'spec': value.toJson(),
-    if (appCost case final value?) 'app_cost': value,
-    if (appTierDowngradeCost case final value?) 'app_tier_downgrade_cost': value,
-  };
+        if (appIsStatic case final value?) 'app_is_static': value,
+        if (appNameAvailable case final value?) 'app_name_available': value,
+        if (appNameSuggestion case final value?) 'app_name_suggestion': value,
+        if (existingStaticApps case final value?) 'existing_static_apps': value,
+        if (spec case final value?) 'spec': value.toJson(),
+        if (appCost case final value?) 'app_cost': value,
+        if (appTierDowngradeCost case final value?)
+          'app_tier_downgrade_cost': value,
+      };
 }

@@ -9,16 +9,25 @@ part of 'harness_runtime_session.dart';
 class SessionIngressUrl implements SdkJsonModel {
   final String? ingressUrlId;
   final String? sessionId;
+
   /// Guest port the URL fronts; 8000 (OpenHands Agent Server) today.
   final int? port;
+
   /// Immutable HTTPS origin, e.g. https://&lt;id&gt;.nyc3.sandbox.ondigitalocean.com.
   final String? url;
+
   /// PENDING: route not yet published, URL not servable. READY: servable. There is no failed state; the substrate
   /// retries until READY.
   final IngressUrlState? state;
   final String? createdAt;
 
-  const SessionIngressUrl({this.ingressUrlId, this.sessionId, this.port, this.url, this.state, this.createdAt});
+  const SessionIngressUrl(
+      {this.ingressUrlId,
+      this.sessionId,
+      this.port,
+      this.url,
+      this.state,
+      this.createdAt});
 
   SessionIngressUrl Function({
     String? ingressUrlId,
@@ -36,52 +45,70 @@ class SessionIngressUrl implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? state = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => SessionIngressUrl(
-    ingressUrlId: identical(ingressUrlId, sdkOmittedValue) ? this.ingressUrlId : ingressUrlId as String?,
-    sessionId: identical(sessionId, sdkOmittedValue) ? this.sessionId : sessionId as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    state: identical(state, sdkOmittedValue) ? this.state : state as IngressUrlState?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      SessionIngressUrl(
+        ingressUrlId: identical(ingressUrlId, sdkOmittedValue)
+            ? this.ingressUrlId
+            : ingressUrlId as String?,
+        sessionId: identical(sessionId, sdkOmittedValue)
+            ? this.sessionId
+            : sessionId as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as IngressUrlState?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory SessionIngressUrl.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionIngressUrl(
-    ingressUrlId: json['ingress_url_id'] as String?,
-    sessionId: json['session_id'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    url: json['url'] as String?,
-    state: json['state'] != null ? IngressUrlState.fromJson(json['state'] as String) : null,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory SessionIngressUrl.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SessionIngressUrl(
+            ingressUrlId: json['ingress_url_id'] as String?,
+            sessionId: json['session_id'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            url: json['url'] as String?,
+            state: json['state'] != null
+                ? IngressUrlState.fromJson(json['state'] as String)
+                : null,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ingressUrlId case final value?) 'ingress_url_id': value,
-    if (sessionId case final value?) 'session_id': value,
-    if (port case final value?) 'port': value,
-    if (url case final value?) 'url': value,
-    if (state case final value?) 'state': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (ingressUrlId case final value?) 'ingress_url_id': value,
+        if (sessionId case final value?) 'session_id': value,
+        if (port case final value?) 'port': value,
+        if (url case final value?) 'url': value,
+        if (state case final value?) 'state': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+      };
 }
 
 /// SessionStatus is the lifecycle state of the sandbox + agent pair. SESSION_STATUS_ALL is a ListSessions status-filter
 /// value only -- no session is ever actually in this status. SESSION_STATUS_LOCKED is reserved for internal use and
 /// never appears in an end-user-facing response.
 final class SessionStatus {
-
   final String value;
 
   const SessionStatus._(this.value);
 
   factory SessionStatus.fromJson(String value) => SessionStatus._(value);
 
-  static const sessionStatusUnspecified = SessionStatus._('SESSION_STATUS_UNSPECIFIED');
-  static const sessionStatusProvisioning = SessionStatus._('SESSION_STATUS_PROVISIONING');
+  static const sessionStatusUnspecified =
+      SessionStatus._('SESSION_STATUS_UNSPECIFIED');
+  static const sessionStatusProvisioning =
+      SessionStatus._('SESSION_STATUS_PROVISIONING');
   static const sessionStatusReady = SessionStatus._('SESSION_STATUS_READY');
-  static const sessionStatusDetached = SessionStatus._('SESSION_STATUS_DETACHED');
-  static const sessionStatusDestroying = SessionStatus._('SESSION_STATUS_DESTROYING');
-  static const sessionStatusDestroyed = SessionStatus._('SESSION_STATUS_DESTROYED');
+  static const sessionStatusDetached =
+      SessionStatus._('SESSION_STATUS_DETACHED');
+  static const sessionStatusDestroying =
+      SessionStatus._('SESSION_STATUS_DESTROYING');
+  static const sessionStatusDestroyed =
+      SessionStatus._('SESSION_STATUS_DESTROYED');
   static const sessionStatusFailed = SessionStatus._('SESSION_STATUS_FAILED');
   static const sessionStatusPaused = SessionStatus._('SESSION_STATUS_PAUSED');
   static const sessionStatusAll = SessionStatus._('SESSION_STATUS_ALL');
@@ -89,10 +116,13 @@ final class SessionStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SessionStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SessionStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

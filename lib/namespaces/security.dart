@@ -6,16 +6,18 @@ part of '../digital_ocean.dart';
 class SecurityNamespace {
   final ClientConfig _config;
   SecurityNamespace(ClientConfig config) : _config = config;
+
   /// To list all CSPM scans, send a GET request to `/v2/security/scans`.
   Future<Scans> listScans(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return security_methods.securityListScans(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return security_methods.securityListScans(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To create a CSPM scan, send a POST request to `/v2/security/scans`.
-  Future<ScanResponse> createScan(
-      {RequestOptions? requestOptions}) async {
-    return security_methods.securityCreateScan(_config, requestOptions: requestOptions);
+  Future<ScanResponse> createScan({RequestOptions? requestOptions}) async {
+    return security_methods.securityCreateScan(_config,
+        requestOptions: requestOptions);
   }
 
   /// To get a CSPM scan by ID, send a GET request to `/v2/security/scans/{scan_id}`.
@@ -58,7 +60,8 @@ class SecurityNamespace {
   /// rule.
   Future<void> createScanRule(
       {String? resource, RequestOptions? requestOptions}) async {
-    return security_methods.securityCreateScanRule(_config, resource: resource, requestOptions: requestOptions);
+    return security_methods.securityCreateScanRule(_config,
+        resource: resource, requestOptions: requestOptions);
   }
 
   /// To get affected resources for a scan finding, send a GET request to
@@ -82,12 +85,14 @@ class SecurityNamespace {
   /// To list CSPM scan settings, send a GET request to `/v2/security/settings`.
   Future<Settings> listSettings(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return security_methods.securityListSettings(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return security_methods.securityListSettings(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To update CSPM plan coverage, send a PUT request to `/v2/security/settings/plan`.
   Future<TierCoverage> updateSettingsPlan(
-      {Map<String, SecurityUpdateSettingsPlanRequestBodyTierCoverageValue>? tierCoverage,
+      {Map<String, SecurityUpdateSettingsPlanRequestBodyTierCoverageValue>?
+          tierCoverage,
       RequestOptions? requestOptions}) async {
     return security_methods.securityUpdateSettingsPlan(
       _config,
@@ -118,5 +123,4 @@ class SecurityNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

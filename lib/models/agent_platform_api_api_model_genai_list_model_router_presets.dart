@@ -6,16 +6,25 @@ part of 'agent_platform_api_api_model.dart';
 /// Model router preset used to prefill new router configurations.
 class ApiModelRouterPreset implements SdkJsonModel {
   final ApiModelRouterConfig? config;
+
   /// Display name for UI surfaces
   final String? displayName;
+
   /// Long description for details views
   final String? longDescription;
+
   /// Short description for list views
   final String? shortDescription;
+
   /// Stable slug for routing usage
   final String? slug;
 
-  const ApiModelRouterPreset({this.config, this.displayName, this.longDescription, this.shortDescription, this.slug});
+  const ApiModelRouterPreset(
+      {this.config,
+      this.displayName,
+      this.longDescription,
+      this.shortDescription,
+      this.slug});
 
   ApiModelRouterPreset Function({
     ApiModelRouterConfig? config,
@@ -31,31 +40,46 @@ class ApiModelRouterPreset implements SdkJsonModel {
     Object? longDescription = sdkOmittedValue,
     Object? shortDescription = sdkOmittedValue,
     Object? slug = sdkOmittedValue,
-  }) => ApiModelRouterPreset(
-    config: identical(config, sdkOmittedValue) ? this.config : config as ApiModelRouterConfig?,
-    displayName: identical(displayName, sdkOmittedValue) ? this.displayName : displayName as String?,
-    longDescription: identical(longDescription, sdkOmittedValue) ? this.longDescription : longDescription as String?,
-    shortDescription: identical(
-      shortDescription,
-      sdkOmittedValue,
-    ) ? this.shortDescription : shortDescription as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-  );
+  }) =>
+      ApiModelRouterPreset(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as ApiModelRouterConfig?,
+        displayName: identical(displayName, sdkOmittedValue)
+            ? this.displayName
+            : displayName as String?,
+        longDescription: identical(longDescription, sdkOmittedValue)
+            ? this.longDescription
+            : longDescription as String?,
+        shortDescription: identical(
+          shortDescription,
+          sdkOmittedValue,
+        )
+            ? this.shortDescription
+            : shortDescription as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+      );
 
-  factory ApiModelRouterPreset.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelRouterPreset(
-    config: json['config'] != null ? ApiModelRouterConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-    displayName: json['display_name'] as String?,
-    longDescription: json['long_description'] as String?,
-    shortDescription: json['short_description'] as String?,
-    slug: json['slug'] as String?,
-  ), json);
+  factory ApiModelRouterPreset.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelRouterPreset(
+            config: json['config'] != null
+                ? ApiModelRouterConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+            displayName: json['display_name'] as String?,
+            longDescription: json['long_description'] as String?,
+            shortDescription: json['short_description'] as String?,
+            slug: json['slug'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-    if (displayName case final value?) 'display_name': value,
-    if (longDescription case final value?) 'long_description': value,
-    if (shortDescription case final value?) 'short_description': value,
-    if (slug case final value?) 'slug': value,
-  };
+        if (config case final value?) 'config': value.toJson(),
+        if (displayName case final value?) 'display_name': value,
+        if (longDescription case final value?) 'long_description': value,
+        if (shortDescription case final value?) 'short_description': value,
+        if (slug case final value?) 'slug': value,
+      };
 }

@@ -6,10 +6,12 @@ part of 'droplet_actions.dart';
 class DropletActionChangeBackupPolicy implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;
+
   /// An object specifying the backup policy for the Droplet.
   final DropletBackupPolicy backupPolicy;
 
-  const DropletActionChangeBackupPolicy({required this.type, required this.backupPolicy});
+  const DropletActionChangeBackupPolicy(
+      {required this.type, required this.backupPolicy});
 
   DropletActionChangeBackupPolicy Function({
     DropletActionType type,
@@ -19,28 +21,38 @@ class DropletActionChangeBackupPolicy implements SdkJsonModel {
   DropletActionChangeBackupPolicy _copyWith({
     Object? type = sdkOmittedValue,
     Object? backupPolicy = sdkOmittedValue,
-  }) => DropletActionChangeBackupPolicy(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DropletActionType,
-    backupPolicy: identical(backupPolicy, sdkOmittedValue) ? this.backupPolicy : backupPolicy as DropletBackupPolicy,
-  );
+  }) =>
+      DropletActionChangeBackupPolicy(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DropletActionType,
+        backupPolicy: identical(backupPolicy, sdkOmittedValue)
+            ? this.backupPolicy
+            : backupPolicy as DropletBackupPolicy,
+      );
 
   factory DropletActionChangeBackupPolicy.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DropletActionChangeBackupPolicy(
-    type: sdkRequired<DropletActionType>(
-      json['type'] != null ? DropletActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    backupPolicy: sdkRequired<DropletBackupPolicy>(
-      json['backup_policy'] != null ? DropletBackupPolicy.fromJson(
-        json['backup_policy'] as Map<String, dynamic>
-      ) : null,
-      'backup_policy',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          DropletActionChangeBackupPolicy(
+            type: sdkRequired<DropletActionType>(
+              json['type'] != null
+                  ? DropletActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            backupPolicy: sdkRequired<DropletBackupPolicy>(
+              json['backup_policy'] != null
+                  ? DropletBackupPolicy.fromJson(
+                      json['backup_policy'] as Map<String, dynamic>)
+                  : null,
+              'backup_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'backup_policy': backupPolicy.toJson(),
-  };
+        'type': type.toJson(),
+        'backup_policy': backupPolicy.toJson(),
+      };
 }

@@ -6,32 +6,44 @@ part of 'serverless_inference_messages.dart';
 /// A text block in an assistant message in the response.
 class MessagesResponseTextBlock implements SdkJsonModel {
   final MessagesResponseTextBlockType type;
+
   /// Generated text for this block.
   final String text;
 
   const MessagesResponseTextBlock({required this.type, required this.text});
 
-  MessagesResponseTextBlock Function({MessagesResponseTextBlockType type, String text}) get copyWith => _copyWith;
+  MessagesResponseTextBlock Function(
+      {MessagesResponseTextBlockType type,
+      String text}) get copyWith => _copyWith;
 
   MessagesResponseTextBlock _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => MessagesResponseTextBlock(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesResponseTextBlockType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      MessagesResponseTextBlock(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesResponseTextBlockType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
-  factory MessagesResponseTextBlock.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesResponseTextBlock(
-    type: sdkRequired<MessagesResponseTextBlockType>(
-      json['type'] != null ? MessagesResponseTextBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+  factory MessagesResponseTextBlock.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesResponseTextBlock(
+            type: sdkRequired<MessagesResponseTextBlockType>(
+              json['type'] != null
+                  ? MessagesResponseTextBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

@@ -7,12 +7,15 @@ part of 'agent_platform_api_api_create.dart';
 class ApiCreateScenarioSetInputPublic implements SdkJsonModel {
   /// Uploaded scenario file to ingest. Provide this or `scenarios`, not both.
   final ApiFileUploadDataSource? fileUploadScenarioSet;
+
   /// The name of the scenario set.
   final String? name;
+
   /// Inline scenarios. Provide this or `file_upload_scenario_set`, not both.
   final List<ApiScenario>? scenarios;
 
-  const ApiCreateScenarioSetInputPublic({this.fileUploadScenarioSet, this.name, this.scenarios});
+  const ApiCreateScenarioSetInputPublic(
+      {this.fileUploadScenarioSet, this.name, this.scenarios});
 
   ApiCreateScenarioSetInputPublic Function({
     ApiFileUploadDataSource? fileUploadScenarioSet,
@@ -24,30 +27,42 @@ class ApiCreateScenarioSetInputPublic implements SdkJsonModel {
     Object? fileUploadScenarioSet = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? scenarios = sdkOmittedValue,
-  }) => ApiCreateScenarioSetInputPublic(
-    fileUploadScenarioSet: identical(
-      fileUploadScenarioSet,
-      sdkOmittedValue,
-    ) ? this.fileUploadScenarioSet : fileUploadScenarioSet as ApiFileUploadDataSource?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    scenarios: identical(scenarios, sdkOmittedValue) ? this.scenarios : scenarios as List<ApiScenario>?,
-  );
+  }) =>
+      ApiCreateScenarioSetInputPublic(
+        fileUploadScenarioSet: identical(
+          fileUploadScenarioSet,
+          sdkOmittedValue,
+        )
+            ? this.fileUploadScenarioSet
+            : fileUploadScenarioSet as ApiFileUploadDataSource?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        scenarios: identical(scenarios, sdkOmittedValue)
+            ? this.scenarios
+            : scenarios as List<ApiScenario>?,
+      );
 
   factory ApiCreateScenarioSetInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateScenarioSetInputPublic(
-    fileUploadScenarioSet: json['file_upload_scenario_set'] != null ? ApiFileUploadDataSource.fromJson(
-      json['file_upload_scenario_set'] as Map<String, dynamic>
-    ) : null,
-    name: json['name'] as String?,
-    scenarios: (json['scenarios'] as List?)?.map((e) => ApiScenario.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ApiCreateScenarioSetInputPublic(
+            fileUploadScenarioSet: json['file_upload_scenario_set'] != null
+                ? ApiFileUploadDataSource.fromJson(
+                    json['file_upload_scenario_set'] as Map<String, dynamic>)
+                : null,
+            name: json['name'] as String?,
+            scenarios: (json['scenarios'] as List?)
+                ?.map((e) => ApiScenario.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fileUploadScenarioSet case final value?) 'file_upload_scenario_set': value.toJson(),
-    if (name case final value?) 'name': value,
-    if (scenarios case final value?) 'scenarios': value.map((item) => item.toJson()).toList(),
-  };
+        if (fileUploadScenarioSet case final value?)
+          'file_upload_scenario_set': value.toJson(),
+        if (name case final value?) 'name': value,
+        if (scenarios case final value?)
+          'scenarios': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Output for creating a scenario set.
@@ -57,20 +72,29 @@ class ApiCreateScenarioSetOutput implements SdkJsonModel {
 
   const ApiCreateScenarioSetOutput({this.scenarioSet});
 
-  ApiCreateScenarioSetOutput Function({ApiScenarioSet? scenarioSet}) get copyWith => _copyWith;
+  ApiCreateScenarioSetOutput Function({ApiScenarioSet? scenarioSet})
+      get copyWith => _copyWith;
 
-  ApiCreateScenarioSetOutput _copyWith({Object? scenarioSet = sdkOmittedValue}) => ApiCreateScenarioSetOutput(
-    scenarioSet: identical(scenarioSet, sdkOmittedValue) ? this.scenarioSet : scenarioSet as ApiScenarioSet?,
-  );
+  ApiCreateScenarioSetOutput _copyWith(
+          {Object? scenarioSet = sdkOmittedValue}) =>
+      ApiCreateScenarioSetOutput(
+        scenarioSet: identical(scenarioSet, sdkOmittedValue)
+            ? this.scenarioSet
+            : scenarioSet as ApiScenarioSet?,
+      );
 
-  factory ApiCreateScenarioSetOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCreateScenarioSetOutput(
-    scenarioSet: json['scenario_set'] != null ? ApiScenarioSet.fromJson(
-      json['scenario_set'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiCreateScenarioSetOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateScenarioSetOutput(
+            scenarioSet: json['scenario_set'] != null
+                ? ApiScenarioSet.fromJson(
+                    json['scenario_set'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioSet case final value?) 'scenario_set': value.toJson(),
-  };
+        if (scenarioSet case final value?) 'scenario_set': value.toJson(),
+      };
 }

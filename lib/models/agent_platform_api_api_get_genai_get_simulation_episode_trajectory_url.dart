@@ -7,10 +7,12 @@ part of 'agent_platform_api_api_get.dart';
 class ApiGetSimulationEpisodeTrajectoryURLOutput implements SdkJsonModel {
   /// The presigned URL to download the trajectory JSON file.
   final String? downloadUrl;
+
   /// The time the URL expires at.
   final String? expiresAt;
 
-  const ApiGetSimulationEpisodeTrajectoryURLOutput({this.downloadUrl, this.expiresAt});
+  const ApiGetSimulationEpisodeTrajectoryURLOutput(
+      {this.downloadUrl, this.expiresAt});
 
   ApiGetSimulationEpisodeTrajectoryURLOutput Function({
     String? downloadUrl,
@@ -20,20 +22,28 @@ class ApiGetSimulationEpisodeTrajectoryURLOutput implements SdkJsonModel {
   ApiGetSimulationEpisodeTrajectoryURLOutput _copyWith({
     Object? downloadUrl = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => ApiGetSimulationEpisodeTrajectoryURLOutput(
-    downloadUrl: identical(downloadUrl, sdkOmittedValue) ? this.downloadUrl : downloadUrl as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      ApiGetSimulationEpisodeTrajectoryURLOutput(
+        downloadUrl: identical(downloadUrl, sdkOmittedValue)
+            ? this.downloadUrl
+            : downloadUrl as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory ApiGetSimulationEpisodeTrajectoryURLOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetSimulationEpisodeTrajectoryURLOutput(
-    downloadUrl: json['download_url'] as String?,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory ApiGetSimulationEpisodeTrajectoryURLOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetSimulationEpisodeTrajectoryURLOutput(
+            downloadUrl: json['download_url'] as String?,
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (downloadUrl case final value?) 'download_url': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (downloadUrl case final value?) 'download_url': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }

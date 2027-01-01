@@ -7,6 +7,7 @@ part of 'action_gateway_list.dart';
 class ListToolbeltProviderToolsResponse implements SdkJsonModel {
   /// Members sorted by tool slug.
   final List<ToolbeltToolDetail>? tools;
+
   /// Paging applied to this response and the total number of matching members.
   final Pagination? pagination;
 
@@ -20,20 +21,35 @@ class ListToolbeltProviderToolsResponse implements SdkJsonModel {
   ListToolbeltProviderToolsResponse _copyWith({
     Object? tools = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => ListToolbeltProviderToolsResponse(
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<ToolbeltToolDetail>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as Pagination?,
-  );
+  }) =>
+      ListToolbeltProviderToolsResponse(
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<ToolbeltToolDetail>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as Pagination?,
+      );
 
-  factory ListToolbeltProviderToolsResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListToolbeltProviderToolsResponse(
-    tools: (json['tools'] as List?)?.map((e) => ToolbeltToolDetail.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ListToolbeltProviderToolsResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListToolbeltProviderToolsResponse(
+            tools: (json['tools'] as List?)
+                ?.map((e) =>
+                    ToolbeltToolDetail.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? Pagination.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

@@ -6,29 +6,43 @@ part of 'kubernetes_cluster.dart';
 class ClusterRegistries implements SdkJsonModel {
   /// An array containing the UUIDs of Kubernetes clusters.
   final List<String>? clusterUuids;
+
   /// An array containing the registry names.
   final List<String>? registries;
 
   const ClusterRegistries({this.clusterUuids, this.registries});
 
-  ClusterRegistries Function({List<String>? clusterUuids, List<String>? registries}) get copyWith => _copyWith;
+  ClusterRegistries Function(
+      {List<String>? clusterUuids,
+      List<String>? registries}) get copyWith => _copyWith;
 
   ClusterRegistries _copyWith({
     Object? clusterUuids = sdkOmittedValue,
     Object? registries = sdkOmittedValue,
-  }) => ClusterRegistries(
-    clusterUuids: identical(clusterUuids, sdkOmittedValue) ? this.clusterUuids : clusterUuids as List<String>?,
-    registries: identical(registries, sdkOmittedValue) ? this.registries : registries as List<String>?,
-  );
+  }) =>
+      ClusterRegistries(
+        clusterUuids: identical(clusterUuids, sdkOmittedValue)
+            ? this.clusterUuids
+            : clusterUuids as List<String>?,
+        registries: identical(registries, sdkOmittedValue)
+            ? this.registries
+            : registries as List<String>?,
+      );
 
-  factory ClusterRegistries.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ClusterRegistries(
-    clusterUuids: (json['cluster_uuids'] as List?)?.map((e) => e as String).toList(),
-    registries: (json['registries'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ClusterRegistries.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ClusterRegistries(
+            clusterUuids: (json['cluster_uuids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            registries:
+                (json['registries'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (clusterUuids case final value?) 'cluster_uuids': value,
-    if (registries case final value?) 'registries': value,
-  };
+        if (clusterUuids case final value?) 'cluster_uuids': value,
+        if (registries case final value?) 'registries': value,
+      };
 }

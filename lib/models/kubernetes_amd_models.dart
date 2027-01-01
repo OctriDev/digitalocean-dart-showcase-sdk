@@ -10,21 +10,29 @@ class AmdGpuDeviceMetricsExporterPlugin implements SdkJsonModel {
 
   const AmdGpuDeviceMetricsExporterPlugin({this.enabled});
 
-  AmdGpuDeviceMetricsExporterPlugin Function({bool? enabled}) get copyWith => _copyWith;
+  AmdGpuDeviceMetricsExporterPlugin Function({bool? enabled}) get copyWith =>
+      _copyWith;
 
-  AmdGpuDeviceMetricsExporterPlugin _copyWith({Object? enabled = sdkOmittedValue}) => AmdGpuDeviceMetricsExporterPlugin(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  AmdGpuDeviceMetricsExporterPlugin _copyWith(
+          {Object? enabled = sdkOmittedValue}) =>
+      AmdGpuDeviceMetricsExporterPlugin(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory AmdGpuDeviceMetricsExporterPlugin.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AmdGpuDeviceMetricsExporterPlugin(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory AmdGpuDeviceMetricsExporterPlugin.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AmdGpuDeviceMetricsExporterPlugin(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled by
@@ -37,18 +45,24 @@ class AmdGpuDevicePlugin implements SdkJsonModel {
 
   AmdGpuDevicePlugin Function({bool? enabled}) get copyWith => _copyWith;
 
-  AmdGpuDevicePlugin _copyWith({Object? enabled = sdkOmittedValue}) => AmdGpuDevicePlugin(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  AmdGpuDevicePlugin _copyWith({Object? enabled = sdkOmittedValue}) =>
+      AmdGpuDevicePlugin(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory AmdGpuDevicePlugin.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AmdGpuDevicePlugin(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory AmdGpuDevicePlugin.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AmdGpuDevicePlugin(
+            enabled: json['enabled'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }
 
 /// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually exclusive
@@ -61,16 +75,21 @@ class AmdGpuDraDriver implements SdkJsonModel {
 
   AmdGpuDraDriver Function({bool? enabled}) get copyWith => _copyWith;
 
-  AmdGpuDraDriver _copyWith({Object? enabled = sdkOmittedValue}) => AmdGpuDraDriver(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-  );
+  AmdGpuDraDriver _copyWith({Object? enabled = sdkOmittedValue}) =>
+      AmdGpuDraDriver(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+      );
 
-  factory AmdGpuDraDriver.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AmdGpuDraDriver(
-    enabled: json['enabled'] as bool?,
-  ), json);
+  factory AmdGpuDraDriver.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AmdGpuDraDriver(
+        enabled: json['enabled'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+      };
 }

@@ -4,12 +4,12 @@
 part of 'security.dart';
 
 final class SecurityGetScanSeverity {
-
   final String value;
 
   const SecurityGetScanSeverity._(this.value);
 
-  factory SecurityGetScanSeverity.fromJson(String value) => SecurityGetScanSeverity._(value);
+  factory SecurityGetScanSeverity.fromJson(String value) =>
+      SecurityGetScanSeverity._(value);
 
   static const low = SecurityGetScanSeverity._('LOW');
   static const medium = SecurityGetScanSeverity._('MEDIUM');
@@ -18,10 +18,13 @@ final class SecurityGetScanSeverity {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SecurityGetScanSeverity && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SecurityGetScanSeverity && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

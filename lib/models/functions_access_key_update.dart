@@ -10,16 +10,23 @@ class AccessKeyUpdate implements SdkJsonModel {
 
   AccessKeyUpdate Function({AccessKey? accessKey}) get copyWith => _copyWith;
 
-  AccessKeyUpdate _copyWith({Object? accessKey = sdkOmittedValue}) => AccessKeyUpdate(
-    accessKey: identical(accessKey, sdkOmittedValue) ? this.accessKey : accessKey as AccessKey?,
-  );
+  AccessKeyUpdate _copyWith({Object? accessKey = sdkOmittedValue}) =>
+      AccessKeyUpdate(
+        accessKey: identical(accessKey, sdkOmittedValue)
+            ? this.accessKey
+            : accessKey as AccessKey?,
+      );
 
-  factory AccessKeyUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessKeyUpdate(
-    accessKey: json['access_key'] != null ? AccessKey.fromJson(json['access_key'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AccessKeyUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AccessKeyUpdate(
+        accessKey: json['access_key'] != null
+            ? AccessKey.fromJson(json['access_key'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accessKey case final value?) 'access_key': value.toJson(),
-  };
+        if (accessKey case final value?) 'access_key': value.toJson(),
+      };
 }

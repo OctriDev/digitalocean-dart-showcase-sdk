@@ -9,18 +9,26 @@ class DatabaseRegionOptions implements SdkJsonModel {
 
   const DatabaseRegionOptions({this.regions});
 
-  DatabaseRegionOptions Function({List<String>? regions}) get copyWith => _copyWith;
+  DatabaseRegionOptions Function({List<String>? regions}) get copyWith =>
+      _copyWith;
 
-  DatabaseRegionOptions _copyWith({Object? regions = sdkOmittedValue}) => DatabaseRegionOptions(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-  );
+  DatabaseRegionOptions _copyWith({Object? regions = sdkOmittedValue}) =>
+      DatabaseRegionOptions(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+      );
 
-  factory DatabaseRegionOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseRegionOptions(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory DatabaseRegionOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseRegionOptions(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-  };
+        if (regions case final value?) 'regions': value,
+      };
 }

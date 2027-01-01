@@ -7,34 +7,42 @@ class ForkSessionRequest implements SdkJsonModel {
   /// Checkpoint to fork from; must be READY. Omitted/empty means capture an implicit checkpoint of the session "now"
   /// first and fork from that.
   final String? fromCheckpointId;
+
   /// Number of child sessions to create, 1-4. Defaults to 1 when omitted; a value outside 1-4 is rejected with 400.
   final int? count;
 
   const ForkSessionRequest({this.fromCheckpointId, this.count});
 
-  ForkSessionRequest Function({String? fromCheckpointId, int? count}) get copyWith => _copyWith;
+  ForkSessionRequest Function({String? fromCheckpointId, int? count})
+      get copyWith => _copyWith;
 
   ForkSessionRequest _copyWith({
     Object? fromCheckpointId = sdkOmittedValue,
     Object? count = sdkOmittedValue,
-  }) => ForkSessionRequest(
-    fromCheckpointId: identical(
-      fromCheckpointId,
-      sdkOmittedValue,
-    ) ? this.fromCheckpointId : fromCheckpointId as String?,
-    count: identical(count, sdkOmittedValue) ? this.count : count as int?,
-  );
+  }) =>
+      ForkSessionRequest(
+        fromCheckpointId: identical(
+          fromCheckpointId,
+          sdkOmittedValue,
+        )
+            ? this.fromCheckpointId
+            : fromCheckpointId as String?,
+        count: identical(count, sdkOmittedValue) ? this.count : count as int?,
+      );
 
-  factory ForkSessionRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ForkSessionRequest(
-    fromCheckpointId: json['from_checkpoint_id'] as String?,
-    count: (json['count'] as num?)?.toInt(),
-  ), json);
+  factory ForkSessionRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ForkSessionRequest(
+            fromCheckpointId: json['from_checkpoint_id'] as String?,
+            count: (json['count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fromCheckpointId case final value?) 'from_checkpoint_id': value,
-    if (count case final value?) 'count': value,
-  };
+        if (fromCheckpointId case final value?) 'from_checkpoint_id': value,
+        if (count case final value?) 'count': value,
+      };
 }
 
 class ForkSessionResponse implements SdkJsonModel {
@@ -44,18 +52,29 @@ class ForkSessionResponse implements SdkJsonModel {
 
   const ForkSessionResponse({this.sessions});
 
-  ForkSessionResponse Function({List<DefinitionsSession>? sessions}) get copyWith => _copyWith;
+  ForkSessionResponse Function({List<DefinitionsSession>? sessions})
+      get copyWith => _copyWith;
 
-  ForkSessionResponse _copyWith({Object? sessions = sdkOmittedValue}) => ForkSessionResponse(
-    sessions: identical(sessions, sdkOmittedValue) ? this.sessions : sessions as List<DefinitionsSession>?,
-  );
+  ForkSessionResponse _copyWith({Object? sessions = sdkOmittedValue}) =>
+      ForkSessionResponse(
+        sessions: identical(sessions, sdkOmittedValue)
+            ? this.sessions
+            : sessions as List<DefinitionsSession>?,
+      );
 
-  factory ForkSessionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ForkSessionResponse(
-    sessions: (json['sessions'] as List?)?.map((e) => DefinitionsSession.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ForkSessionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ForkSessionResponse(
+            sessions: (json['sessions'] as List?)
+                ?.map((e) =>
+                    DefinitionsSession.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sessions case final value?) 'sessions': value.map((item) => item.toJson()).toList(),
-  };
+        if (sessions case final value?)
+          'sessions': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -11,18 +11,22 @@ class UpdatedImage implements SdkJsonModel {
   UpdatedImage Function({Image image}) get copyWith => _copyWith;
 
   UpdatedImage _copyWith({Object? image = sdkOmittedValue}) => UpdatedImage(
-    image: identical(image, sdkOmittedValue) ? this.image : image as Image,
-  );
+        image: identical(image, sdkOmittedValue) ? this.image : image as Image,
+      );
 
-  factory UpdatedImage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UpdatedImage(
-    image: sdkRequired<Image>(
-      json['image'] != null ? Image.fromJson(json['image'] as Map<String, dynamic>) : null,
-      'image',
-    ),
-  ), json);
+  factory UpdatedImage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      UpdatedImage(
+        image: sdkRequired<Image>(
+          json['image'] != null
+              ? Image.fromJson(json['image'] as Map<String, dynamic>)
+              : null,
+          'image',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'image': image.toJson(),
-  };
+        'image': image.toJson(),
+      };
 }

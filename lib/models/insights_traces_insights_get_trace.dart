@@ -7,28 +7,40 @@ part of 'insights_traces.dart';
 class TracesSpanRecord implements SdkJsonModel {
   /// The trace this span belongs to.
   final String traceId;
+
   /// The span identifier.
   final String spanId;
+
   /// The parent span identifier. Omitted for the root span.
   final String? parentSpanId;
+
   /// The span start time.
   final String? startTime;
+
   /// The span end time.
   final String? endTime;
+
   /// Span duration in nanoseconds.
   final int? durationNs;
+
   /// The span name, typically the operation being performed.
   final String? name;
+
   /// The OpenTelemetry span kind as a string, for example `Server`, `Client`, or `Internal`.
   final String? kind;
+
   /// The OpenTelemetry span status code as a string: `Unset`, `Ok`, or `Error`.
   final String? statusCode;
+
   /// The status description. Omitted when empty.
   final String? statusMessage;
+
   /// The service that emitted the span. Omitted when the span has no service.name resource attribute.
   final String? serviceName;
+
   /// Resource attributes associated with the span.
   final Map<String, String>? resource;
+
   /// Span attributes. Omitted when empty.
   final Map<String, String>? attributes;
 
@@ -78,66 +90,95 @@ class TracesSpanRecord implements SdkJsonModel {
     Object? serviceName = sdkOmittedValue,
     Object? resource = sdkOmittedValue,
     Object? attributes = sdkOmittedValue,
-  }) => TracesSpanRecord(
-    traceId: identical(traceId, sdkOmittedValue) ? this.traceId : traceId as String,
-    spanId: identical(spanId, sdkOmittedValue) ? this.spanId : spanId as String,
-    parentSpanId: identical(parentSpanId, sdkOmittedValue) ? this.parentSpanId : parentSpanId as String?,
-    startTime: identical(startTime, sdkOmittedValue) ? this.startTime : startTime as String?,
-    endTime: identical(endTime, sdkOmittedValue) ? this.endTime : endTime as String?,
-    durationNs: identical(durationNs, sdkOmittedValue) ? this.durationNs : durationNs as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as String?,
-    statusCode: identical(statusCode, sdkOmittedValue) ? this.statusCode : statusCode as String?,
-    statusMessage: identical(statusMessage, sdkOmittedValue) ? this.statusMessage : statusMessage as String?,
-    serviceName: identical(serviceName, sdkOmittedValue) ? this.serviceName : serviceName as String?,
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as Map<String, String>?,
-    attributes: identical(attributes, sdkOmittedValue) ? this.attributes : attributes as Map<String, String>?,
-  );
+  }) =>
+      TracesSpanRecord(
+        traceId: identical(traceId, sdkOmittedValue)
+            ? this.traceId
+            : traceId as String,
+        spanId:
+            identical(spanId, sdkOmittedValue) ? this.spanId : spanId as String,
+        parentSpanId: identical(parentSpanId, sdkOmittedValue)
+            ? this.parentSpanId
+            : parentSpanId as String?,
+        startTime: identical(startTime, sdkOmittedValue)
+            ? this.startTime
+            : startTime as String?,
+        endTime: identical(endTime, sdkOmittedValue)
+            ? this.endTime
+            : endTime as String?,
+        durationNs: identical(durationNs, sdkOmittedValue)
+            ? this.durationNs
+            : durationNs as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        kind: identical(kind, sdkOmittedValue) ? this.kind : kind as String?,
+        statusCode: identical(statusCode, sdkOmittedValue)
+            ? this.statusCode
+            : statusCode as String?,
+        statusMessage: identical(statusMessage, sdkOmittedValue)
+            ? this.statusMessage
+            : statusMessage as String?,
+        serviceName: identical(serviceName, sdkOmittedValue)
+            ? this.serviceName
+            : serviceName as String?,
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as Map<String, String>?,
+        attributes: identical(attributes, sdkOmittedValue)
+            ? this.attributes
+            : attributes as Map<String, String>?,
+      );
 
-  factory TracesSpanRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesSpanRecord(
-    traceId: sdkRequired<String>(json['traceId'] as String?, 'traceId'),
-    spanId: sdkRequired<String>(json['spanId'] as String?, 'spanId'),
-    parentSpanId: json['parentSpanId'] as String?,
-    startTime: json['startTime'] as String?,
-    endTime: json['endTime'] as String?,
-    durationNs: (json['durationNs'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    kind: json['kind'] as String?,
-    statusCode: json['statusCode'] as String?,
-    statusMessage: json['statusMessage'] as String?,
-    serviceName: json['serviceName'] as String?,
-    resource: json['resource'] == null ? null : Map<String, dynamic>.from(json['resource'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    attributes: json['attributes'] == null ? null : Map<String, dynamic>.from(json['attributes'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory TracesSpanRecord.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesSpanRecord(
+            traceId: sdkRequired<String>(json['traceId'] as String?, 'traceId'),
+            spanId: sdkRequired<String>(json['spanId'] as String?, 'spanId'),
+            parentSpanId: json['parentSpanId'] as String?,
+            startTime: json['startTime'] as String?,
+            endTime: json['endTime'] as String?,
+            durationNs: (json['durationNs'] as num?)?.toInt(),
+            name: json['name'] as String?,
+            kind: json['kind'] as String?,
+            statusCode: json['statusCode'] as String?,
+            statusMessage: json['statusMessage'] as String?,
+            serviceName: json['serviceName'] as String?,
+            resource: json['resource'] == null
+                ? null
+                : Map<String, dynamic>.from(json['resource'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            attributes: json['attributes'] == null
+                ? null
+                : Map<String, dynamic>.from(json['attributes'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'traceId': traceId,
-    'spanId': spanId,
-    if (parentSpanId case final value?) 'parentSpanId': value,
-    if (startTime case final value?) 'startTime': value,
-    if (endTime case final value?) 'endTime': value,
-    if (durationNs case final value?) 'durationNs': value,
-    if (name case final value?) 'name': value,
-    if (kind case final value?) 'kind': value,
-    if (statusCode case final value?) 'statusCode': value,
-    if (statusMessage case final value?) 'statusMessage': value,
-    if (serviceName case final value?) 'serviceName': value,
-    if (resource case final value?) 'resource': value,
-    if (attributes case final value?) 'attributes': value,
-  };
+        'traceId': traceId,
+        'spanId': spanId,
+        if (parentSpanId case final value?) 'parentSpanId': value,
+        if (startTime case final value?) 'startTime': value,
+        if (endTime case final value?) 'endTime': value,
+        if (durationNs case final value?) 'durationNs': value,
+        if (name case final value?) 'name': value,
+        if (kind case final value?) 'kind': value,
+        if (statusCode case final value?) 'statusCode': value,
+        if (statusMessage case final value?) 'statusMessage': value,
+        if (serviceName case final value?) 'serviceName': value,
+        if (resource case final value?) 'resource': value,
+        if (attributes case final value?) 'attributes': value,
+      };
 }
 
 /// A single trace and all of its spans.
 class TracesTraceResponse implements SdkJsonModel {
   /// The trace identifier.
   final String? traceId;
+
   /// Every span in the trace, ordered by start time.
   final List<TracesSpanRecord>? spans;
+
   /// True when the trace has more spans than were returned in this response. Omitted when false.
   final bool? truncated;
 
@@ -153,22 +194,36 @@ class TracesTraceResponse implements SdkJsonModel {
     Object? traceId = sdkOmittedValue,
     Object? spans = sdkOmittedValue,
     Object? truncated = sdkOmittedValue,
-  }) => TracesTraceResponse(
-    traceId: identical(traceId, sdkOmittedValue) ? this.traceId : traceId as String?,
-    spans: identical(spans, sdkOmittedValue) ? this.spans : spans as List<TracesSpanRecord>?,
-    truncated: identical(truncated, sdkOmittedValue) ? this.truncated : truncated as bool?,
-  );
+  }) =>
+      TracesTraceResponse(
+        traceId: identical(traceId, sdkOmittedValue)
+            ? this.traceId
+            : traceId as String?,
+        spans: identical(spans, sdkOmittedValue)
+            ? this.spans
+            : spans as List<TracesSpanRecord>?,
+        truncated: identical(truncated, sdkOmittedValue)
+            ? this.truncated
+            : truncated as bool?,
+      );
 
-  factory TracesTraceResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesTraceResponse(
-    traceId: json['traceId'] as String?,
-    spans: (json['spans'] as List?)?.map((e) => TracesSpanRecord.fromJson(e as Map<String, dynamic>)).toList(),
-    truncated: json['truncated'] as bool?,
-  ), json);
+  factory TracesTraceResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesTraceResponse(
+            traceId: json['traceId'] as String?,
+            spans: (json['spans'] as List?)
+                ?.map(
+                    (e) => TracesSpanRecord.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            truncated: json['truncated'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (traceId case final value?) 'traceId': value,
-    if (spans case final value?) 'spans': value.map((item) => item.toJson()).toList(),
-    if (truncated case final value?) 'truncated': value,
-  };
+        if (traceId case final value?) 'traceId': value,
+        if (spans case final value?)
+          'spans': value.map((item) => item.toJson()).toList(),
+        if (truncated case final value?) 'truncated': value,
+      };
 }

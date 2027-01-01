@@ -9,51 +9,68 @@ class ListExportsResponsePageInfo implements SdkJsonModel {
 
   const ListExportsResponsePageInfo({this.hasNextPage});
 
-  ListExportsResponsePageInfo Function({bool? hasNextPage}) get copyWith => _copyWith;
+  ListExportsResponsePageInfo Function({bool? hasNextPage}) get copyWith =>
+      _copyWith;
 
-  ListExportsResponsePageInfo _copyWith({Object? hasNextPage = sdkOmittedValue}) => ListExportsResponsePageInfo(
-    hasNextPage: identical(hasNextPage, sdkOmittedValue) ? this.hasNextPage : hasNextPage as bool?,
-  );
+  ListExportsResponsePageInfo _copyWith(
+          {Object? hasNextPage = sdkOmittedValue}) =>
+      ListExportsResponsePageInfo(
+        hasNextPage: identical(hasNextPage, sdkOmittedValue)
+            ? this.hasNextPage
+            : hasNextPage as bool?,
+      );
 
-  factory ListExportsResponsePageInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListExportsResponsePageInfo(
-    hasNextPage: json['has_next_page'] as bool?,
-  ), json);
+  factory ListExportsResponsePageInfo.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListExportsResponsePageInfo(
+            hasNextPage: json['has_next_page'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hasNextPage case final value?) 'has_next_page': value,
-  };
+        if (hasNextPage case final value?) 'has_next_page': value,
+      };
 }
 
 class ListExportsResponseEdgesItem implements SdkJsonModel {
   /// An opaque cursor for pagination.
   final String? cursor;
+
   /// An export job that produces a downloadable archive of signals data.
   final ExportJob? node;
 
   const ListExportsResponseEdgesItem({this.cursor, this.node});
 
-  ListExportsResponseEdgesItem Function({String? cursor, ExportJob? node}) get copyWith => _copyWith;
+  ListExportsResponseEdgesItem Function({String? cursor, ExportJob? node})
+      get copyWith => _copyWith;
 
   ListExportsResponseEdgesItem _copyWith({
     Object? cursor = sdkOmittedValue,
     Object? node = sdkOmittedValue,
-  }) => ListExportsResponseEdgesItem(
-    cursor: identical(cursor, sdkOmittedValue) ? this.cursor : cursor as String?,
-    node: identical(node, sdkOmittedValue) ? this.node : node as ExportJob?,
-  );
+  }) =>
+      ListExportsResponseEdgesItem(
+        cursor: identical(cursor, sdkOmittedValue)
+            ? this.cursor
+            : cursor as String?,
+        node: identical(node, sdkOmittedValue) ? this.node : node as ExportJob?,
+      );
 
   factory ListExportsResponseEdgesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListExportsResponseEdgesItem(
-    cursor: json['cursor'] as String?,
-    node: json['node'] != null ? ExportJob.fromJson(json['node'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ListExportsResponseEdgesItem(
+            cursor: json['cursor'] as String?,
+            node: json['node'] != null
+                ? ExportJob.fromJson(json['node'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cursor case final value?) 'cursor': value,
-    if (node case final value?) 'node': value.toJson(),
-  };
+        if (cursor case final value?) 'cursor': value,
+        if (node case final value?) 'node': value.toJson(),
+      };
 }
 
 class ListExportsResponse implements SdkJsonModel {
@@ -70,23 +87,34 @@ class ListExportsResponse implements SdkJsonModel {
   ListExportsResponse _copyWith({
     Object? edges = sdkOmittedValue,
     Object? pageInfo = sdkOmittedValue,
-  }) => ListExportsResponse(
-    edges: identical(edges, sdkOmittedValue) ? this.edges : edges as List<ListExportsResponseEdgesItem>?,
-    pageInfo: identical(pageInfo, sdkOmittedValue) ? this.pageInfo : pageInfo as ListExportsResponsePageInfo?,
-  );
+  }) =>
+      ListExportsResponse(
+        edges: identical(edges, sdkOmittedValue)
+            ? this.edges
+            : edges as List<ListExportsResponseEdgesItem>?,
+        pageInfo: identical(pageInfo, sdkOmittedValue)
+            ? this.pageInfo
+            : pageInfo as ListExportsResponsePageInfo?,
+      );
 
-  factory ListExportsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListExportsResponse(
-    edges: (json['edges'] as List?)?.map(
-      (e) => ListExportsResponseEdgesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    pageInfo: json['page_info'] != null ? ListExportsResponsePageInfo.fromJson(
-      json['page_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ListExportsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListExportsResponse(
+            edges: (json['edges'] as List?)
+                ?.map((e) => ListExportsResponseEdgesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            pageInfo: json['page_info'] != null
+                ? ListExportsResponsePageInfo.fromJson(
+                    json['page_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (edges case final value?) 'edges': value.map((item) => item.toJson()).toList(),
-    if (pageInfo case final value?) 'page_info': value.toJson(),
-  };
+        if (edges case final value?)
+          'edges': value.map((item) => item.toJson()).toList(),
+        if (pageInfo case final value?) 'page_info': value.toJson(),
+      };
 }

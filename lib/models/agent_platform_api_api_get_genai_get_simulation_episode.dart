@@ -10,19 +10,29 @@ class ApiGetSimulationEpisodeOutput implements SdkJsonModel {
 
   const ApiGetSimulationEpisodeOutput({this.episode});
 
-  ApiGetSimulationEpisodeOutput Function({ApiSimulationEpisode? episode}) get copyWith => _copyWith;
+  ApiGetSimulationEpisodeOutput Function({ApiSimulationEpisode? episode})
+      get copyWith => _copyWith;
 
-  ApiGetSimulationEpisodeOutput _copyWith({Object? episode = sdkOmittedValue}) => ApiGetSimulationEpisodeOutput(
-    episode: identical(episode, sdkOmittedValue) ? this.episode : episode as ApiSimulationEpisode?,
-  );
+  ApiGetSimulationEpisodeOutput _copyWith(
+          {Object? episode = sdkOmittedValue}) =>
+      ApiGetSimulationEpisodeOutput(
+        episode: identical(episode, sdkOmittedValue)
+            ? this.episode
+            : episode as ApiSimulationEpisode?,
+      );
 
   factory ApiGetSimulationEpisodeOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetSimulationEpisodeOutput(
-    episode: json['episode'] != null ? ApiSimulationEpisode.fromJson(json['episode'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiGetSimulationEpisodeOutput(
+            episode: json['episode'] != null
+                ? ApiSimulationEpisode.fromJson(
+                    json['episode'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (episode case final value?) 'episode': value.toJson(),
-  };
+        if (episode case final value?) 'episode': value.toJson(),
+      };
 }

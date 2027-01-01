@@ -6,14 +6,18 @@ part of 'agent_platform_api_api_get.dart';
 class ApiGetModelEvaluationRunOutput implements SdkJsonModel {
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// Paginated per-prompt evaluation results.
   final List<ApiModelEvaluationResult>? results;
+
   /// Model Evaluation Run Detail - full view returned when fetching a specific run.
   final ApiModelEvaluationRunDetail? run;
 
-  const ApiGetModelEvaluationRunOutput({this.links, this.meta, this.results, this.run});
+  const ApiGetModelEvaluationRunOutput(
+      {this.links, this.meta, this.results, this.run});
 
   ApiGetModelEvaluationRunOutput Function({
     ApiLinks? links,
@@ -27,28 +31,45 @@ class ApiGetModelEvaluationRunOutput implements SdkJsonModel {
     Object? meta = sdkOmittedValue,
     Object? results = sdkOmittedValue,
     Object? run = sdkOmittedValue,
-  }) => ApiGetModelEvaluationRunOutput(
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    results: identical(results, sdkOmittedValue) ? this.results : results as List<ApiModelEvaluationResult>?,
-    run: identical(run, sdkOmittedValue) ? this.run : run as ApiModelEvaluationRunDetail?,
-  );
+  }) =>
+      ApiGetModelEvaluationRunOutput(
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        results: identical(results, sdkOmittedValue)
+            ? this.results
+            : results as List<ApiModelEvaluationResult>?,
+        run: identical(run, sdkOmittedValue)
+            ? this.run
+            : run as ApiModelEvaluationRunDetail?,
+      );
 
   factory ApiGetModelEvaluationRunOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetModelEvaluationRunOutput(
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    results: (json['results'] as List?)?.map(
-      (e) => ApiModelEvaluationResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    run: json['run'] != null ? ApiModelEvaluationRunDetail.fromJson(json['run'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiGetModelEvaluationRunOutput(
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            results: (json['results'] as List?)
+                ?.map((e) => ApiModelEvaluationResult.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            run: json['run'] != null
+                ? ApiModelEvaluationRunDetail.fromJson(
+                    json['run'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (results case final value?) 'results': value.map((item) => item.toJson()).toList(),
-    if (run case final value?) 'run': value.toJson(),
-  };
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (results case final value?)
+          'results': value.map((item) => item.toJson()).toList(),
+        if (run case final value?) 'run': value.toJson(),
+      };
 }

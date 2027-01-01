@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class DedicatedInferenceNamespace {
   final ClientConfig _config;
   DedicatedInferenceNamespace(ClientConfig config) : _config = config;
+
   /// Retrieve an existing Dedicated Inference by ID. Send a GET request to
   /// `/v2/dedicated-inferences/{dedicated_inference_id}`. The status in the response is one of active, new,
   /// provisioning, updating, deleting, or error.
@@ -176,14 +177,16 @@ class DedicatedInferenceNamespace {
   /// `/v2/dedicated-inferences/sizes`.
   Future<DedicatedInferenceSizesResponse> listSizes(
       {RequestOptions? requestOptions}) async {
-    return dedicated_inference_methods.dedicatedInferencesListSizes(_config, requestOptions: requestOptions);
+    return dedicated_inference_methods.dedicatedInferencesListSizes(_config,
+        requestOptions: requestOptions);
   }
 
   /// Get supported GPU and model configurations for Dedicated Inference. Use this to discover supported GPU slugs and
   /// model slugs (e.g. Hugging Face). Send a GET request to `/v2/dedicated-inferences/gpu-model-config`.
   Future<DedicatedInferenceGpuModelConfigsResponse> getGpuModelConfig(
       {RequestOptions? requestOptions}) async {
-    return dedicated_inference_methods.dedicatedInferencesGetGpuModelConfig(_config, requestOptions: requestOptions);
+    return dedicated_inference_methods.dedicatedInferencesGetGpuModelConfig(
+        _config,
+        requestOptions: requestOptions);
   }
-
 }

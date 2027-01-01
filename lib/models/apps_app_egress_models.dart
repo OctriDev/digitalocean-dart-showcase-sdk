@@ -12,36 +12,45 @@ class AppEgressSpec implements SdkJsonModel {
   AppEgressSpec Function({AppEgressTypeSpec? type}) get copyWith => _copyWith;
 
   AppEgressSpec _copyWith({Object? type = sdkOmittedValue}) => AppEgressSpec(
-    type: identical(type, sdkOmittedValue) ? this.type : type as AppEgressTypeSpec?,
-  );
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AppEgressTypeSpec?,
+      );
 
-  factory AppEgressSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppEgressSpec(
-    type: json['type'] != null ? AppEgressTypeSpec.fromJson(json['type'] as String) : null,
-  ), json);
+  factory AppEgressSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppEgressSpec(
+        type: json['type'] != null
+            ? AppEgressTypeSpec.fromJson(json['type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 final class AppEgressTypeSpec {
-
   final String value;
 
   const AppEgressTypeSpec._(this.value);
 
-  factory AppEgressTypeSpec.fromJson(String value) => AppEgressTypeSpec._(value);
+  factory AppEgressTypeSpec.fromJson(String value) =>
+      AppEgressTypeSpec._(value);
 
   static const autoassign = AppEgressTypeSpec._('AUTOASSIGN');
   static const dedicatedIp = AppEgressTypeSpec._('DEDICATED_IP');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppEgressTypeSpec && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppEgressTypeSpec && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

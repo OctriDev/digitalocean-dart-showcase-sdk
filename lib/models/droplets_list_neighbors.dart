@@ -8,18 +8,28 @@ class NeighborDroplets implements SdkJsonModel {
 
   const NeighborDroplets({this.droplets});
 
-  NeighborDroplets Function({List<Droplet>? droplets}) get copyWith => _copyWith;
+  NeighborDroplets Function({List<Droplet>? droplets}) get copyWith =>
+      _copyWith;
 
-  NeighborDroplets _copyWith({Object? droplets = sdkOmittedValue}) => NeighborDroplets(
-    droplets: identical(droplets, sdkOmittedValue) ? this.droplets : droplets as List<Droplet>?,
-  );
+  NeighborDroplets _copyWith({Object? droplets = sdkOmittedValue}) =>
+      NeighborDroplets(
+        droplets: identical(droplets, sdkOmittedValue)
+            ? this.droplets
+            : droplets as List<Droplet>?,
+      );
 
-  factory NeighborDroplets.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NeighborDroplets(
-    droplets: (json['droplets'] as List?)?.map((e) => Droplet.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory NeighborDroplets.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NeighborDroplets(
+            droplets: (json['droplets'] as List?)
+                ?.map((e) => Droplet.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (droplets case final value?) 'droplets': value.map((item) => item.toJson()).toList(),
-  };
+        if (droplets case final value?)
+          'droplets': value.map((item) => item.toJson()).toList(),
+      };
 }

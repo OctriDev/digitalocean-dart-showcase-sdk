@@ -12,28 +12,35 @@ class ApiGenerateOauth2URLOutput implements SdkJsonModel {
 
   ApiGenerateOauth2URLOutput Function({String? url}) get copyWith => _copyWith;
 
-  ApiGenerateOauth2URLOutput _copyWith({Object? url = sdkOmittedValue}) => ApiGenerateOauth2URLOutput(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-  );
+  ApiGenerateOauth2URLOutput _copyWith({Object? url = sdkOmittedValue}) =>
+      ApiGenerateOauth2URLOutput(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+      );
 
-  factory ApiGenerateOauth2URLOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGenerateOauth2URLOutput(
-    url: json['url'] as String?,
-  ), json);
+  factory ApiGenerateOauth2URLOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGenerateOauth2URLOutput(
+            url: json['url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-  };
+        if (url case final value?) 'url': value,
+      };
 }
 
 /// Public parameters for dispatching goal-driven scenario generation.
 class ApiGenerateScenarioSetInputPublic implements SdkJsonModel {
   /// Optional model to use for generation. Platform default when unset.
   final String? generatorModelUuid;
+
   /// The goal that drives scenario generation.
   final String? goalDescription;
+
   /// The name of the scenario set to create.
   final String? name;
+
   /// Number of scenarios to generate. Defaults to 1 if unset.
   final int? numScenarios;
 
@@ -56,31 +63,41 @@ class ApiGenerateScenarioSetInputPublic implements SdkJsonModel {
     Object? goalDescription = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? numScenarios = sdkOmittedValue,
-  }) => ApiGenerateScenarioSetInputPublic(
-    generatorModelUuid: identical(
-      generatorModelUuid,
-      sdkOmittedValue,
-    ) ? this.generatorModelUuid : generatorModelUuid as String?,
-    goalDescription: identical(goalDescription, sdkOmittedValue) ? this.goalDescription : goalDescription as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    numScenarios: identical(numScenarios, sdkOmittedValue) ? this.numScenarios : numScenarios as int?,
-  );
+  }) =>
+      ApiGenerateScenarioSetInputPublic(
+        generatorModelUuid: identical(
+          generatorModelUuid,
+          sdkOmittedValue,
+        )
+            ? this.generatorModelUuid
+            : generatorModelUuid as String?,
+        goalDescription: identical(goalDescription, sdkOmittedValue)
+            ? this.goalDescription
+            : goalDescription as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        numScenarios: identical(numScenarios, sdkOmittedValue)
+            ? this.numScenarios
+            : numScenarios as int?,
+      );
 
-  factory ApiGenerateScenarioSetInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGenerateScenarioSetInputPublic(
-    generatorModelUuid: json['generator_model_uuid'] as String?,
-    goalDescription: json['goal_description'] as String?,
-    name: json['name'] as String?,
-    numScenarios: (json['num_scenarios'] as num?)?.toInt(),
-  ), json);
+  factory ApiGenerateScenarioSetInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGenerateScenarioSetInputPublic(
+            generatorModelUuid: json['generator_model_uuid'] as String?,
+            goalDescription: json['goal_description'] as String?,
+            name: json['name'] as String?,
+            numScenarios: (json['num_scenarios'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (generatorModelUuid case final value?) 'generator_model_uuid': value,
-    if (goalDescription case final value?) 'goal_description': value,
-    if (name case final value?) 'name': value,
-    if (numScenarios case final value?) 'num_scenarios': value,
-  };
+        if (generatorModelUuid case final value?) 'generator_model_uuid': value,
+        if (goalDescription case final value?) 'goal_description': value,
+        if (name case final value?) 'name': value,
+        if (numScenarios case final value?) 'num_scenarios': value,
+      };
 }
 
 /// Output for dispatching goal-driven scenario generation.
@@ -90,21 +107,29 @@ class ApiGenerateScenarioSetOutput implements SdkJsonModel {
 
   const ApiGenerateScenarioSetOutput({this.scenarioSet});
 
-  ApiGenerateScenarioSetOutput Function({ApiScenarioSet? scenarioSet}) get copyWith => _copyWith;
+  ApiGenerateScenarioSetOutput Function({ApiScenarioSet? scenarioSet})
+      get copyWith => _copyWith;
 
-  ApiGenerateScenarioSetOutput _copyWith({Object? scenarioSet = sdkOmittedValue}) => ApiGenerateScenarioSetOutput(
-    scenarioSet: identical(scenarioSet, sdkOmittedValue) ? this.scenarioSet : scenarioSet as ApiScenarioSet?,
-  );
+  ApiGenerateScenarioSetOutput _copyWith(
+          {Object? scenarioSet = sdkOmittedValue}) =>
+      ApiGenerateScenarioSetOutput(
+        scenarioSet: identical(scenarioSet, sdkOmittedValue)
+            ? this.scenarioSet
+            : scenarioSet as ApiScenarioSet?,
+      );
 
   factory ApiGenerateScenarioSetOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGenerateScenarioSetOutput(
-    scenarioSet: json['scenario_set'] != null ? ApiScenarioSet.fromJson(
-      json['scenario_set'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiGenerateScenarioSetOutput(
+            scenarioSet: json['scenario_set'] != null
+                ? ApiScenarioSet.fromJson(
+                    json['scenario_set'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioSet case final value?) 'scenario_set': value.toJson(),
-  };
+        if (scenarioSet case final value?) 'scenario_set': value.toJson(),
+      };
 }

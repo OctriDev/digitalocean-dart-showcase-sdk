@@ -7,14 +7,18 @@ part of 'insights_logs.dart';
 class LogsSearchRequest implements SdkJsonModel {
   /// An inclusive query time window.
   final LogsTimeRange timeRange;
+
   /// A boolean filter tree for logs queries. Exactly one node is set per message.
   final LogsFilterExpression? filter;
+
   /// Sort clauses applied to the result set.
   final List<LogsOrderBy>? orderBy;
+
   /// Opaque keyset pagination request. Cursors are only valid when ordering by `timestamp` alone.
   final LogsPaginationRequest? pagination;
 
-  const LogsSearchRequest({required this.timeRange, this.filter, this.orderBy, this.pagination});
+  const LogsSearchRequest(
+      {required this.timeRange, this.filter, this.orderBy, this.pagination});
 
   LogsSearchRequest Function({
     LogsTimeRange timeRange,
@@ -28,30 +32,52 @@ class LogsSearchRequest implements SdkJsonModel {
     Object? filter = sdkOmittedValue,
     Object? orderBy = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => LogsSearchRequest(
-    timeRange: identical(timeRange, sdkOmittedValue) ? this.timeRange : timeRange as LogsTimeRange,
-    filter: identical(filter, sdkOmittedValue) ? this.filter : filter as LogsFilterExpression?,
-    orderBy: identical(orderBy, sdkOmittedValue) ? this.orderBy : orderBy as List<LogsOrderBy>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as LogsPaginationRequest?,
-  );
+  }) =>
+      LogsSearchRequest(
+        timeRange: identical(timeRange, sdkOmittedValue)
+            ? this.timeRange
+            : timeRange as LogsTimeRange,
+        filter: identical(filter, sdkOmittedValue)
+            ? this.filter
+            : filter as LogsFilterExpression?,
+        orderBy: identical(orderBy, sdkOmittedValue)
+            ? this.orderBy
+            : orderBy as List<LogsOrderBy>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as LogsPaginationRequest?,
+      );
 
-  factory LogsSearchRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsSearchRequest(
-    timeRange: sdkRequired<LogsTimeRange>(
-      json['time_range'] != null ? LogsTimeRange.fromJson(json['time_range'] as Map<String, dynamic>) : null,
-      'time_range',
-    ),
-    filter: json['filter'] != null ? LogsFilterExpression.fromJson(json['filter'] as Map<String, dynamic>) : null,
-    orderBy: (json['order_by'] as List?)?.map((e) => LogsOrderBy.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? LogsPaginationRequest.fromJson(
-      json['pagination'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory LogsSearchRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LogsSearchRequest(
+            timeRange: sdkRequired<LogsTimeRange>(
+              json['time_range'] != null
+                  ? LogsTimeRange.fromJson(
+                      json['time_range'] as Map<String, dynamic>)
+                  : null,
+              'time_range',
+            ),
+            filter: json['filter'] != null
+                ? LogsFilterExpression.fromJson(
+                    json['filter'] as Map<String, dynamic>)
+                : null,
+            orderBy: (json['order_by'] as List?)
+                ?.map((e) => LogsOrderBy.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? LogsPaginationRequest.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'time_range': timeRange.toJson(),
-    if (filter case final value?) 'filter': value.toJson(),
-    if (orderBy case final value?) 'order_by': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        'time_range': timeRange.toJson(),
+        if (filter case final value?) 'filter': value.toJson(),
+        if (orderBy case final value?)
+          'order_by': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

@@ -8,23 +8,31 @@ class ListAlertPolicy implements SdkJsonModel {
 
   const ListAlertPolicy({required this.policies});
 
-  ListAlertPolicy Function({List<AlertPolicy> policies}) get copyWith => _copyWith;
+  ListAlertPolicy Function({List<AlertPolicy> policies}) get copyWith =>
+      _copyWith;
 
-  ListAlertPolicy _copyWith({Object? policies = sdkOmittedValue}) => ListAlertPolicy(
-    policies: identical(policies, sdkOmittedValue) ? this.policies : policies as List<AlertPolicy>,
-  );
+  ListAlertPolicy _copyWith({Object? policies = sdkOmittedValue}) =>
+      ListAlertPolicy(
+        policies: identical(policies, sdkOmittedValue)
+            ? this.policies
+            : policies as List<AlertPolicy>,
+      );
 
-  factory ListAlertPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAlertPolicy(
-    policies: sdkRequired<List<AlertPolicy>>(
-      (json['policies'] as List?)?.map((e) => AlertPolicy.fromJson(e as Map<String, dynamic>)).toList(),
-      'policies',
-    ),
-  ), json);
+  factory ListAlertPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ListAlertPolicy(
+        policies: sdkRequired<List<AlertPolicy>>(
+          (json['policies'] as List?)
+              ?.map((e) => AlertPolicy.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'policies',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'policies': policies.map((item) => item.toJson()).toList(),
-  };
+        'policies': policies.map((item) => item.toJson()).toList(),
+      };
 }
 
 class MonitoringListAlertPolicyResponse implements SdkJsonModel {
@@ -32,7 +40,8 @@ class MonitoringListAlertPolicyResponse implements SdkJsonModel {
   final PageLinks? links;
   final MetaProperties meta;
 
-  const MonitoringListAlertPolicyResponse({required this.policies, this.links, required this.meta});
+  const MonitoringListAlertPolicyResponse(
+      {required this.policies, this.links, required this.meta});
 
   MonitoringListAlertPolicyResponse Function({
     List<AlertPolicy> policies,
@@ -44,29 +53,46 @@ class MonitoringListAlertPolicyResponse implements SdkJsonModel {
     Object? policies = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => MonitoringListAlertPolicyResponse(
-    policies: identical(policies, sdkOmittedValue) ? this.policies : policies as List<AlertPolicy>,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      MonitoringListAlertPolicyResponse(
+        policies: identical(policies, sdkOmittedValue)
+            ? this.policies
+            : policies as List<AlertPolicy>,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory MonitoringListAlertPolicyResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MonitoringListAlertPolicyResponse(
-    policies: sdkRequired<List<AlertPolicy>>(
-      (json['policies'] as List?)?.map((e) => AlertPolicy.fromJson(e as Map<String, dynamic>)).toList(),
-      'policies',
-    ),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory MonitoringListAlertPolicyResponse.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MonitoringListAlertPolicyResponse(
+            policies: sdkRequired<List<AlertPolicy>>(
+              (json['policies'] as List?)
+                  ?.map((e) => AlertPolicy.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'policies',
+            ),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'policies': policies.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        'policies': policies.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

@@ -5,12 +5,12 @@ part of 'inline.dart';
 
 // Inline operation models
 final class WorkspaceTransferCreatedStatus {
-
   final String value;
 
   const WorkspaceTransferCreatedStatus._(this.value);
 
-  factory WorkspaceTransferCreatedStatus.fromJson(String value) => WorkspaceTransferCreatedStatus._(value);
+  factory WorkspaceTransferCreatedStatus.fromJson(String value) =>
+      WorkspaceTransferCreatedStatus._(value);
 
   static const pending = WorkspaceTransferCreatedStatus._('pending');
   static const inProgress = WorkspaceTransferCreatedStatus._('in_progress');
@@ -19,42 +19,48 @@ final class WorkspaceTransferCreatedStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WorkspaceTransferCreatedStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WorkspaceTransferCreatedStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WorkspaceTransferStatusDirection {
-
   final String value;
 
   const WorkspaceTransferStatusDirection._(this.value);
 
-  factory WorkspaceTransferStatusDirection.fromJson(String value) => WorkspaceTransferStatusDirection._(value);
+  factory WorkspaceTransferStatusDirection.fromJson(String value) =>
+      WorkspaceTransferStatusDirection._(value);
 
   static const upload = WorkspaceTransferStatusDirection._('upload');
   static const download = WorkspaceTransferStatusDirection._('download');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WorkspaceTransferStatusDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WorkspaceTransferStatusDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WorkspaceTransferStatusStatus {
-
   final String value;
 
   const WorkspaceTransferStatusStatus._(this.value);
 
-  factory WorkspaceTransferStatusStatus.fromJson(String value) => WorkspaceTransferStatusStatus._(value);
+  factory WorkspaceTransferStatusStatus.fromJson(String value) =>
+      WorkspaceTransferStatusStatus._(value);
 
   static const pending = WorkspaceTransferStatusStatus._('pending');
   static const inProgress = WorkspaceTransferStatusStatus._('in_progress');
@@ -63,21 +69,24 @@ final class WorkspaceTransferStatusStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WorkspaceTransferStatusStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WorkspaceTransferStatusStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class WorkspaceUploadCommittedStatus {
-
   final String value;
 
   const WorkspaceUploadCommittedStatus._(this.value);
 
-  factory WorkspaceUploadCommittedStatus.fromJson(String value) => WorkspaceUploadCommittedStatus._(value);
+  factory WorkspaceUploadCommittedStatus.fromJson(String value) =>
+      WorkspaceUploadCommittedStatus._(value);
 
   static const pending = WorkspaceUploadCommittedStatus._('pending');
   static const inProgress = WorkspaceUploadCommittedStatus._('in_progress');
@@ -86,37 +95,44 @@ final class WorkspaceUploadCommittedStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is WorkspaceUploadCommittedStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is WorkspaceUploadCommittedStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Transfer direction.
 final class HarnessCreateSessionWorkspaceTransferRequestBodyDirection {
-
   final String value;
 
   const HarnessCreateSessionWorkspaceTransferRequestBodyDirection._(this.value);
 
-  factory HarnessCreateSessionWorkspaceTransferRequestBodyDirection.fromJson(String value) =>
-    HarnessCreateSessionWorkspaceTransferRequestBodyDirection._(value);
+  factory HarnessCreateSessionWorkspaceTransferRequestBodyDirection.fromJson(
+          String value) =>
+      HarnessCreateSessionWorkspaceTransferRequestBodyDirection._(value);
 
-  static const upload = HarnessCreateSessionWorkspaceTransferRequestBodyDirection._('upload');
-  static const download = HarnessCreateSessionWorkspaceTransferRequestBodyDirection._('download');
+  static const upload =
+      HarnessCreateSessionWorkspaceTransferRequestBodyDirection._('upload');
+  static const download =
+      HarnessCreateSessionWorkspaceTransferRequestBodyDirection._('download');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is HarnessCreateSessionWorkspaceTransferRequestBodyDirection && other.value == value;
+      other is HarnessCreateSessionWorkspaceTransferRequestBodyDirection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A slug representing the database engine used for the cluster. The possible values are: "pg" for PostgreSQL, "mysql"
@@ -124,13 +140,12 @@ final class HarnessCreateSessionWorkspaceTransferRequestBodyDirection {
 /// Valkey, "advanced_pg" for PostgreSQL Advanced Edition, and "advanced_mysql" for MySQL Advanced Edition. Advanced
 /// Edition engines are currently in public preview.
 final class DatabasesCreateClusterRequestBodyEngine {
-
   final String value;
 
   const DatabasesCreateClusterRequestBodyEngine._(this.value);
 
   factory DatabasesCreateClusterRequestBodyEngine.fromJson(String value) =>
-    DatabasesCreateClusterRequestBodyEngine._(value);
+      DatabasesCreateClusterRequestBodyEngine._(value);
 
   static const pg = DatabasesCreateClusterRequestBodyEngine._('pg');
   static const mysql = DatabasesCreateClusterRequestBodyEngine._('mysql');
@@ -138,18 +153,24 @@ final class DatabasesCreateClusterRequestBodyEngine {
   static const valkey = DatabasesCreateClusterRequestBodyEngine._('valkey');
   static const mongodb = DatabasesCreateClusterRequestBodyEngine._('mongodb');
   static const kafka = DatabasesCreateClusterRequestBodyEngine._('kafka');
-  static const opensearch = DatabasesCreateClusterRequestBodyEngine._('opensearch');
-  static const advancedPg = DatabasesCreateClusterRequestBodyEngine._('advanced_pg');
-  static const advancedMysql = DatabasesCreateClusterRequestBodyEngine._('advanced_mysql');
+  static const opensearch =
+      DatabasesCreateClusterRequestBodyEngine._('opensearch');
+  static const advancedPg =
+      DatabasesCreateClusterRequestBodyEngine._('advanced_pg');
+  static const advancedMysql =
+      DatabasesCreateClusterRequestBodyEngine._('advanced_mysql');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DatabasesCreateClusterRequestBodyEngine && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DatabasesCreateClusterRequestBodyEngine && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Type of logsink integration.
@@ -158,138 +179,181 @@ final class DatabasesCreateClusterRequestBodyEngine {
 /// - Other supported types include `elasticsearch` and `opensearch`.
 /// More details about the configuration can be found in the `config` property.
 final class DatabasesCreateLogsinkRequestBodySinkType {
-
   final String value;
 
   const DatabasesCreateLogsinkRequestBodySinkType._(this.value);
 
   factory DatabasesCreateLogsinkRequestBodySinkType.fromJson(String value) =>
-    DatabasesCreateLogsinkRequestBodySinkType._(value);
+      DatabasesCreateLogsinkRequestBodySinkType._(value);
 
   static const rsyslog = DatabasesCreateLogsinkRequestBodySinkType._('rsyslog');
-  static const elasticsearch = DatabasesCreateLogsinkRequestBodySinkType._('elasticsearch');
-  static const opensearch = DatabasesCreateLogsinkRequestBodySinkType._('opensearch');
+  static const elasticsearch =
+      DatabasesCreateLogsinkRequestBodySinkType._('elasticsearch');
+  static const opensearch =
+      DatabasesCreateLogsinkRequestBodySinkType._('opensearch');
   static const datadog = DatabasesCreateLogsinkRequestBodySinkType._('datadog');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DatabasesCreateLogsinkRequestBodySinkType && other.value == value;
+  bool operator ==(Object other) =>
+      other is DatabasesCreateLogsinkRequestBodySinkType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the schema.
 final class DatabasesCreateKafkaSchemaRequestBodySchemaType {
-
   final String value;
 
   const DatabasesCreateKafkaSchemaRequestBodySchemaType._(this.value);
 
-  factory DatabasesCreateKafkaSchemaRequestBodySchemaType.fromJson(String value) =>
-    DatabasesCreateKafkaSchemaRequestBodySchemaType._(value);
+  factory DatabasesCreateKafkaSchemaRequestBodySchemaType.fromJson(
+          String value) =>
+      DatabasesCreateKafkaSchemaRequestBodySchemaType._(value);
 
   static const avro = DatabasesCreateKafkaSchemaRequestBodySchemaType._('AVRO');
   static const json = DatabasesCreateKafkaSchemaRequestBodySchemaType._('JSON');
-  static const protobuf = DatabasesCreateKafkaSchemaRequestBodySchemaType._('PROTOBUF');
+  static const protobuf =
+      DatabasesCreateKafkaSchemaRequestBodySchemaType._('PROTOBUF');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is DatabasesCreateKafkaSchemaRequestBodySchemaType && other.value == value;
+  bool operator ==(Object other) =>
+      other is DatabasesCreateKafkaSchemaRequestBodySchemaType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The compatibility level of the schema registry.
 final class DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel {
-
   final String value;
 
-  const DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(this.value);
+  const DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(
+      this.value);
 
-  factory DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel.fromJson(String value) =>
-    DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(value);
+  factory DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel.fromJson(
+          String value) =>
+      DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(value);
 
-  static const none = DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('NONE');
-  static const backward = DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('BACKWARD');
+  static const none =
+      DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('NONE');
+  static const backward =
+      DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(
+          'BACKWARD');
   static const backwardTransitive =
-    DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('BACKWARD_TRANSITIVE');
-  static const forward = DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('FORWARD');
+      DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(
+          'BACKWARD_TRANSITIVE');
+  static const forward =
+      DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(
+          'FORWARD');
   static const forwardTransitive =
-    DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('FORWARD_TRANSITIVE');
-  static const full = DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('FULL');
-  static const fullTransitive = DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('FULL_TRANSITIVE');
+      DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(
+          'FORWARD_TRANSITIVE');
+  static const full =
+      DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._('FULL');
+  static const fullTransitive =
+      DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel._(
+          'FULL_TRANSITIVE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel && other.value == value;
+      other is DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The compatibility level of the schema registry.
 final class DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel {
-
   final String value;
 
-  const DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(this.value);
+  const DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+      this.value);
 
-  factory DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel.fromJson(String value) =>
-    DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(value);
+  factory DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel.fromJson(
+          String value) =>
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+          value);
 
-  static const none = DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._('NONE');
-  static const backward = DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._('BACKWARD');
+  static const none =
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+          'NONE');
+  static const backward =
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+          'BACKWARD');
   static const backwardTransitive =
-    DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._('BACKWARD_TRANSITIVE');
-  static const forward = DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._('FORWARD');
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+          'BACKWARD_TRANSITIVE');
+  static const forward =
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+          'FORWARD');
   static const forwardTransitive =
-    DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._('FORWARD_TRANSITIVE');
-  static const full = DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._('FULL');
-  static const fullTransitive = DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._('FULL_TRANSITIVE');
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+          'FORWARD_TRANSITIVE');
+  static const full =
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+          'FULL');
+  static const fullTransitive =
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel._(
+          'FULL_TRANSITIVE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel && other.value == value;
+      other
+          is DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The environment of the project's resources.
 final class ProjectsCreateRequestBodyEnvironment {
-
   final String value;
 
   const ProjectsCreateRequestBodyEnvironment._(this.value);
 
-  factory ProjectsCreateRequestBodyEnvironment.fromJson(String value) => ProjectsCreateRequestBodyEnvironment._(value);
+  factory ProjectsCreateRequestBodyEnvironment.fromJson(String value) =>
+      ProjectsCreateRequestBodyEnvironment._(value);
 
-  static const development = ProjectsCreateRequestBodyEnvironment._('Development');
+  static const development =
+      ProjectsCreateRequestBodyEnvironment._('Development');
   static const staging = ProjectsCreateRequestBodyEnvironment._('Staging');
-  static const production = ProjectsCreateRequestBodyEnvironment._('Production');
+  static const production =
+      ProjectsCreateRequestBodyEnvironment._('Production');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsCreateRequestBodyEnvironment && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsCreateRequestBodyEnvironment && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

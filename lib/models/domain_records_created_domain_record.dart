@@ -8,20 +8,28 @@ class CreatedDomainRecord implements SdkJsonModel {
 
   const CreatedDomainRecord({this.domainRecord});
 
-  CreatedDomainRecord Function({DomainRecord? domainRecord}) get copyWith => _copyWith;
+  CreatedDomainRecord Function({DomainRecord? domainRecord}) get copyWith =>
+      _copyWith;
 
-  CreatedDomainRecord _copyWith({Object? domainRecord = sdkOmittedValue}) => CreatedDomainRecord(
-    domainRecord: identical(domainRecord, sdkOmittedValue) ? this.domainRecord : domainRecord as DomainRecord?,
-  );
+  CreatedDomainRecord _copyWith({Object? domainRecord = sdkOmittedValue}) =>
+      CreatedDomainRecord(
+        domainRecord: identical(domainRecord, sdkOmittedValue)
+            ? this.domainRecord
+            : domainRecord as DomainRecord?,
+      );
 
-  factory CreatedDomainRecord.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreatedDomainRecord(
-    domainRecord: json['domain_record'] != null ? DomainRecord.fromJson(
-      json['domain_record'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory CreatedDomainRecord.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreatedDomainRecord(
+            domainRecord: json['domain_record'] != null
+                ? DomainRecord.fromJson(
+                    json['domain_record'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (domainRecord case final value?) 'domain_record': value.toJson(),
-  };
+        if (domainRecord case final value?) 'domain_record': value.toJson(),
+      };
 }

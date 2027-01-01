@@ -14,23 +14,31 @@ part of 'serverless_inference_async.dart';
 class AsyncInvokeRequestInput implements SdkJsonModel {
   /// The text prompt describing the desired output. Used for image generation and audio generation models.
   final String? prompt;
+
   /// The text content to convert to speech. Used for text-to-speech models.
   final String? text;
+
   /// The desired output format or aspect ratio for image generation.
   final String? outputFormat;
+
   /// The number of inference steps to use during image generation. More steps generally produce higher quality output
   /// but take longer.
   final int? numInferenceSteps;
+
   /// Controls how closely the image generation model follows the prompt. Higher values produce output more closely
   /// matching the prompt.
   final double? guidanceScale;
+
   /// The number of images to generate.
   final int? numImages;
+
   /// Whether to enable the safety checker for generated content.
   final bool? enableSafetyChecker;
+
   /// The total duration in seconds for generated audio. Used for audio generation models.
   final int? secondsTotal;
   final Map<String, dynamic> additionalProperties;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -43,8 +51,7 @@ class AsyncInvokeRequestInput implements SdkJsonModel {
     this.numImages,
     this.enableSafetyChecker,
     this.secondsTotal,
-    this.additionalProperties = const <String,
-    dynamic>{},
+    this.additionalProperties = const <String, dynamic>{},
     this.clear = const {},
   });
 
@@ -68,101 +75,125 @@ class AsyncInvokeRequestInput implements SdkJsonModel {
     Object? numImages = sdkOmittedValue,
     Object? enableSafetyChecker = sdkOmittedValue,
     Object? secondsTotal = sdkOmittedValue,
-  }) => AsyncInvokeRequestInput(
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as String?,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String?,
-    outputFormat: identical(outputFormat, sdkOmittedValue) ? this.outputFormat : outputFormat as String?,
-    numInferenceSteps: identical(
-      numInferenceSteps,
-      sdkOmittedValue,
-    ) ? this.numInferenceSteps : numInferenceSteps as int?,
-    guidanceScale: identical(guidanceScale, sdkOmittedValue) ? this.guidanceScale : guidanceScale as double?,
-    numImages: identical(numImages, sdkOmittedValue) ? this.numImages : numImages as int?,
-    enableSafetyChecker: identical(
-      enableSafetyChecker,
-      sdkOmittedValue,
-    ) ? this.enableSafetyChecker : enableSafetyChecker as bool?,
-    secondsTotal: identical(secondsTotal, sdkOmittedValue) ? this.secondsTotal : secondsTotal as int?,
-    additionalProperties: additionalProperties,
-    clear: clear,
-  );
+  }) =>
+      AsyncInvokeRequestInput(
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as String?,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String?,
+        outputFormat: identical(outputFormat, sdkOmittedValue)
+            ? this.outputFormat
+            : outputFormat as String?,
+        numInferenceSteps: identical(
+          numInferenceSteps,
+          sdkOmittedValue,
+        )
+            ? this.numInferenceSteps
+            : numInferenceSteps as int?,
+        guidanceScale: identical(guidanceScale, sdkOmittedValue)
+            ? this.guidanceScale
+            : guidanceScale as double?,
+        numImages: identical(numImages, sdkOmittedValue)
+            ? this.numImages
+            : numImages as int?,
+        enableSafetyChecker: identical(
+          enableSafetyChecker,
+          sdkOmittedValue,
+        )
+            ? this.enableSafetyChecker
+            : enableSafetyChecker as bool?,
+        secondsTotal: identical(secondsTotal, sdkOmittedValue)
+            ? this.secondsTotal
+            : secondsTotal as int?,
+        additionalProperties: additionalProperties,
+        clear: clear,
+      );
 
-  factory AsyncInvokeRequestInput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AsyncInvokeRequestInput(
-    prompt: json['prompt'] as String?,
-    text: json['text'] as String?,
-    outputFormat: json['output_format'] as String?,
-    numInferenceSteps: (json['num_inference_steps'] as num?)?.toInt(),
-    guidanceScale: (json['guidance_scale'] as num?)?.toDouble(),
-    numImages: (json['num_images'] as num?)?.toInt(),
-    enableSafetyChecker: json['enable_safety_checker'] as bool?,
-    secondsTotal: (json['seconds_total'] as num?)?.toInt(),
-    additionalProperties: Map.of(json)..removeWhere(
-      (key, _) => const <String>{
-        'prompt',
-        'text',
-        'output_format',
-        'num_inference_steps',
-        'guidance_scale',
-        'num_images',
-        'enable_safety_checker',
-        'seconds_total',
-      }.contains(key)
-    ),
-  ), json);
+  factory AsyncInvokeRequestInput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AsyncInvokeRequestInput(
+            prompt: json['prompt'] as String?,
+            text: json['text'] as String?,
+            outputFormat: json['output_format'] as String?,
+            numInferenceSteps: (json['num_inference_steps'] as num?)?.toInt(),
+            guidanceScale: (json['guidance_scale'] as num?)?.toDouble(),
+            numImages: (json['num_images'] as num?)?.toInt(),
+            enableSafetyChecker: json['enable_safety_checker'] as bool?,
+            secondsTotal: (json['seconds_total'] as num?)?.toInt(),
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{
+                    'prompt',
+                    'text',
+                    'output_format',
+                    'num_inference_steps',
+                    'guidance_scale',
+                    'num_images',
+                    'enable_safety_checker',
+                    'seconds_total',
+                  }.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-    ...sdkClearedFields(
-      clear,
-      const {
-        'output_format',
-        'num_inference_steps',
-        'guidance_scale',
-        'num_images',
-        'enable_safety_checker',
-        'seconds_total',
-      },
-    ),
-    if (prompt case final value?) 'prompt': value,
-    if (text case final value?) 'text': value,
-    if (outputFormat case final value?) 'output_format': value,
-    if (numInferenceSteps case final value?) 'num_inference_steps': value,
-    if (guidanceScale case final value?) 'guidance_scale': value,
-    if (numImages case final value?) 'num_images': value,
-    if (enableSafetyChecker case final value?) 'enable_safety_checker': value,
-    if (secondsTotal case final value?) 'seconds_total': value,
-  };
+        ...additionalProperties,
+        ...sdkClearedFields(
+          clear,
+          const {
+            'output_format',
+            'num_inference_steps',
+            'guidance_scale',
+            'num_images',
+            'enable_safety_checker',
+            'seconds_total',
+          },
+        ),
+        if (prompt case final value?) 'prompt': value,
+        if (text case final value?) 'text': value,
+        if (outputFormat case final value?) 'output_format': value,
+        if (numInferenceSteps case final value?) 'num_inference_steps': value,
+        if (guidanceScale case final value?) 'guidance_scale': value,
+        if (numImages case final value?) 'num_images': value,
+        if (enableSafetyChecker case final value?)
+          'enable_safety_checker': value,
+        if (secondsTotal case final value?) 'seconds_total': value,
+      };
 }
 
 class AsyncInvokeRequestTagsItem implements SdkJsonModel {
   /// The tag key.
   final String key;
+
   /// The tag value.
   final String value;
 
   const AsyncInvokeRequestTagsItem({required this.key, required this.value});
 
-  AsyncInvokeRequestTagsItem Function({String key, String value}) get copyWith => _copyWith;
+  AsyncInvokeRequestTagsItem Function({String key, String value})
+      get copyWith => _copyWith;
 
   AsyncInvokeRequestTagsItem _copyWith({
     Object? key = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => AsyncInvokeRequestTagsItem(
-    key: identical(key, sdkOmittedValue) ? this.key : key as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-  );
+  }) =>
+      AsyncInvokeRequestTagsItem(
+        key: identical(key, sdkOmittedValue) ? this.key : key as String,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+      );
 
-  factory AsyncInvokeRequestTagsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AsyncInvokeRequestTagsItem(
-    key: sdkRequired<String>(json['key'] as String?, 'key'),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-  ), json);
+  factory AsyncInvokeRequestTagsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AsyncInvokeRequestTagsItem(
+            key: sdkRequired<String>(json['key'] as String?, 'key'),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'key': key,
-    'value': value,
-  };
+        'key': key,
+        'value': value,
+      };
 }
 
 /// Request body for asynchronously invoking a model. Supports image generation, audio generation, and text-to-speech
@@ -170,6 +201,7 @@ class AsyncInvokeRequestTagsItem implements SdkJsonModel {
 class AsyncInvokeRequest implements SdkJsonModel {
   /// The ID of the model to invoke asynchronously.
   final String modelId;
+
   /// The input parameters for the model invocation. Fields vary by model type.
   /// For **image generation** models (e.g., `fal-ai/flux/schnell`, `fal-ai/fast-sdxl`), use `prompt` along with
   /// optional image parameters like `output_format`, `num_inference_steps`, `guidance_scale`, `num_images`, and
@@ -179,12 +211,18 @@ class AsyncInvokeRequest implements SdkJsonModel {
   /// For **text-to-speech** models (e.g., `fal-ai/elevenlabs/tts/multilingual-v2`), use `text` with the content you
   /// want converted to speech.
   final AsyncInvokeRequestInput input;
+
   /// An optional list of key-value tags to attach to the invocation request for tracking or categorization.
   final List<AsyncInvokeRequestTagsItem>? tags;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const AsyncInvokeRequest({required this.modelId, required this.input, this.tags, this.clear = const {}});
+  const AsyncInvokeRequest(
+      {required this.modelId,
+      required this.input,
+      this.tags,
+      this.clear = const {}});
 
   AsyncInvokeRequest Function({
     String modelId,
@@ -196,29 +234,47 @@ class AsyncInvokeRequest implements SdkJsonModel {
     Object? modelId = sdkOmittedValue,
     Object? input = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => AsyncInvokeRequest(
-    modelId: identical(modelId, sdkOmittedValue) ? this.modelId : modelId as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as AsyncInvokeRequestInput,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<AsyncInvokeRequestTagsItem>?,
-    clear: clear,
-  );
+  }) =>
+      AsyncInvokeRequest(
+        modelId: identical(modelId, sdkOmittedValue)
+            ? this.modelId
+            : modelId as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as AsyncInvokeRequestInput,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<AsyncInvokeRequestTagsItem>?,
+        clear: clear,
+      );
 
-  factory AsyncInvokeRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AsyncInvokeRequest(
-    modelId: sdkRequired<String>(json['model_id'] as String?, 'model_id'),
-    input: sdkRequired<AsyncInvokeRequestInput>(
-      json['input'] != null ? AsyncInvokeRequestInput.fromJson(json['input'] as Map<String, dynamic>) : null,
-      'input',
-    ),
-    tags: (json['tags'] as List?)?.map((e) => AsyncInvokeRequestTagsItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AsyncInvokeRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AsyncInvokeRequest(
+            modelId:
+                sdkRequired<String>(json['model_id'] as String?, 'model_id'),
+            input: sdkRequired<AsyncInvokeRequestInput>(
+              json['input'] != null
+                  ? AsyncInvokeRequestInput.fromJson(
+                      json['input'] as Map<String, dynamic>)
+                  : null,
+              'input',
+            ),
+            tags: (json['tags'] as List?)
+                ?.map((e) => AsyncInvokeRequestTagsItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'tags'}),
-    'model_id': modelId,
-    'input': input.toJson(),
-    if (tags case final value?) 'tags': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(clear, const {'tags'}),
+        'model_id': modelId,
+        'input': input.toJson(),
+        if (tags case final value?)
+          'tags': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Response returned when an asynchronous invocation request is accepted. The job status is QUEUED initially. Use the
@@ -226,18 +282,25 @@ class AsyncInvokeRequest implements SdkJsonModel {
 class AsyncInvokeResponse implements SdkJsonModel {
   /// A unique identifier for the async invocation request. Use this ID to check the status and retrieve the result.
   final String requestId;
+
   /// The current status of the async invocation.
   final AsyncInvokeResponseStatus status;
+
   /// The model ID that was invoked.
   final String modelId;
+
   /// The timestamp when the request was created.
   final String createdAt;
+
   /// The timestamp when the job started processing. Null while queued.
   final String? startedAt;
+
   /// The timestamp when the job completed. Null until finished.
   final String? completedAt;
+
   /// The output of the invocation. Null while the job is queued or in progress. Contains the result once completed.
   final Map<String, Object?>? output;
+
   /// Error message if the job failed. Null on success.
   final String? error;
 
@@ -272,42 +335,67 @@ class AsyncInvokeResponse implements SdkJsonModel {
     Object? completedAt = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => AsyncInvokeResponse(
-    requestId: identical(requestId, sdkOmittedValue) ? this.requestId : requestId as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AsyncInvokeResponseStatus,
-    modelId: identical(modelId, sdkOmittedValue) ? this.modelId : modelId as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as Map<String, Object?>?,
-    error: identical(error, sdkOmittedValue) ? this.error : error as String?,
-  );
+  }) =>
+      AsyncInvokeResponse(
+        requestId: identical(requestId, sdkOmittedValue)
+            ? this.requestId
+            : requestId as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AsyncInvokeResponseStatus,
+        modelId: identical(modelId, sdkOmittedValue)
+            ? this.modelId
+            : modelId as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as Map<String, Object?>?,
+        error:
+            identical(error, sdkOmittedValue) ? this.error : error as String?,
+      );
 
-  factory AsyncInvokeResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AsyncInvokeResponse(
-    requestId: sdkRequired<String>(json['request_id'] as String?, 'request_id'),
-    status: sdkRequired<AsyncInvokeResponseStatus>(
-      json['status'] != null ? AsyncInvokeResponseStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    modelId: sdkRequired<String>(json['model_id'] as String?, 'model_id'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    startedAt: json['started_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    output: json['output'] == null
-      ? null
-      : Map<String, dynamic>.from(json['output'] as Map).map((key, value) => MapEntry(key, value)),
-    error: json['error'] as String?,
-  ), json);
+  factory AsyncInvokeResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AsyncInvokeResponse(
+            requestId: sdkRequired<String>(
+                json['request_id'] as String?, 'request_id'),
+            status: sdkRequired<AsyncInvokeResponseStatus>(
+              json['status'] != null
+                  ? AsyncInvokeResponseStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            modelId:
+                sdkRequired<String>(json['model_id'] as String?, 'model_id'),
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            startedAt: json['started_at'] as String?,
+            completedAt: json['completed_at'] as String?,
+            output: json['output'] == null
+                ? null
+                : Map<String, dynamic>.from(json['output'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            error: json['error'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'request_id': requestId,
-    'status': status.toJson(),
-    'model_id': modelId,
-    'created_at': createdAt,
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (output case final value?) 'output': value,
-    if (error case final value?) 'error': value,
-  };
+        'request_id': requestId,
+        'status': status.toJson(),
+        'model_id': modelId,
+        'created_at': createdAt,
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (output case final value?) 'output': value,
+        if (error case final value?) 'error': value,
+      };
 }

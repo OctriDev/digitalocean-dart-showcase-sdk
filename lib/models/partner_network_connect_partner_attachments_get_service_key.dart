@@ -8,21 +8,29 @@ class SinglePartnerAttachmentServiceKey implements SdkJsonModel {
 
   const SinglePartnerAttachmentServiceKey({this.serviceKey});
 
-  SinglePartnerAttachmentServiceKey Function({Map<String, dynamic>? serviceKey}) get copyWith => _copyWith;
+  SinglePartnerAttachmentServiceKey Function({Map<String, dynamic>? serviceKey})
+      get copyWith => _copyWith;
 
   SinglePartnerAttachmentServiceKey _copyWith(
-    {Object? serviceKey = sdkOmittedValue}
-  ) => SinglePartnerAttachmentServiceKey(
-    serviceKey: identical(serviceKey, sdkOmittedValue) ? this.serviceKey : serviceKey as Map<String, dynamic>?,
-  );
+          {Object? serviceKey = sdkOmittedValue}) =>
+      SinglePartnerAttachmentServiceKey(
+        serviceKey: identical(serviceKey, sdkOmittedValue)
+            ? this.serviceKey
+            : serviceKey as Map<String, dynamic>?,
+      );
 
-  factory SinglePartnerAttachmentServiceKey.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SinglePartnerAttachmentServiceKey(
-    serviceKey: json['service_key'] == null ? null : json['service_key'] as Map<String, dynamic>,
-  ), json);
+  factory SinglePartnerAttachmentServiceKey.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SinglePartnerAttachmentServiceKey(
+            serviceKey: json['service_key'] == null
+                ? null
+                : json['service_key'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (serviceKey case final value?) 'service_key': value,
-  };
+        if (serviceKey case final value?) 'service_key': value,
+      };
 }

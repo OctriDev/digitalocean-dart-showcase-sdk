@@ -10,31 +10,48 @@ class Scans implements SdkJsonModel {
 
   const Scans({this.scans, this.links, required this.meta});
 
-  Scans Function({List<Scan>? scans, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  Scans Function({List<Scan>? scans, PageLinks? links, MetaProperties meta})
+      get copyWith => _copyWith;
 
   Scans _copyWith({
     Object? scans = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => Scans(
-    scans: identical(scans, sdkOmittedValue) ? this.scans : scans as List<Scan>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      Scans(
+        scans: identical(scans, sdkOmittedValue)
+            ? this.scans
+            : scans as List<Scan>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory Scans.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Scans(
-    scans: (json['scans'] as List?)?.map((e) => Scan.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory Scans.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Scans(
+        scans: (json['scans'] as List?)
+            ?.map((e) => Scan.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scans case final value?) 'scans': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (scans case final value?)
+          'scans': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

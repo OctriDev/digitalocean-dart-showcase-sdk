@@ -8,95 +8,112 @@ sealed class DomainsCreateRecordBody extends SdkUnion {
   factory DomainsCreateRecordBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<DomainsCreateRecordBody>(json, [
-        () => DomainsCreateRecordBodyDomainARequest(DomainRecordARequest.fromJson(json)),
-        () => DomainsCreateRecordBodyDomainAaaa(DomainRecordAaaa.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainARequest(
+            DomainRecordARequest.fromJson(json)),
+        () =>
+            DomainsCreateRecordBodyDomainAaaa(DomainRecordAaaa.fromJson(json)),
         () => DomainsCreateRecordBodyDomainCaa(DomainRecordCaa.fromJson(json)),
-        () => DomainsCreateRecordBodyDomainCname(DomainRecordCname.fromJson(json)),
+        () => DomainsCreateRecordBodyDomainCname(
+            DomainRecordCname.fromJson(json)),
         () => DomainsCreateRecordBodyDomainMx(DomainRecordMx.fromJson(json)),
         () => DomainsCreateRecordBodyDomainNs(DomainRecordNs.fromJson(json)),
         () => DomainsCreateRecordBodyDomainSoa(DomainRecordSoa.fromJson(json)),
         () => DomainsCreateRecordBodyDomainSrv(DomainRecordSrv.fromJson(json)),
         () => DomainsCreateRecordBodyDomainTxt(DomainRecordTxt.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "A",
-        "AAAA",
-        "CAA",
-        "CNAME",
-        "MX",
-        "NS",
-        "SOA",
-        "SRV",
-        "TXT",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "A",
+          "AAAA",
+          "CAA",
+          "CNAME",
+          "MX",
+          "NS",
+          "SOA",
+          "SRV",
+          "TXT",
+        }.contains(json["type"])) {
       return UnknownDomainsCreateRecordBody(json);
     }
     throw FormatException("No variant matched for DomainsCreateRecordBody");
   }
 }
 
-final class DomainsCreateRecordBodyDomainARequest extends DomainsCreateRecordBody {
+final class DomainsCreateRecordBodyDomainARequest
+    extends DomainsCreateRecordBody {
   final DomainRecordARequest value;
   const DomainsCreateRecordBodyDomainARequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DomainsCreateRecordBodyDomainAaaa extends DomainsCreateRecordBody {
   final DomainRecordAaaa value;
   const DomainsCreateRecordBodyDomainAaaa(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DomainsCreateRecordBodyDomainCaa extends DomainsCreateRecordBody {
   final DomainRecordCaa value;
   const DomainsCreateRecordBodyDomainCaa(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DomainsCreateRecordBodyDomainCname extends DomainsCreateRecordBody {
   final DomainRecordCname value;
   const DomainsCreateRecordBodyDomainCname(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DomainsCreateRecordBodyDomainMx extends DomainsCreateRecordBody {
   final DomainRecordMx value;
   const DomainsCreateRecordBodyDomainMx(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DomainsCreateRecordBodyDomainNs extends DomainsCreateRecordBody {
   final DomainRecordNs value;
   const DomainsCreateRecordBodyDomainNs(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DomainsCreateRecordBodyDomainSoa extends DomainsCreateRecordBody {
   final DomainRecordSoa value;
   const DomainsCreateRecordBodyDomainSoa(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DomainsCreateRecordBodyDomainSrv extends DomainsCreateRecordBody {
   final DomainRecordSrv value;
   const DomainsCreateRecordBodyDomainSrv(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DomainsCreateRecordBodyDomainTxt extends DomainsCreateRecordBody {
   final DomainRecordTxt value;
   const DomainsCreateRecordBodyDomainTxt(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [DomainsCreateRecordBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownDomainsCreateRecordBody extends DomainsCreateRecordBody {
   final Map<String, dynamic> raw;
   const UnknownDomainsCreateRecordBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -6,16 +6,22 @@ part of 'shared_garbage.dart';
 class GarbageCollection implements SdkJsonModel {
   /// A string specifying the UUID of the garbage collection.
   final String? uuid;
+
   /// The name of the container registry.
   final String? registryName;
+
   /// The current status of this garbage collection.
   final GarbageCollectionStatus? status;
+
   /// The time the garbage collection was created.
   final String? createdAt;
+
   /// The time the garbage collection was last updated.
   final String? updatedAt;
+
   /// The number of blobs deleted as a result of this garbage collection.
   final int? blobsDeleted;
+
   /// The number of bytes freed as a result of this garbage collection.
   final int? freedBytes;
 
@@ -47,36 +53,54 @@ class GarbageCollection implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? blobsDeleted = sdkOmittedValue,
     Object? freedBytes = sdkOmittedValue,
-  }) => GarbageCollection(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    registryName: identical(registryName, sdkOmittedValue) ? this.registryName : registryName as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as GarbageCollectionStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    blobsDeleted: identical(blobsDeleted, sdkOmittedValue) ? this.blobsDeleted : blobsDeleted as int?,
-    freedBytes: identical(freedBytes, sdkOmittedValue) ? this.freedBytes : freedBytes as int?,
-  );
+  }) =>
+      GarbageCollection(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        registryName: identical(registryName, sdkOmittedValue)
+            ? this.registryName
+            : registryName as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as GarbageCollectionStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        blobsDeleted: identical(blobsDeleted, sdkOmittedValue)
+            ? this.blobsDeleted
+            : blobsDeleted as int?,
+        freedBytes: identical(freedBytes, sdkOmittedValue)
+            ? this.freedBytes
+            : freedBytes as int?,
+      );
 
-  factory GarbageCollection.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GarbageCollection(
-    uuid: json['uuid'] as String?,
-    registryName: json['registry_name'] as String?,
-    status: json['status'] != null ? GarbageCollectionStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    blobsDeleted: (json['blobs_deleted'] as num?)?.toInt(),
-    freedBytes: (json['freed_bytes'] as num?)?.toInt(),
-  ), json);
+  factory GarbageCollection.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GarbageCollection(
+            uuid: json['uuid'] as String?,
+            registryName: json['registry_name'] as String?,
+            status: json['status'] != null
+                ? GarbageCollectionStatus.fromJson(json['status'] as String)
+                : null,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            blobsDeleted: (json['blobs_deleted'] as num?)?.toInt(),
+            freedBytes: (json['freed_bytes'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-    if (registryName case final value?) 'registry_name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (blobsDeleted case final value?) 'blobs_deleted': value,
-    if (freedBytes case final value?) 'freed_bytes': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+        if (registryName case final value?) 'registry_name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (blobsDeleted case final value?) 'blobs_deleted': value,
+        if (freedBytes case final value?) 'freed_bytes': value,
+      };
 }
 
 class GarbageCollectionResponse implements SdkJsonModel {
@@ -84,25 +108,35 @@ class GarbageCollectionResponse implements SdkJsonModel {
 
   const GarbageCollectionResponse({this.garbageCollection});
 
-  GarbageCollectionResponse Function({GarbageCollection? garbageCollection}) get copyWith => _copyWith;
+  GarbageCollectionResponse Function({GarbageCollection? garbageCollection})
+      get copyWith => _copyWith;
 
-  GarbageCollectionResponse _copyWith({Object? garbageCollection = sdkOmittedValue}) => GarbageCollectionResponse(
-    garbageCollection: identical(
-      garbageCollection,
-      sdkOmittedValue,
-    ) ? this.garbageCollection : garbageCollection as GarbageCollection?,
-  );
+  GarbageCollectionResponse _copyWith(
+          {Object? garbageCollection = sdkOmittedValue}) =>
+      GarbageCollectionResponse(
+        garbageCollection: identical(
+          garbageCollection,
+          sdkOmittedValue,
+        )
+            ? this.garbageCollection
+            : garbageCollection as GarbageCollection?,
+      );
 
-  factory GarbageCollectionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GarbageCollectionResponse(
-    garbageCollection: json['garbage_collection'] != null ? GarbageCollection.fromJson(
-      json['garbage_collection'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory GarbageCollectionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GarbageCollectionResponse(
+            garbageCollection: json['garbage_collection'] != null
+                ? GarbageCollection.fromJson(
+                    json['garbage_collection'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (garbageCollection case final value?) 'garbage_collection': value.toJson(),
-  };
+        if (garbageCollection case final value?)
+          'garbage_collection': value.toJson(),
+      };
 }
 
 class GarbageCollections implements SdkJsonModel {
@@ -110,23 +144,33 @@ class GarbageCollections implements SdkJsonModel {
 
   const GarbageCollections({this.garbageCollections});
 
-  GarbageCollections Function({List<GarbageCollection>? garbageCollections}) get copyWith => _copyWith;
+  GarbageCollections Function({List<GarbageCollection>? garbageCollections})
+      get copyWith => _copyWith;
 
-  GarbageCollections _copyWith({Object? garbageCollections = sdkOmittedValue}) => GarbageCollections(
-    garbageCollections: identical(
-      garbageCollections,
-      sdkOmittedValue,
-    ) ? this.garbageCollections : garbageCollections as List<GarbageCollection>?,
-  );
+  GarbageCollections _copyWith(
+          {Object? garbageCollections = sdkOmittedValue}) =>
+      GarbageCollections(
+        garbageCollections: identical(
+          garbageCollections,
+          sdkOmittedValue,
+        )
+            ? this.garbageCollections
+            : garbageCollections as List<GarbageCollection>?,
+      );
 
-  factory GarbageCollections.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GarbageCollections(
-    garbageCollections: (json['garbage_collections'] as List?)?.map(
-      (e) => GarbageCollection.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory GarbageCollections.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GarbageCollections(
+            garbageCollections: (json['garbage_collections'] as List?)
+                ?.map((e) =>
+                    GarbageCollection.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (garbageCollections case final value?) 'garbage_collections': value.map((item) => item.toJson()).toList(),
-  };
+        if (garbageCollections case final value?)
+          'garbage_collections': value.map((item) => item.toJson()).toList(),
+      };
 }

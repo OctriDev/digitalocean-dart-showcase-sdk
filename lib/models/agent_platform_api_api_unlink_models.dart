@@ -10,21 +10,28 @@ class ApiUnlinkAgentFunctionOutput implements SdkJsonModel {
 
   const ApiUnlinkAgentFunctionOutput({this.agent});
 
-  ApiUnlinkAgentFunctionOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
+  ApiUnlinkAgentFunctionOutput Function({ApiAgent? agent}) get copyWith =>
+      _copyWith;
 
-  ApiUnlinkAgentFunctionOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiUnlinkAgentFunctionOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiUnlinkAgentFunctionOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiUnlinkAgentFunctionOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
   factory ApiUnlinkAgentFunctionOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUnlinkAgentFunctionOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiUnlinkAgentFunctionOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }
 
 /// UnlinkAgentGuardrailOutput description
@@ -34,52 +41,70 @@ class ApiUnlinkAgentGuardrailOutput implements SdkJsonModel {
 
   const ApiUnlinkAgentGuardrailOutput({this.agent});
 
-  ApiUnlinkAgentGuardrailOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
+  ApiUnlinkAgentGuardrailOutput Function({ApiAgent? agent}) get copyWith =>
+      _copyWith;
 
-  ApiUnlinkAgentGuardrailOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiUnlinkAgentGuardrailOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiUnlinkAgentGuardrailOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiUnlinkAgentGuardrailOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
   factory ApiUnlinkAgentGuardrailOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUnlinkAgentGuardrailOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiUnlinkAgentGuardrailOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }
 
 /// Information about a removed linkage
 class ApiUnlinkAgentOutput implements SdkJsonModel {
   /// Routed agent id
   final String? childAgentUuid;
+
   /// Pagent agent id
   final String? parentAgentUuid;
 
   const ApiUnlinkAgentOutput({this.childAgentUuid, this.parentAgentUuid});
 
-  ApiUnlinkAgentOutput Function({String? childAgentUuid, String? parentAgentUuid}) get copyWith => _copyWith;
+  ApiUnlinkAgentOutput Function(
+      {String? childAgentUuid,
+      String? parentAgentUuid}) get copyWith => _copyWith;
 
   ApiUnlinkAgentOutput _copyWith({
     Object? childAgentUuid = sdkOmittedValue,
     Object? parentAgentUuid = sdkOmittedValue,
-  }) => ApiUnlinkAgentOutput(
-    childAgentUuid: identical(childAgentUuid, sdkOmittedValue) ? this.childAgentUuid : childAgentUuid as String?,
-    parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue) ? this.parentAgentUuid : parentAgentUuid as String?,
-  );
+  }) =>
+      ApiUnlinkAgentOutput(
+        childAgentUuid: identical(childAgentUuid, sdkOmittedValue)
+            ? this.childAgentUuid
+            : childAgentUuid as String?,
+        parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue)
+            ? this.parentAgentUuid
+            : parentAgentUuid as String?,
+      );
 
-  factory ApiUnlinkAgentOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiUnlinkAgentOutput(
-    childAgentUuid: json['child_agent_uuid'] as String?,
-    parentAgentUuid: json['parent_agent_uuid'] as String?,
-  ), json);
+  factory ApiUnlinkAgentOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUnlinkAgentOutput(
+            childAgentUuid: json['child_agent_uuid'] as String?,
+            parentAgentUuid: json['parent_agent_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (childAgentUuid case final value?) 'child_agent_uuid': value,
-    if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
-  };
+        if (childAgentUuid case final value?) 'child_agent_uuid': value,
+        if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
+      };
 }
 
 /// Informatinon about a unlinked knowledge base
@@ -89,19 +114,26 @@ class ApiUnlinkKnowledgeBaseOutput implements SdkJsonModel {
 
   const ApiUnlinkKnowledgeBaseOutput({this.agent});
 
-  ApiUnlinkKnowledgeBaseOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
+  ApiUnlinkKnowledgeBaseOutput Function({ApiAgent? agent}) get copyWith =>
+      _copyWith;
 
-  ApiUnlinkKnowledgeBaseOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiUnlinkKnowledgeBaseOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiUnlinkKnowledgeBaseOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiUnlinkKnowledgeBaseOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
   factory ApiUnlinkKnowledgeBaseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUnlinkKnowledgeBaseOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiUnlinkKnowledgeBaseOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }

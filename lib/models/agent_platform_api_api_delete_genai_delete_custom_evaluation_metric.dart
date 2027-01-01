@@ -6,15 +6,20 @@ part of 'agent_platform_api_api_delete.dart';
 class ApiDeleteCustomEvaluationMetricOutput implements SdkJsonModel {
   final Map<String, dynamic> additionalProperties;
 
-  const ApiDeleteCustomEvaluationMetricOutput({this.additionalProperties = const <String, dynamic>{}});
+  const ApiDeleteCustomEvaluationMetricOutput(
+      {this.additionalProperties = const <String, dynamic>{}});
 
-  factory ApiDeleteCustomEvaluationMetricOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiDeleteCustomEvaluationMetricOutput(
-    additionalProperties: Map.of(json)..removeWhere((key, _) => const <String>{}.contains(key)),
-  ), json);
+  factory ApiDeleteCustomEvaluationMetricOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDeleteCustomEvaluationMetricOutput(
+            additionalProperties: Map.of(json)
+              ..removeWhere((key, _) => const <String>{}.contains(key)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...additionalProperties,
-  };
+        ...additionalProperties,
+      };
 }

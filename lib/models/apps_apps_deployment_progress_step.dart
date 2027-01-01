@@ -6,6 +6,7 @@ part of 'apps_apps_deployment.dart';
 class AppsDeploymentProgressStep implements SdkJsonModel {
   final String? componentName;
   final String? endedAt;
+
   /// The base of a human-readable description of the step intended to be combined with the component name for
   /// presentation. For example:
   /// `message_base` = "Building service"
@@ -48,39 +49,63 @@ class AppsDeploymentProgressStep implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? steps = sdkOmittedValue,
-  }) => AppsDeploymentProgressStep(
-    componentName: identical(componentName, sdkOmittedValue) ? this.componentName : componentName as String?,
-    endedAt: identical(endedAt, sdkOmittedValue) ? this.endedAt : endedAt as String?,
-    messageBase: identical(messageBase, sdkOmittedValue) ? this.messageBase : messageBase as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    reason: identical(reason, sdkOmittedValue) ? this.reason : reason as AppsDeploymentProgressStepReason?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AppsDeploymentProgressStepStatus?,
-    steps: identical(steps, sdkOmittedValue) ? this.steps : steps as List<Map<String, dynamic>>?,
-  );
+  }) =>
+      AppsDeploymentProgressStep(
+        componentName: identical(componentName, sdkOmittedValue)
+            ? this.componentName
+            : componentName as String?,
+        endedAt: identical(endedAt, sdkOmittedValue)
+            ? this.endedAt
+            : endedAt as String?,
+        messageBase: identical(messageBase, sdkOmittedValue)
+            ? this.messageBase
+            : messageBase as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        reason: identical(reason, sdkOmittedValue)
+            ? this.reason
+            : reason as AppsDeploymentProgressStepReason?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AppsDeploymentProgressStepStatus?,
+        steps: identical(steps, sdkOmittedValue)
+            ? this.steps
+            : steps as List<Map<String, dynamic>>?,
+      );
 
-  factory AppsDeploymentProgressStep.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeploymentProgressStep(
-    componentName: json['component_name'] as String?,
-    endedAt: json['ended_at'] as String?,
-    messageBase: json['message_base'] as String?,
-    name: json['name'] as String?,
-    reason: json['reason'] != null
-      ? AppsDeploymentProgressStepReason.fromJson(json['reason'] as Map<String, dynamic>)
-      : null,
-    startedAt: json['started_at'] as String?,
-    status: json['status'] != null ? AppsDeploymentProgressStepStatus.fromJson(json['status'] as String) : null,
-    steps: (json['steps'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-  ), json);
+  factory AppsDeploymentProgressStep.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeploymentProgressStep(
+            componentName: json['component_name'] as String?,
+            endedAt: json['ended_at'] as String?,
+            messageBase: json['message_base'] as String?,
+            name: json['name'] as String?,
+            reason: json['reason'] != null
+                ? AppsDeploymentProgressStepReason.fromJson(
+                    json['reason'] as Map<String, dynamic>)
+                : null,
+            startedAt: json['started_at'] as String?,
+            status: json['status'] != null
+                ? AppsDeploymentProgressStepStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            steps: (json['steps'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (componentName case final value?) 'component_name': value,
-    if (endedAt case final value?) 'ended_at': value,
-    if (messageBase case final value?) 'message_base': value,
-    if (name case final value?) 'name': value,
-    if (reason case final value?) 'reason': value.toJson(),
-    if (startedAt case final value?) 'started_at': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (steps case final value?) 'steps': value,
-  };
+        if (componentName case final value?) 'component_name': value,
+        if (endedAt case final value?) 'ended_at': value,
+        if (messageBase case final value?) 'message_base': value,
+        if (name case final value?) 'name': value,
+        if (reason case final value?) 'reason': value.toJson(),
+        if (startedAt case final value?) 'started_at': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (steps case final value?) 'steps': value,
+      };
 }

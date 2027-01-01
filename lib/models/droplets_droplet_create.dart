@@ -9,53 +9,69 @@ class DropletCreate implements SdkJsonModel {
   /// (`nyc1`, `nyc2`, or `nyc3`). If the region is omitted from the create request completely, the Droplet may deploy
   /// in any region.
   final String? region;
+
   /// The slug identifier for the size that you wish to select for this Droplet.
   final String size;
+
   /// The image ID of a public or private image or the slug identifier for a public image. This image will be the base
   /// image for your Droplet.&lt;br&gt;Requires `image:read` scope.
   final DropletCreateImage image;
+
   /// An array containing the IDs or fingerprints of the SSH keys that you wish to embed in the Droplet's root account
   /// upon creation. You must add the keys to your team before they can be embedded on a Droplet.&lt;br&gt;Requires
   /// `ssh_key:read` scope.
   final List<DropletCreateSshKeysItem>? sshKeys;
+
   /// A boolean indicating whether automated backups should be enabled for the Droplet.
   final bool? backups;
+
   /// An object specifying the backup policy for the Droplet. If omitted and `backups` is `true`, the backup plan will
   /// default to daily.
   final DropletBackupPolicy? backupPolicy;
+
   /// A boolean indicating whether to enable IPv6 on the Droplet.
   final bool? ipv6;
+
   /// A boolean indicating whether to install the DigitalOcean agent for monitoring.
   final bool? monitoring;
+
   /// A flat array of tag names as strings to apply to the Droplet after it is created. Tag names can either be existing
   /// or new tags.&lt;br&gt;Requires `tag:create` scope.
   final List<String>? tags;
+
   /// A string containing 'user data' which may be used to configure the Droplet on first boot, often a 'cloud-config'
   /// file or Bash script. It must be plain text and may not exceed 64 KiB in size.
   final String? userData;
+
   /// This parameter has been deprecated. Use `vpc_uuid` instead to specify a VPC network for the Droplet. If no
   /// `vpc_uuid` is provided, the Droplet will be placed in your account's default VPC for the region.
   final bool? privateNetworking;
+
   /// An array of IDs for block storage volumes that will be attached to the Droplet once created. The volumes must not
   /// already be attached to an existing Droplet.&lt;br&gt;Requires `block_storage:read` scpoe.
   final List<String>? volumes;
+
   /// A string specifying the UUID of the VPC to which the Droplet will be assigned. If excluded, the Droplet will be
   /// assigned to your account's default VPC for the region.&lt;br&gt;Requires `vpc:read` scope.
   final String? vpcUuid;
+
   /// An optional string specifying the UUID of the VPC subnet to which the Droplet will be assigned. If excluded, the
   /// Droplet will be assigned to a default subnet of the VPC.&lt;br&gt;Requires `vpc:read` scope.
   final String? subnetUuid;
+
   /// A boolean indicating whether to install the DigitalOcean agent used for providing access to the Droplet web
   /// console in the control panel. By default, the agent is installed on new Droplets but installation errors (i.e. OS
   /// not supported) are ignored. To prevent it from being installed, set to `false`. To make installation errors fatal,
   /// explicitly set it to `true`.
   final bool? withDropletAgent;
+
   /// An optional boolean indicating whether this Droplet should be created with public networking or not. By default,
   /// all Droplets are created with public networking available. If explicitly set to `false`, only private networking
   /// will be enabled, and public networking will be disabled; currently this means that it will not have any public
   /// static or Reserved IPv4 or IPv6 address, nor can one be assigned later. If explicitly set to `false`, `ipv6` must
   /// also be `false`.
   final bool? publicNetworking;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -115,71 +131,108 @@ class DropletCreate implements SdkJsonModel {
     Object? subnetUuid = sdkOmittedValue,
     Object? withDropletAgent = sdkOmittedValue,
     Object? publicNetworking = sdkOmittedValue,
-  }) => DropletCreate(
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as String,
-    image: identical(image, sdkOmittedValue) ? this.image : image as DropletCreateImage,
-    sshKeys: identical(sshKeys, sdkOmittedValue) ? this.sshKeys : sshKeys as List<DropletCreateSshKeysItem>?,
-    backups: identical(backups, sdkOmittedValue) ? this.backups : backups as bool?,
-    backupPolicy: identical(backupPolicy, sdkOmittedValue) ? this.backupPolicy : backupPolicy as DropletBackupPolicy?,
-    ipv6: identical(ipv6, sdkOmittedValue) ? this.ipv6 : ipv6 as bool?,
-    monitoring: identical(monitoring, sdkOmittedValue) ? this.monitoring : monitoring as bool?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    userData: identical(userData, sdkOmittedValue) ? this.userData : userData as String?,
-    privateNetworking: identical(
-      privateNetworking,
-      sdkOmittedValue,
-    ) ? this.privateNetworking : privateNetworking as bool?,
-    volumes: identical(volumes, sdkOmittedValue) ? this.volumes : volumes as List<String>?,
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    subnetUuid: identical(subnetUuid, sdkOmittedValue) ? this.subnetUuid : subnetUuid as String?,
-    withDropletAgent: identical(withDropletAgent, sdkOmittedValue) ? this.withDropletAgent : withDropletAgent as bool?,
-    publicNetworking: identical(publicNetworking, sdkOmittedValue) ? this.publicNetworking : publicNetworking as bool?,
-    clear: clear,
-  );
+  }) =>
+      DropletCreate(
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as String,
+        image: identical(image, sdkOmittedValue)
+            ? this.image
+            : image as DropletCreateImage,
+        sshKeys: identical(sshKeys, sdkOmittedValue)
+            ? this.sshKeys
+            : sshKeys as List<DropletCreateSshKeysItem>?,
+        backups: identical(backups, sdkOmittedValue)
+            ? this.backups
+            : backups as bool?,
+        backupPolicy: identical(backupPolicy, sdkOmittedValue)
+            ? this.backupPolicy
+            : backupPolicy as DropletBackupPolicy?,
+        ipv6: identical(ipv6, sdkOmittedValue) ? this.ipv6 : ipv6 as bool?,
+        monitoring: identical(monitoring, sdkOmittedValue)
+            ? this.monitoring
+            : monitoring as bool?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        userData: identical(userData, sdkOmittedValue)
+            ? this.userData
+            : userData as String?,
+        privateNetworking: identical(
+          privateNetworking,
+          sdkOmittedValue,
+        )
+            ? this.privateNetworking
+            : privateNetworking as bool?,
+        volumes: identical(volumes, sdkOmittedValue)
+            ? this.volumes
+            : volumes as List<String>?,
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        subnetUuid: identical(subnetUuid, sdkOmittedValue)
+            ? this.subnetUuid
+            : subnetUuid as String?,
+        withDropletAgent: identical(withDropletAgent, sdkOmittedValue)
+            ? this.withDropletAgent
+            : withDropletAgent as bool?,
+        publicNetworking: identical(publicNetworking, sdkOmittedValue)
+            ? this.publicNetworking
+            : publicNetworking as bool?,
+        clear: clear,
+      );
 
-  factory DropletCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletCreate(
-    region: json['region'] as String?,
-    size: sdkRequired<String>(json['size'] as String?, 'size'),
-    image: sdkRequired<DropletCreateImage>(
-      json['image'] != null ? DropletCreateImage.fromJson(json['image']) : null,
-      'image',
-    ),
-    sshKeys: (json['ssh_keys'] as List?)?.map((e) => DropletCreateSshKeysItem.fromJson(e)).toList(),
-    backups: json['backups'] as bool?,
-    backupPolicy: json['backup_policy'] != null ? DropletBackupPolicy.fromJson(
-      json['backup_policy'] as Map<String, dynamic>
-    ) : null,
-    ipv6: json['ipv6'] as bool?,
-    monitoring: json['monitoring'] as bool?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    userData: json['user_data'] as String?,
-    privateNetworking: json['private_networking'] as bool?,
-    volumes: (json['volumes'] as List?)?.map((e) => e as String).toList(),
-    vpcUuid: json['vpc_uuid'] as String?,
-    subnetUuid: json['subnet_uuid'] as String?,
-    withDropletAgent: json['with_droplet_agent'] as bool?,
-    publicNetworking: json['public_networking'] as bool?,
-  ), json);
+  factory DropletCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DropletCreate(
+        region: json['region'] as String?,
+        size: sdkRequired<String>(json['size'] as String?, 'size'),
+        image: sdkRequired<DropletCreateImage>(
+          json['image'] != null
+              ? DropletCreateImage.fromJson(json['image'])
+              : null,
+          'image',
+        ),
+        sshKeys: (json['ssh_keys'] as List?)
+            ?.map((e) => DropletCreateSshKeysItem.fromJson(e))
+            .toList(),
+        backups: json['backups'] as bool?,
+        backupPolicy: json['backup_policy'] != null
+            ? DropletBackupPolicy.fromJson(
+                json['backup_policy'] as Map<String, dynamic>)
+            : null,
+        ipv6: json['ipv6'] as bool?,
+        monitoring: json['monitoring'] as bool?,
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+        userData: json['user_data'] as String?,
+        privateNetworking: json['private_networking'] as bool?,
+        volumes: (json['volumes'] as List?)?.map((e) => e as String).toList(),
+        vpcUuid: json['vpc_uuid'] as String?,
+        subnetUuid: json['subnet_uuid'] as String?,
+        withDropletAgent: json['with_droplet_agent'] as bool?,
+        publicNetworking: json['public_networking'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'tags'}),
-    if (region case final value?) 'region': value,
-    'size': size,
-    'image': image.toJson(),
-    if (sshKeys case final value?) 'ssh_keys': value.map((item) => item.toJson()).toList(),
-    if (backups case final value?) 'backups': value,
-    if (backupPolicy case final value?) 'backup_policy': value.toJson(),
-    if (ipv6 case final value?) 'ipv6': value,
-    if (monitoring case final value?) 'monitoring': value,
-    if (tags case final value?) 'tags': value,
-    if (userData case final value?) 'user_data': value,
-    if (privateNetworking case final value?) 'private_networking': value,
-    if (volumes case final value?) 'volumes': value,
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-    if (subnetUuid case final value?) 'subnet_uuid': value,
-    if (withDropletAgent case final value?) 'with_droplet_agent': value,
-    if (publicNetworking case final value?) 'public_networking': value,
-  };
+        ...sdkClearedFields(clear, const {'tags'}),
+        if (region case final value?) 'region': value,
+        'size': size,
+        'image': image.toJson(),
+        if (sshKeys case final value?)
+          'ssh_keys': value.map((item) => item.toJson()).toList(),
+        if (backups case final value?) 'backups': value,
+        if (backupPolicy case final value?) 'backup_policy': value.toJson(),
+        if (ipv6 case final value?) 'ipv6': value,
+        if (monitoring case final value?) 'monitoring': value,
+        if (tags case final value?) 'tags': value,
+        if (userData case final value?) 'user_data': value,
+        if (privateNetworking case final value?) 'private_networking': value,
+        if (volumes case final value?) 'volumes': value,
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+        if (subnetUuid case final value?) 'subnet_uuid': value,
+        if (withDropletAgent case final value?) 'with_droplet_agent': value,
+        if (publicNetworking case final value?) 'public_networking': value,
+      };
 }

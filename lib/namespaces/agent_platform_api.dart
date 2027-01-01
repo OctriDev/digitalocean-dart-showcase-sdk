@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class AgentPlatformApiNamespace {
   final ClientConfig _config;
   AgentPlatformApiNamespace(ClientConfig config) : _config = config;
+
   /// To list all agents, send a GET request to `/v2/gen-ai/agents`.
   Future<ApiListAgentsOutputPublic> genaiListAgents(
       {bool? onlyDeployed,
@@ -357,7 +358,8 @@ class AgentPlatformApiNamespace {
   /// containing the agent.
   Future<ApiGetAgentOutput> genaiGetAgent(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiGetAgent(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiGetAgent(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// Replaces the configuration of an existing agent. Supply the fields you want to change, such as `name`,
@@ -433,13 +435,15 @@ class AgentPlatformApiNamespace {
   /// To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`.
   Future<ApiDeleteAgentOutput> genaiDeleteAgent(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiDeleteAgent(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiDeleteAgent(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// To view agent routes for an agent, send a GET requtest to `/v2/gen-ai/agents/{uuid}/child_agents`.
   Future<ApiGetChildrenOutput> genaiGetAgentChildren(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiGetAgentChildren(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiGetAgentChildren(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// Check whether an agent is public or private. To update the agent status, send a PUT request to
@@ -624,13 +628,15 @@ class AgentPlatformApiNamespace {
   /// To retrieve details of a custom model, send a GET request to `/v2/gen-ai/custom_models/{uuid}`.
   Future<ApiGetCustomModelOutputPublic> genaiGetCustomModel(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiGetCustomModel(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiGetCustomModel(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`.
   Future<ApiDeleteCustomModelOutputPublic> genaiDeleteCustomModel(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiDeleteCustomModel(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiDeleteCustomModel(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// Updates metadata for a custom model identified by its UUID. Supply any metadata fields you want to change;
@@ -707,7 +713,8 @@ class AgentPlatformApiNamespace {
       genaiCreateEvaluationDatasetFileUploadPresignedUrls(
           {List<ApiPresignedUrlFile>? files,
           RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+    return agent_platform_api_methods
+        .genaiCreateEvaluationDatasetFileUploadPresignedUrls(
       _config,
       files: files,
       requestOptions: requestOptions,
@@ -727,8 +734,9 @@ class AgentPlatformApiNamespace {
 
   /// To get a presigned download URL for an evaluation dataset, send a GET request to
   /// `/v2/genai/evaluation_datasets/{dataset_uuid}/download_url`.
-  Future<ApiGetEvaluationDatasetDownloadURLOutput> genaiGetEvaluationDatasetDownloadUrl(
-      {required String datasetUuid, RequestOptions? requestOptions}) async {
+  Future<ApiGetEvaluationDatasetDownloadURLOutput>
+      genaiGetEvaluationDatasetDownloadUrl(
+          {required String datasetUuid, RequestOptions? requestOptions}) async {
     return agent_platform_api_methods.genaiGetEvaluationDatasetDownloadUrl(
       _config,
       datasetUuid: datasetUuid,
@@ -739,7 +747,8 @@ class AgentPlatformApiNamespace {
   /// To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
   Future<ApiListEvaluationMetricsOutput> genaiListEvaluationMetrics(
       {RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiListEvaluationMetrics(_config, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiListEvaluationMetrics(_config,
+        requestOptions: requestOptions);
   }
 
   /// Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`, and `config` to
@@ -861,7 +870,8 @@ class AgentPlatformApiNamespace {
   /// To list all evaluation test cases, send a GET request to `/v2/gen-ai/evaluation_test_cases`.
   Future<ApiListEvaluationTestCasesOutput> genaiListEvaluationTestCases(
       {RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiListEvaluationTestCases(_config, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiListEvaluationTestCases(_config,
+        requestOptions: requestOptions);
   }
 
   /// Creates an evaluation test case for a dataset in a workspace. Supply the test case name and any applicable
@@ -984,8 +994,10 @@ class AgentPlatformApiNamespace {
 
   /// To get a signed URL for indexing job details, send a GET request to
   /// `/v2/gen-ai/indexing_jobs/{uuid}/details_signed_url`.
-  Future<ApiGetIndexingJobDetailsSignedURLOutput> genaiGetIndexingJobDetailsSignedUrl(
-      {required String indexingJobUuid, RequestOptions? requestOptions}) async {
+  Future<ApiGetIndexingJobDetailsSignedURLOutput>
+      genaiGetIndexingJobDetailsSignedUrl(
+          {required String indexingJobUuid,
+          RequestOptions? requestOptions}) async {
     return agent_platform_api_methods.genaiGetIndexingJobDetailsSignedUrl(
       _config,
       indexingJobUuid: indexingJobUuid,
@@ -996,7 +1008,8 @@ class AgentPlatformApiNamespace {
   /// To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
   Future<ApiGetKnowledgeBaseIndexingJobOutput> genaiGetIndexingJob(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiGetIndexingJob(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiGetIndexingJob(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// To cancel an indexing job for a knowledge base, send a PUT request to `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
@@ -1062,7 +1075,8 @@ class AgentPlatformApiNamespace {
       genaiCreateDataSourceFileUploadPresignedUrls(
           {List<ApiPresignedUrlFile>? files,
           RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiCreateDataSourceFileUploadPresignedUrls(
+    return agent_platform_api_methods
+        .genaiCreateDataSourceFileUploadPresignedUrls(
       _config,
       files: files,
       requestOptions: requestOptions,
@@ -1174,7 +1188,8 @@ class AgentPlatformApiNamespace {
   /// `/v2/gen-ai/knowledge_bases/{uuid}`.
   Future<ApiGetKnowledgeBaseOutput> genaiGetKnowledgeBase(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiGetKnowledgeBase(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiGetKnowledgeBase(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
@@ -1203,7 +1218,8 @@ class AgentPlatformApiNamespace {
   /// To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`.
   Future<ApiDeleteKnowledgeBaseOutput> genaiDeleteKnowledgeBase(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiDeleteKnowledgeBase(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiDeleteKnowledgeBase(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// To create presigned URLs for model evaluation dataset file upload, send a POST request to
@@ -1212,7 +1228,8 @@ class AgentPlatformApiNamespace {
       genaiCreateModelEvalDatasetUploadPresignedUrls(
           {List<ApiPresignedUrlFile>? files,
           RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiCreateModelEvalDatasetUploadPresignedUrls(
+    return agent_platform_api_methods
+        .genaiCreateModelEvalDatasetUploadPresignedUrls(
       _config,
       files: files,
       requestOptions: requestOptions,
@@ -1222,13 +1239,15 @@ class AgentPlatformApiNamespace {
   /// To list all available metrics for model evaluation, send a GET request to `/v2/genai/model_evaluation_metrics`.
   Future<ApiListModelEvaluationMetricsOutput> genaiListModelEvaluationMetrics(
       {RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiListModelEvaluationMetrics(_config, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiListModelEvaluationMetrics(_config,
+        requestOptions: requestOptions);
   }
 
   /// To list all saved model evaluation presets, send a GET request to `/v2/genai/model_evaluation_presets`.
   Future<ApiListModelEvaluationPresetsOutput> genaiListModelEvaluationPresets(
       {RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiListModelEvaluationPresets(_config, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiListModelEvaluationPresets(_config,
+        requestOptions: requestOptions);
   }
 
   /// To retrieve a saved model evaluation preset, send a GET request to
@@ -1384,9 +1403,11 @@ class AgentPlatformApiNamespace {
 
   /// To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send a GET request to
   /// `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
-  Future<ApiGetModelEvaluationRunResultsDownloadURLOutput> genaiGetModelEvaluationRunResultsDownloadUrl(
-      {required String evalRunUuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiGetModelEvaluationRunResultsDownloadUrl(
+  Future<ApiGetModelEvaluationRunResultsDownloadURLOutput>
+      genaiGetModelEvaluationRunResultsDownloadUrl(
+          {required String evalRunUuid, RequestOptions? requestOptions}) async {
+    return agent_platform_api_methods
+        .genaiGetModelEvaluationRunResultsDownloadUrl(
       _config,
       evalRunUuid: evalRunUuid,
       requestOptions: requestOptions,
@@ -1427,10 +1448,12 @@ class AgentPlatformApiNamespace {
   /// `/v2/gen-ai/models/api_keys`.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<ApiError> genaiCreateModelApiKey(
       {String? name, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiCreateModelApiKey(_config, name: name, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiCreateModelApiKey(_config,
+        name: name, requestOptions: requestOptions);
   }
 
   /// Replaces the model API key resource identified by its UUID. Use `api_key_uuid` to select the key and provide
@@ -1578,7 +1601,8 @@ class AgentPlatformApiNamespace {
   /// To retrieve details of a model router, send a GET request to `/v2/gen-ai/models/routers/{uuid}`.
   Future<ApiGetModelRouterOutput> genaiGetModelRouter(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiGetModelRouter(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiGetModelRouter(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// Replaces the configuration of a model router identified by its UUID. Supply any settings you want to update, such
@@ -1611,7 +1635,8 @@ class AgentPlatformApiNamespace {
   /// To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
   Future<ApiDeleteModelRouterOutput> genaiDeleteModelRouter(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiDeleteModelRouter(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiDeleteModelRouter(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// To obtain the refresh token, needed for creation of data sources, send a GET request to
@@ -1984,7 +2009,8 @@ class AgentPlatformApiNamespace {
   /// Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
   Future<ApiDeleteScheduledIndexingOutput> genaiDeleteScheduledIndexing(
       {required String uuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiDeleteScheduledIndexing(_config, uuid: uuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiDeleteScheduledIndexing(_config,
+        uuid: uuid, requestOptions: requestOptions);
   }
 
   /// To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
@@ -2042,7 +2068,8 @@ class AgentPlatformApiNamespace {
   /// To retrieve a simulation run, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
   Future<ApiGetSimulationRunOutput> genaiGetSimulationRun(
       {required String runUuid, RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiGetSimulationRun(_config, runUuid: runUuid, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiGetSimulationRun(_config,
+        runUuid: runUuid, requestOptions: requestOptions);
   }
 
   /// To update a simulation run's display name, send a PUT request to `/v2/gen-ai/simulation_runs/{run_uuid}`. Only the
@@ -2163,7 +2190,8 @@ class AgentPlatformApiNamespace {
   /// To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`.
   Future<ApiListWorkspacesOutput> genaiListWorkspaces(
       {RequestOptions? requestOptions}) async {
-    return agent_platform_api_methods.genaiListWorkspaces(_config, requestOptions: requestOptions);
+    return agent_platform_api_methods.genaiListWorkspaces(_config,
+        requestOptions: requestOptions);
   }
 
   /// To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body contains a JSON
@@ -2256,13 +2284,14 @@ class AgentPlatformApiNamespace {
 
   /// To list all evaluation test cases by a workspace, send a GET request to
   /// `/v2/gen-ai/workspaces/{workspace_uuid}/evaluation_test_cases`.
-  Future<ApiListEvaluationTestCasesByWorkspaceOutput> genaiListEvaluationTestCasesByWorkspace(
-      {required String workspaceUuid, RequestOptions? requestOptions}) async {
+  Future<ApiListEvaluationTestCasesByWorkspaceOutput>
+      genaiListEvaluationTestCasesByWorkspace(
+          {required String workspaceUuid,
+          RequestOptions? requestOptions}) async {
     return agent_platform_api_methods.genaiListEvaluationTestCasesByWorkspace(
       _config,
       workspaceUuid: workspaceUuid,
       requestOptions: requestOptions,
     );
   }
-
 }

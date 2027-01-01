@@ -9,27 +9,42 @@ class PromQueryResponse implements SdkJsonModel {
 
   const PromQueryResponse({required this.status, required this.data});
 
-  PromQueryResponse Function({PromQueryResponseStatus status, PromQueryData data}) get copyWith => _copyWith;
+  PromQueryResponse Function(
+      {PromQueryResponseStatus status,
+      PromQueryData data}) get copyWith => _copyWith;
 
-  PromQueryResponse _copyWith({Object? status = sdkOmittedValue, Object? data = sdkOmittedValue}) => PromQueryResponse(
-    status: identical(status, sdkOmittedValue) ? this.status : status as PromQueryResponseStatus,
-    data: identical(data, sdkOmittedValue) ? this.data : data as PromQueryData,
-  );
+  PromQueryResponse _copyWith(
+          {Object? status = sdkOmittedValue, Object? data = sdkOmittedValue}) =>
+      PromQueryResponse(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as PromQueryResponseStatus,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as PromQueryData,
+      );
 
-  factory PromQueryResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PromQueryResponse(
-    status: sdkRequired<PromQueryResponseStatus>(
-      json['status'] != null ? PromQueryResponseStatus.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    data: sdkRequired<PromQueryData>(
-      json['data'] != null ? PromQueryData.fromJson(json['data'] as Map<String, dynamic>) : null,
-      'data',
-    ),
-  ), json);
+  factory PromQueryResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PromQueryResponse(
+            status: sdkRequired<PromQueryResponseStatus>(
+              json['status'] != null
+                  ? PromQueryResponseStatus.fromJson(json['status'] as String)
+                  : null,
+              'status',
+            ),
+            data: sdkRequired<PromQueryData>(
+              json['data'] != null
+                  ? PromQueryData.fromJson(json['data'] as Map<String, dynamic>)
+                  : null,
+              'data',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'status': status.toJson(),
-    'data': data.toJson(),
-  };
+        'status': status.toJson(),
+        'data': data.toJson(),
+      };
 }

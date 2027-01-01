@@ -20,32 +20,46 @@ class AllClusters implements SdkJsonModel {
     Object? kubernetesClusters = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllClusters(
-    kubernetesClusters: identical(
-      kubernetesClusters,
-      sdkOmittedValue,
-    ) ? this.kubernetesClusters : kubernetesClusters as List<ClusterRead>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllClusters(
+        kubernetesClusters: identical(
+          kubernetesClusters,
+          sdkOmittedValue,
+        )
+            ? this.kubernetesClusters
+            : kubernetesClusters as List<ClusterRead>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllClusters.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllClusters(
-    kubernetesClusters: (json['kubernetes_clusters'] as List?)?.map(
-      (e) => ClusterRead.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllClusters.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllClusters(
+        kubernetesClusters: (json['kubernetes_clusters'] as List?)
+            ?.map((e) => ClusterRead.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (kubernetesClusters case final value?) 'kubernetes_clusters': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (kubernetesClusters case final value?)
+          'kubernetes_clusters': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class AllNodePools implements SdkJsonModel {
@@ -53,20 +67,26 @@ class AllNodePools implements SdkJsonModel {
 
   const AllNodePools({this.nodePools});
 
-  AllNodePools Function({List<KubernetesNodePool>? nodePools}) get copyWith => _copyWith;
+  AllNodePools Function({List<KubernetesNodePool>? nodePools}) get copyWith =>
+      _copyWith;
 
   AllNodePools _copyWith({Object? nodePools = sdkOmittedValue}) => AllNodePools(
-    nodePools: identical(nodePools, sdkOmittedValue) ? this.nodePools : nodePools as List<KubernetesNodePool>?,
-  );
+        nodePools: identical(nodePools, sdkOmittedValue)
+            ? this.nodePools
+            : nodePools as List<KubernetesNodePool>?,
+      );
 
-  factory AllNodePools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllNodePools(
-    nodePools: (json['node_pools'] as List?)?.map(
-      (e) => KubernetesNodePool.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AllNodePools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllNodePools(
+        nodePools: (json['node_pools'] as List?)
+            ?.map((e) => KubernetesNodePool.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (nodePools case final value?) 'node_pools': value.map((item) => item.toJson()).toList(),
-  };
+        if (nodePools case final value?)
+          'node_pools': value.map((item) => item.toJson()).toList(),
+      };
 }

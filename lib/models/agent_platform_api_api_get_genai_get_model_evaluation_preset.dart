@@ -14,19 +14,30 @@ class ApiGetModelEvaluationPresetOutput implements SdkJsonModel {
 
   const ApiGetModelEvaluationPresetOutput({this.preset});
 
-  ApiGetModelEvaluationPresetOutput Function({ApiModelEvaluationPreset? preset}) get copyWith => _copyWith;
+  ApiGetModelEvaluationPresetOutput Function({ApiModelEvaluationPreset? preset})
+      get copyWith => _copyWith;
 
-  ApiGetModelEvaluationPresetOutput _copyWith({Object? preset = sdkOmittedValue}) => ApiGetModelEvaluationPresetOutput(
-    preset: identical(preset, sdkOmittedValue) ? this.preset : preset as ApiModelEvaluationPreset?,
-  );
+  ApiGetModelEvaluationPresetOutput _copyWith(
+          {Object? preset = sdkOmittedValue}) =>
+      ApiGetModelEvaluationPresetOutput(
+        preset: identical(preset, sdkOmittedValue)
+            ? this.preset
+            : preset as ApiModelEvaluationPreset?,
+      );
 
-  factory ApiGetModelEvaluationPresetOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetModelEvaluationPresetOutput(
-    preset: json['preset'] != null ? ApiModelEvaluationPreset.fromJson(json['preset'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiGetModelEvaluationPresetOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetModelEvaluationPresetOutput(
+            preset: json['preset'] != null
+                ? ApiModelEvaluationPreset.fromJson(
+                    json['preset'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (preset case final value?) 'preset': value.toJson(),
-  };
+        if (preset case final value?) 'preset': value.toJson(),
+      };
 }

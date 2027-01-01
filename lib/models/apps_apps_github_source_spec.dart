@@ -6,35 +6,48 @@ part of 'apps_apps.dart';
 class AppsGithubSourceSpec implements SdkJsonModel {
   /// The name of the branch to use
   final String? branch;
+
   /// Whether to automatically deploy new commits made to the repo
   final bool? deployOnPush;
+
   /// The name of the repo in the format owner/repo. Example: `digitalocean/sample-golang`
   final String? repo;
 
   const AppsGithubSourceSpec({this.branch, this.deployOnPush, this.repo});
 
-  AppsGithubSourceSpec Function({String? branch, bool? deployOnPush, String? repo}) get copyWith => _copyWith;
+  AppsGithubSourceSpec Function(
+      {String? branch,
+      bool? deployOnPush,
+      String? repo}) get copyWith => _copyWith;
 
   AppsGithubSourceSpec _copyWith({
     Object? branch = sdkOmittedValue,
     Object? deployOnPush = sdkOmittedValue,
     Object? repo = sdkOmittedValue,
-  }) => AppsGithubSourceSpec(
-    branch: identical(branch, sdkOmittedValue) ? this.branch : branch as String?,
-    deployOnPush: identical(deployOnPush, sdkOmittedValue) ? this.deployOnPush : deployOnPush as bool?,
-    repo: identical(repo, sdkOmittedValue) ? this.repo : repo as String?,
-  );
+  }) =>
+      AppsGithubSourceSpec(
+        branch: identical(branch, sdkOmittedValue)
+            ? this.branch
+            : branch as String?,
+        deployOnPush: identical(deployOnPush, sdkOmittedValue)
+            ? this.deployOnPush
+            : deployOnPush as bool?,
+        repo: identical(repo, sdkOmittedValue) ? this.repo : repo as String?,
+      );
 
-  factory AppsGithubSourceSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsGithubSourceSpec(
-    branch: json['branch'] as String?,
-    deployOnPush: json['deploy_on_push'] as bool?,
-    repo: json['repo'] as String?,
-  ), json);
+  factory AppsGithubSourceSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsGithubSourceSpec(
+            branch: json['branch'] as String?,
+            deployOnPush: json['deploy_on_push'] as bool?,
+            repo: json['repo'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (branch case final value?) 'branch': value,
-    if (deployOnPush case final value?) 'deploy_on_push': value,
-    if (repo case final value?) 'repo': value,
-  };
+        if (branch case final value?) 'branch': value,
+        if (deployOnPush case final value?) 'deploy_on_push': value,
+        if (repo case final value?) 'repo': value,
+      };
 }

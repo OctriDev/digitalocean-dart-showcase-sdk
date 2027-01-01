@@ -7,12 +7,15 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateWorkspaceInputPublic implements SdkJsonModel {
   /// The new description of the workspace
   final String? description;
+
   /// The new name of the workspace
   final String? name;
+
   /// Workspace UUID.
   final String? workspaceUuid;
 
-  const ApiUpdateWorkspaceInputPublic({this.description, this.name, this.workspaceUuid});
+  const ApiUpdateWorkspaceInputPublic(
+      {this.description, this.name, this.workspaceUuid});
 
   ApiUpdateWorkspaceInputPublic Function({
     String? description,
@@ -24,25 +27,32 @@ class ApiUpdateWorkspaceInputPublic implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? workspaceUuid = sdkOmittedValue,
-  }) => ApiUpdateWorkspaceInputPublic(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    workspaceUuid: identical(workspaceUuid, sdkOmittedValue) ? this.workspaceUuid : workspaceUuid as String?,
-  );
+  }) =>
+      ApiUpdateWorkspaceInputPublic(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        workspaceUuid: identical(workspaceUuid, sdkOmittedValue)
+            ? this.workspaceUuid
+            : workspaceUuid as String?,
+      );
 
   factory ApiUpdateWorkspaceInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateWorkspaceInputPublic(
-    description: json['description'] as String?,
-    name: json['name'] as String?,
-    workspaceUuid: json['workspace_uuid'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiUpdateWorkspaceInputPublic(
+            description: json['description'] as String?,
+            name: json['name'] as String?,
+            workspaceUuid: json['workspace_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (name case final value?) 'name': value,
-    if (workspaceUuid case final value?) 'workspace_uuid': value,
-  };
+        if (description case final value?) 'description': value,
+        if (name case final value?) 'name': value,
+        if (workspaceUuid case final value?) 'workspace_uuid': value,
+      };
 }
 
 class ApiUpdateWorkspaceOutput implements SdkJsonModel {
@@ -50,18 +60,28 @@ class ApiUpdateWorkspaceOutput implements SdkJsonModel {
 
   const ApiUpdateWorkspaceOutput({this.workspace});
 
-  ApiUpdateWorkspaceOutput Function({ApiWorkspace? workspace}) get copyWith => _copyWith;
+  ApiUpdateWorkspaceOutput Function({ApiWorkspace? workspace}) get copyWith =>
+      _copyWith;
 
-  ApiUpdateWorkspaceOutput _copyWith({Object? workspace = sdkOmittedValue}) => ApiUpdateWorkspaceOutput(
-    workspace: identical(workspace, sdkOmittedValue) ? this.workspace : workspace as ApiWorkspace?,
-  );
+  ApiUpdateWorkspaceOutput _copyWith({Object? workspace = sdkOmittedValue}) =>
+      ApiUpdateWorkspaceOutput(
+        workspace: identical(workspace, sdkOmittedValue)
+            ? this.workspace
+            : workspace as ApiWorkspace?,
+      );
 
-  factory ApiUpdateWorkspaceOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiUpdateWorkspaceOutput(
-    workspace: json['workspace'] != null ? ApiWorkspace.fromJson(json['workspace'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiUpdateWorkspaceOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateWorkspaceOutput(
+            workspace: json['workspace'] != null
+                ? ApiWorkspace.fromJson(
+                    json['workspace'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workspace case final value?) 'workspace': value.toJson(),
-  };
+        if (workspace case final value?) 'workspace': value.toJson(),
+      };
 }

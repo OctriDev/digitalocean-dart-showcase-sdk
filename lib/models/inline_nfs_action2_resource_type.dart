@@ -7,29 +7,31 @@ part of 'inline.dart';
 /// The type of resource on which the action is being performed. Access point
 /// mutations return `SHARE` with `resource_id` set to the access point UUID.
 final class NfsAction2ResourceType {
-
   final String value;
 
   const NfsAction2ResourceType._(this.value);
 
-  factory NfsAction2ResourceType.fromJson(String value) => NfsAction2ResourceType._(value);
+  factory NfsAction2ResourceType.fromJson(String value) =>
+      NfsAction2ResourceType._(value);
 
   static const share = NfsAction2ResourceType._('SHARE');
   static const snapshot = NfsAction2ResourceType._('SNAPSHOT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NfsAction2ResourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NfsAction2ResourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the action.
 final class NfsAction2Status {
-
   final String value;
 
   const NfsAction2Status._(this.value);
@@ -42,23 +44,26 @@ final class NfsAction2Status {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NfsAction2Status && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NfsAction2Status && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the share. `INACTIVE` means the share exists but is
 /// not attached to any VPC.
 final class NfsResponseStatus {
-
   final String value;
 
   const NfsResponseStatus._(this.value);
 
-  factory NfsResponseStatus.fromJson(String value) => NfsResponseStatus._(value);
+  factory NfsResponseStatus.fromJson(String value) =>
+      NfsResponseStatus._(value);
 
   static const creating = NfsResponseStatus._('CREATING');
   static const active = NfsResponseStatus._('ACTIVE');
@@ -68,22 +73,25 @@ final class NfsResponseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NfsResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NfsResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the snapshot.
 final class NfsSnapshotResponseStatus {
-
   final String value;
 
   const NfsSnapshotResponseStatus._(this.value);
 
-  factory NfsSnapshotResponseStatus.fromJson(String value) => NfsSnapshotResponseStatus._(value);
+  factory NfsSnapshotResponseStatus.fromJson(String value) =>
+      NfsSnapshotResponseStatus._(value);
 
   static const unknown = NfsSnapshotResponseStatus._('UNKNOWN');
   static const creating = NfsSnapshotResponseStatus._('CREATING');
@@ -93,17 +101,19 @@ final class NfsSnapshotResponseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NfsSnapshotResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NfsSnapshotResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A string indicating the current status of the node.
 final class NodeStatusState {
-
   final String value;
 
   const NodeStatusState._(this.value);
@@ -117,12 +127,15 @@ final class NodeStatusState {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NodeStatusState && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NodeStatusState && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The configured channel type. Allowed values:
@@ -130,57 +143,67 @@ final class NodeStatusState {
 /// - `CHANNEL_TYPE_SLACK` = slack
 /// - `CHANNEL_TYPE_WEBHOOK` = webhook
 final class NotificationChannelChannelType {
-
   final String value;
 
   const NotificationChannelChannelType._(this.value);
 
-  factory NotificationChannelChannelType.fromJson(String value) => NotificationChannelChannelType._(value);
+  factory NotificationChannelChannelType.fromJson(String value) =>
+      NotificationChannelChannelType._(value);
 
-  static const channelTypeEmail = NotificationChannelChannelType._('CHANNEL_TYPE_EMAIL');
-  static const channelTypeSlack = NotificationChannelChannelType._('CHANNEL_TYPE_SLACK');
-  static const channelTypeWebhook = NotificationChannelChannelType._('CHANNEL_TYPE_WEBHOOK');
+  static const channelTypeEmail =
+      NotificationChannelChannelType._('CHANNEL_TYPE_EMAIL');
+  static const channelTypeSlack =
+      NotificationChannelChannelType._('CHANNEL_TYPE_SLACK');
+  static const channelTypeWebhook =
+      NotificationChannelChannelType._('CHANNEL_TYPE_WEBHOOK');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NotificationChannelChannelType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NotificationChannelChannelType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class NotificationChannelBindingNotifyOnItem {
-
   final String value;
 
   const NotificationChannelBindingNotifyOnItem._(this.value);
 
   factory NotificationChannelBindingNotifyOnItem.fromJson(String value) =>
-    NotificationChannelBindingNotifyOnItem._(value);
+      NotificationChannelBindingNotifyOnItem._(value);
 
-  static const severityWarning = NotificationChannelBindingNotifyOnItem._('SEVERITY_WARNING');
-  static const severityCritical = NotificationChannelBindingNotifyOnItem._('SEVERITY_CRITICAL');
+  static const severityWarning =
+      NotificationChannelBindingNotifyOnItem._('SEVERITY_WARNING');
+  static const severityCritical =
+      NotificationChannelBindingNotifyOnItem._('SEVERITY_CRITICAL');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is NotificationChannelBindingNotifyOnItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is NotificationChannelBindingNotifyOnItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the migration.
 final class OnlineMigrationStatus {
-
   final String value;
 
   const OnlineMigrationStatus._(this.value);
 
-  factory OnlineMigrationStatus.fromJson(String value) => OnlineMigrationStatus._(value);
+  factory OnlineMigrationStatus.fromJson(String value) =>
+      OnlineMigrationStatus._(value);
 
   static const running = OnlineMigrationStatus._('running');
   static const syncing = OnlineMigrationStatus._('syncing');
@@ -190,22 +213,25 @@ final class OnlineMigrationStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OnlineMigrationStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OnlineMigrationStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The health of the OpenSearch index.
 final class OpensearchIndexHealth {
-
   final String value;
 
   const OpensearchIndexHealth._(this.value);
 
-  factory OpensearchIndexHealth.fromJson(String value) => OpensearchIndexHealth._(value);
+  factory OpensearchIndexHealth.fromJson(String value) =>
+      OpensearchIndexHealth._(value);
 
   static const unknown = OpensearchIndexHealth._('unknown');
   static const green = OpensearchIndexHealth._('green');
@@ -215,22 +241,25 @@ final class OpensearchIndexHealth {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OpensearchIndexHealth && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OpensearchIndexHealth && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the OpenSearch index.
 final class OpensearchIndexStatus {
-
   final String value;
 
   const OpensearchIndexStatus._(this.value);
 
-  factory OpensearchIndexStatus.fromJson(String value) => OpensearchIndexStatus._(value);
+  factory OpensearchIndexStatus.fromJson(String value) =>
+      OpensearchIndexStatus._(value);
 
   static const unknown = OpensearchIndexStatus._('unknown');
   static const open = OpensearchIndexStatus._('open');
@@ -239,54 +268,64 @@ final class OpensearchIndexStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OpensearchIndexStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OpensearchIndexStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The team's membership status within the organization.
 final class OrganizationTeamStatus {
-
   final String value;
 
   const OrganizationTeamStatus._(this.value);
 
-  factory OrganizationTeamStatus.fromJson(String value) => OrganizationTeamStatus._(value);
+  factory OrganizationTeamStatus.fromJson(String value) =>
+      OrganizationTeamStatus._(value);
 
   static const joined = OrganizationTeamStatus._('joined');
   static const pending = OrganizationTeamStatus._('pending');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OrganizationTeamStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OrganizationTeamStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `OUTPUT_VIEW_KIND_PROJECTION` or `OUTPUT_VIEW_KIND_TRANSFORM`.
 final class OutputViewKind {
-
   final String value;
 
   const OutputViewKind._(this.value);
 
   factory OutputViewKind.fromJson(String value) => OutputViewKind._(value);
 
-  static const outputViewKindProjection = OutputViewKind._('OUTPUT_VIEW_KIND_PROJECTION');
-  static const outputViewKindTransform = OutputViewKind._('OUTPUT_VIEW_KIND_TRANSFORM');
+  static const outputViewKindProjection =
+      OutputViewKind._('OUTPUT_VIEW_KIND_PROJECTION');
+  static const outputViewKindTransform =
+      OutputViewKind._('OUTPUT_VIEW_KIND_TRANSFORM');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is OutputViewKind && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is OutputViewKind && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

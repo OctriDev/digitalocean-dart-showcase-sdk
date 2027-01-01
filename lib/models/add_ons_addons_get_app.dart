@@ -11,15 +11,22 @@ class AddonsGetApp implements SdkJsonModel {
   AddonsGetApp Function({List<AddonsAppInfo>? apps}) get copyWith => _copyWith;
 
   AddonsGetApp _copyWith({Object? apps = sdkOmittedValue}) => AddonsGetApp(
-    apps: identical(apps, sdkOmittedValue) ? this.apps : apps as List<AddonsAppInfo>?,
-  );
+        apps: identical(apps, sdkOmittedValue)
+            ? this.apps
+            : apps as List<AddonsAppInfo>?,
+      );
 
-  factory AddonsGetApp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsGetApp(
-    apps: (json['apps'] as List?)?.map((e) => AddonsAppInfo.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AddonsGetApp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AddonsGetApp(
+        apps: (json['apps'] as List?)
+            ?.map((e) => AddonsAppInfo.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (apps case final value?) 'apps': value.map((item) => item.toJson()).toList(),
-  };
+        if (apps case final value?)
+          'apps': value.map((item) => item.toJson()).toList(),
+      };
 }

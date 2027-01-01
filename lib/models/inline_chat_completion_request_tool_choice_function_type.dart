@@ -5,132 +5,150 @@ part of 'inline.dart';
 
 // Inline operation models
 final class ChatCompletionRequestToolChoiceFunctionType {
-
   final String value;
 
   const ChatCompletionRequestToolChoiceFunctionType._(this.value);
 
   factory ChatCompletionRequestToolChoiceFunctionType.fromJson(String value) =>
-    ChatCompletionRequestToolChoiceFunctionType._(value);
+      ChatCompletionRequestToolChoiceFunctionType._(value);
 
-  static const function = ChatCompletionRequestToolChoiceFunctionType._('function');
+  static const function =
+      ChatCompletionRequestToolChoiceFunctionType._('function');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ChatCompletionRequestToolChoiceFunctionType && other.value == value;
+  bool operator ==(Object other) =>
+      other is ChatCompletionRequestToolChoiceFunctionType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reason the model stopped generating tokens. stop if the model hit a natural stop point or a provided stop
 /// sequence, length if the maximum number of tokens specified in the request was reached, tool_calls if the model
 /// called a tool.
 final class ChatCompletionResponseChoicesItemFinishReason {
-
   final String value;
 
   const ChatCompletionResponseChoicesItemFinishReason._(this.value);
 
-  factory ChatCompletionResponseChoicesItemFinishReason.fromJson(String value) =>
-    ChatCompletionResponseChoicesItemFinishReason._(value);
+  factory ChatCompletionResponseChoicesItemFinishReason.fromJson(
+          String value) =>
+      ChatCompletionResponseChoicesItemFinishReason._(value);
 
   static const stop = ChatCompletionResponseChoicesItemFinishReason._('stop');
-  static const length = ChatCompletionResponseChoicesItemFinishReason._('length');
-  static const toolCalls = ChatCompletionResponseChoicesItemFinishReason._('tool_calls');
-  static const contentFilter = ChatCompletionResponseChoicesItemFinishReason._('content_filter');
+  static const length =
+      ChatCompletionResponseChoicesItemFinishReason._('length');
+  static const toolCalls =
+      ChatCompletionResponseChoicesItemFinishReason._('tool_calls');
+  static const contentFilter =
+      ChatCompletionResponseChoicesItemFinishReason._('content_filter');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ChatCompletionResponseChoicesItemFinishReason && other.value == value;
+  bool operator ==(Object other) =>
+      other is ChatCompletionResponseChoicesItemFinishReason &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role of the author of this message.
 final class ChatCompletionResponseChoicesItemMessageRole {
-
   final String value;
 
   const ChatCompletionResponseChoicesItemMessageRole._(this.value);
 
   factory ChatCompletionResponseChoicesItemMessageRole.fromJson(String value) =>
-    ChatCompletionResponseChoicesItemMessageRole._(value);
+      ChatCompletionResponseChoicesItemMessageRole._(value);
 
-  static const assistant = ChatCompletionResponseChoicesItemMessageRole._('assistant');
+  static const assistant =
+      ChatCompletionResponseChoicesItemMessageRole._('assistant');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ChatCompletionResponseChoicesItemMessageRole && other.value == value;
+  bool operator ==(Object other) =>
+      other is ChatCompletionResponseChoicesItemMessageRole &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the tool.
 final class ChatCompletionResponseChoicesItemMessageToolCallsItemType {
-
   final String value;
 
   const ChatCompletionResponseChoicesItemMessageToolCallsItemType._(this.value);
 
-  factory ChatCompletionResponseChoicesItemMessageToolCallsItemType.fromJson(String value) =>
-    ChatCompletionResponseChoicesItemMessageToolCallsItemType._(value);
+  factory ChatCompletionResponseChoicesItemMessageToolCallsItemType.fromJson(
+          String value) =>
+      ChatCompletionResponseChoicesItemMessageToolCallsItemType._(value);
 
-  static const function = ChatCompletionResponseChoicesItemMessageToolCallsItemType._('function');
+  static const function =
+      ChatCompletionResponseChoicesItemMessageToolCallsItemType._('function');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
   bool operator ==(Object other) =>
-    other is ChatCompletionResponseChoicesItemMessageToolCallsItemType && other.value == value;
+      other is ChatCompletionResponseChoicesItemMessageToolCallsItemType &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The object type, which is always chat.completion.
 final class ChatCompletionResponseObject {
-
   final String value;
 
   const ChatCompletionResponseObject._(this.value);
 
-  factory ChatCompletionResponseObject.fromJson(String value) => ChatCompletionResponseObject._(value);
+  factory ChatCompletionResponseObject.fromJson(String value) =>
+      ChatCompletionResponseObject._(value);
 
-  static const chatCompletion = ChatCompletionResponseObject._('chat.completion');
+  static const chatCompletion =
+      ChatCompletionResponseObject._('chat.completion');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatCompletionResponseObject && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatCompletionResponseObject && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role of the author of this message.
 final class ChatCompletionStreamResponseDeltaRole {
-
   final String value;
 
   const ChatCompletionStreamResponseDeltaRole._(this.value);
 
   factory ChatCompletionStreamResponseDeltaRole.fromJson(String value) =>
-    ChatCompletionStreamResponseDeltaRole._(value);
+      ChatCompletionStreamResponseDeltaRole._(value);
 
   static const developer = ChatCompletionStreamResponseDeltaRole._('developer');
   static const user = ChatCompletionStreamResponseDeltaRole._('user');
@@ -138,79 +156,90 @@ final class ChatCompletionStreamResponseDeltaRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatCompletionStreamResponseDeltaRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatCompletionStreamResponseDeltaRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the tool. Currently, only function is supported.
 final class ChatCompletionToolType {
-
   final String value;
 
   const ChatCompletionToolType._(this.value);
 
-  factory ChatCompletionToolType.fromJson(String value) => ChatCompletionToolType._(value);
+  factory ChatCompletionToolType.fromJson(String value) =>
+      ChatCompletionToolType._(value);
 
   static const function = ChatCompletionToolType._('function');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatCompletionToolType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatCompletionToolType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of the tool. Currently, only function is supported.
 final class ChatCompletionToolCallType {
-
   final String value;
 
   const ChatCompletionToolCallType._(this.value);
 
-  factory ChatCompletionToolCallType.fromJson(String value) => ChatCompletionToolCallType._(value);
+  factory ChatCompletionToolCallType.fromJson(String value) =>
+      ChatCompletionToolCallType._(value);
 
   static const function = ChatCompletionToolCallType._('function');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatCompletionToolCallType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatCompletionToolCallType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class ChatCompletionToolCallChunkType {
-
   final String value;
 
   const ChatCompletionToolCallChunkType._(this.value);
 
-  factory ChatCompletionToolCallChunkType.fromJson(String value) => ChatCompletionToolCallChunkType._(value);
+  factory ChatCompletionToolCallChunkType.fromJson(String value) =>
+      ChatCompletionToolCallChunkType._(value);
 
   static const function = ChatCompletionToolCallChunkType._('function');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatCompletionToolCallChunkType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatCompletionToolCallChunkType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role of the message author.
 final class ChatMessageRole {
-
   final String value;
 
   const ChatMessageRole._(this.value);
@@ -225,46 +254,53 @@ final class ChatMessageRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ChatMessageRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ChatMessageRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The checkpoint's status. You can create MicroVMs from the checkpoint when it is `CHECKPOINT_AVAILABLE`.
 final class Checkpoint2Status {
-
   final String value;
 
   const Checkpoint2Status._(this.value);
 
-  factory Checkpoint2Status.fromJson(String value) => Checkpoint2Status._(value);
+  factory Checkpoint2Status.fromJson(String value) =>
+      Checkpoint2Status._(value);
 
   static const checkpointCreating = Checkpoint2Status._('CHECKPOINT_CREATING');
-  static const checkpointAvailable = Checkpoint2Status._('CHECKPOINT_AVAILABLE');
+  static const checkpointAvailable =
+      Checkpoint2Status._('CHECKPOINT_AVAILABLE');
   static const checkpointFailed = Checkpoint2Status._('CHECKPOINT_FAILED');
   static const checkpointDeleting = Checkpoint2Status._('CHECKPOINT_DELETING');
   static const checkpointDeleted = Checkpoint2Status._('CHECKPOINT_DELETED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is Checkpoint2Status && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is Checkpoint2Status && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class CheckUpdatableRegionsItem {
-
   final String value;
 
   const CheckUpdatableRegionsItem._(this.value);
 
-  factory CheckUpdatableRegionsItem.fromJson(String value) => CheckUpdatableRegionsItem._(value);
+  factory CheckUpdatableRegionsItem.fromJson(String value) =>
+      CheckUpdatableRegionsItem._(value);
 
   static const usEast = CheckUpdatableRegionsItem._('us_east');
   static const usWest = CheckUpdatableRegionsItem._('us_west');
@@ -273,22 +309,25 @@ final class CheckUpdatableRegionsItem {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckUpdatableRegionsItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckUpdatableRegionsItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of health check to perform.
 final class CheckUpdatableType {
-
   final String value;
 
   const CheckUpdatableType._(this.value);
 
-  factory CheckUpdatableType.fromJson(String value) => CheckUpdatableType._(value);
+  factory CheckUpdatableType.fromJson(String value) =>
+      CheckUpdatableType._(value);
 
   static const ping = CheckUpdatableType._('ping');
   static const http = CheckUpdatableType._('http');
@@ -296,10 +335,13 @@ final class CheckUpdatableType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is CheckUpdatableType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is CheckUpdatableType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

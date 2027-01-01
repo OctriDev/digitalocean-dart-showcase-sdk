@@ -6,13 +6,18 @@ part of 'harness_runtime.dart';
 class RotateSecretResponse implements SdkJsonModel {
   /// The new webhook secret, shown once.
   final String? webhookSecret;
+
   /// The instant the outgoing secret stops verifying deliveries. Omitted when grace_period_seconds=0.
   final String? previousSecretExpiresAt;
+
   /// True when grace_period_seconds=0 retired the old secret on this call. Exactly one of this and
   /// previous_secret_expires_at is present.
   final bool? previousSecretRevoked;
 
-  const RotateSecretResponse({this.webhookSecret, this.previousSecretExpiresAt, this.previousSecretRevoked});
+  const RotateSecretResponse(
+      {this.webhookSecret,
+      this.previousSecretExpiresAt,
+      this.previousSecretRevoked});
 
   RotateSecretResponse Function({
     String? webhookSecret,
@@ -24,28 +29,41 @@ class RotateSecretResponse implements SdkJsonModel {
     Object? webhookSecret = sdkOmittedValue,
     Object? previousSecretExpiresAt = sdkOmittedValue,
     Object? previousSecretRevoked = sdkOmittedValue,
-  }) => RotateSecretResponse(
-    webhookSecret: identical(webhookSecret, sdkOmittedValue) ? this.webhookSecret : webhookSecret as String?,
-    previousSecretExpiresAt: identical(
-      previousSecretExpiresAt,
-      sdkOmittedValue,
-    ) ? this.previousSecretExpiresAt : previousSecretExpiresAt as String?,
-    previousSecretRevoked: identical(
-      previousSecretRevoked,
-      sdkOmittedValue,
-    ) ? this.previousSecretRevoked : previousSecretRevoked as bool?,
-  );
+  }) =>
+      RotateSecretResponse(
+        webhookSecret: identical(webhookSecret, sdkOmittedValue)
+            ? this.webhookSecret
+            : webhookSecret as String?,
+        previousSecretExpiresAt: identical(
+          previousSecretExpiresAt,
+          sdkOmittedValue,
+        )
+            ? this.previousSecretExpiresAt
+            : previousSecretExpiresAt as String?,
+        previousSecretRevoked: identical(
+          previousSecretRevoked,
+          sdkOmittedValue,
+        )
+            ? this.previousSecretRevoked
+            : previousSecretRevoked as bool?,
+      );
 
-  factory RotateSecretResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RotateSecretResponse(
-    webhookSecret: json['webhook_secret'] as String?,
-    previousSecretExpiresAt: json['previous_secret_expires_at'] as String?,
-    previousSecretRevoked: json['previous_secret_revoked'] as bool?,
-  ), json);
+  factory RotateSecretResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RotateSecretResponse(
+            webhookSecret: json['webhook_secret'] as String?,
+            previousSecretExpiresAt:
+                json['previous_secret_expires_at'] as String?,
+            previousSecretRevoked: json['previous_secret_revoked'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (webhookSecret case final value?) 'webhook_secret': value,
-    if (previousSecretExpiresAt case final value?) 'previous_secret_expires_at': value,
-    if (previousSecretRevoked case final value?) 'previous_secret_revoked': value,
-  };
+        if (webhookSecret case final value?) 'webhook_secret': value,
+        if (previousSecretExpiresAt case final value?)
+          'previous_secret_expires_at': value,
+        if (previousSecretRevoked case final value?)
+          'previous_secret_revoked': value,
+      };
 }

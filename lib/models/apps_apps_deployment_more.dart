@@ -14,6 +14,7 @@ class AppsDeployment implements SdkJsonModel {
   final String? phaseLastUpdatedAt;
   final AppsDeploymentProgress? progress;
   final List<AppsDeploymentService>? services;
+
   /// The desired configuration of an application.
   final AppSpec? spec;
   final List<AppsDeploymentStaticSite>? staticSites;
@@ -73,72 +74,119 @@ class AppsDeployment implements SdkJsonModel {
     Object? tierSlug = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? workers = sdkOmittedValue,
-  }) => AppsDeployment(
-    cause: identical(cause, sdkOmittedValue) ? this.cause : cause as String?,
-    clonedFrom: identical(clonedFrom, sdkOmittedValue) ? this.clonedFrom : clonedFrom as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as List<AppsDeploymentJob>?,
-    functions: identical(functions, sdkOmittedValue) ? this.functions : functions as List<AppsDeploymentFunctions>?,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as AppsDeploymentPhase?,
-    phaseLastUpdatedAt: identical(
-      phaseLastUpdatedAt,
-      sdkOmittedValue,
-    ) ? this.phaseLastUpdatedAt : phaseLastUpdatedAt as String?,
-    progress: identical(progress, sdkOmittedValue) ? this.progress : progress as AppsDeploymentProgress?,
-    services: identical(services, sdkOmittedValue) ? this.services : services as List<AppsDeploymentService>?,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpec?,
-    staticSites: identical(
-      staticSites,
-      sdkOmittedValue,
-    ) ? this.staticSites : staticSites as List<AppsDeploymentStaticSite>?,
-    tierSlug: identical(tierSlug, sdkOmittedValue) ? this.tierSlug : tierSlug as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    workers: identical(workers, sdkOmittedValue) ? this.workers : workers as List<AppsDeploymentWorker>?,
-  );
+  }) =>
+      AppsDeployment(
+        cause:
+            identical(cause, sdkOmittedValue) ? this.cause : cause as String?,
+        clonedFrom: identical(clonedFrom, sdkOmittedValue)
+            ? this.clonedFrom
+            : clonedFrom as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        jobs: identical(jobs, sdkOmittedValue)
+            ? this.jobs
+            : jobs as List<AppsDeploymentJob>?,
+        functions: identical(functions, sdkOmittedValue)
+            ? this.functions
+            : functions as List<AppsDeploymentFunctions>?,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as AppsDeploymentPhase?,
+        phaseLastUpdatedAt: identical(
+          phaseLastUpdatedAt,
+          sdkOmittedValue,
+        )
+            ? this.phaseLastUpdatedAt
+            : phaseLastUpdatedAt as String?,
+        progress: identical(progress, sdkOmittedValue)
+            ? this.progress
+            : progress as AppsDeploymentProgress?,
+        services: identical(services, sdkOmittedValue)
+            ? this.services
+            : services as List<AppsDeploymentService>?,
+        spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpec?,
+        staticSites: identical(
+          staticSites,
+          sdkOmittedValue,
+        )
+            ? this.staticSites
+            : staticSites as List<AppsDeploymentStaticSite>?,
+        tierSlug: identical(tierSlug, sdkOmittedValue)
+            ? this.tierSlug
+            : tierSlug as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        workers: identical(workers, sdkOmittedValue)
+            ? this.workers
+            : workers as List<AppsDeploymentWorker>?,
+      );
 
-  factory AppsDeployment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeployment(
-    cause: json['cause'] as String?,
-    clonedFrom: json['cloned_from'] as String?,
-    createdAt: json['created_at'] as String?,
-    id: json['id'] as String?,
-    jobs: (json['jobs'] as List?)?.map((e) => AppsDeploymentJob.fromJson(e as Map<String, dynamic>)).toList(),
-    functions: (json['functions'] as List?)?.map(
-      (e) => AppsDeploymentFunctions.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    phase: json['phase'] != null ? AppsDeploymentPhase.fromJson(json['phase'] as String) : null,
-    phaseLastUpdatedAt: json['phase_last_updated_at'] as String?,
-    progress: json['progress'] != null ? AppsDeploymentProgress.fromJson(
-      json['progress'] as Map<String, dynamic>
-    ) : null,
-    services: (json['services'] as List?)?.map(
-      (e) => AppsDeploymentService.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    spec: json['spec'] != null ? AppSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-    staticSites: (json['static_sites'] as List?)?.map(
-      (e) => AppsDeploymentStaticSite.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    tierSlug: json['tier_slug'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    workers: (json['workers'] as List?)?.map((e) => AppsDeploymentWorker.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AppsDeployment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppsDeployment(
+        cause: json['cause'] as String?,
+        clonedFrom: json['cloned_from'] as String?,
+        createdAt: json['created_at'] as String?,
+        id: json['id'] as String?,
+        jobs: (json['jobs'] as List?)
+            ?.map((e) => AppsDeploymentJob.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        functions: (json['functions'] as List?)
+            ?.map((e) =>
+                AppsDeploymentFunctions.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        phase: json['phase'] != null
+            ? AppsDeploymentPhase.fromJson(json['phase'] as String)
+            : null,
+        phaseLastUpdatedAt: json['phase_last_updated_at'] as String?,
+        progress: json['progress'] != null
+            ? AppsDeploymentProgress.fromJson(
+                json['progress'] as Map<String, dynamic>)
+            : null,
+        services: (json['services'] as List?)
+            ?.map((e) =>
+                AppsDeploymentService.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        spec: json['spec'] != null
+            ? AppSpec.fromJson(json['spec'] as Map<String, dynamic>)
+            : null,
+        staticSites: (json['static_sites'] as List?)
+            ?.map((e) =>
+                AppsDeploymentStaticSite.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        tierSlug: json['tier_slug'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        workers: (json['workers'] as List?)
+            ?.map(
+                (e) => AppsDeploymentWorker.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cause case final value?) 'cause': value,
-    if (clonedFrom case final value?) 'cloned_from': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (id case final value?) 'id': value,
-    if (jobs case final value?) 'jobs': value.map((item) => item.toJson()).toList(),
-    if (functions case final value?) 'functions': value.map((item) => item.toJson()).toList(),
-    if (phase case final value?) 'phase': value.toJson(),
-    if (phaseLastUpdatedAt case final value?) 'phase_last_updated_at': value,
-    if (progress case final value?) 'progress': value.toJson(),
-    if (services case final value?) 'services': value.map((item) => item.toJson()).toList(),
-    if (spec case final value?) 'spec': value.toJson(),
-    if (staticSites case final value?) 'static_sites': value.map((item) => item.toJson()).toList(),
-    if (tierSlug case final value?) 'tier_slug': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (workers case final value?) 'workers': value.map((item) => item.toJson()).toList(),
-  };
+        if (cause case final value?) 'cause': value,
+        if (clonedFrom case final value?) 'cloned_from': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (id case final value?) 'id': value,
+        if (jobs case final value?)
+          'jobs': value.map((item) => item.toJson()).toList(),
+        if (functions case final value?)
+          'functions': value.map((item) => item.toJson()).toList(),
+        if (phase case final value?) 'phase': value.toJson(),
+        if (phaseLastUpdatedAt case final value?)
+          'phase_last_updated_at': value,
+        if (progress case final value?) 'progress': value.toJson(),
+        if (services case final value?)
+          'services': value.map((item) => item.toJson()).toList(),
+        if (spec case final value?) 'spec': value.toJson(),
+        if (staticSites case final value?)
+          'static_sites': value.map((item) => item.toJson()).toList(),
+        if (tierSlug case final value?) 'tier_slug': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (workers case final value?)
+          'workers': value.map((item) => item.toJson()).toList(),
+      };
 }

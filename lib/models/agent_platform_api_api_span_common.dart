@@ -7,13 +7,20 @@ part of 'agent_platform_api_api.dart';
 class ApiSpanCommon implements SdkJsonModel {
   final String? createdAt;
   final String? durationNs;
+
   /// Arbitrary structured metadata
   final Map<String, String>? metadata;
   final int? statusCode;
+
   /// Free-form tags for filtering/grouping
   final List<String>? tags;
 
-  const ApiSpanCommon({this.createdAt, this.durationNs, this.metadata, this.statusCode, this.tags});
+  const ApiSpanCommon(
+      {this.createdAt,
+      this.durationNs,
+      this.metadata,
+      this.statusCode,
+      this.tags});
 
   ApiSpanCommon Function({
     String? createdAt,
@@ -29,30 +36,44 @@ class ApiSpanCommon implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? statusCode = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => ApiSpanCommon(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    durationNs: identical(durationNs, sdkOmittedValue) ? this.durationNs : durationNs as String?,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as Map<String, String>?,
-    statusCode: identical(statusCode, sdkOmittedValue) ? this.statusCode : statusCode as int?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-  );
+  }) =>
+      ApiSpanCommon(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        durationNs: identical(durationNs, sdkOmittedValue)
+            ? this.durationNs
+            : durationNs as String?,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as Map<String, String>?,
+        statusCode: identical(statusCode, sdkOmittedValue)
+            ? this.statusCode
+            : statusCode as int?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+      );
 
-  factory ApiSpanCommon.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiSpanCommon(
-    createdAt: json['created_at'] as String?,
-    durationNs: json['duration_ns'] as String?,
-    metadata: json['metadata'] == null ? null : Map<String, dynamic>.from(json['metadata'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    statusCode: (json['status_code'] as num?)?.toInt(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ApiSpanCommon.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiSpanCommon(
+        createdAt: json['created_at'] as String?,
+        durationNs: json['duration_ns'] as String?,
+        metadata: json['metadata'] == null
+            ? null
+            : Map<String, dynamic>.from(json['metadata'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        statusCode: (json['status_code'] as num?)?.toInt(),
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (durationNs case final value?) 'duration_ns': value,
-    if (metadata case final value?) 'metadata': value,
-    if (statusCode case final value?) 'status_code': value,
-    if (tags case final value?) 'tags': value,
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (durationNs case final value?) 'duration_ns': value,
+        if (metadata case final value?) 'metadata': value,
+        if (statusCode case final value?) 'status_code': value,
+        if (tags case final value?) 'tags': value,
+      };
 }

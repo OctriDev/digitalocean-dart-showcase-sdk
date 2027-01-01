@@ -11,21 +11,31 @@ class TimescaledbAdvancedConfig implements SdkJsonModel {
 
   const TimescaledbAdvancedConfig({this.maxBackgroundWorkers});
 
-  TimescaledbAdvancedConfig Function({int? maxBackgroundWorkers}) get copyWith => _copyWith;
+  TimescaledbAdvancedConfig Function({int? maxBackgroundWorkers})
+      get copyWith => _copyWith;
 
-  TimescaledbAdvancedConfig _copyWith({Object? maxBackgroundWorkers = sdkOmittedValue}) => TimescaledbAdvancedConfig(
-    maxBackgroundWorkers: identical(
-      maxBackgroundWorkers,
-      sdkOmittedValue,
-    ) ? this.maxBackgroundWorkers : maxBackgroundWorkers as int?,
-  );
+  TimescaledbAdvancedConfig _copyWith(
+          {Object? maxBackgroundWorkers = sdkOmittedValue}) =>
+      TimescaledbAdvancedConfig(
+        maxBackgroundWorkers: identical(
+          maxBackgroundWorkers,
+          sdkOmittedValue,
+        )
+            ? this.maxBackgroundWorkers
+            : maxBackgroundWorkers as int?,
+      );
 
-  factory TimescaledbAdvancedConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TimescaledbAdvancedConfig(
-    maxBackgroundWorkers: (json['max_background_workers'] as num?)?.toInt(),
-  ), json);
+  factory TimescaledbAdvancedConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TimescaledbAdvancedConfig(
+            maxBackgroundWorkers:
+                (json['max_background_workers'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (maxBackgroundWorkers case final value?) 'max_background_workers': value,
-  };
+        if (maxBackgroundWorkers case final value?)
+          'max_background_workers': value,
+      };
 }

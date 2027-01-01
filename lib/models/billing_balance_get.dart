@@ -6,14 +6,21 @@ part of 'billing.dart';
 class Balance implements SdkJsonModel {
   /// Balance as of the `generated_at` time. This value includes the `account_balance` and `month_to_date_usage`.
   final String? monthToDateBalance;
+
   /// Current balance of the customer's most recent billing activity. Does not reflect `month_to_date_usage`.
   final String? accountBalance;
+
   /// Amount used in the current billing period as of the `generated_at` time.
   final String? monthToDateUsage;
+
   /// The time at which balances were most recently generated.
   final String? generatedAt;
 
-  const Balance({this.monthToDateBalance, this.accountBalance, this.monthToDateUsage, this.generatedAt});
+  const Balance(
+      {this.monthToDateBalance,
+      this.accountBalance,
+      this.monthToDateUsage,
+      this.generatedAt});
 
   Balance Function({
     String? monthToDateBalance,
@@ -27,31 +34,43 @@ class Balance implements SdkJsonModel {
     Object? accountBalance = sdkOmittedValue,
     Object? monthToDateUsage = sdkOmittedValue,
     Object? generatedAt = sdkOmittedValue,
-  }) => Balance(
-    monthToDateBalance: identical(
-      monthToDateBalance,
-      sdkOmittedValue,
-    ) ? this.monthToDateBalance : monthToDateBalance as String?,
-    accountBalance: identical(accountBalance, sdkOmittedValue) ? this.accountBalance : accountBalance as String?,
-    monthToDateUsage: identical(
-      monthToDateUsage,
-      sdkOmittedValue,
-    ) ? this.monthToDateUsage : monthToDateUsage as String?,
-    generatedAt: identical(generatedAt, sdkOmittedValue) ? this.generatedAt : generatedAt as String?,
-  );
+  }) =>
+      Balance(
+        monthToDateBalance: identical(
+          monthToDateBalance,
+          sdkOmittedValue,
+        )
+            ? this.monthToDateBalance
+            : monthToDateBalance as String?,
+        accountBalance: identical(accountBalance, sdkOmittedValue)
+            ? this.accountBalance
+            : accountBalance as String?,
+        monthToDateUsage: identical(
+          monthToDateUsage,
+          sdkOmittedValue,
+        )
+            ? this.monthToDateUsage
+            : monthToDateUsage as String?,
+        generatedAt: identical(generatedAt, sdkOmittedValue)
+            ? this.generatedAt
+            : generatedAt as String?,
+      );
 
-  factory Balance.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Balance(
-    monthToDateBalance: json['month_to_date_balance'] as String?,
-    accountBalance: json['account_balance'] as String?,
-    monthToDateUsage: json['month_to_date_usage'] as String?,
-    generatedAt: json['generated_at'] as String?,
-  ), json);
+  factory Balance.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Balance(
+        monthToDateBalance: json['month_to_date_balance'] as String?,
+        accountBalance: json['account_balance'] as String?,
+        monthToDateUsage: json['month_to_date_usage'] as String?,
+        generatedAt: json['generated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (monthToDateBalance case final value?) 'month_to_date_balance': value,
-    if (accountBalance case final value?) 'account_balance': value,
-    if (monthToDateUsage case final value?) 'month_to_date_usage': value,
-    if (generatedAt case final value?) 'generated_at': value,
-  };
+        if (monthToDateBalance case final value?)
+          'month_to_date_balance': value,
+        if (accountBalance case final value?) 'account_balance': value,
+        if (monthToDateUsage case final value?) 'month_to_date_usage': value,
+        if (generatedAt case final value?) 'generated_at': value,
+      };
 }

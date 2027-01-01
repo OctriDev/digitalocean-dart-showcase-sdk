@@ -7,17 +7,23 @@ part of 'shared.dart';
 class NfsAction2 implements SdkJsonModel {
   /// The unique identifier of the action.
   final String? id;
+
   /// The DigitalOcean region slug where the resource is located.
   final String regionSlug;
+
   /// The unique identifier of the resource on which the action is being performed.
   final String resourceId;
+
   /// The type of resource on which the action is being performed. Access point
   /// mutations return `SHARE` with `resource_id` set to the access point UUID.
   final NfsAction2ResourceType resourceType;
+
   /// The timestamp when the action was started.
   final String startedAt;
+
   /// The current status of the action.
   final NfsAction2Status status;
+
   /// The type of action being performed. Share actions use values such as
   /// `RESIZE_SHARE` and `CREATE_SHARE`. Access point mutations use
   /// `CREATE_ACCESS_POINT` and `DELETE_ACCESS_POINT`.
@@ -51,40 +57,60 @@ class NfsAction2 implements SdkJsonModel {
     Object? startedAt = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => NfsAction2(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as String,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as NfsAction2ResourceType,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as NfsAction2Status,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-  );
+  }) =>
+      NfsAction2(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as String,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as NfsAction2ResourceType,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as NfsAction2Status,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+      );
 
-  factory NfsAction2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsAction2(
-    id: json['id'] as String?,
-    regionSlug: sdkRequired<String>(json['region_slug'] as String?, 'region_slug'),
-    resourceId: sdkRequired<String>(json['resource_id'] as String?, 'resource_id'),
-    resourceType: sdkRequired<NfsAction2ResourceType>(
-      json['resource_type'] != null ? NfsAction2ResourceType.fromJson(json['resource_type'] as String) : null,
-      'resource_type',
-    ),
-    startedAt: sdkRequired<String>(json['started_at'] as String?, 'started_at'),
-    status: sdkRequired<NfsAction2Status>(
-      json['status'] != null ? NfsAction2Status.fromJson(json['status'] as String) : null,
-      'status',
-    ),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-  ), json);
+  factory NfsAction2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NfsAction2(
+        id: json['id'] as String?,
+        regionSlug:
+            sdkRequired<String>(json['region_slug'] as String?, 'region_slug'),
+        resourceId:
+            sdkRequired<String>(json['resource_id'] as String?, 'resource_id'),
+        resourceType: sdkRequired<NfsAction2ResourceType>(
+          json['resource_type'] != null
+              ? NfsAction2ResourceType.fromJson(json['resource_type'] as String)
+              : null,
+          'resource_type',
+        ),
+        startedAt:
+            sdkRequired<String>(json['started_at'] as String?, 'started_at'),
+        status: sdkRequired<NfsAction2Status>(
+          json['status'] != null
+              ? NfsAction2Status.fromJson(json['status'] as String)
+              : null,
+          'status',
+        ),
+        type: sdkRequired<String>(json['type'] as String?, 'type'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    'region_slug': regionSlug,
-    'resource_id': resourceId,
-    'resource_type': resourceType.toJson(),
-    'started_at': startedAt,
-    'status': status.toJson(),
-    'type': type,
-  };
+        if (id case final value?) 'id': value,
+        'region_slug': regionSlug,
+        'resource_id': resourceId,
+        'resource_type': resourceType.toJson(),
+        'started_at': startedAt,
+        'status': status.toJson(),
+        'type': type,
+      };
 }

@@ -7,6 +7,7 @@ part of 'insights_logs.dart';
 class LogsSearchResponse implements SdkJsonModel {
   /// Matching log records. Omitted when no records match.
   final List<LogsLogRecord>? data;
+
   /// Pagination response.
   final LogsPaginationResponse? pagination;
 
@@ -20,21 +21,33 @@ class LogsSearchResponse implements SdkJsonModel {
   LogsSearchResponse _copyWith({
     Object? data = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => LogsSearchResponse(
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<LogsLogRecord>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as LogsPaginationResponse?,
-  );
+  }) =>
+      LogsSearchResponse(
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<LogsLogRecord>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as LogsPaginationResponse?,
+      );
 
-  factory LogsSearchResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsSearchResponse(
-    data: (json['data'] as List?)?.map((e) => LogsLogRecord.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? LogsPaginationResponse.fromJson(
-      json['pagination'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory LogsSearchResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          LogsSearchResponse(
+            data: (json['data'] as List?)
+                ?.map((e) => LogsLogRecord.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? LogsPaginationResponse.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (data case final value?) 'data': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (data case final value?)
+          'data': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

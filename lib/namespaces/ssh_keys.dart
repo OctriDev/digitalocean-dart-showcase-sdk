@@ -6,12 +6,14 @@ part of '../digital_ocean.dart';
 class SshKeysNamespace {
   final ClientConfig _config;
   SshKeysNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the keys in your account, send a GET request to `/v2/account/keys`. The response will be a JSON
   /// object with a key set to `ssh_keys`. The value of this will be an array of ssh_key objects, each of which contains
   /// the standard ssh_key attributes.
   Future<SshKeysAll> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return ssh_keys_methods.sshKeysList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return ssh_keys_methods.sshKeysList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To add a new SSH public key to your DigitalOcean account, send a POST request to `/v2/account/keys`. Set the
@@ -20,7 +22,8 @@ class SshKeysNamespace {
       {required String publicKey,
       required String name,
       RequestOptions? requestOptions}) async {
-    return ssh_keys_methods.sshKeysCreate(_config, publicKey: publicKey, name: name, requestOptions: requestOptions);
+    return ssh_keys_methods.sshKeysCreate(_config,
+        publicKey: publicKey, name: name, requestOptions: requestOptions);
   }
 
   /// To get information about a key, send a GET request to `/v2/account/keys/$KEY_ID` or
@@ -29,7 +32,8 @@ class SshKeysNamespace {
   Future<SshKeysExisting> get(
       {required SshKeysGetSshKeyIdentifier sshKeyIdentifier,
       RequestOptions? requestOptions}) async {
-    return ssh_keys_methods.sshKeysGet(_config, sshKeyIdentifier: sshKeyIdentifier, requestOptions: requestOptions);
+    return ssh_keys_methods.sshKeysGet(_config,
+        sshKeyIdentifier: sshKeyIdentifier, requestOptions: requestOptions);
   }
 
   /// To update the name of an SSH key, send a PUT request to either `/v2/account/keys/$SSH_KEY_ID` or
@@ -52,7 +56,7 @@ class SshKeysNamespace {
   Future<void> delete(
       {required SshKeysGetSshKeyIdentifier sshKeyIdentifier,
       RequestOptions? requestOptions}) async {
-    return ssh_keys_methods.sshKeysDelete(_config, sshKeyIdentifier: sshKeyIdentifier, requestOptions: requestOptions);
+    return ssh_keys_methods.sshKeysDelete(_config,
+        sshKeyIdentifier: sshKeyIdentifier, requestOptions: requestOptions);
   }
-
 }

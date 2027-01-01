@@ -7,12 +7,16 @@ part of 'agent_platform_api_api_simulation.dart';
 class ApiSimulationTokenUsage implements SdkJsonModel {
   /// Tokens consumed by the candidate agent.
   final String? candidateAgentTokens;
+
   /// Tokens consumed by the scenario generator.
   final String? generatorTokens;
+
   /// Tokens consumed by the judge.
   final String? judgeTokens;
+
   /// Tokens consumed by the user simulator.
   final String? simulatorTokens;
+
   /// Total tokens across all actors.
   final String? totalTokens;
 
@@ -38,31 +42,46 @@ class ApiSimulationTokenUsage implements SdkJsonModel {
     Object? judgeTokens = sdkOmittedValue,
     Object? simulatorTokens = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
-  }) => ApiSimulationTokenUsage(
-    candidateAgentTokens: identical(
-      candidateAgentTokens,
-      sdkOmittedValue,
-    ) ? this.candidateAgentTokens : candidateAgentTokens as String?,
-    generatorTokens: identical(generatorTokens, sdkOmittedValue) ? this.generatorTokens : generatorTokens as String?,
-    judgeTokens: identical(judgeTokens, sdkOmittedValue) ? this.judgeTokens : judgeTokens as String?,
-    simulatorTokens: identical(simulatorTokens, sdkOmittedValue) ? this.simulatorTokens : simulatorTokens as String?,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as String?,
-  );
+  }) =>
+      ApiSimulationTokenUsage(
+        candidateAgentTokens: identical(
+          candidateAgentTokens,
+          sdkOmittedValue,
+        )
+            ? this.candidateAgentTokens
+            : candidateAgentTokens as String?,
+        generatorTokens: identical(generatorTokens, sdkOmittedValue)
+            ? this.generatorTokens
+            : generatorTokens as String?,
+        judgeTokens: identical(judgeTokens, sdkOmittedValue)
+            ? this.judgeTokens
+            : judgeTokens as String?,
+        simulatorTokens: identical(simulatorTokens, sdkOmittedValue)
+            ? this.simulatorTokens
+            : simulatorTokens as String?,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as String?,
+      );
 
-  factory ApiSimulationTokenUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiSimulationTokenUsage(
-    candidateAgentTokens: json['candidate_agent_tokens'] as String?,
-    generatorTokens: json['generator_tokens'] as String?,
-    judgeTokens: json['judge_tokens'] as String?,
-    simulatorTokens: json['simulator_tokens'] as String?,
-    totalTokens: json['total_tokens'] as String?,
-  ), json);
+  factory ApiSimulationTokenUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiSimulationTokenUsage(
+            candidateAgentTokens: json['candidate_agent_tokens'] as String?,
+            generatorTokens: json['generator_tokens'] as String?,
+            judgeTokens: json['judge_tokens'] as String?,
+            simulatorTokens: json['simulator_tokens'] as String?,
+            totalTokens: json['total_tokens'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (candidateAgentTokens case final value?) 'candidate_agent_tokens': value,
-    if (generatorTokens case final value?) 'generator_tokens': value,
-    if (judgeTokens case final value?) 'judge_tokens': value,
-    if (simulatorTokens case final value?) 'simulator_tokens': value,
-    if (totalTokens case final value?) 'total_tokens': value,
-  };
+        if (candidateAgentTokens case final value?)
+          'candidate_agent_tokens': value,
+        if (generatorTokens case final value?) 'generator_tokens': value,
+        if (judgeTokens case final value?) 'judge_tokens': value,
+        if (simulatorTokens case final value?) 'simulator_tokens': value,
+        if (totalTokens case final value?) 'total_tokens': value,
+      };
 }

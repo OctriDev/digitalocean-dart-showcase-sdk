@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class VpcSubnetsPublicPreviewNamespace {
   final ClientConfig _config;
   VpcSubnetsPublicPreviewNamespace(ClientConfig config) : _config = config;
+
   /// To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`.
   Future<AllVpcSubnets> vpcSubnetsList(
       {required String vpcUuid,
@@ -101,5 +102,4 @@ class VpcSubnetsPublicPreviewNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

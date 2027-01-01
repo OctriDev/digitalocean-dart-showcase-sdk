@@ -9,52 +9,70 @@ class ListDialoguesResponsePageInfo implements SdkJsonModel {
 
   const ListDialoguesResponsePageInfo({this.hasNextPage});
 
-  ListDialoguesResponsePageInfo Function({bool? hasNextPage}) get copyWith => _copyWith;
+  ListDialoguesResponsePageInfo Function({bool? hasNextPage}) get copyWith =>
+      _copyWith;
 
-  ListDialoguesResponsePageInfo _copyWith({Object? hasNextPage = sdkOmittedValue}) => ListDialoguesResponsePageInfo(
-    hasNextPage: identical(hasNextPage, sdkOmittedValue) ? this.hasNextPage : hasNextPage as bool?,
-  );
+  ListDialoguesResponsePageInfo _copyWith(
+          {Object? hasNextPage = sdkOmittedValue}) =>
+      ListDialoguesResponsePageInfo(
+        hasNextPage: identical(hasNextPage, sdkOmittedValue)
+            ? this.hasNextPage
+            : hasNextPage as bool?,
+      );
 
   factory ListDialoguesResponsePageInfo.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListDialoguesResponsePageInfo(
-    hasNextPage: json['has_next_page'] as bool?,
-  ), json);
+      sdkKeepRawJson(
+          ListDialoguesResponsePageInfo(
+            hasNextPage: json['has_next_page'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hasNextPage case final value?) 'has_next_page': value,
-  };
+        if (hasNextPage case final value?) 'has_next_page': value,
+      };
 }
 
 class ListDialoguesResponseEdgesItem implements SdkJsonModel {
   /// An opaque cursor for pagination.
   final String? cursor;
+
   /// A dialogue entry within a session, representing a single turn of conversation.
   final SessionDialogue? node;
 
   const ListDialoguesResponseEdgesItem({this.cursor, this.node});
 
-  ListDialoguesResponseEdgesItem Function({String? cursor, SessionDialogue? node}) get copyWith => _copyWith;
+  ListDialoguesResponseEdgesItem Function(
+      {String? cursor, SessionDialogue? node}) get copyWith => _copyWith;
 
   ListDialoguesResponseEdgesItem _copyWith({
     Object? cursor = sdkOmittedValue,
     Object? node = sdkOmittedValue,
-  }) => ListDialoguesResponseEdgesItem(
-    cursor: identical(cursor, sdkOmittedValue) ? this.cursor : cursor as String?,
-    node: identical(node, sdkOmittedValue) ? this.node : node as SessionDialogue?,
-  );
+  }) =>
+      ListDialoguesResponseEdgesItem(
+        cursor: identical(cursor, sdkOmittedValue)
+            ? this.cursor
+            : cursor as String?,
+        node: identical(node, sdkOmittedValue)
+            ? this.node
+            : node as SessionDialogue?,
+      );
 
   factory ListDialoguesResponseEdgesItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ListDialoguesResponseEdgesItem(
-    cursor: json['cursor'] as String?,
-    node: json['node'] != null ? SessionDialogue.fromJson(json['node'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ListDialoguesResponseEdgesItem(
+            cursor: json['cursor'] as String?,
+            node: json['node'] != null
+                ? SessionDialogue.fromJson(json['node'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cursor case final value?) 'cursor': value,
-    if (node case final value?) 'node': value.toJson(),
-  };
+        if (cursor case final value?) 'cursor': value,
+        if (node case final value?) 'node': value.toJson(),
+      };
 }
 
 class ListDialoguesResponse implements SdkJsonModel {
@@ -71,41 +89,61 @@ class ListDialoguesResponse implements SdkJsonModel {
   ListDialoguesResponse _copyWith({
     Object? edges = sdkOmittedValue,
     Object? pageInfo = sdkOmittedValue,
-  }) => ListDialoguesResponse(
-    edges: identical(edges, sdkOmittedValue) ? this.edges : edges as List<ListDialoguesResponseEdgesItem>?,
-    pageInfo: identical(pageInfo, sdkOmittedValue) ? this.pageInfo : pageInfo as ListDialoguesResponsePageInfo?,
-  );
+  }) =>
+      ListDialoguesResponse(
+        edges: identical(edges, sdkOmittedValue)
+            ? this.edges
+            : edges as List<ListDialoguesResponseEdgesItem>?,
+        pageInfo: identical(pageInfo, sdkOmittedValue)
+            ? this.pageInfo
+            : pageInfo as ListDialoguesResponsePageInfo?,
+      );
 
-  factory ListDialoguesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListDialoguesResponse(
-    edges: (json['edges'] as List?)?.map(
-      (e) => ListDialoguesResponseEdgesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    pageInfo: json['page_info'] != null ? ListDialoguesResponsePageInfo.fromJson(
-      json['page_info'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ListDialoguesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListDialoguesResponse(
+            edges: (json['edges'] as List?)
+                ?.map((e) => ListDialoguesResponseEdgesItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            pageInfo: json['page_info'] != null
+                ? ListDialoguesResponsePageInfo.fromJson(
+                    json['page_info'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (edges case final value?) 'edges': value.map((item) => item.toJson()).toList(),
-    if (pageInfo case final value?) 'page_info': value.toJson(),
-  };
+        if (edges case final value?)
+          'edges': value.map((item) => item.toJson()).toList(),
+        if (pageInfo case final value?) 'page_info': value.toJson(),
+      };
 }
 
 /// A dialogue entry within a session, representing a single turn of conversation.
 class SessionDialogue implements SdkJsonModel {
   /// The unique identifier for the dialogue.
   final String id;
+
   /// The sequence number of this dialogue within the session.
   final int? sequence;
+
   /// The execution status of this dialogue turn.
   final String? runStatus;
+
   /// The user's message in this dialogue turn.
   final String? userMessage;
+
   /// A list of signal types detected in this dialogue.
   final List<String>? signals;
 
-  const SessionDialogue({required this.id, this.sequence, this.runStatus, this.userMessage, this.signals});
+  const SessionDialogue(
+      {required this.id,
+      this.sequence,
+      this.runStatus,
+      this.userMessage,
+      this.signals});
 
   SessionDialogue Function({
     String id,
@@ -121,28 +159,39 @@ class SessionDialogue implements SdkJsonModel {
     Object? runStatus = sdkOmittedValue,
     Object? userMessage = sdkOmittedValue,
     Object? signals = sdkOmittedValue,
-  }) => SessionDialogue(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    sequence: identical(sequence, sdkOmittedValue) ? this.sequence : sequence as int?,
-    runStatus: identical(runStatus, sdkOmittedValue) ? this.runStatus : runStatus as String?,
-    userMessage: identical(userMessage, sdkOmittedValue) ? this.userMessage : userMessage as String?,
-    signals: identical(signals, sdkOmittedValue) ? this.signals : signals as List<String>?,
-  );
+  }) =>
+      SessionDialogue(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        sequence: identical(sequence, sdkOmittedValue)
+            ? this.sequence
+            : sequence as int?,
+        runStatus: identical(runStatus, sdkOmittedValue)
+            ? this.runStatus
+            : runStatus as String?,
+        userMessage: identical(userMessage, sdkOmittedValue)
+            ? this.userMessage
+            : userMessage as String?,
+        signals: identical(signals, sdkOmittedValue)
+            ? this.signals
+            : signals as List<String>?,
+      );
 
-  factory SessionDialogue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SessionDialogue(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    sequence: (json['sequence'] as num?)?.toInt(),
-    runStatus: json['run_status'] as String?,
-    userMessage: json['user_message'] as String?,
-    signals: (json['signals'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory SessionDialogue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SessionDialogue(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        sequence: (json['sequence'] as num?)?.toInt(),
+        runStatus: json['run_status'] as String?,
+        userMessage: json['user_message'] as String?,
+        signals: (json['signals'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    if (sequence case final value?) 'sequence': value,
-    if (runStatus case final value?) 'run_status': value,
-    if (userMessage case final value?) 'user_message': value,
-    if (signals case final value?) 'signals': value,
-  };
+        'id': id,
+        if (sequence case final value?) 'sequence': value,
+        if (runStatus case final value?) 'run_status': value,
+        if (userMessage case final value?) 'user_message': value,
+        if (signals case final value?) 'signals': value,
+      };
 }

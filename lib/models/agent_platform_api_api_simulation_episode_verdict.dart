@@ -9,28 +9,31 @@ part of 'agent_platform_api_api_simulation.dart';
 ///  - SIMULATION_EPISODE_VERDICT_INCONCLUSIVE: No conclusive verdict (e.g. max_turns reached without the judge
 ///    finishing).
 final class ApiSimulationEpisodeVerdict {
-
   final String value;
 
   const ApiSimulationEpisodeVerdict._(this.value);
 
-  factory ApiSimulationEpisodeVerdict.fromJson(String value) => ApiSimulationEpisodeVerdict._(value);
+  factory ApiSimulationEpisodeVerdict.fromJson(String value) =>
+      ApiSimulationEpisodeVerdict._(value);
 
-  static const simulationEpisodeVerdictUnspecified = ApiSimulationEpisodeVerdict._(
-    'SIMULATION_EPISODE_VERDICT_UNSPECIFIED'
-  );
-  static const simulationEpisodeVerdictSuccess = ApiSimulationEpisodeVerdict._('SIMULATION_EPISODE_VERDICT_SUCCESS');
-  static const simulationEpisodeVerdictFailure = ApiSimulationEpisodeVerdict._('SIMULATION_EPISODE_VERDICT_FAILURE');
-  static const simulationEpisodeVerdictInconclusive = ApiSimulationEpisodeVerdict._(
-    'SIMULATION_EPISODE_VERDICT_INCONCLUSIVE'
-  );
+  static const simulationEpisodeVerdictUnspecified =
+      ApiSimulationEpisodeVerdict._('SIMULATION_EPISODE_VERDICT_UNSPECIFIED');
+  static const simulationEpisodeVerdictSuccess =
+      ApiSimulationEpisodeVerdict._('SIMULATION_EPISODE_VERDICT_SUCCESS');
+  static const simulationEpisodeVerdictFailure =
+      ApiSimulationEpisodeVerdict._('SIMULATION_EPISODE_VERDICT_FAILURE');
+  static const simulationEpisodeVerdictInconclusive =
+      ApiSimulationEpisodeVerdict._('SIMULATION_EPISODE_VERDICT_INCONCLUSIVE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiSimulationEpisodeVerdict && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiSimulationEpisodeVerdict && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

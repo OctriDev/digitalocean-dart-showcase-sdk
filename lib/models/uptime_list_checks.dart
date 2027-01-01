@@ -10,31 +10,50 @@ class AllChecks implements SdkJsonModel {
 
   const AllChecks({this.checks, this.links, required this.meta});
 
-  AllChecks Function({List<Check>? checks, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllChecks Function(
+      {List<Check>? checks,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllChecks _copyWith({
     Object? checks = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllChecks(
-    checks: identical(checks, sdkOmittedValue) ? this.checks : checks as List<Check>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllChecks(
+        checks: identical(checks, sdkOmittedValue)
+            ? this.checks
+            : checks as List<Check>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllChecks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllChecks(
-    checks: (json['checks'] as List?)?.map((e) => Check.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllChecks.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllChecks(
+        checks: (json['checks'] as List?)
+            ?.map((e) => Check.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (checks case final value?) 'checks': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (checks case final value?)
+          'checks': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

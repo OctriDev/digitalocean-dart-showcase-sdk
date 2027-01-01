@@ -19,11 +19,13 @@ class AppRollbackValidationCondition implements SdkJsonModel {
   ///   - `image_source_missing_digest` - indicates that the deployment contains at least one component with an image
   ///     source that is missing a digest.
   final AppRollbackValidationConditionCode? code;
+
   /// A human-readable message describing the failing condition.
   final String? message;
   final List<String>? components;
 
-  const AppRollbackValidationCondition({this.code, this.message, this.components});
+  const AppRollbackValidationCondition(
+      {this.code, this.message, this.components});
 
   AppRollbackValidationCondition Function({
     AppRollbackValidationConditionCode? code,
@@ -35,23 +37,36 @@ class AppRollbackValidationCondition implements SdkJsonModel {
     Object? code = sdkOmittedValue,
     Object? message = sdkOmittedValue,
     Object? components = sdkOmittedValue,
-  }) => AppRollbackValidationCondition(
-    code: identical(code, sdkOmittedValue) ? this.code : code as AppRollbackValidationConditionCode?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    components: identical(components, sdkOmittedValue) ? this.components : components as List<String>?,
-  );
+  }) =>
+      AppRollbackValidationCondition(
+        code: identical(code, sdkOmittedValue)
+            ? this.code
+            : code as AppRollbackValidationConditionCode?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        components: identical(components, sdkOmittedValue)
+            ? this.components
+            : components as List<String>?,
+      );
 
   factory AppRollbackValidationCondition.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppRollbackValidationCondition(
-    code: json['code'] != null ? AppRollbackValidationConditionCode.fromJson(json['code'] as String) : null,
-    message: json['message'] as String?,
-    components: (json['components'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          AppRollbackValidationCondition(
+            code: json['code'] != null
+                ? AppRollbackValidationConditionCode.fromJson(
+                    json['code'] as String)
+                : null,
+            message: json['message'] as String?,
+            components:
+                (json['components'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (code case final value?) 'code': value.toJson(),
-    if (message case final value?) 'message': value,
-    if (components case final value?) 'components': value,
-  };
+        if (code case final value?) 'code': value.toJson(),
+        if (message case final value?) 'message': value,
+        if (components case final value?) 'components': value,
+      };
 }

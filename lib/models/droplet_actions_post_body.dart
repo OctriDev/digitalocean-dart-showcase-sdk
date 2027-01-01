@@ -9,37 +9,47 @@ sealed class DropletActionsPostBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<DropletActionsPostBody>(json, [
         () => DropletActionsPostBodyAction(DropletAction.fromJson(json)),
-        () => DropletActionsPostBodyActionEnableBackupsRequest(DropletActionEnableBackupsRequest.fromJson(json)),
-        () => DropletActionsPostBodyActionChangeBackupPolicy(DropletActionChangeBackupPolicy.fromJson(json)),
-        () => DropletActionsPostBodyActionRestore(DropletActionRestore.fromJson(json)),
-        () => DropletActionsPostBodyActionResize(DropletActionResize.fromJson(json)),
-        () => DropletActionsPostBodyActionRebuild(DropletActionRebuild.fromJson(json)),
-        () => DropletActionsPostBodyActionRename(DropletActionRename.fromJson(json)),
-        () => DropletActionsPostBodyActionChangeKernel(DropletActionChangeKernel.fromJson(json)),
-        () => DropletActionsPostBodyActionSnapshot(DropletActionSnapshot.fromJson(json)),
+        () => DropletActionsPostBodyActionEnableBackupsRequest(
+            DropletActionEnableBackupsRequest.fromJson(json)),
+        () => DropletActionsPostBodyActionChangeBackupPolicy(
+            DropletActionChangeBackupPolicy.fromJson(json)),
+        () => DropletActionsPostBodyActionRestore(
+            DropletActionRestore.fromJson(json)),
+        () => DropletActionsPostBodyActionResize(
+            DropletActionResize.fromJson(json)),
+        () => DropletActionsPostBodyActionRebuild(
+            DropletActionRebuild.fromJson(json)),
+        () => DropletActionsPostBodyActionRename(
+            DropletActionRename.fromJson(json)),
+        () => DropletActionsPostBodyActionChangeKernel(
+            DropletActionChangeKernel.fromJson(json)),
+        () => DropletActionsPostBodyActionSnapshot(
+            DropletActionSnapshot.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "enable_backups",
-        "disable_backups",
-        "change_backup_policy",
-        "reboot",
-        "power_cycle",
-        "shutdown",
-        "power_off",
-        "power_on",
-        "password_reset",
-        "restore",
-        "resize",
-        "rebuild",
-        "rename",
-        "change_kernel",
-        "enable_ipv6",
-        "snapshot",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "enable_backups",
+          "disable_backups",
+          "change_backup_policy",
+          "reboot",
+          "power_cycle",
+          "shutdown",
+          "power_off",
+          "power_on",
+          "password_reset",
+          "restore",
+          "resize",
+          "rebuild",
+          "rename",
+          "change_kernel",
+          "enable_ipv6",
+          "snapshot",
+        }.contains(json["type"])) {
       return UnknownDropletActionsPostBody(json);
     }
     throw FormatException("No variant matched for DropletActionsPostBody");
@@ -49,61 +59,76 @@ sealed class DropletActionsPostBody extends SdkUnion {
 final class DropletActionsPostBodyAction extends DropletActionsPostBody {
   final DropletAction value;
   const DropletActionsPostBodyAction(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostBodyActionEnableBackupsRequest extends DropletActionsPostBody {
+final class DropletActionsPostBodyActionEnableBackupsRequest
+    extends DropletActionsPostBody {
   final DropletActionEnableBackupsRequest value;
   const DropletActionsPostBodyActionEnableBackupsRequest(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostBodyActionChangeBackupPolicy extends DropletActionsPostBody {
+final class DropletActionsPostBodyActionChangeBackupPolicy
+    extends DropletActionsPostBody {
   final DropletActionChangeBackupPolicy value;
   const DropletActionsPostBodyActionChangeBackupPolicy(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletActionsPostBodyActionRestore extends DropletActionsPostBody {
   final DropletActionRestore value;
   const DropletActionsPostBodyActionRestore(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletActionsPostBodyActionResize extends DropletActionsPostBody {
   final DropletActionResize value;
   const DropletActionsPostBodyActionResize(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletActionsPostBodyActionRebuild extends DropletActionsPostBody {
   final DropletActionRebuild value;
   const DropletActionsPostBodyActionRebuild(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class DropletActionsPostBodyActionRename extends DropletActionsPostBody {
   final DropletActionRename value;
   const DropletActionsPostBodyActionRename(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostBodyActionChangeKernel extends DropletActionsPostBody {
+final class DropletActionsPostBodyActionChangeKernel
+    extends DropletActionsPostBody {
   final DropletActionChangeKernel value;
   const DropletActionsPostBodyActionChangeKernel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class DropletActionsPostBodyActionSnapshot extends DropletActionsPostBody {
+final class DropletActionsPostBodyActionSnapshot
+    extends DropletActionsPostBody {
   final DropletActionSnapshot value;
   const DropletActionsPostBodyActionSnapshot(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [DropletActionsPostBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownDropletActionsPostBody extends DropletActionsPostBody {
   final Map<String, dynamic> raw;
   const UnknownDropletActionsPostBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -6,17 +6,19 @@ part of '../digital_ocean.dart';
 class TagsNamespace {
   final ClientConfig _config;
   TagsNamespace(ClientConfig config) : _config = config;
+
   /// To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged
   /// resources that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
   Future<TagsAll> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return tags_methods.tagsList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return tags_methods.tagsList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
-  Future<TagsNew> create(
-      {String? name, RequestOptions? requestOptions}) async {
-    return tags_methods.tagsCreate(_config, name: name, requestOptions: requestOptions);
+  Future<TagsNew> create({String? name, RequestOptions? requestOptions}) async {
+    return tags_methods.tagsCreate(_config,
+        name: name, requestOptions: requestOptions);
   }
 
   /// To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only
@@ -24,14 +26,16 @@ class TagsNamespace {
   /// `droplet:read` scope.
   Future<TagsExisting> get(
       {required String tagId, RequestOptions? requestOptions}) async {
-    return tags_methods.tagsGet(_config, tagId: tagId, requestOptions: requestOptions);
+    return tags_methods.tagsGet(_config,
+        tagId: tagId, requestOptions: requestOptions);
   }
 
   /// A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
   /// resources that have previously been tagged by the Tag
   Future<void> delete(
       {required String tagId, RequestOptions? requestOptions}) async {
-    return tags_methods.tagsDelete(_config, tagId: tagId, requestOptions: requestOptions);
+    return tags_methods.tagsDelete(_config,
+        tagId: tagId, requestOptions: requestOptions);
   }
 
   /// Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json objects
@@ -69,5 +73,4 @@ class TagsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

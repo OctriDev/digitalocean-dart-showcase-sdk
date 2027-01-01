@@ -7,10 +7,12 @@ part of 'agent_platform_api_api_delete.dart';
 class ApiDeleteKnowledgeBaseDataSourceOutput implements SdkJsonModel {
   /// Data source id
   final String? dataSourceUuid;
+
   /// Knowledge base id
   final String? knowledgeBaseUuid;
 
-  const ApiDeleteKnowledgeBaseDataSourceOutput({this.dataSourceUuid, this.knowledgeBaseUuid});
+  const ApiDeleteKnowledgeBaseDataSourceOutput(
+      {this.dataSourceUuid, this.knowledgeBaseUuid});
 
   ApiDeleteKnowledgeBaseDataSourceOutput Function({
     String? dataSourceUuid,
@@ -20,23 +22,31 @@ class ApiDeleteKnowledgeBaseDataSourceOutput implements SdkJsonModel {
   ApiDeleteKnowledgeBaseDataSourceOutput _copyWith({
     Object? dataSourceUuid = sdkOmittedValue,
     Object? knowledgeBaseUuid = sdkOmittedValue,
-  }) => ApiDeleteKnowledgeBaseDataSourceOutput(
-    dataSourceUuid: identical(dataSourceUuid, sdkOmittedValue) ? this.dataSourceUuid : dataSourceUuid as String?,
-    knowledgeBaseUuid: identical(
-      knowledgeBaseUuid,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseUuid : knowledgeBaseUuid as String?,
-  );
+  }) =>
+      ApiDeleteKnowledgeBaseDataSourceOutput(
+        dataSourceUuid: identical(dataSourceUuid, sdkOmittedValue)
+            ? this.dataSourceUuid
+            : dataSourceUuid as String?,
+        knowledgeBaseUuid: identical(
+          knowledgeBaseUuid,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseUuid
+            : knowledgeBaseUuid as String?,
+      );
 
-  factory ApiDeleteKnowledgeBaseDataSourceOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiDeleteKnowledgeBaseDataSourceOutput(
-    dataSourceUuid: json['data_source_uuid'] as String?,
-    knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
-  ), json);
+  factory ApiDeleteKnowledgeBaseDataSourceOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiDeleteKnowledgeBaseDataSourceOutput(
+            dataSourceUuid: json['data_source_uuid'] as String?,
+            knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dataSourceUuid case final value?) 'data_source_uuid': value,
-    if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
-  };
+        if (dataSourceUuid case final value?) 'data_source_uuid': value,
+        if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
+      };
 }

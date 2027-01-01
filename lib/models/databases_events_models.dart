@@ -6,14 +6,18 @@ part of 'databases_events.dart';
 class EventsLogs implements SdkJsonModel {
   /// ID of the particular event.
   final String? id;
+
   /// The name of cluster.
   final String? clusterName;
+
   /// Type of the event.
   final EventsLogsEventType? eventType;
+
   /// The time of the generation of a event.
   final String? createTime;
 
-  const EventsLogs({this.id, this.clusterName, this.eventType, this.createTime});
+  const EventsLogs(
+      {this.id, this.clusterName, this.eventType, this.createTime});
 
   EventsLogs Function({
     String? id,
@@ -27,27 +31,38 @@ class EventsLogs implements SdkJsonModel {
     Object? clusterName = sdkOmittedValue,
     Object? eventType = sdkOmittedValue,
     Object? createTime = sdkOmittedValue,
-  }) => EventsLogs(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    clusterName: identical(clusterName, sdkOmittedValue) ? this.clusterName : clusterName as String?,
-    eventType: identical(eventType, sdkOmittedValue) ? this.eventType : eventType as EventsLogsEventType?,
-    createTime: identical(createTime, sdkOmittedValue) ? this.createTime : createTime as String?,
-  );
+  }) =>
+      EventsLogs(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        clusterName: identical(clusterName, sdkOmittedValue)
+            ? this.clusterName
+            : clusterName as String?,
+        eventType: identical(eventType, sdkOmittedValue)
+            ? this.eventType
+            : eventType as EventsLogsEventType?,
+        createTime: identical(createTime, sdkOmittedValue)
+            ? this.createTime
+            : createTime as String?,
+      );
 
-  factory EventsLogs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EventsLogs(
-    id: json['id'] as String?,
-    clusterName: json['cluster_name'] as String?,
-    eventType: json['event_type'] != null ? EventsLogsEventType.fromJson(json['event_type'] as String) : null,
-    createTime: json['create_time'] as String?,
-  ), json);
+  factory EventsLogs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EventsLogs(
+        id: json['id'] as String?,
+        clusterName: json['cluster_name'] as String?,
+        eventType: json['event_type'] != null
+            ? EventsLogsEventType.fromJson(json['event_type'] as String)
+            : null,
+        createTime: json['create_time'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (clusterName case final value?) 'cluster_name': value,
-    if (eventType case final value?) 'event_type': value.toJson(),
-    if (createTime case final value?) 'create_time': value,
-  };
+        if (id case final value?) 'id': value,
+        if (clusterName case final value?) 'cluster_name': value,
+        if (eventType case final value?) 'event_type': value.toJson(),
+        if (createTime case final value?) 'create_time': value,
+      };
 }
 
 class EventsLogsResponse implements SdkJsonModel {
@@ -55,18 +70,28 @@ class EventsLogsResponse implements SdkJsonModel {
 
   const EventsLogsResponse({this.events});
 
-  EventsLogsResponse Function({List<EventsLogs>? events}) get copyWith => _copyWith;
+  EventsLogsResponse Function({List<EventsLogs>? events}) get copyWith =>
+      _copyWith;
 
-  EventsLogsResponse _copyWith({Object? events = sdkOmittedValue}) => EventsLogsResponse(
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<EventsLogs>?,
-  );
+  EventsLogsResponse _copyWith({Object? events = sdkOmittedValue}) =>
+      EventsLogsResponse(
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<EventsLogs>?,
+      );
 
-  factory EventsLogsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EventsLogsResponse(
-    events: (json['events'] as List?)?.map((e) => EventsLogs.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory EventsLogsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EventsLogsResponse(
+            events: (json['events'] as List?)
+                ?.map((e) => EventsLogs.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (events case final value?) 'events': value.map((item) => item.toJson()).toList(),
-  };
+        if (events case final value?)
+          'events': value.map((item) => item.toJson()).toList(),
+      };
 }

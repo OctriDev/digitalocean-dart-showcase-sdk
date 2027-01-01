@@ -25,14 +25,16 @@ Future<ApiListAgentsOutputPublic> genaiListAgents(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'genaiListAgents',
-          fromJsonRaw: (value) => ApiListAgentsOutputPublic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListAgentsOutputPublic.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -109,14 +111,16 @@ Future<ApiCreateAgentOutput> genaiCreateAgent(ClientConfig config,
             'workspace_uuid': SdkUtils.optional(workspaceUuid)
           },
           operationId: 'genaiCreateAgent',
-          fromJsonRaw: (value) => ApiCreateAgentOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiCreateAgentOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -131,20 +135,23 @@ Future<ApiListAgentAPIKeysOutput> genaiListAgentApiKeys(ClientConfig config,
     int? page,
     int? perPage,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListAgentAPIKeysOutput>('GET',
+  return (await sdkRequest<ApiListAgentAPIKeysOutput>(
+          'GET',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/api_keys',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListAgentApiKeys',
-          fromJsonRaw: (value) => ApiListAgentAPIKeysOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListAgentAPIKeysOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -159,7 +166,8 @@ Future<ApiCreateAgentAPIKeyOutput> genaiCreateAgentApiKey(ClientConfig config,
     String? agentUuid_2,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiCreateAgentAPIKeyOutput>('POST',
+  return (await sdkRequest<ApiCreateAgentAPIKeyOutput>(
+          'POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/api_keys',
           config: config,
@@ -168,14 +176,16 @@ Future<ApiCreateAgentAPIKeyOutput> genaiCreateAgentApiKey(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiCreateAgentApiKey',
-          fromJsonRaw: (value) => ApiCreateAgentAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateAgentAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -197,7 +207,8 @@ Future<ApiUpdateAgentAPIKeyOutput> genaiUpdateAgentApiKey(ClientConfig config,
     String? apiKeyUuid_2,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateAgentAPIKeyOutput>('PUT',
+  return (await sdkRequest<ApiUpdateAgentAPIKeyOutput>(
+          'PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
@@ -207,14 +218,16 @@ Future<ApiUpdateAgentAPIKeyOutput> genaiUpdateAgentApiKey(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiUpdateAgentApiKey',
-          fromJsonRaw: (value) => ApiUpdateAgentAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateAgentAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -228,20 +241,22 @@ Future<ApiDeleteAgentAPIKeyOutput> genaiDeleteAgentApiKey(ClientConfig config,
     {required String agentUuid,
     required String apiKeyUuid,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteAgentAPIKeyOutput>('DELETE',
+  return (await sdkRequest<ApiDeleteAgentAPIKeyOutput>(
+          'DELETE',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiDeleteAgentApiKey',
-          fromJsonRaw: (value) => ApiDeleteAgentAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteAgentAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -250,26 +265,28 @@ Future<ApiDeleteAgentAPIKeyOutput> genaiDeleteAgentApiKey(ClientConfig config,
 ///
 /// [agentUuid] Agent id
 /// [apiKeyUuid] API key ID
-Future<ApiRegenerateAgentAPIKeyOutput>
-    genaiRegenerateAgentApiKey(ClientConfig config,
-        {required String agentUuid,
-        required String apiKeyUuid,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiRegenerateAgentAPIKeyOutput>('PUT',
+Future<ApiRegenerateAgentAPIKeyOutput> genaiRegenerateAgentApiKey(
+    ClientConfig config,
+    {required String agentUuid,
+    required String apiKeyUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiRegenerateAgentAPIKeyOutput>(
+          'PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/api_keys/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}'
               '/regenerate',
           config: config,
           operationId: 'genaiRegenerateAgentApiKey',
-          fromJsonRaw: (value) => ApiRegenerateAgentAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiRegenerateAgentAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -296,7 +313,8 @@ Future<ApiLinkAgentFunctionOutput> genaiAttachAgentFunction(ClientConfig config,
     Map<String, dynamic>? inputSchema,
     Map<String, dynamic>? outputSchema,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiLinkAgentFunctionOutput>('POST',
+  return (await sdkRequest<ApiLinkAgentFunctionOutput>(
+          'POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/functions',
           config: config,
@@ -310,14 +328,16 @@ Future<ApiLinkAgentFunctionOutput> genaiAttachAgentFunction(ClientConfig config,
             'output_schema': SdkUtils.optional(outputSchema)
           },
           operationId: 'genaiAttachAgentFunction',
-          fromJsonRaw: (value) => ApiLinkAgentFunctionOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiLinkAgentFunctionOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -337,20 +357,21 @@ Future<ApiLinkAgentFunctionOutput> genaiAttachAgentFunction(ClientConfig config,
 ///   call it
 /// [outputSchema] Describe the output schema for the function so the agent
 ///   handle its response
-Future<ApiUpdateAgentFunctionOutput>
-    genaiUpdateAgentFunction(ClientConfig config,
-        {required String agentUuid,
-        required String functionUuid,
-        String? agentUuid_2,
-        String? description,
-        String? faasName,
-        String? faasNamespace,
-        String? functionName,
-        String? functionUuid_2,
-        Map<String, dynamic>? inputSchema,
-        Map<String, dynamic>? outputSchema,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateAgentFunctionOutput>('PUT',
+Future<ApiUpdateAgentFunctionOutput> genaiUpdateAgentFunction(
+    ClientConfig config,
+    {required String agentUuid,
+    required String functionUuid,
+    String? agentUuid_2,
+    String? description,
+    String? faasName,
+    String? faasNamespace,
+    String? functionName,
+    String? functionUuid_2,
+    Map<String, dynamic>? inputSchema,
+    Map<String, dynamic>? outputSchema,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUpdateAgentFunctionOutput>(
+          'PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/functions/${SdkUtils.pathSegment('function_uuid', functionUuid)}',
           config: config,
@@ -365,14 +386,16 @@ Future<ApiUpdateAgentFunctionOutput>
             'output_schema': SdkUtils.optional(outputSchema)
           },
           operationId: 'genaiUpdateAgentFunction',
-          fromJsonRaw: (value) => ApiUpdateAgentFunctionOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateAgentFunctionOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -383,25 +406,27 @@ Future<ApiUpdateAgentFunctionOutput>
 /// [agentUuid] The id of the agent the function route belongs to.
 /// [functionUuid] The function route to be destroyed. This does not destroy the
 ///   function itself.
-Future<ApiUnlinkAgentFunctionOutput>
-    genaiDetachAgentFunction(ClientConfig config,
-        {required String agentUuid,
-        required String functionUuid,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUnlinkAgentFunctionOutput>('DELETE',
+Future<ApiUnlinkAgentFunctionOutput> genaiDetachAgentFunction(
+    ClientConfig config,
+    {required String agentUuid,
+    required String functionUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUnlinkAgentFunctionOutput>(
+          'DELETE',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/functions/${SdkUtils.pathSegment('function_uuid', functionUuid)}',
           config: config,
           operationId: 'genaiDetachAgentFunction',
-          fromJsonRaw: (value) => ApiUnlinkAgentFunctionOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUnlinkAgentFunctionOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -410,13 +435,14 @@ Future<ApiUnlinkAgentFunctionOutput>
 /// [agentUuid] The UUID of the agent.
 /// [agentUuid_2] The UUID of the agent.
 /// [guardrails] The list of guardrails to attach.
-Future<ApiLinkAgentGuardrailOutput>
-    genaiAttachAgentGuardrails(ClientConfig config,
-        {required String agentUuid,
-        String? agentUuid_2,
-        List<ApiAgentGuardrailInput>? guardrails,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiLinkAgentGuardrailOutput>('POST',
+Future<ApiLinkAgentGuardrailOutput> genaiAttachAgentGuardrails(
+    ClientConfig config,
+    {required String agentUuid,
+    String? agentUuid_2,
+    List<ApiAgentGuardrailInput>? guardrails,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiLinkAgentGuardrailOutput>(
+          'POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/guardrails',
           config: config,
@@ -425,14 +451,16 @@ Future<ApiLinkAgentGuardrailOutput>
             'guardrails': SdkUtils.optional(guardrails)
           },
           operationId: 'genaiAttachAgentGuardrails',
-          fromJsonRaw: (value) => ApiLinkAgentGuardrailOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiLinkAgentGuardrailOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -442,47 +470,53 @@ Future<ApiLinkAgentGuardrailOutput>
 ///
 /// [agentUuid] The UUID of the agent.
 /// [guardrailUuid] The UUID of the guardrail to detach.
-Future<ApiUnlinkAgentGuardrailOutput>
-    genaiDetachAgentGuardrail(ClientConfig config,
-        {required String agentUuid,
-        required String guardrailUuid,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUnlinkAgentGuardrailOutput>('DELETE',
+Future<ApiUnlinkAgentGuardrailOutput> genaiDetachAgentGuardrail(
+    ClientConfig config,
+    {required String agentUuid,
+    required String guardrailUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUnlinkAgentGuardrailOutput>(
+          'DELETE',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/guardrails/${SdkUtils.pathSegment('guardrail_uuid', guardrailUuid)}',
           config: config,
           operationId: 'genaiDetachAgentGuardrail',
-          fromJsonRaw: (value) => ApiUnlinkAgentGuardrailOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUnlinkAgentGuardrailOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// To attach knowledge bases to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases`
 ///
 /// [agentUuid] A unique identifier for an agent.
-Future<ApiLinkKnowledgeBaseOutput> genaiAttachKnowledgeBases(ClientConfig config,
-    {required String agentUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiLinkKnowledgeBaseOutput>('POST',
+Future<ApiLinkKnowledgeBaseOutput> genaiAttachKnowledgeBases(
+    ClientConfig config,
+    {required String agentUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiLinkKnowledgeBaseOutput>(
+          'POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/knowledge_bases',
           config: config,
           operationId: 'genaiAttachKnowledgeBases',
-          fromJsonRaw: (value) => ApiLinkKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiLinkKnowledgeBaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -495,21 +529,23 @@ Future<ApiLinkKnowledgeBaseOutput> genaiAttachKnowledgeBase(ClientConfig config,
     {required String agentUuid,
     required String knowledgeBaseUuid,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiLinkKnowledgeBaseOutput>('POST',
+  return (await sdkRequest<ApiLinkKnowledgeBaseOutput>(
+          'POST',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/knowledge_bases'
               '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
           config: config,
           operationId: 'genaiAttachKnowledgeBase',
-          fromJsonRaw: (value) => ApiLinkKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiLinkKnowledgeBaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -518,26 +554,28 @@ Future<ApiLinkKnowledgeBaseOutput> genaiAttachKnowledgeBase(ClientConfig config,
 ///
 /// [agentUuid] Agent id
 /// [knowledgeBaseUuid] Knowledge base id
-Future<ApiUnlinkKnowledgeBaseOutput>
-    genaiDetachKnowledgeBase(ClientConfig config,
-        {required String agentUuid,
-        required String knowledgeBaseUuid,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUnlinkKnowledgeBaseOutput>('DELETE',
+Future<ApiUnlinkKnowledgeBaseOutput> genaiDetachKnowledgeBase(
+    ClientConfig config,
+    {required String agentUuid,
+    required String knowledgeBaseUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUnlinkKnowledgeBaseOutput>(
+          'DELETE',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('agent_uuid', agentUuid)}'
               '/knowledge_bases'
               '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
           config: config,
           operationId: 'genaiDetachKnowledgeBase',
-          fromJsonRaw: (value) => ApiUnlinkKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUnlinkKnowledgeBaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -561,7 +599,8 @@ Future<ApiLinkAgentOutput> genaiAttachAgent(ClientConfig config,
     String? parentAgentUuid_2,
     String? routeName,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiLinkAgentOutput>('POST',
+  return (await sdkRequest<ApiLinkAgentOutput>(
+          'POST',
           '/v2/gen-ai/agents'
               '/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
               '/child_agents'
@@ -574,14 +613,16 @@ Future<ApiLinkAgentOutput> genaiAttachAgent(ClientConfig config,
             'route_name': SdkUtils.optional(routeName)
           },
           operationId: 'genaiAttachAgent',
-          fromJsonRaw: (value) => ApiLinkAgentOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiLinkAgentOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -605,7 +646,8 @@ Future<ApiUpdateLinkedAgentOutput> genaiUpdateAttachedAgent(ClientConfig config,
     String? routeName,
     String? uuid,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateLinkedAgentOutput>('PUT',
+  return (await sdkRequest<ApiUpdateLinkedAgentOutput>(
+          'PUT',
           '/v2/gen-ai/agents'
               '/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
               '/child_agents'
@@ -619,14 +661,16 @@ Future<ApiUpdateLinkedAgentOutput> genaiUpdateAttachedAgent(ClientConfig config,
             'uuid': SdkUtils.optional(uuid)
           },
           operationId: 'genaiUpdateAttachedAgent',
-          fromJsonRaw: (value) => ApiUpdateLinkedAgentOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateLinkedAgentOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -640,22 +684,24 @@ Future<ApiUnlinkAgentOutput> genaiDetachAgent(ClientConfig config,
     {required String parentAgentUuid,
     required String childAgentUuid,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUnlinkAgentOutput>('DELETE',
+  return (await sdkRequest<ApiUnlinkAgentOutput>(
+          'DELETE',
           '/v2/gen-ai/agents'
               '/${SdkUtils.pathSegment('parent_agent_uuid', parentAgentUuid)}'
               '/child_agents'
               '/${SdkUtils.pathSegment('child_agent_uuid', childAgentUuid)}',
           config: config,
           operationId: 'genaiDetachAgent',
-          fromJsonRaw: (value) => ApiUnlinkAgentOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiUnlinkAgentOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -669,15 +715,16 @@ Future<ApiGetAgentOutput> genaiGetAgent(ClientConfig config,
           'GET', '/v2/gen-ai/agents/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiGetAgent',
-          fromJsonRaw: (value) => ApiGetAgentOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetAgentOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -763,11 +810,13 @@ Future<ApiUpdateAgentOutput> genaiUpdateAgent(ClientConfig config,
           'PUT', '/v2/gen-ai/agents/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           body: {
-            'agent_log_insights_enabled': SdkUtils.optional(agentLogInsightsEnabled),
+            'agent_log_insights_enabled':
+                SdkUtils.optional(agentLogInsightsEnabled),
             'allowed_domains': SdkUtils.optional(allowedDomains),
             'anthropic_key_uuid': SdkUtils.optional(anthropicKeyUuid),
             'clear_mcp_servers': SdkUtils.optional(clearMcpServers),
-            'conversation_logs_enabled': SdkUtils.optional(conversationLogsEnabled),
+            'conversation_logs_enabled':
+                SdkUtils.optional(conversationLogsEnabled),
             'description': SdkUtils.optional(description),
             'instruction': SdkUtils.optional(instruction),
             'k': SdkUtils.optional(k),
@@ -792,14 +841,16 @@ Future<ApiUpdateAgentOutput> genaiUpdateAgent(ClientConfig config,
             'web_search_enabled': SdkUtils.optional(webSearchEnabled)
           },
           operationId: 'genaiUpdateAgent',
-          fromJsonRaw: (value) => ApiUpdateAgentOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiUpdateAgentOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -813,15 +864,16 @@ Future<ApiDeleteAgentOutput> genaiDeleteAgent(ClientConfig config,
           'DELETE', '/v2/gen-ai/agents/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiDeleteAgent',
-          fromJsonRaw: (value) => ApiDeleteAgentOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiDeleteAgentOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -834,15 +886,16 @@ Future<ApiGetChildrenOutput> genaiGetAgentChildren(ClientConfig config,
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('uuid', uuid)}/child_agents',
           config: config,
           operationId: 'genaiGetAgentChildren',
-          fromJsonRaw: (value) => ApiGetChildrenOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetChildrenOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -863,7 +916,8 @@ Future<ApiUpdateAgentDeploymentVisbilityOutput>
         String? uuid_2,
         ApiDeploymentVisibility? visibility,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateAgentDeploymentVisbilityOutput>('PUT',
+  return (await sdkRequest<ApiUpdateAgentDeploymentVisbilityOutput>(
+          'PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('uuid', uuid)}'
               '/deployment_visibility',
           config: config,
@@ -872,14 +926,17 @@ Future<ApiUpdateAgentDeploymentVisbilityOutput>
             'visibility': SdkUtils.optional(visibility)
           },
           operationId: 'genaiUpdateAgentDeploymentVisibility',
-          fromJsonRaw: (value) => ApiUpdateAgentDeploymentVisbilityOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiUpdateAgentDeploymentVisbilityOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -901,14 +958,16 @@ Future<ApiGetAgentUsageOutput> genaiGetAgentUsage(ClientConfig config,
           config: config,
           query: {'start': start, 'stop': stop},
           operationId: 'genaiGetAgentUsage',
-          fromJsonRaw: (value) => ApiGetAgentUsageOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetAgentUsageOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -928,14 +987,16 @@ Future<ApiListAgentVersionsOutput> genaiListAgentVersions(ClientConfig config,
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListAgentVersions',
-          fromJsonRaw: (value) => ApiListAgentVersionsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListAgentVersionsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -945,12 +1006,12 @@ Future<ApiListAgentVersionsOutput> genaiListAgentVersions(ClientConfig config,
 /// [uuid] Agent unique identifier
 /// [uuid_2] Agent unique identifier
 /// [versionHash] Unique identifier
-Future<ApiRollbackToAgentVersionOutput>
-    genaiRollbackToAgentVersion(ClientConfig config,
-        {required String uuid,
-        String? uuid_2,
-        String? versionHash,
-        RequestOptions? requestOptions}) async {
+Future<ApiRollbackToAgentVersionOutput> genaiRollbackToAgentVersion(
+    ClientConfig config,
+    {required String uuid,
+    String? uuid_2,
+    String? versionHash,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiRollbackToAgentVersionOutput>('PUT',
           '/v2/gen-ai/agents/${SdkUtils.pathSegment('uuid', uuid)}/versions',
           config: config,
@@ -959,14 +1020,16 @@ Future<ApiRollbackToAgentVersionOutput>
             'version_hash': SdkUtils.optional(versionHash)
           },
           operationId: 'genaiRollbackToAgentVersion',
-          fromJsonRaw: (value) => ApiRollbackToAgentVersionOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiRollbackToAgentVersionOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -975,21 +1038,26 @@ Future<ApiRollbackToAgentVersionOutput>
 ///
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiListAnthropicAPIKeysOutput> genaiListAnthropicApiKeys(ClientConfig config,
-    {int? page, int? perPage, RequestOptions? requestOptions}) async {
+Future<ApiListAnthropicAPIKeysOutput> genaiListAnthropicApiKeys(
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListAnthropicAPIKeysOutput>(
           'GET', '/v2/gen-ai/anthropic/keys',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListAnthropicApiKeys',
-          fromJsonRaw: (value) => ApiListAnthropicAPIKeysOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListAnthropicAPIKeysOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -998,8 +1066,11 @@ Future<ApiListAnthropicAPIKeysOutput> genaiListAnthropicApiKeys(ClientConfig con
 ///
 /// [apiKey] Anthropic API key
 /// [name] Name of the key
-Future<ApiCreateAnthropicAPIKeyOutput> genaiCreateAnthropicApiKey(ClientConfig config,
-    {String? apiKey, String? name, RequestOptions? requestOptions}) async {
+Future<ApiCreateAnthropicAPIKeyOutput> genaiCreateAnthropicApiKey(
+    ClientConfig config,
+    {String? apiKey,
+    String? name,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateAnthropicAPIKeyOutput>(
           'POST', '/v2/gen-ai/anthropic/keys',
           config: config,
@@ -1008,14 +1079,16 @@ Future<ApiCreateAnthropicAPIKeyOutput> genaiCreateAnthropicApiKey(ClientConfig c
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiCreateAnthropicApiKey',
-          fromJsonRaw: (value) => ApiCreateAnthropicAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateAnthropicAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1025,20 +1098,22 @@ Future<ApiCreateAnthropicAPIKeyOutput> genaiCreateAnthropicApiKey(ClientConfig c
 /// [apiKeyUuid] API key ID
 Future<ApiGetAnthropicAPIKeyOutput> genaiGetAnthropicApiKey(ClientConfig config,
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetAnthropicAPIKeyOutput>('GET',
+  return (await sdkRequest<ApiGetAnthropicAPIKeyOutput>(
+          'GET',
           '/v2/gen-ai/anthropic/keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiGetAnthropicApiKey',
-          fromJsonRaw: (value) => ApiGetAnthropicAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetAnthropicAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1048,14 +1123,15 @@ Future<ApiGetAnthropicAPIKeyOutput> genaiGetAnthropicApiKey(ClientConfig config,
 /// [apiKey] Anthropic API key
 /// [apiKeyUuid_2] API key ID
 /// [name] Name of the key
-Future<ApiUpdateAnthropicAPIKeyOutput>
-    genaiUpdateAnthropicApiKey(ClientConfig config,
-        {required String apiKeyUuid,
-        String? apiKey,
-        String? apiKeyUuid_2,
-        String? name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateAnthropicAPIKeyOutput>('PUT',
+Future<ApiUpdateAnthropicAPIKeyOutput> genaiUpdateAnthropicApiKey(
+    ClientConfig config,
+    {required String apiKeyUuid,
+    String? apiKey,
+    String? apiKeyUuid_2,
+    String? name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUpdateAnthropicAPIKeyOutput>(
+          'PUT',
           '/v2/gen-ai/anthropic/keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
@@ -1065,14 +1141,16 @@ Future<ApiUpdateAnthropicAPIKeyOutput>
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiUpdateAnthropicApiKey',
-          fromJsonRaw: (value) => ApiUpdateAnthropicAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateAnthropicAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1080,22 +1158,26 @@ Future<ApiUpdateAnthropicAPIKeyOutput>
 /// To delete an Anthropic API key, send a DELETE request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
 ///
 /// [apiKeyUuid] API key ID
-Future<ApiDeleteAnthropicAPIKeyOutput> genaiDeleteAnthropicApiKey(ClientConfig config,
-    {required String apiKeyUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteAnthropicAPIKeyOutput>('DELETE',
+Future<ApiDeleteAnthropicAPIKeyOutput> genaiDeleteAnthropicApiKey(
+    ClientConfig config,
+    {required String apiKeyUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiDeleteAnthropicAPIKeyOutput>(
+          'DELETE',
           '/v2/gen-ai/anthropic/keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiDeleteAnthropicApiKey',
-          fromJsonRaw: (value) => ApiDeleteAnthropicAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteAnthropicAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1106,26 +1188,29 @@ Future<ApiDeleteAnthropicAPIKeyOutput> genaiDeleteAnthropicApiKey(ClientConfig c
 /// [uuid] Unique ID of Anthropic key
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiListAgentsByAnthropicKeyOutput>
-    genaiListAgentsByAnthropicKey(ClientConfig config,
-        {required String uuid,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListAgentsByAnthropicKeyOutput>('GET',
+Future<ApiListAgentsByAnthropicKeyOutput> genaiListAgentsByAnthropicKey(
+    ClientConfig config,
+    {required String uuid,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListAgentsByAnthropicKeyOutput>(
+          'GET',
           '/v2/gen-ai/anthropic/keys/${SdkUtils.pathSegment('uuid', uuid)}'
               '/agents',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListAgentsByAnthropicKey',
-          fromJsonRaw: (value) => ApiListAgentsByAnthropicKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListAgentsByAnthropicKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1135,25 +1220,27 @@ Future<ApiListAgentsByAnthropicKeyOutput>
 /// [page] Page number for pagination.
 /// [perPage] Number of items per page.
 /// [status] Filter by model status.
-Future<ApiListCustomModelsOutputPublic>
-    genaiListCustomModels(ClientConfig config,
-        {int? page,
-        int? perPage,
-        GenaiListCustomModelsStatus? status,
-        RequestOptions? requestOptions}) async {
+Future<ApiListCustomModelsOutputPublic> genaiListCustomModels(
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    GenaiListCustomModelsStatus? status,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListCustomModelsOutputPublic>(
           'GET', '/v2/gen-ai/custom_models',
           config: config,
           query: {'page': page, 'per_page': perPage, 'status': status},
           operationId: 'genaiListCustomModels',
-          fromJsonRaw: (value) => ApiListCustomModelsOutputPublic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListCustomModelsOutputPublic.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1170,23 +1257,24 @@ Future<ApiListCustomModelsOutputPublic>
 /// [sourceRef] Reference to the original source of the model
 /// [sourceType] Source from which the model was imported
 /// [tags] User-defined tags for organizing models
-Future<ApiImportCustomModelOutputPublic>
-    genaiImportCustomModel(ClientConfig config,
-        {bool? acceptHfTokenStorage,
-        bool? acceptTermsAndConditions,
-        String? description,
-        String? name,
-        String? preferredGpuRegion,
-        CustomModelSourceRef? sourceRef,
-        CustomModelSourceType? sourceType,
-        CustomModelTags? tags,
-        RequestOptions? requestOptions}) async {
+Future<ApiImportCustomModelOutputPublic> genaiImportCustomModel(
+    ClientConfig config,
+    {bool? acceptHfTokenStorage,
+    bool? acceptTermsAndConditions,
+    String? description,
+    String? name,
+    String? preferredGpuRegion,
+    CustomModelSourceRef? sourceRef,
+    CustomModelSourceType? sourceType,
+    CustomModelTags? tags,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiImportCustomModelOutputPublic>(
           'POST', '/v2/gen-ai/custom_models/import',
           config: config,
           body: {
             'accept_hf_token_storage': SdkUtils.optional(acceptHfTokenStorage),
-            'accept_terms_and_conditions': SdkUtils.optional(acceptTermsAndConditions),
+            'accept_terms_and_conditions':
+                SdkUtils.optional(acceptTermsAndConditions),
             'description': SdkUtils.optional(description),
             'name': SdkUtils.optional(name),
             'preferred_gpu_region': SdkUtils.optional(preferredGpuRegion),
@@ -1195,14 +1283,16 @@ Future<ApiImportCustomModelOutputPublic>
             'tags': SdkUtils.optional(tags)
           },
           operationId: 'genaiImportCustomModel',
-          fromJsonRaw: (value) => ApiImportCustomModelOutputPublic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiImportCustomModelOutputPublic.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1216,36 +1306,40 @@ Future<ApiGetCustomModelOutputPublic> genaiGetCustomModel(ClientConfig config,
           '/v2/gen-ai/custom_models/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiGetCustomModel',
-          fromJsonRaw: (value) => ApiGetCustomModelOutputPublic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetCustomModelOutputPublic.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`.
 ///
 /// [uuid] UUID of the custom model to delete
-Future<ApiDeleteCustomModelOutputPublic> genaiDeleteCustomModel(ClientConfig config,
-    {required String uuid, RequestOptions? requestOptions}) async {
+Future<ApiDeleteCustomModelOutputPublic> genaiDeleteCustomModel(
+    ClientConfig config,
+    {required String uuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteCustomModelOutputPublic>('DELETE',
           '/v2/gen-ai/custom_models/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiDeleteCustomModel',
-          fromJsonRaw: (value) => ApiDeleteCustomModelOutputPublic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteCustomModelOutputPublic.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1262,19 +1356,20 @@ Future<ApiDeleteCustomModelOutputPublic> genaiDeleteCustomModel(ClientConfig con
 ///   existing list when non-empty). Spaces-imported models only.
 /// [tags] User-defined tags for organizing models
 /// [uuid_2] UUID of the custom model to update
-Future<ApiUpdateCustomModelMetadataOutputPublic>
-    genaiUpdateCustomModelMetadata(ClientConfig config,
-        {required String uuid,
-        String? description,
-        List<String>? inputModalities,
-        String? license,
-        String? name,
-        List<String>? outputModalities,
-        String? parameters,
-        CustomModelTags? tags,
-        String? uuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateCustomModelMetadataOutputPublic>('PATCH',
+Future<ApiUpdateCustomModelMetadataOutputPublic> genaiUpdateCustomModelMetadata(
+    ClientConfig config,
+    {required String uuid,
+    String? description,
+    List<String>? inputModalities,
+    String? license,
+    String? name,
+    List<String>? outputModalities,
+    String? parameters,
+    CustomModelTags? tags,
+    String? uuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUpdateCustomModelMetadataOutputPublic>(
+          'PATCH',
           '/v2/gen-ai/custom_models/${SdkUtils.pathSegment('uuid', uuid)}'
               '/metadata',
           config: config,
@@ -1289,14 +1384,17 @@ Future<ApiUpdateCustomModelMetadataOutputPublic>
             'uuid': SdkUtils.optional(uuid_2)
           },
           operationId: 'genaiUpdateCustomModelMetadata',
-          fromJsonRaw: (value) => ApiUpdateCustomModelMetadataOutputPublic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiUpdateCustomModelMetadataOutputPublic.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1306,12 +1404,12 @@ Future<ApiUpdateCustomModelMetadataOutputPublic>
 /// [datasetType] Filter by evaluation dataset type.
 /// [datasetParadigm] Filter by evaluation dataset paradigm (row/content shape).
 /// [hasGroundTruth] Filter by whether the dataset includes ground-truth values.
-Future<ApiListEvaluationDatasetsOutput>
-    genaiListEvaluationDatasets(ClientConfig config,
-        {GenaiListEvaluationDatasetsDatasetType? datasetType,
-        ApiEvaluationDatasetParadigm? datasetParadigm,
-        bool? hasGroundTruth,
-        RequestOptions? requestOptions}) async {
+Future<ApiListEvaluationDatasetsOutput> genaiListEvaluationDatasets(
+    ClientConfig config,
+    {GenaiListEvaluationDatasetsDatasetType? datasetType,
+    ApiEvaluationDatasetParadigm? datasetParadigm,
+    bool? hasGroundTruth,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListEvaluationDatasetsOutput>(
           'GET', '/v2/gen-ai/evaluation_datasets',
           config: config,
@@ -1321,14 +1419,16 @@ Future<ApiListEvaluationDatasetsOutput>
             'has_ground_truth': hasGroundTruth
           },
           operationId: 'genaiListEvaluationDatasets',
-          fromJsonRaw: (value) => ApiListEvaluationDatasetsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListEvaluationDatasetsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1344,13 +1444,13 @@ Future<ApiListEvaluationDatasetsOutput>
 ///   dataset can be single- or multi-turn).
 /// [fileUploadDataset] File to upload as data source for knowledge base.
 /// [name] The name of the agent evaluation dataset.
-Future<ApiCreateEvaluationDatasetOutput>
-    genaiCreateEvaluationDataset(ClientConfig config,
-        {ApiEvaluationDatasetParadigm? datasetParadigm,
-        ApiEvaluationDatasetType? datasetType,
-        ApiFileUploadDataSource? fileUploadDataset,
-        String? name,
-        RequestOptions? requestOptions}) async {
+Future<ApiCreateEvaluationDatasetOutput> genaiCreateEvaluationDataset(
+    ClientConfig config,
+    {ApiEvaluationDatasetParadigm? datasetParadigm,
+    ApiEvaluationDatasetType? datasetType,
+    ApiFileUploadDataSource? fileUploadDataset,
+    String? name,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateEvaluationDatasetOutput>(
           'POST', '/v2/gen-ai/evaluation_datasets',
           config: config,
@@ -1361,14 +1461,16 @@ Future<ApiCreateEvaluationDatasetOutput>
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiCreateEvaluationDataset',
-          fromJsonRaw: (value) => ApiCreateEvaluationDatasetOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateEvaluationDatasetOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1377,25 +1479,29 @@ Future<ApiCreateEvaluationDatasetOutput>
 /// `/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls`.
 ///
 /// [files] A list of files to generate presigned URLs for.
-Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateEvaluationDatasetFileUploadPresignedUrls(
-  ClientConfig config,
-      {List<ApiPresignedUrlFile>? files, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ApiCreateDataSourceFileUploadPresignedUrlsOutput>(
-            'POST', '/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls',
-            config: config,
-            body: {'files': SdkUtils.optional(files)},
-            operationId: 'genaiCreateEvaluationDatasetFileUploadPresignedUrls',
-            fromJsonRaw: (value) => ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput>
+    genaiCreateEvaluationDatasetFileUploadPresignedUrls(ClientConfig config,
+        {List<ApiPresignedUrlFile>? files,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiCreateDataSourceFileUploadPresignedUrlsOutput>(
+          'POST', '/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls',
+          config: config,
+          body: {'files': SdkUtils.optional(files)},
+          operationId: 'genaiCreateEvaluationDatasetFileUploadPresignedUrls',
+          fromJsonRaw: (value) =>
+              ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
+          }))
+      .data;
+}
 
 /// To delete an evaluation dataset, send a DELETE request to `/v2/genai/evaluation_datasets/{dataset_uuid}`. This works
 /// for both model and agent evaluation datasets.
@@ -1403,7 +1509,8 @@ Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateEvaluationDa
 /// [datasetUuid] UUID of the evaluation dataset to delete.
 Future<Map<String, dynamic>> genaiDeleteEvaluationDataset(ClientConfig config,
     {required String datasetUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('DELETE',
+  return (await sdkRequest<Map<String, dynamic>>(
+          'DELETE',
           '/v2/gen-ai/evaluation_datasets'
               '/${SdkUtils.pathSegment('dataset_uuid', datasetUuid)}',
           config: config,
@@ -1411,12 +1518,12 @@ Future<Map<String, dynamic>> genaiDeleteEvaluationDataset(ClientConfig config,
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1424,41 +1531,47 @@ Future<Map<String, dynamic>> genaiDeleteEvaluationDataset(ClientConfig config,
 /// `/v2/genai/evaluation_datasets/{dataset_uuid}/download_url`.
 ///
 /// [datasetUuid] UUID of the evaluation dataset.
-Future<ApiGetEvaluationDatasetDownloadURLOutput> genaiGetEvaluationDatasetDownloadUrl(ClientConfig config,
-    {required String datasetUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetEvaluationDatasetDownloadURLOutput>('GET',
+Future<ApiGetEvaluationDatasetDownloadURLOutput>
+    genaiGetEvaluationDatasetDownloadUrl(ClientConfig config,
+        {required String datasetUuid, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetEvaluationDatasetDownloadURLOutput>(
+          'GET',
           '/v2/gen-ai/evaluation_datasets'
               '/${SdkUtils.pathSegment('dataset_uuid', datasetUuid)}/download_url',
           config: config,
           operationId: 'genaiGetEvaluationDatasetDownloadUrl',
-          fromJsonRaw: (value) => ApiGetEvaluationDatasetDownloadURLOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetEvaluationDatasetDownloadURLOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
-Future<ApiListEvaluationMetricsOutput> genaiListEvaluationMetrics(ClientConfig config,
+Future<ApiListEvaluationMetricsOutput> genaiListEvaluationMetrics(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListEvaluationMetricsOutput>(
           'GET', '/v2/gen-ai/evaluation_metrics',
           config: config,
           operationId: 'genaiListEvaluationMetrics',
-          fromJsonRaw: (value) => ApiListEvaluationMetricsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListEvaluationMetricsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1472,12 +1585,12 @@ Future<ApiListEvaluationMetricsOutput> genaiListEvaluationMetrics(ClientConfig c
 /// [config_] Configuration for a custom model-evaluation metric scored by an
 ///   LLM judge. Prompt and model response are always included in the judge
 ///   context.
-Future<ApiCreateCustomEvaluationMetricOutput>
-    genaiCreateCustomEvaluationMetric(ClientConfig config,
-        {ApiCustomEvaluationMetricConfig? config_,
-        String? description,
-        String? metricName,
-        RequestOptions? requestOptions}) async {
+Future<ApiCreateCustomEvaluationMetricOutput> genaiCreateCustomEvaluationMetric(
+    ClientConfig config,
+    {ApiCustomEvaluationMetricConfig? config_,
+    String? description,
+    String? metricName,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateCustomEvaluationMetricOutput>(
           'POST', '/v2/gen-ai/custom_evaluation_metrics',
           config: config,
@@ -1487,14 +1600,17 @@ Future<ApiCreateCustomEvaluationMetricOutput>
             'metric_name': SdkUtils.optional(metricName)
           },
           operationId: 'genaiCreateCustomEvaluationMetric',
-          fromJsonRaw: (value) => ApiCreateCustomEvaluationMetricOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiCreateCustomEvaluationMetricOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1509,15 +1625,16 @@ Future<ApiCreateCustomEvaluationMetricOutput>
 /// [config_] Configuration for a custom model-evaluation metric scored by an
 ///   LLM judge. Prompt and model response are always included in the judge
 ///   context.
-Future<ApiUpdateCustomEvaluationMetricOutput>
-    genaiUpdateCustomEvaluationMetric(ClientConfig config,
-        {required String metricUuid,
-        ApiCustomEvaluationMetricConfig? config_,
-        String? description,
-        String? metricName,
-        String? metricUuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateCustomEvaluationMetricOutput>('PUT',
+Future<ApiUpdateCustomEvaluationMetricOutput> genaiUpdateCustomEvaluationMetric(
+    ClientConfig config,
+    {required String metricUuid,
+    ApiCustomEvaluationMetricConfig? config_,
+    String? description,
+    String? metricName,
+    String? metricUuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUpdateCustomEvaluationMetricOutput>(
+          'PUT',
           '/v2/gen-ai/custom_evaluation_metrics'
               '/${SdkUtils.pathSegment('metric_uuid', metricUuid)}',
           config: config,
@@ -1528,14 +1645,17 @@ Future<ApiUpdateCustomEvaluationMetricOutput>
             'metric_uuid': SdkUtils.optional(metricUuid_2)
           },
           operationId: 'genaiUpdateCustomEvaluationMetric',
-          fromJsonRaw: (value) => ApiUpdateCustomEvaluationMetricOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiUpdateCustomEvaluationMetricOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1544,9 +1664,12 @@ Future<ApiUpdateCustomEvaluationMetricOutput>
 /// `/v2/gen-ai/custom_evaluation_metrics/{metric_uuid}`.
 ///
 /// [metricUuid] UUID of the custom metric to delete.
-Future<Map<String, dynamic>> genaiDeleteCustomEvaluationMetric(ClientConfig config,
-    {required String metricUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('DELETE',
+Future<Map<String, dynamic>> genaiDeleteCustomEvaluationMetric(
+    ClientConfig config,
+    {required String metricUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'DELETE',
           '/v2/gen-ai/custom_evaluation_metrics'
               '/${SdkUtils.pathSegment('metric_uuid', metricUuid)}',
           config: config,
@@ -1554,12 +1677,12 @@ Future<Map<String, dynamic>> genaiDeleteCustomEvaluationMetric(ClientConfig conf
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1569,13 +1692,13 @@ Future<Map<String, dynamic>> genaiDeleteCustomEvaluationMetric(ClientConfig conf
 /// [agentUuids] Agent UUIDs to run the test case against (legacy agents).
 /// [runName] The name of the run.
 /// [testCaseUuid] Test-case UUID to run
-Future<ApiRunEvaluationTestCaseOutput>
-    genaiRunEvaluationTestCase(ClientConfig config,
-        {List<String>? agentDeploymentNames,
-        List<String>? agentUuids,
-        String? runName,
-        String? testCaseUuid,
-        RequestOptions? requestOptions}) async {
+Future<ApiRunEvaluationTestCaseOutput> genaiRunEvaluationTestCase(
+    ClientConfig config,
+    {List<String>? agentDeploymentNames,
+    List<String>? agentUuids,
+    String? runName,
+    String? testCaseUuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiRunEvaluationTestCaseOutput>(
           'POST', '/v2/gen-ai/evaluation_runs',
           config: config,
@@ -1586,14 +1709,16 @@ Future<ApiRunEvaluationTestCaseOutput>
             'test_case_uuid': SdkUtils.optional(testCaseUuid)
           },
           operationId: 'genaiRunEvaluationTestCase',
-          fromJsonRaw: (value) => ApiRunEvaluationTestCaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiRunEvaluationTestCaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1604,20 +1729,22 @@ Future<ApiRunEvaluationTestCaseOutput>
 /// [evaluationRunUuid] Evaluation run UUID.
 Future<ApiGetEvaluationRunOutput> genaiGetEvaluationRun(ClientConfig config,
     {required String evaluationRunUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetEvaluationRunOutput>('GET',
+  return (await sdkRequest<ApiGetEvaluationRunOutput>(
+          'GET',
           '/v2/gen-ai/evaluation_runs'
               '/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}',
           config: config,
           operationId: 'genaiGetEvaluationRun',
-          fromJsonRaw: (value) => ApiGetEvaluationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetEvaluationRunOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1627,27 +1754,30 @@ Future<ApiGetEvaluationRunOutput> genaiGetEvaluationRun(ClientConfig config,
 /// [evaluationRunUuid] Evaluation run UUID.
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiGetEvaluationRunResultsOutput>
-    genaiGetEvaluationRunResults(ClientConfig config,
-        {required String evaluationRunUuid,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetEvaluationRunResultsOutput>('GET',
+Future<ApiGetEvaluationRunResultsOutput> genaiGetEvaluationRunResults(
+    ClientConfig config,
+    {required String evaluationRunUuid,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetEvaluationRunResultsOutput>(
+          'GET',
           '/v2/gen-ai/evaluation_runs'
               '/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}'
               '/results',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiGetEvaluationRunResults',
-          fromJsonRaw: (value) => ApiGetEvaluationRunResultsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetEvaluationRunResultsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1662,40 +1792,45 @@ Future<ApiGetEvaluationRunPromptResultsOutput>
         {required String evaluationRunUuid,
         required int promptId,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetEvaluationRunPromptResultsOutput>('GET',
+  return (await sdkRequest<ApiGetEvaluationRunPromptResultsOutput>(
+          'GET',
           '/v2/gen-ai/evaluation_runs'
               '/${SdkUtils.pathSegment('evaluation_run_uuid', evaluationRunUuid)}'
               '/results/${SdkUtils.pathSegment('prompt_id', promptId)}',
           config: config,
           operationId: 'genaiGetEvaluationRunPromptResults',
-          fromJsonRaw: (value) => ApiGetEvaluationRunPromptResultsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetEvaluationRunPromptResultsOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// To list all evaluation test cases, send a GET request to `/v2/gen-ai/evaluation_test_cases`.
-Future<ApiListEvaluationTestCasesOutput> genaiListEvaluationTestCases(ClientConfig config,
+Future<ApiListEvaluationTestCasesOutput> genaiListEvaluationTestCases(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListEvaluationTestCasesOutput>(
           'GET', '/v2/gen-ai/evaluation_test_cases',
           config: config,
           operationId: 'genaiListEvaluationTestCases',
-          fromJsonRaw: (value) => ApiListEvaluationTestCasesOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListEvaluationTestCasesOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1710,16 +1845,16 @@ Future<ApiListEvaluationTestCasesOutput> genaiListEvaluationTestCases(ClientConf
 /// [metrics] Full metric list to use for evaluation test case.
 /// [name] Name of the test case.
 /// [workspaceUuid] The workspace uuid.
-Future<ApiCreateEvaluationTestCaseOutput>
-    genaiCreateEvaluationTestCase(ClientConfig config,
-        {String? agentWorkspaceName,
-        String? datasetUuid,
-        String? description,
-        List<String>? metrics,
-        String? name,
-        ApiStarMetric? starMetric,
-        String? workspaceUuid,
-        RequestOptions? requestOptions}) async {
+Future<ApiCreateEvaluationTestCaseOutput> genaiCreateEvaluationTestCase(
+    ClientConfig config,
+    {String? agentWorkspaceName,
+    String? datasetUuid,
+    String? description,
+    List<String>? metrics,
+    String? name,
+    ApiStarMetric? starMetric,
+    String? workspaceUuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateEvaluationTestCaseOutput>(
           'POST', '/v2/gen-ai/evaluation_test_cases',
           config: config,
@@ -1733,14 +1868,16 @@ Future<ApiCreateEvaluationTestCaseOutput>
             'workspace_uuid': SdkUtils.optional(workspaceUuid)
           },
           operationId: 'genaiCreateEvaluationTestCase',
-          fromJsonRaw: (value) => ApiCreateEvaluationTestCaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateEvaluationTestCaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1750,26 +1887,30 @@ Future<ApiCreateEvaluationTestCaseOutput>
 ///
 /// [evaluationTestCaseUuid] Evaluation run UUID.
 /// [evaluationTestCaseVersion] Version of the test case.
-Future<ApiListEvaluationRunsByTestCaseOutput>
-    genaiListEvaluationRunsByTestCase(ClientConfig config,
-        {required String evaluationTestCaseUuid,
-        int? evaluationTestCaseVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListEvaluationRunsByTestCaseOutput>('GET',
+Future<ApiListEvaluationRunsByTestCaseOutput> genaiListEvaluationRunsByTestCase(
+    ClientConfig config,
+    {required String evaluationTestCaseUuid,
+    int? evaluationTestCaseVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListEvaluationRunsByTestCaseOutput>(
+          'GET',
           '/v2/gen-ai/evaluation_test_cases'
               '/${SdkUtils.pathSegment('evaluation_test_case_uuid', evaluationTestCaseUuid)}'
               '/evaluation_runs',
           config: config,
           query: {'evaluation_test_case_version': evaluationTestCaseVersion},
           operationId: 'genaiListEvaluationRunsByTestCase',
-          fromJsonRaw: (value) => ApiListEvaluationRunsByTestCaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListEvaluationRunsByTestCaseOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1779,25 +1920,28 @@ Future<ApiListEvaluationRunsByTestCaseOutput>
 ///
 /// [testCaseUuid] The test case uuid to retrieve.
 /// [evaluationTestCaseVersion] Version of the test case.
-Future<ApiGetEvaluationTestCaseOutput>
-    genaiGetEvaluationTestCase(ClientConfig config,
-        {required String testCaseUuid,
-        int? evaluationTestCaseVersion,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetEvaluationTestCaseOutput>('GET',
+Future<ApiGetEvaluationTestCaseOutput> genaiGetEvaluationTestCase(
+    ClientConfig config,
+    {required String testCaseUuid,
+    int? evaluationTestCaseVersion,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetEvaluationTestCaseOutput>(
+          'GET',
           '/v2/gen-ai/evaluation_test_cases'
               '/${SdkUtils.pathSegment('test_case_uuid', testCaseUuid)}',
           config: config,
           query: {'evaluation_test_case_version': evaluationTestCaseVersion},
           operationId: 'genaiGetEvaluationTestCase',
-          fromJsonRaw: (value) => ApiGetEvaluationTestCaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetEvaluationTestCaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1813,17 +1957,18 @@ Future<ApiGetEvaluationTestCaseOutput>
 /// [description] Description of the test case.
 /// [name] Name of the test case.
 /// [testCaseUuid_2] Test-case UUID to update
-Future<ApiUpdateEvaluationTestCaseOutput>
-    genaiUpdateEvaluationTestCase(ClientConfig config,
-        {required String testCaseUuid,
-        String? datasetUuid,
-        String? description,
-        ApiEvaluationTestCaseMetricList? metrics,
-        String? name,
-        ApiStarMetric? starMetric,
-        String? testCaseUuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateEvaluationTestCaseOutput>('PUT',
+Future<ApiUpdateEvaluationTestCaseOutput> genaiUpdateEvaluationTestCase(
+    ClientConfig config,
+    {required String testCaseUuid,
+    String? datasetUuid,
+    String? description,
+    ApiEvaluationTestCaseMetricList? metrics,
+    String? name,
+    ApiStarMetric? starMetric,
+    String? testCaseUuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUpdateEvaluationTestCaseOutput>(
+          'PUT',
           '/v2/gen-ai/evaluation_test_cases'
               '/${SdkUtils.pathSegment('test_case_uuid', testCaseUuid)}',
           config: config,
@@ -1836,14 +1981,16 @@ Future<ApiUpdateEvaluationTestCaseOutput>
             'test_case_uuid': SdkUtils.optional(testCaseUuid_2)
           },
           operationId: 'genaiUpdateEvaluationTestCase',
-          fromJsonRaw: (value) => ApiUpdateEvaluationTestCaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateEvaluationTestCaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1852,21 +1999,27 @@ Future<ApiUpdateEvaluationTestCaseOutput>
 ///
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiListKnowledgeBaseIndexingJobsOutput> genaiListIndexingJobs(ClientConfig config,
-    {int? page, int? perPage, RequestOptions? requestOptions}) async {
+Future<ApiListKnowledgeBaseIndexingJobsOutput> genaiListIndexingJobs(
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListKnowledgeBaseIndexingJobsOutput>(
           'GET', '/v2/gen-ai/indexing_jobs',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListIndexingJobs',
-          fromJsonRaw: (value) => ApiListKnowledgeBaseIndexingJobsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListKnowledgeBaseIndexingJobsOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1876,11 +2029,11 @@ Future<ApiListKnowledgeBaseIndexingJobsOutput> genaiListIndexingJobs(ClientConfi
 /// [dataSourceUuids] List of data source ids to index, if none are provided,
 ///   all data sources will be indexed
 /// [knowledgeBaseUuid] Knowledge base id
-Future<ApiStartKnowledgeBaseIndexingJobOutput>
-    genaiCreateIndexingJob(ClientConfig config,
-        {List<String>? dataSourceUuids,
-        String? knowledgeBaseUuid,
-        RequestOptions? requestOptions}) async {
+Future<ApiStartKnowledgeBaseIndexingJobOutput> genaiCreateIndexingJob(
+    ClientConfig config,
+    {List<String>? dataSourceUuids,
+    String? knowledgeBaseUuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiStartKnowledgeBaseIndexingJobOutput>(
           'POST', '/v2/gen-ai/indexing_jobs',
           config: config,
@@ -1889,14 +2042,17 @@ Future<ApiStartKnowledgeBaseIndexingJobOutput>
             'knowledge_base_uuid': SdkUtils.optional(knowledgeBaseUuid)
           },
           operationId: 'genaiCreateIndexingJob',
-          fromJsonRaw: (value) => ApiStartKnowledgeBaseIndexingJobOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiStartKnowledgeBaseIndexingJobOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -1905,23 +2061,27 @@ Future<ApiStartKnowledgeBaseIndexingJobOutput>
 /// `/v2/gen-ai/indexing_jobs/{indexing_job_uuid}/data_sources`.
 ///
 /// [indexingJobUuid] Uuid of the indexing job
-Future<ApiListIndexingJobDataSourcesOutput> genaiListIndexingJobDataSources(ClientConfig config,
-    {required String indexingJobUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListIndexingJobDataSourcesOutput>('GET',
+Future<ApiListIndexingJobDataSourcesOutput> genaiListIndexingJobDataSources(
+    ClientConfig config,
+    {required String indexingJobUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListIndexingJobDataSourcesOutput>(
+          'GET',
           '/v2/gen-ai/indexing_jobs'
               '/${SdkUtils.pathSegment('indexing_job_uuid', indexingJobUuid)}'
               '/data_sources',
           config: config,
           operationId: 'genaiListIndexingJobDataSources',
-          fromJsonRaw: (value) => ApiListIndexingJobDataSourcesOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListIndexingJobDataSourcesOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1929,44 +2089,52 @@ Future<ApiListIndexingJobDataSourcesOutput> genaiListIndexingJobDataSources(Clie
 /// `/v2/gen-ai/indexing_jobs/{uuid}/details_signed_url`.
 ///
 /// [indexingJobUuid] The uuid of the indexing job
-Future<ApiGetIndexingJobDetailsSignedURLOutput> genaiGetIndexingJobDetailsSignedUrl(ClientConfig config,
-    {required String indexingJobUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetIndexingJobDetailsSignedURLOutput>('GET',
+Future<ApiGetIndexingJobDetailsSignedURLOutput>
+    genaiGetIndexingJobDetailsSignedUrl(ClientConfig config,
+        {required String indexingJobUuid,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetIndexingJobDetailsSignedURLOutput>(
+          'GET',
           '/v2/gen-ai/indexing_jobs'
               '/${SdkUtils.pathSegment('indexing_job_uuid', indexingJobUuid)}'
               '/details_signed_url',
           config: config,
           operationId: 'genaiGetIndexingJobDetailsSignedUrl',
-          fromJsonRaw: (value) => ApiGetIndexingJobDetailsSignedURLOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetIndexingJobDetailsSignedURLOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
 ///
 /// [uuid] Indexing job id
-Future<ApiGetKnowledgeBaseIndexingJobOutput> genaiGetIndexingJob(ClientConfig config,
-    {required String uuid, RequestOptions? requestOptions}) async {
+Future<ApiGetKnowledgeBaseIndexingJobOutput> genaiGetIndexingJob(
+    ClientConfig config,
+    {required String uuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetKnowledgeBaseIndexingJobOutput>('GET',
           '/v2/gen-ai/indexing_jobs/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiGetIndexingJob',
-          fromJsonRaw: (value) => ApiGetKnowledgeBaseIndexingJobOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetKnowledgeBaseIndexingJobOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -1974,25 +2142,29 @@ Future<ApiGetKnowledgeBaseIndexingJobOutput> genaiGetIndexingJob(ClientConfig co
 ///
 /// [uuid] A unique identifier for an indexing job.
 /// [uuid_2] A unique identifier for an indexing job.
-Future<ApiCancelKnowledgeBaseIndexingJobOutput>
-    genaiCancelIndexingJob(ClientConfig config,
-        {required String uuid,
-        String? uuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiCancelKnowledgeBaseIndexingJobOutput>('PUT',
+Future<ApiCancelKnowledgeBaseIndexingJobOutput> genaiCancelIndexingJob(
+    ClientConfig config,
+    {required String uuid,
+    String? uuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiCancelKnowledgeBaseIndexingJobOutput>(
+          'PUT',
           '/v2/gen-ai/indexing_jobs/${SdkUtils.pathSegment('uuid', uuid)}'
               '/cancel',
           config: config,
           body: {'uuid': SdkUtils.optional(uuid_2)},
           operationId: 'genaiCancelIndexingJob',
-          fromJsonRaw: (value) => ApiCancelKnowledgeBaseIndexingJobOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiCancelKnowledgeBaseIndexingJobOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2008,14 +2180,16 @@ Future<ApiListKnowledgeBasesOutput> genaiListKnowledgeBases(ClientConfig config,
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListKnowledgeBases',
-          fromJsonRaw: (value) => ApiListKnowledgeBasesOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListKnowledgeBasesOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2045,19 +2219,19 @@ Future<ApiListKnowledgeBasesOutput> genaiListKnowledgeBases(ClientConfig config,
 ///   retrieval.
 /// [tags] Tags to organize your knowledge base.
 /// [vpcUuid] The VPC to deploy the knowledge base database in
-Future<ApiCreateKnowledgeBaseOutput>
-    genaiCreateKnowledgeBase(ClientConfig config,
-        {String? databaseId,
-        List<ApiKBDataSource>? datasources,
-        String? embeddingModelUuid,
-        String? name,
-        String? projectId,
-        String? region,
-        ApiRerankingConfiguration? rerankingConfig,
-        ApiOpenSearchPlanSize? size,
-        List<String>? tags,
-        String? vpcUuid,
-        RequestOptions? requestOptions}) async {
+Future<ApiCreateKnowledgeBaseOutput> genaiCreateKnowledgeBase(
+    ClientConfig config,
+    {String? databaseId,
+    List<ApiKBDataSource>? datasources,
+    String? embeddingModelUuid,
+    String? name,
+    String? projectId,
+    String? region,
+    ApiRerankingConfiguration? rerankingConfig,
+    ApiOpenSearchPlanSize? size,
+    List<String>? tags,
+    String? vpcUuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateKnowledgeBaseOutput>(
           'POST', '/v2/gen-ai/knowledge_bases',
           config: config,
@@ -2074,14 +2248,16 @@ Future<ApiCreateKnowledgeBaseOutput>
             'vpc_uuid': SdkUtils.optional(vpcUuid)
           },
           operationId: 'genaiCreateKnowledgeBase',
-          fromJsonRaw: (value) => ApiCreateKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateKnowledgeBaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2090,25 +2266,30 @@ Future<ApiCreateKnowledgeBaseOutput>
 /// `/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls`.
 ///
 /// [files] A list of files to generate presigned URLs for.
-Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateDataSourceFileUploadPresignedUrls(
-  ClientConfig config,
-      {List<ApiPresignedUrlFile>? files, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ApiCreateDataSourceFileUploadPresignedUrlsOutput>('POST',
-            '/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls',
-            config: config,
-            body: {'files': SdkUtils.optional(files)},
-            operationId: 'genaiCreateDataSourceFileUploadPresignedUrls',
-            fromJsonRaw: (value) => ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput>
+    genaiCreateDataSourceFileUploadPresignedUrls(ClientConfig config,
+        {List<ApiPresignedUrlFile>? files,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiCreateDataSourceFileUploadPresignedUrlsOutput>(
+          'POST',
+          '/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls',
+          config: config,
+          body: {'files': SdkUtils.optional(files)},
+          operationId: 'genaiCreateDataSourceFileUploadPresignedUrls',
+          fromJsonRaw: (value) =>
+              ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
+          }))
+      .data;
+}
 
 /// To list all data sources for a knowledge base, send a GET request to
 /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.
@@ -2116,27 +2297,31 @@ Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateDataSourceFi
 /// [knowledgeBaseUuid] Knowledge base id
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiListKnowledgeBaseDataSourcesOutput>
-    genaiListKnowledgeBaseDataSources(ClientConfig config,
-        {required String knowledgeBaseUuid,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListKnowledgeBaseDataSourcesOutput>('GET',
+Future<ApiListKnowledgeBaseDataSourcesOutput> genaiListKnowledgeBaseDataSources(
+    ClientConfig config,
+    {required String knowledgeBaseUuid,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListKnowledgeBaseDataSourcesOutput>(
+          'GET',
           '/v2/gen-ai/knowledge_bases'
               '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
               '/data_sources',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListKnowledgeBaseDataSources',
-          fromJsonRaw: (value) => ApiListKnowledgeBaseDataSourcesOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListKnowledgeBaseDataSourcesOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2163,7 +2348,8 @@ Future<ApiCreateKnowledgeBaseDataSourceOutput>
         ApiSpacesDataSource? spacesDataSource,
         ApiWebCrawlerDataSource? webCrawlerDataSource,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiCreateKnowledgeBaseDataSourceOutput>('POST',
+  return (await sdkRequest<ApiCreateKnowledgeBaseDataSourceOutput>(
+          'POST',
           '/v2/gen-ai/knowledge_bases'
               '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
               '/data_sources',
@@ -2177,14 +2363,17 @@ Future<ApiCreateKnowledgeBaseDataSourceOutput>
             'web_crawler_data_source': SdkUtils.optional(webCrawlerDataSource)
           },
           operationId: 'genaiCreateKnowledgeBaseDataSource',
-          fromJsonRaw: (value) => ApiCreateKnowledgeBaseDataSourceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiCreateKnowledgeBaseDataSourceOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2209,7 +2398,8 @@ Future<ApiUpdateKnowledgeBaseDataSourceOutput>
         String? dataSourceUuid_2,
         String? knowledgeBaseUuid_2,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateKnowledgeBaseDataSourceOutput>('PUT',
+  return (await sdkRequest<ApiUpdateKnowledgeBaseDataSourceOutput>(
+          'PUT',
           '/v2/gen-ai/knowledge_bases'
               '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
               '/data_sources'
@@ -2222,14 +2412,17 @@ Future<ApiUpdateKnowledgeBaseDataSourceOutput>
             'knowledge_base_uuid': SdkUtils.optional(knowledgeBaseUuid_2)
           },
           operationId: 'genaiUpdateKnowledgeBaseDataSource',
-          fromJsonRaw: (value) => ApiUpdateKnowledgeBaseDataSourceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiUpdateKnowledgeBaseDataSourceOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2244,22 +2437,25 @@ Future<ApiDeleteKnowledgeBaseDataSourceOutput>
         {required String knowledgeBaseUuid,
         required String dataSourceUuid,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteKnowledgeBaseDataSourceOutput>('DELETE',
+  return (await sdkRequest<ApiDeleteKnowledgeBaseDataSourceOutput>(
+          'DELETE',
           '/v2/gen-ai/knowledge_bases'
               '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
               '/data_sources'
               '/${SdkUtils.pathSegment('data_source_uuid', dataSourceUuid)}',
           config: config,
           operationId: 'genaiDeleteKnowledgeBaseDataSource',
-          fromJsonRaw: (value) => ApiDeleteKnowledgeBaseDataSourceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiDeleteKnowledgeBaseDataSourceOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2267,23 +2463,28 @@ Future<ApiDeleteKnowledgeBaseDataSourceOutput>
 /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs`.
 ///
 /// [knowledgeBaseUuid] Knowledge base uuid in string
-Future<ApiListKnowledgeBaseIndexingJobsOutput> genaiListIndexingJobsByKnowledgeBase(ClientConfig config,
-    {required String knowledgeBaseUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListKnowledgeBaseIndexingJobsOutput>('GET',
+Future<ApiListKnowledgeBaseIndexingJobsOutput>
+    genaiListIndexingJobsByKnowledgeBase(ClientConfig config,
+        {required String knowledgeBaseUuid,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListKnowledgeBaseIndexingJobsOutput>(
+          'GET',
           '/v2/gen-ai/knowledge_bases'
               '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}'
               '/indexing_jobs',
           config: config,
           operationId: 'genaiListIndexingJobsByKnowledgeBase',
-          fromJsonRaw: (value) => ApiListKnowledgeBaseIndexingJobsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListKnowledgeBaseIndexingJobsOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2296,15 +2497,16 @@ Future<ApiGetKnowledgeBaseOutput> genaiGetKnowledgeBase(ClientConfig config,
           '/v2/gen-ai/knowledge_bases/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiGetKnowledgeBase',
-          fromJsonRaw: (value) => ApiGetKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2320,16 +2522,16 @@ Future<ApiGetKnowledgeBaseOutput> genaiGetKnowledgeBase(ClientConfig config,
 ///   retrieval.
 /// [tags] Tags to organize your knowledge base.
 /// [uuid_2] Knowledge base id
-Future<ApiUpdateKnowledgeBaseOutput>
-    genaiUpdateKnowledgeBase(ClientConfig config,
-        {required String uuid,
-        String? databaseId,
-        String? name,
-        String? projectId,
-        ApiRerankingConfiguration? rerankingConfig,
-        List<String>? tags,
-        String? uuid_2,
-        RequestOptions? requestOptions}) async {
+Future<ApiUpdateKnowledgeBaseOutput> genaiUpdateKnowledgeBase(
+    ClientConfig config,
+    {required String uuid,
+    String? databaseId,
+    String? name,
+    String? projectId,
+    ApiRerankingConfiguration? rerankingConfig,
+    List<String>? tags,
+    String? uuid_2,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiUpdateKnowledgeBaseOutput>('PUT',
           '/v2/gen-ai/knowledge_bases/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
@@ -2342,14 +2544,16 @@ Future<ApiUpdateKnowledgeBaseOutput>
             'uuid': SdkUtils.optional(uuid_2)
           },
           operationId: 'genaiUpdateKnowledgeBase',
-          fromJsonRaw: (value) => ApiUpdateKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateKnowledgeBaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2357,21 +2561,24 @@ Future<ApiUpdateKnowledgeBaseOutput>
 /// To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`.
 ///
 /// [uuid] Knowledge base id
-Future<ApiDeleteKnowledgeBaseOutput> genaiDeleteKnowledgeBase(ClientConfig config,
-    {required String uuid, RequestOptions? requestOptions}) async {
+Future<ApiDeleteKnowledgeBaseOutput> genaiDeleteKnowledgeBase(
+    ClientConfig config,
+    {required String uuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteKnowledgeBaseOutput>('DELETE',
           '/v2/gen-ai/knowledge_bases/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiDeleteKnowledgeBase',
-          fromJsonRaw: (value) => ApiDeleteKnowledgeBaseOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteKnowledgeBaseOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2379,61 +2586,70 @@ Future<ApiDeleteKnowledgeBaseOutput> genaiDeleteKnowledgeBase(ClientConfig confi
 /// `/v2/genai/model_evaluation/datasets/file_upload_presigned_urls`.
 ///
 /// [files] A list of files to generate presigned URLs for.
-Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateModelEvalDatasetUploadPresignedUrls(
-  ClientConfig config,
-      {List<ApiPresignedUrlFile>? files, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ApiCreateDataSourceFileUploadPresignedUrlsOutput>('POST',
-            '/v2/gen-ai/model_evaluation/datasets/file_upload_presigned_urls',
-            config: config,
-            body: {'files': SdkUtils.optional(files)},
-            operationId: 'genaiCreateModelEvalDatasetUploadPresignedUrls',
-            fromJsonRaw: (value) => ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput>
+    genaiCreateModelEvalDatasetUploadPresignedUrls(ClientConfig config,
+        {List<ApiPresignedUrlFile>? files,
+        RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiCreateDataSourceFileUploadPresignedUrlsOutput>(
+          'POST',
+          '/v2/gen-ai/model_evaluation/datasets/file_upload_presigned_urls',
+          config: config,
+          body: {'files': SdkUtils.optional(files)},
+          operationId: 'genaiCreateModelEvalDatasetUploadPresignedUrls',
+          fromJsonRaw: (value) =>
+              ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
+          }))
+      .data;
+}
 
 /// To list all available metrics for model evaluation, send a GET request to `/v2/genai/model_evaluation_metrics`.
-Future<ApiListModelEvaluationMetricsOutput> genaiListModelEvaluationMetrics(ClientConfig config,
+Future<ApiListModelEvaluationMetricsOutput> genaiListModelEvaluationMetrics(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListModelEvaluationMetricsOutput>(
           'GET', '/v2/gen-ai/model_evaluation_metrics',
           config: config,
           operationId: 'genaiListModelEvaluationMetrics',
-          fromJsonRaw: (value) => ApiListModelEvaluationMetricsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListModelEvaluationMetricsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// To list all saved model evaluation presets, send a GET request to `/v2/genai/model_evaluation_presets`.
-Future<ApiListModelEvaluationPresetsOutput> genaiListModelEvaluationPresets(ClientConfig config,
+Future<ApiListModelEvaluationPresetsOutput> genaiListModelEvaluationPresets(
+    ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListModelEvaluationPresetsOutput>(
           'GET', '/v2/gen-ai/model_evaluation_presets',
           config: config,
           operationId: 'genaiListModelEvaluationPresets',
-          fromJsonRaw: (value) => ApiListModelEvaluationPresetsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListModelEvaluationPresetsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2441,22 +2657,26 @@ Future<ApiListModelEvaluationPresetsOutput> genaiListModelEvaluationPresets(Clie
 /// `/v2/genai/model_evaluation_presets/{eval_preset_uuid}`.
 ///
 /// [evalPresetUuid] UUID of the evaluation preset.
-Future<ApiGetModelEvaluationPresetOutput> genaiGetModelEvaluationPreset(ClientConfig config,
-    {required String evalPresetUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetModelEvaluationPresetOutput>('GET',
+Future<ApiGetModelEvaluationPresetOutput> genaiGetModelEvaluationPreset(
+    ClientConfig config,
+    {required String evalPresetUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetModelEvaluationPresetOutput>(
+          'GET',
           '/v2/gen-ai/model_evaluation_presets'
               '/${SdkUtils.pathSegment('eval_preset_uuid', evalPresetUuid)}',
           config: config,
           operationId: 'genaiGetModelEvaluationPreset',
-          fromJsonRaw: (value) => ApiGetModelEvaluationPresetOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetModelEvaluationPresetOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2464,9 +2684,12 @@ Future<ApiGetModelEvaluationPresetOutput> genaiGetModelEvaluationPreset(ClientCo
 /// `/v2/gen-ai/model_evaluation_presets/{eval_preset_uuid}`.
 ///
 /// [evalPresetUuid] UUID of the evaluation preset to delete.
-Future<Map<String, dynamic>> genaiDeleteModelEvaluationPreset(ClientConfig config,
-    {required String evalPresetUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<Map<String, dynamic>>('DELETE',
+Future<Map<String, dynamic>> genaiDeleteModelEvaluationPreset(
+    ClientConfig config,
+    {required String evalPresetUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<Map<String, dynamic>>(
+          'DELETE',
           '/v2/gen-ai/model_evaluation_presets'
               '/${SdkUtils.pathSegment('eval_preset_uuid', evalPresetUuid)}',
           config: config,
@@ -2474,12 +2697,12 @@ Future<Map<String, dynamic>> genaiDeleteModelEvaluationPreset(ClientConfig confi
           fromJsonRaw: (value) => value as Map<String, dynamic>,
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2496,18 +2719,18 @@ Future<Map<String, dynamic>> genaiDeleteModelEvaluationPreset(ClientConfig confi
 ///   dataset name (case-insensitive substring match). Empty means no search.
 /// [sortBy] Field to sort by. Defaults to creation date when unspecified.
 /// [sortDirection] Sort direction. Defaults to descending when unspecified.
-Future<ApiListModelEvaluationRunsOutput>
-    genaiListModelEvaluationRuns(ClientConfig config,
-        {String? evalPresetUuid,
-        GenaiListModelEvaluationRunsStatus? status,
-        int? page,
-        int? perPage,
-        List<GenaiListModelEvaluationRunsStatus>? statuses,
-        List<GenaiListModelEvaluationRunsCandidateType>? candidateTypes,
-        String? search,
-        GenaiListModelEvaluationRunsSortBy? sortBy,
-        GenaiListModelEvaluationRunsSortDirection? sortDirection,
-        RequestOptions? requestOptions}) async {
+Future<ApiListModelEvaluationRunsOutput> genaiListModelEvaluationRuns(
+    ClientConfig config,
+    {String? evalPresetUuid,
+    GenaiListModelEvaluationRunsStatus? status,
+    int? page,
+    int? perPage,
+    List<GenaiListModelEvaluationRunsStatus>? statuses,
+    List<GenaiListModelEvaluationRunsCandidateType>? candidateTypes,
+    String? search,
+    GenaiListModelEvaluationRunsSortBy? sortBy,
+    GenaiListModelEvaluationRunsSortDirection? sortDirection,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListModelEvaluationRunsOutput>(
           'GET', '/v2/gen-ai/model_evaluation_runs',
           config: config,
@@ -2523,14 +2746,16 @@ Future<ApiListModelEvaluationRunsOutput>
             'sort_direction': sortDirection
           },
           operationId: 'genaiListModelEvaluationRuns',
-          fromJsonRaw: (value) => ApiListModelEvaluationRunsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListModelEvaluationRunsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2572,29 +2797,30 @@ Future<ApiListModelEvaluationRunsOutput>
 ///   configuration are saved as a reusable preset (legacy behavior). Ignored when
 ///   `eval_preset_uuid` is set.
 /// [source] Source of the run creation (api, sdk, cli).
-Future<ApiCreateModelEvaluationRunOutput>
-    genaiCreateModelEvaluationRun(ClientConfig config,
-        {ApiCandidateInferenceConfig? candidateInferenceConfig,
-        String? candidateModelName,
-        ApiCandidateModelSource? candidateModelSource,
-        String? candidateModelUuid,
-        String? datasetUuid,
-        int? epochs,
-        String? evalPresetUuid,
-        String? judgeModelUuid,
-        List<String>? metricUuids,
-        String? name,
-        String? presetName,
-        List<ApiPresetSaveSection>? presetSaveSections,
-        bool? saveAsPreset,
-        String? source,
-        ApiStarMetric? starMetric,
-        RequestOptions? requestOptions}) async {
+Future<ApiCreateModelEvaluationRunOutput> genaiCreateModelEvaluationRun(
+    ClientConfig config,
+    {ApiCandidateInferenceConfig? candidateInferenceConfig,
+    String? candidateModelName,
+    ApiCandidateModelSource? candidateModelSource,
+    String? candidateModelUuid,
+    String? datasetUuid,
+    int? epochs,
+    String? evalPresetUuid,
+    String? judgeModelUuid,
+    List<String>? metricUuids,
+    String? name,
+    String? presetName,
+    List<ApiPresetSaveSection>? presetSaveSections,
+    bool? saveAsPreset,
+    String? source,
+    ApiStarMetric? starMetric,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateModelEvaluationRunOutput>(
           'POST', '/v2/gen-ai/model_evaluation_runs',
           config: config,
           body: {
-            'candidate_inference_config': SdkUtils.optional(candidateInferenceConfig),
+            'candidate_inference_config':
+                SdkUtils.optional(candidateInferenceConfig),
             'candidate_model_name': SdkUtils.optional(candidateModelName),
             'candidate_model_source': SdkUtils.optional(candidateModelSource),
             'candidate_model_uuid': SdkUtils.optional(candidateModelUuid),
@@ -2611,14 +2837,16 @@ Future<ApiCreateModelEvaluationRunOutput>
             'star_metric': SdkUtils.optional(starMetric)
           },
           operationId: 'genaiCreateModelEvaluationRun',
-          fromJsonRaw: (value) => ApiCreateModelEvaluationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateModelEvaluationRunOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2628,26 +2856,29 @@ Future<ApiCreateModelEvaluationRunOutput>
 /// [evalRunUuid] UUID of the evaluation run.
 /// [page] Page number for per-prompt results (defaults to 1).
 /// [perPage] Number of per-prompt results per page (defaults to 50).
-Future<ApiGetModelEvaluationRunOutput>
-    genaiGetModelEvaluationRun(ClientConfig config,
-        {required String evalRunUuid,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetModelEvaluationRunOutput>('GET',
+Future<ApiGetModelEvaluationRunOutput> genaiGetModelEvaluationRun(
+    ClientConfig config,
+    {required String evalRunUuid,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetModelEvaluationRunOutput>(
+          'GET',
           '/v2/gen-ai/model_evaluation_runs'
               '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiGetModelEvaluationRun',
-          fromJsonRaw: (value) => ApiGetModelEvaluationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetModelEvaluationRunOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2661,22 +2892,27 @@ Future<ApiGetModelEvaluationRunOutput>
 ///   a terminal status (`successful`, `partially_successful`, `failed`, or
 ///   `cancelled`). For runs still in progress, either wait for the run to finish
 ///   or cancel it, then retry the delete.
-Future<ApiDeleteModelEvaluationRunOutputPublic> genaiDeleteModelEvaluationRun(ClientConfig config,
-    {required String evalRunUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteModelEvaluationRunOutputPublic>('DELETE',
+Future<ApiDeleteModelEvaluationRunOutputPublic> genaiDeleteModelEvaluationRun(
+    ClientConfig config,
+    {required String evalRunUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiDeleteModelEvaluationRunOutputPublic>(
+          'DELETE',
           '/v2/gen-ai/model_evaluation_runs'
               '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
           config: config,
           operationId: 'genaiDeleteModelEvaluationRun',
-          fromJsonRaw: (value) => ApiDeleteModelEvaluationRunOutputPublic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiDeleteModelEvaluationRunOutputPublic.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -2689,13 +2925,14 @@ Future<ApiDeleteModelEvaluationRunOutputPublic> genaiDeleteModelEvaluationRun(Cl
 ///   `CreateModelEvaluationRun` and listed via `ListModelEvaluationRuns`.
 /// [name] Optional new display name for the evaluation run (max 255
 ///   characters).
-Future<ApiUpdateModelEvaluationRunOutput>
-    genaiUpdateModelEvaluationRun(ClientConfig config,
-        {required String evalRunUuid,
-        String? evalRunUuid_2,
-        String? name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateModelEvaluationRunOutput>('PATCH',
+Future<ApiUpdateModelEvaluationRunOutput> genaiUpdateModelEvaluationRun(
+    ClientConfig config,
+    {required String evalRunUuid,
+    String? evalRunUuid_2,
+    String? name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUpdateModelEvaluationRunOutput>(
+          'PATCH',
           '/v2/gen-ai/model_evaluation_runs'
               '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}',
           config: config,
@@ -2704,14 +2941,16 @@ Future<ApiUpdateModelEvaluationRunOutput>
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiUpdateModelEvaluationRun',
-          fromJsonRaw: (value) => ApiUpdateModelEvaluationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateModelEvaluationRunOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2727,25 +2966,28 @@ Future<ApiUpdateModelEvaluationRunOutput>
 ///   `CreateModelEvaluationRun` and listed via `ListModelEvaluationRuns`. The run
 ///   must be in a non-terminal status (queued, running_dataset, or
 ///   evaluating_results); already-terminal runs return an error.
-Future<ApiCancelModelEvaluationRunOutput>
-    genaiCancelModelEvaluationRun(ClientConfig config,
-        {required String evalRunUuid,
-        String? evalRunUuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiCancelModelEvaluationRunOutput>('PUT',
+Future<ApiCancelModelEvaluationRunOutput> genaiCancelModelEvaluationRun(
+    ClientConfig config,
+    {required String evalRunUuid,
+    String? evalRunUuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiCancelModelEvaluationRunOutput>(
+          'PUT',
           '/v2/gen-ai/model_evaluation_runs'
               '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}/cancel',
           config: config,
           body: {'eval_run_uuid': SdkUtils.optional(evalRunUuid_2)},
           operationId: 'genaiCancelModelEvaluationRun',
-          fromJsonRaw: (value) => ApiCancelModelEvaluationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCancelModelEvaluationRunOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2754,26 +2996,29 @@ Future<ApiCancelModelEvaluationRunOutput>
 /// `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
 ///
 /// [evalRunUuid] UUID of the evaluation run.
-Future<ApiGetModelEvaluationRunResultsDownloadURLOutput> genaiGetModelEvaluationRunResultsDownloadUrl(
-  ClientConfig config,
-      {required String evalRunUuid, RequestOptions? requestOptions}) async {
-    return (await sdkRequest<ApiGetModelEvaluationRunResultsDownloadURLOutput>('GET',
-            '/v2/gen-ai/model_evaluation_runs'
-                '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}/results'
-                '/download_url',
-            config: config,
-            operationId: 'genaiGetModelEvaluationRunResultsDownloadUrl',
-            fromJsonRaw: (value) => ApiGetModelEvaluationRunResultsDownloadURLOutput.fromJson(value as Map<String, dynamic>),
-            options: requestOptions,
-            errors: {
-              '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-              'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            }))
-        .data;
-  }
+Future<ApiGetModelEvaluationRunResultsDownloadURLOutput>
+    genaiGetModelEvaluationRunResultsDownloadUrl(ClientConfig config,
+        {required String evalRunUuid, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetModelEvaluationRunResultsDownloadURLOutput>(
+          'GET',
+          '/v2/gen-ai/model_evaluation_runs'
+              '/${SdkUtils.pathSegment('eval_run_uuid', evalRunUuid)}/results'
+              '/download_url',
+          config: config,
+          operationId: 'genaiGetModelEvaluationRunResultsDownloadUrl',
+          fromJsonRaw: (value) =>
+              ApiGetModelEvaluationRunResultsDownloadURLOutput.fromJson(
+                  value as Map<String, dynamic>),
+          options: requestOptions,
+          errors: {
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
+      .data;
+}
 
 /// To list all models, send a GET request to `/v2/gen-ai/models`.
 ///
@@ -2804,14 +3049,16 @@ Future<ApiListModelsOutputPublic> genaiListModels(ClientConfig config,
             'per_page': perPage
           },
           operationId: 'genaiListModels',
-          fromJsonRaw: (value) => ApiListModelsOutputPublic.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListModelsOutputPublic.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2827,14 +3074,16 @@ Future<ApiListModelAPIKeysOutput> genaiListModelApiKeys(ClientConfig config,
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListModelApiKeys',
-          fromJsonRaw: (value) => ApiListModelAPIKeysOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListModelAPIKeysOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2847,21 +3096,24 @@ Future<ApiListModelAPIKeysOutput> genaiListModelApiKeys(ClientConfig config,
 /// [name] A human friendly name to identify the key
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<ApiError> genaiCreateModelApiKey(ClientConfig config,
     {String? name, RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiError>('POST', '/v2/gen-ai/models/api_keys',
           config: config,
           body: {'name': SdkUtils.optional(name)},
           operationId: 'genaiCreateModelApiKey',
-          fromJsonRaw: (value) => ApiError.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiError.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '410': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2879,7 +3131,8 @@ Future<ApiUpdateModelAPIKeyOutput> genaiUpdateModelApiKey(ClientConfig config,
     String? apiKeyUuid_2,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateModelAPIKeyOutput>('PUT',
+  return (await sdkRequest<ApiUpdateModelAPIKeyOutput>(
+          'PUT',
           '/v2/gen-ai/models/api_keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
@@ -2888,14 +3141,16 @@ Future<ApiUpdateModelAPIKeyOutput> genaiUpdateModelApiKey(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiUpdateModelApiKey',
-          fromJsonRaw: (value) => ApiUpdateModelAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateModelAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -2905,42 +3160,48 @@ Future<ApiUpdateModelAPIKeyOutput> genaiUpdateModelApiKey(ClientConfig config,
 /// [apiKeyUuid] API key for an agent.
 Future<ApiDeleteModelAPIKeyOutput> genaiDeleteModelApiKey(ClientConfig config,
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteModelAPIKeyOutput>('DELETE',
+  return (await sdkRequest<ApiDeleteModelAPIKeyOutput>(
+          'DELETE',
           '/v2/gen-ai/models/api_keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiDeleteModelApiKey',
-          fromJsonRaw: (value) => ApiDeleteModelAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteModelAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// To regenerate a model API key, send a PUT request to `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
 ///
 /// [apiKeyUuid] API key ID
-Future<ApiRegenerateModelAPIKeyOutput> genaiRegenerateModelApiKey(ClientConfig config,
-    {required String apiKeyUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiRegenerateModelAPIKeyOutput>('PUT',
+Future<ApiRegenerateModelAPIKeyOutput> genaiRegenerateModelApiKey(
+    ClientConfig config,
+    {required String apiKeyUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiRegenerateModelAPIKeyOutput>(
+          'PUT',
           '/v2/gen-ai/models/api_keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}/regenerate',
           config: config,
           operationId: 'genaiRegenerateModelApiKey',
-          fromJsonRaw: (value) => ApiRegenerateModelAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiRegenerateModelAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3018,14 +3279,16 @@ Future<ApiListModelCatalogOutput> genaiListModelCatalog(ClientConfig config,
             'use_case': useCase
           },
           operationId: 'genaiListModelCatalog',
-          fromJsonRaw: (value) => ApiListModelCatalogOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListModelCatalogOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3038,24 +3301,26 @@ Future<ApiListModelCatalogOutput> genaiListModelCatalog(ClientConfig config,
 ///
 /// [modelId] Model identifier used for API calls (e.g.,
 ///   "llama3.1-70b-instruct"). Alternative to UUID lookup.
-Future<ApiGetModelCatalogCardOutput>
-    genaiGetModelCatalogCard(ClientConfig config,
-        {required String id,
-        String? modelId,
-        RequestOptions? requestOptions}) async {
+Future<ApiGetModelCatalogCardOutput> genaiGetModelCatalogCard(
+    ClientConfig config,
+    {required String id,
+    String? modelId,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGetModelCatalogCardOutput>(
           'GET', '/v2/gen-ai/models/catalog/${SdkUtils.pathSegment('id', id)}',
           config: config,
           query: {'model_id': modelId},
           operationId: 'genaiGetModelCatalogCard',
-          fromJsonRaw: (value) => ApiGetModelCatalogCardOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetModelCatalogCardOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3071,14 +3336,16 @@ Future<ApiListModelRoutersOutput> genaiListModelRouters(ClientConfig config,
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListModelRouters',
-          fromJsonRaw: (value) => ApiListModelRoutersOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListModelRoutersOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3112,14 +3379,16 @@ Future<ApiCreateModelRouterOutput> genaiCreateModelRouter(ClientConfig config,
             'regions': SdkUtils.optional(regions)
           },
           operationId: 'genaiCreateModelRouter',
-          fromJsonRaw: (value) => ApiCreateModelRouterOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateModelRouterOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3128,21 +3397,26 @@ Future<ApiCreateModelRouterOutput> genaiCreateModelRouter(ClientConfig config,
 ///
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiListModelRouterPresetsOutput> genaiListModelRouterPresets(ClientConfig config,
-    {int? page, int? perPage, RequestOptions? requestOptions}) async {
+Future<ApiListModelRouterPresetsOutput> genaiListModelRouterPresets(
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListModelRouterPresetsOutput>(
           'GET', '/v2/gen-ai/models/routers/presets',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListModelRouterPresets',
-          fromJsonRaw: (value) => ApiListModelRouterPresetsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListModelRouterPresetsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3151,21 +3425,26 @@ Future<ApiListModelRouterPresetsOutput> genaiListModelRouterPresets(ClientConfig
 ///
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiListModelRouterTaskPresetsOutput> genaiListModelRouterTaskPresets(ClientConfig config,
-    {int? page, int? perPage, RequestOptions? requestOptions}) async {
+Future<ApiListModelRouterTaskPresetsOutput> genaiListModelRouterTaskPresets(
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListModelRouterTaskPresetsOutput>(
           'GET', '/v2/gen-ai/models/routers/tasks/presets',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListModelRouterTaskPresets',
-          fromJsonRaw: (value) => ApiListModelRouterTaskPresetsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListModelRouterTaskPresetsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3179,15 +3458,16 @@ Future<ApiGetModelRouterOutput> genaiGetModelRouter(ClientConfig config,
           '/v2/gen-ai/models/routers/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiGetModelRouter',
-          fromJsonRaw: (value) => ApiGetModelRouterOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetModelRouterOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3227,14 +3507,16 @@ Future<ApiUpdateModelRouterOutput> genaiUpdateModelRouter(ClientConfig config,
             'uuid': SdkUtils.optional(uuid_2)
           },
           operationId: 'genaiUpdateModelRouter',
-          fromJsonRaw: (value) => ApiUpdateModelRouterOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateModelRouterOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3248,15 +3530,16 @@ Future<ApiDeleteModelRouterOutput> genaiDeleteModelRouter(ClientConfig config,
           '/v2/gen-ai/models/routers/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiDeleteModelRouter',
-          fromJsonRaw: (value) => ApiDeleteModelRouterOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteModelRouterOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3265,8 +3548,11 @@ Future<ApiDeleteModelRouterOutput> genaiDeleteModelRouter(ClientConfig config,
 ///
 /// [code] The oauth2 code from google
 /// [redirectUrl] Redirect url
-Future<ApiDropboxOauth2GetTokensOutput> genaiCreateOauth2DropboxTokens(ClientConfig config,
-    {String? code, String? redirectUrl, RequestOptions? requestOptions}) async {
+Future<ApiDropboxOauth2GetTokensOutput> genaiCreateOauth2DropboxTokens(
+    ClientConfig config,
+    {String? code,
+    String? redirectUrl,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDropboxOauth2GetTokensOutput>(
           'POST', '/v2/gen-ai/oauth2/dropbox/tokens',
           config: config,
@@ -3275,14 +3561,16 @@ Future<ApiDropboxOauth2GetTokensOutput> genaiCreateOauth2DropboxTokens(ClientCon
             'redirect_url': SdkUtils.optional(redirectUrl)
           },
           operationId: 'genaiCreateOauth2DropboxTokens',
-          fromJsonRaw: (value) => ApiDropboxOauth2GetTokensOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDropboxOauth2GetTokensOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3299,14 +3587,16 @@ Future<ApiGenerateOauth2URLOutput> genaiGetOauth2Url(ClientConfig config,
           config: config,
           query: {'type': type, 'redirect_url': redirectUrl},
           operationId: 'genaiGetOauth2Url',
-          fromJsonRaw: (value) => ApiGenerateOauth2URLOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGenerateOauth2URLOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3322,14 +3612,16 @@ Future<ApiListOpenAIAPIKeysOutput> genaiListOpenaiApiKeys(ClientConfig config,
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListOpenaiApiKeys',
-          fromJsonRaw: (value) => ApiListOpenAIAPIKeysOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListOpenAIAPIKeysOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3348,14 +3640,16 @@ Future<ApiCreateOpenAIAPIKeyOutput> genaiCreateOpenaiApiKey(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiCreateOpenaiApiKey',
-          fromJsonRaw: (value) => ApiCreateOpenAIAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateOpenAIAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3365,20 +3659,22 @@ Future<ApiCreateOpenAIAPIKeyOutput> genaiCreateOpenaiApiKey(ClientConfig config,
 /// [apiKeyUuid] API key ID
 Future<ApiGetOpenAIAPIKeyOutput> genaiGetOpenaiApiKey(ClientConfig config,
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetOpenAIAPIKeyOutput>('GET',
+  return (await sdkRequest<ApiGetOpenAIAPIKeyOutput>(
+          'GET',
           '/v2/gen-ai/openai/keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiGetOpenaiApiKey',
-          fromJsonRaw: (value) => ApiGetOpenAIAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetOpenAIAPIKeyOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3394,7 +3690,8 @@ Future<ApiUpdateOpenAIAPIKeyOutput> genaiUpdateOpenaiApiKey(ClientConfig config,
     String? apiKeyUuid_2,
     String? name,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateOpenAIAPIKeyOutput>('PUT',
+  return (await sdkRequest<ApiUpdateOpenAIAPIKeyOutput>(
+          'PUT',
           '/v2/gen-ai/openai/keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
@@ -3404,14 +3701,16 @@ Future<ApiUpdateOpenAIAPIKeyOutput> genaiUpdateOpenaiApiKey(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiUpdateOpenaiApiKey',
-          fromJsonRaw: (value) => ApiUpdateOpenAIAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateOpenAIAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3421,20 +3720,22 @@ Future<ApiUpdateOpenAIAPIKeyOutput> genaiUpdateOpenaiApiKey(ClientConfig config,
 /// [apiKeyUuid] API key ID
 Future<ApiDeleteOpenAIAPIKeyOutput> genaiDeleteOpenaiApiKey(ClientConfig config,
     {required String apiKeyUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteOpenAIAPIKeyOutput>('DELETE',
+  return (await sdkRequest<ApiDeleteOpenAIAPIKeyOutput>(
+          'DELETE',
           '/v2/gen-ai/openai/keys'
               '/${SdkUtils.pathSegment('api_key_uuid', apiKeyUuid)}',
           config: config,
           operationId: 'genaiDeleteOpenaiApiKey',
-          fromJsonRaw: (value) => ApiDeleteOpenAIAPIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteOpenAIAPIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3446,25 +3747,27 @@ Future<ApiDeleteOpenAIAPIKeyOutput> genaiDeleteOpenaiApiKey(ClientConfig config,
 /// [uuid] Unique ID of OpenAI key
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiListAgentsByOpenAIKeyOutput>
-    genaiListAgentsByOpenaiKey(ClientConfig config,
-        {required String uuid,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
+Future<ApiListAgentsByOpenAIKeyOutput> genaiListAgentsByOpenaiKey(
+    ClientConfig config,
+    {required String uuid,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListAgentsByOpenAIKeyOutput>('GET',
           '/v2/gen-ai/openai/keys/${SdkUtils.pathSegment('uuid', uuid)}/agents',
           config: config,
           query: {'page': page, 'per_page': perPage},
           operationId: 'genaiListAgentsByOpenaiKey',
-          fromJsonRaw: (value) => ApiListAgentsByOpenAIKeyOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListAgentsByOpenAIKeyOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3484,14 +3787,16 @@ Future<ApiListRegionsOutput> genaiListDatacenterRegions(ClientConfig config,
             'serves_batch': servesBatch
           },
           operationId: 'genaiListDatacenterRegions',
-          fromJsonRaw: (value) => ApiListRegionsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListRegionsOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3508,15 +3813,15 @@ Future<ApiListRegionsOutput> genaiListDatacenterRegions(ClientConfig config,
 ///   (case-insensitive). Default. - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort
 ///   by creation date.
 /// [sortDirection] Sort direction. Defaults to ascending when unspecified.
-Future<ApiListScenarioLibraryOutput>
-    genaiListScenarioLibrary(ClientConfig config,
-        {int? page,
-        int? perPage,
-        String? category,
-        String? search,
-        GenaiListScenarioLibrarySortBy? sortBy,
-        GenaiListScenarioLibrarySortDirection? sortDirection,
-        RequestOptions? requestOptions}) async {
+Future<ApiListScenarioLibraryOutput> genaiListScenarioLibrary(
+    ClientConfig config,
+    {int? page,
+    int? perPage,
+    String? category,
+    String? search,
+    GenaiListScenarioLibrarySortBy? sortBy,
+    GenaiListScenarioLibrarySortDirection? sortDirection,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiListScenarioLibraryOutput>(
           'GET', '/v2/gen-ai/scenario_library',
           config: config,
@@ -3529,14 +3834,16 @@ Future<ApiListScenarioLibraryOutput>
             'sort_direction': sortDirection
           },
           operationId: 'genaiListScenarioLibrary',
-          fromJsonRaw: (value) => ApiListScenarioLibraryOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListScenarioLibraryOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3549,13 +3856,14 @@ Future<ApiListScenarioLibraryOutput>
 /// [libraryScenarioUuid_2] UUID of the library entry to copy.
 /// [name] Optional name for the new scenario set. Defaults to the library
 ///   entry's name when unset.
-Future<ApiCreateScenarioSetFromLibraryOutput>
-    genaiCreateScenarioSetFromLibrary(ClientConfig config,
-        {required String libraryScenarioUuid,
-        String? libraryScenarioUuid_2,
-        String? name,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiCreateScenarioSetFromLibraryOutput>('POST',
+Future<ApiCreateScenarioSetFromLibraryOutput> genaiCreateScenarioSetFromLibrary(
+    ClientConfig config,
+    {required String libraryScenarioUuid,
+    String? libraryScenarioUuid_2,
+    String? name,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiCreateScenarioSetFromLibraryOutput>(
+          'POST',
           '/v2/gen-ai/scenario_library'
               '/${SdkUtils.pathSegment('library_scenario_uuid', libraryScenarioUuid)}'
               '/create_scenario_set',
@@ -3565,14 +3873,17 @@ Future<ApiCreateScenarioSetFromLibraryOutput>
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiCreateScenarioSetFromLibrary',
-          fromJsonRaw: (value) => ApiCreateScenarioSetFromLibraryOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiCreateScenarioSetFromLibraryOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3591,16 +3902,17 @@ Future<ApiCreateScenarioSetFromLibraryOutput>
 ///   names sort last. - SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario
 ///   description (case-insensitive).
 /// [sortDirection] Sort direction. Defaults to ascending when unspecified.
-Future<ApiListScenariosOutput>
-    genaiListScenarioLibraryScenarios(ClientConfig config,
-        {required String libraryScenarioUuid,
-        int? page,
-        int? perPage,
-        String? search,
-        GenaiListScenarioLibraryScenariosSortBy? sortBy,
-        GenaiListScenarioLibraryScenariosSortDirection? sortDirection,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListScenariosOutput>('GET',
+Future<ApiListScenariosOutput> genaiListScenarioLibraryScenarios(
+    ClientConfig config,
+    {required String libraryScenarioUuid,
+    int? page,
+    int? perPage,
+    String? search,
+    GenaiListScenarioLibraryScenariosSortBy? sortBy,
+    GenaiListScenarioLibraryScenariosSortDirection? sortDirection,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListScenariosOutput>(
+          'GET',
           '/v2/gen-ai/scenario_library'
               '/${SdkUtils.pathSegment('library_scenario_uuid', libraryScenarioUuid)}'
               '/scenarios',
@@ -3613,14 +3925,16 @@ Future<ApiListScenariosOutput>
             'sort_direction': sortDirection
           },
           operationId: 'genaiListScenarioLibraryScenarios',
-          fromJsonRaw: (value) => ApiListScenariosOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListScenariosOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3673,14 +3987,16 @@ Future<ApiListScenarioSetsOutput> genaiListScenarioSets(ClientConfig config,
             'sort_direction': sortDirection
           },
           operationId: 'genaiListScenarioSets',
-          fromJsonRaw: (value) => ApiListScenarioSetsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListScenarioSetsOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3702,19 +4018,22 @@ Future<ApiCreateScenarioSetOutput> genaiCreateScenarioSet(ClientConfig config,
           'POST', '/v2/gen-ai/scenario_sets',
           config: config,
           body: {
-            'file_upload_scenario_set': SdkUtils.optional(fileUploadScenarioSet),
+            'file_upload_scenario_set':
+                SdkUtils.optional(fileUploadScenarioSet),
             'name': SdkUtils.optional(name),
             'scenarios': SdkUtils.optional(scenarios)
           },
           operationId: 'genaiCreateScenarioSet',
-          fromJsonRaw: (value) => ApiCreateScenarioSetOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateScenarioSetOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3724,21 +4043,26 @@ Future<ApiCreateScenarioSetOutput> genaiCreateScenarioSet(ClientConfig config,
 /// Set as `file_upload_scenario_set`.
 ///
 /// [files] A list of files to generate presigned URLs for.
-Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateScenarioSetUploadPresignedUrls(ClientConfig config,
-    {List<ApiPresignedUrlFile>? files, RequestOptions? requestOptions}) async {
+Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput>
+    genaiCreateScenarioSetUploadPresignedUrls(ClientConfig config,
+        {List<ApiPresignedUrlFile>? files,
+        RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateDataSourceFileUploadPresignedUrlsOutput>(
           'POST', '/v2/gen-ai/scenario_sets/file_upload_presigned_urls',
           config: config,
           body: {'files': SdkUtils.optional(files)},
           operationId: 'genaiCreateScenarioSetUploadPresignedUrls',
-          fromJsonRaw: (value) => ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiCreateDataSourceFileUploadPresignedUrlsOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3752,13 +4076,13 @@ Future<ApiCreateDataSourceFileUploadPresignedUrlsOutput> genaiCreateScenarioSetU
 /// [goalDescription] The goal that drives scenario generation.
 /// [name] The name of the scenario set to create.
 /// [numScenarios] Number of scenarios to generate. Defaults to 1 if unset.
-Future<ApiGenerateScenarioSetOutput>
-    genaiCreateGeneratedScenarioSet(ClientConfig config,
-        {String? generatorModelUuid,
-        String? goalDescription,
-        String? name,
-        int? numScenarios,
-        RequestOptions? requestOptions}) async {
+Future<ApiGenerateScenarioSetOutput> genaiCreateGeneratedScenarioSet(
+    ClientConfig config,
+    {String? generatorModelUuid,
+    String? goalDescription,
+    String? name,
+    int? numScenarios,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiGenerateScenarioSetOutput>(
           'POST', '/v2/gen-ai/scenario_sets/generate',
           config: config,
@@ -3769,14 +4093,16 @@ Future<ApiGenerateScenarioSetOutput>
             'num_scenarios': SdkUtils.optional(numScenarios)
           },
           operationId: 'genaiCreateGeneratedScenarioSet',
-          fromJsonRaw: (value) => ApiGenerateScenarioSetOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGenerateScenarioSetOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3786,20 +4112,22 @@ Future<ApiGenerateScenarioSetOutput>
 /// [scenarioSetUuid] UUID of the scenario set.
 Future<ApiGetScenarioSetOutput> genaiGetScenarioSet(ClientConfig config,
     {required String scenarioSetUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetScenarioSetOutput>('GET',
+  return (await sdkRequest<ApiGetScenarioSetOutput>(
+          'GET',
           '/v2/gen-ai/scenario_sets'
               '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
           config: config,
           operationId: 'genaiGetScenarioSet',
-          fromJsonRaw: (value) => ApiGetScenarioSetOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetScenarioSetOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3821,7 +4149,8 @@ Future<ApiUpdateScenarioSetOutput> genaiUpdateScenarioSet(ClientConfig config,
     String? scenarioSetUuid_2,
     List<ApiScenario>? scenarios,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateScenarioSetOutput>('PUT',
+  return (await sdkRequest<ApiUpdateScenarioSetOutput>(
+          'PUT',
           '/v2/gen-ai/scenario_sets'
               '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
           config: config,
@@ -3831,14 +4160,16 @@ Future<ApiUpdateScenarioSetOutput> genaiUpdateScenarioSet(ClientConfig config,
             'scenarios': SdkUtils.optional(scenarios)
           },
           operationId: 'genaiUpdateScenarioSet',
-          fromJsonRaw: (value) => ApiUpdateScenarioSetOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateScenarioSetOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3851,20 +4182,22 @@ Future<ApiUpdateScenarioSetOutput> genaiUpdateScenarioSet(ClientConfig config,
 ///   referenced by a simulation run cannot be deleted.
 Future<ApiDeleteScenarioSetOutput> genaiDeleteScenarioSet(ClientConfig config,
     {required String scenarioSetUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteScenarioSetOutput>('DELETE',
+  return (await sdkRequest<ApiDeleteScenarioSetOutput>(
+          'DELETE',
           '/v2/gen-ai/scenario_sets'
               '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}',
           config: config,
           operationId: 'genaiDeleteScenarioSet',
-          fromJsonRaw: (value) => ApiDeleteScenarioSetOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteScenarioSetOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3872,23 +4205,27 @@ Future<ApiDeleteScenarioSetOutput> genaiDeleteScenarioSet(ClientConfig config,
 /// `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/download_url`.
 ///
 /// [scenarioSetUuid] UUID of the scenario set.
-Future<ApiGetScenarioSetDownloadURLOutput> genaiGetScenarioSetDownloadUrl(ClientConfig config,
-    {required String scenarioSetUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetScenarioSetDownloadURLOutput>('GET',
+Future<ApiGetScenarioSetDownloadURLOutput> genaiGetScenarioSetDownloadUrl(
+    ClientConfig config,
+    {required String scenarioSetUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetScenarioSetDownloadURLOutput>(
+          'GET',
           '/v2/gen-ai/scenario_sets'
               '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
               '/download_url',
           config: config,
           operationId: 'genaiGetScenarioSetDownloadUrl',
-          fromJsonRaw: (value) => ApiGetScenarioSetDownloadURLOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetScenarioSetDownloadURLOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -3898,26 +4235,29 @@ Future<ApiGetScenarioSetDownloadURLOutput> genaiGetScenarioSetDownloadUrl(Client
 ///
 /// [scenarioSetUuid] UUID of the scenario set to duplicate.
 /// [scenarioSetUuid_2] UUID of the scenario set to duplicate.
-Future<ApiDuplicateScenarioSetOutput>
-    genaiCreateDuplicateScenarioSet(ClientConfig config,
-        {required String scenarioSetUuid,
-        String? scenarioSetUuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDuplicateScenarioSetOutput>('POST',
+Future<ApiDuplicateScenarioSetOutput> genaiCreateDuplicateScenarioSet(
+    ClientConfig config,
+    {required String scenarioSetUuid,
+    String? scenarioSetUuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiDuplicateScenarioSetOutput>(
+          'POST',
           '/v2/gen-ai/scenario_sets'
               '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
               '/duplicate',
           config: config,
           body: {'scenario_set_uuid': SdkUtils.optional(scenarioSetUuid_2)},
           operationId: 'genaiCreateDuplicateScenarioSet',
-          fromJsonRaw: (value) => ApiDuplicateScenarioSetOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDuplicateScenarioSetOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3944,7 +4284,8 @@ Future<ApiListScenariosOutput> genaiListScenarios(ClientConfig config,
     GenaiListScenariosSortBy? sortBy,
     GenaiListScenariosSortDirection? sortDirection,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListScenariosOutput>('GET',
+  return (await sdkRequest<ApiListScenariosOutput>(
+          'GET',
           '/v2/gen-ai/scenario_sets'
               '/${SdkUtils.pathSegment('scenario_set_uuid', scenarioSetUuid)}'
               '/scenarios',
@@ -3957,14 +4298,16 @@ Future<ApiListScenariosOutput> genaiListScenarios(ClientConfig config,
             'sort_direction': sortDirection
           },
           operationId: 'genaiListScenarios',
-          fromJsonRaw: (value) => ApiListScenariosOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListScenariosOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -3975,12 +4318,12 @@ Future<ApiListScenariosOutput> genaiListScenarios(ClientConfig config,
 ///   e.g. Monday begins with 1 )
 /// [knowledgeBaseUuid] Knowledge base uuid for which the schedule is created
 /// [time] Time of execution (HH:MM) UTC
-Future<ApiCreateScheduledIndexingOutput>
-    genaiCreateScheduledIndexing(ClientConfig config,
-        {List<int>? days,
-        String? knowledgeBaseUuid,
-        String? time,
-        RequestOptions? requestOptions}) async {
+Future<ApiCreateScheduledIndexingOutput> genaiCreateScheduledIndexing(
+    ClientConfig config,
+    {List<int>? days,
+    String? knowledgeBaseUuid,
+    String? time,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateScheduledIndexingOutput>(
           'POST', '/v2/gen-ai/scheduled-indexing',
           config: config,
@@ -3990,14 +4333,16 @@ Future<ApiCreateScheduledIndexingOutput>
             'time': SdkUtils.optional(time)
           },
           operationId: 'genaiCreateScheduledIndexing',
-          fromJsonRaw: (value) => ApiCreateScheduledIndexingOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateScheduledIndexingOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4006,43 +4351,50 @@ Future<ApiCreateScheduledIndexingOutput>
 /// `/v2/gen-ai/scheduled-indexing/knowledge-base/{knowledge_base_uuid}`.
 ///
 /// [knowledgeBaseUuid] UUID of the scheduled indexing entry
-Future<ApiGetScheduledIndexingOutput> genaiGetScheduledIndexing(ClientConfig config,
-    {required String knowledgeBaseUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetScheduledIndexingOutput>('GET',
+Future<ApiGetScheduledIndexingOutput> genaiGetScheduledIndexing(
+    ClientConfig config,
+    {required String knowledgeBaseUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetScheduledIndexingOutput>(
+          'GET',
           '/v2/gen-ai/scheduled-indexing/knowledge-base'
               '/${SdkUtils.pathSegment('knowledge_base_uuid', knowledgeBaseUuid)}',
           config: config,
           operationId: 'genaiGetScheduledIndexing',
-          fromJsonRaw: (value) => ApiGetScheduledIndexingOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetScheduledIndexingOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
 /// Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
 ///
 /// [uuid] UUID of the scheduled indexing
-Future<ApiDeleteScheduledIndexingOutput> genaiDeleteScheduledIndexing(ClientConfig config,
-    {required String uuid, RequestOptions? requestOptions}) async {
+Future<ApiDeleteScheduledIndexingOutput> genaiDeleteScheduledIndexing(
+    ClientConfig config,
+    {required String uuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiDeleteScheduledIndexingOutput>('DELETE',
           '/v2/gen-ai/scheduled-indexing/${SdkUtils.pathSegment('uuid', uuid)}',
           config: config,
           operationId: 'genaiDeleteScheduledIndexing',
-          fromJsonRaw: (value) => ApiDeleteScheduledIndexingOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteScheduledIndexingOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4094,14 +4446,16 @@ Future<ApiListSimulationRunsOutput> genaiListSimulationRuns(ClientConfig config,
             'sort_direction': sortDirection
           },
           operationId: 'genaiListSimulationRuns',
-          fromJsonRaw: (value) => ApiListSimulationRunsOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListSimulationRunsOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4130,18 +4484,18 @@ Future<ApiListSimulationRunsOutput> genaiListSimulationRuns(ClientConfig config,
 ///   temperature and max_tokens.
 /// [userSimulatorModelUuid] Optional model override for the user simulator.
 ///   Platform default when unset.
-Future<ApiCreateSimulationRunOutput>
-    genaiCreateSimulationRun(ClientConfig config,
-        {ApiCandidateAgentConfig? agentConfig,
-        ApiSimulationEvaluationConfig? evaluationConfig,
-        int? explorationBudget,
-        String? judgeModelUuid,
-        int? maxTurns,
-        String? name,
-        String? scenarioSetUuid,
-        Map<String, dynamic>? userSimulatorConfig,
-        String? userSimulatorModelUuid,
-        RequestOptions? requestOptions}) async {
+Future<ApiCreateSimulationRunOutput> genaiCreateSimulationRun(
+    ClientConfig config,
+    {ApiCandidateAgentConfig? agentConfig,
+    ApiSimulationEvaluationConfig? evaluationConfig,
+    int? explorationBudget,
+    String? judgeModelUuid,
+    int? maxTurns,
+    String? name,
+    String? scenarioSetUuid,
+    Map<String, dynamic>? userSimulatorConfig,
+    String? userSimulatorModelUuid,
+    RequestOptions? requestOptions}) async {
   return (await sdkRequest<ApiCreateSimulationRunOutput>(
           'POST', '/v2/gen-ai/simulation_runs',
           config: config,
@@ -4154,17 +4508,20 @@ Future<ApiCreateSimulationRunOutput>
             'name': SdkUtils.optional(name),
             'scenario_set_uuid': SdkUtils.optional(scenarioSetUuid),
             'user_simulator_config': SdkUtils.optional(userSimulatorConfig),
-            'user_simulator_model_uuid': SdkUtils.optional(userSimulatorModelUuid)
+            'user_simulator_model_uuid':
+                SdkUtils.optional(userSimulatorModelUuid)
           },
           operationId: 'genaiCreateSimulationRun',
-          fromJsonRaw: (value) => ApiCreateSimulationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCreateSimulationRunOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4174,20 +4531,22 @@ Future<ApiCreateSimulationRunOutput>
 /// [runUuid] UUID of the simulation run.
 Future<ApiGetSimulationRunOutput> genaiGetSimulationRun(ClientConfig config,
     {required String runUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetSimulationRunOutput>('GET',
+  return (await sdkRequest<ApiGetSimulationRunOutput>(
+          'GET',
           '/v2/gen-ai/simulation_runs'
               '/${SdkUtils.pathSegment('run_uuid', runUuid)}',
           config: config,
           operationId: 'genaiGetSimulationRun',
-          fromJsonRaw: (value) => ApiGetSimulationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetSimulationRunOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4198,13 +4557,14 @@ Future<ApiGetSimulationRunOutput> genaiGetSimulationRun(ClientConfig config,
 ///   `CreateSimulationRun` and listed via `ListSimulationRuns`.
 /// [name] The new name of the run.
 /// [runUuid_2] UUID of the run to update.
-Future<ApiUpdateSimulationRunOutput>
-    genaiUpdateSimulationRun(ClientConfig config,
-        {required String runUuid,
-        String? name,
-        String? runUuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateSimulationRunOutput>('PUT',
+Future<ApiUpdateSimulationRunOutput> genaiUpdateSimulationRun(
+    ClientConfig config,
+    {required String runUuid,
+    String? name,
+    String? runUuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiUpdateSimulationRunOutput>(
+          'PUT',
           '/v2/gen-ai/simulation_runs'
               '/${SdkUtils.pathSegment('run_uuid', runUuid)}',
           config: config,
@@ -4213,14 +4573,16 @@ Future<ApiUpdateSimulationRunOutput>
             'run_uuid': SdkUtils.optional(runUuid_2)
           },
           operationId: 'genaiUpdateSimulationRun',
-          fromJsonRaw: (value) => ApiUpdateSimulationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiUpdateSimulationRunOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4233,22 +4595,26 @@ Future<ApiUpdateSimulationRunOutput>
 /// [runUuid] UUID of the simulation run to delete. The run must be in a
 ///   terminal status. For runs still in progress, cancel the run first, then
 ///   retry the delete.
-Future<ApiDeleteSimulationRunOutput> genaiDeleteSimulationRun(ClientConfig config,
-    {required String runUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteSimulationRunOutput>('DELETE',
+Future<ApiDeleteSimulationRunOutput> genaiDeleteSimulationRun(
+    ClientConfig config,
+    {required String runUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiDeleteSimulationRunOutput>(
+          'DELETE',
           '/v2/gen-ai/simulation_runs'
               '/${SdkUtils.pathSegment('run_uuid', runUuid)}',
           config: config,
           operationId: 'genaiDeleteSimulationRun',
-          fromJsonRaw: (value) => ApiDeleteSimulationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiDeleteSimulationRunOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4258,25 +4624,28 @@ Future<ApiDeleteSimulationRunOutput> genaiDeleteSimulationRun(ClientConfig confi
 ///   `CreateSimulationRun` and listed via `ListSimulationRuns`. The run must be
 ///   in a non-terminal status; already-terminal runs return an error.
 /// [runUuid_2] UUID of the run to cancel.
-Future<ApiCancelSimulationRunOutput>
-    genaiPatchCancelSimulationRun(ClientConfig config,
-        {required String runUuid,
-        String? runUuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiCancelSimulationRunOutput>('PATCH',
+Future<ApiCancelSimulationRunOutput> genaiPatchCancelSimulationRun(
+    ClientConfig config,
+    {required String runUuid,
+    String? runUuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiCancelSimulationRunOutput>(
+          'PATCH',
           '/v2/gen-ai/simulation_runs'
               '/${SdkUtils.pathSegment('run_uuid', runUuid)}/cancel',
           config: config,
           body: {'run_uuid': SdkUtils.optional(runUuid_2)},
           operationId: 'genaiPatchCancelSimulationRun',
-          fromJsonRaw: (value) => ApiCancelSimulationRunOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiCancelSimulationRunOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4310,19 +4679,20 @@ Future<ApiCancelSimulationRunOutput>
 ///   status using lifecycle order. - SIMULATION_EPISODE_SORT_FIELD_VERDICT: Sort
 ///   by verdict (nulls last).
 /// [sortDirection] Sort direction. Defaults to ascending when unspecified.
-Future<ApiListSimulationEpisodesOutput>
-    genaiListSimulationEpisodes(ClientConfig config,
-        {required String runUuid,
-        String? scenarioUuid,
-        int? page,
-        int? perPage,
-        List<GenaiListSimulationEpisodesStatus>? statuses,
-        List<GenaiListSimulationEpisodesVerdict>? verdicts,
-        String? search,
-        GenaiListSimulationEpisodesSortBy? sortBy,
-        GenaiListSimulationEpisodesSortDirection? sortDirection,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListSimulationEpisodesOutput>('GET',
+Future<ApiListSimulationEpisodesOutput> genaiListSimulationEpisodes(
+    ClientConfig config,
+    {required String runUuid,
+    String? scenarioUuid,
+    int? page,
+    int? perPage,
+    List<GenaiListSimulationEpisodesStatus>? statuses,
+    List<GenaiListSimulationEpisodesVerdict>? verdicts,
+    String? search,
+    GenaiListSimulationEpisodesSortBy? sortBy,
+    GenaiListSimulationEpisodesSortDirection? sortDirection,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListSimulationEpisodesOutput>(
+          'GET',
           '/v2/gen-ai/simulation_runs'
               '/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes',
           config: config,
@@ -4337,14 +4707,16 @@ Future<ApiListSimulationEpisodesOutput>
             'sort_direction': sortDirection
           },
           operationId: 'genaiListSimulationEpisodes',
-          fromJsonRaw: (value) => ApiListSimulationEpisodesOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListSimulationEpisodesOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4353,26 +4725,28 @@ Future<ApiListSimulationEpisodesOutput>
 ///
 /// [runUuid] UUID of the run the episode belongs to.
 /// [episodeUuid] UUID of the episode.
-Future<ApiGetSimulationEpisodeOutput>
-    genaiGetSimulationEpisode(ClientConfig config,
-        {required String runUuid,
-        required String episodeUuid,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetSimulationEpisodeOutput>('GET',
+Future<ApiGetSimulationEpisodeOutput> genaiGetSimulationEpisode(
+    ClientConfig config,
+    {required String runUuid,
+    required String episodeUuid,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiGetSimulationEpisodeOutput>(
+          'GET',
           '/v2/gen-ai/simulation_runs'
               '/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
               '/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}',
           config: config,
           operationId: 'genaiGetSimulationEpisode',
-          fromJsonRaw: (value) => ApiGetSimulationEpisodeOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiGetSimulationEpisodeOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4387,21 +4761,24 @@ Future<ApiGetSimulationEpisodeTrajectoryOutput>
         {required String runUuid,
         required String episodeUuid,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetSimulationEpisodeTrajectoryOutput>('GET',
+  return (await sdkRequest<ApiGetSimulationEpisodeTrajectoryOutput>(
+          'GET',
           '/v2/gen-ai/simulation_runs'
               '/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
               '/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}/trajectory',
           config: config,
           operationId: 'genaiGetSimulationEpisodeTrajectory',
-          fromJsonRaw: (value) => ApiGetSimulationEpisodeTrajectoryOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetSimulationEpisodeTrajectoryOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4415,21 +4792,24 @@ Future<ApiGetSimulationEpisodeTrajectoryURLOutput>
         {required String runUuid,
         required String episodeUuid,
         RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetSimulationEpisodeTrajectoryURLOutput>('GET',
+  return (await sdkRequest<ApiGetSimulationEpisodeTrajectoryURLOutput>(
+          'GET',
           '/v2/gen-ai/simulation_runs'
               '/${SdkUtils.pathSegment('run_uuid', runUuid)}/episodes'
               '/${SdkUtils.pathSegment('episode_uuid', episodeUuid)}/trajectory_url',
           config: config,
           operationId: 'genaiGetSimulationEpisodeTrajectoryUrl',
-          fromJsonRaw: (value) => ApiGetSimulationEpisodeTrajectoryURLOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetSimulationEpisodeTrajectoryURLOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4440,15 +4820,16 @@ Future<ApiListWorkspacesOutput> genaiListWorkspaces(ClientConfig config,
           'GET', '/v2/gen-ai/workspaces',
           config: config,
           operationId: 'genaiListWorkspaces',
-          fromJsonRaw: (value) => ApiListWorkspacesOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListWorkspacesOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4472,14 +4853,16 @@ Future<ApiCreateWorkspaceOutput> genaiCreateWorkspace(ClientConfig config,
             'name': SdkUtils.optional(name)
           },
           operationId: 'genaiCreateWorkspace',
-          fromJsonRaw: (value) => ApiCreateWorkspaceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiCreateWorkspaceOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4490,20 +4873,22 @@ Future<ApiCreateWorkspaceOutput> genaiCreateWorkspace(ClientConfig config,
 /// [workspaceUuid] Workspace UUID.
 Future<ApiGetWorkspaceOutput> genaiGetWorkspace(ClientConfig config,
     {required String workspaceUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiGetWorkspaceOutput>('GET',
+  return (await sdkRequest<ApiGetWorkspaceOutput>(
+          'GET',
           '/v2/gen-ai/workspaces'
               '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
           config: config,
           operationId: 'genaiGetWorkspace',
-          fromJsonRaw: (value) => ApiGetWorkspaceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiGetWorkspaceOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4520,7 +4905,8 @@ Future<ApiUpdateWorkspaceOutput> genaiUpdateWorkspace(ClientConfig config,
     String? name,
     String? workspaceUuid_2,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiUpdateWorkspaceOutput>('PUT',
+  return (await sdkRequest<ApiUpdateWorkspaceOutput>(
+          'PUT',
           '/v2/gen-ai/workspaces'
               '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
           config: config,
@@ -4530,14 +4916,16 @@ Future<ApiUpdateWorkspaceOutput> genaiUpdateWorkspace(ClientConfig config,
             'workspace_uuid': SdkUtils.optional(workspaceUuid_2)
           },
           operationId: 'genaiUpdateWorkspace',
-          fromJsonRaw: (value) => ApiUpdateWorkspaceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiUpdateWorkspaceOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4547,20 +4935,22 @@ Future<ApiUpdateWorkspaceOutput> genaiUpdateWorkspace(ClientConfig config,
 /// [workspaceUuid] Workspace UUID.
 Future<ApiDeleteWorkspaceOutput> genaiDeleteWorkspace(ClientConfig config,
     {required String workspaceUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiDeleteWorkspaceOutput>('DELETE',
+  return (await sdkRequest<ApiDeleteWorkspaceOutput>(
+          'DELETE',
           '/v2/gen-ai/workspaces'
               '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}',
           config: config,
           operationId: 'genaiDeleteWorkspace',
-          fromJsonRaw: (value) => ApiDeleteWorkspaceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiDeleteWorkspaceOutput.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -4570,14 +4960,15 @@ Future<ApiDeleteWorkspaceOutput> genaiDeleteWorkspace(ClientConfig config,
 /// [onlyDeployed] Only list agents that are deployed.
 /// [page] Page number.
 /// [perPage] Items per page.
-Future<ApiListAgentsByWorkspaceOutput>
-    genaiListAgentsByWorkspace(ClientConfig config,
-        {required String workspaceUuid,
-        bool? onlyDeployed,
-        int? page,
-        int? perPage,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListAgentsByWorkspaceOutput>('GET',
+Future<ApiListAgentsByWorkspaceOutput> genaiListAgentsByWorkspace(
+    ClientConfig config,
+    {required String workspaceUuid,
+    bool? onlyDeployed,
+    int? page,
+    int? perPage,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListAgentsByWorkspaceOutput>(
+          'GET',
           '/v2/gen-ai/workspaces'
               '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}/agents',
           config: config,
@@ -4587,14 +4978,16 @@ Future<ApiListAgentsByWorkspaceOutput>
             'per_page': perPage
           },
           operationId: 'genaiListAgentsByWorkspace',
-          fromJsonRaw: (value) => ApiListAgentsByWorkspaceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiListAgentsByWorkspaceOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4604,13 +4997,14 @@ Future<ApiListAgentsByWorkspaceOutput>
 /// [workspaceUuid] Workspace uuid to move agents to
 /// [agentUuids] Agent uuids
 /// [workspaceUuid_2] Workspace uuid to move agents to
-Future<ApiMoveAgentsToWorkspaceOutput>
-    genaiUpdateAgentsWorkspace(ClientConfig config,
-        {required String workspaceUuid,
-        List<String>? agentUuids,
-        String? workspaceUuid_2,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiMoveAgentsToWorkspaceOutput>('PUT',
+Future<ApiMoveAgentsToWorkspaceOutput> genaiUpdateAgentsWorkspace(
+    ClientConfig config,
+    {required String workspaceUuid,
+    List<String>? agentUuids,
+    String? workspaceUuid_2,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiMoveAgentsToWorkspaceOutput>(
+          'PUT',
           '/v2/gen-ai/workspaces'
               '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}/agents',
           config: config,
@@ -4619,14 +5013,16 @@ Future<ApiMoveAgentsToWorkspaceOutput>
             'workspace_uuid': SdkUtils.optional(workspaceUuid_2)
           },
           operationId: 'genaiUpdateAgentsWorkspace',
-          fromJsonRaw: (value) => ApiMoveAgentsToWorkspaceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ApiMoveAgentsToWorkspaceOutput.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -4635,22 +5031,26 @@ Future<ApiMoveAgentsToWorkspaceOutput>
 /// `/v2/gen-ai/workspaces/{workspace_uuid}/evaluation_test_cases`.
 ///
 /// [workspaceUuid] Workspace UUID.
-Future<ApiListEvaluationTestCasesByWorkspaceOutput> genaiListEvaluationTestCasesByWorkspace(ClientConfig config,
-    {required String workspaceUuid, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ApiListEvaluationTestCasesByWorkspaceOutput>('GET',
+Future<ApiListEvaluationTestCasesByWorkspaceOutput>
+    genaiListEvaluationTestCasesByWorkspace(ClientConfig config,
+        {required String workspaceUuid, RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ApiListEvaluationTestCasesByWorkspaceOutput>(
+          'GET',
           '/v2/gen-ai/workspaces'
               '/${SdkUtils.pathSegment('workspace_uuid', workspaceUuid)}'
               '/evaluation_test_cases',
           config: config,
           operationId: 'genaiListEvaluationTestCasesByWorkspace',
-          fromJsonRaw: (value) => ApiListEvaluationTestCasesByWorkspaceOutput.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApiListEvaluationTestCasesByWorkspaceOutput.fromJson(
+                  value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

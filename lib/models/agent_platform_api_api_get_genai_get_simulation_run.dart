@@ -7,6 +7,7 @@ part of 'agent_platform_api_api_get.dart';
 class ApiGetSimulationRunOutput implements SdkJsonModel {
   /// Per-scenario breakdown of episode outcomes, aggregated from episode rows.
   final List<ApiSimulationScenarioResult>? scenarioResults;
+
   /// One execution of a scenario set against a candidate agent.
   final ApiSimulationRun? simulationRun;
 
@@ -20,26 +21,37 @@ class ApiGetSimulationRunOutput implements SdkJsonModel {
   ApiGetSimulationRunOutput _copyWith({
     Object? scenarioResults = sdkOmittedValue,
     Object? simulationRun = sdkOmittedValue,
-  }) => ApiGetSimulationRunOutput(
-    scenarioResults: identical(
-      scenarioResults,
-      sdkOmittedValue,
-    ) ? this.scenarioResults : scenarioResults as List<ApiSimulationScenarioResult>?,
-    simulationRun: identical(simulationRun, sdkOmittedValue) ? this.simulationRun : simulationRun as ApiSimulationRun?,
-  );
+  }) =>
+      ApiGetSimulationRunOutput(
+        scenarioResults: identical(
+          scenarioResults,
+          sdkOmittedValue,
+        )
+            ? this.scenarioResults
+            : scenarioResults as List<ApiSimulationScenarioResult>?,
+        simulationRun: identical(simulationRun, sdkOmittedValue)
+            ? this.simulationRun
+            : simulationRun as ApiSimulationRun?,
+      );
 
-  factory ApiGetSimulationRunOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetSimulationRunOutput(
-    scenarioResults: (json['scenario_results'] as List?)?.map(
-      (e) => ApiSimulationScenarioResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    simulationRun: json['simulation_run'] != null ? ApiSimulationRun.fromJson(
-      json['simulation_run'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiGetSimulationRunOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetSimulationRunOutput(
+            scenarioResults: (json['scenario_results'] as List?)
+                ?.map((e) => ApiSimulationScenarioResult.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            simulationRun: json['simulation_run'] != null
+                ? ApiSimulationRun.fromJson(
+                    json['simulation_run'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (scenarioResults case final value?) 'scenario_results': value.map((item) => item.toJson()).toList(),
-    if (simulationRun case final value?) 'simulation_run': value.toJson(),
-  };
+        if (scenarioResults case final value?)
+          'scenario_results': value.map((item) => item.toJson()).toList(),
+        if (simulationRun case final value?) 'simulation_run': value.toJson(),
+      };
 }

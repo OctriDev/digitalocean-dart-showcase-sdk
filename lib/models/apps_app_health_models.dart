@@ -17,44 +17,60 @@ class AppHealth implements SdkJsonModel {
   AppHealth _copyWith({
     Object? components = sdkOmittedValue,
     Object? functionsComponents = sdkOmittedValue,
-  }) => AppHealth(
-    components: identical(components, sdkOmittedValue) ? this.components : components as List<AppComponentHealth>?,
-    functionsComponents: identical(
-      functionsComponents,
-      sdkOmittedValue,
-    ) ? this.functionsComponents : functionsComponents as List<AppFunctionsComponentHealth>?,
-  );
+  }) =>
+      AppHealth(
+        components: identical(components, sdkOmittedValue)
+            ? this.components
+            : components as List<AppComponentHealth>?,
+        functionsComponents: identical(
+          functionsComponents,
+          sdkOmittedValue,
+        )
+            ? this.functionsComponents
+            : functionsComponents as List<AppFunctionsComponentHealth>?,
+      );
 
-  factory AppHealth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppHealth(
-    components: (json['components'] as List?)?.map(
-      (e) => AppComponentHealth.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    functionsComponents: (json['functions_components'] as List?)?.map(
-      (e) => AppFunctionsComponentHealth.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AppHealth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppHealth(
+        components: (json['components'] as List?)
+            ?.map((e) => AppComponentHealth.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        functionsComponents: (json['functions_components'] as List?)
+            ?.map((e) =>
+                AppFunctionsComponentHealth.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (components case final value?) 'components': value.map((item) => item.toJson()).toList(),
-    if (functionsComponents case final value?) 'functions_components': value.map((item) => item.toJson()).toList(),
-  };
+        if (components case final value?)
+          'components': value.map((item) => item.toJson()).toList(),
+        if (functionsComponents case final value?)
+          'functions_components': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AppHealthCheckSpec implements SdkJsonModel {
   /// The number of failed health checks before considered unhealthy.
   final int? failureThreshold;
+
   /// The port on which the health check will be performed.
   final int? port;
+
   /// The route path used for the HTTP health check ping. If not set, the HTTP health check will be disabled and a TCP
   /// health check used instead.
   final String? httpPath;
+
   /// The number of seconds to wait before beginning health checks.
   final int? initialDelaySeconds;
+
   /// The number of seconds to wait between health checks.
   final int? periodSeconds;
+
   /// The number of successful health checks before considered healthy.
   final int? successThreshold;
+
   /// The number of seconds after which the check times out.
   final int? timeoutSeconds;
 
@@ -86,39 +102,57 @@ class AppHealthCheckSpec implements SdkJsonModel {
     Object? periodSeconds = sdkOmittedValue,
     Object? successThreshold = sdkOmittedValue,
     Object? timeoutSeconds = sdkOmittedValue,
-  }) => AppHealthCheckSpec(
-    failureThreshold: identical(failureThreshold, sdkOmittedValue) ? this.failureThreshold : failureThreshold as int?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    httpPath: identical(httpPath, sdkOmittedValue) ? this.httpPath : httpPath as String?,
-    initialDelaySeconds: identical(
-      initialDelaySeconds,
-      sdkOmittedValue,
-    ) ? this.initialDelaySeconds : initialDelaySeconds as int?,
-    periodSeconds: identical(periodSeconds, sdkOmittedValue) ? this.periodSeconds : periodSeconds as int?,
-    successThreshold: identical(successThreshold, sdkOmittedValue) ? this.successThreshold : successThreshold as int?,
-    timeoutSeconds: identical(timeoutSeconds, sdkOmittedValue) ? this.timeoutSeconds : timeoutSeconds as int?,
-  );
+  }) =>
+      AppHealthCheckSpec(
+        failureThreshold: identical(failureThreshold, sdkOmittedValue)
+            ? this.failureThreshold
+            : failureThreshold as int?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        httpPath: identical(httpPath, sdkOmittedValue)
+            ? this.httpPath
+            : httpPath as String?,
+        initialDelaySeconds: identical(
+          initialDelaySeconds,
+          sdkOmittedValue,
+        )
+            ? this.initialDelaySeconds
+            : initialDelaySeconds as int?,
+        periodSeconds: identical(periodSeconds, sdkOmittedValue)
+            ? this.periodSeconds
+            : periodSeconds as int?,
+        successThreshold: identical(successThreshold, sdkOmittedValue)
+            ? this.successThreshold
+            : successThreshold as int?,
+        timeoutSeconds: identical(timeoutSeconds, sdkOmittedValue)
+            ? this.timeoutSeconds
+            : timeoutSeconds as int?,
+      );
 
-  factory AppHealthCheckSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppHealthCheckSpec(
-    failureThreshold: (json['failure_threshold'] as num?)?.toInt(),
-    port: (json['port'] as num?)?.toInt(),
-    httpPath: json['http_path'] as String?,
-    initialDelaySeconds: (json['initial_delay_seconds'] as num?)?.toInt(),
-    periodSeconds: (json['period_seconds'] as num?)?.toInt(),
-    successThreshold: (json['success_threshold'] as num?)?.toInt(),
-    timeoutSeconds: (json['timeout_seconds'] as num?)?.toInt(),
-  ), json);
+  factory AppHealthCheckSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppHealthCheckSpec(
+            failureThreshold: (json['failure_threshold'] as num?)?.toInt(),
+            port: (json['port'] as num?)?.toInt(),
+            httpPath: json['http_path'] as String?,
+            initialDelaySeconds:
+                (json['initial_delay_seconds'] as num?)?.toInt(),
+            periodSeconds: (json['period_seconds'] as num?)?.toInt(),
+            successThreshold: (json['success_threshold'] as num?)?.toInt(),
+            timeoutSeconds: (json['timeout_seconds'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (failureThreshold case final value?) 'failure_threshold': value,
-    if (port case final value?) 'port': value,
-    if (httpPath case final value?) 'http_path': value,
-    if (initialDelaySeconds case final value?) 'initial_delay_seconds': value,
-    if (periodSeconds case final value?) 'period_seconds': value,
-    if (successThreshold case final value?) 'success_threshold': value,
-    if (timeoutSeconds case final value?) 'timeout_seconds': value,
-  };
+        if (failureThreshold case final value?) 'failure_threshold': value,
+        if (port case final value?) 'port': value,
+        if (httpPath case final value?) 'http_path': value,
+        if (initialDelaySeconds case final value?)
+          'initial_delay_seconds': value,
+        if (periodSeconds case final value?) 'period_seconds': value,
+        if (successThreshold case final value?) 'success_threshold': value,
+        if (timeoutSeconds case final value?) 'timeout_seconds': value,
+      };
 }
 
 class AppHealthResponse implements SdkJsonModel {
@@ -128,16 +162,24 @@ class AppHealthResponse implements SdkJsonModel {
 
   AppHealthResponse Function({AppHealth? appHealth}) get copyWith => _copyWith;
 
-  AppHealthResponse _copyWith({Object? appHealth = sdkOmittedValue}) => AppHealthResponse(
-    appHealth: identical(appHealth, sdkOmittedValue) ? this.appHealth : appHealth as AppHealth?,
-  );
+  AppHealthResponse _copyWith({Object? appHealth = sdkOmittedValue}) =>
+      AppHealthResponse(
+        appHealth: identical(appHealth, sdkOmittedValue)
+            ? this.appHealth
+            : appHealth as AppHealth?,
+      );
 
-  factory AppHealthResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppHealthResponse(
-    appHealth: json['app_health'] != null ? AppHealth.fromJson(json['app_health'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AppHealthResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppHealthResponse(
+            appHealth: json['app_health'] != null
+                ? AppHealth.fromJson(json['app_health'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (appHealth case final value?) 'app_health': value.toJson(),
-  };
+        if (appHealth case final value?) 'app_health': value.toJson(),
+      };
 }

@@ -10,25 +10,33 @@ class AppsAlertResponse implements SdkJsonModel {
 
   AppsAlertResponse Function({AppAlert? alert}) get copyWith => _copyWith;
 
-  AppsAlertResponse _copyWith({Object? alert = sdkOmittedValue}) => AppsAlertResponse(
-    alert: identical(alert, sdkOmittedValue) ? this.alert : alert as AppAlert?,
-  );
+  AppsAlertResponse _copyWith({Object? alert = sdkOmittedValue}) =>
+      AppsAlertResponse(
+        alert:
+            identical(alert, sdkOmittedValue) ? this.alert : alert as AppAlert?,
+      );
 
-  factory AppsAlertResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsAlertResponse(
-    alert: json['alert'] != null ? AppAlert.fromJson(json['alert'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AppsAlertResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsAlertResponse(
+            alert: json['alert'] != null
+                ? AppAlert.fromJson(json['alert'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (alert case final value?) 'alert': value.toJson(),
-  };
+        if (alert case final value?) 'alert': value.toJson(),
+      };
 }
 
 class AppsAssignAppAlertDestinationsRequest implements SdkJsonModel {
   final List<String>? emails;
   final List<AppAlertSlackWebhook>? slackWebhooks;
 
-  const AppsAssignAppAlertDestinationsRequest({this.emails, this.slackWebhooks});
+  const AppsAssignAppAlertDestinationsRequest(
+      {this.emails, this.slackWebhooks});
 
   AppsAssignAppAlertDestinationsRequest Function({
     List<String>? emails,
@@ -38,25 +46,35 @@ class AppsAssignAppAlertDestinationsRequest implements SdkJsonModel {
   AppsAssignAppAlertDestinationsRequest _copyWith({
     Object? emails = sdkOmittedValue,
     Object? slackWebhooks = sdkOmittedValue,
-  }) => AppsAssignAppAlertDestinationsRequest(
-    emails: identical(emails, sdkOmittedValue) ? this.emails : emails as List<String>?,
-    slackWebhooks: identical(
-      slackWebhooks,
-      sdkOmittedValue,
-    ) ? this.slackWebhooks : slackWebhooks as List<AppAlertSlackWebhook>?,
-  );
+  }) =>
+      AppsAssignAppAlertDestinationsRequest(
+        emails: identical(emails, sdkOmittedValue)
+            ? this.emails
+            : emails as List<String>?,
+        slackWebhooks: identical(
+          slackWebhooks,
+          sdkOmittedValue,
+        )
+            ? this.slackWebhooks
+            : slackWebhooks as List<AppAlertSlackWebhook>?,
+      );
 
-  factory AppsAssignAppAlertDestinationsRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsAssignAppAlertDestinationsRequest(
-    emails: (json['emails'] as List?)?.map((e) => e as String).toList(),
-    slackWebhooks: (json['slack_webhooks'] as List?)?.map(
-      (e) => AppAlertSlackWebhook.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AppsAssignAppAlertDestinationsRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsAssignAppAlertDestinationsRequest(
+            emails: (json['emails'] as List?)?.map((e) => e as String).toList(),
+            slackWebhooks: (json['slack_webhooks'] as List?)
+                ?.map((e) =>
+                    AppAlertSlackWebhook.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (emails case final value?) 'emails': value,
-    if (slackWebhooks case final value?) 'slack_webhooks': value.map((item) => item.toJson()).toList(),
-  };
+        if (emails case final value?) 'emails': value,
+        if (slackWebhooks case final value?)
+          'slack_webhooks': value.map((item) => item.toJson()).toList(),
+      };
 }

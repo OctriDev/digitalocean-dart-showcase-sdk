@@ -7,16 +7,22 @@ part of 'agent_platform_api_api_link.dart';
 class ApiLinkAgentFunctionInputPublic implements SdkJsonModel {
   /// Agent id
   final String? agentUuid;
+
   /// Function description
   final String? description;
+
   /// The name of the function in the DigitalOcean functions platform
   final String? faasName;
+
   /// The namespace of the function in the DigitalOcean functions platform
   final String? faasNamespace;
+
   /// Function name
   final String? functionName;
+
   /// Describe the input schema for the function so the agent may call it
   final Map<String, dynamic>? inputSchema;
+
   /// Describe the output schema for the function so the agent handle its response
   final Map<String, dynamic>? outputSchema;
 
@@ -48,37 +54,58 @@ class ApiLinkAgentFunctionInputPublic implements SdkJsonModel {
     Object? functionName = sdkOmittedValue,
     Object? inputSchema = sdkOmittedValue,
     Object? outputSchema = sdkOmittedValue,
-  }) => ApiLinkAgentFunctionInputPublic(
-    agentUuid: identical(agentUuid, sdkOmittedValue) ? this.agentUuid : agentUuid as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    faasName: identical(faasName, sdkOmittedValue) ? this.faasName : faasName as String?,
-    faasNamespace: identical(faasNamespace, sdkOmittedValue) ? this.faasNamespace : faasNamespace as String?,
-    functionName: identical(functionName, sdkOmittedValue) ? this.functionName : functionName as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, dynamic>?,
-    outputSchema: identical(outputSchema, sdkOmittedValue) ? this.outputSchema : outputSchema as Map<String, dynamic>?,
-  );
+  }) =>
+      ApiLinkAgentFunctionInputPublic(
+        agentUuid: identical(agentUuid, sdkOmittedValue)
+            ? this.agentUuid
+            : agentUuid as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        faasName: identical(faasName, sdkOmittedValue)
+            ? this.faasName
+            : faasName as String?,
+        faasNamespace: identical(faasNamespace, sdkOmittedValue)
+            ? this.faasNamespace
+            : faasNamespace as String?,
+        functionName: identical(functionName, sdkOmittedValue)
+            ? this.functionName
+            : functionName as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, dynamic>?,
+        outputSchema: identical(outputSchema, sdkOmittedValue)
+            ? this.outputSchema
+            : outputSchema as Map<String, dynamic>?,
+      );
 
   factory ApiLinkAgentFunctionInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiLinkAgentFunctionInputPublic(
-    agentUuid: json['agent_uuid'] as String?,
-    description: json['description'] as String?,
-    faasName: json['faas_name'] as String?,
-    faasNamespace: json['faas_namespace'] as String?,
-    functionName: json['function_name'] as String?,
-    inputSchema: json['input_schema'] == null ? null : json['input_schema'] as Map<String, dynamic>,
-    outputSchema: json['output_schema'] == null ? null : json['output_schema'] as Map<String, dynamic>,
-  ), json);
+      sdkKeepRawJson(
+          ApiLinkAgentFunctionInputPublic(
+            agentUuid: json['agent_uuid'] as String?,
+            description: json['description'] as String?,
+            faasName: json['faas_name'] as String?,
+            faasNamespace: json['faas_namespace'] as String?,
+            functionName: json['function_name'] as String?,
+            inputSchema: json['input_schema'] == null
+                ? null
+                : json['input_schema'] as Map<String, dynamic>,
+            outputSchema: json['output_schema'] == null
+                ? null
+                : json['output_schema'] as Map<String, dynamic>,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuid case final value?) 'agent_uuid': value,
-    if (description case final value?) 'description': value,
-    if (faasName case final value?) 'faas_name': value,
-    if (faasNamespace case final value?) 'faas_namespace': value,
-    if (functionName case final value?) 'function_name': value,
-    if (inputSchema case final value?) 'input_schema': value,
-    if (outputSchema case final value?) 'output_schema': value,
-  };
+        if (agentUuid case final value?) 'agent_uuid': value,
+        if (description case final value?) 'description': value,
+        if (faasName case final value?) 'faas_name': value,
+        if (faasNamespace case final value?) 'faas_namespace': value,
+        if (functionName case final value?) 'function_name': value,
+        if (inputSchema case final value?) 'input_schema': value,
+        if (outputSchema case final value?) 'output_schema': value,
+      };
 }
 
 /// Information about a newly function linked agent
@@ -88,20 +115,28 @@ class ApiLinkAgentFunctionOutput implements SdkJsonModel {
 
   const ApiLinkAgentFunctionOutput({this.agent});
 
-  ApiLinkAgentFunctionOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
+  ApiLinkAgentFunctionOutput Function({ApiAgent? agent}) get copyWith =>
+      _copyWith;
 
-  ApiLinkAgentFunctionOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiLinkAgentFunctionOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiLinkAgentFunctionOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiLinkAgentFunctionOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
-  factory ApiLinkAgentFunctionOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiLinkAgentFunctionOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiLinkAgentFunctionOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiLinkAgentFunctionOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }
 
 /// Information about an updated agent
@@ -111,26 +146,35 @@ class ApiLinkAgentGuardrailOutput implements SdkJsonModel {
 
   const ApiLinkAgentGuardrailOutput({this.agent});
 
-  ApiLinkAgentGuardrailOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
+  ApiLinkAgentGuardrailOutput Function({ApiAgent? agent}) get copyWith =>
+      _copyWith;
 
-  ApiLinkAgentGuardrailOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiLinkAgentGuardrailOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiLinkAgentGuardrailOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiLinkAgentGuardrailOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
-  factory ApiLinkAgentGuardrailOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiLinkAgentGuardrailOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiLinkAgentGuardrailOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiLinkAgentGuardrailOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }
 
 /// Information about linking an agent to a guardrail
 class ApiLinkAgentGuardrailsInputPublic implements SdkJsonModel {
   /// The UUID of the agent.
   final String? agentUuid;
+
   /// The list of guardrails to attach.
   final List<ApiAgentGuardrailInput>? guardrails;
 
@@ -144,24 +188,34 @@ class ApiLinkAgentGuardrailsInputPublic implements SdkJsonModel {
   ApiLinkAgentGuardrailsInputPublic _copyWith({
     Object? agentUuid = sdkOmittedValue,
     Object? guardrails = sdkOmittedValue,
-  }) => ApiLinkAgentGuardrailsInputPublic(
-    agentUuid: identical(agentUuid, sdkOmittedValue) ? this.agentUuid : agentUuid as String?,
-    guardrails: identical(guardrails, sdkOmittedValue) ? this.guardrails : guardrails as List<ApiAgentGuardrailInput>?,
-  );
+  }) =>
+      ApiLinkAgentGuardrailsInputPublic(
+        agentUuid: identical(agentUuid, sdkOmittedValue)
+            ? this.agentUuid
+            : agentUuid as String?,
+        guardrails: identical(guardrails, sdkOmittedValue)
+            ? this.guardrails
+            : guardrails as List<ApiAgentGuardrailInput>?,
+      );
 
-  factory ApiLinkAgentGuardrailsInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiLinkAgentGuardrailsInputPublic(
-    agentUuid: json['agent_uuid'] as String?,
-    guardrails: (json['guardrails'] as List?)?.map(
-      (e) => ApiAgentGuardrailInput.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiLinkAgentGuardrailsInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiLinkAgentGuardrailsInputPublic(
+            agentUuid: json['agent_uuid'] as String?,
+            guardrails: (json['guardrails'] as List?)
+                ?.map((e) =>
+                    ApiAgentGuardrailInput.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuid case final value?) 'agent_uuid': value,
-    if (guardrails case final value?) 'guardrails': value.map((item) => item.toJson()).toList(),
-  };
+        if (agentUuid case final value?) 'agent_uuid': value,
+        if (guardrails case final value?)
+          'guardrails': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Information for linking an agent
@@ -169,12 +223,15 @@ class ApiLinkAgentInputPublic implements SdkJsonModel {
   /// Routed agent id
   final String? childAgentUuid;
   final String? ifCase;
+
   /// A unique identifier for the parent agent.
   final String? parentAgentUuid;
+
   /// Name of route
   final String? routeName;
 
-  const ApiLinkAgentInputPublic({this.childAgentUuid, this.ifCase, this.parentAgentUuid, this.routeName});
+  const ApiLinkAgentInputPublic(
+      {this.childAgentUuid, this.ifCase, this.parentAgentUuid, this.routeName});
 
   ApiLinkAgentInputPublic Function({
     String? childAgentUuid,
@@ -188,58 +245,80 @@ class ApiLinkAgentInputPublic implements SdkJsonModel {
     Object? ifCase = sdkOmittedValue,
     Object? parentAgentUuid = sdkOmittedValue,
     Object? routeName = sdkOmittedValue,
-  }) => ApiLinkAgentInputPublic(
-    childAgentUuid: identical(childAgentUuid, sdkOmittedValue) ? this.childAgentUuid : childAgentUuid as String?,
-    ifCase: identical(ifCase, sdkOmittedValue) ? this.ifCase : ifCase as String?,
-    parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue) ? this.parentAgentUuid : parentAgentUuid as String?,
-    routeName: identical(routeName, sdkOmittedValue) ? this.routeName : routeName as String?,
-  );
+  }) =>
+      ApiLinkAgentInputPublic(
+        childAgentUuid: identical(childAgentUuid, sdkOmittedValue)
+            ? this.childAgentUuid
+            : childAgentUuid as String?,
+        ifCase: identical(ifCase, sdkOmittedValue)
+            ? this.ifCase
+            : ifCase as String?,
+        parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue)
+            ? this.parentAgentUuid
+            : parentAgentUuid as String?,
+        routeName: identical(routeName, sdkOmittedValue)
+            ? this.routeName
+            : routeName as String?,
+      );
 
-  factory ApiLinkAgentInputPublic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiLinkAgentInputPublic(
-    childAgentUuid: json['child_agent_uuid'] as String?,
-    ifCase: json['if_case'] as String?,
-    parentAgentUuid: json['parent_agent_uuid'] as String?,
-    routeName: json['route_name'] as String?,
-  ), json);
+  factory ApiLinkAgentInputPublic.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiLinkAgentInputPublic(
+            childAgentUuid: json['child_agent_uuid'] as String?,
+            ifCase: json['if_case'] as String?,
+            parentAgentUuid: json['parent_agent_uuid'] as String?,
+            routeName: json['route_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (childAgentUuid case final value?) 'child_agent_uuid': value,
-    if (ifCase case final value?) 'if_case': value,
-    if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
-    if (routeName case final value?) 'route_name': value,
-  };
+        if (childAgentUuid case final value?) 'child_agent_uuid': value,
+        if (ifCase case final value?) 'if_case': value,
+        if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
+        if (routeName case final value?) 'route_name': value,
+      };
 }
 
 /// Information about a newly linked agent
 class ApiLinkAgentOutput implements SdkJsonModel {
   /// Routed agent id
   final String? childAgentUuid;
+
   /// A unique identifier for the parent agent.
   final String? parentAgentUuid;
 
   const ApiLinkAgentOutput({this.childAgentUuid, this.parentAgentUuid});
 
-  ApiLinkAgentOutput Function({String? childAgentUuid, String? parentAgentUuid}) get copyWith => _copyWith;
+  ApiLinkAgentOutput Function({String? childAgentUuid, String? parentAgentUuid})
+      get copyWith => _copyWith;
 
   ApiLinkAgentOutput _copyWith({
     Object? childAgentUuid = sdkOmittedValue,
     Object? parentAgentUuid = sdkOmittedValue,
-  }) => ApiLinkAgentOutput(
-    childAgentUuid: identical(childAgentUuid, sdkOmittedValue) ? this.childAgentUuid : childAgentUuid as String?,
-    parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue) ? this.parentAgentUuid : parentAgentUuid as String?,
-  );
+  }) =>
+      ApiLinkAgentOutput(
+        childAgentUuid: identical(childAgentUuid, sdkOmittedValue)
+            ? this.childAgentUuid
+            : childAgentUuid as String?,
+        parentAgentUuid: identical(parentAgentUuid, sdkOmittedValue)
+            ? this.parentAgentUuid
+            : parentAgentUuid as String?,
+      );
 
-  factory ApiLinkAgentOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiLinkAgentOutput(
-    childAgentUuid: json['child_agent_uuid'] as String?,
-    parentAgentUuid: json['parent_agent_uuid'] as String?,
-  ), json);
+  factory ApiLinkAgentOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiLinkAgentOutput(
+            childAgentUuid: json['child_agent_uuid'] as String?,
+            parentAgentUuid: json['parent_agent_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (childAgentUuid case final value?) 'child_agent_uuid': value,
-    if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
-  };
+        if (childAgentUuid case final value?) 'child_agent_uuid': value,
+        if (parentAgentUuid case final value?) 'parent_agent_uuid': value,
+      };
 }
 
 /// Information about a linked knowledge base
@@ -249,18 +328,26 @@ class ApiLinkKnowledgeBaseOutput implements SdkJsonModel {
 
   const ApiLinkKnowledgeBaseOutput({this.agent});
 
-  ApiLinkKnowledgeBaseOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
+  ApiLinkKnowledgeBaseOutput Function({ApiAgent? agent}) get copyWith =>
+      _copyWith;
 
-  ApiLinkKnowledgeBaseOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiLinkKnowledgeBaseOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiLinkKnowledgeBaseOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiLinkKnowledgeBaseOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
-  factory ApiLinkKnowledgeBaseOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiLinkKnowledgeBaseOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiLinkKnowledgeBaseOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiLinkKnowledgeBaseOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }

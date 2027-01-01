@@ -6,6 +6,7 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelRouterConfig implements SdkJsonModel {
   /// Router-level fallback models
   final List<String>? fallbackModels;
+
   /// Task routing policies
   final List<ApiModelRouterTaskPolicy>? policies;
 
@@ -19,21 +20,33 @@ class ApiModelRouterConfig implements SdkJsonModel {
   ApiModelRouterConfig _copyWith({
     Object? fallbackModels = sdkOmittedValue,
     Object? policies = sdkOmittedValue,
-  }) => ApiModelRouterConfig(
-    fallbackModels: identical(fallbackModels, sdkOmittedValue) ? this.fallbackModels : fallbackModels as List<String>?,
-    policies: identical(policies, sdkOmittedValue) ? this.policies : policies as List<ApiModelRouterTaskPolicy>?,
-  );
+  }) =>
+      ApiModelRouterConfig(
+        fallbackModels: identical(fallbackModels, sdkOmittedValue)
+            ? this.fallbackModels
+            : fallbackModels as List<String>?,
+        policies: identical(policies, sdkOmittedValue)
+            ? this.policies
+            : policies as List<ApiModelRouterTaskPolicy>?,
+      );
 
-  factory ApiModelRouterConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelRouterConfig(
-    fallbackModels: (json['fallback_models'] as List?)?.map((e) => e as String).toList(),
-    policies: (json['policies'] as List?)?.map(
-      (e) => ApiModelRouterTaskPolicy.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiModelRouterConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelRouterConfig(
+            fallbackModels: (json['fallback_models'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            policies: (json['policies'] as List?)
+                ?.map((e) => ApiModelRouterTaskPolicy.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (fallbackModels case final value?) 'fallback_models': value,
-    if (policies case final value?) 'policies': value.map((item) => item.toJson()).toList(),
-  };
+        if (fallbackModels case final value?) 'fallback_models': value,
+        if (policies case final value?)
+          'policies': value.map((item) => item.toJson()).toList(),
+      };
 }

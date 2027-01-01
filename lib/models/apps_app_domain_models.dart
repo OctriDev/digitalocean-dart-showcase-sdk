@@ -6,25 +6,34 @@ part of 'apps_app_domain.dart';
 class AppDomainSpec implements SdkJsonModel {
   /// The hostname for the domain
   final String domain;
+
   /// - DEFAULT: The default `.ondigitalocean.app` domain assigned to this app
   /// - PRIMARY: The primary domain for this app that is displayed as the default in the control panel, used in
   ///   bindable environment variables, and any other places that reference an app's live URL. Only one domain may be
   ///   set as primary.
   /// - ALIAS: A non-primary domain
   final AppDomainSpecType? type;
+
   /// Indicates whether the domain includes all sub-domains, in addition to the given domain
   final bool? wildcard;
+
   /// Optional. If the domain uses DigitalOcean DNS and you would like App
   /// Platform to automatically manage it for you, set this to the name of the
   /// domain on your account.
   /// For example, If the domain you are adding is `app.domain.com`, the zone
   /// could be `domain.com`.
   final String? zone;
+
   /// The minimum version of TLS a client application can use to access resources for the domain. Must be one of the
   /// following values wrapped within quotations: `"1.2"` or `"1.3"`.
   final AppDomainSpecMinimumTlsVersion? minimumTlsVersion;
 
-  const AppDomainSpec({required this.domain, this.type, this.wildcard, this.zone, this.minimumTlsVersion});
+  const AppDomainSpec(
+      {required this.domain,
+      this.type,
+      this.wildcard,
+      this.zone,
+      this.minimumTlsVersion});
 
   AppDomainSpec Function({
     String domain,
@@ -40,35 +49,49 @@ class AppDomainSpec implements SdkJsonModel {
     Object? wildcard = sdkOmittedValue,
     Object? zone = sdkOmittedValue,
     Object? minimumTlsVersion = sdkOmittedValue,
-  }) => AppDomainSpec(
-    domain: identical(domain, sdkOmittedValue) ? this.domain : domain as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AppDomainSpecType?,
-    wildcard: identical(wildcard, sdkOmittedValue) ? this.wildcard : wildcard as bool?,
-    zone: identical(zone, sdkOmittedValue) ? this.zone : zone as String?,
-    minimumTlsVersion: identical(
-      minimumTlsVersion,
-      sdkOmittedValue,
-    ) ? this.minimumTlsVersion : minimumTlsVersion as AppDomainSpecMinimumTlsVersion?,
-  );
+  }) =>
+      AppDomainSpec(
+        domain:
+            identical(domain, sdkOmittedValue) ? this.domain : domain as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AppDomainSpecType?,
+        wildcard: identical(wildcard, sdkOmittedValue)
+            ? this.wildcard
+            : wildcard as bool?,
+        zone: identical(zone, sdkOmittedValue) ? this.zone : zone as String?,
+        minimumTlsVersion: identical(
+          minimumTlsVersion,
+          sdkOmittedValue,
+        )
+            ? this.minimumTlsVersion
+            : minimumTlsVersion as AppDomainSpecMinimumTlsVersion?,
+      );
 
-  factory AppDomainSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppDomainSpec(
-    domain: sdkRequired<String>(json['domain'] as String?, 'domain'),
-    type: json['type'] != null ? AppDomainSpecType.fromJson(json['type'] as String) : null,
-    wildcard: json['wildcard'] as bool?,
-    zone: json['zone'] as String?,
-    minimumTlsVersion: json['minimum_tls_version'] != null
-      ? AppDomainSpecMinimumTlsVersion.fromJson(json['minimum_tls_version'] as String)
-      : null,
-  ), json);
+  factory AppDomainSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppDomainSpec(
+        domain: sdkRequired<String>(json['domain'] as String?, 'domain'),
+        type: json['type'] != null
+            ? AppDomainSpecType.fromJson(json['type'] as String)
+            : null,
+        wildcard: json['wildcard'] as bool?,
+        zone: json['zone'] as String?,
+        minimumTlsVersion: json['minimum_tls_version'] != null
+            ? AppDomainSpecMinimumTlsVersion.fromJson(
+                json['minimum_tls_version'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'domain': domain,
-    if (type case final value?) 'type': value.toJson(),
-    if (wildcard case final value?) 'wildcard': value,
-    if (zone case final value?) 'zone': value,
-    if (minimumTlsVersion case final value?) 'minimum_tls_version': value.toJson(),
-  };
+        'domain': domain,
+        if (type case final value?) 'type': value.toJson(),
+        if (wildcard case final value?) 'wildcard': value,
+        if (zone case final value?) 'zone': value,
+        if (minimumTlsVersion case final value?)
+          'minimum_tls_version': value.toJson(),
+      };
 }
 
 class AppDomainValidation implements SdkJsonModel {
@@ -77,24 +100,33 @@ class AppDomainValidation implements SdkJsonModel {
 
   const AppDomainValidation({this.txtName, this.txtValue});
 
-  AppDomainValidation Function({String? txtName, String? txtValue}) get copyWith => _copyWith;
+  AppDomainValidation Function({String? txtName, String? txtValue})
+      get copyWith => _copyWith;
 
   AppDomainValidation _copyWith({
     Object? txtName = sdkOmittedValue,
     Object? txtValue = sdkOmittedValue,
-  }) => AppDomainValidation(
-    txtName: identical(txtName, sdkOmittedValue) ? this.txtName : txtName as String?,
-    txtValue: identical(txtValue, sdkOmittedValue) ? this.txtValue : txtValue as String?,
-  );
+  }) =>
+      AppDomainValidation(
+        txtName: identical(txtName, sdkOmittedValue)
+            ? this.txtName
+            : txtName as String?,
+        txtValue: identical(txtValue, sdkOmittedValue)
+            ? this.txtValue
+            : txtValue as String?,
+      );
 
-  factory AppDomainValidation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppDomainValidation(
-    txtName: json['txt_name'] as String?,
-    txtValue: json['txt_value'] as String?,
-  ), json);
+  factory AppDomainValidation.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppDomainValidation(
+            txtName: json['txt_name'] as String?,
+            txtValue: json['txt_value'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (txtName case final value?) 'txt_name': value,
-    if (txtValue case final value?) 'txt_value': value,
-  };
+        if (txtName case final value?) 'txt_name': value,
+        if (txtValue case final value?) 'txt_value': value,
+      };
 }

@@ -12,32 +12,43 @@ class ApiCodeSnippets implements SdkJsonModel {
 
   const ApiCodeSnippets({this.curl, this.javascript, this.python, this.sdk});
 
-  ApiCodeSnippets Function({String? curl, String? javascript, String? python, String? sdk}) get copyWith => _copyWith;
+  ApiCodeSnippets Function(
+      {String? curl,
+      String? javascript,
+      String? python,
+      String? sdk}) get copyWith => _copyWith;
 
   ApiCodeSnippets _copyWith({
     Object? curl = sdkOmittedValue,
     Object? javascript = sdkOmittedValue,
     Object? python = sdkOmittedValue,
     Object? sdk = sdkOmittedValue,
-  }) => ApiCodeSnippets(
-    curl: identical(curl, sdkOmittedValue) ? this.curl : curl as String?,
-    javascript: identical(javascript, sdkOmittedValue) ? this.javascript : javascript as String?,
-    python: identical(python, sdkOmittedValue) ? this.python : python as String?,
-    sdk: identical(sdk, sdkOmittedValue) ? this.sdk : sdk as String?,
-  );
+  }) =>
+      ApiCodeSnippets(
+        curl: identical(curl, sdkOmittedValue) ? this.curl : curl as String?,
+        javascript: identical(javascript, sdkOmittedValue)
+            ? this.javascript
+            : javascript as String?,
+        python: identical(python, sdkOmittedValue)
+            ? this.python
+            : python as String?,
+        sdk: identical(sdk, sdkOmittedValue) ? this.sdk : sdk as String?,
+      );
 
-  factory ApiCodeSnippets.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCodeSnippets(
-    curl: json['curl'] as String?,
-    javascript: json['javascript'] as String?,
-    python: json['python'] as String?,
-    sdk: json['sdk'] as String?,
-  ), json);
+  factory ApiCodeSnippets.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiCodeSnippets(
+        curl: json['curl'] as String?,
+        javascript: json['javascript'] as String?,
+        python: json['python'] as String?,
+        sdk: json['sdk'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (curl case final value?) 'curl': value,
-    if (javascript case final value?) 'javascript': value,
-    if (python case final value?) 'python': value,
-    if (sdk case final value?) 'sdk': value,
-  };
+        if (curl case final value?) 'curl': value,
+        if (javascript case final value?) 'javascript': value,
+        if (python case final value?) 'python': value,
+        if (sdk case final value?) 'sdk': value,
+      };
 }

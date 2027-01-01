@@ -7,12 +7,16 @@ part of 'agent_platform_api_api_create.dart';
 class ApiCreateModelRouterInputPublic implements SdkJsonModel {
   /// Model router description
   final String? description;
+
   /// At least one fallback model is required; order defines failover priority
   final List<String>? fallbackModels;
+
   /// Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens
   final String? name;
+
   /// Router policies
   final List<ApiModelRouterTaskPolicy>? policies;
+
   /// DEPRECATED: this field does not affect deployment and model routers are always
   /// deployed to all regions. Must be omitted or set to ["all"].
   final List<String>? regions;
@@ -39,33 +43,49 @@ class ApiCreateModelRouterInputPublic implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? policies = sdkOmittedValue,
     Object? regions = sdkOmittedValue,
-  }) => ApiCreateModelRouterInputPublic(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    fallbackModels: identical(fallbackModels, sdkOmittedValue) ? this.fallbackModels : fallbackModels as List<String>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    policies: identical(policies, sdkOmittedValue) ? this.policies : policies as List<ApiModelRouterTaskPolicy>?,
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-  );
+  }) =>
+      ApiCreateModelRouterInputPublic(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        fallbackModels: identical(fallbackModels, sdkOmittedValue)
+            ? this.fallbackModels
+            : fallbackModels as List<String>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        policies: identical(policies, sdkOmittedValue)
+            ? this.policies
+            : policies as List<ApiModelRouterTaskPolicy>?,
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+      );
 
   factory ApiCreateModelRouterInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateModelRouterInputPublic(
-    description: json['description'] as String?,
-    fallbackModels: (json['fallback_models'] as List?)?.map((e) => e as String).toList(),
-    name: json['name'] as String?,
-    policies: (json['policies'] as List?)?.map(
-      (e) => ApiModelRouterTaskPolicy.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+      sdkKeepRawJson(
+          ApiCreateModelRouterInputPublic(
+            description: json['description'] as String?,
+            fallbackModels: (json['fallback_models'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            name: json['name'] as String?,
+            policies: (json['policies'] as List?)
+                ?.map((e) => ApiModelRouterTaskPolicy.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (fallbackModels case final value?) 'fallback_models': value,
-    if (name case final value?) 'name': value,
-    if (policies case final value?) 'policies': value.map((item) => item.toJson()).toList(),
-    if (regions case final value?) 'regions': value,
-  };
+        if (description case final value?) 'description': value,
+        if (fallbackModels case final value?) 'fallback_models': value,
+        if (name case final value?) 'name': value,
+        if (policies case final value?)
+          'policies': value.map((item) => item.toJson()).toList(),
+        if (regions case final value?) 'regions': value,
+      };
 }
 
 /// Information about a newly created model router
@@ -75,20 +95,29 @@ class ApiCreateModelRouterOutput implements SdkJsonModel {
 
   const ApiCreateModelRouterOutput({this.modelRouter});
 
-  ApiCreateModelRouterOutput Function({ApiModelRouter? modelRouter}) get copyWith => _copyWith;
+  ApiCreateModelRouterOutput Function({ApiModelRouter? modelRouter})
+      get copyWith => _copyWith;
 
-  ApiCreateModelRouterOutput _copyWith({Object? modelRouter = sdkOmittedValue}) => ApiCreateModelRouterOutput(
-    modelRouter: identical(modelRouter, sdkOmittedValue) ? this.modelRouter : modelRouter as ApiModelRouter?,
-  );
+  ApiCreateModelRouterOutput _copyWith(
+          {Object? modelRouter = sdkOmittedValue}) =>
+      ApiCreateModelRouterOutput(
+        modelRouter: identical(modelRouter, sdkOmittedValue)
+            ? this.modelRouter
+            : modelRouter as ApiModelRouter?,
+      );
 
-  factory ApiCreateModelRouterOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiCreateModelRouterOutput(
-    modelRouter: json['model_router'] != null ? ApiModelRouter.fromJson(
-      json['model_router'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiCreateModelRouterOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateModelRouterOutput(
+            modelRouter: json['model_router'] != null
+                ? ApiModelRouter.fromJson(
+                    json['model_router'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (modelRouter case final value?) 'model_router': value.toJson(),
-  };
+        if (modelRouter case final value?) 'model_router': value.toJson(),
+      };
 }

@@ -6,26 +6,37 @@ part of 'add_ons.dart';
 class AddonsResource implements SdkJsonModel {
   /// The unique identifier for the addon resource.
   final String uuid;
+
   /// The name of the addon resource.
   final String name;
+
   /// The state the resource is currently in.
   final AddonsResourceState state;
+
   /// The name of the application associated with the resource.
   final String? appName;
+
   /// The slug identifier for the application associated with the resource.
   final String appSlug;
+
   /// The name of the plan associated with the resource.
   final String? planName;
+
   /// The slug identifier for the plan associated with the resource.
   final String planSlug;
+
   /// The price of the plan per month in US dollars.
   final int? planPricePerMonth;
+
   /// Indicates if the resource has configuration values set by the vendor.
   final bool hasConfig;
+
   /// Metadata associated with the resource, set by the user.
   final List<AddonsResourceMetadata>? metadata;
+
   /// The Single Sign-On URL for the resource, if applicable.
   final String? ssoUrl;
+
   /// A message related to the resource, if applicable.
   final String? message;
 
@@ -72,113 +83,160 @@ class AddonsResource implements SdkJsonModel {
     Object? metadata = sdkOmittedValue,
     Object? ssoUrl = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => AddonsResource(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    state: identical(state, sdkOmittedValue) ? this.state : state as AddonsResourceState,
-    appName: identical(appName, sdkOmittedValue) ? this.appName : appName as String?,
-    appSlug: identical(appSlug, sdkOmittedValue) ? this.appSlug : appSlug as String,
-    planName: identical(planName, sdkOmittedValue) ? this.planName : planName as String?,
-    planSlug: identical(planSlug, sdkOmittedValue) ? this.planSlug : planSlug as String,
-    planPricePerMonth: identical(
-      planPricePerMonth,
-      sdkOmittedValue,
-    ) ? this.planPricePerMonth : planPricePerMonth as int?,
-    hasConfig: identical(hasConfig, sdkOmittedValue) ? this.hasConfig : hasConfig as bool,
-    metadata: identical(metadata, sdkOmittedValue) ? this.metadata : metadata as List<AddonsResourceMetadata>?,
-    ssoUrl: identical(ssoUrl, sdkOmittedValue) ? this.ssoUrl : ssoUrl as String?,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-  );
+  }) =>
+      AddonsResource(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        state: identical(state, sdkOmittedValue)
+            ? this.state
+            : state as AddonsResourceState,
+        appName: identical(appName, sdkOmittedValue)
+            ? this.appName
+            : appName as String?,
+        appSlug: identical(appSlug, sdkOmittedValue)
+            ? this.appSlug
+            : appSlug as String,
+        planName: identical(planName, sdkOmittedValue)
+            ? this.planName
+            : planName as String?,
+        planSlug: identical(planSlug, sdkOmittedValue)
+            ? this.planSlug
+            : planSlug as String,
+        planPricePerMonth: identical(
+          planPricePerMonth,
+          sdkOmittedValue,
+        )
+            ? this.planPricePerMonth
+            : planPricePerMonth as int?,
+        hasConfig: identical(hasConfig, sdkOmittedValue)
+            ? this.hasConfig
+            : hasConfig as bool,
+        metadata: identical(metadata, sdkOmittedValue)
+            ? this.metadata
+            : metadata as List<AddonsResourceMetadata>?,
+        ssoUrl: identical(ssoUrl, sdkOmittedValue)
+            ? this.ssoUrl
+            : ssoUrl as String?,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+      );
 
-  factory AddonsResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsResource(
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    state: sdkRequired<AddonsResourceState>(
-      json['state'] != null ? AddonsResourceState.fromJson(json['state'] as String) : null,
-      'state',
-    ),
-    appName: json['app_name'] as String?,
-    appSlug: sdkRequired<String>(json['app_slug'] as String?, 'app_slug'),
-    planName: json['plan_name'] as String?,
-    planSlug: sdkRequired<String>(json['plan_slug'] as String?, 'plan_slug'),
-    planPricePerMonth: (json['plan_price_per_month'] as num?)?.toInt(),
-    hasConfig: sdkRequired<bool>(json['has_config'] as bool?, 'has_config'),
-    metadata: (json['metadata'] as List?)?.map(
-      (e) => AddonsResourceMetadata.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    ssoUrl: json['sso_url'] as String?,
-    message: json['message'] as String?,
-  ), json);
+  factory AddonsResource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AddonsResource(
+        uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        state: sdkRequired<AddonsResourceState>(
+          json['state'] != null
+              ? AddonsResourceState.fromJson(json['state'] as String)
+              : null,
+          'state',
+        ),
+        appName: json['app_name'] as String?,
+        appSlug: sdkRequired<String>(json['app_slug'] as String?, 'app_slug'),
+        planName: json['plan_name'] as String?,
+        planSlug:
+            sdkRequired<String>(json['plan_slug'] as String?, 'plan_slug'),
+        planPricePerMonth: (json['plan_price_per_month'] as num?)?.toInt(),
+        hasConfig: sdkRequired<bool>(json['has_config'] as bool?, 'has_config'),
+        metadata: (json['metadata'] as List?)
+            ?.map((e) =>
+                AddonsResourceMetadata.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        ssoUrl: json['sso_url'] as String?,
+        message: json['message'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'uuid': uuid,
-    'name': name,
-    'state': state.toJson(),
-    if (appName case final value?) 'app_name': value,
-    'app_slug': appSlug,
-    if (planName case final value?) 'plan_name': value,
-    'plan_slug': planSlug,
-    if (planPricePerMonth case final value?) 'plan_price_per_month': value,
-    'has_config': hasConfig,
-    if (metadata case final value?) 'metadata': value.map((item) => item.toJson()).toList(),
-    if (ssoUrl case final value?) 'sso_url': value,
-    if (message case final value?) 'message': value,
-  };
+        'uuid': uuid,
+        'name': name,
+        'state': state.toJson(),
+        if (appName case final value?) 'app_name': value,
+        'app_slug': appSlug,
+        if (planName case final value?) 'plan_name': value,
+        'plan_slug': planSlug,
+        if (planPricePerMonth case final value?) 'plan_price_per_month': value,
+        'has_config': hasConfig,
+        if (metadata case final value?)
+          'metadata': value.map((item) => item.toJson()).toList(),
+        if (ssoUrl case final value?) 'sso_url': value,
+        if (message case final value?) 'message': value,
+      };
 }
 
 class AddonsResourceMetadata implements SdkJsonModel {
   /// The name of the metadata item to be set.
   final String name;
+
   /// The value to be set for the metadata item, which can be a string or boolean.
   final AddonsResourceMetadataValue value;
 
   const AddonsResourceMetadata({required this.name, required this.value});
 
-  AddonsResourceMetadata Function({String name, AddonsResourceMetadataValue value}) get copyWith => _copyWith;
+  AddonsResourceMetadata Function(
+      {String name,
+      AddonsResourceMetadataValue value}) get copyWith => _copyWith;
 
   AddonsResourceMetadata _copyWith({
     Object? name = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => AddonsResourceMetadata(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    value: identical(value, sdkOmittedValue) ? this.value : value as AddonsResourceMetadataValue,
-  );
+  }) =>
+      AddonsResourceMetadata(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as AddonsResourceMetadataValue,
+      );
 
-  factory AddonsResourceMetadata.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsResourceMetadata(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    value: sdkRequired<AddonsResourceMetadataValue>(
-      json['value'] != null ? AddonsResourceMetadataValue.fromJson(json['value']) : null,
-      'value',
-    ),
-  ), json);
+  factory AddonsResourceMetadata.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AddonsResourceMetadata(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            value: sdkRequired<AddonsResourceMetadataValue>(
+              json['value'] != null
+                  ? AddonsResourceMetadataValue.fromJson(json['value'])
+                  : null,
+              'value',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'value': value.toJson(),
-  };
+        'name': name,
+        'value': value.toJson(),
+      };
 }
 
 sealed class AddonsResourceMetadataValue extends SdkUnion {
   const AddonsResourceMetadataValue();
   factory AddonsResourceMetadataValue.fromJson(Object? json) {
-    if (json is String) { return AddonsResourceMetadataValueString(json); }
-    if (json is bool) { return AddonsResourceMetadataValueBool(json); }
+    if (json is String) {
+      return AddonsResourceMetadataValueString(json);
+    }
+    if (json is bool) {
+      return AddonsResourceMetadataValueBool(json);
+    }
     throw FormatException("No variant matched for AddonsResourceMetadataValue");
   }
 }
 
-final class AddonsResourceMetadataValueString extends AddonsResourceMetadataValue {
+final class AddonsResourceMetadataValueString
+    extends AddonsResourceMetadataValue {
   final String value;
   const AddonsResourceMetadataValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class AddonsResourceMetadataValueBool extends AddonsResourceMetadataValue {
+final class AddonsResourceMetadataValueBool
+    extends AddonsResourceMetadataValue {
   final bool value;
   const AddonsResourceMetadataValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class AddonsUpdate implements SdkJsonModel {
@@ -189,15 +247,21 @@ class AddonsUpdate implements SdkJsonModel {
   AddonsUpdate Function({AddonsResource? resource}) get copyWith => _copyWith;
 
   AddonsUpdate _copyWith({Object? resource = sdkOmittedValue}) => AddonsUpdate(
-    resource: identical(resource, sdkOmittedValue) ? this.resource : resource as AddonsResource?,
-  );
+        resource: identical(resource, sdkOmittedValue)
+            ? this.resource
+            : resource as AddonsResource?,
+      );
 
-  factory AddonsUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsUpdate(
-    resource: json['resource'] != null ? AddonsResource.fromJson(json['resource'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AddonsUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AddonsUpdate(
+        resource: json['resource'] != null
+            ? AddonsResource.fromJson(json['resource'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (resource case final value?) 'resource': value.toJson(),
-  };
+        if (resource case final value?) 'resource': value.toJson(),
+      };
 }

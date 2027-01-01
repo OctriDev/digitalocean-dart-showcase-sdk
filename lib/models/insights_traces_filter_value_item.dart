@@ -6,9 +6,15 @@ part of 'insights_traces.dart';
 sealed class TracesFilterValueItem extends SdkUnion {
   const TracesFilterValueItem();
   factory TracesFilterValueItem.fromJson(Object? json) {
-    if (json is String) { return TracesFilterValueItemString(json); }
-    if (json is num) { return TracesFilterValueItemDouble(json.toDouble()); }
-    if (json is bool) { return TracesFilterValueItemBool(json); }
+    if (json is String) {
+      return TracesFilterValueItemString(json);
+    }
+    if (json is num) {
+      return TracesFilterValueItemDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return TracesFilterValueItemBool(json);
+    }
     throw FormatException("No variant matched for TracesFilterValueItem");
   }
 }
@@ -16,17 +22,20 @@ sealed class TracesFilterValueItem extends SdkUnion {
 final class TracesFilterValueItemString extends TracesFilterValueItem {
   final String value;
   const TracesFilterValueItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class TracesFilterValueItemDouble extends TracesFilterValueItem {
   final double value;
   const TracesFilterValueItemDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class TracesFilterValueItemBool extends TracesFilterValueItem {
   final bool value;
   const TracesFilterValueItemBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

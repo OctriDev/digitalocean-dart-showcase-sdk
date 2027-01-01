@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class DropletAutoscalePoolsNamespace {
   final ClientConfig _config;
   DropletAutoscalePoolsNamespace(ClientConfig config) : _config = config;
+
   /// To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`. The response body will
   /// be a JSON object with a key of `autoscale_pools` containing an array of autoscale pool objects. These each contain
   /// the standard autoscale pool attributes.
@@ -136,5 +137,4 @@ class DropletAutoscalePoolsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -9,26 +9,34 @@ class ApiCreateKnowledgeBaseInputPublic implements SdkJsonModel {
   /// If not provided, we create a new database for the knowledge base in
   /// the same region as the knowledge base.
   final String? databaseId;
+
   /// Optional data sources to attach at creation. Omit or use an empty list to create the knowledge base without
   /// sources, then add sources (with chunking strategy and sizes) using Add a Data Source to a Knowledge Base. When
   /// provided, see [Organize Data
   /// Sources](https://docs.digitalocean.com/products/inference/how-to/create-manage-agent-knowledge-bases/#add-data-sources)
   /// for best practices.
   final List<ApiKBDataSource>? datasources;
+
   /// Identifier for the [embedding
   /// model](https://docs.digitalocean.com/products/genai-platform/details/models/#embedding-models).
   final String? embeddingModelUuid;
+
   /// Name of the knowledge base.
   final String? name;
+
   /// Identifier of the DigitalOcean project this knowledge base will belong to.
   final String? projectId;
+
   /// The datacenter region to deploy the knowledge base in.
   final String? region;
+
   /// Configuration for cross-encoder reranking during retrieval.
   final ApiRerankingConfiguration? rerankingConfig;
   final ApiOpenSearchPlanSize? size;
+
   /// Tags to organize your knowledge base.
   final List<String>? tags;
+
   /// The VPC to deploy the knowledge base database in
   final String? vpcUuid;
 
@@ -69,56 +77,84 @@ class ApiCreateKnowledgeBaseInputPublic implements SdkJsonModel {
     Object? size = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? vpcUuid = sdkOmittedValue,
-  }) => ApiCreateKnowledgeBaseInputPublic(
-    databaseId: identical(databaseId, sdkOmittedValue) ? this.databaseId : databaseId as String?,
-    datasources: identical(datasources, sdkOmittedValue) ? this.datasources : datasources as List<ApiKBDataSource>?,
-    embeddingModelUuid: identical(
-      embeddingModelUuid,
-      sdkOmittedValue,
-    ) ? this.embeddingModelUuid : embeddingModelUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    rerankingConfig: identical(
-      rerankingConfig,
-      sdkOmittedValue,
-    ) ? this.rerankingConfig : rerankingConfig as ApiRerankingConfiguration?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as ApiOpenSearchPlanSize?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-  );
+  }) =>
+      ApiCreateKnowledgeBaseInputPublic(
+        databaseId: identical(databaseId, sdkOmittedValue)
+            ? this.databaseId
+            : databaseId as String?,
+        datasources: identical(datasources, sdkOmittedValue)
+            ? this.datasources
+            : datasources as List<ApiKBDataSource>?,
+        embeddingModelUuid: identical(
+          embeddingModelUuid,
+          sdkOmittedValue,
+        )
+            ? this.embeddingModelUuid
+            : embeddingModelUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        rerankingConfig: identical(
+          rerankingConfig,
+          sdkOmittedValue,
+        )
+            ? this.rerankingConfig
+            : rerankingConfig as ApiRerankingConfiguration?,
+        size: identical(size, sdkOmittedValue)
+            ? this.size
+            : size as ApiOpenSearchPlanSize?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+      );
 
-  factory ApiCreateKnowledgeBaseInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateKnowledgeBaseInputPublic(
-    databaseId: json['database_id'] as String?,
-    datasources: (json['datasources'] as List?)?.map(
-      (e) => ApiKBDataSource.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    embeddingModelUuid: json['embedding_model_uuid'] as String?,
-    name: json['name'] as String?,
-    projectId: json['project_id'] as String?,
-    region: json['region'] as String?,
-    rerankingConfig: json['reranking_config'] != null ? ApiRerankingConfiguration.fromJson(
-      json['reranking_config'] as Map<String, dynamic>
-    ) : null,
-    size: json['size'] != null ? ApiOpenSearchPlanSize.fromJson(json['size'] as String) : null,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    vpcUuid: json['vpc_uuid'] as String?,
-  ), json);
+  factory ApiCreateKnowledgeBaseInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateKnowledgeBaseInputPublic(
+            databaseId: json['database_id'] as String?,
+            datasources: (json['datasources'] as List?)
+                ?.map(
+                    (e) => ApiKBDataSource.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            embeddingModelUuid: json['embedding_model_uuid'] as String?,
+            name: json['name'] as String?,
+            projectId: json['project_id'] as String?,
+            region: json['region'] as String?,
+            rerankingConfig: json['reranking_config'] != null
+                ? ApiRerankingConfiguration.fromJson(
+                    json['reranking_config'] as Map<String, dynamic>)
+                : null,
+            size: json['size'] != null
+                ? ApiOpenSearchPlanSize.fromJson(json['size'] as String)
+                : null,
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            vpcUuid: json['vpc_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (databaseId case final value?) 'database_id': value,
-    if (datasources case final value?) 'datasources': value.map((item) => item.toJson()).toList(),
-    if (embeddingModelUuid case final value?) 'embedding_model_uuid': value,
-    if (name case final value?) 'name': value,
-    if (projectId case final value?) 'project_id': value,
-    if (region case final value?) 'region': value,
-    if (rerankingConfig case final value?) 'reranking_config': value.toJson(),
-    if (size case final value?) 'size': value.toJson(),
-    if (tags case final value?) 'tags': value,
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-  };
+        if (databaseId case final value?) 'database_id': value,
+        if (datasources case final value?)
+          'datasources': value.map((item) => item.toJson()).toList(),
+        if (embeddingModelUuid case final value?) 'embedding_model_uuid': value,
+        if (name case final value?) 'name': value,
+        if (projectId case final value?) 'project_id': value,
+        if (region case final value?) 'region': value,
+        if (rerankingConfig case final value?)
+          'reranking_config': value.toJson(),
+        if (size case final value?) 'size': value.toJson(),
+        if (tags case final value?) 'tags': value,
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+      };
 }
 
 /// Information about a newly created knowledge base
@@ -128,21 +164,29 @@ class ApiCreateKnowledgeBaseOutput implements SdkJsonModel {
 
   const ApiCreateKnowledgeBaseOutput({this.knowledgeBase});
 
-  ApiCreateKnowledgeBaseOutput Function({ApiKnowledgeBase? knowledgeBase}) get copyWith => _copyWith;
+  ApiCreateKnowledgeBaseOutput Function({ApiKnowledgeBase? knowledgeBase})
+      get copyWith => _copyWith;
 
-  ApiCreateKnowledgeBaseOutput _copyWith({Object? knowledgeBase = sdkOmittedValue}) => ApiCreateKnowledgeBaseOutput(
-    knowledgeBase: identical(knowledgeBase, sdkOmittedValue) ? this.knowledgeBase : knowledgeBase as ApiKnowledgeBase?,
-  );
+  ApiCreateKnowledgeBaseOutput _copyWith(
+          {Object? knowledgeBase = sdkOmittedValue}) =>
+      ApiCreateKnowledgeBaseOutput(
+        knowledgeBase: identical(knowledgeBase, sdkOmittedValue)
+            ? this.knowledgeBase
+            : knowledgeBase as ApiKnowledgeBase?,
+      );
 
   factory ApiCreateKnowledgeBaseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateKnowledgeBaseOutput(
-    knowledgeBase: json['knowledge_base'] != null ? ApiKnowledgeBase.fromJson(
-      json['knowledge_base'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiCreateKnowledgeBaseOutput(
+            knowledgeBase: json['knowledge_base'] != null
+                ? ApiKnowledgeBase.fromJson(
+                    json['knowledge_base'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (knowledgeBase case final value?) 'knowledge_base': value.toJson(),
-  };
+        if (knowledgeBase case final value?) 'knowledge_base': value.toJson(),
+      };
 }

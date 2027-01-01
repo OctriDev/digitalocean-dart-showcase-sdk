@@ -8,23 +8,29 @@ part of 'harness_runtime_agent.dart';
 class AgentConfig implements SdkJsonModel {
   final String id;
   final String name;
+
   /// The manifest contract the server accepted at create time: the manifest's own apiVersion for legacy envelope parses
   /// (currently agents.digitalocean.com/v1alpha1), or agents.digitalocean.com/flat.v1 for flat-format parses.
   final String agentspecSchemaVersion;
+
   /// Canonical runnable environment spec JSON, immutable after create. Validated non-secret spec.env and
   /// spec.permissions remain; spec.secrets retains name/source/provider but omits ref and the write-only value;
   /// metadata.name is cleared while safe metadata such as labels remains.
   final AgentManifest manifest;
+
   /// Lowercase SHA-256 hex digest of the canonical sanitized manifest JSON.
   final String contentHash;
+
   /// The per-signal telemetry opt-in recorded at create time. Absent when the customer expressed no choice. This echoes
   /// the create-time request only: a customer who later re-toggles a signal from the Insights settings page changes
   /// their enablement there, not here.
   final InsightsOptIn? insights;
+
   /// Authenticated user identity that created the config.
   final String createdBy;
   final String createdAt;
   final String updatedAt;
+
   /// Redacted credential slot metadata (name/source/provider). Secret values are never included.
   final List<AgentConfigCredentialSlot>? credentials;
 
@@ -65,57 +71,86 @@ class AgentConfig implements SdkJsonModel {
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? credentials = sdkOmittedValue,
-  }) => AgentConfig(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    agentspecSchemaVersion: identical(
-      agentspecSchemaVersion,
-      sdkOmittedValue,
-    ) ? this.agentspecSchemaVersion : agentspecSchemaVersion as String,
-    manifest: identical(manifest, sdkOmittedValue) ? this.manifest : manifest as AgentManifest,
-    contentHash: identical(contentHash, sdkOmittedValue) ? this.contentHash : contentHash as String,
-    insights: identical(insights, sdkOmittedValue) ? this.insights : insights as InsightsOptIn?,
-    createdBy: identical(createdBy, sdkOmittedValue) ? this.createdBy : createdBy as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-    credentials: identical(
-      credentials,
-      sdkOmittedValue,
-    ) ? this.credentials : credentials as List<AgentConfigCredentialSlot>?,
-  );
+  }) =>
+      AgentConfig(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        agentspecSchemaVersion: identical(
+          agentspecSchemaVersion,
+          sdkOmittedValue,
+        )
+            ? this.agentspecSchemaVersion
+            : agentspecSchemaVersion as String,
+        manifest: identical(manifest, sdkOmittedValue)
+            ? this.manifest
+            : manifest as AgentManifest,
+        contentHash: identical(contentHash, sdkOmittedValue)
+            ? this.contentHash
+            : contentHash as String,
+        insights: identical(insights, sdkOmittedValue)
+            ? this.insights
+            : insights as InsightsOptIn?,
+        createdBy: identical(createdBy, sdkOmittedValue)
+            ? this.createdBy
+            : createdBy as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+        credentials: identical(
+          credentials,
+          sdkOmittedValue,
+        )
+            ? this.credentials
+            : credentials as List<AgentConfigCredentialSlot>?,
+      );
 
-  factory AgentConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentConfig(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    agentspecSchemaVersion: sdkRequired<String>(
-      json['agentspec_schema_version'] as String?,
-      'agentspec_schema_version',
-    ),
-    manifest: sdkRequired<AgentManifest>(
-      json['manifest'] != null ? AgentManifest.fromJson(json['manifest'] as Map<String, dynamic>) : null,
-      'manifest',
-    ),
-    contentHash: sdkRequired<String>(json['content_hash'] as String?, 'content_hash'),
-    insights: json['insights'] != null ? InsightsOptIn.fromJson(json['insights'] as Map<String, dynamic>) : null,
-    createdBy: sdkRequired<String>(json['created_by'] as String?, 'created_by'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-    credentials: (json['credentials'] as List?)?.map(
-      (e) => AgentConfigCredentialSlot.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AgentConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AgentConfig(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        agentspecSchemaVersion: sdkRequired<String>(
+          json['agentspec_schema_version'] as String?,
+          'agentspec_schema_version',
+        ),
+        manifest: sdkRequired<AgentManifest>(
+          json['manifest'] != null
+              ? AgentManifest.fromJson(json['manifest'] as Map<String, dynamic>)
+              : null,
+          'manifest',
+        ),
+        contentHash: sdkRequired<String>(
+            json['content_hash'] as String?, 'content_hash'),
+        insights: json['insights'] != null
+            ? InsightsOptIn.fromJson(json['insights'] as Map<String, dynamic>)
+            : null,
+        createdBy:
+            sdkRequired<String>(json['created_by'] as String?, 'created_by'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+        credentials: (json['credentials'] as List?)
+            ?.map((e) =>
+                AgentConfigCredentialSlot.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'agentspec_schema_version': agentspecSchemaVersion,
-    'manifest': manifest.toJson(),
-    'content_hash': contentHash,
-    if (insights case final value?) 'insights': value.toJson(),
-    'created_by': createdBy,
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-    if (credentials case final value?) 'credentials': value.map((item) => item.toJson()).toList(),
-  };
+        'id': id,
+        'name': name,
+        'agentspec_schema_version': agentspecSchemaVersion,
+        'manifest': manifest.toJson(),
+        'content_hash': contentHash,
+        if (insights case final value?) 'insights': value.toJson(),
+        'created_by': createdBy,
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+        if (credentials case final value?)
+          'credentials': value.map((item) => item.toJson()).toList(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/droplet_autoscale_pools.dart' as droplet_autoscale_pools_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/droplet_autoscale_pools.dart'
+    as droplet_autoscale_pools_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,25 +16,28 @@ void main() {
       final actual = await droplet_autoscale_pools_methods.autoscalepoolsCreate(
         config,
         name: 'my-autoscale-pool',
-        config_: AutoscalePoolCreateConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+        config_: AutoscalePoolCreateConfig.fromJson(
+            (example.argument('config') as Map).cast<String, dynamic>()),
         dropletTemplate: AutoscalePoolDropletTemplate.fromJson(
-          (example.argument('dropletTemplate') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('dropletTemplate') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('autoscalepoolsCreate answers 401 with its declared error body', () async {
+    test('autoscalepoolsCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('autoscalepools_create', '401');
       await example.expectError(
         401,
         () => droplet_autoscale_pools_methods.autoscalepoolsCreate(
           config,
           name: 'my-autoscale-pool',
-          config_: AutoscalePoolCreateConfig.fromJson((example.argument('config') as Map).cast<String, dynamic>()),
+          config_: AutoscalePoolCreateConfig.fromJson(
+              (example.argument('config') as Map).cast<String, dynamic>()),
           dropletTemplate: AutoscalePoolDropletTemplate.fromJson(
-            (example.argument('dropletTemplate') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('dropletTemplate') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });
@@ -44,7 +49,8 @@ void main() {
       );
     });
 
-    test('autoscalepoolsDelete answers 401 with its declared error body', () async {
+    test('autoscalepoolsDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('autoscalepools_delete', '401');
       await example.expectError(
         401,
@@ -63,7 +69,9 @@ void main() {
       );
     });
 
-    test('autoscalepoolsDeleteDangerous answers 401 with its declared error body', () async {
+    test(
+        'autoscalepoolsDeleteDangerous answers 401 with its declared error body',
+        () async {
       final example = MethodExample('autoscalepools_delete_dangerous', '401');
       await example.expectError(
         401,
@@ -84,7 +92,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('autoscalepoolsGet answers 401 with its declared error body', () async {
+    test('autoscalepoolsGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('autoscalepools_get', '401');
       await example.expectError(
         401,
@@ -106,7 +115,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('autoscalepoolsList answers 401 with its declared error body', () async {
+    test('autoscalepoolsList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('autoscalepools_list', '401');
       await example.expectError(
         401,
@@ -121,7 +131,8 @@ void main() {
 
     test('autoscalepoolsListHistory', () async {
       final example = MethodExample('autoscalepools_list_history');
-      final actual = await droplet_autoscale_pools_methods.autoscalepoolsListHistory(
+      final actual =
+          await droplet_autoscale_pools_methods.autoscalepoolsListHistory(
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         perPage: 2,
@@ -130,7 +141,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('autoscalepoolsListHistory answers 401 with its declared error body', () async {
+    test('autoscalepoolsListHistory answers 401 with its declared error body',
+        () async {
       final example = MethodExample('autoscalepools_list_history', '401');
       await example.expectError(
         401,
@@ -145,7 +157,8 @@ void main() {
 
     test('autoscalepoolsListMembers', () async {
       final example = MethodExample('autoscalepools_list_members');
-      final actual = await droplet_autoscale_pools_methods.autoscalepoolsListMembers(
+      final actual =
+          await droplet_autoscale_pools_methods.autoscalepoolsListMembers(
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         perPage: 2,
@@ -154,7 +167,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('autoscalepoolsListMembers answers 401 with its declared error body', () async {
+    test('autoscalepoolsListMembers answers 401 with its declared error body',
+        () async {
       final example = MethodExample('autoscalepools_list_members', '401');
       await example.expectError(
         401,
@@ -173,15 +187,17 @@ void main() {
         config,
         autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
         name: 'my-autoscale-pool',
-        config_: AutoscalePoolCreateConfig.fromJson({'target_number_instances': 2}),
+        config_:
+            AutoscalePoolCreateConfig.fromJson({'target_number_instances': 2}),
         dropletTemplate: AutoscalePoolDropletTemplate.fromJson(
-          (example.argument('dropletTemplate') as Map).cast<String, dynamic>()
-        ),
+            (example.argument('dropletTemplate') as Map)
+                .cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('autoscalepoolsUpdate answers 401 with its declared error body', () async {
+    test('autoscalepoolsUpdate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('autoscalepools_update', '401');
       await example.expectError(
         401,
@@ -189,10 +205,11 @@ void main() {
           config,
           autoscalePoolId: '0d3db13e-a604-4944-9827-7ec2642d32ac',
           name: 'my-autoscale-pool',
-          config_: AutoscalePoolCreateConfig.fromJson({'target_number_instances': 2}),
+          config_: AutoscalePoolCreateConfig.fromJson(
+              {'target_number_instances': 2}),
           dropletTemplate: AutoscalePoolDropletTemplate.fromJson(
-            (example.argument('dropletTemplate') as Map).cast<String, dynamic>()
-          ),
+              (example.argument('dropletTemplate') as Map)
+                  .cast<String, dynamic>()),
         ),
       );
     });

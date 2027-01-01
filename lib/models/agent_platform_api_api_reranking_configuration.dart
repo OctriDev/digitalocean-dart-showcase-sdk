@@ -7,29 +7,38 @@ part of 'agent_platform_api_api.dart';
 class ApiRerankingConfiguration implements SdkJsonModel {
   /// Whether reranking is enabled for retrieval
   final bool? enabled;
+
   /// Reranker model internal name
   final String? model;
 
   const ApiRerankingConfiguration({this.enabled, this.model});
 
-  ApiRerankingConfiguration Function({bool? enabled, String? model}) get copyWith => _copyWith;
+  ApiRerankingConfiguration Function({bool? enabled, String? model})
+      get copyWith => _copyWith;
 
   ApiRerankingConfiguration _copyWith({
     Object? enabled = sdkOmittedValue,
     Object? model = sdkOmittedValue,
-  }) => ApiRerankingConfiguration(
-    enabled: identical(enabled, sdkOmittedValue) ? this.enabled : enabled as bool?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-  );
+  }) =>
+      ApiRerankingConfiguration(
+        enabled: identical(enabled, sdkOmittedValue)
+            ? this.enabled
+            : enabled as bool?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+      );
 
-  factory ApiRerankingConfiguration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiRerankingConfiguration(
-    enabled: json['enabled'] as bool?,
-    model: json['model'] as String?,
-  ), json);
+  factory ApiRerankingConfiguration.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiRerankingConfiguration(
+            enabled: json['enabled'] as bool?,
+            model: json['model'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (enabled case final value?) 'enabled': value,
-    if (model case final value?) 'model': value,
-  };
+        if (enabled case final value?) 'enabled': value,
+        if (model case final value?) 'model': value,
+      };
 }

@@ -43,13 +43,15 @@ Future<VpcNatGateways> vpcnatgatewaysList(ClientConfig config,
             'name': name
           },
           operationId: 'vpcnatgatewaysList',
-          fromJsonRaw: (value) => VpcNatGateways.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VpcNatGateways.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -95,13 +97,15 @@ Future<VpcNatGatewayCreateResponse> vpcnatgatewaysCreate(ClientConfig config,
             'egresses': SdkUtils.optional(egresses)
           },
           operationId: 'vpcnatgatewaysCreate',
-          fromJsonRaw: (value) => VpcNatGatewayCreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VpcNatGatewayCreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -116,15 +120,16 @@ Future<VpcNatGateway> vpcnatgatewaysGet(ClientConfig config,
           'GET', '/v2/vpc_nat_gateways/${SdkUtils.pathSegment('id', id)}',
           config: config,
           operationId: 'vpcnatgatewaysGet',
-          fromJsonRaw: (value) => VpcNatGateway.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VpcNatGateway.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -160,14 +165,16 @@ Future<VpcNatGatewayUpdateResponse> vpcnatgatewaysUpdate(ClientConfig config,
             'tcp_timeout_seconds': SdkUtils.optional(tcpTimeoutSeconds)
           },
           operationId: 'vpcnatgatewaysUpdate',
-          fromJsonRaw: (value) => VpcNatGatewayUpdateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => VpcNatGatewayUpdateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -185,11 +192,11 @@ Future<void> vpcnatgatewaysDelete(ClientConfig config,
           operationId: 'vpcnatgatewaysDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

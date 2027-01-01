@@ -24,13 +24,15 @@ Future<ReservedIPv6ListResponse> reservedIPv6List(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'reservedIPv6List',
-          fromJsonRaw: (value) => ReservedIPv6ListResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReservedIPv6ListResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -47,13 +49,15 @@ Future<ReservedIpv6CreateResponse> reservedIPv6Create(ClientConfig config,
           config: config,
           body: {'region_slug': regionSlug},
           operationId: 'reservedIPv6Create',
-          fromJsonRaw: (value) => ReservedIpv6CreateResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ReservedIpv6CreateResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -63,20 +67,22 @@ Future<ReservedIpv6CreateResponse> reservedIPv6Create(ClientConfig config,
 /// [reservedIpv6] A reserved IPv6 address.
 Future<ReservedIpv6Response> reservedIPv6Get(ClientConfig config,
     {required String reservedIpv6, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReservedIpv6Response>('GET',
+  return (await sdkRequest<ReservedIpv6Response>(
+          'GET',
           '/v2/reserved_ipv6'
               '/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}',
           config: config,
           operationId: 'reservedIPv6Get',
-          fromJsonRaw: (value) => ReservedIpv6Response.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReservedIpv6Response.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -87,7 +93,8 @@ Future<ReservedIpv6Response> reservedIPv6Get(ClientConfig config,
 /// [reservedIpv6] A reserved IPv6 address.
 Future<void> reservedIPv6Delete(ClientConfig config,
     {required String reservedIpv6, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/reserved_ipv6'
               '/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}',
           config: config,
@@ -95,12 +102,12 @@ Future<void> reservedIPv6Delete(ClientConfig config,
           operationId: 'reservedIPv6Delete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

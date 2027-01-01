@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class ContainerRegistriesNamespace {
   final ClientConfig _config;
   ContainerRegistriesNamespace(ClientConfig config) : _config = config;
+
   /// To get information about any container registry in your account, send a GET request to `/v2/registries/`.
   Future<AllRegistriesInfo> registriesList(
       {RequestOptions? requestOptions}) async {
-    return container_registries_methods.registriesList(_config, requestOptions: requestOptions);
+    return container_registries_methods.registriesList(_config,
+        requestOptions: requestOptions);
   }
 
   /// To create your container registry, send a POST request to `/v2/registries`. The `name` becomes part of the URL for
@@ -77,7 +79,8 @@ class ContainerRegistriesNamespace {
   /// `/v2/registry/subscription`.
   Future<SubscriptionResponse> registriesGetSubscription(
       {RequestOptions? requestOptions}) async {
-    return container_registries_methods.registriesGetSubscription(_config, requestOptions: requestOptions);
+    return container_registries_methods.registriesGetSubscription(_config,
+        requestOptions: requestOptions);
   }
 
   /// After creating your registry, you can switch to a different subscription tier to better suit your needs. To do
@@ -100,7 +103,8 @@ class ContainerRegistriesNamespace {
   /// `/v2/registry/options`.
   Future<RegistryOptionsResponse> registriesGetOptions(
       {RequestOptions? requestOptions}) async {
-    return container_registries_methods.registriesGetOptions(_config, requestOptions: requestOptions);
+    return container_registries_methods.registriesGetOptions(_config,
+        requestOptions: requestOptions);
   }
 
   /// To get information about the currently-active garbage collection for a registry, send a GET request to
@@ -293,7 +297,7 @@ class ContainerRegistriesNamespace {
   /// `/v2/registry/validate-name`.
   Future<void> registriesValidateName(
       {required String name, RequestOptions? requestOptions}) async {
-    return container_registries_methods.registriesValidateName(_config, name: name, requestOptions: requestOptions);
+    return container_registries_methods.registriesValidateName(_config,
+        name: name, requestOptions: requestOptions);
   }
-
 }

@@ -6,16 +6,22 @@ part of 'agent_platform_api_api_model.dart';
 /// Model router
 class ApiModelRouter implements SdkJsonModel {
   final ApiModelRouterConfig? config;
+
   /// Creation date / time
   final String? createdAt;
+
   /// Description
   final String? description;
+
   /// Name of the model router
   final String? name;
+
   /// Target regions for the router
   final List<String>? regions;
+
   /// Last modified
   final String? updatedAt;
+
   /// Unique id
   final String? uuid;
 
@@ -47,34 +53,50 @@ class ApiModelRouter implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiModelRouter(
-    config: identical(config, sdkOmittedValue) ? this.config : config as ApiModelRouterConfig?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiModelRouter(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as ApiModelRouterConfig?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiModelRouter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelRouter(
-    config: json['config'] != null ? ApiModelRouterConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    name: json['name'] as String?,
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    updatedAt: json['updated_at'] as String?,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiModelRouter.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiModelRouter(
+        config: json['config'] != null
+            ? ApiModelRouterConfig.fromJson(
+                json['config'] as Map<String, dynamic>)
+            : null,
+        createdAt: json['created_at'] as String?,
+        description: json['description'] as String?,
+        name: json['name'] as String?,
+        regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
+        updatedAt: json['updated_at'] as String?,
+        uuid: json['uuid'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (description case final value?) 'description': value,
-    if (name case final value?) 'name': value,
-    if (regions case final value?) 'regions': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (config case final value?) 'config': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (description case final value?) 'description': value,
+        if (name case final value?) 'name': value,
+        if (regions case final value?) 'regions': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (uuid case final value?) 'uuid': value,
+      };
 }

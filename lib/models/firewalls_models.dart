@@ -8,32 +8,43 @@ class CreateFirewallResponse implements SdkJsonModel {
 
   const CreateFirewallResponse({this.firewall});
 
-  CreateFirewallResponse Function({Firewall? firewall}) get copyWith => _copyWith;
+  CreateFirewallResponse Function({Firewall? firewall}) get copyWith =>
+      _copyWith;
 
-  CreateFirewallResponse _copyWith({Object? firewall = sdkOmittedValue}) => CreateFirewallResponse(
-    firewall: identical(firewall, sdkOmittedValue) ? this.firewall : firewall as Firewall?,
-  );
+  CreateFirewallResponse _copyWith({Object? firewall = sdkOmittedValue}) =>
+      CreateFirewallResponse(
+        firewall: identical(firewall, sdkOmittedValue)
+            ? this.firewall
+            : firewall as Firewall?,
+      );
 
-  factory CreateFirewallResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateFirewallResponse(
-    firewall: json['firewall'] != null ? Firewall.fromJson(json['firewall'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CreateFirewallResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateFirewallResponse(
+            firewall: json['firewall'] != null
+                ? Firewall.fromJson(json['firewall'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (firewall case final value?) 'firewall': value.toJson(),
-  };
+        if (firewall case final value?) 'firewall': value.toJson(),
+      };
 }
 
 class FirewallRequest implements SdkJsonModel {
   /// A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent characters
   /// must either be alphanumeric characters, a period (.), or a dash (-).
   final String? name;
+
   /// An array containing the IDs of the Droplets assigned to the firewall. &lt;br&gt;&lt;br&gt;Requires `droplet:read`
   /// scope.
   final List<int>? dropletIds;
   final List<String>? tags;
   final List<FirewallRulesInboundRulesItem>? inboundRules;
   final List<FirewallRulesOutboundRulesItem>? outboundRules;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
@@ -60,42 +71,60 @@ class FirewallRequest implements SdkJsonModel {
     Object? tags = sdkOmittedValue,
     Object? inboundRules = sdkOmittedValue,
     Object? outboundRules = sdkOmittedValue,
-  }) => FirewallRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    dropletIds: identical(dropletIds, sdkOmittedValue) ? this.dropletIds : dropletIds as List<int>?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    inboundRules: identical(
-      inboundRules,
-      sdkOmittedValue,
-    ) ? this.inboundRules : inboundRules as List<FirewallRulesInboundRulesItem>?,
-    outboundRules: identical(
-      outboundRules,
-      sdkOmittedValue,
-    ) ? this.outboundRules : outboundRules as List<FirewallRulesOutboundRulesItem>?,
-    clear: clear,
-  );
+  }) =>
+      FirewallRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        dropletIds: identical(dropletIds, sdkOmittedValue)
+            ? this.dropletIds
+            : dropletIds as List<int>?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        inboundRules: identical(
+          inboundRules,
+          sdkOmittedValue,
+        )
+            ? this.inboundRules
+            : inboundRules as List<FirewallRulesInboundRulesItem>?,
+        outboundRules: identical(
+          outboundRules,
+          sdkOmittedValue,
+        )
+            ? this.outboundRules
+            : outboundRules as List<FirewallRulesOutboundRulesItem>?,
+        clear: clear,
+      );
 
-  factory FirewallRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallRequest(
-    name: json['name'] as String?,
-    dropletIds: (json['droplet_ids'] as List?)?.map((e) => (e as num).toInt()).toList(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    inboundRules: (json['inbound_rules'] as List?)?.map(
-      (e) => FirewallRulesInboundRulesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    outboundRules: (json['outbound_rules'] as List?)?.map(
-      (e) => FirewallRulesOutboundRulesItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory FirewallRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FirewallRequest(
+        name: json['name'] as String?,
+        dropletIds: (json['droplet_ids'] as List?)
+            ?.map((e) => (e as num).toInt())
+            .toList(),
+        tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+        inboundRules: (json['inbound_rules'] as List?)
+            ?.map((e) => FirewallRulesInboundRulesItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+        outboundRules: (json['outbound_rules'] as List?)
+            ?.map((e) => FirewallRulesOutboundRulesItem.fromJson(
+                e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'droplet_ids', 'inbound_rules', 'outbound_rules'}),
-    if (name case final value?) 'name': value,
-    if (dropletIds case final value?) 'droplet_ids': value,
-    if (tags case final value?) 'tags': value,
-    if (inboundRules case final value?) 'inbound_rules': value.map((item) => item.toJson()).toList(),
-    if (outboundRules case final value?) 'outbound_rules': value.map((item) => item.toJson()).toList(),
-  };
+        ...sdkClearedFields(
+            clear, const {'droplet_ids', 'inbound_rules', 'outbound_rules'}),
+        if (name case final value?) 'name': value,
+        if (dropletIds case final value?) 'droplet_ids': value,
+        if (tags case final value?) 'tags': value,
+        if (inboundRules case final value?)
+          'inbound_rules': value.map((item) => item.toJson()).toList(),
+        if (outboundRules case final value?)
+          'outbound_rules': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class GetFirewallResponse implements SdkJsonModel {
@@ -105,18 +134,26 @@ class GetFirewallResponse implements SdkJsonModel {
 
   GetFirewallResponse Function({Firewall? firewall}) get copyWith => _copyWith;
 
-  GetFirewallResponse _copyWith({Object? firewall = sdkOmittedValue}) => GetFirewallResponse(
-    firewall: identical(firewall, sdkOmittedValue) ? this.firewall : firewall as Firewall?,
-  );
+  GetFirewallResponse _copyWith({Object? firewall = sdkOmittedValue}) =>
+      GetFirewallResponse(
+        firewall: identical(firewall, sdkOmittedValue)
+            ? this.firewall
+            : firewall as Firewall?,
+      );
 
-  factory GetFirewallResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetFirewallResponse(
-    firewall: json['firewall'] != null ? Firewall.fromJson(json['firewall'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GetFirewallResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetFirewallResponse(
+            firewall: json['firewall'] != null
+                ? Firewall.fromJson(json['firewall'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (firewall case final value?) 'firewall': value.toJson(),
-  };
+        if (firewall case final value?) 'firewall': value.toJson(),
+      };
 }
 
 class ListFirewallsResponse implements SdkJsonModel {
@@ -136,27 +173,45 @@ class ListFirewallsResponse implements SdkJsonModel {
     Object? firewalls = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ListFirewallsResponse(
-    firewalls: identical(firewalls, sdkOmittedValue) ? this.firewalls : firewalls as List<Firewall>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      ListFirewallsResponse(
+        firewalls: identical(firewalls, sdkOmittedValue)
+            ? this.firewalls
+            : firewalls as List<Firewall>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory ListFirewallsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListFirewallsResponse(
-    firewalls: (json['firewalls'] as List?)?.map((e) => Firewall.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory ListFirewallsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListFirewallsResponse(
+            firewalls: (json['firewalls'] as List?)
+                ?.map((e) => Firewall.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (firewalls case final value?) 'firewalls': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (firewalls case final value?)
+          'firewalls': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class PutFirewallResponse implements SdkJsonModel {
@@ -166,16 +221,24 @@ class PutFirewallResponse implements SdkJsonModel {
 
   PutFirewallResponse Function({Firewall? firewall}) get copyWith => _copyWith;
 
-  PutFirewallResponse _copyWith({Object? firewall = sdkOmittedValue}) => PutFirewallResponse(
-    firewall: identical(firewall, sdkOmittedValue) ? this.firewall : firewall as Firewall?,
-  );
+  PutFirewallResponse _copyWith({Object? firewall = sdkOmittedValue}) =>
+      PutFirewallResponse(
+        firewall: identical(firewall, sdkOmittedValue)
+            ? this.firewall
+            : firewall as Firewall?,
+      );
 
-  factory PutFirewallResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PutFirewallResponse(
-    firewall: json['firewall'] != null ? Firewall.fromJson(json['firewall'] as Map<String, dynamic>) : null,
-  ), json);
+  factory PutFirewallResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PutFirewallResponse(
+            firewall: json['firewall'] != null
+                ? Firewall.fromJson(json['firewall'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (firewall case final value?) 'firewall': value.toJson(),
-  };
+        if (firewall case final value?) 'firewall': value.toJson(),
+      };
 }

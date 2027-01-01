@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class BatchInferenceNamespace {
   final ClientConfig _config;
   BatchInferenceNamespace(ClientConfig config) : _config = config;
+
   /// Creates a file record and returns a `file_id` plus a short-lived presigned `PUT` URL (typically valid for ~15
   /// minutes). Upload the raw JSONL bytes to `upload_url` (see `PUT /{upload_path}`) before calling `POST /v1/batches`.
   Future<BatchFileCreateResponse> inferenceCreateBatchFile(
@@ -31,7 +32,8 @@ class BatchInferenceNamespace {
   /// `application/jsonl`) can cause signature mismatches unless the URL was signed for that exact header.
   Future<void> inferenceUploadBatchFile(
       {required List<int> body, RequestOptions? requestOptions}) async {
-    return batch_inference_methods.inferenceUploadBatchFile(_config, body: body, requestOptions: requestOptions);
+    return batch_inference_methods.inferenceUploadBatchFile(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// Submits a batch job against a previously uploaded JSONL input file. The upload must have completed before this
@@ -95,7 +97,8 @@ class BatchInferenceNamespace {
   /// `expired`, or `cancelled`).
   Future<Batch> inferenceGetBatch(
       {required String batchId, RequestOptions? requestOptions}) async {
-    return batch_inference_methods.inferenceGetBatch(_config, batchId: batchId, requestOptions: requestOptions);
+    return batch_inference_methods.inferenceGetBatch(_config,
+        batchId: batchId, requestOptions: requestOptions);
   }
 
   /// Returns short-lived presigned download URLs for the output (and optional error sidecar) of a completed batch job.
@@ -105,7 +108,8 @@ class BatchInferenceNamespace {
   /// deleted.
   Future<BatchResultsResponse> inferenceGetBatchResults(
       {required String batchId, RequestOptions? requestOptions}) async {
-    return batch_inference_methods.inferenceGetBatchResults(_config, batchId: batchId, requestOptions: requestOptions);
+    return batch_inference_methods.inferenceGetBatchResults(_config,
+        batchId: batchId, requestOptions: requestOptions);
   }
 
   /// Requests cancellation of a batch job. The job transitions to `cancelling` and, once in-flight requests drain, to
@@ -115,7 +119,7 @@ class BatchInferenceNamespace {
   /// results produced before cancellation remain available via `GET /v1/batches/{batch_id}/results`.
   Future<Batch> inferenceCancelBatch(
       {required String batchId, RequestOptions? requestOptions}) async {
-    return batch_inference_methods.inferenceCancelBatch(_config, batchId: batchId, requestOptions: requestOptions);
+    return batch_inference_methods.inferenceCancelBatch(_config,
+        batchId: batchId, requestOptions: requestOptions);
   }
-
 }

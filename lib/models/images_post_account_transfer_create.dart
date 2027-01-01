@@ -7,50 +7,66 @@ class ImagesPostAccountTransferCreateTransferToEmail implements SdkJsonModel {
   /// The email address of the user account that the image will be transferred to.
   final String recipientEmail;
 
-  const ImagesPostAccountTransferCreateTransferToEmail({required this.recipientEmail});
+  const ImagesPostAccountTransferCreateTransferToEmail(
+      {required this.recipientEmail});
 
-  ImagesPostAccountTransferCreateTransferToEmail Function({String recipientEmail}) get copyWith => _copyWith;
+  ImagesPostAccountTransferCreateTransferToEmail Function(
+      {String recipientEmail}) get copyWith => _copyWith;
 
-  ImagesPostAccountTransferCreateTransferToEmail _copyWith({
-    Object? recipientEmail = sdkOmittedValue
-  }) => ImagesPostAccountTransferCreateTransferToEmail(
-    recipientEmail: identical(recipientEmail, sdkOmittedValue) ? this.recipientEmail : recipientEmail as String,
-  );
+  ImagesPostAccountTransferCreateTransferToEmail _copyWith(
+          {Object? recipientEmail = sdkOmittedValue}) =>
+      ImagesPostAccountTransferCreateTransferToEmail(
+        recipientEmail: identical(recipientEmail, sdkOmittedValue)
+            ? this.recipientEmail
+            : recipientEmail as String,
+      );
 
-  factory ImagesPostAccountTransferCreateTransferToEmail.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ImagesPostAccountTransferCreateTransferToEmail(
-    recipientEmail: sdkRequired<String>(json['recipient_email'] as String?, 'recipient_email'),
-  ), json);
+  factory ImagesPostAccountTransferCreateTransferToEmail.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImagesPostAccountTransferCreateTransferToEmail(
+            recipientEmail: sdkRequired<String>(
+                json['recipient_email'] as String?, 'recipient_email'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'recipient_email': recipientEmail,
-  };
+        'recipient_email': recipientEmail,
+      };
 }
 
 class ImagesPostAccountTransferCreateTransferToTeam implements SdkJsonModel {
   /// The UUID of the team that the image will be transferred to.
   final String recipientUuid;
 
-  const ImagesPostAccountTransferCreateTransferToTeam({required this.recipientUuid});
+  const ImagesPostAccountTransferCreateTransferToTeam(
+      {required this.recipientUuid});
 
-  ImagesPostAccountTransferCreateTransferToTeam Function({String recipientUuid}) get copyWith => _copyWith;
+  ImagesPostAccountTransferCreateTransferToTeam Function({String recipientUuid})
+      get copyWith => _copyWith;
 
   ImagesPostAccountTransferCreateTransferToTeam _copyWith(
-    {Object? recipientUuid = sdkOmittedValue}
-  ) => ImagesPostAccountTransferCreateTransferToTeam(
-    recipientUuid: identical(recipientUuid, sdkOmittedValue) ? this.recipientUuid : recipientUuid as String,
-  );
+          {Object? recipientUuid = sdkOmittedValue}) =>
+      ImagesPostAccountTransferCreateTransferToTeam(
+        recipientUuid: identical(recipientUuid, sdkOmittedValue)
+            ? this.recipientUuid
+            : recipientUuid as String,
+      );
 
-  factory ImagesPostAccountTransferCreateTransferToTeam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ImagesPostAccountTransferCreateTransferToTeam(
-    recipientUuid: sdkRequired<String>(json['recipient_uuid'] as String?, 'recipient_uuid'),
-  ), json);
+  factory ImagesPostAccountTransferCreateTransferToTeam.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImagesPostAccountTransferCreateTransferToTeam(
+            recipientUuid: sdkRequired<String>(
+                json['recipient_uuid'] as String?, 'recipient_uuid'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'recipient_uuid': recipientUuid,
-  };
+        'recipient_uuid': recipientUuid,
+      };
 }
 
 sealed class ImagesPostAccountTransferCreate extends SdkUnion {
@@ -58,25 +74,34 @@ sealed class ImagesPostAccountTransferCreate extends SdkUnion {
   factory ImagesPostAccountTransferCreate.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ImagesPostAccountTransferCreate>(json, [
-        () => ImagesPostAccountTransferCreateToEmail(ImagesPostAccountTransferCreateTransferToEmail.fromJson(json)),
-        () => ImagesPostAccountTransferCreateToTeam(ImagesPostAccountTransferCreateTransferToTeam.fromJson(json)),
+        () => ImagesPostAccountTransferCreateToEmail(
+            ImagesPostAccountTransferCreateTransferToEmail.fromJson(json)),
+        () => ImagesPostAccountTransferCreateToTeam(
+            ImagesPostAccountTransferCreateTransferToTeam.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    throw FormatException("No variant matched for ImagesPostAccountTransferCreate");
+    throw FormatException(
+        "No variant matched for ImagesPostAccountTransferCreate");
   }
 }
 
-final class ImagesPostAccountTransferCreateToEmail extends ImagesPostAccountTransferCreate {
+final class ImagesPostAccountTransferCreateToEmail
+    extends ImagesPostAccountTransferCreate {
   final ImagesPostAccountTransferCreateTransferToEmail value;
   const ImagesPostAccountTransferCreateToEmail(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class ImagesPostAccountTransferCreateToTeam extends ImagesPostAccountTransferCreate {
+final class ImagesPostAccountTransferCreateToTeam
+    extends ImagesPostAccountTransferCreate {
   final ImagesPostAccountTransferCreateTransferToTeam value;
   const ImagesPostAccountTransferCreateToTeam(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class ImagesPostAccountTransferCreated implements SdkJsonModel {
@@ -85,23 +110,29 @@ class ImagesPostAccountTransferCreated implements SdkJsonModel {
 
   const ImagesPostAccountTransferCreated({this.transferId});
 
-  ImagesPostAccountTransferCreated Function({int? transferId}) get copyWith => _copyWith;
+  ImagesPostAccountTransferCreated Function({int? transferId}) get copyWith =>
+      _copyWith;
 
   ImagesPostAccountTransferCreated _copyWith(
-    {Object? transferId = sdkOmittedValue}
-  ) => ImagesPostAccountTransferCreated(
-    transferId: identical(transferId, sdkOmittedValue) ? this.transferId : transferId as int?,
-  );
+          {Object? transferId = sdkOmittedValue}) =>
+      ImagesPostAccountTransferCreated(
+        transferId: identical(transferId, sdkOmittedValue)
+            ? this.transferId
+            : transferId as int?,
+      );
 
-  factory ImagesPostAccountTransferCreated.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ImagesPostAccountTransferCreated(
-    transferId: (json['transfer_id'] as num?)?.toInt(),
-  ), json);
+  factory ImagesPostAccountTransferCreated.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImagesPostAccountTransferCreated(
+            transferId: (json['transfer_id'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (transferId case final value?) 'transfer_id': value,
-  };
+        if (transferId case final value?) 'transfer_id': value,
+      };
 }
 
 // TransferId = int

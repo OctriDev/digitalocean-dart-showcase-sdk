@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/cdn_endpoints.dart' as cdn_endpoints_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/cdn_endpoints.dart'
+    as cdn_endpoints_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -21,7 +23,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('cdnCreateEndpoint answers 401 with its declared error body', () async {
+    test('cdnCreateEndpoint answers 401 with its declared error body',
+        () async {
       final example = MethodExample('cdn_create_endpoint', '401');
       await example.expectError(
         401,
@@ -36,20 +39,24 @@ void main() {
     });
 
     test('cdnDeleteEndpoint', () async {
-      await cdn_endpoints_methods.cdnDeleteEndpoint(config, cdnId: '19f06b6a-3ace-4315-b086-499a0e521b76');
+      await cdn_endpoints_methods.cdnDeleteEndpoint(config,
+          cdnId: '19f06b6a-3ace-4315-b086-499a0e521b76');
     });
 
-    test('cdnDeleteEndpoint answers 401 with its declared error body', () async {
+    test('cdnDeleteEndpoint answers 401 with its declared error body',
+        () async {
       final example = MethodExample('cdn_delete_endpoint', '401');
       await example.expectError(
         401,
-        () => cdn_endpoints_methods.cdnDeleteEndpoint(config, cdnId: '19f06b6a-3ace-4315-b086-499a0e521b76'),
+        () => cdn_endpoints_methods.cdnDeleteEndpoint(config,
+            cdnId: '19f06b6a-3ace-4315-b086-499a0e521b76'),
       );
     });
 
     test('cdnGetEndpoint', () async {
       final example = MethodExample('cdn_get_endpoint');
-      final actual = await cdn_endpoints_methods.cdnGetEndpoint(config, cdnId: '19f06b6a-3ace-4315-b086-499a0e521b76');
+      final actual = await cdn_endpoints_methods.cdnGetEndpoint(config,
+          cdnId: '19f06b6a-3ace-4315-b086-499a0e521b76');
       example.expectAnswer(actual);
     });
 
@@ -57,19 +64,24 @@ void main() {
       final example = MethodExample('cdn_get_endpoint', '401');
       await example.expectError(
         401,
-        () => cdn_endpoints_methods.cdnGetEndpoint(config, cdnId: '19f06b6a-3ace-4315-b086-499a0e521b76'),
+        () => cdn_endpoints_methods.cdnGetEndpoint(config,
+            cdnId: '19f06b6a-3ace-4315-b086-499a0e521b76'),
       );
     });
 
     test('cdnListEndpoints', () async {
       final example = MethodExample('cdn_list_endpoints');
-      final actual = await cdn_endpoints_methods.cdnListEndpoints(config, perPage: 2, page: 1);
+      final actual = await cdn_endpoints_methods.cdnListEndpoints(config,
+          perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
     test('cdnListEndpoints answers 401 with its declared error body', () async {
       final example = MethodExample('cdn_list_endpoints', '401');
-      await example.expectError(401, () => cdn_endpoints_methods.cdnListEndpoints(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () => cdn_endpoints_methods.cdnListEndpoints(config,
+              perPage: 2, page: 1));
     });
 
     test('cdnPurgeCache', () async {
@@ -104,7 +116,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('cdnUpdateEndpoints answers 401 with its declared error body', () async {
+    test('cdnUpdateEndpoints answers 401 with its declared error body',
+        () async {
       final example = MethodExample('cdn_update_endpoints', '401');
       await example.expectError(
         401,

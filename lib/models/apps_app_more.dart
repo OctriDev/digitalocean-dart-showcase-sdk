@@ -16,16 +16,20 @@ class App implements SdkJsonModel {
   final String? liveUrl;
   final String? liveUrlBase;
   final String? ownerUuid;
+
   /// The most recent pending deployment. For CreateApp and UpdateApp transactions this is guaranteed to reflect the
   /// associated deployment.
   final AppsDeployment? pendingDeployment;
+
   /// Requires `project:read` scope.
   final String? projectId;
   final AppsRegion? region;
+
   /// The desired configuration of an application.
   final AppSpec spec;
   final String? tierSlug;
   final String? updatedAt;
+
   /// The deployment that the app is pinned to.
   final AppsDeployment? pinnedDeployment;
   final List<AppsDedicatedEgressIp>? dedicatedIps;
@@ -98,104 +102,161 @@ class App implements SdkJsonModel {
     Object? pinnedDeployment = sdkOmittedValue,
     Object? dedicatedIps = sdkOmittedValue,
     Object? vpc = sdkOmittedValue,
-  }) => App(
-    activeDeployment: identical(
-      activeDeployment,
-      sdkOmittedValue,
-    ) ? this.activeDeployment : activeDeployment as AppsDeployment?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    defaultIngress: identical(defaultIngress, sdkOmittedValue) ? this.defaultIngress : defaultIngress as String?,
-    domains: identical(domains, sdkOmittedValue) ? this.domains : domains as List<AppsDomain>?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    inProgressDeployment: identical(
-      inProgressDeployment,
-      sdkOmittedValue,
-    ) ? this.inProgressDeployment : inProgressDeployment as AppsDeployment?,
-    lastDeploymentCreatedAt: identical(
-      lastDeploymentCreatedAt,
-      sdkOmittedValue,
-    ) ? this.lastDeploymentCreatedAt : lastDeploymentCreatedAt as String?,
-    liveDomain: identical(liveDomain, sdkOmittedValue) ? this.liveDomain : liveDomain as String?,
-    liveUrl: identical(liveUrl, sdkOmittedValue) ? this.liveUrl : liveUrl as String?,
-    liveUrlBase: identical(liveUrlBase, sdkOmittedValue) ? this.liveUrlBase : liveUrlBase as String?,
-    ownerUuid: identical(ownerUuid, sdkOmittedValue) ? this.ownerUuid : ownerUuid as String?,
-    pendingDeployment: identical(
-      pendingDeployment,
-      sdkOmittedValue,
-    ) ? this.pendingDeployment : pendingDeployment as AppsDeployment?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as AppsRegion?,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpec,
-    tierSlug: identical(tierSlug, sdkOmittedValue) ? this.tierSlug : tierSlug as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    pinnedDeployment: identical(
-      pinnedDeployment,
-      sdkOmittedValue,
-    ) ? this.pinnedDeployment : pinnedDeployment as AppsDeployment?,
-    dedicatedIps: identical(
-      dedicatedIps,
-      sdkOmittedValue,
-    ) ? this.dedicatedIps : dedicatedIps as List<AppsDedicatedEgressIp>?,
-    vpc: identical(vpc, sdkOmittedValue) ? this.vpc : vpc as AppsVpc?,
-  );
+  }) =>
+      App(
+        activeDeployment: identical(
+          activeDeployment,
+          sdkOmittedValue,
+        )
+            ? this.activeDeployment
+            : activeDeployment as AppsDeployment?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        defaultIngress: identical(defaultIngress, sdkOmittedValue)
+            ? this.defaultIngress
+            : defaultIngress as String?,
+        domains: identical(domains, sdkOmittedValue)
+            ? this.domains
+            : domains as List<AppsDomain>?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        inProgressDeployment: identical(
+          inProgressDeployment,
+          sdkOmittedValue,
+        )
+            ? this.inProgressDeployment
+            : inProgressDeployment as AppsDeployment?,
+        lastDeploymentCreatedAt: identical(
+          lastDeploymentCreatedAt,
+          sdkOmittedValue,
+        )
+            ? this.lastDeploymentCreatedAt
+            : lastDeploymentCreatedAt as String?,
+        liveDomain: identical(liveDomain, sdkOmittedValue)
+            ? this.liveDomain
+            : liveDomain as String?,
+        liveUrl: identical(liveUrl, sdkOmittedValue)
+            ? this.liveUrl
+            : liveUrl as String?,
+        liveUrlBase: identical(liveUrlBase, sdkOmittedValue)
+            ? this.liveUrlBase
+            : liveUrlBase as String?,
+        ownerUuid: identical(ownerUuid, sdkOmittedValue)
+            ? this.ownerUuid
+            : ownerUuid as String?,
+        pendingDeployment: identical(
+          pendingDeployment,
+          sdkOmittedValue,
+        )
+            ? this.pendingDeployment
+            : pendingDeployment as AppsDeployment?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as AppsRegion?,
+        spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpec,
+        tierSlug: identical(tierSlug, sdkOmittedValue)
+            ? this.tierSlug
+            : tierSlug as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        pinnedDeployment: identical(
+          pinnedDeployment,
+          sdkOmittedValue,
+        )
+            ? this.pinnedDeployment
+            : pinnedDeployment as AppsDeployment?,
+        dedicatedIps: identical(
+          dedicatedIps,
+          sdkOmittedValue,
+        )
+            ? this.dedicatedIps
+            : dedicatedIps as List<AppsDedicatedEgressIp>?,
+        vpc: identical(vpc, sdkOmittedValue) ? this.vpc : vpc as AppsVpc?,
+      );
 
-  factory App.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(App(
-    activeDeployment: json['active_deployment'] != null ? AppsDeployment.fromJson(
-      json['active_deployment'] as Map<String, dynamic>
-    ) : null,
-    createdAt: json['created_at'] as String?,
-    defaultIngress: json['default_ingress'] as String?,
-    domains: (json['domains'] as List?)?.map((e) => AppsDomain.fromJson(e as Map<String, dynamic>)).toList(),
-    id: json['id'] as String?,
-    inProgressDeployment: json['in_progress_deployment'] != null ? AppsDeployment.fromJson(
-      json['in_progress_deployment'] as Map<String, dynamic>
-    ) : null,
-    lastDeploymentCreatedAt: json['last_deployment_created_at'] as String?,
-    liveDomain: json['live_domain'] as String?,
-    liveUrl: json['live_url'] as String?,
-    liveUrlBase: json['live_url_base'] as String?,
-    ownerUuid: json['owner_uuid'] as String?,
-    pendingDeployment: json['pending_deployment'] != null ? AppsDeployment.fromJson(
-      json['pending_deployment'] as Map<String, dynamic>
-    ) : null,
-    projectId: json['project_id'] as String?,
-    region: json['region'] != null ? AppsRegion.fromJson(json['region'] as Map<String, dynamic>) : null,
-    spec: sdkRequired<AppSpec>(
-      json['spec'] != null ? AppSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-      'spec',
-    ),
-    tierSlug: json['tier_slug'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    pinnedDeployment: json['pinned_deployment'] != null ? AppsDeployment.fromJson(
-      json['pinned_deployment'] as Map<String, dynamic>
-    ) : null,
-    dedicatedIps: (json['dedicated_ips'] as List?)?.map(
-      (e) => AppsDedicatedEgressIp.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    vpc: json['vpc'] != null ? AppsVpc.fromJson(json['vpc'] as Map<String, dynamic>) : null,
-  ), json);
+  factory App.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      App(
+        activeDeployment: json['active_deployment'] != null
+            ? AppsDeployment.fromJson(
+                json['active_deployment'] as Map<String, dynamic>)
+            : null,
+        createdAt: json['created_at'] as String?,
+        defaultIngress: json['default_ingress'] as String?,
+        domains: (json['domains'] as List?)
+            ?.map((e) => AppsDomain.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        id: json['id'] as String?,
+        inProgressDeployment: json['in_progress_deployment'] != null
+            ? AppsDeployment.fromJson(
+                json['in_progress_deployment'] as Map<String, dynamic>)
+            : null,
+        lastDeploymentCreatedAt: json['last_deployment_created_at'] as String?,
+        liveDomain: json['live_domain'] as String?,
+        liveUrl: json['live_url'] as String?,
+        liveUrlBase: json['live_url_base'] as String?,
+        ownerUuid: json['owner_uuid'] as String?,
+        pendingDeployment: json['pending_deployment'] != null
+            ? AppsDeployment.fromJson(
+                json['pending_deployment'] as Map<String, dynamic>)
+            : null,
+        projectId: json['project_id'] as String?,
+        region: json['region'] != null
+            ? AppsRegion.fromJson(json['region'] as Map<String, dynamic>)
+            : null,
+        spec: sdkRequired<AppSpec>(
+          json['spec'] != null
+              ? AppSpec.fromJson(json['spec'] as Map<String, dynamic>)
+              : null,
+          'spec',
+        ),
+        tierSlug: json['tier_slug'] as String?,
+        updatedAt: json['updated_at'] as String?,
+        pinnedDeployment: json['pinned_deployment'] != null
+            ? AppsDeployment.fromJson(
+                json['pinned_deployment'] as Map<String, dynamic>)
+            : null,
+        dedicatedIps: (json['dedicated_ips'] as List?)
+            ?.map((e) =>
+                AppsDedicatedEgressIp.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        vpc: json['vpc'] != null
+            ? AppsVpc.fromJson(json['vpc'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (activeDeployment case final value?) 'active_deployment': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (defaultIngress case final value?) 'default_ingress': value,
-    if (domains case final value?) 'domains': value.map((item) => item.toJson()).toList(),
-    if (id case final value?) 'id': value,
-    if (inProgressDeployment case final value?) 'in_progress_deployment': value.toJson(),
-    if (lastDeploymentCreatedAt case final value?) 'last_deployment_created_at': value,
-    if (liveDomain case final value?) 'live_domain': value,
-    if (liveUrl case final value?) 'live_url': value,
-    if (liveUrlBase case final value?) 'live_url_base': value,
-    if (ownerUuid case final value?) 'owner_uuid': value,
-    if (pendingDeployment case final value?) 'pending_deployment': value.toJson(),
-    if (projectId case final value?) 'project_id': value,
-    if (region case final value?) 'region': value.toJson(),
-    'spec': spec.toJson(),
-    if (tierSlug case final value?) 'tier_slug': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (pinnedDeployment case final value?) 'pinned_deployment': value.toJson(),
-    if (dedicatedIps case final value?) 'dedicated_ips': value.map((item) => item.toJson()).toList(),
-    if (vpc case final value?) 'vpc': value.toJson(),
-  };
+        if (activeDeployment case final value?)
+          'active_deployment': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (defaultIngress case final value?) 'default_ingress': value,
+        if (domains case final value?)
+          'domains': value.map((item) => item.toJson()).toList(),
+        if (id case final value?) 'id': value,
+        if (inProgressDeployment case final value?)
+          'in_progress_deployment': value.toJson(),
+        if (lastDeploymentCreatedAt case final value?)
+          'last_deployment_created_at': value,
+        if (liveDomain case final value?) 'live_domain': value,
+        if (liveUrl case final value?) 'live_url': value,
+        if (liveUrlBase case final value?) 'live_url_base': value,
+        if (ownerUuid case final value?) 'owner_uuid': value,
+        if (pendingDeployment case final value?)
+          'pending_deployment': value.toJson(),
+        if (projectId case final value?) 'project_id': value,
+        if (region case final value?) 'region': value.toJson(),
+        'spec': spec.toJson(),
+        if (tierSlug case final value?) 'tier_slug': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (pinnedDeployment case final value?)
+          'pinned_deployment': value.toJson(),
+        if (dedicatedIps case final value?)
+          'dedicated_ips': value.map((item) => item.toJson()).toList(),
+        if (vpc case final value?) 'vpc': value.toJson(),
+      };
 }

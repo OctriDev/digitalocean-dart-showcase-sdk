@@ -7,7 +7,6 @@ part of 'inline.dart';
 /// The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600, 3600,
 /// 86400, or 604800. Defaults to 3600 (one hour) when excluded.
 final class UpdateEndpointTtl {
-
   final int value;
 
   const UpdateEndpointTtl._(this.value);
@@ -22,45 +21,53 @@ final class UpdateEndpointTtl {
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UpdateEndpointTtl && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UpdateEndpointTtl && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `digitalocean_oauth`, `private_oauth`, or `team_api_key`.
 final class UserConnectionsItemCredentialKind {
-
   final String value;
 
   const UserConnectionsItemCredentialKind._(this.value);
 
-  factory UserConnectionsItemCredentialKind.fromJson(String value) => UserConnectionsItemCredentialKind._(value);
+  factory UserConnectionsItemCredentialKind.fromJson(String value) =>
+      UserConnectionsItemCredentialKind._(value);
 
-  static const digitaloceanOauth = UserConnectionsItemCredentialKind._('digitalocean_oauth');
-  static const privateOauth = UserConnectionsItemCredentialKind._('private_oauth');
+  static const digitaloceanOauth =
+      UserConnectionsItemCredentialKind._('digitalocean_oauth');
+  static const privateOauth =
+      UserConnectionsItemCredentialKind._('private_oauth');
   static const teamApiKey = UserConnectionsItemCredentialKind._('team_api_key');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserConnectionsItemCredentialKind && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserConnectionsItemCredentialKind && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// pending, active, revoked, or expired.
 final class UserConnectionsItemStatus {
-
   final String value;
 
   const UserConnectionsItemStatus._(this.value);
 
-  factory UserConnectionsItemStatus.fromJson(String value) => UserConnectionsItemStatus._(value);
+  factory UserConnectionsItemStatus.fromJson(String value) =>
+      UserConnectionsItemStatus._(value);
 
   static const pending = UserConnectionsItemStatus._('pending');
   static const active = UserConnectionsItemStatus._('active');
@@ -69,38 +76,45 @@ final class UserConnectionsItemStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserConnectionsItemStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserConnectionsItemStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for
 /// messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin'
 /// allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
 final class UserSettingsAclItemPermission {
-
   final String value;
 
   const UserSettingsAclItemPermission._(this.value);
 
-  factory UserSettingsAclItemPermission.fromJson(String value) => UserSettingsAclItemPermission._(value);
+  factory UserSettingsAclItemPermission.fromJson(String value) =>
+      UserSettingsAclItemPermission._(value);
 
   static const admin = UserSettingsAclItemPermission._('admin');
   static const consume = UserSettingsAclItemPermission._('consume');
   static const produce = UserSettingsAclItemPermission._('produce');
-  static const produceconsume = UserSettingsAclItemPermission._('produceconsume');
+  static const produceconsume =
+      UserSettingsAclItemPermission._('produceconsume');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserSettingsAclItemPermission && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserSettingsAclItemPermission && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The role to assign to the user with each role mapping to a MongoDB built-in role. `readOnly` maps to a
@@ -109,12 +123,12 @@ final class UserSettingsAclItemPermission {
 /// `dbAdmin` maps to a
 /// [dbAdmin](https://www.mongodb.com/docs/manual/reference/built-in-roles/#mongodb-authrole-dbAdmin) role.
 final class UserSettingsMongoUserSettingsRole {
-
   final String value;
 
   const UserSettingsMongoUserSettingsRole._(this.value);
 
-  factory UserSettingsMongoUserSettingsRole.fromJson(String value) => UserSettingsMongoUserSettingsRole._(value);
+  factory UserSettingsMongoUserSettingsRole.fromJson(String value) =>
+      UserSettingsMongoUserSettingsRole._(value);
 
   static const readonly = UserSettingsMongoUserSettingsRole._('readOnly');
   static const readwrite = UserSettingsMongoUserSettingsRole._('readWrite');
@@ -122,106 +136,120 @@ final class UserSettingsMongoUserSettingsRole {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserSettingsMongoUserSettingsRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserSettingsMongoUserSettingsRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to
 /// the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing
 /// any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
 final class UserSettingsOpensearchAclItemPermission {
-
   final String value;
 
   const UserSettingsOpensearchAclItemPermission._(this.value);
 
   factory UserSettingsOpensearchAclItemPermission.fromJson(String value) =>
-    UserSettingsOpensearchAclItemPermission._(value);
+      UserSettingsOpensearchAclItemPermission._(value);
 
   static const deny = UserSettingsOpensearchAclItemPermission._('deny');
   static const admin = UserSettingsOpensearchAclItemPermission._('admin');
   static const read = UserSettingsOpensearchAclItemPermission._('read');
-  static const readwrite = UserSettingsOpensearchAclItemPermission._('readwrite');
+  static const readwrite =
+      UserSettingsOpensearchAclItemPermission._('readwrite');
   static const write = UserSettingsOpensearchAclItemPermission._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserSettingsOpensearchAclItemPermission && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserSettingsOpensearchAclItemPermission && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Permission set applied to the ACL. 'consume' allows for messages to be consumed from the topic. 'produce' allows for
 /// messages to be published to the topic. 'produceconsume' allows for both 'consume' and 'produce' permission. 'admin'
 /// allows for 'produceconsume' as well as any operations to administer the topic (delete, update).
 final class UserSettingsUpdateAclItemPermission {
-
   final String value;
 
   const UserSettingsUpdateAclItemPermission._(this.value);
 
-  factory UserSettingsUpdateAclItemPermission.fromJson(String value) => UserSettingsUpdateAclItemPermission._(value);
+  factory UserSettingsUpdateAclItemPermission.fromJson(String value) =>
+      UserSettingsUpdateAclItemPermission._(value);
 
   static const admin = UserSettingsUpdateAclItemPermission._('admin');
   static const consume = UserSettingsUpdateAclItemPermission._('consume');
   static const produce = UserSettingsUpdateAclItemPermission._('produce');
-  static const produceconsume = UserSettingsUpdateAclItemPermission._('produceconsume');
+  static const produceconsume =
+      UserSettingsUpdateAclItemPermission._('produceconsume');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UserSettingsUpdateAclItemPermission && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UserSettingsUpdateAclItemPermission && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Permission set applied to the ACL. 'read' allows user to read from the index. 'write' allows for user to write to
 /// the index. 'readwrite' allows for both 'read' and 'write' permission. 'deny'(default) restricts user from performing
 /// any operation over an index. 'admin' allows for 'readwrite' as well as any operations to administer the index.
 final class UserSettingsUpdateOpensearchAclItemPermission {
-
   final String value;
 
   const UserSettingsUpdateOpensearchAclItemPermission._(this.value);
 
-  factory UserSettingsUpdateOpensearchAclItemPermission.fromJson(String value) =>
-    UserSettingsUpdateOpensearchAclItemPermission._(value);
+  factory UserSettingsUpdateOpensearchAclItemPermission.fromJson(
+          String value) =>
+      UserSettingsUpdateOpensearchAclItemPermission._(value);
 
   static const deny = UserSettingsUpdateOpensearchAclItemPermission._('deny');
   static const admin = UserSettingsUpdateOpensearchAclItemPermission._('admin');
   static const read = UserSettingsUpdateOpensearchAclItemPermission._('read');
-  static const readwrite = UserSettingsUpdateOpensearchAclItemPermission._('readwrite');
+  static const readwrite =
+      UserSettingsUpdateOpensearchAclItemPermission._('readwrite');
   static const write = UserSettingsUpdateOpensearchAclItemPermission._('write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is UserSettingsUpdateOpensearchAclItemPermission && other.value == value;
+  bool operator ==(Object other) =>
+      other is UserSettingsUpdateOpensearchAclItemPermission &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Catch-all disposition AS SHIPPED (after unverified allow→ask downgrade). When defaultActionVerdict is degraded, this
 /// remains the shipped value; see defaultActionRendered for what the agent will actually enforce.
 final class ValidationResultDefaultAction {
-
   final String value;
 
   const ValidationResultDefaultAction._(this.value);
 
-  factory ValidationResultDefaultAction.fromJson(String value) => ValidationResultDefaultAction._(value);
+  factory ValidationResultDefaultAction.fromJson(String value) =>
+      ValidationResultDefaultAction._(value);
 
   static const allow = ValidationResultDefaultAction._('allow');
   static const ask = ValidationResultDefaultAction._('ask');
@@ -229,24 +257,26 @@ final class ValidationResultDefaultAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ValidationResultDefaultAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ValidationResultDefaultAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Disposition the agent will actually enforce as the catch-all: equals defaultAction when exact; the more-restrictive
 /// degrade target (usually ask) when degraded.
 final class ValidationResultDefaultActionRendered {
-
   final String value;
 
   const ValidationResultDefaultActionRendered._(this.value);
 
   factory ValidationResultDefaultActionRendered.fromJson(String value) =>
-    ValidationResultDefaultActionRendered._(value);
+      ValidationResultDefaultActionRendered._(value);
 
   static const allow = ValidationResultDefaultActionRendered._('allow');
   static const ask = ValidationResultDefaultActionRendered._('ask');
@@ -254,61 +284,73 @@ final class ValidationResultDefaultActionRendered {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ValidationResultDefaultActionRendered && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ValidationResultDefaultActionRendered && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// exact — agent can enforce the catch-all as written; degraded — agent cannot enforce the requested defaultAction
 /// (warn-only; shipped value unchanged); omitted when no descriptor was available to classify against.
 final class ValidationResultDefaultActionVerdict {
-
   final String value;
 
   const ValidationResultDefaultActionVerdict._(this.value);
 
-  factory ValidationResultDefaultActionVerdict.fromJson(String value) => ValidationResultDefaultActionVerdict._(value);
+  factory ValidationResultDefaultActionVerdict.fromJson(String value) =>
+      ValidationResultDefaultActionVerdict._(value);
 
   static const exact = ValidationResultDefaultActionVerdict._('exact');
   static const degraded = ValidationResultDefaultActionVerdict._('degraded');
-  static const unsupported = ValidationResultDefaultActionVerdict._('unsupported');
-  static const unverified = ValidationResultDefaultActionVerdict._('unverified');
+  static const unsupported =
+      ValidationResultDefaultActionVerdict._('unsupported');
+  static const unverified =
+      ValidationResultDefaultActionVerdict._('unverified');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ValidationResultDefaultActionVerdict && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ValidationResultDefaultActionVerdict && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined,
 /// all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration
 /// acl-pubsub-default.
 final class ValkeyAdvancedConfigValkeyAclChannelsDefault {
-
   final String value;
 
   const ValkeyAdvancedConfigValkeyAclChannelsDefault._(this.value);
 
   factory ValkeyAdvancedConfigValkeyAclChannelsDefault.fromJson(String value) =>
-    ValkeyAdvancedConfigValkeyAclChannelsDefault._(value);
+      ValkeyAdvancedConfigValkeyAclChannelsDefault._(value);
 
-  static const allchannels = ValkeyAdvancedConfigValkeyAclChannelsDefault._('allchannels');
-  static const resetchannels = ValkeyAdvancedConfigValkeyAclChannelsDefault._('resetchannels');
+  static const allchannels =
+      ValkeyAdvancedConfigValkeyAclChannelsDefault._('allchannels');
+  static const resetchannels =
+      ValkeyAdvancedConfigValkeyAclChannelsDefault._('resetchannels');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ValkeyAdvancedConfigValkeyAclChannelsDefault && other.value == value;
+  bool operator ==(Object other) =>
+      other is ValkeyAdvancedConfigValkeyAclChannelsDefault &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

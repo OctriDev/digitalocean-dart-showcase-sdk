@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/droplets.dart' as droplets_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/droplets.dart'
+    as droplets_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,7 +15,8 @@ void main() {
       final example = MethodExample('droplets_create');
       final actual = await droplets_methods.dropletsCreate(
         config,
-        body: DropletsCreateBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: DropletsCreateBody.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
@@ -24,7 +27,8 @@ void main() {
         401,
         () => droplets_methods.dropletsCreate(
           config,
-          body: DropletsCreateBody.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: DropletsCreateBody.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -35,27 +39,38 @@ void main() {
 
     test('dropletsDestroy answers 401 with its declared error body', () async {
       final example = MethodExample('droplets_destroy', '401');
-      await example.expectError(401, () => droplets_methods.dropletsDestroy(config, dropletId: 3164444));
+      await example.expectError(401,
+          () => droplets_methods.dropletsDestroy(config, dropletId: 3164444));
     });
 
     test('dropletsDestroyByTag', () async {
       await droplets_methods.dropletsDestroyByTag(config, tagName: 'env:test');
     });
 
-    test('dropletsDestroyByTag answers 401 with its declared error body', () async {
+    test('dropletsDestroyByTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_destroy_byTag', '401');
-      await example.expectError(401, () => droplets_methods.dropletsDestroyByTag(config, tagName: 'env:test'));
+      await example.expectError(
+          401,
+          () => droplets_methods.dropletsDestroyByTag(config,
+              tagName: 'env:test'));
     });
 
     test('dropletsDestroyRetryWithAssociatedResources', () async {
-      await droplets_methods.dropletsDestroyRetryWithAssociatedResources(config, dropletId: 3164444);
+      await droplets_methods.dropletsDestroyRetryWithAssociatedResources(config,
+          dropletId: 3164444);
     });
 
-    test('dropletsDestroyRetryWithAssociatedResources answers 401 with its declared error body', () async {
-      final example = MethodExample('droplets_destroy_retryWithAssociatedResources', '401');
+    test(
+        'dropletsDestroyRetryWithAssociatedResources answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('droplets_destroy_retryWithAssociatedResources', '401');
       await example.expectError(
         401,
-        () => droplets_methods.dropletsDestroyRetryWithAssociatedResources(config, dropletId: 3164444),
+        () => droplets_methods.dropletsDestroyRetryWithAssociatedResources(
+            config,
+            dropletId: 3164444),
       );
     });
 
@@ -67,8 +82,11 @@ void main() {
       );
     });
 
-    test('dropletsDestroyWithAssociatedResourcesDangerous answers 401 with its declared error body', () async {
-      final example = MethodExample('droplets_destroy_withAssociatedResourcesDangerous', '401');
+    test(
+        'dropletsDestroyWithAssociatedResourcesDangerous answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'droplets_destroy_withAssociatedResourcesDangerous', '401');
       await example.expectError(
         401,
         () => droplets_methods.dropletsDestroyWithAssociatedResourcesDangerous(
@@ -91,8 +109,11 @@ void main() {
       );
     });
 
-    test('dropletsDestroyWithAssociatedResourcesSelective answers 401 with its declared error body', () async {
-      final example = MethodExample('droplets_destroy_withAssociatedResourcesSelective', '401');
+    test(
+        'dropletsDestroyWithAssociatedResourcesSelective answers 401 with its declared error body',
+        () async {
+      final example = MethodExample(
+          'droplets_destroy_withAssociatedResourcesSelective', '401');
       await example.expectError(
         401,
         () => droplets_methods.dropletsDestroyWithAssociatedResourcesSelective(
@@ -109,37 +130,52 @@ void main() {
 
     test('dropletsGet', () async {
       final example = MethodExample('droplets_get');
-      final actual = await droplets_methods.dropletsGet(config, dropletId: 3164444);
+      final actual =
+          await droplets_methods.dropletsGet(config, dropletId: 3164444);
       example.expectAnswer(actual);
     });
 
     test('dropletsGet answers 401 with its declared error body', () async {
       final example = MethodExample('droplets_get', '401');
-      await example.expectError(401, () => droplets_methods.dropletsGet(config, dropletId: 3164444));
+      await example.expectError(
+          401, () => droplets_methods.dropletsGet(config, dropletId: 3164444));
     });
 
     test('dropletsGetBackupPolicy', () async {
       final example = MethodExample('droplets_get_backup_policy');
-      final actual = await droplets_methods.dropletsGetBackupPolicy(config, dropletId: 3164444);
+      final actual = await droplets_methods.dropletsGetBackupPolicy(config,
+          dropletId: 3164444);
       example.expectAnswer(actual);
     });
 
-    test('dropletsGetBackupPolicy answers 401 with its declared error body', () async {
+    test('dropletsGetBackupPolicy answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_get_backup_policy', '401');
-      await example.expectError(401, () => droplets_methods.dropletsGetBackupPolicy(config, dropletId: 3164444));
+      await example.expectError(
+          401,
+          () => droplets_methods.dropletsGetBackupPolicy(config,
+              dropletId: 3164444));
     });
 
     test('dropletsGetDestroyAssociatedResourcesStatus', () async {
-      final example = MethodExample('droplets_get_DestroyAssociatedResourcesStatus');
-      final actual = await droplets_methods.dropletsGetDestroyAssociatedResourcesStatus(config, dropletId: 3164444);
+      final example =
+          MethodExample('droplets_get_DestroyAssociatedResourcesStatus');
+      final actual = await droplets_methods
+          .dropletsGetDestroyAssociatedResourcesStatus(config,
+              dropletId: 3164444);
       example.expectAnswer(actual);
     });
 
-    test('dropletsGetDestroyAssociatedResourcesStatus answers 401 with its declared error body', () async {
-      final example = MethodExample('droplets_get_DestroyAssociatedResourcesStatus', '401');
+    test(
+        'dropletsGetDestroyAssociatedResourcesStatus answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('droplets_get_DestroyAssociatedResourcesStatus', '401');
       await example.expectError(
         401,
-        () => droplets_methods.dropletsGetDestroyAssociatedResourcesStatus(config, dropletId: 3164444),
+        () => droplets_methods.dropletsGetDestroyAssociatedResourcesStatus(
+            config,
+            dropletId: 3164444),
       );
     });
 
@@ -173,69 +209,87 @@ void main() {
 
     test('dropletsListAssociatedResources', () async {
       final example = MethodExample('droplets_list_associatedResources');
-      final actual = await droplets_methods.dropletsListAssociatedResources(config, dropletId: 3164444);
+      final actual = await droplets_methods
+          .dropletsListAssociatedResources(config, dropletId: 3164444);
       example.expectAnswer(actual);
     });
 
-    test('dropletsListAssociatedResources answers 401 with its declared error body', () async {
+    test(
+        'dropletsListAssociatedResources answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_list_associatedResources', '401');
       await example.expectError(
         401,
-        () => droplets_methods.dropletsListAssociatedResources(config, dropletId: 3164444),
+        () => droplets_methods.dropletsListAssociatedResources(config,
+            dropletId: 3164444),
       );
     });
 
     test('dropletsListBackups', () async {
       final example = MethodExample('droplets_list_backups');
-      final actual = await droplets_methods.dropletsListBackups(config, dropletId: 3164444, perPage: 2, page: 1);
+      final actual = await droplets_methods.dropletsListBackups(config,
+          dropletId: 3164444, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('dropletsListBackups answers 401 with its declared error body', () async {
+    test('dropletsListBackups answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_list_backups', '401');
       await example.expectError(
         401,
-        () => droplets_methods.dropletsListBackups(config, dropletId: 3164444, perPage: 2, page: 1),
+        () => droplets_methods.dropletsListBackups(config,
+            dropletId: 3164444, perPage: 2, page: 1),
       );
     });
 
     test('dropletsListFirewalls', () async {
       final example = MethodExample('droplets_list_firewalls');
-      final actual = await droplets_methods.dropletsListFirewalls(config, dropletId: 3164444, perPage: 2, page: 1);
+      final actual = await droplets_methods.dropletsListFirewalls(config,
+          dropletId: 3164444, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('dropletsListFirewalls answers 401 with its declared error body', () async {
+    test('dropletsListFirewalls answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_list_firewalls', '401');
       await example.expectError(
         401,
-        () => droplets_methods.dropletsListFirewalls(config, dropletId: 3164444, perPage: 2, page: 1),
+        () => droplets_methods.dropletsListFirewalls(config,
+            dropletId: 3164444, perPage: 2, page: 1),
       );
     });
 
     test('dropletsListKernels', () async {
       final example = MethodExample('droplets_list_kernels');
-      final actual = await droplets_methods.dropletsListKernels(config, dropletId: 3164444, perPage: 2, page: 1);
+      final actual = await droplets_methods.dropletsListKernels(config,
+          dropletId: 3164444, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('dropletsListKernels answers 401 with its declared error body', () async {
+    test('dropletsListKernels answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_list_kernels', '401');
       await example.expectError(
         401,
-        () => droplets_methods.dropletsListKernels(config, dropletId: 3164444, perPage: 2, page: 1),
+        () => droplets_methods.dropletsListKernels(config,
+            dropletId: 3164444, perPage: 2, page: 1),
       );
     });
 
     test('dropletsListNeighbors', () async {
       final example = MethodExample('droplets_list_neighbors');
-      final actual = await droplets_methods.dropletsListNeighbors(config, dropletId: 3164444);
+      final actual = await droplets_methods.dropletsListNeighbors(config,
+          dropletId: 3164444);
       example.expectAnswer(actual);
     });
 
-    test('dropletsListNeighbors answers 401 with its declared error body', () async {
+    test('dropletsListNeighbors answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_list_neighbors', '401');
-      await example.expectError(401, () => droplets_methods.dropletsListNeighbors(config, dropletId: 3164444));
+      await example.expectError(
+          401,
+          () => droplets_methods.dropletsListNeighbors(config,
+              dropletId: 3164444));
     });
 
     test('dropletsListNeighborsIds', () async {
@@ -244,45 +298,60 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('dropletsListNeighborsIds answers 401 with its declared error body', () async {
+    test('dropletsListNeighborsIds answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_list_neighborsIds', '401');
-      await example.expectError(401, () => droplets_methods.dropletsListNeighborsIds(config));
+      await example.expectError(
+          401, () => droplets_methods.dropletsListNeighborsIds(config));
     });
 
     test('dropletsListSnapshots', () async {
       final example = MethodExample('droplets_list_snapshots');
-      final actual = await droplets_methods.dropletsListSnapshots(config, dropletId: 3164444, perPage: 2, page: 1);
+      final actual = await droplets_methods.dropletsListSnapshots(config,
+          dropletId: 3164444, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('dropletsListSnapshots answers 401 with its declared error body', () async {
+    test('dropletsListSnapshots answers 401 with its declared error body',
+        () async {
       final example = MethodExample('droplets_list_snapshots', '401');
       await example.expectError(
         401,
-        () => droplets_methods.dropletsListSnapshots(config, dropletId: 3164444, perPage: 2, page: 1),
+        () => droplets_methods.dropletsListSnapshots(config,
+            dropletId: 3164444, perPage: 2, page: 1),
       );
     });
 
     test('dropletsListSupportedBackupPolicies', () async {
       final example = MethodExample('droplets_list_supported_backup_policies');
-      final actual = await droplets_methods.dropletsListSupportedBackupPolicies(config);
+      final actual =
+          await droplets_methods.dropletsListSupportedBackupPolicies(config);
       example.expectAnswer(actual);
     });
 
-    test('dropletsListSupportedBackupPolicies answers 401 with its declared error body', () async {
-      final example = MethodExample('droplets_list_supported_backup_policies', '401');
-      await example.expectError(401, () => droplets_methods.dropletsListSupportedBackupPolicies(config));
+    test(
+        'dropletsListSupportedBackupPolicies answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('droplets_list_supported_backup_policies', '401');
+      await example.expectError(401,
+          () => droplets_methods.dropletsListSupportedBackupPolicies(config));
     });
 
     test('listAllBackupPolicies', () async {
       final example = MethodExample('listAllBackupPolicies');
-      final actual = await droplets_methods.listAllBackupPolicies(config, perPage: 2, page: 1);
+      final actual = await droplets_methods.listAllBackupPolicies(config,
+          perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('listAllBackupPolicies answers 401 with its declared error body', () async {
+    test('listAllBackupPolicies answers 401 with its declared error body',
+        () async {
       final example = MethodExample('listAllBackupPolicies', '401');
-      await example.expectError(401, () => droplets_methods.listAllBackupPolicies(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () => droplets_methods.listAllBackupPolicies(config,
+              perPage: 2, page: 1));
     });
   });
 }

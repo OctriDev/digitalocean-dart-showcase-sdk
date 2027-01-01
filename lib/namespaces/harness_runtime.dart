@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class HarnessRuntimeNamespace {
   final ClientConfig _config;
   HarnessRuntimeNamespace(ClientConfig config) : _config = config;
+
   /// Returns lightweight team-scoped config metadata without loading or returning environment-spec JSON. Soft-deleted
   /// configs are excluded.
   Future<ListAgentConfigsResponse> harnessListConfigs(
@@ -66,14 +67,16 @@ class HarnessRuntimeNamespace {
   /// metadata. Secret values are never returned.
   Future<AgentConfigResponse> harnessGetConfig(
       {required String configId, RequestOptions? requestOptions}) async {
-    return harness_runtime_methods.harnessGetConfig(_config, configId: configId, requestOptions: requestOptions);
+    return harness_runtime_methods.harnessGetConfig(_config,
+        configId: configId, requestOptions: requestOptions);
   }
 
   /// Releases the active team-scoped name; the config row is retained (soft delete), so sessions created from it keep a
   /// resolvable config_id.
   Future<void> harnessDeleteConfig(
       {required String configId, RequestOptions? requestOptions}) async {
-    return harness_runtime_methods.harnessDeleteConfig(_config, configId: configId, requestOptions: requestOptions);
+    return harness_runtime_methods.harnessDeleteConfig(_config,
+        configId: configId, requestOptions: requestOptions);
   }
 
   /// Copies the source config's sanitized manifest to a new UUID. Source and clone are independent (no lineage).
@@ -248,7 +251,8 @@ class HarnessRuntimeNamespace {
   /// Static and safe to cache; independent of team/session; no pagination.
   Future<SandboxSizesResponse> harnessListSessionSandboxSizes(
       {RequestOptions? requestOptions}) async {
-    return harness_runtime_methods.harnessListSessionSandboxSizes(_config, requestOptions: requestOptions);
+    return harness_runtime_methods.harnessListSessionSandboxSizes(_config,
+        requestOptions: requestOptions);
   }
 
   /// Persistent workspace contents are retained per tenant policy. Returns 204 No Content on success.
@@ -267,7 +271,8 @@ class HarnessRuntimeNamespace {
   /// GetSession returns the current snapshot of a session.
   Future<GetSessionResponse> harnessGetSession(
       {required String sessionId, RequestOptions? requestOptions}) async {
-    return harness_runtime_methods.harnessGetSession(_config, sessionId: sessionId, requestOptions: requestOptions);
+    return harness_runtime_methods.harnessGetSession(_config,
+        sessionId: sessionId, requestOptions: requestOptions);
   }
 
   /// Partial update of session-scoped settings (not the agent manifest / config). The body must include at least one
@@ -510,7 +515,8 @@ class HarnessRuntimeNamespace {
   /// cancel currently return 501 until the sandbox backend RPCs ship; download is live.
   Future<WorkspaceTransferCreated> harnessCreateSessionWorkspaceTransfer(
       {required String sessionId,
-      required HarnessCreateSessionWorkspaceTransferRequestBodyDirection direction,
+      required HarnessCreateSessionWorkspaceTransferRequestBodyDirection
+          direction,
       required String path,
       bool? isArchive,
       bool? asArchive,
@@ -739,7 +745,8 @@ class HarnessRuntimeNamespace {
   /// GetTemplate returns a team custom template by public id.
   Future<GetTemplateResponse> harnessGetTemplate(
       {required String templateId, RequestOptions? requestOptions}) async {
-    return harness_runtime_methods.harnessGetTemplate(_config, templateId: templateId, requestOptions: requestOptions);
+    return harness_runtime_methods.harnessGetTemplate(_config,
+        templateId: templateId, requestOptions: requestOptions);
   }
 
   /// Replaces the source configuration of a team template and kicks off a new build. Supply `source_oci_ref`,
@@ -936,7 +943,8 @@ class HarnessRuntimeNamespace {
   /// env values) are never included.
   Future<GetTriggerResponse> harnessGetTrigger(
       {required String triggerId, RequestOptions? requestOptions}) async {
-    return harness_runtime_methods.harnessGetTrigger(_config, triggerId: triggerId, requestOptions: requestOptions);
+    return harness_runtime_methods.harnessGetTrigger(_config,
+        triggerId: triggerId, requestOptions: requestOptions);
   }
 
   /// Updates a trigger's mutable settings, including its name, status, prompt template, output configuration, session
@@ -979,7 +987,8 @@ class HarnessRuntimeNamespace {
   /// history and by-session lookups continue to resolve to the deleted row. Returns 204 No Content on success.
   Future<void> harnessDeleteTrigger(
       {required String triggerId, RequestOptions? requestOptions}) async {
-    return harness_runtime_methods.harnessDeleteTrigger(_config, triggerId: triggerId, requestOptions: requestOptions);
+    return harness_runtime_methods.harnessDeleteTrigger(_config,
+        triggerId: triggerId, requestOptions: requestOptions);
   }
 
   /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
@@ -1098,7 +1107,7 @@ class HarnessRuntimeNamespace {
   /// scheme.
   Future<ListWebhookProvidersResponse> harnessListWebhookProviders(
       {RequestOptions? requestOptions}) async {
-    return harness_runtime_methods.harnessListWebhookProviders(_config, requestOptions: requestOptions);
+    return harness_runtime_methods.harnessListWebhookProviders(_config,
+        requestOptions: requestOptions);
   }
-
 }

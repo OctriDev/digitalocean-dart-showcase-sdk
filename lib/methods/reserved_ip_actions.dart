@@ -13,20 +13,22 @@ import '../types.dart';
 /// [reservedIp] A reserved IP address.
 Future<ReservedIpActions> reservedIpsActionsList(ClientConfig config,
     {required String reservedIp, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReservedIpActions>('GET',
+  return (await sdkRequest<ReservedIpActions>(
+          'GET',
           '/v2/reserved_ips/${SdkUtils.pathSegment('reserved_ip', reservedIp)}'
               '/actions',
           config: config,
           operationId: 'reservedIpsActionsList',
-          fromJsonRaw: (value) => ReservedIpActions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReservedIpActions.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -43,21 +45,23 @@ Future<ReservedIpAction> reservedIpsActionsPost(ClientConfig config,
     {required String reservedIp,
     ReservedIPsActionsPostBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReservedIpAction>('POST',
+  return (await sdkRequest<ReservedIpAction>(
+          'POST',
           '/v2/reserved_ips/${SdkUtils.pathSegment('reserved_ip', reservedIp)}'
               '/actions',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reservedIpsActionsPost',
-          fromJsonRaw: (value) => ReservedIpAction.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReservedIpAction.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -73,19 +77,21 @@ Future<ReservedIpAction> reservedIpsActionsGet(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('action_id', actionId, min: 1);
 
-  return (await sdkRequest<ReservedIpAction>('GET',
+  return (await sdkRequest<ReservedIpAction>(
+          'GET',
           '/v2/reserved_ips/${SdkUtils.pathSegment('reserved_ip', reservedIp)}'
               '/actions/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           operationId: 'reservedIpsActionsGet',
-          fromJsonRaw: (value) => ReservedIpAction.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReservedIpAction.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

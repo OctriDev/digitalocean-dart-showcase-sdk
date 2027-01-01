@@ -10,18 +10,29 @@ class ListProvidersResponse implements SdkJsonModel {
 
   const ListProvidersResponse({this.providers});
 
-  ListProvidersResponse Function({List<ProviderSummary>? providers}) get copyWith => _copyWith;
+  ListProvidersResponse Function({List<ProviderSummary>? providers})
+      get copyWith => _copyWith;
 
-  ListProvidersResponse _copyWith({Object? providers = sdkOmittedValue}) => ListProvidersResponse(
-    providers: identical(providers, sdkOmittedValue) ? this.providers : providers as List<ProviderSummary>?,
-  );
+  ListProvidersResponse _copyWith({Object? providers = sdkOmittedValue}) =>
+      ListProvidersResponse(
+        providers: identical(providers, sdkOmittedValue)
+            ? this.providers
+            : providers as List<ProviderSummary>?,
+      );
 
-  factory ListProvidersResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListProvidersResponse(
-    providers: (json['providers'] as List?)?.map((e) => ProviderSummary.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ListProvidersResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListProvidersResponse(
+            providers: (json['providers'] as List?)
+                ?.map(
+                    (e) => ProviderSummary.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (providers case final value?) 'providers': value.map((item) => item.toJson()).toList(),
-  };
+        if (providers case final value?)
+          'providers': value.map((item) => item.toJson()).toList(),
+      };
 }

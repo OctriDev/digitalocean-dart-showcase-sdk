@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class LoadBalancersNamespace {
   final ClientConfig _config;
   LoadBalancersNamespace(ClientConfig config) : _config = config;
+
   /// Creates a load balancer in the specified region and assigns Droplets to it. Provide either `droplet_ids` to select
   /// Droplets individually or `tag` to select Droplets by tag; these methods are mutually exclusive. A 202 response
   /// confirms acceptance and returns the load balancer object.
@@ -17,7 +18,8 @@ class LoadBalancersNamespace {
   Future<LoadBalancerCreateResponse> create(
       {required LoadBalancerCreateRequest body,
       RequestOptions? requestOptions}) async {
-    return load_balancers_methods.loadBalancersCreate(_config, body: body, requestOptions: requestOptions);
+    return load_balancers_methods.loadBalancersCreate(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To list all of the load balancer instances on your account, send a GET request to `/v2/load_balancers`.
@@ -34,7 +36,8 @@ class LoadBalancersNamespace {
   /// To show information about a load balancer instance, send a GET request to `/v2/load_balancers/$LOAD_BALANCER_ID`.
   Future<ExistingLoadBalancer> get(
       {required String lbId, RequestOptions? requestOptions}) async {
-    return load_balancers_methods.loadBalancersGet(_config, lbId: lbId, requestOptions: requestOptions);
+    return load_balancers_methods.loadBalancersGet(_config,
+        lbId: lbId, requestOptions: requestOptions);
   }
 
   /// Replaces the settings for a load balancer. Send a full representation, including existing attributes you want to
@@ -49,7 +52,8 @@ class LoadBalancersNamespace {
       {required String lbId,
       required LoadBalancerUpdateRequest body,
       RequestOptions? requestOptions}) async {
-    return load_balancers_methods.loadBalancersUpdate(_config, lbId: lbId, body: body, requestOptions: requestOptions);
+    return load_balancers_methods.loadBalancersUpdate(_config,
+        lbId: lbId, body: body, requestOptions: requestOptions);
   }
 
   /// To delete a load balancer instance, disassociating any Droplets assigned to it and removing it from your account,
@@ -57,7 +61,8 @@ class LoadBalancersNamespace {
   /// code with no body in response. This indicates that the request was processed successfully.
   Future<void> delete(
       {required String lbId, RequestOptions? requestOptions}) async {
-    return load_balancers_methods.loadBalancersDelete(_config, lbId: lbId, requestOptions: requestOptions);
+    return load_balancers_methods.loadBalancersDelete(_config,
+        lbId: lbId, requestOptions: requestOptions);
   }
 
   /// To delete a Global load balancer CDN cache, send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID/cache`.
@@ -65,7 +70,8 @@ class LoadBalancersNamespace {
   /// processed successfully.
   Future<void> deleteCache(
       {required String lbId, RequestOptions? requestOptions}) async {
-    return load_balancers_methods.loadBalancersDeleteCache(_config, lbId: lbId, requestOptions: requestOptions);
+    return load_balancers_methods.loadBalancersDeleteCache(_config,
+        lbId: lbId, requestOptions: requestOptions);
   }
 
   /// To assign a Droplet to a load balancer instance, send a POST request to
@@ -143,5 +149,4 @@ class LoadBalancersNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

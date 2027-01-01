@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class SpacesKeysNamespace {
   final ClientConfig _config;
   SpacesKeysNamespace(ClientConfig config) : _config = config;
+
   /// To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort
   /// Direction.
   Future<KeyList> list(
@@ -37,21 +38,24 @@ class SpacesKeysNamespace {
       {String? name,
       List<Grant>? grants,
       RequestOptions? requestOptions}) async {
-    return spaces_keys_methods.spacesKeyCreate(_config, name: name, grants: grants, requestOptions: requestOptions);
+    return spaces_keys_methods.spacesKeyCreate(_config,
+        name: name, grants: grants, requestOptions: requestOptions);
   }
 
   /// To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will return
   /// the Access Key.
   Future<KeyGet> get(
       {required String accessKey, RequestOptions? requestOptions}) async {
-    return spaces_keys_methods.spacesKeyGet(_config, accessKey: accessKey, requestOptions: requestOptions);
+    return spaces_keys_methods.spacesKeyGet(_config,
+        accessKey: accessKey, requestOptions: requestOptions);
   }
 
   /// To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
   /// return a `204 No Content` status code.
   Future<void> delete(
       {required String accessKey, RequestOptions? requestOptions}) async {
-    return spaces_keys_methods.spacesKeyDelete(_config, accessKey: accessKey, requestOptions: requestOptions);
+    return spaces_keys_methods.spacesKeyDelete(_config,
+        accessKey: accessKey, requestOptions: requestOptions);
   }
 
   /// To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
@@ -85,5 +89,4 @@ class SpacesKeysNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

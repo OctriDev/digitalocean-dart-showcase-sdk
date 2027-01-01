@@ -10,34 +10,52 @@ class AllRegions implements SdkJsonModel {
 
   const AllRegions({required this.regions, this.links, required this.meta});
 
-  AllRegions Function({List<Region> regions, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllRegions Function(
+      {List<Region> regions,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllRegions _copyWith({
     Object? regions = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllRegions(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<Region>,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllRegions(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<Region>,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllRegions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllRegions(
-    regions: sdkRequired<List<Region>>(
-      (json['regions'] as List?)?.map((e) => Region.fromJson(e as Map<String, dynamic>)).toList(),
-      'regions',
-    ),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllRegions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllRegions(
+        regions: sdkRequired<List<Region>>(
+          (json['regions'] as List?)
+              ?.map((e) => Region.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'regions',
+        ),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'regions': regions.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        'regions': regions.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

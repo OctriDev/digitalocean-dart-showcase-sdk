@@ -4,46 +4,59 @@
 part of 'agent_platform_api_genai.dart';
 
 final class GenaiListScenariosSortBy {
-
   final String value;
 
   const GenaiListScenariosSortBy._(this.value);
 
-  factory GenaiListScenariosSortBy.fromJson(String value) => GenaiListScenariosSortBy._(value);
+  factory GenaiListScenariosSortBy.fromJson(String value) =>
+      GenaiListScenariosSortBy._(value);
 
-  static const scenarioSortFieldUnspecified = GenaiListScenariosSortBy._('SCENARIO_SORT_FIELD_UNSPECIFIED');
-  static const scenarioSortFieldFileOrder = GenaiListScenariosSortBy._('SCENARIO_SORT_FIELD_FILE_ORDER');
-  static const scenarioSortFieldName = GenaiListScenariosSortBy._('SCENARIO_SORT_FIELD_NAME');
-  static const scenarioSortFieldDescription = GenaiListScenariosSortBy._('SCENARIO_SORT_FIELD_DESCRIPTION');
+  static const scenarioSortFieldUnspecified =
+      GenaiListScenariosSortBy._('SCENARIO_SORT_FIELD_UNSPECIFIED');
+  static const scenarioSortFieldFileOrder =
+      GenaiListScenariosSortBy._('SCENARIO_SORT_FIELD_FILE_ORDER');
+  static const scenarioSortFieldName =
+      GenaiListScenariosSortBy._('SCENARIO_SORT_FIELD_NAME');
+  static const scenarioSortFieldDescription =
+      GenaiListScenariosSortBy._('SCENARIO_SORT_FIELD_DESCRIPTION');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListScenariosSortBy && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListScenariosSortBy && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class GenaiListScenariosSortDirection {
-
   final String value;
 
   const GenaiListScenariosSortDirection._(this.value);
 
-  factory GenaiListScenariosSortDirection.fromJson(String value) => GenaiListScenariosSortDirection._(value);
+  factory GenaiListScenariosSortDirection.fromJson(String value) =>
+      GenaiListScenariosSortDirection._(value);
 
-  static const sortDirectionUnspecified = GenaiListScenariosSortDirection._('SORT_DIRECTION_UNSPECIFIED');
-  static const sortDirectionAsc = GenaiListScenariosSortDirection._('SORT_DIRECTION_ASC');
-  static const sortDirectionDesc = GenaiListScenariosSortDirection._('SORT_DIRECTION_DESC');
+  static const sortDirectionUnspecified =
+      GenaiListScenariosSortDirection._('SORT_DIRECTION_UNSPECIFIED');
+  static const sortDirectionAsc =
+      GenaiListScenariosSortDirection._('SORT_DIRECTION_ASC');
+  static const sortDirectionDesc =
+      GenaiListScenariosSortDirection._('SORT_DIRECTION_DESC');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListScenariosSortDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListScenariosSortDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

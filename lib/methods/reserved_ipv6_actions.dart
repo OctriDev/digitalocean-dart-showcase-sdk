@@ -18,20 +18,22 @@ Future<ReservedIpv6Action> reservedIPv6ActionsPost(ClientConfig config,
     {required String reservedIpv6,
     ReservedIPv6ActionsPostBody? body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ReservedIpv6Action>('POST',
+  return (await sdkRequest<ReservedIpv6Action>(
+          'POST',
           '/v2/reserved_ipv6'
               '/${SdkUtils.pathSegment('reserved_ipv6', reservedIpv6)}/actions',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'reservedIPv6ActionsPost',
-          fromJsonRaw: (value) => ReservedIpv6Action.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ReservedIpv6Action.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

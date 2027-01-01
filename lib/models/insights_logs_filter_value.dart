@@ -8,21 +8,30 @@ class LogsFilterValueStringArrayValue implements SdkJsonModel {
 
   const LogsFilterValueStringArrayValue({required this.values});
 
-  LogsFilterValueStringArrayValue Function({List<String> values}) get copyWith => _copyWith;
+  LogsFilterValueStringArrayValue Function({List<String> values})
+      get copyWith => _copyWith;
 
-  LogsFilterValueStringArrayValue _copyWith({Object? values = sdkOmittedValue}) => LogsFilterValueStringArrayValue(
-    values: identical(values, sdkOmittedValue) ? this.values : values as List<String>,
-  );
+  LogsFilterValueStringArrayValue _copyWith(
+          {Object? values = sdkOmittedValue}) =>
+      LogsFilterValueStringArrayValue(
+        values: identical(values, sdkOmittedValue)
+            ? this.values
+            : values as List<String>,
+      );
 
   factory LogsFilterValueStringArrayValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LogsFilterValueStringArrayValue(
-    values: sdkRequired<List<String>>((json['values'] as List?)?.map((e) => e as String).toList(), 'values'),
-  ), json);
+      sdkKeepRawJson(
+          LogsFilterValueStringArrayValue(
+            values: sdkRequired<List<String>>(
+                (json['values'] as List?)?.map((e) => e as String).toList(),
+                'values'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'values': values,
-  };
+        'values': values,
+      };
 }
 
 class LogsFilterValueNumberArrayValue implements SdkJsonModel {
@@ -30,21 +39,32 @@ class LogsFilterValueNumberArrayValue implements SdkJsonModel {
 
   const LogsFilterValueNumberArrayValue({required this.values});
 
-  LogsFilterValueNumberArrayValue Function({List<double> values}) get copyWith => _copyWith;
+  LogsFilterValueNumberArrayValue Function({List<double> values})
+      get copyWith => _copyWith;
 
-  LogsFilterValueNumberArrayValue _copyWith({Object? values = sdkOmittedValue}) => LogsFilterValueNumberArrayValue(
-    values: identical(values, sdkOmittedValue) ? this.values : values as List<double>,
-  );
+  LogsFilterValueNumberArrayValue _copyWith(
+          {Object? values = sdkOmittedValue}) =>
+      LogsFilterValueNumberArrayValue(
+        values: identical(values, sdkOmittedValue)
+            ? this.values
+            : values as List<double>,
+      );
 
   factory LogsFilterValueNumberArrayValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(LogsFilterValueNumberArrayValue(
-    values: sdkRequired<List<double>>((json['values'] as List?)?.map((e) => (e as num).toDouble()).toList(), 'values'),
-  ), json);
+      sdkKeepRawJson(
+          LogsFilterValueNumberArrayValue(
+            values: sdkRequired<List<double>>(
+                (json['values'] as List?)
+                    ?.map((e) => (e as num).toDouble())
+                    .toList(),
+                'values'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'values': values,
-  };
+        'values': values,
+      };
 }
 
 /// A typed literal or list value for a filter condition. Exactly one kind is set per message.
@@ -77,38 +97,55 @@ class LogsFilterValue implements SdkJsonModel {
     Object? boolValue = sdkOmittedValue,
     Object? stringArrayValue = sdkOmittedValue,
     Object? numberArrayValue = sdkOmittedValue,
-  }) => LogsFilterValue(
-    stringValue: identical(stringValue, sdkOmittedValue) ? this.stringValue : stringValue as String?,
-    numberValue: identical(numberValue, sdkOmittedValue) ? this.numberValue : numberValue as double?,
-    boolValue: identical(boolValue, sdkOmittedValue) ? this.boolValue : boolValue as bool?,
-    stringArrayValue: identical(
-      stringArrayValue,
-      sdkOmittedValue,
-    ) ? this.stringArrayValue : stringArrayValue as LogsFilterValueStringArrayValue?,
-    numberArrayValue: identical(
-      numberArrayValue,
-      sdkOmittedValue,
-    ) ? this.numberArrayValue : numberArrayValue as LogsFilterValueNumberArrayValue?,
-  );
+  }) =>
+      LogsFilterValue(
+        stringValue: identical(stringValue, sdkOmittedValue)
+            ? this.stringValue
+            : stringValue as String?,
+        numberValue: identical(numberValue, sdkOmittedValue)
+            ? this.numberValue
+            : numberValue as double?,
+        boolValue: identical(boolValue, sdkOmittedValue)
+            ? this.boolValue
+            : boolValue as bool?,
+        stringArrayValue: identical(
+          stringArrayValue,
+          sdkOmittedValue,
+        )
+            ? this.stringArrayValue
+            : stringArrayValue as LogsFilterValueStringArrayValue?,
+        numberArrayValue: identical(
+          numberArrayValue,
+          sdkOmittedValue,
+        )
+            ? this.numberArrayValue
+            : numberArrayValue as LogsFilterValueNumberArrayValue?,
+      );
 
-  factory LogsFilterValue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(LogsFilterValue(
-    stringValue: json['string_value'] as String?,
-    numberValue: (json['number_value'] as num?)?.toDouble(),
-    boolValue: json['bool_value'] as bool?,
-    stringArrayValue: json['string_array_value'] != null ? LogsFilterValueStringArrayValue.fromJson(
-      json['string_array_value'] as Map<String, dynamic>
-    ) : null,
-    numberArrayValue: json['number_array_value'] != null ? LogsFilterValueNumberArrayValue.fromJson(
-      json['number_array_value'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory LogsFilterValue.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      LogsFilterValue(
+        stringValue: json['string_value'] as String?,
+        numberValue: (json['number_value'] as num?)?.toDouble(),
+        boolValue: json['bool_value'] as bool?,
+        stringArrayValue: json['string_array_value'] != null
+            ? LogsFilterValueStringArrayValue.fromJson(
+                json['string_array_value'] as Map<String, dynamic>)
+            : null,
+        numberArrayValue: json['number_array_value'] != null
+            ? LogsFilterValueNumberArrayValue.fromJson(
+                json['number_array_value'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (stringValue case final value?) 'string_value': value,
-    if (numberValue case final value?) 'number_value': value,
-    if (boolValue case final value?) 'bool_value': value,
-    if (stringArrayValue case final value?) 'string_array_value': value.toJson(),
-    if (numberArrayValue case final value?) 'number_array_value': value.toJson(),
-  };
+        if (stringValue case final value?) 'string_value': value,
+        if (numberValue case final value?) 'number_value': value,
+        if (boolValue case final value?) 'bool_value': value,
+        if (stringArrayValue case final value?)
+          'string_array_value': value.toJson(),
+        if (numberArrayValue case final value?)
+          'number_array_value': value.toJson(),
+      };
 }

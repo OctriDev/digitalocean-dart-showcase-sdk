@@ -8,7 +8,8 @@ class AllDomainRecordsResponse implements SdkJsonModel {
   final PageLinks? links;
   final MetaProperties meta;
 
-  const AllDomainRecordsResponse({this.domainRecords, this.links, required this.meta});
+  const AllDomainRecordsResponse(
+      {this.domainRecords, this.links, required this.meta});
 
   AllDomainRecordsResponse Function({
     List<DomainRecord>? domainRecords,
@@ -20,41 +21,57 @@ class AllDomainRecordsResponse implements SdkJsonModel {
     Object? domainRecords = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllDomainRecordsResponse(
-    domainRecords: identical(
-      domainRecords,
-      sdkOmittedValue,
-    ) ? this.domainRecords : domainRecords as List<DomainRecord>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllDomainRecordsResponse(
+        domainRecords: identical(
+          domainRecords,
+          sdkOmittedValue,
+        )
+            ? this.domainRecords
+            : domainRecords as List<DomainRecord>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllDomainRecordsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllDomainRecordsResponse(
-    domainRecords: (json['domain_records'] as List?)?.map(
-      (e) => DomainRecord.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllDomainRecordsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllDomainRecordsResponse(
+            domainRecords: (json['domain_records'] as List?)
+                ?.map((e) => DomainRecord.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (domainRecords case final value?) 'domain_records': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (domainRecords case final value?)
+          'domain_records': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 final class DomainsListRecordsType {
-
   final String value;
 
   const DomainsListRecordsType._(this.value);
 
-  factory DomainsListRecordsType.fromJson(String value) => DomainsListRecordsType._(value);
+  factory DomainsListRecordsType.fromJson(String value) =>
+      DomainsListRecordsType._(value);
 
   static const a = DomainsListRecordsType._('A');
   static const aaaa = DomainsListRecordsType._('AAAA');
@@ -68,10 +85,13 @@ final class DomainsListRecordsType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DomainsListRecordsType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DomainsListRecordsType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

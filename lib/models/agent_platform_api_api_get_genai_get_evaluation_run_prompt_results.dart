@@ -8,21 +8,29 @@ class ApiGetEvaluationRunPromptResultsOutput implements SdkJsonModel {
 
   const ApiGetEvaluationRunPromptResultsOutput({this.prompt});
 
-  ApiGetEvaluationRunPromptResultsOutput Function({ApiPrompt? prompt}) get copyWith => _copyWith;
+  ApiGetEvaluationRunPromptResultsOutput Function({ApiPrompt? prompt})
+      get copyWith => _copyWith;
 
   ApiGetEvaluationRunPromptResultsOutput _copyWith(
-    {Object? prompt = sdkOmittedValue}
-  ) => ApiGetEvaluationRunPromptResultsOutput(
-    prompt: identical(prompt, sdkOmittedValue) ? this.prompt : prompt as ApiPrompt?,
-  );
+          {Object? prompt = sdkOmittedValue}) =>
+      ApiGetEvaluationRunPromptResultsOutput(
+        prompt: identical(prompt, sdkOmittedValue)
+            ? this.prompt
+            : prompt as ApiPrompt?,
+      );
 
-  factory ApiGetEvaluationRunPromptResultsOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetEvaluationRunPromptResultsOutput(
-    prompt: json['prompt'] != null ? ApiPrompt.fromJson(json['prompt'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiGetEvaluationRunPromptResultsOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetEvaluationRunPromptResultsOutput(
+            prompt: json['prompt'] != null
+                ? ApiPrompt.fromJson(json['prompt'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (prompt case final value?) 'prompt': value.toJson(),
-  };
+        if (prompt case final value?) 'prompt': value.toJson(),
+      };
 }

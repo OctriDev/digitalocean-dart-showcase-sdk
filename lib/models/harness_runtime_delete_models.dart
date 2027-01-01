@@ -6,31 +6,41 @@ part of 'harness_runtime_delete.dart';
 class DeleteCheckpointResponse implements SdkJsonModel {
   /// Echo of the requested checkpoint id.
   final String? checkpointId;
+
   /// Always true on 200 (delete is idempotent).
   final bool? deleted;
 
   const DeleteCheckpointResponse({this.checkpointId, this.deleted});
 
-  DeleteCheckpointResponse Function({String? checkpointId, bool? deleted}) get copyWith => _copyWith;
+  DeleteCheckpointResponse Function({String? checkpointId, bool? deleted})
+      get copyWith => _copyWith;
 
   DeleteCheckpointResponse _copyWith({
     Object? checkpointId = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeleteCheckpointResponse(
-    checkpointId: identical(checkpointId, sdkOmittedValue) ? this.checkpointId : checkpointId as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      DeleteCheckpointResponse(
+        checkpointId: identical(checkpointId, sdkOmittedValue)
+            ? this.checkpointId
+            : checkpointId as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory DeleteCheckpointResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteCheckpointResponse(
-    checkpointId: json['checkpoint_id'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory DeleteCheckpointResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteCheckpointResponse(
+            checkpointId: json['checkpoint_id'] as String?,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (checkpointId case final value?) 'checkpoint_id': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (checkpointId case final value?) 'checkpoint_id': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }
 
 class DeleteTemplateResponse implements SdkJsonModel {
@@ -39,24 +49,33 @@ class DeleteTemplateResponse implements SdkJsonModel {
 
   const DeleteTemplateResponse({this.templateId, this.deleted});
 
-  DeleteTemplateResponse Function({String? templateId, bool? deleted}) get copyWith => _copyWith;
+  DeleteTemplateResponse Function({String? templateId, bool? deleted})
+      get copyWith => _copyWith;
 
   DeleteTemplateResponse _copyWith({
     Object? templateId = sdkOmittedValue,
     Object? deleted = sdkOmittedValue,
-  }) => DeleteTemplateResponse(
-    templateId: identical(templateId, sdkOmittedValue) ? this.templateId : templateId as String?,
-    deleted: identical(deleted, sdkOmittedValue) ? this.deleted : deleted as bool?,
-  );
+  }) =>
+      DeleteTemplateResponse(
+        templateId: identical(templateId, sdkOmittedValue)
+            ? this.templateId
+            : templateId as String?,
+        deleted: identical(deleted, sdkOmittedValue)
+            ? this.deleted
+            : deleted as bool?,
+      );
 
-  factory DeleteTemplateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DeleteTemplateResponse(
-    templateId: json['template_id'] as String?,
-    deleted: json['deleted'] as bool?,
-  ), json);
+  factory DeleteTemplateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DeleteTemplateResponse(
+            templateId: json['template_id'] as String?,
+            deleted: json['deleted'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (templateId case final value?) 'template_id': value,
-    if (deleted case final value?) 'deleted': value,
-  };
+        if (templateId case final value?) 'template_id': value,
+        if (deleted case final value?) 'deleted': value,
+      };
 }

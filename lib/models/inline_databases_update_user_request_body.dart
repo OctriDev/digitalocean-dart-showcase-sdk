@@ -14,24 +14,34 @@ class DatabasesUpdateUserRequestBody implements SdkJsonModel {
 
   const DatabasesUpdateUserRequestBody({required this.settings});
 
-  DatabasesUpdateUserRequestBody Function({UserSettingsUpdate settings}) get copyWith => _copyWith;
+  DatabasesUpdateUserRequestBody Function({UserSettingsUpdate settings})
+      get copyWith => _copyWith;
 
-  DatabasesUpdateUserRequestBody _copyWith({Object? settings = sdkOmittedValue}) => DatabasesUpdateUserRequestBody(
-    settings: identical(settings, sdkOmittedValue) ? this.settings : settings as UserSettingsUpdate,
-  );
+  DatabasesUpdateUserRequestBody _copyWith(
+          {Object? settings = sdkOmittedValue}) =>
+      DatabasesUpdateUserRequestBody(
+        settings: identical(settings, sdkOmittedValue)
+            ? this.settings
+            : settings as UserSettingsUpdate,
+      );
 
   factory DatabasesUpdateUserRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesUpdateUserRequestBody(
-    settings: sdkRequired<UserSettingsUpdate>(
-      json['settings'] != null ? UserSettingsUpdate.fromJson(json['settings'] as Map<String, dynamic>) : null,
-      'settings',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          DatabasesUpdateUserRequestBody(
+            settings: sdkRequired<UserSettingsUpdate>(
+              json['settings'] != null
+                  ? UserSettingsUpdate.fromJson(
+                      json['settings'] as Map<String, dynamic>)
+                  : null,
+              'settings',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'settings': settings.toJson(),
-  };
+        'settings': settings.toJson(),
+      };
 }
 
 class DatabasesResetAuthRequestBody implements SdkJsonModel {
@@ -39,23 +49,31 @@ class DatabasesResetAuthRequestBody implements SdkJsonModel {
 
   const DatabasesResetAuthRequestBody({this.mysqlSettings});
 
-  DatabasesResetAuthRequestBody Function({MysqlSettings? mysqlSettings}) get copyWith => _copyWith;
+  DatabasesResetAuthRequestBody Function({MysqlSettings? mysqlSettings})
+      get copyWith => _copyWith;
 
-  DatabasesResetAuthRequestBody _copyWith({Object? mysqlSettings = sdkOmittedValue}) => DatabasesResetAuthRequestBody(
-    mysqlSettings: identical(mysqlSettings, sdkOmittedValue) ? this.mysqlSettings : mysqlSettings as MysqlSettings?,
-  );
+  DatabasesResetAuthRequestBody _copyWith(
+          {Object? mysqlSettings = sdkOmittedValue}) =>
+      DatabasesResetAuthRequestBody(
+        mysqlSettings: identical(mysqlSettings, sdkOmittedValue)
+            ? this.mysqlSettings
+            : mysqlSettings as MysqlSettings?,
+      );
 
   factory DatabasesResetAuthRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesResetAuthRequestBody(
-    mysqlSettings: json['mysql_settings'] != null ? MysqlSettings.fromJson(
-      json['mysql_settings'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+      sdkKeepRawJson(
+          DatabasesResetAuthRequestBody(
+            mysqlSettings: json['mysql_settings'] != null
+                ? MysqlSettings.fromJson(
+                    json['mysql_settings'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mysqlSettings case final value?) 'mysql_settings': value.toJson(),
-  };
+        if (mysqlSettings case final value?) 'mysql_settings': value.toJson(),
+      };
 }
 
 class DatabasesUpdateEvictionPolicyRequestBody implements SdkJsonModel {
@@ -68,38 +86,50 @@ class DatabasesUpdateEvictionPolicyRequestBody implements SdkJsonModel {
   /// - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
   final EvictionPolicyModel evictionPolicy;
 
-  const DatabasesUpdateEvictionPolicyRequestBody({required this.evictionPolicy});
+  const DatabasesUpdateEvictionPolicyRequestBody(
+      {required this.evictionPolicy});
 
-  DatabasesUpdateEvictionPolicyRequestBody Function({EvictionPolicyModel evictionPolicy}) get copyWith => _copyWith;
+  DatabasesUpdateEvictionPolicyRequestBody Function(
+      {EvictionPolicyModel evictionPolicy}) get copyWith => _copyWith;
 
-  DatabasesUpdateEvictionPolicyRequestBody _copyWith({
-    Object? evictionPolicy = sdkOmittedValue
-  }) => DatabasesUpdateEvictionPolicyRequestBody(
-    evictionPolicy: identical(
-      evictionPolicy,
-      sdkOmittedValue,
-    ) ? this.evictionPolicy : evictionPolicy as EvictionPolicyModel,
-  );
+  DatabasesUpdateEvictionPolicyRequestBody _copyWith(
+          {Object? evictionPolicy = sdkOmittedValue}) =>
+      DatabasesUpdateEvictionPolicyRequestBody(
+        evictionPolicy: identical(
+          evictionPolicy,
+          sdkOmittedValue,
+        )
+            ? this.evictionPolicy
+            : evictionPolicy as EvictionPolicyModel,
+      );
 
-  factory DatabasesUpdateEvictionPolicyRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesUpdateEvictionPolicyRequestBody(
-    evictionPolicy: sdkRequired<EvictionPolicyModel>(
-      json['eviction_policy'] != null ? EvictionPolicyModel.fromJson(json['eviction_policy'] as String) : null,
-      'eviction_policy',
-    ),
-  ), json);
+  factory DatabasesUpdateEvictionPolicyRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabasesUpdateEvictionPolicyRequestBody(
+            evictionPolicy: sdkRequired<EvictionPolicyModel>(
+              json['eviction_policy'] != null
+                  ? EvictionPolicyModel.fromJson(
+                      json['eviction_policy'] as String)
+                  : null,
+              'eviction_policy',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'eviction_policy': evictionPolicy.toJson(),
-  };
+        'eviction_policy': evictionPolicy.toJson(),
+      };
 }
 
 class DatabasesCreateKafkaTopicRequestBody implements SdkJsonModel {
   /// The name of the Kafka topic.
   final String name;
+
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
+
   /// The number of partitions available for the topic. On update, this value can only be increased.
   final int? partitionCount;
   final KafkaTopicConfig? config;
@@ -123,41 +153,56 @@ class DatabasesCreateKafkaTopicRequestBody implements SdkJsonModel {
     Object? replicationFactor = sdkOmittedValue,
     Object? partitionCount = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => DatabasesCreateKafkaTopicRequestBody(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    replicationFactor: identical(
-      replicationFactor,
-      sdkOmittedValue,
-    ) ? this.replicationFactor : replicationFactor as int?,
-    partitionCount: identical(partitionCount, sdkOmittedValue) ? this.partitionCount : partitionCount as int?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as KafkaTopicConfig?,
-  );
+  }) =>
+      DatabasesCreateKafkaTopicRequestBody(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        replicationFactor: identical(
+          replicationFactor,
+          sdkOmittedValue,
+        )
+            ? this.replicationFactor
+            : replicationFactor as int?,
+        partitionCount: identical(partitionCount, sdkOmittedValue)
+            ? this.partitionCount
+            : partitionCount as int?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as KafkaTopicConfig?,
+      );
 
-  factory DatabasesCreateKafkaTopicRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesCreateKafkaTopicRequestBody(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    replicationFactor: (json['replication_factor'] as num?)?.toInt(),
-    partitionCount: (json['partition_count'] as num?)?.toInt(),
-    config: json['config'] != null ? KafkaTopicConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DatabasesCreateKafkaTopicRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabasesCreateKafkaTopicRequestBody(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            replicationFactor: (json['replication_factor'] as num?)?.toInt(),
+            partitionCount: (json['partition_count'] as num?)?.toInt(),
+            config: json['config'] != null
+                ? KafkaTopicConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (replicationFactor case final value?) 'replication_factor': value,
-    if (partitionCount case final value?) 'partition_count': value,
-    if (config case final value?) 'config': value.toJson(),
-  };
+        'name': name,
+        if (replicationFactor case final value?) 'replication_factor': value,
+        if (partitionCount case final value?) 'partition_count': value,
+        if (config case final value?) 'config': value.toJson(),
+      };
 }
 
 class DatabasesUpdateKafkaTopicRequestBody implements SdkJsonModel {
   /// The number of nodes to replicate data across the cluster.
   final int? replicationFactor;
+
   /// The number of partitions available for the topic. On update, this value can only be increased.
   final int? partitionCount;
   final KafkaTopicConfig? config;
 
-  const DatabasesUpdateKafkaTopicRequestBody({this.replicationFactor, this.partitionCount, this.config});
+  const DatabasesUpdateKafkaTopicRequestBody(
+      {this.replicationFactor, this.partitionCount, this.config});
 
   DatabasesUpdateKafkaTopicRequestBody Function({
     int? replicationFactor,
@@ -169,33 +214,47 @@ class DatabasesUpdateKafkaTopicRequestBody implements SdkJsonModel {
     Object? replicationFactor = sdkOmittedValue,
     Object? partitionCount = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => DatabasesUpdateKafkaTopicRequestBody(
-    replicationFactor: identical(
-      replicationFactor,
-      sdkOmittedValue,
-    ) ? this.replicationFactor : replicationFactor as int?,
-    partitionCount: identical(partitionCount, sdkOmittedValue) ? this.partitionCount : partitionCount as int?,
-    config: identical(config, sdkOmittedValue) ? this.config : config as KafkaTopicConfig?,
-  );
+  }) =>
+      DatabasesUpdateKafkaTopicRequestBody(
+        replicationFactor: identical(
+          replicationFactor,
+          sdkOmittedValue,
+        )
+            ? this.replicationFactor
+            : replicationFactor as int?,
+        partitionCount: identical(partitionCount, sdkOmittedValue)
+            ? this.partitionCount
+            : partitionCount as int?,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as KafkaTopicConfig?,
+      );
 
-  factory DatabasesUpdateKafkaTopicRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesUpdateKafkaTopicRequestBody(
-    replicationFactor: (json['replication_factor'] as num?)?.toInt(),
-    partitionCount: (json['partition_count'] as num?)?.toInt(),
-    config: json['config'] != null ? KafkaTopicConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DatabasesUpdateKafkaTopicRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabasesUpdateKafkaTopicRequestBody(
+            replicationFactor: (json['replication_factor'] as num?)?.toInt(),
+            partitionCount: (json['partition_count'] as num?)?.toInt(),
+            config: json['config'] != null
+                ? KafkaTopicConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (replicationFactor case final value?) 'replication_factor': value,
-    if (partitionCount case final value?) 'partition_count': value,
-    if (config case final value?) 'config': value.toJson(),
-  };
+        if (replicationFactor case final value?) 'replication_factor': value,
+        if (partitionCount case final value?) 'partition_count': value,
+        if (config case final value?) 'config': value.toJson(),
+      };
 }
 
 class DatabasesCreateLogsinkRequestBody implements SdkJsonModel {
   /// The name of the Logsink
   final String sinkName;
+
   /// Type of logsink integration.
   /// - Use `datadog` for Datadog integration **only with MongoDB clusters**.
   /// - For non-MongoDB clusters, use `rsyslog` for general syslog forwarding.
@@ -204,7 +263,8 @@ class DatabasesCreateLogsinkRequestBody implements SdkJsonModel {
   final DatabasesCreateLogsinkRequestBodySinkType sinkType;
   final LogsinkCreateConfig config;
 
-  const DatabasesCreateLogsinkRequestBody({required this.sinkName, required this.sinkType, required this.config});
+  const DatabasesCreateLogsinkRequestBody(
+      {required this.sinkName, required this.sinkType, required this.config});
 
   DatabasesCreateLogsinkRequestBody Function({
     String sinkName,
@@ -216,43 +276,59 @@ class DatabasesCreateLogsinkRequestBody implements SdkJsonModel {
     Object? sinkName = sdkOmittedValue,
     Object? sinkType = sdkOmittedValue,
     Object? config = sdkOmittedValue,
-  }) => DatabasesCreateLogsinkRequestBody(
-    sinkName: identical(sinkName, sdkOmittedValue) ? this.sinkName : sinkName as String,
-    sinkType: identical(
-      sinkType,
-      sdkOmittedValue,
-    ) ? this.sinkType : sinkType as DatabasesCreateLogsinkRequestBodySinkType,
-    config: identical(config, sdkOmittedValue) ? this.config : config as LogsinkCreateConfig,
-  );
+  }) =>
+      DatabasesCreateLogsinkRequestBody(
+        sinkName: identical(sinkName, sdkOmittedValue)
+            ? this.sinkName
+            : sinkName as String,
+        sinkType: identical(
+          sinkType,
+          sdkOmittedValue,
+        )
+            ? this.sinkType
+            : sinkType as DatabasesCreateLogsinkRequestBodySinkType,
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as LogsinkCreateConfig,
+      );
 
-  factory DatabasesCreateLogsinkRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesCreateLogsinkRequestBody(
-    sinkName: sdkRequired<String>(json['sink_name'] as String?, 'sink_name'),
-    sinkType: sdkRequired<DatabasesCreateLogsinkRequestBodySinkType>(
-      json['sink_type'] != null
-        ? DatabasesCreateLogsinkRequestBodySinkType.fromJson(json['sink_type'] as String)
-        : null,
-      'sink_type',
-    ),
-    config: sdkRequired<LogsinkCreateConfig>(
-      json['config'] != null ? LogsinkCreateConfig.fromJson(json['config']) : null,
-      'config',
-    ),
-  ), json);
+  factory DatabasesCreateLogsinkRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabasesCreateLogsinkRequestBody(
+            sinkName:
+                sdkRequired<String>(json['sink_name'] as String?, 'sink_name'),
+            sinkType: sdkRequired<DatabasesCreateLogsinkRequestBodySinkType>(
+              json['sink_type'] != null
+                  ? DatabasesCreateLogsinkRequestBodySinkType.fromJson(
+                      json['sink_type'] as String)
+                  : null,
+              'sink_type',
+            ),
+            config: sdkRequired<LogsinkCreateConfig>(
+              json['config'] != null
+                  ? LogsinkCreateConfig.fromJson(json['config'])
+                  : null,
+              'config',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'sink_name': sinkName,
-    'sink_type': sinkType.toJson(),
-    'config': config.toJson(),
-  };
+        'sink_name': sinkName,
+        'sink_type': sinkType.toJson(),
+        'config': config.toJson(),
+      };
 }
 
 class DatabasesCreateKafkaSchemaRequestBody implements SdkJsonModel {
   /// The name of the schema subject.
   final String subjectName;
+
   /// The type of the schema.
   final DatabasesCreateKafkaSchemaRequestBodySchemaType schemaType;
+
   /// The schema definition in the specified format.
   final String schema;
 
@@ -272,134 +348,171 @@ class DatabasesCreateKafkaSchemaRequestBody implements SdkJsonModel {
     Object? subjectName = sdkOmittedValue,
     Object? schemaType = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => DatabasesCreateKafkaSchemaRequestBody(
-    subjectName: identical(subjectName, sdkOmittedValue) ? this.subjectName : subjectName as String,
-    schemaType: identical(
-      schemaType,
-      sdkOmittedValue,
-    ) ? this.schemaType : schemaType as DatabasesCreateKafkaSchemaRequestBodySchemaType,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as String,
-  );
+  }) =>
+      DatabasesCreateKafkaSchemaRequestBody(
+        subjectName: identical(subjectName, sdkOmittedValue)
+            ? this.subjectName
+            : subjectName as String,
+        schemaType: identical(
+          schemaType,
+          sdkOmittedValue,
+        )
+            ? this.schemaType
+            : schemaType as DatabasesCreateKafkaSchemaRequestBodySchemaType,
+        schema:
+            identical(schema, sdkOmittedValue) ? this.schema : schema as String,
+      );
 
-  factory DatabasesCreateKafkaSchemaRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesCreateKafkaSchemaRequestBody(
-    subjectName: sdkRequired<String>(json['subject_name'] as String?, 'subject_name'),
-    schemaType: sdkRequired<DatabasesCreateKafkaSchemaRequestBodySchemaType>(
-      json['schema_type'] != null
-        ? DatabasesCreateKafkaSchemaRequestBodySchemaType.fromJson(json['schema_type'] as String)
-        : null,
-      'schema_type',
-    ),
-    schema: sdkRequired<String>(json['schema'] as String?, 'schema'),
-  ), json);
+  factory DatabasesCreateKafkaSchemaRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabasesCreateKafkaSchemaRequestBody(
+            subjectName: sdkRequired<String>(
+                json['subject_name'] as String?, 'subject_name'),
+            schemaType:
+                sdkRequired<DatabasesCreateKafkaSchemaRequestBodySchemaType>(
+              json['schema_type'] != null
+                  ? DatabasesCreateKafkaSchemaRequestBodySchemaType.fromJson(
+                      json['schema_type'] as String)
+                  : null,
+              'schema_type',
+            ),
+            schema: sdkRequired<String>(json['schema'] as String?, 'schema'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'subject_name': subjectName,
-    'schema_type': schemaType.toJson(),
-    'schema': schema,
-  };
+        'subject_name': subjectName,
+        'schema_type': schemaType.toJson(),
+        'schema': schema,
+      };
 }
 
 class DatabasesUpdateKafkaSchemaConfigRequestBody implements SdkJsonModel {
   /// The compatibility level of the schema registry.
-  final DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel compatibilityLevel;
+  final DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel
+      compatibilityLevel;
 
-  const DatabasesUpdateKafkaSchemaConfigRequestBody({required this.compatibilityLevel});
+  const DatabasesUpdateKafkaSchemaConfigRequestBody(
+      {required this.compatibilityLevel});
 
-  DatabasesUpdateKafkaSchemaConfigRequestBody Function({
-    DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel compatibilityLevel
-  }) get copyWith => _copyWith;
+  DatabasesUpdateKafkaSchemaConfigRequestBody Function(
+      {DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel
+          compatibilityLevel}) get copyWith => _copyWith;
 
-  DatabasesUpdateKafkaSchemaConfigRequestBody _copyWith({
-    Object? compatibilityLevel = sdkOmittedValue
-  }) => DatabasesUpdateKafkaSchemaConfigRequestBody(
-    compatibilityLevel: identical(
-      compatibilityLevel,
-      sdkOmittedValue,
-    ) ? this.compatibilityLevel : compatibilityLevel as DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel,
-  );
+  DatabasesUpdateKafkaSchemaConfigRequestBody _copyWith(
+          {Object? compatibilityLevel = sdkOmittedValue}) =>
+      DatabasesUpdateKafkaSchemaConfigRequestBody(
+        compatibilityLevel: identical(
+          compatibilityLevel,
+          sdkOmittedValue,
+        )
+            ? this.compatibilityLevel
+            : compatibilityLevel
+                as DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel,
+      );
 
-  factory DatabasesUpdateKafkaSchemaConfigRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesUpdateKafkaSchemaConfigRequestBody(
-    compatibilityLevel: sdkRequired<DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel>(
-      json['compatibility_level'] != null
-        ? DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel.fromJson(json['compatibility_level'] as String)
-        : null,
-      'compatibility_level',
-    ),
-  ), json);
+  factory DatabasesUpdateKafkaSchemaConfigRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabasesUpdateKafkaSchemaConfigRequestBody(
+            compatibilityLevel: sdkRequired<
+                DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel>(
+              json['compatibility_level'] != null
+                  ? DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel
+                      .fromJson(json['compatibility_level'] as String)
+                  : null,
+              'compatibility_level',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'compatibility_level': compatibilityLevel.toJson(),
-  };
+        'compatibility_level': compatibilityLevel.toJson(),
+      };
 }
 
-class DatabasesUpdateKafkaSchemaSubjectConfigRequestBody implements SdkJsonModel {
+class DatabasesUpdateKafkaSchemaSubjectConfigRequestBody
+    implements SdkJsonModel {
   /// The compatibility level of the schema registry.
-  final DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel compatibilityLevel;
+  final DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel
+      compatibilityLevel;
 
-  const DatabasesUpdateKafkaSchemaSubjectConfigRequestBody({required this.compatibilityLevel});
+  const DatabasesUpdateKafkaSchemaSubjectConfigRequestBody(
+      {required this.compatibilityLevel});
 
-  DatabasesUpdateKafkaSchemaSubjectConfigRequestBody Function({
-    DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel compatibilityLevel
-  }) get copyWith => _copyWith;
+  DatabasesUpdateKafkaSchemaSubjectConfigRequestBody Function(
+      {DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel
+          compatibilityLevel}) get copyWith => _copyWith;
 
-  DatabasesUpdateKafkaSchemaSubjectConfigRequestBody _copyWith({
-    Object? compatibilityLevel = sdkOmittedValue
-  }) => DatabasesUpdateKafkaSchemaSubjectConfigRequestBody(
-    compatibilityLevel: identical(
-      compatibilityLevel,
-      sdkOmittedValue,
-    )
-      ? this.compatibilityLevel
-      : compatibilityLevel as DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel,
-  );
+  DatabasesUpdateKafkaSchemaSubjectConfigRequestBody _copyWith(
+          {Object? compatibilityLevel = sdkOmittedValue}) =>
+      DatabasesUpdateKafkaSchemaSubjectConfigRequestBody(
+        compatibilityLevel: identical(
+          compatibilityLevel,
+          sdkOmittedValue,
+        )
+            ? this.compatibilityLevel
+            : compatibilityLevel
+                as DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel,
+      );
 
-  factory DatabasesUpdateKafkaSchemaSubjectConfigRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesUpdateKafkaSchemaSubjectConfigRequestBody(
-    compatibilityLevel: sdkRequired<DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel>(
-      json['compatibility_level'] != null
-        ? DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel.fromJson(json['compatibility_level'] as String)
-        : null,
-      'compatibility_level',
-    ),
-  ), json);
+  factory DatabasesUpdateKafkaSchemaSubjectConfigRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabasesUpdateKafkaSchemaSubjectConfigRequestBody(
+            compatibilityLevel: sdkRequired<
+                DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel>(
+              json['compatibility_level'] != null
+                  ? DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel
+                      .fromJson(json['compatibility_level'] as String)
+                  : null,
+              'compatibility_level',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'compatibility_level': compatibilityLevel.toJson(),
-  };
+        'compatibility_level': compatibilityLevel.toJson(),
+      };
 }
 
-class DatabasesUpdateClusterMetricsCredentialsRequestBody implements SdkJsonModel {
+class DatabasesUpdateClusterMetricsCredentialsRequestBody
+    implements SdkJsonModel {
   final DatabasesBasicAuthCredentials? credentials;
 
   const DatabasesUpdateClusterMetricsCredentialsRequestBody({this.credentials});
 
-  DatabasesUpdateClusterMetricsCredentialsRequestBody Function({
-    DatabasesBasicAuthCredentials? credentials
-  }) get copyWith => _copyWith;
+  DatabasesUpdateClusterMetricsCredentialsRequestBody Function(
+      {DatabasesBasicAuthCredentials? credentials}) get copyWith => _copyWith;
 
   DatabasesUpdateClusterMetricsCredentialsRequestBody _copyWith(
-    {Object? credentials = sdkOmittedValue}
-  ) => DatabasesUpdateClusterMetricsCredentialsRequestBody(
-    credentials: identical(
-      credentials,
-      sdkOmittedValue,
-    ) ? this.credentials : credentials as DatabasesBasicAuthCredentials?,
-  );
+          {Object? credentials = sdkOmittedValue}) =>
+      DatabasesUpdateClusterMetricsCredentialsRequestBody(
+        credentials: identical(
+          credentials,
+          sdkOmittedValue,
+        )
+            ? this.credentials
+            : credentials as DatabasesBasicAuthCredentials?,
+      );
 
-  factory DatabasesUpdateClusterMetricsCredentialsRequestBody.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabasesUpdateClusterMetricsCredentialsRequestBody(
-    credentials: json['credentials'] != null ? DatabasesBasicAuthCredentials.fromJson(
-      json['credentials'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DatabasesUpdateClusterMetricsCredentialsRequestBody.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabasesUpdateClusterMetricsCredentialsRequestBody(
+            credentials: json['credentials'] != null
+                ? DatabasesBasicAuthCredentials.fromJson(
+                    json['credentials'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (credentials case final value?) 'credentials': value.toJson(),
-  };
+        if (credentials case final value?) 'credentials': value.toJson(),
+      };
 }

@@ -46,13 +46,15 @@ Future<KeyList> spacesKeyList(ClientConfig config,
             'permission': permission
           },
           operationId: 'spacesKeyList',
-          fromJsonRaw: (value) => KeyList.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyList.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -72,14 +74,16 @@ Future<KeyCreate> spacesKeyCreate(ClientConfig config,
             'grants': SdkUtils.optional(grants)
           },
           operationId: 'spacesKeyCreate',
-          fromJsonRaw: (value) => KeyCreate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyCreate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -94,15 +98,16 @@ Future<KeyGet> spacesKeyGet(ClientConfig config,
           '/v2/spaces/keys/${SdkUtils.pathSegment('access_key', accessKey)}',
           config: config,
           operationId: 'spacesKeyGet',
-          fromJsonRaw: (value) => KeyGet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyGet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -119,12 +124,12 @@ Future<void> spacesKeyDelete(ClientConfig config,
           operationId: 'spacesKeyDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -147,7 +152,8 @@ Future<KeyUpdate> spacesKeyUpdate(ClientConfig config,
             'grants': SdkUtils.optional(grants)
           },
           operationId: 'spacesKeyUpdate',
-          fromJsonRaw: (value) => KeyUpdate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyUpdate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -155,7 +161,8 @@ Future<KeyUpdate> spacesKeyUpdate(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -179,7 +186,8 @@ Future<KeyUpdate> spacesKeyPatch(ClientConfig config,
             'grants': SdkUtils.optional(grants)
           },
           operationId: 'spacesKeyPatch',
-          fromJsonRaw: (value) => KeyUpdate.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              KeyUpdate.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -187,7 +195,8 @@ Future<KeyUpdate> spacesKeyPatch(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

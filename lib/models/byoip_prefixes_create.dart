@@ -6,71 +6,95 @@ part of 'byoip_prefixes.dart';
 class ByoipPrefixCreate implements SdkJsonModel {
   /// The IP prefix in CIDR notation to bring
   final String prefix;
+
   /// The region where the prefix will be created
   final String region;
+
   /// The signature hash for the prefix creation request
   final String signature;
 
-  const ByoipPrefixCreate({required this.prefix, required this.region, required this.signature});
+  const ByoipPrefixCreate(
+      {required this.prefix, required this.region, required this.signature});
 
-  ByoipPrefixCreate Function({String prefix, String region, String signature}) get copyWith => _copyWith;
+  ByoipPrefixCreate Function({String prefix, String region, String signature})
+      get copyWith => _copyWith;
 
   ByoipPrefixCreate _copyWith({
     Object? prefix = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? signature = sdkOmittedValue,
-  }) => ByoipPrefixCreate(
-    prefix: identical(prefix, sdkOmittedValue) ? this.prefix : prefix as String,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    signature: identical(signature, sdkOmittedValue) ? this.signature : signature as String,
-  );
+  }) =>
+      ByoipPrefixCreate(
+        prefix:
+            identical(prefix, sdkOmittedValue) ? this.prefix : prefix as String,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        signature: identical(signature, sdkOmittedValue)
+            ? this.signature
+            : signature as String,
+      );
 
-  factory ByoipPrefixCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ByoipPrefixCreate(
-    prefix: sdkRequired<String>(json['prefix'] as String?, 'prefix'),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    signature: sdkRequired<String>(json['signature'] as String?, 'signature'),
-  ), json);
+  factory ByoipPrefixCreate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ByoipPrefixCreate(
+            prefix: sdkRequired<String>(json['prefix'] as String?, 'prefix'),
+            region: sdkRequired<String>(json['region'] as String?, 'region'),
+            signature:
+                sdkRequired<String>(json['signature'] as String?, 'signature'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'prefix': prefix,
-    'region': region,
-    'signature': signature,
-  };
+        'prefix': prefix,
+        'region': region,
+        'signature': signature,
+      };
 }
 
 class ByoipPrefixCreateResponse implements SdkJsonModel {
   /// The unique identifier for the BYOIP prefix
   final String? uuid;
+
   /// The region where the prefix is created
   final String? region;
+
   /// The status of the BYOIP prefix
   final String? status;
 
   const ByoipPrefixCreateResponse({this.uuid, this.region, this.status});
 
-  ByoipPrefixCreateResponse Function({String? uuid, String? region, String? status}) get copyWith => _copyWith;
+  ByoipPrefixCreateResponse Function(
+      {String? uuid, String? region, String? status}) get copyWith => _copyWith;
 
   ByoipPrefixCreateResponse _copyWith({
     Object? uuid = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => ByoipPrefixCreateResponse(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-  );
+  }) =>
+      ByoipPrefixCreateResponse(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+      );
 
-  factory ByoipPrefixCreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ByoipPrefixCreateResponse(
-    uuid: json['uuid'] as String?,
-    region: json['region'] as String?,
-    status: json['status'] as String?,
-  ), json);
+  factory ByoipPrefixCreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ByoipPrefixCreateResponse(
+            uuid: json['uuid'] as String?,
+            region: json['region'] as String?,
+            status: json['status'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-    if (region case final value?) 'region': value,
-    if (status case final value?) 'status': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+        if (region case final value?) 'region': value,
+        if (status case final value?) 'status': value,
+      };
 }

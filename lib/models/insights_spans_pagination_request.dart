@@ -12,16 +12,20 @@ class SpansPaginationRequest implements SdkJsonModel {
 
   SpansPaginationRequest Function({int? limit}) get copyWith => _copyWith;
 
-  SpansPaginationRequest _copyWith({Object? limit = sdkOmittedValue}) => SpansPaginationRequest(
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-  );
+  SpansPaginationRequest _copyWith({Object? limit = sdkOmittedValue}) =>
+      SpansPaginationRequest(
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+      );
 
-  factory SpansPaginationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpansPaginationRequest(
-    limit: (json['limit'] as num?)?.toInt(),
-  ), json);
+  factory SpansPaginationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SpansPaginationRequest(
+            limit: (json['limit'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (limit case final value?) 'limit': value,
-  };
+        if (limit case final value?) 'limit': value,
+      };
 }

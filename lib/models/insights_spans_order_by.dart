@@ -7,29 +7,45 @@ part of 'insights_spans.dart';
 class SpansOrderBy implements SdkJsonModel {
   /// A reference to a searchable span field.
   final SpansFilterField field;
+
   /// The sort direction. Defaults to `desc` when omitted.
   final SpansOrderByDirection? direction;
 
   const SpansOrderBy({required this.field, this.direction});
 
-  SpansOrderBy Function({SpansFilterField field, SpansOrderByDirection? direction}) get copyWith => _copyWith;
+  SpansOrderBy Function(
+      {SpansFilterField field,
+      SpansOrderByDirection? direction}) get copyWith => _copyWith;
 
-  SpansOrderBy _copyWith({Object? field = sdkOmittedValue, Object? direction = sdkOmittedValue}) => SpansOrderBy(
-    field: identical(field, sdkOmittedValue) ? this.field : field as SpansFilterField,
-    direction: identical(direction, sdkOmittedValue) ? this.direction : direction as SpansOrderByDirection?,
-  );
+  SpansOrderBy _copyWith(
+          {Object? field = sdkOmittedValue,
+          Object? direction = sdkOmittedValue}) =>
+      SpansOrderBy(
+        field: identical(field, sdkOmittedValue)
+            ? this.field
+            : field as SpansFilterField,
+        direction: identical(direction, sdkOmittedValue)
+            ? this.direction
+            : direction as SpansOrderByDirection?,
+      );
 
-  factory SpansOrderBy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SpansOrderBy(
-    field: sdkRequired<SpansFilterField>(
-      json['field'] != null ? SpansFilterField.fromJson(json['field'] as Map<String, dynamic>) : null,
-      'field',
-    ),
-    direction: json['direction'] != null ? SpansOrderByDirection.fromJson(json['direction'] as String) : null,
-  ), json);
+  factory SpansOrderBy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SpansOrderBy(
+        field: sdkRequired<SpansFilterField>(
+          json['field'] != null
+              ? SpansFilterField.fromJson(json['field'] as Map<String, dynamic>)
+              : null,
+          'field',
+        ),
+        direction: json['direction'] != null
+            ? SpansOrderByDirection.fromJson(json['direction'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'field': field.toJson(),
-    if (direction case final value?) 'direction': value.toJson(),
-  };
+        'field': field.toJson(),
+        if (direction case final value?) 'direction': value.toJson(),
+      };
 }

@@ -6,8 +6,10 @@ part of 'agent_platform_api_api_list.dart';
 /// List of Agents that are linked to a specific OpenAI Key
 class ApiListAgentsByOpenAIKeyOutput implements SdkJsonModel {
   final List<ApiAgent>? agents;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
 
@@ -23,23 +25,36 @@ class ApiListAgentsByOpenAIKeyOutput implements SdkJsonModel {
     Object? agents = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ApiListAgentsByOpenAIKeyOutput(
-    agents: identical(agents, sdkOmittedValue) ? this.agents : agents as List<ApiAgent>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-  );
+  }) =>
+      ApiListAgentsByOpenAIKeyOutput(
+        agents: identical(agents, sdkOmittedValue)
+            ? this.agents
+            : agents as List<ApiAgent>?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+      );
 
   factory ApiListAgentsByOpenAIKeyOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListAgentsByOpenAIKeyOutput(
-    agents: (json['agents'] as List?)?.map((e) => ApiAgent.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiListAgentsByOpenAIKeyOutput(
+            agents: (json['agents'] as List?)
+                ?.map((e) => ApiAgent.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agents case final value?) 'agents': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-  };
+        if (agents case final value?)
+          'agents': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+      };
 }

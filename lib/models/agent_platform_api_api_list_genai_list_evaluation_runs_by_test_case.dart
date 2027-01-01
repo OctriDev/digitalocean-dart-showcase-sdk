@@ -9,26 +9,34 @@ class ApiListEvaluationRunsByTestCaseOutput implements SdkJsonModel {
 
   const ApiListEvaluationRunsByTestCaseOutput({this.evaluationRuns});
 
-  ApiListEvaluationRunsByTestCaseOutput Function({List<ApiEvaluationRun>? evaluationRuns}) get copyWith => _copyWith;
+  ApiListEvaluationRunsByTestCaseOutput Function(
+      {List<ApiEvaluationRun>? evaluationRuns}) get copyWith => _copyWith;
 
-  ApiListEvaluationRunsByTestCaseOutput _copyWith({
-    Object? evaluationRuns = sdkOmittedValue
-  }) => ApiListEvaluationRunsByTestCaseOutput(
-    evaluationRuns: identical(
-      evaluationRuns,
-      sdkOmittedValue,
-    ) ? this.evaluationRuns : evaluationRuns as List<ApiEvaluationRun>?,
-  );
+  ApiListEvaluationRunsByTestCaseOutput _copyWith(
+          {Object? evaluationRuns = sdkOmittedValue}) =>
+      ApiListEvaluationRunsByTestCaseOutput(
+        evaluationRuns: identical(
+          evaluationRuns,
+          sdkOmittedValue,
+        )
+            ? this.evaluationRuns
+            : evaluationRuns as List<ApiEvaluationRun>?,
+      );
 
-  factory ApiListEvaluationRunsByTestCaseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListEvaluationRunsByTestCaseOutput(
-    evaluationRuns: (json['evaluation_runs'] as List?)?.map(
-      (e) => ApiEvaluationRun.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ApiListEvaluationRunsByTestCaseOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListEvaluationRunsByTestCaseOutput(
+            evaluationRuns: (json['evaluation_runs'] as List?)
+                ?.map(
+                    (e) => ApiEvaluationRun.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluationRuns case final value?) 'evaluation_runs': value.map((item) => item.toJson()).toList(),
-  };
+        if (evaluationRuns case final value?)
+          'evaluation_runs': value.map((item) => item.toJson()).toList(),
+      };
 }

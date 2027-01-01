@@ -6,16 +6,22 @@ part of 'databases_opensearch.dart';
 class OpensearchIndex implements SdkJsonModel {
   /// The name of the opensearch index.
   final String? indexName;
+
   /// The number of shards for the index.
   final int? numberOfShards;
+
   /// The number of replicas for the index.
   final int? numberOfReplicas;
+
   /// The size of the index.
   final int? size;
+
   /// The date and time the index was created.
   final String? createdTime;
+
   /// The status of the OpenSearch index.
   final OpensearchIndexStatus? status;
+
   /// The health of the OpenSearch index.
   final OpensearchIndexHealth? health;
 
@@ -47,51 +53,79 @@ class OpensearchIndex implements SdkJsonModel {
     Object? createdTime = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? health = sdkOmittedValue,
-  }) => OpensearchIndex(
-    indexName: identical(indexName, sdkOmittedValue) ? this.indexName : indexName as String?,
-    numberOfShards: identical(numberOfShards, sdkOmittedValue) ? this.numberOfShards : numberOfShards as int?,
-    numberOfReplicas: identical(numberOfReplicas, sdkOmittedValue) ? this.numberOfReplicas : numberOfReplicas as int?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    createdTime: identical(createdTime, sdkOmittedValue) ? this.createdTime : createdTime as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as OpensearchIndexStatus?,
-    health: identical(health, sdkOmittedValue) ? this.health : health as OpensearchIndexHealth?,
-  );
+  }) =>
+      OpensearchIndex(
+        indexName: identical(indexName, sdkOmittedValue)
+            ? this.indexName
+            : indexName as String?,
+        numberOfShards: identical(numberOfShards, sdkOmittedValue)
+            ? this.numberOfShards
+            : numberOfShards as int?,
+        numberOfReplicas: identical(numberOfReplicas, sdkOmittedValue)
+            ? this.numberOfReplicas
+            : numberOfReplicas as int?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        createdTime: identical(createdTime, sdkOmittedValue)
+            ? this.createdTime
+            : createdTime as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as OpensearchIndexStatus?,
+        health: identical(health, sdkOmittedValue)
+            ? this.health
+            : health as OpensearchIndexHealth?,
+      );
 
-  factory OpensearchIndex.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OpensearchIndex(
-    indexName: json['index_name'] as String?,
-    numberOfShards: (json['number_of_shards'] as num?)?.toInt(),
-    numberOfReplicas: (json['number_of_replicas'] as num?)?.toInt(),
-    size: (json['size'] as num?)?.toInt(),
-    createdTime: json['created_time'] as String?,
-    status: json['status'] != null ? OpensearchIndexStatus.fromJson(json['status'] as String) : null,
-    health: json['health'] != null ? OpensearchIndexHealth.fromJson(json['health'] as String) : null,
-  ), json);
+  factory OpensearchIndex.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OpensearchIndex(
+        indexName: json['index_name'] as String?,
+        numberOfShards: (json['number_of_shards'] as num?)?.toInt(),
+        numberOfReplicas: (json['number_of_replicas'] as num?)?.toInt(),
+        size: (json['size'] as num?)?.toInt(),
+        createdTime: json['created_time'] as String?,
+        status: json['status'] != null
+            ? OpensearchIndexStatus.fromJson(json['status'] as String)
+            : null,
+        health: json['health'] != null
+            ? OpensearchIndexHealth.fromJson(json['health'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (indexName case final value?) 'index_name': value,
-    if (numberOfShards case final value?) 'number_of_shards': value,
-    if (numberOfReplicas case final value?) 'number_of_replicas': value,
-    if (size case final value?) 'size': value,
-    if (createdTime case final value?) 'created_time': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (health case final value?) 'health': value.toJson(),
-  };
+        if (indexName case final value?) 'index_name': value,
+        if (numberOfShards case final value?) 'number_of_shards': value,
+        if (numberOfReplicas case final value?) 'number_of_replicas': value,
+        if (size case final value?) 'size': value,
+        if (createdTime case final value?) 'created_time': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (health case final value?) 'health': value.toJson(),
+      };
 }
 
 class OpensearchIndexBase implements SdkJsonModel {
   /// The name of the opensearch index.
   final String? indexName;
+
   /// The number of shards for the index.
   final int? numberOfShards;
+
   /// The number of replicas for the index.
   final int? numberOfReplicas;
+
   /// The size of the index.
   final int? size;
+
   /// The date and time the index was created.
   final String? createdTime;
 
-  const OpensearchIndexBase({this.indexName, this.numberOfShards, this.numberOfReplicas, this.size, this.createdTime});
+  const OpensearchIndexBase(
+      {this.indexName,
+      this.numberOfShards,
+      this.numberOfReplicas,
+      this.size,
+      this.createdTime});
 
   OpensearchIndexBase Function({
     String? indexName,
@@ -107,30 +141,42 @@ class OpensearchIndexBase implements SdkJsonModel {
     Object? numberOfReplicas = sdkOmittedValue,
     Object? size = sdkOmittedValue,
     Object? createdTime = sdkOmittedValue,
-  }) => OpensearchIndexBase(
-    indexName: identical(indexName, sdkOmittedValue) ? this.indexName : indexName as String?,
-    numberOfShards: identical(numberOfShards, sdkOmittedValue) ? this.numberOfShards : numberOfShards as int?,
-    numberOfReplicas: identical(numberOfReplicas, sdkOmittedValue) ? this.numberOfReplicas : numberOfReplicas as int?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as int?,
-    createdTime: identical(createdTime, sdkOmittedValue) ? this.createdTime : createdTime as String?,
-  );
+  }) =>
+      OpensearchIndexBase(
+        indexName: identical(indexName, sdkOmittedValue)
+            ? this.indexName
+            : indexName as String?,
+        numberOfShards: identical(numberOfShards, sdkOmittedValue)
+            ? this.numberOfShards
+            : numberOfShards as int?,
+        numberOfReplicas: identical(numberOfReplicas, sdkOmittedValue)
+            ? this.numberOfReplicas
+            : numberOfReplicas as int?,
+        size: identical(size, sdkOmittedValue) ? this.size : size as int?,
+        createdTime: identical(createdTime, sdkOmittedValue)
+            ? this.createdTime
+            : createdTime as String?,
+      );
 
-  factory OpensearchIndexBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OpensearchIndexBase(
-    indexName: json['index_name'] as String?,
-    numberOfShards: (json['number_of_shards'] as num?)?.toInt(),
-    numberOfReplicas: (json['number_of_replicas'] as num?)?.toInt(),
-    size: (json['size'] as num?)?.toInt(),
-    createdTime: json['created_time'] as String?,
-  ), json);
+  factory OpensearchIndexBase.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OpensearchIndexBase(
+            indexName: json['index_name'] as String?,
+            numberOfShards: (json['number_of_shards'] as num?)?.toInt(),
+            numberOfReplicas: (json['number_of_replicas'] as num?)?.toInt(),
+            size: (json['size'] as num?)?.toInt(),
+            createdTime: json['created_time'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (indexName case final value?) 'index_name': value,
-    if (numberOfShards case final value?) 'number_of_shards': value,
-    if (numberOfReplicas case final value?) 'number_of_replicas': value,
-    if (size case final value?) 'size': value,
-    if (createdTime case final value?) 'created_time': value,
-  };
+        if (indexName case final value?) 'index_name': value,
+        if (numberOfShards case final value?) 'number_of_shards': value,
+        if (numberOfReplicas case final value?) 'number_of_replicas': value,
+        if (size case final value?) 'size': value,
+        if (createdTime case final value?) 'created_time': value,
+      };
 }
 
 class OpensearchIndexes implements SdkJsonModel {
@@ -138,18 +184,29 @@ class OpensearchIndexes implements SdkJsonModel {
 
   const OpensearchIndexes({this.indexes});
 
-  OpensearchIndexes Function({List<OpensearchIndex>? indexes}) get copyWith => _copyWith;
+  OpensearchIndexes Function({List<OpensearchIndex>? indexes}) get copyWith =>
+      _copyWith;
 
-  OpensearchIndexes _copyWith({Object? indexes = sdkOmittedValue}) => OpensearchIndexes(
-    indexes: identical(indexes, sdkOmittedValue) ? this.indexes : indexes as List<OpensearchIndex>?,
-  );
+  OpensearchIndexes _copyWith({Object? indexes = sdkOmittedValue}) =>
+      OpensearchIndexes(
+        indexes: identical(indexes, sdkOmittedValue)
+            ? this.indexes
+            : indexes as List<OpensearchIndex>?,
+      );
 
-  factory OpensearchIndexes.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OpensearchIndexes(
-    indexes: (json['indexes'] as List?)?.map((e) => OpensearchIndex.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OpensearchIndexes.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OpensearchIndexes(
+            indexes: (json['indexes'] as List?)
+                ?.map(
+                    (e) => OpensearchIndex.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (indexes case final value?) 'indexes': value.map((item) => item.toJson()).toList(),
-  };
+        if (indexes case final value?)
+          'indexes': value.map((item) => item.toJson()).toList(),
+      };
 }

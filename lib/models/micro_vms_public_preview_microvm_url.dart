@@ -8,10 +8,13 @@ class MicrovmUrl implements SdkJsonModel {
   /// The endpoint's hostname. Empty until provisioning finishes. Requests to the endpoint must include a DigitalOcean
   /// API token with the `microvm:access` scope in the `Authorization` header.
   final String? hostname;
+
   /// The guest port the endpoint serves.
   final int? port;
+
   /// Whether this is the endpoint for the MicroVM's HTTP port.
   final bool? default_;
+
   /// `PENDING` until provisioning finishes, then `ACTIVE`.
   final MicrovmUrlStatus? status;
 
@@ -29,25 +32,36 @@ class MicrovmUrl implements SdkJsonModel {
     Object? port = sdkOmittedValue,
     Object? default_ = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => MicrovmUrl(
-    hostname: identical(hostname, sdkOmittedValue) ? this.hostname : hostname as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as MicrovmUrlStatus?,
-  );
+  }) =>
+      MicrovmUrl(
+        hostname: identical(hostname, sdkOmittedValue)
+            ? this.hostname
+            : hostname as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as MicrovmUrlStatus?,
+      );
 
-  factory MicrovmUrl.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MicrovmUrl(
-    hostname: json['hostname'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    default_: json['default'] as bool?,
-    status: json['status'] != null ? MicrovmUrlStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory MicrovmUrl.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MicrovmUrl(
+        hostname: json['hostname'] as String?,
+        port: (json['port'] as num?)?.toInt(),
+        default_: json['default'] as bool?,
+        status: json['status'] != null
+            ? MicrovmUrlStatus.fromJson(json['status'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (hostname case final value?) 'hostname': value,
-    if (port case final value?) 'port': value,
-    if (default_ case final value?) 'default': value,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (hostname case final value?) 'hostname': value,
+        if (port case final value?) 'port': value,
+        if (default_ case final value?) 'default': value,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

@@ -6,32 +6,41 @@ part of 'serverless_inference_messages.dart';
 class MessagesCreateErrorResponseError implements SdkJsonModel {
   /// Machine-readable error code.
   final String type;
+
   /// Human-readable error message.
   final String message;
 
-  const MessagesCreateErrorResponseError({required this.type, required this.message});
+  const MessagesCreateErrorResponseError(
+      {required this.type, required this.message});
 
-  MessagesCreateErrorResponseError Function({String type, String message}) get copyWith => _copyWith;
+  MessagesCreateErrorResponseError Function({String type, String message})
+      get copyWith => _copyWith;
 
   MessagesCreateErrorResponseError _copyWith({
     Object? type = sdkOmittedValue,
     Object? message = sdkOmittedValue,
-  }) => MessagesCreateErrorResponseError(
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    message: identical(message, sdkOmittedValue) ? this.message : message as String,
-  );
+  }) =>
+      MessagesCreateErrorResponseError(
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String,
+      );
 
-  factory MessagesCreateErrorResponseError.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessagesCreateErrorResponseError(
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    message: sdkRequired<String>(json['message'] as String?, 'message'),
-  ), json);
+  factory MessagesCreateErrorResponseError.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesCreateErrorResponseError(
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            message: sdkRequired<String>(json['message'] as String?, 'message'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type,
-    'message': message,
-  };
+        'type': type,
+        'message': message,
+      };
 }
 
 /// Error envelope for some failures from this endpoint.
@@ -49,25 +58,39 @@ class MessagesCreateErrorResponse implements SdkJsonModel {
   MessagesCreateErrorResponse _copyWith({
     Object? type = sdkOmittedValue,
     Object? error = sdkOmittedValue,
-  }) => MessagesCreateErrorResponse(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesCreateErrorResponseType,
-    error: identical(error, sdkOmittedValue) ? this.error : error as MessagesCreateErrorResponseError,
-  );
+  }) =>
+      MessagesCreateErrorResponse(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesCreateErrorResponseType,
+        error: identical(error, sdkOmittedValue)
+            ? this.error
+            : error as MessagesCreateErrorResponseError,
+      );
 
-  factory MessagesCreateErrorResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesCreateErrorResponse(
-    type: sdkRequired<MessagesCreateErrorResponseType>(
-      json['type'] != null ? MessagesCreateErrorResponseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    error: sdkRequired<MessagesCreateErrorResponseError>(
-      json['error'] != null ? MessagesCreateErrorResponseError.fromJson(json['error'] as Map<String, dynamic>) : null,
-      'error',
-    ),
-  ), json);
+  factory MessagesCreateErrorResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesCreateErrorResponse(
+            type: sdkRequired<MessagesCreateErrorResponseType>(
+              json['type'] != null
+                  ? MessagesCreateErrorResponseType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            error: sdkRequired<MessagesCreateErrorResponseError>(
+              json['error'] != null
+                  ? MessagesCreateErrorResponseError.fromJson(
+                      json['error'] as Map<String, dynamic>)
+                  : null,
+              'error',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'error': error.toJson(),
-  };
+        'type': type.toJson(),
+        'error': error.toJson(),
+      };
 }

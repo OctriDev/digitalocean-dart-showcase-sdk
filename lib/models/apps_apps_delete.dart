@@ -10,16 +10,20 @@ class AppsDeleteAppResponse implements SdkJsonModel {
 
   AppsDeleteAppResponse Function({String? id}) get copyWith => _copyWith;
 
-  AppsDeleteAppResponse _copyWith({Object? id = sdkOmittedValue}) => AppsDeleteAppResponse(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-  );
+  AppsDeleteAppResponse _copyWith({Object? id = sdkOmittedValue}) =>
+      AppsDeleteAppResponse(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+      );
 
-  factory AppsDeleteAppResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeleteAppResponse(
-    id: json['id'] as String?,
-  ), json);
+  factory AppsDeleteAppResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeleteAppResponse(
+            id: json['id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-  };
+        if (id case final value?) 'id': value,
+      };
 }

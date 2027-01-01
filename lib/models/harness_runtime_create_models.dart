@@ -11,18 +11,23 @@ class CreateCheckpointRequest implements SdkJsonModel {
 
   CreateCheckpointRequest Function({String? label}) get copyWith => _copyWith;
 
-  CreateCheckpointRequest _copyWith({Object? label = sdkOmittedValue}) => CreateCheckpointRequest(
-    label: identical(label, sdkOmittedValue) ? this.label : label as String?,
-  );
+  CreateCheckpointRequest _copyWith({Object? label = sdkOmittedValue}) =>
+      CreateCheckpointRequest(
+        label:
+            identical(label, sdkOmittedValue) ? this.label : label as String?,
+      );
 
-  factory CreateCheckpointRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateCheckpointRequest(
-    label: json['label'] as String?,
-  ), json);
+  factory CreateCheckpointRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateCheckpointRequest(
+            label: json['label'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (label case final value?) 'label': value,
-  };
+        if (label case final value?) 'label': value,
+      };
 }
 
 /// Terminal result of the synchronous capture: checkpoint.status is READY on success. Failures are reported through the
@@ -35,50 +40,72 @@ class CreateCheckpointResponse implements SdkJsonModel {
 
   const CreateCheckpointResponse({this.checkpoint});
 
-  CreateCheckpointResponse Function({Checkpoint? checkpoint}) get copyWith => _copyWith;
+  CreateCheckpointResponse Function({Checkpoint? checkpoint}) get copyWith =>
+      _copyWith;
 
-  CreateCheckpointResponse _copyWith({Object? checkpoint = sdkOmittedValue}) => CreateCheckpointResponse(
-    checkpoint: identical(checkpoint, sdkOmittedValue) ? this.checkpoint : checkpoint as Checkpoint?,
-  );
+  CreateCheckpointResponse _copyWith({Object? checkpoint = sdkOmittedValue}) =>
+      CreateCheckpointResponse(
+        checkpoint: identical(checkpoint, sdkOmittedValue)
+            ? this.checkpoint
+            : checkpoint as Checkpoint?,
+      );
 
-  factory CreateCheckpointResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateCheckpointResponse(
-    checkpoint: json['checkpoint'] != null ? Checkpoint.fromJson(json['checkpoint'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CreateCheckpointResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateCheckpointResponse(
+            checkpoint: json['checkpoint'] != null
+                ? Checkpoint.fromJson(
+                    json['checkpoint'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (checkpoint case final value?) 'checkpoint': value.toJson(),
-  };
+        if (checkpoint case final value?) 'checkpoint': value.toJson(),
+      };
 }
 
 /// cron block on create.
 class CreateCronConfig implements SdkJsonModel {
   final String cronExpr;
+
   /// IANA timezone.
   final String timezone;
 
   const CreateCronConfig({required this.cronExpr, required this.timezone});
 
-  CreateCronConfig Function({String cronExpr, String timezone}) get copyWith => _copyWith;
+  CreateCronConfig Function({String cronExpr, String timezone}) get copyWith =>
+      _copyWith;
 
   CreateCronConfig _copyWith({
     Object? cronExpr = sdkOmittedValue,
     Object? timezone = sdkOmittedValue,
-  }) => CreateCronConfig(
-    cronExpr: identical(cronExpr, sdkOmittedValue) ? this.cronExpr : cronExpr as String,
-    timezone: identical(timezone, sdkOmittedValue) ? this.timezone : timezone as String,
-  );
+  }) =>
+      CreateCronConfig(
+        cronExpr: identical(cronExpr, sdkOmittedValue)
+            ? this.cronExpr
+            : cronExpr as String,
+        timezone: identical(timezone, sdkOmittedValue)
+            ? this.timezone
+            : timezone as String,
+      );
 
-  factory CreateCronConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateCronConfig(
-    cronExpr: sdkRequired<String>(json['cron_expr'] as String?, 'cron_expr'),
-    timezone: sdkRequired<String>(json['timezone'] as String?, 'timezone'),
-  ), json);
+  factory CreateCronConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateCronConfig(
+            cronExpr:
+                sdkRequired<String>(json['cron_expr'] as String?, 'cron_expr'),
+            timezone:
+                sdkRequired<String>(json['timezone'] as String?, 'timezone'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cron_expr': cronExpr,
-    'timezone': timezone,
-  };
+        'cron_expr': cronExpr,
+        'timezone': timezone,
+      };
 }
 
 /// Strict application/json CreateSession form. Loads config_id, resolves the config's single internal secret binding,
@@ -88,73 +115,104 @@ class CreateSessionConfigRequest implements SdkJsonModel {
   /// must not be UUID-shaped.
   final String name;
   final String configId;
+
   /// Opt the new session in to automatic resumption when the team's prepayment balance is restored. Defaults to false.
   /// Session-scoped, not config-scoped: the referenced config never confers this, so one shared config cannot enrol
   /// every session created from it. Omit to leave the default (or to let the ?resume_on_topoff= query parameter supply
   /// it).
   final bool? resumeOnTopoff;
 
-  const CreateSessionConfigRequest({required this.name, required this.configId, this.resumeOnTopoff});
+  const CreateSessionConfigRequest(
+      {required this.name, required this.configId, this.resumeOnTopoff});
 
-  CreateSessionConfigRequest Function({String name, String configId, bool? resumeOnTopoff}) get copyWith => _copyWith;
+  CreateSessionConfigRequest Function(
+      {String name,
+      String configId,
+      bool? resumeOnTopoff}) get copyWith => _copyWith;
 
   CreateSessionConfigRequest _copyWith({
     Object? name = sdkOmittedValue,
     Object? configId = sdkOmittedValue,
     Object? resumeOnTopoff = sdkOmittedValue,
-  }) => CreateSessionConfigRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    configId: identical(configId, sdkOmittedValue) ? this.configId : configId as String,
-    resumeOnTopoff: identical(resumeOnTopoff, sdkOmittedValue) ? this.resumeOnTopoff : resumeOnTopoff as bool?,
-  );
+  }) =>
+      CreateSessionConfigRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        configId: identical(configId, sdkOmittedValue)
+            ? this.configId
+            : configId as String,
+        resumeOnTopoff: identical(resumeOnTopoff, sdkOmittedValue)
+            ? this.resumeOnTopoff
+            : resumeOnTopoff as bool?,
+      );
 
-  factory CreateSessionConfigRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSessionConfigRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    configId: sdkRequired<String>(json['config_id'] as String?, 'config_id'),
-    resumeOnTopoff: json['resume_on_topoff'] as bool?,
-  ), json);
+  factory CreateSessionConfigRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSessionConfigRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            configId:
+                sdkRequired<String>(json['config_id'] as String?, 'config_id'),
+            resumeOnTopoff: json['resume_on_topoff'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'config_id': configId,
-    if (resumeOnTopoff case final value?) 'resume_on_topoff': value,
-  };
+        'name': name,
+        'config_id': configId,
+        if (resumeOnTopoff case final value?) 'resume_on_topoff': value,
+      };
 }
 
 class CreateTemplateRequest implements SdkJsonModel {
   final String name;
+
   /// Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes, coding-opencode,
   /// langgraph.
   final String baseTemplate;
   final String sourceOciRef;
 
-  const CreateTemplateRequest({required this.name, required this.baseTemplate, required this.sourceOciRef});
+  const CreateTemplateRequest(
+      {required this.name,
+      required this.baseTemplate,
+      required this.sourceOciRef});
 
-  CreateTemplateRequest Function({String name, String baseTemplate, String sourceOciRef}) get copyWith => _copyWith;
+  CreateTemplateRequest Function(
+      {String name,
+      String baseTemplate,
+      String sourceOciRef}) get copyWith => _copyWith;
 
   CreateTemplateRequest _copyWith({
     Object? name = sdkOmittedValue,
     Object? baseTemplate = sdkOmittedValue,
     Object? sourceOciRef = sdkOmittedValue,
-  }) => CreateTemplateRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    baseTemplate: identical(baseTemplate, sdkOmittedValue) ? this.baseTemplate : baseTemplate as String,
-    sourceOciRef: identical(sourceOciRef, sdkOmittedValue) ? this.sourceOciRef : sourceOciRef as String,
-  );
+  }) =>
+      CreateTemplateRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        baseTemplate: identical(baseTemplate, sdkOmittedValue)
+            ? this.baseTemplate
+            : baseTemplate as String,
+        sourceOciRef: identical(sourceOciRef, sdkOmittedValue)
+            ? this.sourceOciRef
+            : sourceOciRef as String,
+      );
 
-  factory CreateTemplateRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTemplateRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    baseTemplate: sdkRequired<String>(json['base_template'] as String?, 'base_template'),
-    sourceOciRef: sdkRequired<String>(json['source_oci_ref'] as String?, 'source_oci_ref'),
-  ), json);
+  factory CreateTemplateRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTemplateRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            baseTemplate: sdkRequired<String>(
+                json['base_template'] as String?, 'base_template'),
+            sourceOciRef: sdkRequired<String>(
+                json['source_oci_ref'] as String?, 'source_oci_ref'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    'base_template': baseTemplate,
-    'source_oci_ref': sourceOciRef,
-  };
+        'name': name,
+        'base_template': baseTemplate,
+        'source_oci_ref': sourceOciRef,
+      };
 }
 
 class CreateTemplateResponse implements SdkJsonModel {
@@ -162,20 +220,30 @@ class CreateTemplateResponse implements SdkJsonModel {
 
   const CreateTemplateResponse({this.template});
 
-  CreateTemplateResponse Function({SandboxTemplate? template}) get copyWith => _copyWith;
+  CreateTemplateResponse Function({SandboxTemplate? template}) get copyWith =>
+      _copyWith;
 
-  CreateTemplateResponse _copyWith({Object? template = sdkOmittedValue}) => CreateTemplateResponse(
-    template: identical(template, sdkOmittedValue) ? this.template : template as SandboxTemplate?,
-  );
+  CreateTemplateResponse _copyWith({Object? template = sdkOmittedValue}) =>
+      CreateTemplateResponse(
+        template: identical(template, sdkOmittedValue)
+            ? this.template
+            : template as SandboxTemplate?,
+      );
 
-  factory CreateTemplateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTemplateResponse(
-    template: json['template'] != null ? SandboxTemplate.fromJson(json['template'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CreateTemplateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTemplateResponse(
+            template: json['template'] != null
+                ? SandboxTemplate.fromJson(
+                    json['template'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (template case final value?) 'template': value.toJson(),
-  };
+        if (template case final value?) 'template': value.toJson(),
+      };
 }
 
 /// See the CreateTrigger operation description for the conditional-requirement matrix. team_id is NOT accepted here -
@@ -183,23 +251,31 @@ class CreateTemplateResponse implements SdkJsonModel {
 class CreateTriggerRequest implements SdkJsonModel {
   /// How the trigger fires - on an event (webhook) or on a schedule (cron). Immutable after create.
   final TriggerKind kind;
+
   /// Team-unique (among non-deleted triggers) trigger name. Same rules as session names; not UUID-form.
   final String name;
+
   /// fresh = a new session is created from the trigger's spec on every firing and destroyed after. reuse = the trigger
   /// binds an existing PAUSED session, resumed on each firing and paused after; multiple triggers may bind one session.
   final TriggerSessionMode sessionMode;
+
   /// The prompt sent on each fire. For cron it must not contain payload-interpolation placeholders.
   final String promptTemplate;
+
   /// Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode and
   /// forbidden otherwise; destinations are stored encrypted and never returned.
   final TriggerOutputWrite output;
+
   /// fresh only. Full agents.yaml Agent manifest (YAML or JSON). Any embedded env values are split out and encrypted
   /// server-side.
   final String? sessionTemplate;
+
   /// reuse only. UUID of an existing session owned by the team.
   final String? boundSessionId;
+
   /// webhook block on create. Omitting provider defaults to custom.
   final CreateWebhookConfig? webhook;
+
   /// cron block on create.
   final CreateCronConfig? cron;
 
@@ -237,48 +313,83 @@ class CreateTriggerRequest implements SdkJsonModel {
     Object? boundSessionId = sdkOmittedValue,
     Object? webhook = sdkOmittedValue,
     Object? cron = sdkOmittedValue,
-  }) => CreateTriggerRequest(
-    kind: identical(kind, sdkOmittedValue) ? this.kind : kind as TriggerKind,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    sessionMode: identical(sessionMode, sdkOmittedValue) ? this.sessionMode : sessionMode as TriggerSessionMode,
-    promptTemplate: identical(promptTemplate, sdkOmittedValue) ? this.promptTemplate : promptTemplate as String,
-    output: identical(output, sdkOmittedValue) ? this.output : output as TriggerOutputWrite,
-    sessionTemplate: identical(sessionTemplate, sdkOmittedValue) ? this.sessionTemplate : sessionTemplate as String?,
-    boundSessionId: identical(boundSessionId, sdkOmittedValue) ? this.boundSessionId : boundSessionId as String?,
-    webhook: identical(webhook, sdkOmittedValue) ? this.webhook : webhook as CreateWebhookConfig?,
-    cron: identical(cron, sdkOmittedValue) ? this.cron : cron as CreateCronConfig?,
-  );
+  }) =>
+      CreateTriggerRequest(
+        kind:
+            identical(kind, sdkOmittedValue) ? this.kind : kind as TriggerKind,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        sessionMode: identical(sessionMode, sdkOmittedValue)
+            ? this.sessionMode
+            : sessionMode as TriggerSessionMode,
+        promptTemplate: identical(promptTemplate, sdkOmittedValue)
+            ? this.promptTemplate
+            : promptTemplate as String,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as TriggerOutputWrite,
+        sessionTemplate: identical(sessionTemplate, sdkOmittedValue)
+            ? this.sessionTemplate
+            : sessionTemplate as String?,
+        boundSessionId: identical(boundSessionId, sdkOmittedValue)
+            ? this.boundSessionId
+            : boundSessionId as String?,
+        webhook: identical(webhook, sdkOmittedValue)
+            ? this.webhook
+            : webhook as CreateWebhookConfig?,
+        cron: identical(cron, sdkOmittedValue)
+            ? this.cron
+            : cron as CreateCronConfig?,
+      );
 
-  factory CreateTriggerRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTriggerRequest(
-    kind: sdkRequired<TriggerKind>(json['kind'] != null ? TriggerKind.fromJson(json['kind'] as String) : null, 'kind'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    sessionMode: sdkRequired<TriggerSessionMode>(
-      json['session_mode'] != null ? TriggerSessionMode.fromJson(json['session_mode'] as String) : null,
-      'session_mode',
-    ),
-    promptTemplate: sdkRequired<String>(json['prompt_template'] as String?, 'prompt_template'),
-    output: sdkRequired<TriggerOutputWrite>(
-      json['output'] != null ? TriggerOutputWrite.fromJson(json['output'] as Map<String, dynamic>) : null,
-      'output',
-    ),
-    sessionTemplate: json['session_template'] as String?,
-    boundSessionId: json['bound_session_id'] as String?,
-    webhook: json['webhook'] != null ? CreateWebhookConfig.fromJson(json['webhook'] as Map<String, dynamic>) : null,
-    cron: json['cron'] != null ? CreateCronConfig.fromJson(json['cron'] as Map<String, dynamic>) : null,
-  ), json);
+  factory CreateTriggerRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTriggerRequest(
+            kind: sdkRequired<TriggerKind>(
+                json['kind'] != null
+                    ? TriggerKind.fromJson(json['kind'] as String)
+                    : null,
+                'kind'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            sessionMode: sdkRequired<TriggerSessionMode>(
+              json['session_mode'] != null
+                  ? TriggerSessionMode.fromJson(json['session_mode'] as String)
+                  : null,
+              'session_mode',
+            ),
+            promptTemplate: sdkRequired<String>(
+                json['prompt_template'] as String?, 'prompt_template'),
+            output: sdkRequired<TriggerOutputWrite>(
+              json['output'] != null
+                  ? TriggerOutputWrite.fromJson(
+                      json['output'] as Map<String, dynamic>)
+                  : null,
+              'output',
+            ),
+            sessionTemplate: json['session_template'] as String?,
+            boundSessionId: json['bound_session_id'] as String?,
+            webhook: json['webhook'] != null
+                ? CreateWebhookConfig.fromJson(
+                    json['webhook'] as Map<String, dynamic>)
+                : null,
+            cron: json['cron'] != null
+                ? CreateCronConfig.fromJson(
+                    json['cron'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'kind': kind.toJson(),
-    'name': name,
-    'session_mode': sessionMode.toJson(),
-    'prompt_template': promptTemplate,
-    'output': output.toJson(),
-    if (sessionTemplate case final value?) 'session_template': value,
-    if (boundSessionId case final value?) 'bound_session_id': value,
-    if (webhook case final value?) 'webhook': value.toJson(),
-    if (cron case final value?) 'cron': value.toJson(),
-  };
+        'kind': kind.toJson(),
+        'name': name,
+        'session_mode': sessionMode.toJson(),
+        'prompt_template': promptTemplate,
+        'output': output.toJson(),
+        if (sessionTemplate case final value?) 'session_template': value,
+        if (boundSessionId case final value?) 'bound_session_id': value,
+        if (webhook case final value?) 'webhook': value.toJson(),
+        if (cron case final value?) 'cron': value.toJson(),
+      };
 }
 
 class CreateTriggerResponse implements SdkJsonModel {
@@ -287,32 +398,44 @@ class CreateTriggerResponse implements SdkJsonModel {
   /// `agent_kind` is read-only and derived; the webhook secret, the output email address / Slack webhook URL, and any
   /// env values inside session_template are write-only and never returned.
   final Trigger? trigger;
+
   /// The generated webhook secret. Present for webhook triggers only and shown EXACTLY ONCE - it is never returned
   /// again. Paste it into the external system's webhook configuration.
   final String? webhookSecret;
 
   const CreateTriggerResponse({this.trigger, this.webhookSecret});
 
-  CreateTriggerResponse Function({Trigger? trigger, String? webhookSecret}) get copyWith => _copyWith;
+  CreateTriggerResponse Function({Trigger? trigger, String? webhookSecret})
+      get copyWith => _copyWith;
 
   CreateTriggerResponse _copyWith({
     Object? trigger = sdkOmittedValue,
     Object? webhookSecret = sdkOmittedValue,
-  }) => CreateTriggerResponse(
-    trigger: identical(trigger, sdkOmittedValue) ? this.trigger : trigger as Trigger?,
-    webhookSecret: identical(webhookSecret, sdkOmittedValue) ? this.webhookSecret : webhookSecret as String?,
-  );
+  }) =>
+      CreateTriggerResponse(
+        trigger: identical(trigger, sdkOmittedValue)
+            ? this.trigger
+            : trigger as Trigger?,
+        webhookSecret: identical(webhookSecret, sdkOmittedValue)
+            ? this.webhookSecret
+            : webhookSecret as String?,
+      );
 
-  factory CreateTriggerResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTriggerResponse(
-    trigger: json['trigger'] != null ? Trigger.fromJson(json['trigger'] as Map<String, dynamic>) : null,
-    webhookSecret: json['webhook_secret'] as String?,
-  ), json);
+  factory CreateTriggerResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTriggerResponse(
+            trigger: json['trigger'] != null
+                ? Trigger.fromJson(json['trigger'] as Map<String, dynamic>)
+                : null,
+            webhookSecret: json['webhook_secret'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (trigger case final value?) 'trigger': value.toJson(),
-    if (webhookSecret case final value?) 'webhook_secret': value,
-  };
+        if (trigger case final value?) 'trigger': value.toJson(),
+        if (webhookSecret case final value?) 'webhook_secret': value,
+      };
 }
 
 /// webhook block on create. Omitting provider defaults to custom.
@@ -322,18 +445,27 @@ class CreateWebhookConfig implements SdkJsonModel {
 
   const CreateWebhookConfig({this.provider});
 
-  CreateWebhookConfig Function({WebhookProviderKey? provider}) get copyWith => _copyWith;
+  CreateWebhookConfig Function({WebhookProviderKey? provider}) get copyWith =>
+      _copyWith;
 
-  CreateWebhookConfig _copyWith({Object? provider = sdkOmittedValue}) => CreateWebhookConfig(
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as WebhookProviderKey?,
-  );
+  CreateWebhookConfig _copyWith({Object? provider = sdkOmittedValue}) =>
+      CreateWebhookConfig(
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as WebhookProviderKey?,
+      );
 
-  factory CreateWebhookConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateWebhookConfig(
-    provider: json['provider'] != null ? WebhookProviderKey.fromJson(json['provider'] as String) : null,
-  ), json);
+  factory CreateWebhookConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateWebhookConfig(
+            provider: json['provider'] != null
+                ? WebhookProviderKey.fromJson(json['provider'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (provider case final value?) 'provider': value.toJson(),
-  };
+        if (provider case final value?) 'provider': value.toJson(),
+      };
 }

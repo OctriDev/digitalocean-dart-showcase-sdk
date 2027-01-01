@@ -10,31 +10,46 @@ class AllVpcs implements SdkJsonModel {
 
   const AllVpcs({this.vpcs, this.links, required this.meta});
 
-  AllVpcs Function({List<Vpc>? vpcs, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllVpcs Function({List<Vpc>? vpcs, PageLinks? links, MetaProperties meta})
+      get copyWith => _copyWith;
 
   AllVpcs _copyWith({
     Object? vpcs = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllVpcs(
-    vpcs: identical(vpcs, sdkOmittedValue) ? this.vpcs : vpcs as List<Vpc>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllVpcs(
+        vpcs: identical(vpcs, sdkOmittedValue) ? this.vpcs : vpcs as List<Vpc>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllVpcs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllVpcs(
-    vpcs: (json['vpcs'] as List?)?.map((e) => Vpc.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllVpcs.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllVpcs(
+        vpcs: (json['vpcs'] as List?)
+            ?.map((e) => Vpc.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcs case final value?) 'vpcs': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (vpcs case final value?)
+          'vpcs': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

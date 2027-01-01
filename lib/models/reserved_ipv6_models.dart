@@ -6,8 +6,10 @@ part of 'reserved_ipv6.dart';
 class ReservedIpv6 implements SdkJsonModel {
   /// The public IP address of the reserved IPv6. It also serves as its identifier.
   final String? ip;
+
   /// The date and time when the reserved IPv6 was reserved.
   final String? reservedAt;
+
   /// The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be returned.
   final String? regionSlug;
   final ReservedIpv6Droplet? droplet;
@@ -26,27 +28,38 @@ class ReservedIpv6 implements SdkJsonModel {
     Object? reservedAt = sdkOmittedValue,
     Object? regionSlug = sdkOmittedValue,
     Object? droplet = sdkOmittedValue,
-  }) => ReservedIpv6(
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-    reservedAt: identical(reservedAt, sdkOmittedValue) ? this.reservedAt : reservedAt as String?,
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String?,
-    droplet: identical(droplet, sdkOmittedValue) ? this.droplet : droplet as ReservedIpv6Droplet?,
-  );
+  }) =>
+      ReservedIpv6(
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+        reservedAt: identical(reservedAt, sdkOmittedValue)
+            ? this.reservedAt
+            : reservedAt as String?,
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String?,
+        droplet: identical(droplet, sdkOmittedValue)
+            ? this.droplet
+            : droplet as ReservedIpv6Droplet?,
+      );
 
-  factory ReservedIpv6.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpv6(
-    ip: json['ip'] as String?,
-    reservedAt: json['reserved_at'] as String?,
-    regionSlug: json['region_slug'] as String?,
-    droplet: json['droplet'] != null ? ReservedIpv6Droplet.fromJson(json['droplet']) : null,
-  ), json);
+  factory ReservedIpv6.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ReservedIpv6(
+        ip: json['ip'] as String?,
+        reservedAt: json['reserved_at'] as String?,
+        regionSlug: json['region_slug'] as String?,
+        droplet: json['droplet'] != null
+            ? ReservedIpv6Droplet.fromJson(json['droplet'])
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ip case final value?) 'ip': value,
-    if (reservedAt case final value?) 'reserved_at': value,
-    if (regionSlug case final value?) 'region_slug': value,
-    if (droplet case final value?) 'droplet': value.toJson(),
-  };
+        if (ip case final value?) 'ip': value,
+        if (reservedAt case final value?) 'reserved_at': value,
+        if (regionSlug case final value?) 'region_slug': value,
+        if (droplet case final value?) 'droplet': value.toJson(),
+      };
 }
 
 class ReservedIpv6Create implements SdkJsonModel {
@@ -57,28 +70,37 @@ class ReservedIpv6Create implements SdkJsonModel {
 
   ReservedIpv6Create Function({String regionSlug}) get copyWith => _copyWith;
 
-  ReservedIpv6Create _copyWith({Object? regionSlug = sdkOmittedValue}) => ReservedIpv6Create(
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String,
-  );
+  ReservedIpv6Create _copyWith({Object? regionSlug = sdkOmittedValue}) =>
+      ReservedIpv6Create(
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String,
+      );
 
-  factory ReservedIpv6Create.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpv6Create(
-    regionSlug: sdkRequired<String>(json['region_slug'] as String?, 'region_slug'),
-  ), json);
+  factory ReservedIpv6Create.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpv6Create(
+            regionSlug: sdkRequired<String>(
+                json['region_slug'] as String?, 'region_slug'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'region_slug': regionSlug,
-  };
+        'region_slug': regionSlug,
+      };
 }
 
 class ReservedIpv6CreateResponseReservedIpv6 implements SdkJsonModel {
   /// The public IP address of the reserved IPv6. It also serves as its identifier.
   final String? ip;
+
   /// The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be returned.
   final String? regionSlug;
   final String? reservedAt;
 
-  const ReservedIpv6CreateResponseReservedIpv6({this.ip, this.regionSlug, this.reservedAt});
+  const ReservedIpv6CreateResponseReservedIpv6(
+      {this.ip, this.regionSlug, this.reservedAt});
 
   ReservedIpv6CreateResponseReservedIpv6 Function({
     String? ip,
@@ -90,25 +112,33 @@ class ReservedIpv6CreateResponseReservedIpv6 implements SdkJsonModel {
     Object? ip = sdkOmittedValue,
     Object? regionSlug = sdkOmittedValue,
     Object? reservedAt = sdkOmittedValue,
-  }) => ReservedIpv6CreateResponseReservedIpv6(
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String?,
-    reservedAt: identical(reservedAt, sdkOmittedValue) ? this.reservedAt : reservedAt as String?,
-  );
+  }) =>
+      ReservedIpv6CreateResponseReservedIpv6(
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String?,
+        reservedAt: identical(reservedAt, sdkOmittedValue)
+            ? this.reservedAt
+            : reservedAt as String?,
+      );
 
-  factory ReservedIpv6CreateResponseReservedIpv6.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReservedIpv6CreateResponseReservedIpv6(
-    ip: json['ip'] as String?,
-    regionSlug: json['region_slug'] as String?,
-    reservedAt: json['reserved_at'] as String?,
-  ), json);
+  factory ReservedIpv6CreateResponseReservedIpv6.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpv6CreateResponseReservedIpv6(
+            ip: json['ip'] as String?,
+            regionSlug: json['region_slug'] as String?,
+            reservedAt: json['reserved_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ip case final value?) 'ip': value,
-    if (regionSlug case final value?) 'region_slug': value,
-    if (reservedAt case final value?) 'reserved_at': value,
-  };
+        if (ip case final value?) 'ip': value,
+        if (regionSlug case final value?) 'region_slug': value,
+        if (reservedAt case final value?) 'reserved_at': value,
+      };
 }
 
 class ReservedIpv6CreateResponse implements SdkJsonModel {
@@ -116,25 +146,35 @@ class ReservedIpv6CreateResponse implements SdkJsonModel {
 
   const ReservedIpv6CreateResponse({this.reservedIpv6});
 
-  ReservedIpv6CreateResponse Function({ReservedIpv6CreateResponseReservedIpv6? reservedIpv6}) get copyWith => _copyWith;
+  ReservedIpv6CreateResponse Function(
+          {ReservedIpv6CreateResponseReservedIpv6? reservedIpv6})
+      get copyWith => _copyWith;
 
-  ReservedIpv6CreateResponse _copyWith({Object? reservedIpv6 = sdkOmittedValue}) => ReservedIpv6CreateResponse(
-    reservedIpv6: identical(
-      reservedIpv6,
-      sdkOmittedValue,
-    ) ? this.reservedIpv6 : reservedIpv6 as ReservedIpv6CreateResponseReservedIpv6?,
-  );
+  ReservedIpv6CreateResponse _copyWith(
+          {Object? reservedIpv6 = sdkOmittedValue}) =>
+      ReservedIpv6CreateResponse(
+        reservedIpv6: identical(
+          reservedIpv6,
+          sdkOmittedValue,
+        )
+            ? this.reservedIpv6
+            : reservedIpv6 as ReservedIpv6CreateResponseReservedIpv6?,
+      );
 
-  factory ReservedIpv6CreateResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpv6CreateResponse(
-    reservedIpv6: json['reserved_ipv6'] != null ? ReservedIpv6CreateResponseReservedIpv6.fromJson(
-      json['reserved_ipv6'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ReservedIpv6CreateResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpv6CreateResponse(
+            reservedIpv6: json['reserved_ipv6'] != null
+                ? ReservedIpv6CreateResponseReservedIpv6.fromJson(
+                    json['reserved_ipv6'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIpv6 case final value?) 'reserved_ipv6': value.toJson(),
-  };
+        if (reservedIpv6 case final value?) 'reserved_ipv6': value.toJson(),
+      };
 }
 
 sealed class ReservedIpv6Droplet extends SdkUnion {
@@ -143,11 +183,18 @@ sealed class ReservedIpv6Droplet extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = Droplet.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIpv6DropletDroplet(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ReservedIpv6DropletDroplet(value);
+        }
       } catch (_) {}
     }
-    if (json is Map) { return ReservedIpv6DropletMap(Map<String, Object?>.from(json)); }
-    try { return ReservedIpv6DropletDroplet(Droplet.fromJson(json as Map<String, dynamic>)); } catch (_) {}
+    if (json is Map) {
+      return ReservedIpv6DropletMap(Map<String, Object?>.from(json));
+    }
+    try {
+      return ReservedIpv6DropletDroplet(
+          Droplet.fromJson(json as Map<String, dynamic>));
+    } catch (_) {}
     throw FormatException("No variant matched for ReservedIpv6Droplet");
   }
 }
@@ -155,25 +202,30 @@ sealed class ReservedIpv6Droplet extends SdkUnion {
 final class ReservedIpv6DropletMap extends ReservedIpv6Droplet {
   final Map<String, Object?> value;
   const ReservedIpv6DropletMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ReservedIpv6DropletDroplet extends ReservedIpv6Droplet {
   final Droplet value;
   const ReservedIpv6DropletDroplet(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class ReservedIpv6ListReservedIpv6sItem implements SdkJsonModel {
   /// The public IP address of the reserved IPv6. It also serves as its identifier.
   final String? ip;
+
   /// The region that the reserved IPv6 is reserved to. When you query a reserved IPv6,the region_slug will be returned.
   final String? regionSlug;
   final String? reservedAt;
+
   /// Requires `droplet:read` scope.
   final ReservedIpv6ListReservedIpv6sItemDroplet? droplet;
 
-  const ReservedIpv6ListReservedIpv6sItem({this.ip, this.regionSlug, this.reservedAt, this.droplet});
+  const ReservedIpv6ListReservedIpv6sItem(
+      {this.ip, this.regionSlug, this.reservedAt, this.droplet});
 
   ReservedIpv6ListReservedIpv6sItem Function({
     String? ip,
@@ -187,28 +239,41 @@ class ReservedIpv6ListReservedIpv6sItem implements SdkJsonModel {
     Object? regionSlug = sdkOmittedValue,
     Object? reservedAt = sdkOmittedValue,
     Object? droplet = sdkOmittedValue,
-  }) => ReservedIpv6ListReservedIpv6sItem(
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String?,
-    reservedAt: identical(reservedAt, sdkOmittedValue) ? this.reservedAt : reservedAt as String?,
-    droplet: identical(droplet, sdkOmittedValue) ? this.droplet : droplet as ReservedIpv6ListReservedIpv6sItemDroplet?,
-  );
+  }) =>
+      ReservedIpv6ListReservedIpv6sItem(
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String?,
+        reservedAt: identical(reservedAt, sdkOmittedValue)
+            ? this.reservedAt
+            : reservedAt as String?,
+        droplet: identical(droplet, sdkOmittedValue)
+            ? this.droplet
+            : droplet as ReservedIpv6ListReservedIpv6sItemDroplet?,
+      );
 
-  factory ReservedIpv6ListReservedIpv6sItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ReservedIpv6ListReservedIpv6sItem(
-    ip: json['ip'] as String?,
-    regionSlug: json['region_slug'] as String?,
-    reservedAt: json['reserved_at'] as String?,
-    droplet: json['droplet'] != null ? ReservedIpv6ListReservedIpv6sItemDroplet.fromJson(json['droplet']) : null,
-  ), json);
+  factory ReservedIpv6ListReservedIpv6sItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpv6ListReservedIpv6sItem(
+            ip: json['ip'] as String?,
+            regionSlug: json['region_slug'] as String?,
+            reservedAt: json['reserved_at'] as String?,
+            droplet: json['droplet'] != null
+                ? ReservedIpv6ListReservedIpv6sItemDroplet.fromJson(
+                    json['droplet'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ip case final value?) 'ip': value,
-    if (regionSlug case final value?) 'region_slug': value,
-    if (reservedAt case final value?) 'reserved_at': value,
-    if (droplet case final value?) 'droplet': value.toJson(),
-  };
+        if (ip case final value?) 'ip': value,
+        if (regionSlug case final value?) 'region_slug': value,
+        if (reservedAt case final value?) 'reserved_at': value,
+        if (droplet case final value?) 'droplet': value.toJson(),
+      };
 }
 
 class ReservedIpv6List implements SdkJsonModel {
@@ -216,25 +281,35 @@ class ReservedIpv6List implements SdkJsonModel {
 
   const ReservedIpv6List({this.reservedIpv6s});
 
-  ReservedIpv6List Function({List<ReservedIpv6ListReservedIpv6sItem>? reservedIpv6s}) get copyWith => _copyWith;
+  ReservedIpv6List Function(
+          {List<ReservedIpv6ListReservedIpv6sItem>? reservedIpv6s})
+      get copyWith => _copyWith;
 
-  ReservedIpv6List _copyWith({Object? reservedIpv6s = sdkOmittedValue}) => ReservedIpv6List(
-    reservedIpv6s: identical(
-      reservedIpv6s,
-      sdkOmittedValue,
-    ) ? this.reservedIpv6s : reservedIpv6s as List<ReservedIpv6ListReservedIpv6sItem>?,
-  );
+  ReservedIpv6List _copyWith({Object? reservedIpv6s = sdkOmittedValue}) =>
+      ReservedIpv6List(
+        reservedIpv6s: identical(
+          reservedIpv6s,
+          sdkOmittedValue,
+        )
+            ? this.reservedIpv6s
+            : reservedIpv6s as List<ReservedIpv6ListReservedIpv6sItem>?,
+      );
 
-  factory ReservedIpv6List.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpv6List(
-    reservedIpv6s: (json['reserved_ipv6s'] as List?)?.map(
-      (e) => ReservedIpv6ListReservedIpv6sItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ReservedIpv6List.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpv6List(
+            reservedIpv6s: (json['reserved_ipv6s'] as List?)
+                ?.map((e) => ReservedIpv6ListReservedIpv6sItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIpv6s case final value?) 'reserved_ipv6s': value.map((item) => item.toJson()).toList(),
-  };
+        if (reservedIpv6s case final value?)
+          'reserved_ipv6s': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 sealed class ReservedIpv6ListReservedIpv6sItemDroplet extends SdkUnion {
@@ -243,27 +318,38 @@ sealed class ReservedIpv6ListReservedIpv6sItemDroplet extends SdkUnion {
     if (json is Map<String, dynamic>) {
       try {
         final value = Droplet.fromJson(json);
-        if (sdkKeepsEveryKey(json, value.toJson())) { return ReservedIpv6ListReservedIpv6sItemDropletDroplet(value); }
+        if (sdkKeepsEveryKey(json, value.toJson())) {
+          return ReservedIpv6ListReservedIpv6sItemDropletDroplet(value);
+        }
       } catch (_) {}
     }
-    if (json is Map) { return ReservedIpv6ListReservedIpv6sItemDropletMap(Map<String, Object?>.from(json)); }
+    if (json is Map) {
+      return ReservedIpv6ListReservedIpv6sItemDropletMap(
+          Map<String, Object?>.from(json));
+    }
     try {
-      return ReservedIpv6ListReservedIpv6sItemDropletDroplet(Droplet.fromJson(json as Map<String, dynamic>));
+      return ReservedIpv6ListReservedIpv6sItemDropletDroplet(
+          Droplet.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
-    throw FormatException("No variant matched for ReservedIpv6ListReservedIpv6sItemDroplet");
+    throw FormatException(
+        "No variant matched for ReservedIpv6ListReservedIpv6sItemDroplet");
   }
 }
 
-final class ReservedIpv6ListReservedIpv6sItemDropletMap extends ReservedIpv6ListReservedIpv6sItemDroplet {
+final class ReservedIpv6ListReservedIpv6sItemDropletMap
+    extends ReservedIpv6ListReservedIpv6sItemDroplet {
   final Map<String, Object?> value;
   const ReservedIpv6ListReservedIpv6sItemDropletMap(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class ReservedIpv6ListReservedIpv6sItemDropletDroplet extends ReservedIpv6ListReservedIpv6sItemDroplet {
+final class ReservedIpv6ListReservedIpv6sItemDropletDroplet
+    extends ReservedIpv6ListReservedIpv6sItemDroplet {
   final Droplet value;
   const ReservedIpv6ListReservedIpv6sItemDropletDroplet(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 class ReservedIPv6ListResponse implements SdkJsonModel {
@@ -271,7 +357,8 @@ class ReservedIPv6ListResponse implements SdkJsonModel {
   final PageLinks? links;
   final MetaProperties meta;
 
-  const ReservedIPv6ListResponse({this.reservedIpv6s, this.links, required this.meta});
+  const ReservedIPv6ListResponse(
+      {this.reservedIpv6s, this.links, required this.meta});
 
   ReservedIPv6ListResponse Function({
     List<ReservedIpv6ListReservedIpv6sItem>? reservedIpv6s,
@@ -283,32 +370,49 @@ class ReservedIPv6ListResponse implements SdkJsonModel {
     Object? reservedIpv6s = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ReservedIPv6ListResponse(
-    reservedIpv6s: identical(
-      reservedIpv6s,
-      sdkOmittedValue,
-    ) ? this.reservedIpv6s : reservedIpv6s as List<ReservedIpv6ListReservedIpv6sItem>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      ReservedIPv6ListResponse(
+        reservedIpv6s: identical(
+          reservedIpv6s,
+          sdkOmittedValue,
+        )
+            ? this.reservedIpv6s
+            : reservedIpv6s as List<ReservedIpv6ListReservedIpv6sItem>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory ReservedIPv6ListResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIPv6ListResponse(
-    reservedIpv6s: (json['reserved_ipv6s'] as List?)?.map(
-      (e) => ReservedIpv6ListReservedIpv6sItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory ReservedIPv6ListResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIPv6ListResponse(
+            reservedIpv6s: (json['reserved_ipv6s'] as List?)
+                ?.map((e) => ReservedIpv6ListReservedIpv6sItem.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIpv6s case final value?) 'reserved_ipv6s': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (reservedIpv6s case final value?)
+          'reserved_ipv6s': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class ReservedIpv6Response implements SdkJsonModel {
@@ -316,20 +420,28 @@ class ReservedIpv6Response implements SdkJsonModel {
 
   const ReservedIpv6Response({this.reservedIpv6});
 
-  ReservedIpv6Response Function({ReservedIpv6? reservedIpv6}) get copyWith => _copyWith;
+  ReservedIpv6Response Function({ReservedIpv6? reservedIpv6}) get copyWith =>
+      _copyWith;
 
-  ReservedIpv6Response _copyWith({Object? reservedIpv6 = sdkOmittedValue}) => ReservedIpv6Response(
-    reservedIpv6: identical(reservedIpv6, sdkOmittedValue) ? this.reservedIpv6 : reservedIpv6 as ReservedIpv6?,
-  );
+  ReservedIpv6Response _copyWith({Object? reservedIpv6 = sdkOmittedValue}) =>
+      ReservedIpv6Response(
+        reservedIpv6: identical(reservedIpv6, sdkOmittedValue)
+            ? this.reservedIpv6
+            : reservedIpv6 as ReservedIpv6?,
+      );
 
-  factory ReservedIpv6Response.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ReservedIpv6Response(
-    reservedIpv6: json['reserved_ipv6'] != null ? ReservedIpv6.fromJson(
-      json['reserved_ipv6'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ReservedIpv6Response.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ReservedIpv6Response(
+            reservedIpv6: json['reserved_ipv6'] != null
+                ? ReservedIpv6.fromJson(
+                    json['reserved_ipv6'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (reservedIpv6 case final value?) 'reserved_ipv6': value.toJson(),
-  };
+        if (reservedIpv6 case final value?) 'reserved_ipv6': value.toJson(),
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/floating_ip_actions.dart' as floating_ip_actions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/floating_ip_actions.dart'
+    as floating_ip_actions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -19,25 +21,30 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('floatingIpsActionGet answers 401 with its declared error body', () async {
+    test('floatingIpsActionGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('floatingIPsAction_get', '401');
       await example.expectError(
         401,
-        () => floating_ip_actions_methods.floatingIpsActionGet(config, floatingIp: '45.55.96.47', actionId: 36804636),
+        () => floating_ip_actions_methods.floatingIpsActionGet(config,
+            floatingIp: '45.55.96.47', actionId: 36804636),
       );
     });
 
     test('floatingIpsActionList', () async {
       final example = MethodExample('floatingIPsAction_list');
-      final actual = await floating_ip_actions_methods.floatingIpsActionList(config, floatingIp: '45.55.96.47');
+      final actual = await floating_ip_actions_methods
+          .floatingIpsActionList(config, floatingIp: '45.55.96.47');
       example.expectAnswer(actual);
     });
 
-    test('floatingIpsActionList answers 401 with its declared error body', () async {
+    test('floatingIpsActionList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('floatingIPsAction_list', '401');
       await example.expectError(
         401,
-        () => floating_ip_actions_methods.floatingIpsActionList(config, floatingIp: '45.55.96.47'),
+        () => floating_ip_actions_methods.floatingIpsActionList(config,
+            floatingIp: '45.55.96.47'),
       );
     });
 
@@ -51,7 +58,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('floatingIpsActionPost answers 401 with its declared error body', () async {
+    test('floatingIpsActionPost answers 401 with its declared error body',
+        () async {
       final example = MethodExample('floatingIPsAction_post', '401');
       await example.expectError(
         401,

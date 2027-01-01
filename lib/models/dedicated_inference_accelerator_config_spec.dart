@@ -6,14 +6,21 @@ part of 'dedicated_inference.dart';
 class AcceleratorConfigSpec implements SdkJsonModel {
   /// Number of accelerator instances.
   final int scale;
+
   /// Accelerator type (e.g. prefill_decode).
   final String type;
+
   /// DigitalOcean GPU slug.
   final String acceleratorSlug;
+
   /// Current state of the Accelerator.
   final AcceleratorConfigSpecStatus? status;
 
-  const AcceleratorConfigSpec({required this.scale, required this.type, required this.acceleratorSlug, this.status});
+  const AcceleratorConfigSpec(
+      {required this.scale,
+      required this.type,
+      required this.acceleratorSlug,
+      this.status});
 
   AcceleratorConfigSpec Function({
     int scale,
@@ -27,25 +34,36 @@ class AcceleratorConfigSpec implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? acceleratorSlug = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => AcceleratorConfigSpec(
-    scale: identical(scale, sdkOmittedValue) ? this.scale : scale as int,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String,
-    acceleratorSlug: identical(acceleratorSlug, sdkOmittedValue) ? this.acceleratorSlug : acceleratorSlug as String,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AcceleratorConfigSpecStatus?,
-  );
+  }) =>
+      AcceleratorConfigSpec(
+        scale: identical(scale, sdkOmittedValue) ? this.scale : scale as int,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String,
+        acceleratorSlug: identical(acceleratorSlug, sdkOmittedValue)
+            ? this.acceleratorSlug
+            : acceleratorSlug as String,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AcceleratorConfigSpecStatus?,
+      );
 
-  factory AcceleratorConfigSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AcceleratorConfigSpec(
-    scale: sdkRequired<int>((json['scale'] as num?)?.toInt(), 'scale'),
-    type: sdkRequired<String>(json['type'] as String?, 'type'),
-    acceleratorSlug: sdkRequired<String>(json['accelerator_slug'] as String?, 'accelerator_slug'),
-    status: json['status'] != null ? AcceleratorConfigSpecStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory AcceleratorConfigSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AcceleratorConfigSpec(
+            scale: sdkRequired<int>((json['scale'] as num?)?.toInt(), 'scale'),
+            type: sdkRequired<String>(json['type'] as String?, 'type'),
+            acceleratorSlug: sdkRequired<String>(
+                json['accelerator_slug'] as String?, 'accelerator_slug'),
+            status: json['status'] != null
+                ? AcceleratorConfigSpecStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'scale': scale,
-    'type': type,
-    'accelerator_slug': acceleratorSlug,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        'scale': scale,
+        'type': type,
+        'accelerator_slug': acceleratorSlug,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

@@ -6,10 +6,12 @@ part of 'dedicated_inference.dart';
 class DedicatedInferenceEndpoints implements SdkJsonModel {
   /// Public FQDN of the Dedicated Inference instance.
   final String? publicEndpointFqdn;
+
   /// Private VPC FQDN of the Dedicated Inference instance.
   final String? privateEndpointFqdn;
 
-  const DedicatedInferenceEndpoints({this.publicEndpointFqdn, this.privateEndpointFqdn});
+  const DedicatedInferenceEndpoints(
+      {this.publicEndpointFqdn, this.privateEndpointFqdn});
 
   DedicatedInferenceEndpoints Function({
     String? publicEndpointFqdn,
@@ -19,46 +21,62 @@ class DedicatedInferenceEndpoints implements SdkJsonModel {
   DedicatedInferenceEndpoints _copyWith({
     Object? publicEndpointFqdn = sdkOmittedValue,
     Object? privateEndpointFqdn = sdkOmittedValue,
-  }) => DedicatedInferenceEndpoints(
-    publicEndpointFqdn: identical(
-      publicEndpointFqdn,
-      sdkOmittedValue,
-    ) ? this.publicEndpointFqdn : publicEndpointFqdn as String?,
-    privateEndpointFqdn: identical(
-      privateEndpointFqdn,
-      sdkOmittedValue,
-    ) ? this.privateEndpointFqdn : privateEndpointFqdn as String?,
-  );
+  }) =>
+      DedicatedInferenceEndpoints(
+        publicEndpointFqdn: identical(
+          publicEndpointFqdn,
+          sdkOmittedValue,
+        )
+            ? this.publicEndpointFqdn
+            : publicEndpointFqdn as String?,
+        privateEndpointFqdn: identical(
+          privateEndpointFqdn,
+          sdkOmittedValue,
+        )
+            ? this.privateEndpointFqdn
+            : privateEndpointFqdn as String?,
+      );
 
-  factory DedicatedInferenceEndpoints.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DedicatedInferenceEndpoints(
-    publicEndpointFqdn: json['public_endpoint_fqdn'] as String?,
-    privateEndpointFqdn: json['private_endpoint_fqdn'] as String?,
-  ), json);
+  factory DedicatedInferenceEndpoints.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceEndpoints(
+            publicEndpointFqdn: json['public_endpoint_fqdn'] as String?,
+            privateEndpointFqdn: json['private_endpoint_fqdn'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (publicEndpointFqdn case final value?) 'public_endpoint_fqdn': value,
-    if (privateEndpointFqdn case final value?) 'private_endpoint_fqdn': value,
-  };
+        if (publicEndpointFqdn case final value?) 'public_endpoint_fqdn': value,
+        if (privateEndpointFqdn case final value?)
+          'private_endpoint_fqdn': value,
+      };
 }
 
 /// A Dedicated Inference instance.
 class DedicatedInference implements SdkJsonModel {
   /// Unique ID of the Dedicated Inference.
   final String? id;
+
   /// Current state of the Dedicated Inference.
   final DedicatedInferenceStatus? status;
+
   /// DigitalOcean region where the Dedicated Inference is hosted.
   final String? region;
+
   /// VPC UUID of the Dedicated Inference.
   final String? vpcUuid;
+
   /// Structured configuration for a Dedicated Inference deployment.
   final DedicatedInferenceSpec? spec;
+
   /// Pending deployment when status is provisioning or updating.
   final PendingDeploymentSpec? pendingDeploymentSpec;
   final DedicatedInferenceEndpoints? endpoints;
+
   /// When the Dedicated Inference was created.
   final String? createdAt;
+
   /// When the Dedicated Inference was last updated.
   final String? updatedAt;
 
@@ -96,47 +114,75 @@ class DedicatedInference implements SdkJsonModel {
     Object? endpoints = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => DedicatedInference(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as DedicatedInferenceStatus?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as DedicatedInferenceSpec?,
-    pendingDeploymentSpec: identical(
-      pendingDeploymentSpec,
-      sdkOmittedValue,
-    ) ? this.pendingDeploymentSpec : pendingDeploymentSpec as PendingDeploymentSpec?,
-    endpoints: identical(endpoints, sdkOmittedValue) ? this.endpoints : endpoints as DedicatedInferenceEndpoints?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      DedicatedInference(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as DedicatedInferenceStatus?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as DedicatedInferenceSpec?,
+        pendingDeploymentSpec: identical(
+          pendingDeploymentSpec,
+          sdkOmittedValue,
+        )
+            ? this.pendingDeploymentSpec
+            : pendingDeploymentSpec as PendingDeploymentSpec?,
+        endpoints: identical(endpoints, sdkOmittedValue)
+            ? this.endpoints
+            : endpoints as DedicatedInferenceEndpoints?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory DedicatedInference.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DedicatedInference(
-    id: json['id'] as String?,
-    status: json['status'] != null ? DedicatedInferenceStatus.fromJson(json['status'] as String) : null,
-    region: json['region'] as String?,
-    vpcUuid: json['vpc_uuid'] as String?,
-    spec: json['spec'] != null ? DedicatedInferenceSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-    pendingDeploymentSpec: json['pending_deployment_spec'] != null ? PendingDeploymentSpec.fromJson(
-      json['pending_deployment_spec'] as Map<String, dynamic>
-    ) : null,
-    endpoints: json['endpoints'] != null ? DedicatedInferenceEndpoints.fromJson(
-      json['endpoints'] as Map<String, dynamic>
-    ) : null,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory DedicatedInference.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInference(
+            id: json['id'] as String?,
+            status: json['status'] != null
+                ? DedicatedInferenceStatus.fromJson(json['status'] as String)
+                : null,
+            region: json['region'] as String?,
+            vpcUuid: json['vpc_uuid'] as String?,
+            spec: json['spec'] != null
+                ? DedicatedInferenceSpec.fromJson(
+                    json['spec'] as Map<String, dynamic>)
+                : null,
+            pendingDeploymentSpec: json['pending_deployment_spec'] != null
+                ? PendingDeploymentSpec.fromJson(
+                    json['pending_deployment_spec'] as Map<String, dynamic>)
+                : null,
+            endpoints: json['endpoints'] != null
+                ? DedicatedInferenceEndpoints.fromJson(
+                    json['endpoints'] as Map<String, dynamic>)
+                : null,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (region case final value?) 'region': value,
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-    if (spec case final value?) 'spec': value.toJson(),
-    if (pendingDeploymentSpec case final value?) 'pending_deployment_spec': value.toJson(),
-    if (endpoints case final value?) 'endpoints': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (region case final value?) 'region': value,
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+        if (spec case final value?) 'spec': value.toJson(),
+        if (pendingDeploymentSpec case final value?)
+          'pending_deployment_spec': value.toJson(),
+        if (endpoints case final value?) 'endpoints': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }

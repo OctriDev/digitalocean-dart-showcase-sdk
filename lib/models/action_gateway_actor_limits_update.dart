@@ -10,21 +10,29 @@ class SetActorLimits implements SdkJsonModel {
 
   const SetActorLimits({required this.overrides});
 
-  SetActorLimits Function({List<LimitOverride> overrides}) get copyWith => _copyWith;
+  SetActorLimits Function({List<LimitOverride> overrides}) get copyWith =>
+      _copyWith;
 
-  SetActorLimits _copyWith({Object? overrides = sdkOmittedValue}) => SetActorLimits(
-    overrides: identical(overrides, sdkOmittedValue) ? this.overrides : overrides as List<LimitOverride>,
-  );
+  SetActorLimits _copyWith({Object? overrides = sdkOmittedValue}) =>
+      SetActorLimits(
+        overrides: identical(overrides, sdkOmittedValue)
+            ? this.overrides
+            : overrides as List<LimitOverride>,
+      );
 
-  factory SetActorLimits.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SetActorLimits(
-    overrides: sdkRequired<List<LimitOverride>>(
-      (json['overrides'] as List?)?.map((e) => LimitOverride.fromJson(e as Map<String, dynamic>)).toList(),
-      'overrides',
-    ),
-  ), json);
+  factory SetActorLimits.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SetActorLimits(
+        overrides: sdkRequired<List<LimitOverride>>(
+          (json['overrides'] as List?)
+              ?.map((e) => LimitOverride.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'overrides',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'overrides': overrides.map((item) => item.toJson()).toList(),
-  };
+        'overrides': overrides.map((item) => item.toJson()).toList(),
+      };
 }

@@ -6,48 +6,59 @@ part of 'apps_app.dart';
 class AppEventAutoscalingComponentsValue implements SdkJsonModel {
   /// The number of replicas before scaling
   final int? from;
+
   /// The number of replicas after scaling
   final int? to;
+
   /// The metric that triggered the scale change. Known values are "cpu", "requests_per_second", "request_duration". For
   /// inactivity sleep, "scale_from_zero" and "scale_to_zero" are used.
   final String? triggeringMetric;
 
-  const AppEventAutoscalingComponentsValue({this.from, this.to, this.triggeringMetric});
+  const AppEventAutoscalingComponentsValue(
+      {this.from, this.to, this.triggeringMetric});
 
-  AppEventAutoscalingComponentsValue Function({int? from, int? to, String? triggeringMetric}) get copyWith => _copyWith;
+  AppEventAutoscalingComponentsValue Function(
+      {int? from, int? to, String? triggeringMetric}) get copyWith => _copyWith;
 
   AppEventAutoscalingComponentsValue _copyWith({
     Object? from = sdkOmittedValue,
     Object? to = sdkOmittedValue,
     Object? triggeringMetric = sdkOmittedValue,
-  }) => AppEventAutoscalingComponentsValue(
-    from: identical(from, sdkOmittedValue) ? this.from : from as int?,
-    to: identical(to, sdkOmittedValue) ? this.to : to as int?,
-    triggeringMetric: identical(
-      triggeringMetric,
-      sdkOmittedValue,
-    ) ? this.triggeringMetric : triggeringMetric as String?,
-  );
+  }) =>
+      AppEventAutoscalingComponentsValue(
+        from: identical(from, sdkOmittedValue) ? this.from : from as int?,
+        to: identical(to, sdkOmittedValue) ? this.to : to as int?,
+        triggeringMetric: identical(
+          triggeringMetric,
+          sdkOmittedValue,
+        )
+            ? this.triggeringMetric
+            : triggeringMetric as String?,
+      );
 
-  factory AppEventAutoscalingComponentsValue.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppEventAutoscalingComponentsValue(
-    from: (json['from'] as num?)?.toInt(),
-    to: (json['to'] as num?)?.toInt(),
-    triggeringMetric: json['triggering_metric'] as String?,
-  ), json);
+  factory AppEventAutoscalingComponentsValue.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppEventAutoscalingComponentsValue(
+            from: (json['from'] as num?)?.toInt(),
+            to: (json['to'] as num?)?.toInt(),
+            triggeringMetric: json['triggering_metric'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (from case final value?) 'from': value,
-    if (to case final value?) 'to': value,
-    if (triggeringMetric case final value?) 'triggering_metric': value,
-  };
+        if (from case final value?) 'from': value,
+        if (to case final value?) 'to': value,
+        if (triggeringMetric case final value?) 'triggering_metric': value,
+      };
 }
 
 /// Autoscaling event details. Only present for autoscaling events.
 class AppEventAutoscaling implements SdkJsonModel {
   /// The current phase of the autoscaling event
   final AppEventAutoscalingPhase? phase;
+
   /// Map of component names to their scale changes
   final Map<String, AppEventAutoscalingComponentsValue>? components;
 
@@ -61,41 +72,66 @@ class AppEventAutoscaling implements SdkJsonModel {
   AppEventAutoscaling _copyWith({
     Object? phase = sdkOmittedValue,
     Object? components = sdkOmittedValue,
-  }) => AppEventAutoscaling(
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as AppEventAutoscalingPhase?,
-    components: identical(
-      components,
-      sdkOmittedValue,
-    ) ? this.components : components as Map<String, AppEventAutoscalingComponentsValue>?,
-  );
+  }) =>
+      AppEventAutoscaling(
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as AppEventAutoscalingPhase?,
+        components: identical(
+          components,
+          sdkOmittedValue,
+        )
+            ? this.components
+            : components as Map<String, AppEventAutoscalingComponentsValue>?,
+      );
 
-  factory AppEventAutoscaling.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppEventAutoscaling(
-    phase: json['phase'] != null ? AppEventAutoscalingPhase.fromJson(json['phase'] as String) : null,
-    components: json['components'] == null ? null : Map<String, dynamic>.from(json['components'] as Map).map(
-      (key, value) => MapEntry(key, AppEventAutoscalingComponentsValue.fromJson(value as Map<String, dynamic>))
-    ),
-  ), json);
+  factory AppEventAutoscaling.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppEventAutoscaling(
+            phase: json['phase'] != null
+                ? AppEventAutoscalingPhase.fromJson(json['phase'] as String)
+                : null,
+            components: json['components'] == null
+                ? null
+                : Map<String, dynamic>.from(json['components'] as Map).map(
+                    (key, value) => MapEntry(
+                        key,
+                        AppEventAutoscalingComponentsValue.fromJson(
+                            value as Map<String, dynamic>))),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (phase case final value?) 'phase': value.toJson(),
-    if (components case final value?) 'components': value.map((key, value) => MapEntry(key, value.toJson())),
-  };
+        if (phase case final value?) 'phase': value.toJson(),
+        if (components case final value?)
+          'components':
+              value.map((key, value) => MapEntry(key, value.toJson())),
+      };
 }
 
 class AppEvent implements SdkJsonModel {
   final String? id;
+
   /// The type of event
   final AppEventType? type;
   final String? createdAt;
+
   /// For deployment events, this is the same as the deployment's ID. For autoscaling events, this is the deployment
   /// that was autoscaled.
   final String? deploymentId;
   final AppsDeployment? deployment;
+
   /// Autoscaling event details. Only present for autoscaling events.
   final AppEventAutoscaling? autoscaling;
 
-  const AppEvent({this.id, this.type, this.createdAt, this.deploymentId, this.deployment, this.autoscaling});
+  const AppEvent(
+      {this.id,
+      this.type,
+      this.createdAt,
+      this.deploymentId,
+      this.deployment,
+      this.autoscaling});
 
   AppEvent Function({
     String? id,
@@ -113,33 +149,52 @@ class AppEvent implements SdkJsonModel {
     Object? deploymentId = sdkOmittedValue,
     Object? deployment = sdkOmittedValue,
     Object? autoscaling = sdkOmittedValue,
-  }) => AppEvent(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AppEventType?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    deploymentId: identical(deploymentId, sdkOmittedValue) ? this.deploymentId : deploymentId as String?,
-    deployment: identical(deployment, sdkOmittedValue) ? this.deployment : deployment as AppsDeployment?,
-    autoscaling: identical(autoscaling, sdkOmittedValue) ? this.autoscaling : autoscaling as AppEventAutoscaling?,
-  );
+  }) =>
+      AppEvent(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AppEventType?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        deploymentId: identical(deploymentId, sdkOmittedValue)
+            ? this.deploymentId
+            : deploymentId as String?,
+        deployment: identical(deployment, sdkOmittedValue)
+            ? this.deployment
+            : deployment as AppsDeployment?,
+        autoscaling: identical(autoscaling, sdkOmittedValue)
+            ? this.autoscaling
+            : autoscaling as AppEventAutoscaling?,
+      );
 
-  factory AppEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppEvent(
-    id: json['id'] as String?,
-    type: json['type'] != null ? AppEventType.fromJson(json['type'] as String) : null,
-    createdAt: json['created_at'] as String?,
-    deploymentId: json['deployment_id'] as String?,
-    deployment: json['deployment'] != null ? AppsDeployment.fromJson(json['deployment'] as Map<String, dynamic>) : null,
-    autoscaling: json['autoscaling'] != null ? AppEventAutoscaling.fromJson(
-      json['autoscaling'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppEvent(
+        id: json['id'] as String?,
+        type: json['type'] != null
+            ? AppEventType.fromJson(json['type'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+        deploymentId: json['deployment_id'] as String?,
+        deployment: json['deployment'] != null
+            ? AppsDeployment.fromJson(
+                json['deployment'] as Map<String, dynamic>)
+            : null,
+        autoscaling: json['autoscaling'] != null
+            ? AppEventAutoscaling.fromJson(
+                json['autoscaling'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (type case final value?) 'type': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-    if (deploymentId case final value?) 'deployment_id': value,
-    if (deployment case final value?) 'deployment': value.toJson(),
-    if (autoscaling case final value?) 'autoscaling': value.toJson(),
-  };
+        if (id case final value?) 'id': value,
+        if (type case final value?) 'type': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+        if (deploymentId case final value?) 'deployment_id': value,
+        if (deployment case final value?) 'deployment': value.toJson(),
+        if (autoscaling case final value?) 'autoscaling': value.toJson(),
+      };
 }

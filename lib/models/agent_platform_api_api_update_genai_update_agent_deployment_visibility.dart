@@ -10,29 +10,37 @@ class ApiUpdateAgentDeploymentVisbilityOutput implements SdkJsonModel {
 
   const ApiUpdateAgentDeploymentVisbilityOutput({this.agent});
 
-  ApiUpdateAgentDeploymentVisbilityOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
+  ApiUpdateAgentDeploymentVisbilityOutput Function({ApiAgent? agent})
+      get copyWith => _copyWith;
 
   ApiUpdateAgentDeploymentVisbilityOutput _copyWith(
-    {Object? agent = sdkOmittedValue}
-  ) => ApiUpdateAgentDeploymentVisbilityOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+          {Object? agent = sdkOmittedValue}) =>
+      ApiUpdateAgentDeploymentVisbilityOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
-  factory ApiUpdateAgentDeploymentVisbilityOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateAgentDeploymentVisbilityOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiUpdateAgentDeploymentVisbilityOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateAgentDeploymentVisbilityOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }
 
 /// UpdateAgentDeploymentVisibilityInputPublic description
 class ApiUpdateAgentDeploymentVisibilityInputPublic implements SdkJsonModel {
   /// Unique id
   final String? uuid;
+
   /// - VISIBILITY_UNKNOWN: The status of the deployment is unknown
   ///  - VISIBILITY_DISABLED: The deployment is disabled and will no longer service requests
   ///  - VISIBILITY_PLAYGROUND: Deprecated: No longer a valid state
@@ -41,7 +49,8 @@ class ApiUpdateAgentDeploymentVisibilityInputPublic implements SdkJsonModel {
   ///    API keys
   final ApiDeploymentVisibility? visibility;
 
-  const ApiUpdateAgentDeploymentVisibilityInputPublic({this.uuid, this.visibility});
+  const ApiUpdateAgentDeploymentVisibilityInputPublic(
+      {this.uuid, this.visibility});
 
   ApiUpdateAgentDeploymentVisibilityInputPublic Function({
     String? uuid,
@@ -51,20 +60,28 @@ class ApiUpdateAgentDeploymentVisibilityInputPublic implements SdkJsonModel {
   ApiUpdateAgentDeploymentVisibilityInputPublic _copyWith({
     Object? uuid = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
-  }) => ApiUpdateAgentDeploymentVisibilityInputPublic(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    visibility: identical(visibility, sdkOmittedValue) ? this.visibility : visibility as ApiDeploymentVisibility?,
-  );
+  }) =>
+      ApiUpdateAgentDeploymentVisibilityInputPublic(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        visibility: identical(visibility, sdkOmittedValue)
+            ? this.visibility
+            : visibility as ApiDeploymentVisibility?,
+      );
 
-  factory ApiUpdateAgentDeploymentVisibilityInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateAgentDeploymentVisibilityInputPublic(
-    uuid: json['uuid'] as String?,
-    visibility: json['visibility'] != null ? ApiDeploymentVisibility.fromJson(json['visibility'] as String) : null,
-  ), json);
+  factory ApiUpdateAgentDeploymentVisibilityInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateAgentDeploymentVisibilityInputPublic(
+            uuid: json['uuid'] as String?,
+            visibility: json['visibility'] != null
+                ? ApiDeploymentVisibility.fromJson(json['visibility'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-    if (visibility case final value?) 'visibility': value.toJson(),
-  };
+        if (uuid case final value?) 'uuid': value,
+        if (visibility case final value?) 'visibility': value.toJson(),
+      };
 }

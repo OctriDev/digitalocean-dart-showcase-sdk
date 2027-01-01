@@ -6,110 +6,130 @@ part of 'inline.dart';
 // Inline operation models
 /// The environment of the project's resources.
 final class ProjectsUpdateRequestBodyEnvironment {
-
   final String value;
 
   const ProjectsUpdateRequestBodyEnvironment._(this.value);
 
-  factory ProjectsUpdateRequestBodyEnvironment.fromJson(String value) => ProjectsUpdateRequestBodyEnvironment._(value);
+  factory ProjectsUpdateRequestBodyEnvironment.fromJson(String value) =>
+      ProjectsUpdateRequestBodyEnvironment._(value);
 
-  static const development = ProjectsUpdateRequestBodyEnvironment._('Development');
+  static const development =
+      ProjectsUpdateRequestBodyEnvironment._('Development');
   static const staging = ProjectsUpdateRequestBodyEnvironment._('Staging');
-  static const production = ProjectsUpdateRequestBodyEnvironment._('Production');
+  static const production =
+      ProjectsUpdateRequestBodyEnvironment._('Production');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectsUpdateRequestBodyEnvironment && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectsUpdateRequestBodyEnvironment && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The environment of the project's resources.
 final class ProjectsUpdateDefaultRequestBodyEnvironment {
-
   final String value;
 
   const ProjectsUpdateDefaultRequestBodyEnvironment._(this.value);
 
   factory ProjectsUpdateDefaultRequestBodyEnvironment.fromJson(String value) =>
-    ProjectsUpdateDefaultRequestBodyEnvironment._(value);
+      ProjectsUpdateDefaultRequestBodyEnvironment._(value);
 
-  static const development = ProjectsUpdateDefaultRequestBodyEnvironment._('Development');
-  static const staging = ProjectsUpdateDefaultRequestBodyEnvironment._('Staging');
-  static const production = ProjectsUpdateDefaultRequestBodyEnvironment._('Production');
+  static const development =
+      ProjectsUpdateDefaultRequestBodyEnvironment._('Development');
+  static const staging =
+      ProjectsUpdateDefaultRequestBodyEnvironment._('Staging');
+  static const production =
+      ProjectsUpdateDefaultRequestBodyEnvironment._('Production');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is ProjectsUpdateDefaultRequestBodyEnvironment && other.value == value;
+  bool operator ==(Object other) =>
+      other is ProjectsUpdateDefaultRequestBodyEnvironment &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The slug of the subscription tier to sign up for.
 final class RegistriesUpdateSubscriptionRequestBodyTierSlug {
-
   final String value;
 
   const RegistriesUpdateSubscriptionRequestBodyTierSlug._(this.value);
 
-  factory RegistriesUpdateSubscriptionRequestBodyTierSlug.fromJson(String value) =>
-    RegistriesUpdateSubscriptionRequestBodyTierSlug._(value);
+  factory RegistriesUpdateSubscriptionRequestBodyTierSlug.fromJson(
+          String value) =>
+      RegistriesUpdateSubscriptionRequestBodyTierSlug._(value);
 
-  static const starter = RegistriesUpdateSubscriptionRequestBodyTierSlug._('starter');
-  static const basic = RegistriesUpdateSubscriptionRequestBodyTierSlug._('basic');
-  static const professional = RegistriesUpdateSubscriptionRequestBodyTierSlug._('professional');
+  static const starter =
+      RegistriesUpdateSubscriptionRequestBodyTierSlug._('starter');
+  static const basic =
+      RegistriesUpdateSubscriptionRequestBodyTierSlug._('basic');
+  static const professional =
+      RegistriesUpdateSubscriptionRequestBodyTierSlug._('professional');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RegistriesUpdateSubscriptionRequestBodyTierSlug && other.value == value;
+  bool operator ==(Object other) =>
+      other is RegistriesUpdateSubscriptionRequestBodyTierSlug &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The slug of the subscription tier to sign up for.
 final class RegistryUpdateSubscriptionRequestBodyTierSlug {
-
   final String value;
 
   const RegistryUpdateSubscriptionRequestBodyTierSlug._(this.value);
 
-  factory RegistryUpdateSubscriptionRequestBodyTierSlug.fromJson(String value) =>
-    RegistryUpdateSubscriptionRequestBodyTierSlug._(value);
+  factory RegistryUpdateSubscriptionRequestBodyTierSlug.fromJson(
+          String value) =>
+      RegistryUpdateSubscriptionRequestBodyTierSlug._(value);
 
-  static const starter = RegistryUpdateSubscriptionRequestBodyTierSlug._('starter');
+  static const starter =
+      RegistryUpdateSubscriptionRequestBodyTierSlug._('starter');
   static const basic = RegistryUpdateSubscriptionRequestBodyTierSlug._('basic');
-  static const professional = RegistryUpdateSubscriptionRequestBodyTierSlug._('professional');
+  static const professional =
+      RegistryUpdateSubscriptionRequestBodyTierSlug._('professional');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is RegistryUpdateSubscriptionRequestBodyTierSlug && other.value == value;
+  bool operator ==(Object other) =>
+      other is RegistryUpdateSubscriptionRequestBodyTierSlug &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UptimeCreateCheckRequestBodyRegionsItem {
-
   final String value;
 
   const UptimeCreateCheckRequestBodyRegionsItem._(this.value);
 
   factory UptimeCreateCheckRequestBodyRegionsItem.fromJson(String value) =>
-    UptimeCreateCheckRequestBodyRegionsItem._(value);
+      UptimeCreateCheckRequestBodyRegionsItem._(value);
 
   static const usEast = UptimeCreateCheckRequestBodyRegionsItem._('us_east');
   static const usWest = UptimeCreateCheckRequestBodyRegionsItem._('us_west');
@@ -118,22 +138,25 @@ final class UptimeCreateCheckRequestBodyRegionsItem {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeCreateCheckRequestBodyRegionsItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeCreateCheckRequestBodyRegionsItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of health check to perform.
 final class UptimeCreateCheckRequestBodyType {
-
   final String value;
 
   const UptimeCreateCheckRequestBodyType._(this.value);
 
-  factory UptimeCreateCheckRequestBodyType.fromJson(String value) => UptimeCreateCheckRequestBodyType._(value);
+  factory UptimeCreateCheckRequestBodyType.fromJson(String value) =>
+      UptimeCreateCheckRequestBodyType._(value);
 
   static const ping = UptimeCreateCheckRequestBodyType._('ping');
   static const http = UptimeCreateCheckRequestBodyType._('http');
@@ -141,22 +164,24 @@ final class UptimeCreateCheckRequestBodyType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeCreateCheckRequestBodyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeCreateCheckRequestBodyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UptimeUpdateCheckRequestBodyRegionsItem {
-
   final String value;
 
   const UptimeUpdateCheckRequestBodyRegionsItem._(this.value);
 
   factory UptimeUpdateCheckRequestBodyRegionsItem.fromJson(String value) =>
-    UptimeUpdateCheckRequestBodyRegionsItem._(value);
+      UptimeUpdateCheckRequestBodyRegionsItem._(value);
 
   static const usEast = UptimeUpdateCheckRequestBodyRegionsItem._('us_east');
   static const usWest = UptimeUpdateCheckRequestBodyRegionsItem._('us_west');
@@ -165,22 +190,25 @@ final class UptimeUpdateCheckRequestBodyRegionsItem {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeUpdateCheckRequestBodyRegionsItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeUpdateCheckRequestBodyRegionsItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of health check to perform.
 final class UptimeUpdateCheckRequestBodyType {
-
   final String value;
 
   const UptimeUpdateCheckRequestBodyType._(this.value);
 
-  factory UptimeUpdateCheckRequestBodyType.fromJson(String value) => UptimeUpdateCheckRequestBodyType._(value);
+  factory UptimeUpdateCheckRequestBodyType.fromJson(String value) =>
+      UptimeUpdateCheckRequestBodyType._(value);
 
   static const ping = UptimeUpdateCheckRequestBodyType._('ping');
   static const http = UptimeUpdateCheckRequestBodyType._('http');
@@ -188,45 +216,51 @@ final class UptimeUpdateCheckRequestBodyType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeUpdateCheckRequestBodyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeUpdateCheckRequestBodyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The comparison operator used against the alert's threshold.
 final class UptimeCreateAlertRequestBodyComparison {
-
   final String value;
 
   const UptimeCreateAlertRequestBodyComparison._(this.value);
 
   factory UptimeCreateAlertRequestBodyComparison.fromJson(String value) =>
-    UptimeCreateAlertRequestBodyComparison._(value);
+      UptimeCreateAlertRequestBodyComparison._(value);
 
-  static const greaterThan = UptimeCreateAlertRequestBodyComparison._('greater_than');
+  static const greaterThan =
+      UptimeCreateAlertRequestBodyComparison._('greater_than');
   static const lessThan = UptimeCreateAlertRequestBodyComparison._('less_than');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeCreateAlertRequestBodyComparison && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeCreateAlertRequestBodyComparison && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Period of time the threshold must be exceeded to trigger the alert.
 final class UptimeCreateAlertRequestBodyPeriod {
-
   final String value;
 
   const UptimeCreateAlertRequestBodyPeriod._(this.value);
 
-  factory UptimeCreateAlertRequestBodyPeriod.fromJson(String value) => UptimeCreateAlertRequestBodyPeriod._(value);
+  factory UptimeCreateAlertRequestBodyPeriod.fromJson(String value) =>
+      UptimeCreateAlertRequestBodyPeriod._(value);
 
   static const v2m = UptimeCreateAlertRequestBodyPeriod._('2m');
   static const v3m = UptimeCreateAlertRequestBodyPeriod._('3m');
@@ -238,22 +272,25 @@ final class UptimeCreateAlertRequestBodyPeriod {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeCreateAlertRequestBodyPeriod && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeCreateAlertRequestBodyPeriod && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of alert.
 final class UptimeCreateAlertRequestBodyType {
-
   final String value;
 
   const UptimeCreateAlertRequestBodyType._(this.value);
 
-  factory UptimeCreateAlertRequestBodyType.fromJson(String value) => UptimeCreateAlertRequestBodyType._(value);
+  factory UptimeCreateAlertRequestBodyType.fromJson(String value) =>
+      UptimeCreateAlertRequestBodyType._(value);
 
   static const latency = UptimeCreateAlertRequestBodyType._('latency');
   static const down = UptimeCreateAlertRequestBodyType._('down');
@@ -262,33 +299,39 @@ final class UptimeCreateAlertRequestBodyType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeCreateAlertRequestBodyType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeCreateAlertRequestBodyType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The comparison operator used against the alert's threshold.
 final class UptimeUpdateAlertRequestBodyComparison {
-
   final String value;
 
   const UptimeUpdateAlertRequestBodyComparison._(this.value);
 
   factory UptimeUpdateAlertRequestBodyComparison.fromJson(String value) =>
-    UptimeUpdateAlertRequestBodyComparison._(value);
+      UptimeUpdateAlertRequestBodyComparison._(value);
 
-  static const greaterThan = UptimeUpdateAlertRequestBodyComparison._('greater_than');
+  static const greaterThan =
+      UptimeUpdateAlertRequestBodyComparison._('greater_than');
   static const lessThan = UptimeUpdateAlertRequestBodyComparison._('less_than');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UptimeUpdateAlertRequestBodyComparison && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UptimeUpdateAlertRequestBodyComparison && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

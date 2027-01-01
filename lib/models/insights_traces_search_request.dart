@@ -8,6 +8,7 @@ class TracesSearchRequest implements SdkJsonModel {
   /// An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the window must not
   /// exceed 7 days (`168h`).
   final TracesTimeRange timeRange;
+
   /// A node in a traces filter tree. Every node is the same flat object; `type` selects which other properties apply:
   /// - `condition` (default when `type` is omitted): compares `field` to `value` using `operator`.
   /// - `and` / `or`: combines the nodes in `expressions` (1 to 32 children).
@@ -17,13 +18,16 @@ class TracesSearchRequest implements SdkJsonModel {
   /// A trace matches when at least one of its spans in the time range matches the filter. Trees may be nested at most
   /// 16 levels deep and contain at most 256 nodes in total. Unknown properties are rejected.
   final TracesFilterExpression? filter;
+
   /// Sort clauses applied in order. Defaults to `started` descending.
   final List<TracesOrderBy>? orderBy;
+
   /// Limits the size of a traces search result set. There is no cursor; use `pagination.hasMore` in the response to
   /// tell whether more traces matched, and narrow the time range or filter to see them.
   final TracesPaginationRequest? pagination;
 
-  const TracesSearchRequest({required this.timeRange, this.filter, this.orderBy, this.pagination});
+  const TracesSearchRequest(
+      {required this.timeRange, this.filter, this.orderBy, this.pagination});
 
   TracesSearchRequest Function({
     TracesTimeRange timeRange,
@@ -37,30 +41,52 @@ class TracesSearchRequest implements SdkJsonModel {
     Object? filter = sdkOmittedValue,
     Object? orderBy = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => TracesSearchRequest(
-    timeRange: identical(timeRange, sdkOmittedValue) ? this.timeRange : timeRange as TracesTimeRange,
-    filter: identical(filter, sdkOmittedValue) ? this.filter : filter as TracesFilterExpression?,
-    orderBy: identical(orderBy, sdkOmittedValue) ? this.orderBy : orderBy as List<TracesOrderBy>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as TracesPaginationRequest?,
-  );
+  }) =>
+      TracesSearchRequest(
+        timeRange: identical(timeRange, sdkOmittedValue)
+            ? this.timeRange
+            : timeRange as TracesTimeRange,
+        filter: identical(filter, sdkOmittedValue)
+            ? this.filter
+            : filter as TracesFilterExpression?,
+        orderBy: identical(orderBy, sdkOmittedValue)
+            ? this.orderBy
+            : orderBy as List<TracesOrderBy>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as TracesPaginationRequest?,
+      );
 
-  factory TracesSearchRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesSearchRequest(
-    timeRange: sdkRequired<TracesTimeRange>(
-      json['timeRange'] != null ? TracesTimeRange.fromJson(json['timeRange'] as Map<String, dynamic>) : null,
-      'timeRange',
-    ),
-    filter: json['filter'] != null ? TracesFilterExpression.fromJson(json['filter'] as Map<String, dynamic>) : null,
-    orderBy: (json['orderBy'] as List?)?.map((e) => TracesOrderBy.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? TracesPaginationRequest.fromJson(
-      json['pagination'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory TracesSearchRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesSearchRequest(
+            timeRange: sdkRequired<TracesTimeRange>(
+              json['timeRange'] != null
+                  ? TracesTimeRange.fromJson(
+                      json['timeRange'] as Map<String, dynamic>)
+                  : null,
+              'timeRange',
+            ),
+            filter: json['filter'] != null
+                ? TracesFilterExpression.fromJson(
+                    json['filter'] as Map<String, dynamic>)
+                : null,
+            orderBy: (json['orderBy'] as List?)
+                ?.map((e) => TracesOrderBy.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? TracesPaginationRequest.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'timeRange': timeRange.toJson(),
-    if (filter case final value?) 'filter': value.toJson(),
-    if (orderBy case final value?) 'orderBy': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        'timeRange': timeRange.toJson(),
+        if (filter case final value?) 'filter': value.toJson(),
+        if (orderBy case final value?)
+          'orderBy': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

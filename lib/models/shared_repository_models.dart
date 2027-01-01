@@ -6,52 +6,69 @@ part of 'shared_repository.dart';
 class RepositoryBlob implements SdkJsonModel {
   /// The digest of the blob
   final String? digest;
+
   /// The compressed size of the blob in bytes.
   final int? compressedSizeBytes;
 
   const RepositoryBlob({this.digest, this.compressedSizeBytes});
 
-  RepositoryBlob Function({String? digest, int? compressedSizeBytes}) get copyWith => _copyWith;
+  RepositoryBlob Function({String? digest, int? compressedSizeBytes})
+      get copyWith => _copyWith;
 
   RepositoryBlob _copyWith({
     Object? digest = sdkOmittedValue,
     Object? compressedSizeBytes = sdkOmittedValue,
-  }) => RepositoryBlob(
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String?,
-    compressedSizeBytes: identical(
-      compressedSizeBytes,
-      sdkOmittedValue,
-    ) ? this.compressedSizeBytes : compressedSizeBytes as int?,
-  );
+  }) =>
+      RepositoryBlob(
+        digest: identical(digest, sdkOmittedValue)
+            ? this.digest
+            : digest as String?,
+        compressedSizeBytes: identical(
+          compressedSizeBytes,
+          sdkOmittedValue,
+        )
+            ? this.compressedSizeBytes
+            : compressedSizeBytes as int?,
+      );
 
-  factory RepositoryBlob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryBlob(
-    digest: json['digest'] as String?,
-    compressedSizeBytes: (json['compressed_size_bytes'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryBlob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RepositoryBlob(
+        digest: json['digest'] as String?,
+        compressedSizeBytes: (json['compressed_size_bytes'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (digest case final value?) 'digest': value,
-    if (compressedSizeBytes case final value?) 'compressed_size_bytes': value,
-  };
+        if (digest case final value?) 'digest': value,
+        if (compressedSizeBytes case final value?)
+          'compressed_size_bytes': value,
+      };
 }
 
 class RepositoryManifest implements SdkJsonModel {
   /// The name of the container registry.
   final String? registryName;
+
   /// The name of the repository.
   final String? repository;
+
   /// The manifest digest
   final String? digest;
+
   /// The compressed size of the manifest in bytes.
   final int? compressedSizeBytes;
+
   /// The uncompressed size of the manifest in bytes (this size is calculated asynchronously so it may not be
   /// immediately available).
   final int? sizeBytes;
+
   /// The time the manifest was last updated.
   final String? updatedAt;
+
   /// All tags associated with this manifest
   final List<String>? tags;
+
   /// All blobs associated with this manifest
   final List<RepositoryBlob>? blobs;
 
@@ -86,42 +103,67 @@ class RepositoryManifest implements SdkJsonModel {
     Object? updatedAt = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? blobs = sdkOmittedValue,
-  }) => RepositoryManifest(
-    registryName: identical(registryName, sdkOmittedValue) ? this.registryName : registryName as String?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as String?,
-    digest: identical(digest, sdkOmittedValue) ? this.digest : digest as String?,
-    compressedSizeBytes: identical(
-      compressedSizeBytes,
-      sdkOmittedValue,
-    ) ? this.compressedSizeBytes : compressedSizeBytes as int?,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    blobs: identical(blobs, sdkOmittedValue) ? this.blobs : blobs as List<RepositoryBlob>?,
-  );
+  }) =>
+      RepositoryManifest(
+        registryName: identical(registryName, sdkOmittedValue)
+            ? this.registryName
+            : registryName as String?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as String?,
+        digest: identical(digest, sdkOmittedValue)
+            ? this.digest
+            : digest as String?,
+        compressedSizeBytes: identical(
+          compressedSizeBytes,
+          sdkOmittedValue,
+        )
+            ? this.compressedSizeBytes
+            : compressedSizeBytes as int?,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        blobs: identical(blobs, sdkOmittedValue)
+            ? this.blobs
+            : blobs as List<RepositoryBlob>?,
+      );
 
-  factory RepositoryManifest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryManifest(
-    registryName: json['registry_name'] as String?,
-    repository: json['repository'] as String?,
-    digest: json['digest'] as String?,
-    compressedSizeBytes: (json['compressed_size_bytes'] as num?)?.toInt(),
-    sizeBytes: (json['size_bytes'] as num?)?.toInt(),
-    updatedAt: json['updated_at'] as String?,
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-    blobs: (json['blobs'] as List?)?.map((e) => RepositoryBlob.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory RepositoryManifest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryManifest(
+            registryName: json['registry_name'] as String?,
+            repository: json['repository'] as String?,
+            digest: json['digest'] as String?,
+            compressedSizeBytes:
+                (json['compressed_size_bytes'] as num?)?.toInt(),
+            sizeBytes: (json['size_bytes'] as num?)?.toInt(),
+            updatedAt: json['updated_at'] as String?,
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+            blobs: (json['blobs'] as List?)
+                ?.map((e) => RepositoryBlob.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registryName case final value?) 'registry_name': value,
-    if (repository case final value?) 'repository': value,
-    if (digest case final value?) 'digest': value,
-    if (compressedSizeBytes case final value?) 'compressed_size_bytes': value,
-    if (sizeBytes case final value?) 'size_bytes': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (tags case final value?) 'tags': value,
-    if (blobs case final value?) 'blobs': value.map((item) => item.toJson()).toList(),
-  };
+        if (registryName case final value?) 'registry_name': value,
+        if (repository case final value?) 'repository': value,
+        if (digest case final value?) 'digest': value,
+        if (compressedSizeBytes case final value?)
+          'compressed_size_bytes': value,
+        if (sizeBytes case final value?) 'size_bytes': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (tags case final value?) 'tags': value,
+        if (blobs case final value?)
+          'blobs': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class RepositoryManifests implements SdkJsonModel {
@@ -141,45 +183,68 @@ class RepositoryManifests implements SdkJsonModel {
     Object? manifests = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => RepositoryManifests(
-    manifests: identical(manifests, sdkOmittedValue) ? this.manifests : manifests as List<RepositoryManifest>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      RepositoryManifests(
+        manifests: identical(manifests, sdkOmittedValue)
+            ? this.manifests
+            : manifests as List<RepositoryManifest>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory RepositoryManifests.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryManifests(
-    manifests: (json['manifests'] as List?)?.map(
-      (e) => RepositoryManifest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory RepositoryManifests.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          RepositoryManifests(
+            manifests: (json['manifests'] as List?)
+                ?.map((e) =>
+                    RepositoryManifest.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (manifests case final value?) 'manifests': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (manifests case final value?)
+          'manifests': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class RepositoryTag implements SdkJsonModel {
   /// The name of the container registry.
   final String? registryName;
+
   /// The name of the repository.
   final String? repository;
+
   /// The name of the tag.
   final String? tag;
+
   /// The digest of the manifest associated with the tag.
   final String? manifestDigest;
+
   /// The compressed size of the tag in bytes.
   final int? compressedSizeBytes;
+
   /// The uncompressed size of the tag in bytes (this size is calculated asynchronously so it may not be immediately
   /// available).
   final int? sizeBytes;
+
   /// The time the tag was last updated.
   final String? updatedAt;
 
@@ -211,39 +276,55 @@ class RepositoryTag implements SdkJsonModel {
     Object? compressedSizeBytes = sdkOmittedValue,
     Object? sizeBytes = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => RepositoryTag(
-    registryName: identical(registryName, sdkOmittedValue) ? this.registryName : registryName as String?,
-    repository: identical(repository, sdkOmittedValue) ? this.repository : repository as String?,
-    tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String?,
-    manifestDigest: identical(manifestDigest, sdkOmittedValue) ? this.manifestDigest : manifestDigest as String?,
-    compressedSizeBytes: identical(
-      compressedSizeBytes,
-      sdkOmittedValue,
-    ) ? this.compressedSizeBytes : compressedSizeBytes as int?,
-    sizeBytes: identical(sizeBytes, sdkOmittedValue) ? this.sizeBytes : sizeBytes as int?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      RepositoryTag(
+        registryName: identical(registryName, sdkOmittedValue)
+            ? this.registryName
+            : registryName as String?,
+        repository: identical(repository, sdkOmittedValue)
+            ? this.repository
+            : repository as String?,
+        tag: identical(tag, sdkOmittedValue) ? this.tag : tag as String?,
+        manifestDigest: identical(manifestDigest, sdkOmittedValue)
+            ? this.manifestDigest
+            : manifestDigest as String?,
+        compressedSizeBytes: identical(
+          compressedSizeBytes,
+          sdkOmittedValue,
+        )
+            ? this.compressedSizeBytes
+            : compressedSizeBytes as int?,
+        sizeBytes: identical(sizeBytes, sdkOmittedValue)
+            ? this.sizeBytes
+            : sizeBytes as int?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory RepositoryTag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryTag(
-    registryName: json['registry_name'] as String?,
-    repository: json['repository'] as String?,
-    tag: json['tag'] as String?,
-    manifestDigest: json['manifest_digest'] as String?,
-    compressedSizeBytes: (json['compressed_size_bytes'] as num?)?.toInt(),
-    sizeBytes: (json['size_bytes'] as num?)?.toInt(),
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory RepositoryTag.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RepositoryTag(
+        registryName: json['registry_name'] as String?,
+        repository: json['repository'] as String?,
+        tag: json['tag'] as String?,
+        manifestDigest: json['manifest_digest'] as String?,
+        compressedSizeBytes: (json['compressed_size_bytes'] as num?)?.toInt(),
+        sizeBytes: (json['size_bytes'] as num?)?.toInt(),
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registryName case final value?) 'registry_name': value,
-    if (repository case final value?) 'repository': value,
-    if (tag case final value?) 'tag': value,
-    if (manifestDigest case final value?) 'manifest_digest': value,
-    if (compressedSizeBytes case final value?) 'compressed_size_bytes': value,
-    if (sizeBytes case final value?) 'size_bytes': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (registryName case final value?) 'registry_name': value,
+        if (repository case final value?) 'repository': value,
+        if (tag case final value?) 'tag': value,
+        if (manifestDigest case final value?) 'manifest_digest': value,
+        if (compressedSizeBytes case final value?)
+          'compressed_size_bytes': value,
+        if (sizeBytes case final value?) 'size_bytes': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 class RepositoryTags implements SdkJsonModel {
@@ -253,47 +334,74 @@ class RepositoryTags implements SdkJsonModel {
 
   const RepositoryTags({this.tags, this.links, required this.meta});
 
-  RepositoryTags Function({List<RepositoryTag>? tags, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  RepositoryTags Function(
+      {List<RepositoryTag>? tags,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   RepositoryTags _copyWith({
     Object? tags = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => RepositoryTags(
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<RepositoryTag>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      RepositoryTags(
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<RepositoryTag>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory RepositoryTags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryTags(
-    tags: (json['tags'] as List?)?.map((e) => RepositoryTag.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory RepositoryTags.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RepositoryTags(
+        tags: (json['tags'] as List?)
+            ?.map((e) => RepositoryTag.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (tags case final value?) 'tags': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (tags case final value?)
+          'tags': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class RepositoryV2 implements SdkJsonModel {
   /// The name of the container registry.
   final String? registryName;
+
   /// The name of the repository.
   final String? name;
   final RepositoryManifest? latestManifest;
+
   /// The number of tags in the repository.
   final int? tagCount;
+
   /// The number of manifests in the repository.
   final int? manifestCount;
 
-  const RepositoryV2({this.registryName, this.name, this.latestManifest, this.tagCount, this.manifestCount});
+  const RepositoryV2(
+      {this.registryName,
+      this.name,
+      this.latestManifest,
+      this.tagCount,
+      this.manifestCount});
 
   RepositoryV2 Function({
     String? registryName,
@@ -309,33 +417,45 @@ class RepositoryV2 implements SdkJsonModel {
     Object? latestManifest = sdkOmittedValue,
     Object? tagCount = sdkOmittedValue,
     Object? manifestCount = sdkOmittedValue,
-  }) => RepositoryV2(
-    registryName: identical(registryName, sdkOmittedValue) ? this.registryName : registryName as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    latestManifest: identical(
-      latestManifest,
-      sdkOmittedValue,
-    ) ? this.latestManifest : latestManifest as RepositoryManifest?,
-    tagCount: identical(tagCount, sdkOmittedValue) ? this.tagCount : tagCount as int?,
-    manifestCount: identical(manifestCount, sdkOmittedValue) ? this.manifestCount : manifestCount as int?,
-  );
+  }) =>
+      RepositoryV2(
+        registryName: identical(registryName, sdkOmittedValue)
+            ? this.registryName
+            : registryName as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        latestManifest: identical(
+          latestManifest,
+          sdkOmittedValue,
+        )
+            ? this.latestManifest
+            : latestManifest as RepositoryManifest?,
+        tagCount: identical(tagCount, sdkOmittedValue)
+            ? this.tagCount
+            : tagCount as int?,
+        manifestCount: identical(manifestCount, sdkOmittedValue)
+            ? this.manifestCount
+            : manifestCount as int?,
+      );
 
-  factory RepositoryV2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(RepositoryV2(
-    registryName: json['registry_name'] as String?,
-    name: json['name'] as String?,
-    latestManifest: json['latest_manifest'] != null ? RepositoryManifest.fromJson(
-      json['latest_manifest'] as Map<String, dynamic>
-    ) : null,
-    tagCount: (json['tag_count'] as num?)?.toInt(),
-    manifestCount: (json['manifest_count'] as num?)?.toInt(),
-  ), json);
+  factory RepositoryV2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      RepositoryV2(
+        registryName: json['registry_name'] as String?,
+        name: json['name'] as String?,
+        latestManifest: json['latest_manifest'] != null
+            ? RepositoryManifest.fromJson(
+                json['latest_manifest'] as Map<String, dynamic>)
+            : null,
+        tagCount: (json['tag_count'] as num?)?.toInt(),
+        manifestCount: (json['manifest_count'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (registryName case final value?) 'registry_name': value,
-    if (name case final value?) 'name': value,
-    if (latestManifest case final value?) 'latest_manifest': value.toJson(),
-    if (tagCount case final value?) 'tag_count': value,
-    if (manifestCount case final value?) 'manifest_count': value,
-  };
+        if (registryName case final value?) 'registry_name': value,
+        if (name case final value?) 'name': value,
+        if (latestManifest case final value?) 'latest_manifest': value.toJson(),
+        if (tagCount case final value?) 'tag_count': value,
+        if (manifestCount case final value?) 'manifest_count': value,
+      };
 }

@@ -10,17 +10,22 @@ class ForwardingRule implements SdkJsonModel {
   /// UDP, the load balancer requires that you set up a health check with a port that uses TCP, HTTP, or HTTPS to work
   /// properly.
   final ForwardingRuleEntryProtocol entryProtocol;
+
   /// An integer representing the port on which the load balancer instance will listen.
   final int entryPort;
+
   /// The protocol used for traffic from the load balancer to the backend Droplets. The possible values are: `http`,
   /// `https`, `http2`, `tcp`, or `udp`. If you set the `target_protocol` to `udp`, the `entry_protocol` must be set to
   /// `udp`. When using UDP, the load balancer requires that you set up a health check with a port that uses TCP, HTTP,
   /// or HTTPS to work properly.
   final ForwardingRuleTargetProtocol targetProtocol;
+
   /// An integer representing the port on the backend Droplets to which the load balancer will send traffic.
   final int targetPort;
+
   /// The ID of the TLS certificate used for SSL termination if enabled.
   final String? certificateId;
+
   /// A boolean value indicating whether SSL encrypted traffic will be passed through to the backend Droplets.
   final bool? tlsPassthrough;
 
@@ -49,43 +54,66 @@ class ForwardingRule implements SdkJsonModel {
     Object? targetPort = sdkOmittedValue,
     Object? certificateId = sdkOmittedValue,
     Object? tlsPassthrough = sdkOmittedValue,
-  }) => ForwardingRule(
-    entryProtocol: identical(
-      entryProtocol,
-      sdkOmittedValue,
-    ) ? this.entryProtocol : entryProtocol as ForwardingRuleEntryProtocol,
-    entryPort: identical(entryPort, sdkOmittedValue) ? this.entryPort : entryPort as int,
-    targetProtocol: identical(
-      targetProtocol,
-      sdkOmittedValue,
-    ) ? this.targetProtocol : targetProtocol as ForwardingRuleTargetProtocol,
-    targetPort: identical(targetPort, sdkOmittedValue) ? this.targetPort : targetPort as int,
-    certificateId: identical(certificateId, sdkOmittedValue) ? this.certificateId : certificateId as String?,
-    tlsPassthrough: identical(tlsPassthrough, sdkOmittedValue) ? this.tlsPassthrough : tlsPassthrough as bool?,
-  );
+  }) =>
+      ForwardingRule(
+        entryProtocol: identical(
+          entryProtocol,
+          sdkOmittedValue,
+        )
+            ? this.entryProtocol
+            : entryProtocol as ForwardingRuleEntryProtocol,
+        entryPort: identical(entryPort, sdkOmittedValue)
+            ? this.entryPort
+            : entryPort as int,
+        targetProtocol: identical(
+          targetProtocol,
+          sdkOmittedValue,
+        )
+            ? this.targetProtocol
+            : targetProtocol as ForwardingRuleTargetProtocol,
+        targetPort: identical(targetPort, sdkOmittedValue)
+            ? this.targetPort
+            : targetPort as int,
+        certificateId: identical(certificateId, sdkOmittedValue)
+            ? this.certificateId
+            : certificateId as String?,
+        tlsPassthrough: identical(tlsPassthrough, sdkOmittedValue)
+            ? this.tlsPassthrough
+            : tlsPassthrough as bool?,
+      );
 
-  factory ForwardingRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ForwardingRule(
-    entryProtocol: sdkRequired<ForwardingRuleEntryProtocol>(
-      json['entry_protocol'] != null ? ForwardingRuleEntryProtocol.fromJson(json['entry_protocol'] as String) : null,
-      'entry_protocol',
-    ),
-    entryPort: sdkRequired<int>((json['entry_port'] as num?)?.toInt(), 'entry_port'),
-    targetProtocol: sdkRequired<ForwardingRuleTargetProtocol>(
-      json['target_protocol'] != null ? ForwardingRuleTargetProtocol.fromJson(json['target_protocol'] as String) : null,
-      'target_protocol',
-    ),
-    targetPort: sdkRequired<int>((json['target_port'] as num?)?.toInt(), 'target_port'),
-    certificateId: json['certificate_id'] as String?,
-    tlsPassthrough: json['tls_passthrough'] as bool?,
-  ), json);
+  factory ForwardingRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ForwardingRule(
+        entryProtocol: sdkRequired<ForwardingRuleEntryProtocol>(
+          json['entry_protocol'] != null
+              ? ForwardingRuleEntryProtocol.fromJson(
+                  json['entry_protocol'] as String)
+              : null,
+          'entry_protocol',
+        ),
+        entryPort: sdkRequired<int>(
+            (json['entry_port'] as num?)?.toInt(), 'entry_port'),
+        targetProtocol: sdkRequired<ForwardingRuleTargetProtocol>(
+          json['target_protocol'] != null
+              ? ForwardingRuleTargetProtocol.fromJson(
+                  json['target_protocol'] as String)
+              : null,
+          'target_protocol',
+        ),
+        targetPort: sdkRequired<int>(
+            (json['target_port'] as num?)?.toInt(), 'target_port'),
+        certificateId: json['certificate_id'] as String?,
+        tlsPassthrough: json['tls_passthrough'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'entry_protocol': entryProtocol.toJson(),
-    'entry_port': entryPort,
-    'target_protocol': targetProtocol.toJson(),
-    'target_port': targetPort,
-    if (certificateId case final value?) 'certificate_id': value,
-    if (tlsPassthrough case final value?) 'tls_passthrough': value,
-  };
+        'entry_protocol': entryProtocol.toJson(),
+        'entry_port': entryPort,
+        'target_protocol': targetProtocol.toJson(),
+        'target_port': targetPort,
+        if (certificateId case final value?) 'certificate_id': value,
+        if (tlsPassthrough case final value?) 'tls_passthrough': value,
+      };
 }

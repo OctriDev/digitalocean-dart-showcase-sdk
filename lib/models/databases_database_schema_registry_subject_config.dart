@@ -6,10 +6,13 @@ part of 'databases_database.dart';
 class DatabaseSchemaRegistrySubjectConfig implements SdkJsonModel {
   /// The name of the schema subject.
   final String subjectName;
-  /// The compatibility level of the schema registry.
-  final DatabaseSchemaRegistrySubjectConfigCompatibilityLevel compatibilityLevel;
 
-  const DatabaseSchemaRegistrySubjectConfig({required this.subjectName, required this.compatibilityLevel});
+  /// The compatibility level of the schema registry.
+  final DatabaseSchemaRegistrySubjectConfigCompatibilityLevel
+      compatibilityLevel;
+
+  const DatabaseSchemaRegistrySubjectConfig(
+      {required this.subjectName, required this.compatibilityLevel});
 
   DatabaseSchemaRegistrySubjectConfig Function({
     String subjectName,
@@ -19,28 +22,40 @@ class DatabaseSchemaRegistrySubjectConfig implements SdkJsonModel {
   DatabaseSchemaRegistrySubjectConfig _copyWith({
     Object? subjectName = sdkOmittedValue,
     Object? compatibilityLevel = sdkOmittedValue,
-  }) => DatabaseSchemaRegistrySubjectConfig(
-    subjectName: identical(subjectName, sdkOmittedValue) ? this.subjectName : subjectName as String,
-    compatibilityLevel: identical(
-      compatibilityLevel,
-      sdkOmittedValue,
-    ) ? this.compatibilityLevel : compatibilityLevel as DatabaseSchemaRegistrySubjectConfigCompatibilityLevel,
-  );
+  }) =>
+      DatabaseSchemaRegistrySubjectConfig(
+        subjectName: identical(subjectName, sdkOmittedValue)
+            ? this.subjectName
+            : subjectName as String,
+        compatibilityLevel: identical(
+          compatibilityLevel,
+          sdkOmittedValue,
+        )
+            ? this.compatibilityLevel
+            : compatibilityLevel
+                as DatabaseSchemaRegistrySubjectConfigCompatibilityLevel,
+      );
 
-  factory DatabaseSchemaRegistrySubjectConfig.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DatabaseSchemaRegistrySubjectConfig(
-    subjectName: sdkRequired<String>(json['subject_name'] as String?, 'subject_name'),
-    compatibilityLevel: sdkRequired<DatabaseSchemaRegistrySubjectConfigCompatibilityLevel>(
-      json['compatibility_level'] != null
-        ? DatabaseSchemaRegistrySubjectConfigCompatibilityLevel.fromJson(json['compatibility_level'] as String)
-        : null,
-      'compatibility_level',
-    ),
-  ), json);
+  factory DatabaseSchemaRegistrySubjectConfig.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseSchemaRegistrySubjectConfig(
+            subjectName: sdkRequired<String>(
+                json['subject_name'] as String?, 'subject_name'),
+            compatibilityLevel: sdkRequired<
+                DatabaseSchemaRegistrySubjectConfigCompatibilityLevel>(
+              json['compatibility_level'] != null
+                  ? DatabaseSchemaRegistrySubjectConfigCompatibilityLevel
+                      .fromJson(json['compatibility_level'] as String)
+                  : null,
+              'compatibility_level',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'subject_name': subjectName,
-    'compatibility_level': compatibilityLevel.toJson(),
-  };
+        'subject_name': subjectName,
+        'compatibility_level': compatibilityLevel.toJson(),
+      };
 }

@@ -6,16 +6,25 @@ part of 'kafka.dart';
 class KafkaSchemaVersionVerbose implements SdkJsonModel {
   /// The id for schema.
   final int? schemaId;
+
   /// The version of the schema.
   final String? version;
+
   /// The name of the schema subject.
   final String? subjectName;
+
   /// The type of the schema.
   final KafkaSchemaVersionVerboseSchemaType? schemaType;
+
   /// The schema definition in the specified format.
   final String? schema;
 
-  const KafkaSchemaVersionVerbose({this.schemaId, this.version, this.subjectName, this.schemaType, this.schema});
+  const KafkaSchemaVersionVerbose(
+      {this.schemaId,
+      this.version,
+      this.subjectName,
+      this.schemaType,
+      this.schema});
 
   KafkaSchemaVersionVerbose Function({
     int? schemaId,
@@ -31,33 +40,48 @@ class KafkaSchemaVersionVerbose implements SdkJsonModel {
     Object? subjectName = sdkOmittedValue,
     Object? schemaType = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => KafkaSchemaVersionVerbose(
-    schemaId: identical(schemaId, sdkOmittedValue) ? this.schemaId : schemaId as int?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    subjectName: identical(subjectName, sdkOmittedValue) ? this.subjectName : subjectName as String?,
-    schemaType: identical(
-      schemaType,
-      sdkOmittedValue,
-    ) ? this.schemaType : schemaType as KafkaSchemaVersionVerboseSchemaType?,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as String?,
-  );
+  }) =>
+      KafkaSchemaVersionVerbose(
+        schemaId: identical(schemaId, sdkOmittedValue)
+            ? this.schemaId
+            : schemaId as int?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        subjectName: identical(subjectName, sdkOmittedValue)
+            ? this.subjectName
+            : subjectName as String?,
+        schemaType: identical(
+          schemaType,
+          sdkOmittedValue,
+        )
+            ? this.schemaType
+            : schemaType as KafkaSchemaVersionVerboseSchemaType?,
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as String?,
+      );
 
-  factory KafkaSchemaVersionVerbose.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(KafkaSchemaVersionVerbose(
-    schemaId: (json['schema_id'] as num?)?.toInt(),
-    version: json['version'] as String?,
-    subjectName: json['subject_name'] as String?,
-    schemaType: json['schema_type'] != null
-      ? KafkaSchemaVersionVerboseSchemaType.fromJson(json['schema_type'] as String)
-      : null,
-    schema: json['schema'] as String?,
-  ), json);
+  factory KafkaSchemaVersionVerbose.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          KafkaSchemaVersionVerbose(
+            schemaId: (json['schema_id'] as num?)?.toInt(),
+            version: json['version'] as String?,
+            subjectName: json['subject_name'] as String?,
+            schemaType: json['schema_type'] != null
+                ? KafkaSchemaVersionVerboseSchemaType.fromJson(
+                    json['schema_type'] as String)
+                : null,
+            schema: json['schema'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (schemaId case final value?) 'schema_id': value,
-    if (version case final value?) 'version': value,
-    if (subjectName case final value?) 'subject_name': value,
-    if (schemaType case final value?) 'schema_type': value.toJson(),
-    if (schema case final value?) 'schema': value,
-  };
+        if (schemaId case final value?) 'schema_id': value,
+        if (version case final value?) 'version': value,
+        if (subjectName case final value?) 'subject_name': value,
+        if (schemaType case final value?) 'schema_type': value.toJson(),
+        if (schema case final value?) 'schema': value,
+      };
 }

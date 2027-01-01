@@ -10,33 +10,51 @@ class AllKernels implements SdkJsonModel {
 
   const AllKernels({this.kernels, this.links, required this.meta});
 
-  AllKernels Function({List<Kernel?>? kernels, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllKernels Function(
+      {List<Kernel?>? kernels,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllKernels _copyWith({
     Object? kernels = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllKernels(
-    kernels: identical(kernels, sdkOmittedValue) ? this.kernels : kernels as List<Kernel?>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllKernels(
+        kernels: identical(kernels, sdkOmittedValue)
+            ? this.kernels
+            : kernels as List<Kernel?>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllKernels.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllKernels(
-    kernels: (json['kernels'] as List?)?.map(
-      (e) => e == null ? null : Kernel.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllKernels.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllKernels(
+        kernels: (json['kernels'] as List?)
+            ?.map((e) =>
+                e == null ? null : Kernel.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (kernels case final value?) 'kernels': value.map((item) => item?.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (kernels case final value?)
+          'kernels': value.map((item) => item?.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

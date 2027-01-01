@@ -9,8 +9,10 @@ class ApiCreateEvaluationDatasetInputPublic implements SdkJsonModel {
   /// surface in EvaluationDatasetType (e.g. a model dataset can be single- or multi-turn).
   final ApiEvaluationDatasetParadigm? datasetParadigm;
   final ApiEvaluationDatasetType? datasetType;
+
   /// File to upload as data source for knowledge base.
   final ApiFileUploadDataSource? fileUploadDataset;
+
   /// The name of the agent evaluation dataset.
   final String? name;
 
@@ -33,40 +35,55 @@ class ApiCreateEvaluationDatasetInputPublic implements SdkJsonModel {
     Object? datasetType = sdkOmittedValue,
     Object? fileUploadDataset = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => ApiCreateEvaluationDatasetInputPublic(
-    datasetParadigm: identical(
-      datasetParadigm,
-      sdkOmittedValue,
-    ) ? this.datasetParadigm : datasetParadigm as ApiEvaluationDatasetParadigm?,
-    datasetType: identical(datasetType, sdkOmittedValue) ? this.datasetType : datasetType as ApiEvaluationDatasetType?,
-    fileUploadDataset: identical(
-      fileUploadDataset,
-      sdkOmittedValue,
-    ) ? this.fileUploadDataset : fileUploadDataset as ApiFileUploadDataSource?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      ApiCreateEvaluationDatasetInputPublic(
+        datasetParadigm: identical(
+          datasetParadigm,
+          sdkOmittedValue,
+        )
+            ? this.datasetParadigm
+            : datasetParadigm as ApiEvaluationDatasetParadigm?,
+        datasetType: identical(datasetType, sdkOmittedValue)
+            ? this.datasetType
+            : datasetType as ApiEvaluationDatasetType?,
+        fileUploadDataset: identical(
+          fileUploadDataset,
+          sdkOmittedValue,
+        )
+            ? this.fileUploadDataset
+            : fileUploadDataset as ApiFileUploadDataSource?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
-  factory ApiCreateEvaluationDatasetInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateEvaluationDatasetInputPublic(
-    datasetParadigm: json['dataset_paradigm'] != null
-      ? ApiEvaluationDatasetParadigm.fromJson(json['dataset_paradigm'] as String)
-      : null,
-    datasetType: json['dataset_type'] != null
-      ? ApiEvaluationDatasetType.fromJson(json['dataset_type'] as String)
-      : null,
-    fileUploadDataset: json['file_upload_dataset'] != null ? ApiFileUploadDataSource.fromJson(
-      json['file_upload_dataset'] as Map<String, dynamic>
-    ) : null,
-    name: json['name'] as String?,
-  ), json);
+  factory ApiCreateEvaluationDatasetInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateEvaluationDatasetInputPublic(
+            datasetParadigm: json['dataset_paradigm'] != null
+                ? ApiEvaluationDatasetParadigm.fromJson(
+                    json['dataset_paradigm'] as String)
+                : null,
+            datasetType: json['dataset_type'] != null
+                ? ApiEvaluationDatasetType.fromJson(
+                    json['dataset_type'] as String)
+                : null,
+            fileUploadDataset: json['file_upload_dataset'] != null
+                ? ApiFileUploadDataSource.fromJson(
+                    json['file_upload_dataset'] as Map<String, dynamic>)
+                : null,
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (datasetParadigm case final value?) 'dataset_paradigm': value.toJson(),
-    if (datasetType case final value?) 'dataset_type': value.toJson(),
-    if (fileUploadDataset case final value?) 'file_upload_dataset': value.toJson(),
-    if (name case final value?) 'name': value,
-  };
+        if (datasetParadigm case final value?)
+          'dataset_paradigm': value.toJson(),
+        if (datasetType case final value?) 'dataset_type': value.toJson(),
+        if (fileUploadDataset case final value?)
+          'file_upload_dataset': value.toJson(),
+        if (name case final value?) 'name': value,
+      };
 }
 
 /// Output for creating an agent evaluation dataset
@@ -76,24 +93,31 @@ class ApiCreateEvaluationDatasetOutput implements SdkJsonModel {
 
   const ApiCreateEvaluationDatasetOutput({this.evaluationDatasetUuid});
 
-  ApiCreateEvaluationDatasetOutput Function({String? evaluationDatasetUuid}) get copyWith => _copyWith;
+  ApiCreateEvaluationDatasetOutput Function({String? evaluationDatasetUuid})
+      get copyWith => _copyWith;
 
-  ApiCreateEvaluationDatasetOutput _copyWith({
-    Object? evaluationDatasetUuid = sdkOmittedValue
-  }) => ApiCreateEvaluationDatasetOutput(
-    evaluationDatasetUuid: identical(
-      evaluationDatasetUuid,
-      sdkOmittedValue,
-    ) ? this.evaluationDatasetUuid : evaluationDatasetUuid as String?,
-  );
+  ApiCreateEvaluationDatasetOutput _copyWith(
+          {Object? evaluationDatasetUuid = sdkOmittedValue}) =>
+      ApiCreateEvaluationDatasetOutput(
+        evaluationDatasetUuid: identical(
+          evaluationDatasetUuid,
+          sdkOmittedValue,
+        )
+            ? this.evaluationDatasetUuid
+            : evaluationDatasetUuid as String?,
+      );
 
-  factory ApiCreateEvaluationDatasetOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiCreateEvaluationDatasetOutput(
-    evaluationDatasetUuid: json['evaluation_dataset_uuid'] as String?,
-  ), json);
+  factory ApiCreateEvaluationDatasetOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiCreateEvaluationDatasetOutput(
+            evaluationDatasetUuid: json['evaluation_dataset_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluationDatasetUuid case final value?) 'evaluation_dataset_uuid': value,
-  };
+        if (evaluationDatasetUuid case final value?)
+          'evaluation_dataset_uuid': value,
+      };
 }

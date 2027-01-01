@@ -6,13 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// Controls the amount of detail written in the server log for each message that is logged.
 final class PostgresAdvancedConfigLogErrorVerbosity {
-
   final String value;
 
   const PostgresAdvancedConfigLogErrorVerbosity._(this.value);
 
   factory PostgresAdvancedConfigLogErrorVerbosity.fromJson(String value) =>
-    PostgresAdvancedConfigLogErrorVerbosity._(value);
+      PostgresAdvancedConfigLogErrorVerbosity._(value);
 
   static const terse = PostgresAdvancedConfigLogErrorVerbosity._('TERSE');
   static const default_ = PostgresAdvancedConfigLogErrorVerbosity._('DEFAULT');
@@ -20,50 +19,56 @@ final class PostgresAdvancedConfigLogErrorVerbosity {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PostgresAdvancedConfigLogErrorVerbosity && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigLogErrorVerbosity && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Selects one of the available log-formats. These can support popular log analyzers like pgbadger, pganalyze, etc.
 final class PostgresAdvancedConfigLogLinePrefix {
-
   final String value;
 
   const PostgresAdvancedConfigLogLinePrefix._(this.value);
 
-  factory PostgresAdvancedConfigLogLinePrefix.fromJson(String value) => PostgresAdvancedConfigLogLinePrefix._(value);
+  factory PostgresAdvancedConfigLogLinePrefix.fromJson(String value) =>
+      PostgresAdvancedConfigLogLinePrefix._(value);
 
-  static const pidPUserUDbDAppAClientH = PostgresAdvancedConfigLogLinePrefix._('pid=%p,user=%u,db=%d,app=%a,client=%h');
-  static const mPQUserUDbDAppA = PostgresAdvancedConfigLogLinePrefix._('%m [%p] %q[user=%u,db=%d,app=%a]');
+  static const pidPUserUDbDAppAClientH = PostgresAdvancedConfigLogLinePrefix._(
+      'pid=%p,user=%u,db=%d,app=%a,client=%h');
+  static const mPQUserUDbDAppA =
+      PostgresAdvancedConfigLogLinePrefix._('%m [%p] %q[user=%u,db=%d,app=%a]');
   static const tPL1UserUDbDAppAClientH = PostgresAdvancedConfigLogLinePrefix._(
-    '%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h'
-  );
+      '%t [%p]: [%l-1] user=%u,db=%d,app=%a,client=%h');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PostgresAdvancedConfigLogLinePrefix && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigLogLinePrefix && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Controls which statements are counted. Specify 'top' to track top-level statements (those issued directly by
 /// clients), 'all' to also track nested statements (such as statements invoked within functions), or 'none' to disable
 /// statement statistics collection. The default value is top.
 final class PostgresAdvancedConfigPgStatStatementsTrack {
-
   final String value;
 
   const PostgresAdvancedConfigPgStatStatementsTrack._(this.value);
 
   factory PostgresAdvancedConfigPgStatStatementsTrack.fromJson(String value) =>
-    PostgresAdvancedConfigPgStatStatementsTrack._(value);
+      PostgresAdvancedConfigPgStatStatementsTrack._(value);
 
   static const all = PostgresAdvancedConfigPgStatStatementsTrack._('all');
   static const top = PostgresAdvancedConfigPgStatStatementsTrack._('top');
@@ -71,22 +76,25 @@ final class PostgresAdvancedConfigPgStatStatementsTrack {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PostgresAdvancedConfigPgStatStatementsTrack && other.value == value;
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigPgStatStatementsTrack &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PostgresAdvancedConfigPgauditLogItem {
-
   final String value;
 
   const PostgresAdvancedConfigPgauditLogItem._(this.value);
 
-  factory PostgresAdvancedConfigPgauditLogItem.fromJson(String value) => PostgresAdvancedConfigPgauditLogItem._(value);
+  factory PostgresAdvancedConfigPgauditLogItem.fromJson(String value) =>
+      PostgresAdvancedConfigPgauditLogItem._(value);
 
   static const read = PostgresAdvancedConfigPgauditLogItem._('read');
   static const write = PostgresAdvancedConfigPgauditLogItem._('write');
@@ -99,70 +107,78 @@ final class PostgresAdvancedConfigPgauditLogItem {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PostgresAdvancedConfigPgauditLogItem && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigPgauditLogItem && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Synchronous replication type. Note that the service plan also needs to support synchronous replication.
 final class PostgresAdvancedConfigSynchronousReplication {
-
   final String value;
 
   const PostgresAdvancedConfigSynchronousReplication._(this.value);
 
   factory PostgresAdvancedConfigSynchronousReplication.fromJson(String value) =>
-    PostgresAdvancedConfigSynchronousReplication._(value);
+      PostgresAdvancedConfigSynchronousReplication._(value);
 
   static const off = PostgresAdvancedConfigSynchronousReplication._('off');
-  static const quorum = PostgresAdvancedConfigSynchronousReplication._('quorum');
+  static const quorum =
+      PostgresAdvancedConfigSynchronousReplication._('quorum');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PostgresAdvancedConfigSynchronousReplication && other.value == value;
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigSynchronousReplication &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Record commit time of transactions.
 final class PostgresAdvancedConfigTrackCommitTimestamp {
-
   final String value;
 
   const PostgresAdvancedConfigTrackCommitTimestamp._(this.value);
 
   factory PostgresAdvancedConfigTrackCommitTimestamp.fromJson(String value) =>
-    PostgresAdvancedConfigTrackCommitTimestamp._(value);
+      PostgresAdvancedConfigTrackCommitTimestamp._(value);
 
   static const off = PostgresAdvancedConfigTrackCommitTimestamp._('off');
   static const on = PostgresAdvancedConfigTrackCommitTimestamp._('on');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PostgresAdvancedConfigTrackCommitTimestamp && other.value == value;
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigTrackCommitTimestamp &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Enables tracking of function call counts and time used.
 final class PostgresAdvancedConfigTrackFunctions {
-
   final String value;
 
   const PostgresAdvancedConfigTrackFunctions._(this.value);
 
-  factory PostgresAdvancedConfigTrackFunctions.fromJson(String value) => PostgresAdvancedConfigTrackFunctions._(value);
+  factory PostgresAdvancedConfigTrackFunctions.fromJson(String value) =>
+      PostgresAdvancedConfigTrackFunctions._(value);
 
   static const all = PostgresAdvancedConfigTrackFunctions._('all');
   static const pl = PostgresAdvancedConfigTrackFunctions._('pl');
@@ -170,45 +186,51 @@ final class PostgresAdvancedConfigTrackFunctions {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PostgresAdvancedConfigTrackFunctions && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigTrackFunctions && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Enables timing of database I/O calls. This parameter is off by default, because it will repeatedly query the
 /// operating system for the current time, which may cause significant overhead on some platforms.
 final class PostgresAdvancedConfigTrackIoTiming {
-
   final String value;
 
   const PostgresAdvancedConfigTrackIoTiming._(this.value);
 
-  factory PostgresAdvancedConfigTrackIoTiming.fromJson(String value) => PostgresAdvancedConfigTrackIoTiming._(value);
+  factory PostgresAdvancedConfigTrackIoTiming.fromJson(String value) =>
+      PostgresAdvancedConfigTrackIoTiming._(value);
 
   static const off = PostgresAdvancedConfigTrackIoTiming._('off');
   static const on = PostgresAdvancedConfigTrackIoTiming._('on');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PostgresAdvancedConfigTrackIoTiming && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigTrackIoTiming && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The environment of the project's resources.
 final class ProjectBaseEnvironment {
-
   final String value;
 
   const ProjectBaseEnvironment._(this.value);
 
-  factory ProjectBaseEnvironment.fromJson(String value) => ProjectBaseEnvironment._(value);
+  factory ProjectBaseEnvironment.fromJson(String value) =>
+      ProjectBaseEnvironment._(value);
 
   static const development = ProjectBaseEnvironment._('Development');
   static const staging = ProjectBaseEnvironment._('Staging');
@@ -216,22 +238,25 @@ final class ProjectBaseEnvironment {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectBaseEnvironment && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectBaseEnvironment && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The environment of the project's resources.
 final class ProjectBaseRequestEnvironment {
-
   final String value;
 
   const ProjectBaseRequestEnvironment._(this.value);
 
-  factory ProjectBaseRequestEnvironment.fromJson(String value) => ProjectBaseRequestEnvironment._(value);
+  factory ProjectBaseRequestEnvironment.fromJson(String value) =>
+      ProjectBaseRequestEnvironment._(value);
 
   static const development = ProjectBaseRequestEnvironment._('Development');
   static const staging = ProjectBaseRequestEnvironment._('Staging');
@@ -239,22 +264,25 @@ final class ProjectBaseRequestEnvironment {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ProjectBaseRequestEnvironment && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ProjectBaseRequestEnvironment && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Prometheus error category.
 final class PromErrorErrorType {
-
   final String value;
 
   const PromErrorErrorType._(this.value);
 
-  factory PromErrorErrorType.fromJson(String value) => PromErrorErrorType._(value);
+  factory PromErrorErrorType.fromJson(String value) =>
+      PromErrorErrorType._(value);
 
   static const badData = PromErrorErrorType._('bad_data');
   static const internal = PromErrorErrorType._('internal');
@@ -265,16 +293,18 @@ final class PromErrorErrorType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromErrorErrorType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromErrorErrorType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PromErrorStatus {
-
   final String value;
 
   const PromErrorStatus._(this.value);
@@ -285,10 +315,13 @@ final class PromErrorStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PromErrorStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PromErrorStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

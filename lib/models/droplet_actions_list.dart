@@ -10,31 +10,52 @@ class AllDropletActions implements SdkJsonModel {
 
   const AllDropletActions({this.actions, this.links, required this.meta});
 
-  AllDropletActions Function({List<Action>? actions, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllDropletActions Function(
+      {List<Action>? actions,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllDropletActions _copyWith({
     Object? actions = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllDropletActions(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<Action>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllDropletActions(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<Action>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllDropletActions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllDropletActions(
-    actions: (json['actions'] as List?)?.map((e) => Action.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllDropletActions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllDropletActions(
+            actions: (json['actions'] as List?)
+                ?.map((e) => Action.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

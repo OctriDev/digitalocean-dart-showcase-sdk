@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class FloatingIpsNamespace {
   final ClientConfig _config;
   FloatingIpsNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the floating IPs available on your account, send a GET request to `/v2/floating_ips`.
   Future<FloatingIpList> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return floating_ips_methods.floatingIpsList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return floating_ips_methods.floatingIpsList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// Creates a floating IP assigned to a Droplet or reserved to a region. Supply `droplet_id` to assign it to a
@@ -23,13 +25,15 @@ class FloatingIpsNamespace {
   /// attribute.
   Future<FloatingIpCreated> create(
       {required FloatingIpCreate body, RequestOptions? requestOptions}) async {
-    return floating_ips_methods.floatingIpsCreate(_config, body: body, requestOptions: requestOptions);
+    return floating_ips_methods.floatingIpsCreate(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To show information about a floating IP, send a GET request to `/v2/floating_ips/$FLOATING_IP_ADDR`.
   Future<FloatingIpResponse> get(
       {required String floatingIp, RequestOptions? requestOptions}) async {
-    return floating_ips_methods.floatingIpsGet(_config, floatingIp: floatingIp, requestOptions: requestOptions);
+    return floating_ips_methods.floatingIpsGet(_config,
+        floatingIp: floatingIp, requestOptions: requestOptions);
   }
 
   /// To delete a floating IP and remove it from your account, send a DELETE request to
@@ -37,7 +41,7 @@ class FloatingIpsNamespace {
   /// response. This indicates that the request was processed successfully.
   Future<void> delete(
       {required String floatingIp, RequestOptions? requestOptions}) async {
-    return floating_ips_methods.floatingIpsDelete(_config, floatingIp: floatingIp, requestOptions: requestOptions);
+    return floating_ips_methods.floatingIpsDelete(_config,
+        floatingIp: floatingIp, requestOptions: requestOptions);
   }
-
 }

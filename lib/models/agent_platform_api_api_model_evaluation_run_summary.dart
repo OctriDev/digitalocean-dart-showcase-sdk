@@ -7,29 +7,39 @@ part of 'agent_platform_api_api_model.dart';
 class ApiModelEvaluationRunSummary implements SdkJsonModel {
   /// Name of the candidate model being evaluated.
   final String? candidateModelName;
+
   /// Whether the candidate is a served model (serverless platform, a dedicated
   /// deployment, or a model router) or an OHS-hosted agent config.
   final ApiCandidateModelSource? candidateModelSource;
+
   /// UUID of the candidate model being evaluated.
   final String? candidateModelUuid;
+
   /// Timestamp when the run was created.
   final String? createdAt;
+
   /// Name of the dataset used for evaluation.
   final String? datasetName;
+
   /// UUID of the dataset used for evaluation.
   final String? datasetUuid;
+
   /// UUID of the evaluation run.
   final String? evalRunUuid;
   final String? judgeModelName;
+
   /// Judge model used to score responses.
   final String? judgeModelUuid;
+
   /// Name of the evaluation run.
   final String? name;
+
   /// Per-phase progress for a model evaluation run. The candidate phase invokes the
   /// candidate model once per dataset row; the judge phase scores each
   /// candidate-success row with the configured metrics. Counts grow as the run
   /// advances; compare against total_rows to render a progress bar.
   final ApiModelEvaluationRunProgress? progress;
+
   /// Model Evaluation Run Statuses
   final ApiModelEvaluationRunStatus? status;
 
@@ -76,63 +86,93 @@ class ApiModelEvaluationRunSummary implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? progress = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => ApiModelEvaluationRunSummary(
-    candidateModelName: identical(
-      candidateModelName,
-      sdkOmittedValue,
-    ) ? this.candidateModelName : candidateModelName as String?,
-    candidateModelSource: identical(
-      candidateModelSource,
-      sdkOmittedValue,
-    ) ? this.candidateModelSource : candidateModelSource as ApiCandidateModelSource?,
-    candidateModelUuid: identical(
-      candidateModelUuid,
-      sdkOmittedValue,
-    ) ? this.candidateModelUuid : candidateModelUuid as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    datasetName: identical(datasetName, sdkOmittedValue) ? this.datasetName : datasetName as String?,
-    datasetUuid: identical(datasetUuid, sdkOmittedValue) ? this.datasetUuid : datasetUuid as String?,
-    evalRunUuid: identical(evalRunUuid, sdkOmittedValue) ? this.evalRunUuid : evalRunUuid as String?,
-    judgeModelName: identical(judgeModelName, sdkOmittedValue) ? this.judgeModelName : judgeModelName as String?,
-    judgeModelUuid: identical(judgeModelUuid, sdkOmittedValue) ? this.judgeModelUuid : judgeModelUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    progress: identical(progress, sdkOmittedValue) ? this.progress : progress as ApiModelEvaluationRunProgress?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiModelEvaluationRunStatus?,
-  );
+  }) =>
+      ApiModelEvaluationRunSummary(
+        candidateModelName: identical(
+          candidateModelName,
+          sdkOmittedValue,
+        )
+            ? this.candidateModelName
+            : candidateModelName as String?,
+        candidateModelSource: identical(
+          candidateModelSource,
+          sdkOmittedValue,
+        )
+            ? this.candidateModelSource
+            : candidateModelSource as ApiCandidateModelSource?,
+        candidateModelUuid: identical(
+          candidateModelUuid,
+          sdkOmittedValue,
+        )
+            ? this.candidateModelUuid
+            : candidateModelUuid as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        datasetName: identical(datasetName, sdkOmittedValue)
+            ? this.datasetName
+            : datasetName as String?,
+        datasetUuid: identical(datasetUuid, sdkOmittedValue)
+            ? this.datasetUuid
+            : datasetUuid as String?,
+        evalRunUuid: identical(evalRunUuid, sdkOmittedValue)
+            ? this.evalRunUuid
+            : evalRunUuid as String?,
+        judgeModelName: identical(judgeModelName, sdkOmittedValue)
+            ? this.judgeModelName
+            : judgeModelName as String?,
+        judgeModelUuid: identical(judgeModelUuid, sdkOmittedValue)
+            ? this.judgeModelUuid
+            : judgeModelUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        progress: identical(progress, sdkOmittedValue)
+            ? this.progress
+            : progress as ApiModelEvaluationRunProgress?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiModelEvaluationRunStatus?,
+      );
 
   factory ApiModelEvaluationRunSummary.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiModelEvaluationRunSummary(
-    candidateModelName: json['candidate_model_name'] as String?,
-    candidateModelSource: json['candidate_model_source'] != null ? ApiCandidateModelSource.fromJson(
-      json['candidate_model_source'] as String
-    ) : null,
-    candidateModelUuid: json['candidate_model_uuid'] as String?,
-    createdAt: json['created_at'] as String?,
-    datasetName: json['dataset_name'] as String?,
-    datasetUuid: json['dataset_uuid'] as String?,
-    evalRunUuid: json['eval_run_uuid'] as String?,
-    judgeModelName: json['judge_model_name'] as String?,
-    judgeModelUuid: json['judge_model_uuid'] as String?,
-    name: json['name'] as String?,
-    progress: json['progress'] != null ? ApiModelEvaluationRunProgress.fromJson(
-      json['progress'] as Map<String, dynamic>
-    ) : null,
-    status: json['status'] != null ? ApiModelEvaluationRunStatus.fromJson(json['status'] as String) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiModelEvaluationRunSummary(
+            candidateModelName: json['candidate_model_name'] as String?,
+            candidateModelSource: json['candidate_model_source'] != null
+                ? ApiCandidateModelSource.fromJson(
+                    json['candidate_model_source'] as String)
+                : null,
+            candidateModelUuid: json['candidate_model_uuid'] as String?,
+            createdAt: json['created_at'] as String?,
+            datasetName: json['dataset_name'] as String?,
+            datasetUuid: json['dataset_uuid'] as String?,
+            evalRunUuid: json['eval_run_uuid'] as String?,
+            judgeModelName: json['judge_model_name'] as String?,
+            judgeModelUuid: json['judge_model_uuid'] as String?,
+            name: json['name'] as String?,
+            progress: json['progress'] != null
+                ? ApiModelEvaluationRunProgress.fromJson(
+                    json['progress'] as Map<String, dynamic>)
+                : null,
+            status: json['status'] != null
+                ? ApiModelEvaluationRunStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (candidateModelName case final value?) 'candidate_model_name': value,
-    if (candidateModelSource case final value?) 'candidate_model_source': value.toJson(),
-    if (candidateModelUuid case final value?) 'candidate_model_uuid': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (datasetName case final value?) 'dataset_name': value,
-    if (datasetUuid case final value?) 'dataset_uuid': value,
-    if (evalRunUuid case final value?) 'eval_run_uuid': value,
-    if (judgeModelName case final value?) 'judge_model_name': value,
-    if (judgeModelUuid case final value?) 'judge_model_uuid': value,
-    if (name case final value?) 'name': value,
-    if (progress case final value?) 'progress': value.toJson(),
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (candidateModelName case final value?) 'candidate_model_name': value,
+        if (candidateModelSource case final value?)
+          'candidate_model_source': value.toJson(),
+        if (candidateModelUuid case final value?) 'candidate_model_uuid': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (datasetName case final value?) 'dataset_name': value,
+        if (datasetUuid case final value?) 'dataset_uuid': value,
+        if (evalRunUuid case final value?) 'eval_run_uuid': value,
+        if (judgeModelName case final value?) 'judge_model_name': value,
+        if (judgeModelUuid case final value?) 'judge_model_uuid': value,
+        if (name case final value?) 'name': value,
+        if (progress case final value?) 'progress': value.toJson(),
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

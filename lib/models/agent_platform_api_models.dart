@@ -4,12 +4,12 @@
 part of 'agent_platform_api.dart';
 
 final class DbaasClusterStatus {
-
   final String value;
 
   const DbaasClusterStatus._(this.value);
 
-  factory DbaasClusterStatus.fromJson(String value) => DbaasClusterStatus._(value);
+  factory DbaasClusterStatus.fromJson(String value) =>
+      DbaasClusterStatus._(value);
 
   static const creating = DbaasClusterStatus._('CREATING');
   static const online = DbaasClusterStatus._('ONLINE');
@@ -27,24 +27,31 @@ final class DbaasClusterStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is DbaasClusterStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is DbaasClusterStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Description for a specific Region
 class GenaiapiRegion implements SdkJsonModel {
   /// Url for inference server
   final String? inferenceUrl;
+
   /// Region code
   final String? region;
+
   /// This datacenter is capable of running batch jobs
   final bool? servesBatch;
+
   /// This datacenter is capable of serving inference
   final bool? servesInference;
+
   /// The url for the inference streaming server
   final String? streamInferenceUrl;
 
@@ -70,55 +77,72 @@ class GenaiapiRegion implements SdkJsonModel {
     Object? servesBatch = sdkOmittedValue,
     Object? servesInference = sdkOmittedValue,
     Object? streamInferenceUrl = sdkOmittedValue,
-  }) => GenaiapiRegion(
-    inferenceUrl: identical(inferenceUrl, sdkOmittedValue) ? this.inferenceUrl : inferenceUrl as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    servesBatch: identical(servesBatch, sdkOmittedValue) ? this.servesBatch : servesBatch as bool?,
-    servesInference: identical(servesInference, sdkOmittedValue) ? this.servesInference : servesInference as bool?,
-    streamInferenceUrl: identical(
-      streamInferenceUrl,
-      sdkOmittedValue,
-    ) ? this.streamInferenceUrl : streamInferenceUrl as String?,
-  );
+  }) =>
+      GenaiapiRegion(
+        inferenceUrl: identical(inferenceUrl, sdkOmittedValue)
+            ? this.inferenceUrl
+            : inferenceUrl as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        servesBatch: identical(servesBatch, sdkOmittedValue)
+            ? this.servesBatch
+            : servesBatch as bool?,
+        servesInference: identical(servesInference, sdkOmittedValue)
+            ? this.servesInference
+            : servesInference as bool?,
+        streamInferenceUrl: identical(
+          streamInferenceUrl,
+          sdkOmittedValue,
+        )
+            ? this.streamInferenceUrl
+            : streamInferenceUrl as String?,
+      );
 
-  factory GenaiapiRegion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GenaiapiRegion(
-    inferenceUrl: json['inference_url'] as String?,
-    region: json['region'] as String?,
-    servesBatch: json['serves_batch'] as bool?,
-    servesInference: json['serves_inference'] as bool?,
-    streamInferenceUrl: json['stream_inference_url'] as String?,
-  ), json);
+  factory GenaiapiRegion.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GenaiapiRegion(
+        inferenceUrl: json['inference_url'] as String?,
+        region: json['region'] as String?,
+        servesBatch: json['serves_batch'] as bool?,
+        servesInference: json['serves_inference'] as bool?,
+        streamInferenceUrl: json['stream_inference_url'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (inferenceUrl case final value?) 'inference_url': value,
-    if (region case final value?) 'region': value,
-    if (servesBatch case final value?) 'serves_batch': value,
-    if (servesInference case final value?) 'serves_inference': value,
-    if (streamInferenceUrl case final value?) 'stream_inference_url': value,
-  };
+        if (inferenceUrl case final value?) 'inference_url': value,
+        if (region case final value?) 'region': value,
+        if (servesBatch case final value?) 'serves_batch': value,
+        if (servesInference case final value?) 'serves_inference': value,
+        if (streamInferenceUrl case final value?) 'stream_inference_url': value,
+      };
 }
 
 /// Access level required for the model repository
 final class SourceRefAccessType {
-
   final String value;
 
   const SourceRefAccessType._(this.value);
 
-  factory SourceRefAccessType.fromJson(String value) => SourceRefAccessType._(value);
+  factory SourceRefAccessType.fromJson(String value) =>
+      SourceRefAccessType._(value);
 
-  static const accessTypeUnspecified = SourceRefAccessType._('ACCESS_TYPE_UNSPECIFIED');
+  static const accessTypeUnspecified =
+      SourceRefAccessType._('ACCESS_TYPE_UNSPECIFIED');
   static const accessTypePublic = SourceRefAccessType._('ACCESS_TYPE_PUBLIC');
   static const accessTypePrivate = SourceRefAccessType._('ACCESS_TYPE_PRIVATE');
   static const accessTypeGated = SourceRefAccessType._('ACCESS_TYPE_GATED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is SourceRefAccessType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is SourceRefAccessType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

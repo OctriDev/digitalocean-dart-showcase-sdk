@@ -6,33 +6,48 @@ part of 'droplet_actions.dart';
 class DropletActionRebuild implements SdkJsonModel {
   /// The type of action to initiate for the Droplet.
   final DropletActionType type;
+
   /// The image ID of a public or private image or the slug identifier for a public image. The Droplet will be rebuilt
   /// using this image as its base.
   final DropletActionRebuildImage? image;
 
   const DropletActionRebuild({required this.type, this.image});
 
-  DropletActionRebuild Function({DropletActionType type, DropletActionRebuildImage? image}) get copyWith => _copyWith;
+  DropletActionRebuild Function(
+      {DropletActionType type,
+      DropletActionRebuildImage? image}) get copyWith => _copyWith;
 
   DropletActionRebuild _copyWith({
     Object? type = sdkOmittedValue,
     Object? image = sdkOmittedValue,
-  }) => DropletActionRebuild(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DropletActionType,
-    image: identical(image, sdkOmittedValue) ? this.image : image as DropletActionRebuildImage?,
-  );
+  }) =>
+      DropletActionRebuild(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DropletActionType,
+        image: identical(image, sdkOmittedValue)
+            ? this.image
+            : image as DropletActionRebuildImage?,
+      );
 
-  factory DropletActionRebuild.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DropletActionRebuild(
-    type: sdkRequired<DropletActionType>(
-      json['type'] != null ? DropletActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    image: json['image'] != null ? DropletActionRebuildImage.fromJson(json['image']) : null,
-  ), json);
+  factory DropletActionRebuild.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DropletActionRebuild(
+            type: sdkRequired<DropletActionType>(
+              json['type'] != null
+                  ? DropletActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            image: json['image'] != null
+                ? DropletActionRebuildImage.fromJson(json['image'])
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (image case final value?) 'image': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (image case final value?) 'image': value.toJson(),
+      };
 }

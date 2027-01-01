@@ -27,20 +27,23 @@ Future<AllDropletActions> dropletActionsList(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllDropletActions>('GET',
+  return (await sdkRequest<AllDropletActions>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
               '/actions',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'dropletActionsList',
-          fromJsonRaw: (value) => AllDropletActions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllDropletActions.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -78,21 +81,23 @@ Future<DropletActionResponse> dropletActionsPost(ClientConfig config,
     RequestOptions? requestOptions}) async {
   validateRange('droplet_id', dropletId, min: 1);
 
-  return (await sdkRequest<DropletActionResponse>('POST',
+  return (await sdkRequest<DropletActionResponse>(
+          'POST',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
               '/actions',
           config: config,
           body: SdkUtils.optional(body),
           operationId: 'dropletActionsPost',
-          fromJsonRaw: (value) => DropletActionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DropletActionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -118,13 +123,15 @@ Future<DropletActionsResponse> dropletActionsPostByTag(ClientConfig config,
           query: {'tag_name': tagName},
           body: SdkUtils.optional(body),
           operationId: 'dropletActionsPostByTag',
-          fromJsonRaw: (value) => DropletActionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DropletActionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -142,19 +149,21 @@ Future<ActionResponse> dropletActionsGet(ClientConfig config,
   validateRange('droplet_id', dropletId, min: 1);
   validateRange('action_id', actionId, min: 1);
 
-  return (await sdkRequest<ActionResponse>('GET',
+  return (await sdkRequest<ActionResponse>(
+          'GET',
           '/v2/droplets/${SdkUtils.pathSegment('droplet_id', dropletId)}'
               '/actions/${SdkUtils.pathSegment('action_id', actionId)}',
           config: config,
           operationId: 'dropletActionsGet',
-          fromJsonRaw: (value) => ActionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

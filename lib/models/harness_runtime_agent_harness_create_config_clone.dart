@@ -7,14 +7,17 @@ part of 'harness_runtime_agent.dart';
 class AgentConfigCloneRequest implements SdkJsonModel {
   /// New config name, unique among the team's active configs.
   final String name;
+
   /// Write-only map from tenantSecret logical slot to plaintext. Required when the source declares those slots; never
   /// copied from the source.
   final Map<String, String>? secrets;
+
   /// Write-only map from oauth logical slot to an OAuth assignment UUID. Required when the source declares those slots;
   /// never copied from the source.
   final Map<String, String>? oauthAssignments;
 
-  const AgentConfigCloneRequest({required this.name, this.secrets, this.oauthAssignments});
+  const AgentConfigCloneRequest(
+      {required this.name, this.secrets, this.oauthAssignments});
 
   AgentConfigCloneRequest Function({
     String name,
@@ -26,31 +29,39 @@ class AgentConfigCloneRequest implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? secrets = sdkOmittedValue,
     Object? oauthAssignments = sdkOmittedValue,
-  }) => AgentConfigCloneRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    secrets: identical(secrets, sdkOmittedValue) ? this.secrets : secrets as Map<String, String>?,
-    oauthAssignments: identical(
-      oauthAssignments,
-      sdkOmittedValue,
-    ) ? this.oauthAssignments : oauthAssignments as Map<String, String>?,
-  );
+  }) =>
+      AgentConfigCloneRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        secrets: identical(secrets, sdkOmittedValue)
+            ? this.secrets
+            : secrets as Map<String, String>?,
+        oauthAssignments: identical(
+          oauthAssignments,
+          sdkOmittedValue,
+        )
+            ? this.oauthAssignments
+            : oauthAssignments as Map<String, String>?,
+      );
 
-  factory AgentConfigCloneRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentConfigCloneRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    secrets: json['secrets'] == null ? null : Map<String, dynamic>.from(json['secrets'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    oauthAssignments: json['oauth_assignments'] == null
-      ? null
-      : Map<String, dynamic>.from(json['oauth_assignments'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory AgentConfigCloneRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentConfigCloneRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            secrets: json['secrets'] == null
+                ? null
+                : Map<String, dynamic>.from(json['secrets'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+            oauthAssignments: json['oauth_assignments'] == null
+                ? null
+                : Map<String, dynamic>.from(json['oauth_assignments'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (secrets case final value?) 'secrets': value,
-    if (oauthAssignments case final value?) 'oauth_assignments': value,
-  };
+        'name': name,
+        if (secrets case final value?) 'secrets': value,
+        if (oauthAssignments case final value?) 'oauth_assignments': value,
+      };
 }

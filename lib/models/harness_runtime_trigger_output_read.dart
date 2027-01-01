@@ -10,12 +10,15 @@ class TriggerOutputRead implements SdkJsonModel {
   /// to a configured address. slack = the collected run output is posted to a Slack incoming webhook URL (channel fixed
   /// by the webhook at install time).
   final TriggerOutputMode? mode;
+
   /// True when an email address is stored (mode=email).
   final bool? emailConfigured;
+
   /// True when a Slack incoming webhook URL is stored (mode=slack).
   final bool? slackConfigured;
 
-  const TriggerOutputRead({this.mode, this.emailConfigured, this.slackConfigured});
+  const TriggerOutputRead(
+      {this.mode, this.emailConfigured, this.slackConfigured});
 
   TriggerOutputRead Function({
     TriggerOutputMode? mode,
@@ -27,22 +30,34 @@ class TriggerOutputRead implements SdkJsonModel {
     Object? mode = sdkOmittedValue,
     Object? emailConfigured = sdkOmittedValue,
     Object? slackConfigured = sdkOmittedValue,
-  }) => TriggerOutputRead(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as TriggerOutputMode?,
-    emailConfigured: identical(emailConfigured, sdkOmittedValue) ? this.emailConfigured : emailConfigured as bool?,
-    slackConfigured: identical(slackConfigured, sdkOmittedValue) ? this.slackConfigured : slackConfigured as bool?,
-  );
+  }) =>
+      TriggerOutputRead(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as TriggerOutputMode?,
+        emailConfigured: identical(emailConfigured, sdkOmittedValue)
+            ? this.emailConfigured
+            : emailConfigured as bool?,
+        slackConfigured: identical(slackConfigured, sdkOmittedValue)
+            ? this.slackConfigured
+            : slackConfigured as bool?,
+      );
 
-  factory TriggerOutputRead.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TriggerOutputRead(
-    mode: json['mode'] != null ? TriggerOutputMode.fromJson(json['mode'] as String) : null,
-    emailConfigured: json['email_configured'] as bool?,
-    slackConfigured: json['slack_configured'] as bool?,
-  ), json);
+  factory TriggerOutputRead.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TriggerOutputRead(
+            mode: json['mode'] != null
+                ? TriggerOutputMode.fromJson(json['mode'] as String)
+                : null,
+            emailConfigured: json['email_configured'] as bool?,
+            slackConfigured: json['slack_configured'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mode case final value?) 'mode': value.toJson(),
-    if (emailConfigured case final value?) 'email_configured': value,
-    if (slackConfigured case final value?) 'slack_configured': value,
-  };
+        if (mode case final value?) 'mode': value.toJson(),
+        if (emailConfigured case final value?) 'email_configured': value,
+        if (slackConfigured case final value?) 'slack_configured': value,
+      };
 }

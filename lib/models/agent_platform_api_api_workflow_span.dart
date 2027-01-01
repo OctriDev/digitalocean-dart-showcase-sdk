@@ -7,27 +7,43 @@ part of 'agent_platform_api_api.dart';
 class ApiWorkflowSpan implements SdkJsonModel {
   /// Common optional fields shared by all span types
   final ApiSpanCommon? common;
+
   /// Child spans - must contain between 1 and 999 spans
   /// Allowed types: agent, llm, tool, retriever (not workflow)
   final List<ApiTraceSpan>? spans;
 
   const ApiWorkflowSpan({this.common, this.spans});
 
-  ApiWorkflowSpan Function({ApiSpanCommon? common, List<ApiTraceSpan>? spans}) get copyWith => _copyWith;
+  ApiWorkflowSpan Function({ApiSpanCommon? common, List<ApiTraceSpan>? spans})
+      get copyWith => _copyWith;
 
-  ApiWorkflowSpan _copyWith({Object? common = sdkOmittedValue, Object? spans = sdkOmittedValue}) => ApiWorkflowSpan(
-    common: identical(common, sdkOmittedValue) ? this.common : common as ApiSpanCommon?,
-    spans: identical(spans, sdkOmittedValue) ? this.spans : spans as List<ApiTraceSpan>?,
-  );
+  ApiWorkflowSpan _copyWith(
+          {Object? common = sdkOmittedValue,
+          Object? spans = sdkOmittedValue}) =>
+      ApiWorkflowSpan(
+        common: identical(common, sdkOmittedValue)
+            ? this.common
+            : common as ApiSpanCommon?,
+        spans: identical(spans, sdkOmittedValue)
+            ? this.spans
+            : spans as List<ApiTraceSpan>?,
+      );
 
-  factory ApiWorkflowSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiWorkflowSpan(
-    common: json['common'] != null ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>) : null,
-    spans: (json['spans'] as List?)?.map((e) => ApiTraceSpan.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiWorkflowSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiWorkflowSpan(
+        common: json['common'] != null
+            ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>)
+            : null,
+        spans: (json['spans'] as List?)
+            ?.map((e) => ApiTraceSpan.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (common case final value?) 'common': value.toJson(),
-    if (spans case final value?) 'spans': value.map((item) => item.toJson()).toList(),
-  };
+        if (common case final value?) 'common': value.toJson(),
+        if (spans case final value?)
+          'spans': value.map((item) => item.toJson()).toList(),
+      };
 }

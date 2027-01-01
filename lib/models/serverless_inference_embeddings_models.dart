@@ -7,14 +7,21 @@ part of 'serverless_inference_embeddings.dart';
 class EmbeddingsRequest implements SdkJsonModel {
   /// Model id to use for embeddings. Must match a model your account can access.
   final String model;
+
   /// A single string or 1–2048 strings; each string produces one row in `data`, in order.
   final List<String> input;
+
   /// Optional end-user identifier to help with abuse monitoring.
   final String? user;
+
   /// How embedding values are returned in each `data[].embedding` field.
   final EmbeddingsRequestEncodingFormat? encodingFormat;
 
-  const EmbeddingsRequest({required this.model, required this.input, this.user, this.encodingFormat});
+  const EmbeddingsRequest(
+      {required this.model,
+      required this.input,
+      this.user,
+      this.encodingFormat});
 
   EmbeddingsRequest Function({
     String model,
@@ -28,46 +35,64 @@ class EmbeddingsRequest implements SdkJsonModel {
     Object? input = sdkOmittedValue,
     Object? user = sdkOmittedValue,
     Object? encodingFormat = sdkOmittedValue,
-  }) => EmbeddingsRequest(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as List<String>,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    encodingFormat: identical(
-      encodingFormat,
-      sdkOmittedValue,
-    ) ? this.encodingFormat : encodingFormat as EmbeddingsRequestEncodingFormat?,
-  );
+  }) =>
+      EmbeddingsRequest(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as List<String>,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        encodingFormat: identical(
+          encodingFormat,
+          sdkOmittedValue,
+        )
+            ? this.encodingFormat
+            : encodingFormat as EmbeddingsRequestEncodingFormat?,
+      );
 
-  factory EmbeddingsRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmbeddingsRequest(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    input: sdkRequired<List<String>>((json['input'] as List?)?.map((e) => e as String).toList(), 'input'),
-    user: json['user'] as String?,
-    encodingFormat: json['encoding_format'] != null
-      ? EmbeddingsRequestEncodingFormat.fromJson(json['encoding_format'] as String)
-      : null,
-  ), json);
+  factory EmbeddingsRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmbeddingsRequest(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            input: sdkRequired<List<String>>(
+                (json['input'] as List?)?.map((e) => e as String).toList(),
+                'input'),
+            user: json['user'] as String?,
+            encodingFormat: json['encoding_format'] != null
+                ? EmbeddingsRequestEncodingFormat.fromJson(
+                    json['encoding_format'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model,
-    'input': input,
-    if (user case final value?) 'user': value,
-    if (encodingFormat case final value?) 'encoding_format': value.toJson(),
-  };
+        'model': model,
+        'input': input,
+        if (user case final value?) 'user': value,
+        if (encodingFormat case final value?) 'encoding_format': value.toJson(),
+      };
 }
 
 /// OpenAI-style embeddings response.
 class EmbeddingsResponse implements SdkJsonModel {
   /// The object type, which is always the string `list`.
   final EmbeddingsResponseObject object;
+
   /// The embedding model that produced the vectors.
   final String model;
+
   /// One entry for each `input` string, in the same order.
   final List<EmbeddingDataItem> data;
+
   /// Token usage for the embeddings request.
   final EmbeddingsUsage usage;
 
-  const EmbeddingsResponse({required this.object, required this.model, required this.data, required this.usage});
+  const EmbeddingsResponse(
+      {required this.object,
+      required this.model,
+      required this.data,
+      required this.usage});
 
   EmbeddingsResponse Function({
     EmbeddingsResponseObject object,
@@ -81,65 +106,95 @@ class EmbeddingsResponse implements SdkJsonModel {
     Object? model = sdkOmittedValue,
     Object? data = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => EmbeddingsResponse(
-    object: identical(object, sdkOmittedValue) ? this.object : object as EmbeddingsResponseObject,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    data: identical(data, sdkOmittedValue) ? this.data : data as List<EmbeddingDataItem>,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as EmbeddingsUsage,
-  );
+  }) =>
+      EmbeddingsResponse(
+        object: identical(object, sdkOmittedValue)
+            ? this.object
+            : object as EmbeddingsResponseObject,
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        data: identical(data, sdkOmittedValue)
+            ? this.data
+            : data as List<EmbeddingDataItem>,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as EmbeddingsUsage,
+      );
 
-  factory EmbeddingsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmbeddingsResponse(
-    object: sdkRequired<EmbeddingsResponseObject>(
-      json['object'] != null ? EmbeddingsResponseObject.fromJson(json['object'] as String) : null,
-      'object',
-    ),
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    data: sdkRequired<List<EmbeddingDataItem>>(
-      (json['data'] as List?)?.map((e) => EmbeddingDataItem.fromJson(e as Map<String, dynamic>)).toList(),
-      'data',
-    ),
-    usage: sdkRequired<EmbeddingsUsage>(
-      json['usage'] != null ? EmbeddingsUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-      'usage',
-    ),
-  ), json);
+  factory EmbeddingsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          EmbeddingsResponse(
+            object: sdkRequired<EmbeddingsResponseObject>(
+              json['object'] != null
+                  ? EmbeddingsResponseObject.fromJson(json['object'] as String)
+                  : null,
+              'object',
+            ),
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            data: sdkRequired<List<EmbeddingDataItem>>(
+              (json['data'] as List?)
+                  ?.map((e) =>
+                      EmbeddingDataItem.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'data',
+            ),
+            usage: sdkRequired<EmbeddingsUsage>(
+              json['usage'] != null
+                  ? EmbeddingsUsage.fromJson(
+                      json['usage'] as Map<String, dynamic>)
+                  : null,
+              'usage',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'object': object.toJson(),
-    'model': model,
-    'data': data.map((item) => item.toJson()).toList(),
-    'usage': usage.toJson(),
-  };
+        'object': object.toJson(),
+        'model': model,
+        'data': data.map((item) => item.toJson()).toList(),
+        'usage': usage.toJson(),
+      };
 }
 
 /// Token usage for the embeddings request.
 class EmbeddingsUsage implements SdkJsonModel {
   /// Number of input tokens used for the embedding.
   final int promptTokens;
+
   /// Total billable tokens for the request.
   final int totalTokens;
 
-  const EmbeddingsUsage({required this.promptTokens, required this.totalTokens});
+  const EmbeddingsUsage(
+      {required this.promptTokens, required this.totalTokens});
 
-  EmbeddingsUsage Function({int promptTokens, int totalTokens}) get copyWith => _copyWith;
+  EmbeddingsUsage Function({int promptTokens, int totalTokens}) get copyWith =>
+      _copyWith;
 
   EmbeddingsUsage _copyWith({
     Object? promptTokens = sdkOmittedValue,
     Object? totalTokens = sdkOmittedValue,
-  }) => EmbeddingsUsage(
-    promptTokens: identical(promptTokens, sdkOmittedValue) ? this.promptTokens : promptTokens as int,
-    totalTokens: identical(totalTokens, sdkOmittedValue) ? this.totalTokens : totalTokens as int,
-  );
+  }) =>
+      EmbeddingsUsage(
+        promptTokens: identical(promptTokens, sdkOmittedValue)
+            ? this.promptTokens
+            : promptTokens as int,
+        totalTokens: identical(totalTokens, sdkOmittedValue)
+            ? this.totalTokens
+            : totalTokens as int,
+      );
 
-  factory EmbeddingsUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(EmbeddingsUsage(
-    promptTokens: sdkRequired<int>((json['prompt_tokens'] as num?)?.toInt(), 'prompt_tokens'),
-    totalTokens: sdkRequired<int>((json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
-  ), json);
+  factory EmbeddingsUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      EmbeddingsUsage(
+        promptTokens: sdkRequired<int>(
+            (json['prompt_tokens'] as num?)?.toInt(), 'prompt_tokens'),
+        totalTokens: sdkRequired<int>(
+            (json['total_tokens'] as num?)?.toInt(), 'total_tokens'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'prompt_tokens': promptTokens,
-    'total_tokens': totalTokens,
-  };
+        'prompt_tokens': promptTokens,
+        'total_tokens': totalTokens,
+      };
 }

@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/partner_network_connect.dart' as partner_network_connect_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/partner_network_connect.dart'
+    as partner_network_connect_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,52 +13,71 @@ void main() {
   groupMethodTests('partner_network_connect', (config) {
     test('partnerAttachmentsCreate', () async {
       final example = MethodExample('partnerAttachments_create');
-      final actual = await partner_network_connect_methods.partnerAttachmentsCreate(
+      final actual =
+          await partner_network_connect_methods.partnerAttachmentsCreate(
         config,
         name: 'env.prod-partner-network-connect',
-        connectionBandwidthInMbps: PartnerAttachmentWritableConnectionBandwidthInMbps.fromJson(1000),
+        connectionBandwidthInMbps:
+            PartnerAttachmentWritableConnectionBandwidthInMbps.fromJson(1000),
         region: PartnerAttachmentWritableRegion.fromJson('nyc'),
         naasProvider: 'megaport',
-        vpcIds: ['c140286f-e6ce-4131-8b7b-df4590ce8d6a', '994a2735-dc84-11e8-80bc-3cfdfea9fba1'],
+        vpcIds: [
+          'c140286f-e6ce-4131-8b7b-df4590ce8d6a',
+          '994a2735-dc84-11e8-80bc-3cfdfea9fba1'
+        ],
         parentUuid: 'd594cf8d-8c79-4bc5-aec1-6f9b211506b3',
-        bgp: PartnerAttachmentWritableBgp.fromJson((example.argument('bgp') as Map).cast<String, dynamic>()),
-        redundancyZone: PartnerAttachmentWritableRedundancyZone.fromJson('MEGAPORT_BLUE'),
+        bgp: PartnerAttachmentWritableBgp.fromJson(
+            (example.argument('bgp') as Map).cast<String, dynamic>()),
+        redundancyZone:
+            PartnerAttachmentWritableRedundancyZone.fromJson('MEGAPORT_BLUE'),
       );
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsCreate answers 401 with its declared error body', () async {
+    test('partnerAttachmentsCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('partnerAttachments_create', '401');
       await example.expectError(
         401,
         () => partner_network_connect_methods.partnerAttachmentsCreate(
           config,
           name: 'env.prod-partner-network-connect',
-          connectionBandwidthInMbps: PartnerAttachmentWritableConnectionBandwidthInMbps.fromJson(1000),
+          connectionBandwidthInMbps:
+              PartnerAttachmentWritableConnectionBandwidthInMbps.fromJson(1000),
           region: PartnerAttachmentWritableRegion.fromJson('nyc'),
           naasProvider: 'megaport',
-          vpcIds: ['c140286f-e6ce-4131-8b7b-df4590ce8d6a', '994a2735-dc84-11e8-80bc-3cfdfea9fba1'],
+          vpcIds: [
+            'c140286f-e6ce-4131-8b7b-df4590ce8d6a',
+            '994a2735-dc84-11e8-80bc-3cfdfea9fba1'
+          ],
           parentUuid: 'd594cf8d-8c79-4bc5-aec1-6f9b211506b3',
-          bgp: PartnerAttachmentWritableBgp.fromJson((example.argument('bgp') as Map).cast<String, dynamic>()),
-          redundancyZone: PartnerAttachmentWritableRedundancyZone.fromJson('MEGAPORT_BLUE'),
+          bgp: PartnerAttachmentWritableBgp.fromJson(
+              (example.argument('bgp') as Map).cast<String, dynamic>()),
+          redundancyZone:
+              PartnerAttachmentWritableRedundancyZone.fromJson('MEGAPORT_BLUE'),
         ),
       );
     });
 
     test('partnerAttachmentsCreateServiceKey', () async {
       final example = MethodExample('partnerAttachments_create_service_key');
-      final actual = await partner_network_connect_methods.partnerAttachmentsCreateServiceKey(
+      final actual = await partner_network_connect_methods
+          .partnerAttachmentsCreateServiceKey(
         config,
         paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
       );
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsCreateServiceKey answers 401 with its declared error body', () async {
-      final example = MethodExample('partnerAttachments_create_service_key', '401');
+    test(
+        'partnerAttachmentsCreateServiceKey answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('partnerAttachments_create_service_key', '401');
       await example.expectError(
         401,
-        () => partner_network_connect_methods.partnerAttachmentsCreateServiceKey(
+        () =>
+            partner_network_connect_methods.partnerAttachmentsCreateServiceKey(
           config,
           paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         ),
@@ -65,14 +86,16 @@ void main() {
 
     test('partnerAttachmentsDelete', () async {
       final example = MethodExample('partnerAttachments_delete');
-      final actual = await partner_network_connect_methods.partnerAttachmentsDelete(
+      final actual =
+          await partner_network_connect_methods.partnerAttachmentsDelete(
         config,
         paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
       );
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsDelete answers 401 with its declared error body', () async {
+    test('partnerAttachmentsDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('partnerAttachments_delete', '401');
       await example.expectError(
         401,
@@ -85,14 +108,16 @@ void main() {
 
     test('partnerAttachmentsGet', () async {
       final example = MethodExample('partnerAttachments_get');
-      final actual = await partner_network_connect_methods.partnerAttachmentsGet(
+      final actual =
+          await partner_network_connect_methods.partnerAttachmentsGet(
         config,
         paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
       );
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsGet answers 401 with its declared error body', () async {
+    test('partnerAttachmentsGet answers 401 with its declared error body',
+        () async {
       final example = MethodExample('partnerAttachments_get', '401');
       await example.expectError(
         401,
@@ -105,15 +130,19 @@ void main() {
 
     test('partnerAttachmentsGetBgpAuthKey', () async {
       final example = MethodExample('partnerAttachments_get_bgp_auth_key');
-      final actual = await partner_network_connect_methods.partnerAttachmentsGetBgpAuthKey(
+      final actual =
+          await partner_network_connect_methods.partnerAttachmentsGetBgpAuthKey(
         config,
         paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
       );
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsGetBgpAuthKey answers 401 with its declared error body', () async {
-      final example = MethodExample('partnerAttachments_get_bgp_auth_key', '401');
+    test(
+        'partnerAttachmentsGetBgpAuthKey answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('partnerAttachments_get_bgp_auth_key', '401');
       await example.expectError(
         401,
         () => partner_network_connect_methods.partnerAttachmentsGetBgpAuthKey(
@@ -125,15 +154,19 @@ void main() {
 
     test('partnerAttachmentsGetServiceKey', () async {
       final example = MethodExample('partnerAttachments_get_service_key');
-      final actual = await partner_network_connect_methods.partnerAttachmentsGetServiceKey(
+      final actual =
+          await partner_network_connect_methods.partnerAttachmentsGetServiceKey(
         config,
         paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
       );
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsGetServiceKey answers 401 with its declared error body', () async {
-      final example = MethodExample('partnerAttachments_get_service_key', '401');
+    test(
+        'partnerAttachmentsGetServiceKey answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('partnerAttachments_get_service_key', '401');
       await example.expectError(
         401,
         () => partner_network_connect_methods.partnerAttachmentsGetServiceKey(
@@ -145,21 +178,25 @@ void main() {
 
     test('partnerAttachmentsList', () async {
       final example = MethodExample('partnerAttachments_list');
-      final actual = await partner_network_connect_methods.partnerAttachmentsList(config, perPage: 2, page: 1);
+      final actual = await partner_network_connect_methods
+          .partnerAttachmentsList(config, perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsList answers 401 with its declared error body', () async {
+    test('partnerAttachmentsList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('partnerAttachments_list', '401');
       await example.expectError(
         401,
-        () => partner_network_connect_methods.partnerAttachmentsList(config, perPage: 2, page: 1),
+        () => partner_network_connect_methods.partnerAttachmentsList(config,
+            perPage: 2, page: 1),
       );
     });
 
     test('partnerAttachmentsListRemoteRoutes', () async {
       final example = MethodExample('partnerAttachments_list_remote_routes');
-      final actual = await partner_network_connect_methods.partnerAttachmentsListRemoteRoutes(
+      final actual = await partner_network_connect_methods
+          .partnerAttachmentsListRemoteRoutes(
         config,
         paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
         perPage: 2,
@@ -168,11 +205,15 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsListRemoteRoutes answers 401 with its declared error body', () async {
-      final example = MethodExample('partnerAttachments_list_remote_routes', '401');
+    test(
+        'partnerAttachmentsListRemoteRoutes answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('partnerAttachments_list_remote_routes', '401');
       await example.expectError(
         401,
-        () => partner_network_connect_methods.partnerAttachmentsListRemoteRoutes(
+        () =>
+            partner_network_connect_methods.partnerAttachmentsListRemoteRoutes(
           config,
           paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
           perPage: 2,
@@ -183,22 +224,26 @@ void main() {
 
     test('partnerAttachmentsPatch', () async {
       final example = MethodExample('partnerAttachments_patch');
-      final actual = await partner_network_connect_methods.partnerAttachmentsPatch(
+      final actual =
+          await partner_network_connect_methods.partnerAttachmentsPatch(
         config,
         paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-        body: PartnerAttachmentUpdatable.fromJson({'name': 'env.prod-partner-network-connect'}),
+        body: PartnerAttachmentUpdatable.fromJson(
+            {'name': 'env.prod-partner-network-connect'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('partnerAttachmentsPatch answers 401 with its declared error body', () async {
+    test('partnerAttachmentsPatch answers 401 with its declared error body',
+        () async {
       final example = MethodExample('partnerAttachments_patch', '401');
       await example.expectError(
         401,
         () => partner_network_connect_methods.partnerAttachmentsPatch(
           config,
           paId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-          body: PartnerAttachmentUpdatable.fromJson({'name': 'env.prod-partner-network-connect'}),
+          body: PartnerAttachmentUpdatable.fromJson(
+              {'name': 'env.prod-partner-network-connect'}),
         ),
       );
     });

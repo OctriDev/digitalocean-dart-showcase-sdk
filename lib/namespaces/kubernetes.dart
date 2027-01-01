@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class KubernetesNamespace {
   final ClientConfig _config;
   KubernetesNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
   Future<AllClusters> listClusters(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
@@ -90,7 +91,8 @@ class KubernetesNamespace {
   /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`.
   Future<ExistingCluster> getCluster(
       {required String clusterId, RequestOptions? requestOptions}) async {
-    return kubernetes_methods.kubernetesGetCluster(_config, clusterId: clusterId, requestOptions: requestOptions);
+    return kubernetes_methods.kubernetesGetCluster(_config,
+        clusterId: clusterId, requestOptions: requestOptions);
   }
 
   /// To update a Kubernetes cluster, send a PUT request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one or
@@ -150,7 +152,8 @@ class KubernetesNamespace {
   /// successful request.
   Future<void> deleteCluster(
       {required String clusterId, RequestOptions? requestOptions}) async {
-    return kubernetes_methods.kubernetesDeleteCluster(_config, clusterId: clusterId, requestOptions: requestOptions);
+    return kubernetes_methods.kubernetesDeleteCluster(_config,
+        clusterId: clusterId, requestOptions: requestOptions);
   }
 
   /// To list the associated billable resources that can be destroyed along with a cluster, send a GET request to the
@@ -281,7 +284,8 @@ class KubernetesNamespace {
   /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools`.
   Future<AllNodePools> listNodePools(
       {required String clusterId, RequestOptions? requestOptions}) async {
-    return kubernetes_methods.kubernetesListNodePools(_config, clusterId: clusterId, requestOptions: requestOptions);
+    return kubernetes_methods.kubernetesListNodePools(_config,
+        clusterId: clusterId, requestOptions: requestOptions);
   }
 
   /// To add an additional node pool to a Kubernetes clusters, send a POST request to
@@ -389,7 +393,8 @@ class KubernetesNamespace {
   /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method instead.
   ///
   /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-  @Deprecated('This operation is deprecated and may be removed in a future release.')
+  @Deprecated(
+      'This operation is deprecated and may be removed in a future release.')
   Future<void> recycleNodePool(
       {required String clusterId,
       required String nodePoolId,
@@ -408,14 +413,16 @@ class KubernetesNamespace {
   /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/user`.
   Future<User2> getClusterUser(
       {required String clusterId, RequestOptions? requestOptions}) async {
-    return kubernetes_methods.kubernetesGetClusterUser(_config, clusterId: clusterId, requestOptions: requestOptions);
+    return kubernetes_methods.kubernetesGetClusterUser(_config,
+        clusterId: clusterId, requestOptions: requestOptions);
   }
 
   /// To list the versions of Kubernetes available for use, the regions that support Kubernetes, and the available node
   /// sizes, send a GET request to `/v2/kubernetes/options`.
   Future<KubernetesOptions> listOptions(
       {RequestOptions? requestOptions}) async {
-    return kubernetes_methods.kubernetesListOptions(_config, requestOptions: requestOptions);
+    return kubernetes_methods.kubernetesListOptions(_config,
+        requestOptions: requestOptions);
   }
 
   /// Clusterlint helps operators conform to Kubernetes best practices around resources, security and reliability to
@@ -520,5 +527,4 @@ class KubernetesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -9,21 +9,28 @@ class ImagesPostAccountTransferDecline implements SdkJsonModel {
 
   const ImagesPostAccountTransferDecline({required this.transferId});
 
-  ImagesPostAccountTransferDecline Function({int transferId}) get copyWith => _copyWith;
+  ImagesPostAccountTransferDecline Function({int transferId}) get copyWith =>
+      _copyWith;
 
   ImagesPostAccountTransferDecline _copyWith(
-    {Object? transferId = sdkOmittedValue}
-  ) => ImagesPostAccountTransferDecline(
-    transferId: identical(transferId, sdkOmittedValue) ? this.transferId : transferId as int,
-  );
+          {Object? transferId = sdkOmittedValue}) =>
+      ImagesPostAccountTransferDecline(
+        transferId: identical(transferId, sdkOmittedValue)
+            ? this.transferId
+            : transferId as int,
+      );
 
-  factory ImagesPostAccountTransferDecline.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ImagesPostAccountTransferDecline(
-    transferId: sdkRequired<int>((json['transfer_id'] as num?)?.toInt(), 'transfer_id'),
-  ), json);
+  factory ImagesPostAccountTransferDecline.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImagesPostAccountTransferDecline(
+            transferId: sdkRequired<int>(
+                (json['transfer_id'] as num?)?.toInt(), 'transfer_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'transfer_id': transferId,
-  };
+        'transfer_id': transferId,
+      };
 }

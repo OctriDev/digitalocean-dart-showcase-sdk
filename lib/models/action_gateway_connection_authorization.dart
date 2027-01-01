@@ -8,15 +8,19 @@ part of 'action_gateway_connection.dart';
 class ConnectionAuthorization implements SdkJsonModel {
   /// Currently always `requires_authorization`.
   final ConnectionAuthorizationStatus? status;
+
   /// Browser URL, on a DigitalOcean Cloud origin, where the user authorizes the connection.
   final String? connectUrl;
+
   /// Verification code issued with `connect_url`.
   final String? verificationCode;
+
   /// When the authorization expires. The link can stop working earlier; if the connection becomes expired, create it
   /// again for a new link.
   final String? expiresAt;
 
-  const ConnectionAuthorization({this.status, this.connectUrl, this.verificationCode, this.expiresAt});
+  const ConnectionAuthorization(
+      {this.status, this.connectUrl, this.verificationCode, this.expiresAt});
 
   ConnectionAuthorization Function({
     ConnectionAuthorizationStatus? status,
@@ -30,28 +34,43 @@ class ConnectionAuthorization implements SdkJsonModel {
     Object? connectUrl = sdkOmittedValue,
     Object? verificationCode = sdkOmittedValue,
     Object? expiresAt = sdkOmittedValue,
-  }) => ConnectionAuthorization(
-    status: identical(status, sdkOmittedValue) ? this.status : status as ConnectionAuthorizationStatus?,
-    connectUrl: identical(connectUrl, sdkOmittedValue) ? this.connectUrl : connectUrl as String?,
-    verificationCode: identical(
-      verificationCode,
-      sdkOmittedValue,
-    ) ? this.verificationCode : verificationCode as String?,
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-  );
+  }) =>
+      ConnectionAuthorization(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ConnectionAuthorizationStatus?,
+        connectUrl: identical(connectUrl, sdkOmittedValue)
+            ? this.connectUrl
+            : connectUrl as String?,
+        verificationCode: identical(
+          verificationCode,
+          sdkOmittedValue,
+        )
+            ? this.verificationCode
+            : verificationCode as String?,
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+      );
 
-  factory ConnectionAuthorization.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionAuthorization(
-    status: json['status'] != null ? ConnectionAuthorizationStatus.fromJson(json['status'] as String) : null,
-    connectUrl: json['connect_url'] as String?,
-    verificationCode: json['verification_code'] as String?,
-    expiresAt: json['expires_at'] as String?,
-  ), json);
+  factory ConnectionAuthorization.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionAuthorization(
+            status: json['status'] != null
+                ? ConnectionAuthorizationStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            connectUrl: json['connect_url'] as String?,
+            verificationCode: json['verification_code'] as String?,
+            expiresAt: json['expires_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-    if (connectUrl case final value?) 'connect_url': value,
-    if (verificationCode case final value?) 'verification_code': value,
-    if (expiresAt case final value?) 'expires_at': value,
-  };
+        if (status case final value?) 'status': value.toJson(),
+        if (connectUrl case final value?) 'connect_url': value,
+        if (verificationCode case final value?) 'verification_code': value,
+        if (expiresAt case final value?) 'expires_at': value,
+      };
 }

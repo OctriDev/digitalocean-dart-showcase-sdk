@@ -6,16 +6,21 @@ part of 'apps_app.dart';
 class AppStaticSiteSpecCors implements SdkJsonModel {
   /// The set of allowed CORS origins.
   final List<AppsStringMatch>? allowOrigins;
+
   /// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
   final List<String>? allowMethods;
+
   /// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
   final List<String>? allowHeaders;
+
   /// The set of HTTP response headers that browsers are allowed to access. This configures the
   /// `Access-Control-Expose-Headers` header.
   final List<String>? exposeHeaders;
+
   /// An optional duration specifying how long browsers can cache the results of a preflight request. This configures
   /// the `Access-Control-Max-Age` header.
   final String? maxAge;
+
   /// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode
   /// is include. This configures the `Access-Control-Allow-Credentials` header.
   final bool? allowCredentials;
@@ -45,35 +50,59 @@ class AppStaticSiteSpecCors implements SdkJsonModel {
     Object? exposeHeaders = sdkOmittedValue,
     Object? maxAge = sdkOmittedValue,
     Object? allowCredentials = sdkOmittedValue,
-  }) => AppStaticSiteSpecCors(
-    allowOrigins: identical(allowOrigins, sdkOmittedValue) ? this.allowOrigins : allowOrigins as List<AppsStringMatch>?,
-    allowMethods: identical(allowMethods, sdkOmittedValue) ? this.allowMethods : allowMethods as List<String>?,
-    allowHeaders: identical(allowHeaders, sdkOmittedValue) ? this.allowHeaders : allowHeaders as List<String>?,
-    exposeHeaders: identical(exposeHeaders, sdkOmittedValue) ? this.exposeHeaders : exposeHeaders as List<String>?,
-    maxAge: identical(maxAge, sdkOmittedValue) ? this.maxAge : maxAge as String?,
-    allowCredentials: identical(allowCredentials, sdkOmittedValue) ? this.allowCredentials : allowCredentials as bool?,
-  );
+  }) =>
+      AppStaticSiteSpecCors(
+        allowOrigins: identical(allowOrigins, sdkOmittedValue)
+            ? this.allowOrigins
+            : allowOrigins as List<AppsStringMatch>?,
+        allowMethods: identical(allowMethods, sdkOmittedValue)
+            ? this.allowMethods
+            : allowMethods as List<String>?,
+        allowHeaders: identical(allowHeaders, sdkOmittedValue)
+            ? this.allowHeaders
+            : allowHeaders as List<String>?,
+        exposeHeaders: identical(exposeHeaders, sdkOmittedValue)
+            ? this.exposeHeaders
+            : exposeHeaders as List<String>?,
+        maxAge: identical(maxAge, sdkOmittedValue)
+            ? this.maxAge
+            : maxAge as String?,
+        allowCredentials: identical(allowCredentials, sdkOmittedValue)
+            ? this.allowCredentials
+            : allowCredentials as bool?,
+      );
 
-  factory AppStaticSiteSpecCors.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppStaticSiteSpecCors(
-    allowOrigins: (json['allow_origins'] as List?)?.map(
-      (e) => AppsStringMatch.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    allowMethods: (json['allow_methods'] as List?)?.map((e) => e as String).toList(),
-    allowHeaders: (json['allow_headers'] as List?)?.map((e) => e as String).toList(),
-    exposeHeaders: (json['expose_headers'] as List?)?.map((e) => e as String).toList(),
-    maxAge: json['max_age'] as String?,
-    allowCredentials: json['allow_credentials'] as bool?,
-  ), json);
+  factory AppStaticSiteSpecCors.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppStaticSiteSpecCors(
+            allowOrigins: (json['allow_origins'] as List?)
+                ?.map(
+                    (e) => AppsStringMatch.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            allowMethods: (json['allow_methods'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            allowHeaders: (json['allow_headers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            exposeHeaders: (json['expose_headers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            maxAge: json['max_age'] as String?,
+            allowCredentials: json['allow_credentials'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowOrigins case final value?) 'allow_origins': value.map((item) => item.toJson()).toList(),
-    if (allowMethods case final value?) 'allow_methods': value,
-    if (allowHeaders case final value?) 'allow_headers': value,
-    if (exposeHeaders case final value?) 'expose_headers': value,
-    if (maxAge case final value?) 'max_age': value,
-    if (allowCredentials case final value?) 'allow_credentials': value,
-  };
+        if (allowOrigins case final value?)
+          'allow_origins': value.map((item) => item.toJson()).toList(),
+        if (allowMethods case final value?) 'allow_methods': value,
+        if (allowHeaders case final value?) 'allow_headers': value,
+        if (exposeHeaders case final value?) 'expose_headers': value,
+        if (maxAge case final value?) 'max_age': value,
+        if (allowCredentials case final value?) 'allow_credentials': value,
+      };
 }
 
 class AppStaticSiteSpec implements SdkJsonModel {
@@ -84,35 +113,47 @@ class AppStaticSiteSpec implements SdkJsonModel {
   final AppsGitlabSourceSpec? gitlab;
   final AppsBitbucketSourceSpec? bitbucket;
   final AppsImageSourceSpec? image;
+
   /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this component.
   /// Otherwise, App Platform will attempt to build it using buildpacks.
   final String? dockerfilePath;
+
   /// An optional build command to run while building this component from source.
   final String? buildCommand;
+
   /// An optional run command to override the component's default.
   final String? runCommand;
+
   /// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
   /// build context. Must be relative to the root of the repo.
   final String? sourceDir;
+
   /// A list of environment variables made available to the component.
   final List<AppVariableDefinition>? envs;
+
   /// An environment slug describing the type of this app. For a full list, please refer to [the product
   /// documentation](https://docs.digitalocean.com/products/app-platform/).
   final String? environmentSlug;
+
   /// A list of configured log forwarding destinations.
   final List<AppLogDestinationDefinition>? logDestinations;
+
   /// The name of the index document to use when serving this static site. Default: index.html
   final String? indexDocument;
+
   /// The name of the error document to use when serving this static site. Default: 404.html. If no such file exists
   /// within the built assets, App Platform will supply one.
   final String? errorDocument;
+
   /// The name of the document to use as the fallback for any requests to documents that are not found when serving this
   /// static site. Only 1 of `catchall_document` or `error_document` can be set.
   final String? catchallDocument;
+
   /// An optional path to where the built assets will be located, relative to the build context. If not set, App
   /// Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
   final String? outputDir;
   final AppsCorsPolicy? cors;
+
   /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
   final List<AppRouteSpec>? routes;
 
@@ -180,80 +221,144 @@ class AppStaticSiteSpec implements SdkJsonModel {
     Object? outputDir = sdkOmittedValue,
     Object? cors = sdkOmittedValue,
     Object? routes = sdkOmittedValue,
-  }) => AppStaticSiteSpec(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    git: identical(git, sdkOmittedValue) ? this.git : git as AppsGitSourceSpec?,
-    github: identical(github, sdkOmittedValue) ? this.github : github as AppsGithubSourceSpec?,
-    gitlab: identical(gitlab, sdkOmittedValue) ? this.gitlab : gitlab as AppsGitlabSourceSpec?,
-    bitbucket: identical(bitbucket, sdkOmittedValue) ? this.bitbucket : bitbucket as AppsBitbucketSourceSpec?,
-    image: identical(image, sdkOmittedValue) ? this.image : image as AppsImageSourceSpec?,
-    dockerfilePath: identical(dockerfilePath, sdkOmittedValue) ? this.dockerfilePath : dockerfilePath as String?,
-    buildCommand: identical(buildCommand, sdkOmittedValue) ? this.buildCommand : buildCommand as String?,
-    runCommand: identical(runCommand, sdkOmittedValue) ? this.runCommand : runCommand as String?,
-    sourceDir: identical(sourceDir, sdkOmittedValue) ? this.sourceDir : sourceDir as String?,
-    envs: identical(envs, sdkOmittedValue) ? this.envs : envs as List<AppVariableDefinition>?,
-    environmentSlug: identical(environmentSlug, sdkOmittedValue) ? this.environmentSlug : environmentSlug as String?,
-    logDestinations: identical(
-      logDestinations,
-      sdkOmittedValue,
-    ) ? this.logDestinations : logDestinations as List<AppLogDestinationDefinition>?,
-    indexDocument: identical(indexDocument, sdkOmittedValue) ? this.indexDocument : indexDocument as String?,
-    errorDocument: identical(errorDocument, sdkOmittedValue) ? this.errorDocument : errorDocument as String?,
-    catchallDocument: identical(
-      catchallDocument,
-      sdkOmittedValue,
-    ) ? this.catchallDocument : catchallDocument as String?,
-    outputDir: identical(outputDir, sdkOmittedValue) ? this.outputDir : outputDir as String?,
-    cors: identical(cors, sdkOmittedValue) ? this.cors : cors as AppsCorsPolicy?,
-    routes: identical(routes, sdkOmittedValue) ? this.routes : routes as List<AppRouteSpec>?,
-  );
+  }) =>
+      AppStaticSiteSpec(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        git: identical(git, sdkOmittedValue)
+            ? this.git
+            : git as AppsGitSourceSpec?,
+        github: identical(github, sdkOmittedValue)
+            ? this.github
+            : github as AppsGithubSourceSpec?,
+        gitlab: identical(gitlab, sdkOmittedValue)
+            ? this.gitlab
+            : gitlab as AppsGitlabSourceSpec?,
+        bitbucket: identical(bitbucket, sdkOmittedValue)
+            ? this.bitbucket
+            : bitbucket as AppsBitbucketSourceSpec?,
+        image: identical(image, sdkOmittedValue)
+            ? this.image
+            : image as AppsImageSourceSpec?,
+        dockerfilePath: identical(dockerfilePath, sdkOmittedValue)
+            ? this.dockerfilePath
+            : dockerfilePath as String?,
+        buildCommand: identical(buildCommand, sdkOmittedValue)
+            ? this.buildCommand
+            : buildCommand as String?,
+        runCommand: identical(runCommand, sdkOmittedValue)
+            ? this.runCommand
+            : runCommand as String?,
+        sourceDir: identical(sourceDir, sdkOmittedValue)
+            ? this.sourceDir
+            : sourceDir as String?,
+        envs: identical(envs, sdkOmittedValue)
+            ? this.envs
+            : envs as List<AppVariableDefinition>?,
+        environmentSlug: identical(environmentSlug, sdkOmittedValue)
+            ? this.environmentSlug
+            : environmentSlug as String?,
+        logDestinations: identical(
+          logDestinations,
+          sdkOmittedValue,
+        )
+            ? this.logDestinations
+            : logDestinations as List<AppLogDestinationDefinition>?,
+        indexDocument: identical(indexDocument, sdkOmittedValue)
+            ? this.indexDocument
+            : indexDocument as String?,
+        errorDocument: identical(errorDocument, sdkOmittedValue)
+            ? this.errorDocument
+            : errorDocument as String?,
+        catchallDocument: identical(
+          catchallDocument,
+          sdkOmittedValue,
+        )
+            ? this.catchallDocument
+            : catchallDocument as String?,
+        outputDir: identical(outputDir, sdkOmittedValue)
+            ? this.outputDir
+            : outputDir as String?,
+        cors: identical(cors, sdkOmittedValue)
+            ? this.cors
+            : cors as AppsCorsPolicy?,
+        routes: identical(routes, sdkOmittedValue)
+            ? this.routes
+            : routes as List<AppRouteSpec>?,
+      );
 
-  factory AppStaticSiteSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppStaticSiteSpec(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    git: json['git'] != null ? AppsGitSourceSpec.fromJson(json['git'] as Map<String, dynamic>) : null,
-    github: json['github'] != null ? AppsGithubSourceSpec.fromJson(json['github'] as Map<String, dynamic>) : null,
-    gitlab: json['gitlab'] != null ? AppsGitlabSourceSpec.fromJson(json['gitlab'] as Map<String, dynamic>) : null,
-    bitbucket: json['bitbucket'] != null ? AppsBitbucketSourceSpec.fromJson(
-      json['bitbucket'] as Map<String, dynamic>
-    ) : null,
-    image: json['image'] != null ? AppsImageSourceSpec.fromJson(json['image'] as Map<String, dynamic>) : null,
-    dockerfilePath: json['dockerfile_path'] as String?,
-    buildCommand: json['build_command'] as String?,
-    runCommand: json['run_command'] as String?,
-    sourceDir: json['source_dir'] as String?,
-    envs: (json['envs'] as List?)?.map((e) => AppVariableDefinition.fromJson(e as Map<String, dynamic>)).toList(),
-    environmentSlug: json['environment_slug'] as String?,
-    logDestinations: (json['log_destinations'] as List?)?.map(
-      (e) => AppLogDestinationDefinition.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    indexDocument: json['index_document'] as String?,
-    errorDocument: json['error_document'] as String?,
-    catchallDocument: json['catchall_document'] as String?,
-    outputDir: json['output_dir'] as String?,
-    cors: json['cors'] != null ? AppsCorsPolicy.fromJson(json['cors'] as Map<String, dynamic>) : null,
-    routes: (json['routes'] as List?)?.map((e) => AppRouteSpec.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AppStaticSiteSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppStaticSiteSpec(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            git: json['git'] != null
+                ? AppsGitSourceSpec.fromJson(
+                    json['git'] as Map<String, dynamic>)
+                : null,
+            github: json['github'] != null
+                ? AppsGithubSourceSpec.fromJson(
+                    json['github'] as Map<String, dynamic>)
+                : null,
+            gitlab: json['gitlab'] != null
+                ? AppsGitlabSourceSpec.fromJson(
+                    json['gitlab'] as Map<String, dynamic>)
+                : null,
+            bitbucket: json['bitbucket'] != null
+                ? AppsBitbucketSourceSpec.fromJson(
+                    json['bitbucket'] as Map<String, dynamic>)
+                : null,
+            image: json['image'] != null
+                ? AppsImageSourceSpec.fromJson(
+                    json['image'] as Map<String, dynamic>)
+                : null,
+            dockerfilePath: json['dockerfile_path'] as String?,
+            buildCommand: json['build_command'] as String?,
+            runCommand: json['run_command'] as String?,
+            sourceDir: json['source_dir'] as String?,
+            envs: (json['envs'] as List?)
+                ?.map((e) =>
+                    AppVariableDefinition.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            environmentSlug: json['environment_slug'] as String?,
+            logDestinations: (json['log_destinations'] as List?)
+                ?.map((e) => AppLogDestinationDefinition.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            indexDocument: json['index_document'] as String?,
+            errorDocument: json['error_document'] as String?,
+            catchallDocument: json['catchall_document'] as String?,
+            outputDir: json['output_dir'] as String?,
+            cors: json['cors'] != null
+                ? AppsCorsPolicy.fromJson(json['cors'] as Map<String, dynamic>)
+                : null,
+            routes: (json['routes'] as List?)
+                ?.map((e) => AppRouteSpec.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (git case final value?) 'git': value.toJson(),
-    if (github case final value?) 'github': value.toJson(),
-    if (gitlab case final value?) 'gitlab': value.toJson(),
-    if (bitbucket case final value?) 'bitbucket': value.toJson(),
-    if (image case final value?) 'image': value.toJson(),
-    if (dockerfilePath case final value?) 'dockerfile_path': value,
-    if (buildCommand case final value?) 'build_command': value,
-    if (runCommand case final value?) 'run_command': value,
-    if (sourceDir case final value?) 'source_dir': value,
-    if (envs case final value?) 'envs': value.map((item) => item.toJson()).toList(),
-    if (environmentSlug case final value?) 'environment_slug': value,
-    if (logDestinations case final value?) 'log_destinations': value.map((item) => item.toJson()).toList(),
-    if (indexDocument case final value?) 'index_document': value,
-    if (errorDocument case final value?) 'error_document': value,
-    if (catchallDocument case final value?) 'catchall_document': value,
-    if (outputDir case final value?) 'output_dir': value,
-    if (cors case final value?) 'cors': value.toJson(),
-    if (routes case final value?) 'routes': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        if (git case final value?) 'git': value.toJson(),
+        if (github case final value?) 'github': value.toJson(),
+        if (gitlab case final value?) 'gitlab': value.toJson(),
+        if (bitbucket case final value?) 'bitbucket': value.toJson(),
+        if (image case final value?) 'image': value.toJson(),
+        if (dockerfilePath case final value?) 'dockerfile_path': value,
+        if (buildCommand case final value?) 'build_command': value,
+        if (runCommand case final value?) 'run_command': value,
+        if (sourceDir case final value?) 'source_dir': value,
+        if (envs case final value?)
+          'envs': value.map((item) => item.toJson()).toList(),
+        if (environmentSlug case final value?) 'environment_slug': value,
+        if (logDestinations case final value?)
+          'log_destinations': value.map((item) => item.toJson()).toList(),
+        if (indexDocument case final value?) 'index_document': value,
+        if (errorDocument case final value?) 'error_document': value,
+        if (catchallDocument case final value?) 'catchall_document': value,
+        if (outputDir case final value?) 'output_dir': value,
+        if (cors case final value?) 'cors': value.toJson(),
+        if (routes case final value?)
+          'routes': value.map((item) => item.toJson()).toList(),
+      };
 }

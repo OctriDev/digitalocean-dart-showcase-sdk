@@ -8,7 +8,8 @@ class AgentConfigCredentialSlot implements SdkJsonModel {
   final AgentConfigCredentialSlotSource? source;
   final String? provider;
 
-  const AgentConfigCredentialSlot({required this.name, this.source, this.provider});
+  const AgentConfigCredentialSlot(
+      {required this.name, this.source, this.provider});
 
   AgentConfigCredentialSlot Function({
     String name,
@@ -20,22 +21,33 @@ class AgentConfigCredentialSlot implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? source = sdkOmittedValue,
     Object? provider = sdkOmittedValue,
-  }) => AgentConfigCredentialSlot(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    source: identical(source, sdkOmittedValue) ? this.source : source as AgentConfigCredentialSlotSource?,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String?,
-  );
+  }) =>
+      AgentConfigCredentialSlot(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        source: identical(source, sdkOmittedValue)
+            ? this.source
+            : source as AgentConfigCredentialSlotSource?,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String?,
+      );
 
-  factory AgentConfigCredentialSlot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AgentConfigCredentialSlot(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    source: json['source'] != null ? AgentConfigCredentialSlotSource.fromJson(json['source'] as String) : null,
-    provider: json['provider'] as String?,
-  ), json);
+  factory AgentConfigCredentialSlot.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AgentConfigCredentialSlot(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            source: json['source'] != null
+                ? AgentConfigCredentialSlotSource.fromJson(
+                    json['source'] as String)
+                : null,
+            provider: json['provider'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (source case final value?) 'source': value.toJson(),
-    if (provider case final value?) 'provider': value,
-  };
+        'name': name,
+        if (source case final value?) 'source': value.toJson(),
+        if (provider case final value?) 'provider': value,
+      };
 }

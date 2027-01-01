@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class AppsNamespace {
   final ClientConfig _config;
   AppsNamespace(ClientConfig config) : _config = config;
+
   /// List all apps on your account. Information about the current active deployment as well as any in progress ones
   /// will also be included for each app.
   Future<AppsResponse> list(
@@ -43,7 +44,8 @@ class AppsNamespace {
   /// needed, be sure to back up your app specification so that you may re-create it at a later time.
   Future<AppsDeleteAppResponse> delete(
       {required String id, RequestOptions? requestOptions}) async {
-    return apps_methods.appsDelete(_config, id: id, requestOptions: requestOptions);
+    return apps_methods.appsDelete(_config,
+        id: id, requestOptions: requestOptions);
   }
 
   /// Retrieve details about an existing app by either its ID or name. To retrieve an app by its name, do not include an
@@ -53,7 +55,8 @@ class AppsNamespace {
       {required String id,
       String? name,
       RequestOptions? requestOptions}) async {
-    return apps_methods.appsGet(_config, id: id, name: name, requestOptions: requestOptions);
+    return apps_methods.appsGet(_config,
+        id: id, name: name, requestOptions: requestOptions);
   }
 
   /// Update an existing app by submitting a new app specification. For documentation on app specifications (`AppSpec`
@@ -82,7 +85,8 @@ class AppsNamespace {
       {required String appId,
       List<String>? components,
       RequestOptions? requestOptions}) async {
-    return apps_methods.appsRestart(_config, appId: appId, components: components, requestOptions: requestOptions);
+    return apps_methods.appsRestart(_config,
+        appId: appId, components: components, requestOptions: requestOptions);
   }
 
   /// Retrieve the logs of the active deployment if one exists. The response will include links to either real-time logs
@@ -128,7 +132,8 @@ class AppsNamespace {
   /// changes or develop scripts that rely on their persistence.
   Future<AppInstances> getInstances(
       {required String appId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetInstances(_config, appId: appId, requestOptions: requestOptions);
+    return apps_methods.appsGetInstances(_config,
+        appId: appId, requestOptions: requestOptions);
   }
 
   /// Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
@@ -396,7 +401,8 @@ class AppsNamespace {
       {required String appId,
       required String eventId,
       RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetEvent(_config, appId: appId, eventId: eventId, requestOptions: requestOptions);
+    return apps_methods.appsGetEvent(_config,
+        appId: appId, eventId: eventId, requestOptions: requestOptions);
   }
 
   /// Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event to
@@ -407,7 +413,8 @@ class AppsNamespace {
       {required String appId,
       required String eventId,
       RequestOptions? requestOptions}) async {
-    return apps_methods.appsCancelEvent(_config, appId: appId, eventId: eventId, requestOptions: requestOptions);
+    return apps_methods.appsCancelEvent(_config,
+        appId: appId, eventId: eventId, requestOptions: requestOptions);
   }
 
   /// Retrieve the logs of an autoscaling event for an app.
@@ -432,13 +439,15 @@ class AppsNamespace {
   /// List all instance sizes for `service`, `worker`, and `job` components.
   Future<AppsListInstanceSizesResponse> listInstanceSizes(
       {RequestOptions? requestOptions}) async {
-    return apps_methods.appsListInstanceSizes(_config, requestOptions: requestOptions);
+    return apps_methods.appsListInstanceSizes(_config,
+        requestOptions: requestOptions);
   }
 
   /// Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
   Future<AppsGetInstanceSizeResponse> getInstanceSize(
       {required String slug, RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetInstanceSize(_config, slug: slug, requestOptions: requestOptions);
+    return apps_methods.appsGetInstanceSize(_config,
+        slug: slug, requestOptions: requestOptions);
   }
 
   /// Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose a
@@ -447,7 +456,8 @@ class AppsNamespace {
   /// List all regions supported by App Platform.
   Future<AppsListRegionsResponse> listRegions(
       {RequestOptions? requestOptions}) async {
-    return apps_methods.appsListRegions(_config, requestOptions: requestOptions);
+    return apps_methods.appsListRegions(_config,
+        requestOptions: requestOptions);
   }
 
   /// To propose and validate a spec for a new or existing app, send a POST request to the `/v2/apps/propose` endpoint.
@@ -457,14 +467,16 @@ class AppsNamespace {
       {required AppSpecRequest spec,
       String? appId,
       RequestOptions? requestOptions}) async {
-    return apps_methods.appsValidateAppSpec(_config, spec: spec, appId: appId, requestOptions: requestOptions);
+    return apps_methods.appsValidateAppSpec(_config,
+        spec: spec, appId: appId, requestOptions: requestOptions);
   }
 
   /// List alerts associated to the app and any components. This includes configuration information about the alerts
   /// including emails, slack webhooks, and triggering events or conditions.
   Future<AppsListAlertsResponse> listAlerts(
       {required String appId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsListAlerts(_config, appId: appId, requestOptions: requestOptions);
+    return apps_methods.appsListAlerts(_config,
+        appId: appId, requestOptions: requestOptions);
   }
 
   /// Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
@@ -528,14 +540,16 @@ class AppsNamespace {
   /// Commit an app rollback. This action permanently applies the rollback and unpins the app to resume new deployments.
   Future<void> commitRollback(
       {required String appId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsCommitRollback(_config, appId: appId, requestOptions: requestOptions);
+    return apps_methods.appsCommitRollback(_config,
+        appId: appId, requestOptions: requestOptions);
   }
 
   /// Revert an app rollback. This action reverts the active rollback by creating a new deployment from the latest app
   /// spec prior to the rollback and unpins the app to resume new deployments.
   Future<AppsDeploymentResponse> revertRollback(
       {required String appId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsRevertRollback(_config, appId: appId, requestOptions: requestOptions);
+    return apps_methods.appsRevertRollback(_config,
+        appId: appId, requestOptions: requestOptions);
   }
 
   /// Retrieve daily bandwidth usage metrics for a single app.
@@ -543,7 +557,8 @@ class AppsNamespace {
       {required String appId,
       String? date,
       RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetMetricsBandwidthDaily(_config, appId: appId, date: date, requestOptions: requestOptions);
+    return apps_methods.appsGetMetricsBandwidthDaily(_config,
+        appId: appId, date: date, requestOptions: requestOptions);
   }
 
   /// Retrieve daily bandwidth usage metrics for multiple apps.
@@ -562,7 +577,7 @@ class AppsNamespace {
   /// Retrieve information like health status, cpu and memory utilization of app components.
   Future<AppHealthResponse> getHealth(
       {required String appId, RequestOptions? requestOptions}) async {
-    return apps_methods.appsGetHealth(_config, appId: appId, requestOptions: requestOptions);
+    return apps_methods.appsGetHealth(_config,
+        appId: appId, requestOptions: requestOptions);
   }
-
 }

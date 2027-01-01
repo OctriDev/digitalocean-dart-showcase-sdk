@@ -6,6 +6,7 @@ part of 'shared.dart';
 class DiskInfoSize implements SdkJsonModel {
   /// The amount of space allocated to the disk.
   final int? amount;
+
   /// The unit of measure for the disk size.
   final String? unit;
 
@@ -13,21 +14,26 @@ class DiskInfoSize implements SdkJsonModel {
 
   DiskInfoSize Function({int? amount, String? unit}) get copyWith => _copyWith;
 
-  DiskInfoSize _copyWith({Object? amount = sdkOmittedValue, Object? unit = sdkOmittedValue}) => DiskInfoSize(
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as int?,
-    unit: identical(unit, sdkOmittedValue) ? this.unit : unit as String?,
-  );
+  DiskInfoSize _copyWith(
+          {Object? amount = sdkOmittedValue, Object? unit = sdkOmittedValue}) =>
+      DiskInfoSize(
+        amount:
+            identical(amount, sdkOmittedValue) ? this.amount : amount as int?,
+        unit: identical(unit, sdkOmittedValue) ? this.unit : unit as String?,
+      );
 
-  factory DiskInfoSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DiskInfoSize(
-    amount: (json['amount'] as num?)?.toInt(),
-    unit: json['unit'] as String?,
-  ), json);
+  factory DiskInfoSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DiskInfoSize(
+        amount: (json['amount'] as num?)?.toInt(),
+        unit: json['unit'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (amount case final value?) 'amount': value,
-    if (unit case final value?) 'unit': value,
-  };
+        if (amount case final value?) 'amount': value,
+        if (unit case final value?) 'unit': value,
+      };
 }
 
 class DiskInfo implements SdkJsonModel {
@@ -38,21 +44,34 @@ class DiskInfo implements SdkJsonModel {
 
   const DiskInfo({this.type, this.size});
 
-  DiskInfo Function({DiskInfoType? type, DiskInfoSize? size}) get copyWith => _copyWith;
+  DiskInfo Function({DiskInfoType? type, DiskInfoSize? size}) get copyWith =>
+      _copyWith;
 
-  DiskInfo _copyWith({Object? type = sdkOmittedValue, Object? size = sdkOmittedValue}) => DiskInfo(
-    type: identical(type, sdkOmittedValue) ? this.type : type as DiskInfoType?,
-    size: identical(size, sdkOmittedValue) ? this.size : size as DiskInfoSize?,
-  );
+  DiskInfo _copyWith(
+          {Object? type = sdkOmittedValue, Object? size = sdkOmittedValue}) =>
+      DiskInfo(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as DiskInfoType?,
+        size: identical(size, sdkOmittedValue)
+            ? this.size
+            : size as DiskInfoSize?,
+      );
 
-  factory DiskInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DiskInfo(
-    type: json['type'] != null ? DiskInfoType.fromJson(json['type'] as String) : null,
-    size: json['size'] != null ? DiskInfoSize.fromJson(json['size'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DiskInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DiskInfo(
+        type: json['type'] != null
+            ? DiskInfoType.fromJson(json['type'] as String)
+            : null,
+        size: json['size'] != null
+            ? DiskInfoSize.fromJson(json['size'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (type case final value?) 'type': value.toJson(),
-    if (size case final value?) 'size': value.toJson(),
-  };
+        if (type case final value?) 'type': value.toJson(),
+        if (size case final value?) 'size': value.toJson(),
+      };
 }

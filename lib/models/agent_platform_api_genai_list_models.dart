@@ -4,27 +4,37 @@
 part of 'agent_platform_api_genai.dart';
 
 final class GenaiListModelsUsecase {
-
   final String value;
 
   const GenaiListModelsUsecase._(this.value);
 
-  factory GenaiListModelsUsecase.fromJson(String value) => GenaiListModelsUsecase._(value);
+  factory GenaiListModelsUsecase.fromJson(String value) =>
+      GenaiListModelsUsecase._(value);
 
-  static const modelUsecaseUnknown = GenaiListModelsUsecase._('MODEL_USECASE_UNKNOWN');
-  static const modelUsecaseAgent = GenaiListModelsUsecase._('MODEL_USECASE_AGENT');
-  static const modelUsecaseFinetuned = GenaiListModelsUsecase._('MODEL_USECASE_FINETUNED');
-  static const modelUsecaseKnowledgebase = GenaiListModelsUsecase._('MODEL_USECASE_KNOWLEDGEBASE');
-  static const modelUsecaseGuardrail = GenaiListModelsUsecase._('MODEL_USECASE_GUARDRAIL');
-  static const modelUsecaseReasoning = GenaiListModelsUsecase._('MODEL_USECASE_REASONING');
-  static const modelUsecaseServerless = GenaiListModelsUsecase._('MODEL_USECASE_SERVERLESS');
+  static const modelUsecaseUnknown =
+      GenaiListModelsUsecase._('MODEL_USECASE_UNKNOWN');
+  static const modelUsecaseAgent =
+      GenaiListModelsUsecase._('MODEL_USECASE_AGENT');
+  static const modelUsecaseFinetuned =
+      GenaiListModelsUsecase._('MODEL_USECASE_FINETUNED');
+  static const modelUsecaseKnowledgebase =
+      GenaiListModelsUsecase._('MODEL_USECASE_KNOWLEDGEBASE');
+  static const modelUsecaseGuardrail =
+      GenaiListModelsUsecase._('MODEL_USECASE_GUARDRAIL');
+  static const modelUsecaseReasoning =
+      GenaiListModelsUsecase._('MODEL_USECASE_REASONING');
+  static const modelUsecaseServerless =
+      GenaiListModelsUsecase._('MODEL_USECASE_SERVERLESS');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GenaiListModelsUsecase && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GenaiListModelsUsecase && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

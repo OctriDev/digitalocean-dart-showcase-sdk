@@ -7,12 +7,16 @@ part of 'dedicated_inference.dart';
 class ModelDeploymentSpecRequest implements SdkJsonModel {
   /// Used to identify an existing deployment when updating; empty means create new.
   final String? modelId;
+
   /// Model identifier (e.g. Hugging Face slug).
   final String? modelSlug;
+
   /// Model provider.
   final ModelDeploymentSpecRequestModelProvider? modelProvider;
+
   /// Workload-specific configuration (e.g. ISL/OSL in future).
   final Map<String, dynamic>? workloadConfig;
+
   /// Accelerator configuration for this deployment.
   final List<AcceleratorConfigSpecRequest>? accelerators;
 
@@ -38,41 +42,60 @@ class ModelDeploymentSpecRequest implements SdkJsonModel {
     Object? modelProvider = sdkOmittedValue,
     Object? workloadConfig = sdkOmittedValue,
     Object? accelerators = sdkOmittedValue,
-  }) => ModelDeploymentSpecRequest(
-    modelId: identical(modelId, sdkOmittedValue) ? this.modelId : modelId as String?,
-    modelSlug: identical(modelSlug, sdkOmittedValue) ? this.modelSlug : modelSlug as String?,
-    modelProvider: identical(
-      modelProvider,
-      sdkOmittedValue,
-    ) ? this.modelProvider : modelProvider as ModelDeploymentSpecRequestModelProvider?,
-    workloadConfig: identical(
-      workloadConfig,
-      sdkOmittedValue,
-    ) ? this.workloadConfig : workloadConfig as Map<String, dynamic>?,
-    accelerators: identical(
-      accelerators,
-      sdkOmittedValue,
-    ) ? this.accelerators : accelerators as List<AcceleratorConfigSpecRequest>?,
-  );
+  }) =>
+      ModelDeploymentSpecRequest(
+        modelId: identical(modelId, sdkOmittedValue)
+            ? this.modelId
+            : modelId as String?,
+        modelSlug: identical(modelSlug, sdkOmittedValue)
+            ? this.modelSlug
+            : modelSlug as String?,
+        modelProvider: identical(
+          modelProvider,
+          sdkOmittedValue,
+        )
+            ? this.modelProvider
+            : modelProvider as ModelDeploymentSpecRequestModelProvider?,
+        workloadConfig: identical(
+          workloadConfig,
+          sdkOmittedValue,
+        )
+            ? this.workloadConfig
+            : workloadConfig as Map<String, dynamic>?,
+        accelerators: identical(
+          accelerators,
+          sdkOmittedValue,
+        )
+            ? this.accelerators
+            : accelerators as List<AcceleratorConfigSpecRequest>?,
+      );
 
-  factory ModelDeploymentSpecRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ModelDeploymentSpecRequest(
-    modelId: json['model_id'] as String?,
-    modelSlug: json['model_slug'] as String?,
-    modelProvider: json['model_provider'] != null
-      ? ModelDeploymentSpecRequestModelProvider.fromJson(json['model_provider'] as String)
-      : null,
-    workloadConfig: json['workload_config'] == null ? null : json['workload_config'] as Map<String, dynamic>,
-    accelerators: (json['accelerators'] as List?)?.map(
-      (e) => AcceleratorConfigSpecRequest.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ModelDeploymentSpecRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ModelDeploymentSpecRequest(
+            modelId: json['model_id'] as String?,
+            modelSlug: json['model_slug'] as String?,
+            modelProvider: json['model_provider'] != null
+                ? ModelDeploymentSpecRequestModelProvider.fromJson(
+                    json['model_provider'] as String)
+                : null,
+            workloadConfig: json['workload_config'] == null
+                ? null
+                : json['workload_config'] as Map<String, dynamic>,
+            accelerators: (json['accelerators'] as List?)
+                ?.map((e) => AcceleratorConfigSpecRequest.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (modelId case final value?) 'model_id': value,
-    if (modelSlug case final value?) 'model_slug': value,
-    if (modelProvider case final value?) 'model_provider': value.toJson(),
-    if (workloadConfig case final value?) 'workload_config': value,
-    if (accelerators case final value?) 'accelerators': value.map((item) => item.toJson()).toList(),
-  };
+        if (modelId case final value?) 'model_id': value,
+        if (modelSlug case final value?) 'model_slug': value,
+        if (modelProvider case final value?) 'model_provider': value.toJson(),
+        if (workloadConfig case final value?) 'workload_config': value,
+        if (accelerators case final value?)
+          'accelerators': value.map((item) => item.toJson()).toList(),
+      };
 }

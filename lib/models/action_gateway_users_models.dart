@@ -4,7 +4,6 @@
 part of 'action_gateway_users.dart';
 
 final class UsersListSort {
-
   final String value;
 
   const UsersListSort._(this.value);
@@ -18,31 +17,37 @@ final class UsersListSort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsersListSort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsersListSort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class UsersListSortDirection {
-
   final String value;
 
   const UsersListSortDirection._(this.value);
 
-  factory UsersListSortDirection.fromJson(String value) => UsersListSortDirection._(value);
+  factory UsersListSortDirection.fromJson(String value) =>
+      UsersListSortDirection._(value);
 
   static const asc = UsersListSortDirection._('asc');
   static const desc = UsersListSortDirection._('desc');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is UsersListSortDirection && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is UsersListSortDirection && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

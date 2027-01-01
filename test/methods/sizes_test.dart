@@ -2,7 +2,8 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/methods/sizes.dart' as sizes_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -16,7 +17,8 @@ void main() {
 
     test('sizesList answers 401 with its declared error body', () async {
       final example = MethodExample('sizes_list', '401');
-      await example.expectError(401, () => sizes_methods.sizesList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401, () => sizes_methods.sizesList(config, perPage: 2, page: 1));
     });
   });
 }

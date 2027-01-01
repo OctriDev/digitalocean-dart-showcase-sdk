@@ -7,15 +7,20 @@ part of 'agent_platform_api_api_deployment.dart';
 class ApiDeployment implements SdkJsonModel {
   /// Creation date / time
   final String? createdAt;
+
   /// Name
   final String? name;
   final ApiDeploymentStatus? status;
+
   /// Last modified
   final String? updatedAt;
+
   /// Access your deployed agent here
   final String? url;
+
   /// Unique id
   final String? uuid;
+
   /// - VISIBILITY_UNKNOWN: The status of the deployment is unknown
   ///  - VISIBILITY_DISABLED: The deployment is disabled and will no longer service requests
   ///  - VISIBILITY_PLAYGROUND: Deprecated: No longer a valid state
@@ -24,7 +29,14 @@ class ApiDeployment implements SdkJsonModel {
   ///    API keys
   final ApiDeploymentVisibility? visibility;
 
-  const ApiDeployment({this.createdAt, this.name, this.status, this.updatedAt, this.url, this.uuid, this.visibility});
+  const ApiDeployment(
+      {this.createdAt,
+      this.name,
+      this.status,
+      this.updatedAt,
+      this.url,
+      this.uuid,
+      this.visibility});
 
   ApiDeployment Function({
     String? createdAt,
@@ -44,65 +56,86 @@ class ApiDeployment implements SdkJsonModel {
     Object? url = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
     Object? visibility = sdkOmittedValue,
-  }) => ApiDeployment(
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiDeploymentStatus?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    visibility: identical(visibility, sdkOmittedValue) ? this.visibility : visibility as ApiDeploymentVisibility?,
-  );
+  }) =>
+      ApiDeployment(
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiDeploymentStatus?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        visibility: identical(visibility, sdkOmittedValue)
+            ? this.visibility
+            : visibility as ApiDeploymentVisibility?,
+      );
 
-  factory ApiDeployment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiDeployment(
-    createdAt: json['created_at'] as String?,
-    name: json['name'] as String?,
-    status: json['status'] != null ? ApiDeploymentStatus.fromJson(json['status'] as String) : null,
-    updatedAt: json['updated_at'] as String?,
-    url: json['url'] as String?,
-    uuid: json['uuid'] as String?,
-    visibility: json['visibility'] != null ? ApiDeploymentVisibility.fromJson(json['visibility'] as String) : null,
-  ), json);
+  factory ApiDeployment.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiDeployment(
+        createdAt: json['created_at'] as String?,
+        name: json['name'] as String?,
+        status: json['status'] != null
+            ? ApiDeploymentStatus.fromJson(json['status'] as String)
+            : null,
+        updatedAt: json['updated_at'] as String?,
+        url: json['url'] as String?,
+        uuid: json['uuid'] as String?,
+        visibility: json['visibility'] != null
+            ? ApiDeploymentVisibility.fromJson(json['visibility'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (createdAt case final value?) 'created_at': value,
-    if (name case final value?) 'name': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (updatedAt case final value?) 'updated_at': value,
-    if (url case final value?) 'url': value,
-    if (uuid case final value?) 'uuid': value,
-    if (visibility case final value?) 'visibility': value.toJson(),
-  };
+        if (createdAt case final value?) 'created_at': value,
+        if (name case final value?) 'name': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (updatedAt case final value?) 'updated_at': value,
+        if (url case final value?) 'url': value,
+        if (uuid case final value?) 'uuid': value,
+        if (visibility case final value?) 'visibility': value.toJson(),
+      };
 }
 
 final class ApiDeploymentStatus {
-
   final String value;
 
   const ApiDeploymentStatus._(this.value);
 
-  factory ApiDeploymentStatus.fromJson(String value) => ApiDeploymentStatus._(value);
+  factory ApiDeploymentStatus.fromJson(String value) =>
+      ApiDeploymentStatus._(value);
 
   static const statusUnknown = ApiDeploymentStatus._('STATUS_UNKNOWN');
-  static const statusWaitingForDeployment = ApiDeploymentStatus._('STATUS_WAITING_FOR_DEPLOYMENT');
+  static const statusWaitingForDeployment =
+      ApiDeploymentStatus._('STATUS_WAITING_FOR_DEPLOYMENT');
   static const statusDeploying = ApiDeploymentStatus._('STATUS_DEPLOYING');
   static const statusRunning = ApiDeploymentStatus._('STATUS_RUNNING');
   static const statusFailed = ApiDeploymentStatus._('STATUS_FAILED');
-  static const statusWaitingForUndeployment = ApiDeploymentStatus._('STATUS_WAITING_FOR_UNDEPLOYMENT');
+  static const statusWaitingForUndeployment =
+      ApiDeploymentStatus._('STATUS_WAITING_FOR_UNDEPLOYMENT');
   static const statusUndeploying = ApiDeploymentStatus._('STATUS_UNDEPLOYING');
-  static const statusUndeploymentFailed = ApiDeploymentStatus._('STATUS_UNDEPLOYMENT_FAILED');
+  static const statusUndeploymentFailed =
+      ApiDeploymentStatus._('STATUS_UNDEPLOYMENT_FAILED');
   static const statusDeleted = ApiDeploymentStatus._('STATUS_DELETED');
   static const statusBuilding = ApiDeploymentStatus._('STATUS_BUILDING');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiDeploymentStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiDeploymentStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// - VISIBILITY_UNKNOWN: The status of the deployment is unknown
@@ -112,25 +145,33 @@ final class ApiDeploymentStatus {
 ///  - VISIBILITY_PRIVATE: The deployment is private and will only service requests from other agents, or through API
 ///    keys
 final class ApiDeploymentVisibility {
-
   final String value;
 
   const ApiDeploymentVisibility._(this.value);
 
-  factory ApiDeploymentVisibility.fromJson(String value) => ApiDeploymentVisibility._(value);
+  factory ApiDeploymentVisibility.fromJson(String value) =>
+      ApiDeploymentVisibility._(value);
 
-  static const visibilityUnknown = ApiDeploymentVisibility._('VISIBILITY_UNKNOWN');
-  static const visibilityDisabled = ApiDeploymentVisibility._('VISIBILITY_DISABLED');
-  static const visibilityPlayground = ApiDeploymentVisibility._('VISIBILITY_PLAYGROUND');
-  static const visibilityPublic = ApiDeploymentVisibility._('VISIBILITY_PUBLIC');
-  static const visibilityPrivate = ApiDeploymentVisibility._('VISIBILITY_PRIVATE');
+  static const visibilityUnknown =
+      ApiDeploymentVisibility._('VISIBILITY_UNKNOWN');
+  static const visibilityDisabled =
+      ApiDeploymentVisibility._('VISIBILITY_DISABLED');
+  static const visibilityPlayground =
+      ApiDeploymentVisibility._('VISIBILITY_PLAYGROUND');
+  static const visibilityPublic =
+      ApiDeploymentVisibility._('VISIBILITY_PUBLIC');
+  static const visibilityPrivate =
+      ApiDeploymentVisibility._('VISIBILITY_PRIVATE');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiDeploymentVisibility && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiDeploymentVisibility && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

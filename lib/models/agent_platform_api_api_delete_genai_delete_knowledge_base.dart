@@ -10,19 +10,23 @@ class ApiDeleteKnowledgeBaseOutput implements SdkJsonModel {
 
   const ApiDeleteKnowledgeBaseOutput({this.uuid});
 
-  ApiDeleteKnowledgeBaseOutput Function({String? uuid}) get copyWith => _copyWith;
+  ApiDeleteKnowledgeBaseOutput Function({String? uuid}) get copyWith =>
+      _copyWith;
 
-  ApiDeleteKnowledgeBaseOutput _copyWith({Object? uuid = sdkOmittedValue}) => ApiDeleteKnowledgeBaseOutput(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  ApiDeleteKnowledgeBaseOutput _copyWith({Object? uuid = sdkOmittedValue}) =>
+      ApiDeleteKnowledgeBaseOutput(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
   factory ApiDeleteKnowledgeBaseOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiDeleteKnowledgeBaseOutput(
-    uuid: json['uuid'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiDeleteKnowledgeBaseOutput(
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+      };
 }

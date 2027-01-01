@@ -5,29 +5,44 @@ part of 'monitoring.dart';
 
 class SinksResponse implements SdkJsonModel {
   final Destination? destination;
+
   /// List of resources identified by their URNs.
   final List<SinkResource>? resources;
 
   const SinksResponse({this.destination, this.resources});
 
-  SinksResponse Function({Destination? destination, List<SinkResource>? resources}) get copyWith => _copyWith;
+  SinksResponse Function(
+      {Destination? destination,
+      List<SinkResource>? resources}) get copyWith => _copyWith;
 
   SinksResponse _copyWith({
     Object? destination = sdkOmittedValue,
     Object? resources = sdkOmittedValue,
-  }) => SinksResponse(
-    destination: identical(destination, sdkOmittedValue) ? this.destination : destination as Destination?,
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as List<SinkResource>?,
-  );
+  }) =>
+      SinksResponse(
+        destination: identical(destination, sdkOmittedValue)
+            ? this.destination
+            : destination as Destination?,
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as List<SinkResource>?,
+      );
 
-  factory SinksResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SinksResponse(
-    destination: json['destination'] != null ? Destination.fromJson(json['destination'] as Map<String, dynamic>) : null,
-    resources: (json['resources'] as List?)?.map((e) => SinkResource.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory SinksResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SinksResponse(
+        destination: json['destination'] != null
+            ? Destination.fromJson(json['destination'] as Map<String, dynamic>)
+            : null,
+        resources: (json['resources'] as List?)
+            ?.map((e) => SinkResource.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (destination case final value?) 'destination': value.toJson(),
-    if (resources case final value?) 'resources': value.map((item) => item.toJson()).toList(),
-  };
+        if (destination case final value?) 'destination': value.toJson(),
+        if (resources case final value?)
+          'resources': value.map((item) => item.toJson()).toList(),
+      };
 }

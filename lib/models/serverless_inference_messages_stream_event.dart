@@ -18,21 +18,32 @@ class MessagesStreamEventUsage implements SdkJsonModel {
   MessagesStreamEventUsage _copyWith({
     Object? outputTokens = sdkOmittedValue,
     Object? speed = sdkOmittedValue,
-  }) => MessagesStreamEventUsage(
-    outputTokens: identical(outputTokens, sdkOmittedValue) ? this.outputTokens : outputTokens as int?,
-    speed: identical(speed, sdkOmittedValue) ? this.speed : speed as MessagesStreamEventUsageSpeed?,
-  );
+  }) =>
+      MessagesStreamEventUsage(
+        outputTokens: identical(outputTokens, sdkOmittedValue)
+            ? this.outputTokens
+            : outputTokens as int?,
+        speed: identical(speed, sdkOmittedValue)
+            ? this.speed
+            : speed as MessagesStreamEventUsageSpeed?,
+      );
 
-  factory MessagesStreamEventUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesStreamEventUsage(
-    outputTokens: (json['output_tokens'] as num?)?.toInt(),
-    speed: json['speed'] != null ? MessagesStreamEventUsageSpeed.fromJson(json['speed'] as String) : null,
-  ), json);
+  factory MessagesStreamEventUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesStreamEventUsage(
+            outputTokens: (json['output_tokens'] as num?)?.toInt(),
+            speed: json['speed'] != null
+                ? MessagesStreamEventUsageSpeed.fromJson(
+                    json['speed'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (outputTokens case final value?) 'output_tokens': value,
-    if (speed case final value?) 'speed': value.toJson(),
-  };
+        if (outputTokens case final value?) 'output_tokens': value,
+        if (speed case final value?) 'speed': value.toJson(),
+      };
 }
 
 /// One server-sent event (SSE) JSON payload when `stream` is true. Each event line contains a JSON object after the
@@ -40,18 +51,29 @@ class MessagesStreamEventUsage implements SdkJsonModel {
 class MessagesStreamEvent implements SdkJsonModel {
   /// SSE event type.
   final MessagesStreamEventType type;
+
   /// Present on `message_start`; initial message metadata.
   final Map<String, Object?>? message;
+
   /// Index of the content block this event refers to.
   final int? index;
+
   /// Present on `content_block_start`.
   final Map<String, Object?>? contentBlock;
+
   /// Present on `content_block_delta` and `message_delta`.
   final Map<String, Object?>? delta;
+
   /// Streamed usage (for example on `message_delta`).
   final MessagesStreamEventUsage? usage;
 
-  const MessagesStreamEvent({required this.type, this.message, this.index, this.contentBlock, this.delta, this.usage});
+  const MessagesStreamEvent(
+      {required this.type,
+      this.message,
+      this.index,
+      this.contentBlock,
+      this.delta,
+      this.usage});
 
   MessagesStreamEvent Function({
     MessagesStreamEventType type,
@@ -69,40 +91,62 @@ class MessagesStreamEvent implements SdkJsonModel {
     Object? contentBlock = sdkOmittedValue,
     Object? delta = sdkOmittedValue,
     Object? usage = sdkOmittedValue,
-  }) => MessagesStreamEvent(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesStreamEventType,
-    message: identical(message, sdkOmittedValue) ? this.message : message as Map<String, Object?>?,
-    index: identical(index, sdkOmittedValue) ? this.index : index as int?,
-    contentBlock: identical(contentBlock, sdkOmittedValue) ? this.contentBlock : contentBlock as Map<String, Object?>?,
-    delta: identical(delta, sdkOmittedValue) ? this.delta : delta as Map<String, Object?>?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as MessagesStreamEventUsage?,
-  );
+  }) =>
+      MessagesStreamEvent(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesStreamEventType,
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as Map<String, Object?>?,
+        index: identical(index, sdkOmittedValue) ? this.index : index as int?,
+        contentBlock: identical(contentBlock, sdkOmittedValue)
+            ? this.contentBlock
+            : contentBlock as Map<String, Object?>?,
+        delta: identical(delta, sdkOmittedValue)
+            ? this.delta
+            : delta as Map<String, Object?>?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as MessagesStreamEventUsage?,
+      );
 
-  factory MessagesStreamEvent.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MessagesStreamEvent(
-    type: sdkRequired<MessagesStreamEventType>(
-      json['type'] != null ? MessagesStreamEventType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    message: json['message'] == null
-      ? null
-      : Map<String, dynamic>.from(json['message'] as Map).map((key, value) => MapEntry(key, value)),
-    index: (json['index'] as num?)?.toInt(),
-    contentBlock: json['content_block'] == null
-      ? null
-      : Map<String, dynamic>.from(json['content_block'] as Map).map((key, value) => MapEntry(key, value)),
-    delta: json['delta'] == null
-      ? null
-      : Map<String, dynamic>.from(json['delta'] as Map).map((key, value) => MapEntry(key, value)),
-    usage: json['usage'] != null ? MessagesStreamEventUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-  ), json);
+  factory MessagesStreamEvent.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MessagesStreamEvent(
+            type: sdkRequired<MessagesStreamEventType>(
+              json['type'] != null
+                  ? MessagesStreamEventType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            message: json['message'] == null
+                ? null
+                : Map<String, dynamic>.from(json['message'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            index: (json['index'] as num?)?.toInt(),
+            contentBlock: json['content_block'] == null
+                ? null
+                : Map<String, dynamic>.from(json['content_block'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            delta: json['delta'] == null
+                ? null
+                : Map<String, dynamic>.from(json['delta'] as Map)
+                    .map((key, value) => MapEntry(key, value)),
+            usage: json['usage'] != null
+                ? MessagesStreamEventUsage.fromJson(
+                    json['usage'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (message case final value?) 'message': value,
-    if (index case final value?) 'index': value,
-    if (contentBlock case final value?) 'content_block': value,
-    if (delta case final value?) 'delta': value,
-    if (usage case final value?) 'usage': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (message case final value?) 'message': value,
+        if (index case final value?) 'index': value,
+        if (contentBlock case final value?) 'content_block': value,
+        if (delta case final value?) 'delta': value,
+        if (usage case final value?) 'usage': value.toJson(),
+      };
 }

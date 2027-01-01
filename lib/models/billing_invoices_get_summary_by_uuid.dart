@@ -6,18 +6,25 @@ part of 'billing.dart';
 class BillingAddress implements SdkJsonModel {
   /// Street address line 1
   final String? addressLine1;
+
   /// Street address line 2
   final String? addressLine2;
+
   /// City
   final String? city;
+
   /// Region
   final String? region;
+
   /// Postal code
   final String? postalCode;
+
   /// Country (ISO2) code
   final String? countryIso2Code;
+
   /// Timestamp billing address was created
   final String? createdAt;
+
   /// Timestamp billing address was updated
   final String? updatedAt;
 
@@ -52,65 +59,93 @@ class BillingAddress implements SdkJsonModel {
     Object? countryIso2Code = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => BillingAddress(
-    addressLine1: identical(addressLine1, sdkOmittedValue) ? this.addressLine1 : addressLine1 as String?,
-    addressLine2: identical(addressLine2, sdkOmittedValue) ? this.addressLine2 : addressLine2 as String?,
-    city: identical(city, sdkOmittedValue) ? this.city : city as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    postalCode: identical(postalCode, sdkOmittedValue) ? this.postalCode : postalCode as String?,
-    countryIso2Code: identical(countryIso2Code, sdkOmittedValue) ? this.countryIso2Code : countryIso2Code as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      BillingAddress(
+        addressLine1: identical(addressLine1, sdkOmittedValue)
+            ? this.addressLine1
+            : addressLine1 as String?,
+        addressLine2: identical(addressLine2, sdkOmittedValue)
+            ? this.addressLine2
+            : addressLine2 as String?,
+        city: identical(city, sdkOmittedValue) ? this.city : city as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        postalCode: identical(postalCode, sdkOmittedValue)
+            ? this.postalCode
+            : postalCode as String?,
+        countryIso2Code: identical(countryIso2Code, sdkOmittedValue)
+            ? this.countryIso2Code
+            : countryIso2Code as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory BillingAddress.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BillingAddress(
-    addressLine1: json['address_line1'] as String?,
-    addressLine2: json['address_line2'] as String?,
-    city: json['city'] as String?,
-    region: json['region'] as String?,
-    postalCode: json['postal_code'] as String?,
-    countryIso2Code: json['country_iso2_code'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory BillingAddress.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BillingAddress(
+        addressLine1: json['address_line1'] as String?,
+        addressLine2: json['address_line2'] as String?,
+        city: json['city'] as String?,
+        region: json['region'] as String?,
+        postalCode: json['postal_code'] as String?,
+        countryIso2Code: json['country_iso2_code'] as String?,
+        createdAt: json['created_at'] as String?,
+        updatedAt: json['updated_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (addressLine1 case final value?) 'address_line1': value,
-    if (addressLine2 case final value?) 'address_line2': value,
-    if (city case final value?) 'city': value,
-    if (region case final value?) 'region': value,
-    if (postalCode case final value?) 'postal_code': value,
-    if (countryIso2Code case final value?) 'country_iso2_code': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (addressLine1 case final value?) 'address_line1': value,
+        if (addressLine2 case final value?) 'address_line2': value,
+        if (city case final value?) 'city': value,
+        if (region case final value?) 'region': value,
+        if (postalCode case final value?) 'postal_code': value,
+        if (countryIso2Code case final value?) 'country_iso2_code': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 class InvoiceSummary implements SdkJsonModel {
   /// UUID of the invoice
   final String? invoiceUuid;
+
   /// ID of the invoice
   final String? invoiceId;
+
   /// Billing period of usage for which the invoice is issued, in `YYYY-MM` format.
   final String? billingPeriod;
+
   /// Total amount of the invoice, in USD. This will reflect month-to-date usage in the invoice preview.
   final String? amount;
+
   /// Name of the DigitalOcean customer being invoiced.
   final String? userName;
+
   /// The billing address of the customer being invoiced.
   final BillingAddress? userBillingAddress;
+
   /// Company of the DigitalOcean customer being invoiced, if set.
   final String? userCompany;
+
   /// Email of the DigitalOcean customer being invoiced.
   final String? userEmail;
+
   /// A summary of the product usage charges contributing to the invoice. This will include an amount, and grouped
   /// aggregates by resource type under the `items` key.
   final ProductUsageCharges? productCharges;
+
   /// A summary of the overages contributing to the invoice.
   final SimpleCharge? overages;
+
   /// A summary of the taxes contributing to the invoice.
   final SimpleCharge? taxes;
+
   /// A summary of the credits and adjustments contributing to the invoice.
   final SimpleCharge? creditsAndAdjustments;
 
@@ -157,109 +192,157 @@ class InvoiceSummary implements SdkJsonModel {
     Object? overages = sdkOmittedValue,
     Object? taxes = sdkOmittedValue,
     Object? creditsAndAdjustments = sdkOmittedValue,
-  }) => InvoiceSummary(
-    invoiceUuid: identical(invoiceUuid, sdkOmittedValue) ? this.invoiceUuid : invoiceUuid as String?,
-    invoiceId: identical(invoiceId, sdkOmittedValue) ? this.invoiceId : invoiceId as String?,
-    billingPeriod: identical(billingPeriod, sdkOmittedValue) ? this.billingPeriod : billingPeriod as String?,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-    userName: identical(userName, sdkOmittedValue) ? this.userName : userName as String?,
-    userBillingAddress: identical(
-      userBillingAddress,
-      sdkOmittedValue,
-    ) ? this.userBillingAddress : userBillingAddress as BillingAddress?,
-    userCompany: identical(userCompany, sdkOmittedValue) ? this.userCompany : userCompany as String?,
-    userEmail: identical(userEmail, sdkOmittedValue) ? this.userEmail : userEmail as String?,
-    productCharges: identical(
-      productCharges,
-      sdkOmittedValue,
-    ) ? this.productCharges : productCharges as ProductUsageCharges?,
-    overages: identical(overages, sdkOmittedValue) ? this.overages : overages as SimpleCharge?,
-    taxes: identical(taxes, sdkOmittedValue) ? this.taxes : taxes as SimpleCharge?,
-    creditsAndAdjustments: identical(
-      creditsAndAdjustments,
-      sdkOmittedValue,
-    ) ? this.creditsAndAdjustments : creditsAndAdjustments as SimpleCharge?,
-  );
+  }) =>
+      InvoiceSummary(
+        invoiceUuid: identical(invoiceUuid, sdkOmittedValue)
+            ? this.invoiceUuid
+            : invoiceUuid as String?,
+        invoiceId: identical(invoiceId, sdkOmittedValue)
+            ? this.invoiceId
+            : invoiceId as String?,
+        billingPeriod: identical(billingPeriod, sdkOmittedValue)
+            ? this.billingPeriod
+            : billingPeriod as String?,
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+        userName: identical(userName, sdkOmittedValue)
+            ? this.userName
+            : userName as String?,
+        userBillingAddress: identical(
+          userBillingAddress,
+          sdkOmittedValue,
+        )
+            ? this.userBillingAddress
+            : userBillingAddress as BillingAddress?,
+        userCompany: identical(userCompany, sdkOmittedValue)
+            ? this.userCompany
+            : userCompany as String?,
+        userEmail: identical(userEmail, sdkOmittedValue)
+            ? this.userEmail
+            : userEmail as String?,
+        productCharges: identical(
+          productCharges,
+          sdkOmittedValue,
+        )
+            ? this.productCharges
+            : productCharges as ProductUsageCharges?,
+        overages: identical(overages, sdkOmittedValue)
+            ? this.overages
+            : overages as SimpleCharge?,
+        taxes: identical(taxes, sdkOmittedValue)
+            ? this.taxes
+            : taxes as SimpleCharge?,
+        creditsAndAdjustments: identical(
+          creditsAndAdjustments,
+          sdkOmittedValue,
+        )
+            ? this.creditsAndAdjustments
+            : creditsAndAdjustments as SimpleCharge?,
+      );
 
-  factory InvoiceSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(InvoiceSummary(
-    invoiceUuid: json['invoice_uuid'] as String?,
-    invoiceId: json['invoice_id'] as String?,
-    billingPeriod: json['billing_period'] as String?,
-    amount: json['amount'] as String?,
-    userName: json['user_name'] as String?,
-    userBillingAddress: json['user_billing_address'] != null ? BillingAddress.fromJson(
-      json['user_billing_address'] as Map<String, dynamic>
-    ) : null,
-    userCompany: json['user_company'] as String?,
-    userEmail: json['user_email'] as String?,
-    productCharges: json['product_charges'] != null ? ProductUsageCharges.fromJson(
-      json['product_charges'] as Map<String, dynamic>
-    ) : null,
-    overages: json['overages'] != null ? SimpleCharge.fromJson(json['overages'] as Map<String, dynamic>) : null,
-    taxes: json['taxes'] != null ? SimpleCharge.fromJson(json['taxes'] as Map<String, dynamic>) : null,
-    creditsAndAdjustments: json['credits_and_adjustments'] != null ? SimpleCharge.fromJson(
-      json['credits_and_adjustments'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory InvoiceSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      InvoiceSummary(
+        invoiceUuid: json['invoice_uuid'] as String?,
+        invoiceId: json['invoice_id'] as String?,
+        billingPeriod: json['billing_period'] as String?,
+        amount: json['amount'] as String?,
+        userName: json['user_name'] as String?,
+        userBillingAddress: json['user_billing_address'] != null
+            ? BillingAddress.fromJson(
+                json['user_billing_address'] as Map<String, dynamic>)
+            : null,
+        userCompany: json['user_company'] as String?,
+        userEmail: json['user_email'] as String?,
+        productCharges: json['product_charges'] != null
+            ? ProductUsageCharges.fromJson(
+                json['product_charges'] as Map<String, dynamic>)
+            : null,
+        overages: json['overages'] != null
+            ? SimpleCharge.fromJson(json['overages'] as Map<String, dynamic>)
+            : null,
+        taxes: json['taxes'] != null
+            ? SimpleCharge.fromJson(json['taxes'] as Map<String, dynamic>)
+            : null,
+        creditsAndAdjustments: json['credits_and_adjustments'] != null
+            ? SimpleCharge.fromJson(
+                json['credits_and_adjustments'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (invoiceUuid case final value?) 'invoice_uuid': value,
-    if (invoiceId case final value?) 'invoice_id': value,
-    if (billingPeriod case final value?) 'billing_period': value,
-    if (amount case final value?) 'amount': value,
-    if (userName case final value?) 'user_name': value,
-    if (userBillingAddress case final value?) 'user_billing_address': value.toJson(),
-    if (userCompany case final value?) 'user_company': value,
-    if (userEmail case final value?) 'user_email': value,
-    if (productCharges case final value?) 'product_charges': value.toJson(),
-    if (overages case final value?) 'overages': value.toJson(),
-    if (taxes case final value?) 'taxes': value.toJson(),
-    if (creditsAndAdjustments case final value?) 'credits_and_adjustments': value.toJson(),
-  };
+        if (invoiceUuid case final value?) 'invoice_uuid': value,
+        if (invoiceId case final value?) 'invoice_id': value,
+        if (billingPeriod case final value?) 'billing_period': value,
+        if (amount case final value?) 'amount': value,
+        if (userName case final value?) 'user_name': value,
+        if (userBillingAddress case final value?)
+          'user_billing_address': value.toJson(),
+        if (userCompany case final value?) 'user_company': value,
+        if (userEmail case final value?) 'user_email': value,
+        if (productCharges case final value?) 'product_charges': value.toJson(),
+        if (overages case final value?) 'overages': value.toJson(),
+        if (taxes case final value?) 'taxes': value.toJson(),
+        if (creditsAndAdjustments case final value?)
+          'credits_and_adjustments': value.toJson(),
+      };
 }
 
 class ProductChargeItem implements SdkJsonModel {
   /// Amount of the charge
   final String? amount;
+
   /// Description of the charge
   final String? name;
+
   /// Number of times the charge was applied
   final String? count;
 
   const ProductChargeItem({this.amount, this.name, this.count});
 
-  ProductChargeItem Function({String? amount, String? name, String? count}) get copyWith => _copyWith;
+  ProductChargeItem Function({String? amount, String? name, String? count})
+      get copyWith => _copyWith;
 
   ProductChargeItem _copyWith({
     Object? amount = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? count = sdkOmittedValue,
-  }) => ProductChargeItem(
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    count: identical(count, sdkOmittedValue) ? this.count : count as String?,
-  );
+  }) =>
+      ProductChargeItem(
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        count:
+            identical(count, sdkOmittedValue) ? this.count : count as String?,
+      );
 
-  factory ProductChargeItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProductChargeItem(
-    amount: json['amount'] as String?,
-    name: json['name'] as String?,
-    count: json['count'] as String?,
-  ), json);
+  factory ProductChargeItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProductChargeItem(
+            amount: json['amount'] as String?,
+            name: json['name'] as String?,
+            count: json['count'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (amount case final value?) 'amount': value,
-    if (name case final value?) 'name': value,
-    if (count case final value?) 'count': value,
-  };
+        if (amount case final value?) 'amount': value,
+        if (name case final value?) 'name': value,
+        if (count case final value?) 'count': value,
+      };
 }
 
 class ProductUsageCharges implements SdkJsonModel {
   /// Description of usage charges
   final String? name;
+
   /// Total amount charged
   final String? amount;
+
   /// List of amount, and grouped aggregates by resource type.
   final List<ProductChargeItem>? items;
 
@@ -275,49 +358,69 @@ class ProductUsageCharges implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? amount = sdkOmittedValue,
     Object? items = sdkOmittedValue,
-  }) => ProductUsageCharges(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-    items: identical(items, sdkOmittedValue) ? this.items : items as List<ProductChargeItem>?,
-  );
+  }) =>
+      ProductUsageCharges(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+        items: identical(items, sdkOmittedValue)
+            ? this.items
+            : items as List<ProductChargeItem>?,
+      );
 
-  factory ProductUsageCharges.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ProductUsageCharges(
-    name: json['name'] as String?,
-    amount: json['amount'] as String?,
-    items: (json['items'] as List?)?.map((e) => ProductChargeItem.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ProductUsageCharges.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ProductUsageCharges(
+            name: json['name'] as String?,
+            amount: json['amount'] as String?,
+            items: (json['items'] as List?)
+                ?.map((e) =>
+                    ProductChargeItem.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (amount case final value?) 'amount': value,
-    if (items case final value?) 'items': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (amount case final value?) 'amount': value,
+        if (items case final value?)
+          'items': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class SimpleCharge implements SdkJsonModel {
   /// Name of the charge
   final String? name;
+
   /// Total amount charged in USD
   final String? amount;
 
   const SimpleCharge({this.name, this.amount});
 
-  SimpleCharge Function({String? name, String? amount}) get copyWith => _copyWith;
+  SimpleCharge Function({String? name, String? amount}) get copyWith =>
+      _copyWith;
 
-  SimpleCharge _copyWith({Object? name = sdkOmittedValue, Object? amount = sdkOmittedValue}) => SimpleCharge(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-  );
+  SimpleCharge _copyWith(
+          {Object? name = sdkOmittedValue, Object? amount = sdkOmittedValue}) =>
+      SimpleCharge(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+      );
 
-  factory SimpleCharge.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SimpleCharge(
-    name: json['name'] as String?,
-    amount: json['amount'] as String?,
-  ), json);
+  factory SimpleCharge.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SimpleCharge(
+        name: json['name'] as String?,
+        amount: json['amount'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (amount case final value?) 'amount': value,
-  };
+        if (name case final value?) 'name': value,
+        if (amount case final value?) 'amount': value,
+      };
 }

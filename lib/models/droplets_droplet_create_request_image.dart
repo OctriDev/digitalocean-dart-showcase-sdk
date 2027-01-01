@@ -6,8 +6,12 @@ part of 'droplets.dart';
 sealed class DropletCreateRequestImage extends SdkUnion {
   const DropletCreateRequestImage();
   factory DropletCreateRequestImage.fromJson(Object? json) {
-    if (json is String) { return DropletCreateRequestImageString(json); }
-    if (json is num) { return DropletCreateRequestImageInt(json.toInt()); }
+    if (json is String) {
+      return DropletCreateRequestImageString(json);
+    }
+    if (json is num) {
+      return DropletCreateRequestImageInt(json.toInt());
+    }
     throw FormatException("No variant matched for DropletCreateRequestImage");
   }
 }
@@ -15,11 +19,13 @@ sealed class DropletCreateRequestImage extends SdkUnion {
 final class DropletCreateRequestImageString extends DropletCreateRequestImage {
   final String value;
   const DropletCreateRequestImageString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class DropletCreateRequestImageInt extends DropletCreateRequestImage {
   final int value;
   const DropletCreateRequestImageInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

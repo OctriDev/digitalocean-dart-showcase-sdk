@@ -6,18 +6,29 @@ part of 'billing.dart';
 class BillingHistory implements SdkJsonModel {
   /// Description of the billing history entry.
   final String? description;
+
   /// Amount of the billing history entry.
   final String? amount;
+
   /// ID of the invoice associated with the billing history entry, if applicable.
   final String? invoiceId;
+
   /// UUID of the invoice associated with the billing history entry, if applicable.
   final String? invoiceUuid;
+
   /// Time the billing history entry occurred.
   final String? date;
+
   /// Type of billing history entry.
   final BillingHistoryType? type;
 
-  const BillingHistory({this.description, this.amount, this.invoiceId, this.invoiceUuid, this.date, this.type});
+  const BillingHistory(
+      {this.description,
+      this.amount,
+      this.invoiceId,
+      this.invoiceUuid,
+      this.date,
+      this.type});
 
   BillingHistory Function({
     String? description,
@@ -35,42 +46,59 @@ class BillingHistory implements SdkJsonModel {
     Object? invoiceUuid = sdkOmittedValue,
     Object? date = sdkOmittedValue,
     Object? type = sdkOmittedValue,
-  }) => BillingHistory(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as String?,
-    invoiceId: identical(invoiceId, sdkOmittedValue) ? this.invoiceId : invoiceId as String?,
-    invoiceUuid: identical(invoiceUuid, sdkOmittedValue) ? this.invoiceUuid : invoiceUuid as String?,
-    date: identical(date, sdkOmittedValue) ? this.date : date as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as BillingHistoryType?,
-  );
+  }) =>
+      BillingHistory(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        amount: identical(amount, sdkOmittedValue)
+            ? this.amount
+            : amount as String?,
+        invoiceId: identical(invoiceId, sdkOmittedValue)
+            ? this.invoiceId
+            : invoiceId as String?,
+        invoiceUuid: identical(invoiceUuid, sdkOmittedValue)
+            ? this.invoiceUuid
+            : invoiceUuid as String?,
+        date: identical(date, sdkOmittedValue) ? this.date : date as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as BillingHistoryType?,
+      );
 
-  factory BillingHistory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BillingHistory(
-    description: json['description'] as String?,
-    amount: json['amount'] as String?,
-    invoiceId: json['invoice_id'] as String?,
-    invoiceUuid: json['invoice_uuid'] as String?,
-    date: json['date'] as String?,
-    type: json['type'] != null ? BillingHistoryType.fromJson(json['type'] as String) : null,
-  ), json);
+  factory BillingHistory.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      BillingHistory(
+        description: json['description'] as String?,
+        amount: json['amount'] as String?,
+        invoiceId: json['invoice_id'] as String?,
+        invoiceUuid: json['invoice_uuid'] as String?,
+        date: json['date'] as String?,
+        type: json['type'] != null
+            ? BillingHistoryType.fromJson(json['type'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (amount case final value?) 'amount': value,
-    if (invoiceId case final value?) 'invoice_id': value,
-    if (invoiceUuid case final value?) 'invoice_uuid': value,
-    if (date case final value?) 'date': value,
-    if (type case final value?) 'type': value.toJson(),
-  };
+        if (description case final value?) 'description': value,
+        if (amount case final value?) 'amount': value,
+        if (invoiceId case final value?) 'invoice_id': value,
+        if (invoiceUuid case final value?) 'invoice_uuid': value,
+        if (date case final value?) 'date': value,
+        if (type case final value?) 'type': value.toJson(),
+      };
 }
 
 class BillingHistoryResponse implements SdkJsonModel {
   final List<BillingHistory>? billingHistory;
   final PageLinks? links;
+
   /// Information about the response itself.
   final MetaProperties meta;
 
-  const BillingHistoryResponse({this.billingHistory, this.links, required this.meta});
+  const BillingHistoryResponse(
+      {this.billingHistory, this.links, required this.meta});
 
   BillingHistoryResponse Function({
     List<BillingHistory>? billingHistory,
@@ -82,32 +110,48 @@ class BillingHistoryResponse implements SdkJsonModel {
     Object? billingHistory = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => BillingHistoryResponse(
-    billingHistory: identical(
-      billingHistory,
-      sdkOmittedValue,
-    ) ? this.billingHistory : billingHistory as List<BillingHistory>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      BillingHistoryResponse(
+        billingHistory: identical(
+          billingHistory,
+          sdkOmittedValue,
+        )
+            ? this.billingHistory
+            : billingHistory as List<BillingHistory>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory BillingHistoryResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(BillingHistoryResponse(
-    billingHistory: (json['billing_history'] as List?)?.map(
-      (e) => BillingHistory.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory BillingHistoryResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          BillingHistoryResponse(
+            billingHistory: (json['billing_history'] as List?)
+                ?.map((e) => BillingHistory.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (billingHistory case final value?) 'billing_history': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (billingHistory case final value?)
+          'billing_history': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class MetaOptionalTotal implements SdkJsonModel {
@@ -118,19 +162,28 @@ class MetaOptionalTotal implements SdkJsonModel {
 
   MetaOptionalTotal Function({MetaProperties meta}) get copyWith => _copyWith;
 
-  MetaOptionalTotal _copyWith({Object? meta = sdkOmittedValue}) => MetaOptionalTotal(
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  MetaOptionalTotal _copyWith({Object? meta = sdkOmittedValue}) =>
+      MetaOptionalTotal(
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory MetaOptionalTotal.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MetaOptionalTotal(
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory MetaOptionalTotal.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MetaOptionalTotal(
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'meta': meta.toJson(),
-  };
+        'meta': meta.toJson(),
+      };
 }

@@ -6,35 +6,49 @@ part of 'databases.dart';
 class OnlineMigration implements SdkJsonModel {
   /// The ID of the most recent migration.
   final String? id;
+
   /// The current status of the migration.
   final OnlineMigrationStatus? status;
+
   /// The time the migration was initiated, in ISO 8601 format.
   final String? createdAt;
 
   const OnlineMigration({this.id, this.status, this.createdAt});
 
-  OnlineMigration Function({String? id, OnlineMigrationStatus? status, String? createdAt}) get copyWith => _copyWith;
+  OnlineMigration Function(
+      {String? id,
+      OnlineMigrationStatus? status,
+      String? createdAt}) get copyWith => _copyWith;
 
   OnlineMigration _copyWith({
     Object? id = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => OnlineMigration(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as OnlineMigrationStatus?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      OnlineMigration(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as OnlineMigrationStatus?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory OnlineMigration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OnlineMigration(
-    id: json['id'] as String?,
-    status: json['status'] != null ? OnlineMigrationStatus.fromJson(json['status'] as String) : null,
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory OnlineMigration.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      OnlineMigration(
+        id: json['id'] as String?,
+        status: json['status'] != null
+            ? OnlineMigrationStatus.fromJson(json['status'] as String)
+            : null,
+        createdAt: json['created_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (createdAt case final value?) 'created_at': value,
+      };
 }

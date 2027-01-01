@@ -9,18 +9,25 @@ class ClusterRegistry implements SdkJsonModel {
 
   const ClusterRegistry({this.clusterUuids});
 
-  ClusterRegistry Function({List<String>? clusterUuids}) get copyWith => _copyWith;
+  ClusterRegistry Function({List<String>? clusterUuids}) get copyWith =>
+      _copyWith;
 
-  ClusterRegistry _copyWith({Object? clusterUuids = sdkOmittedValue}) => ClusterRegistry(
-    clusterUuids: identical(clusterUuids, sdkOmittedValue) ? this.clusterUuids : clusterUuids as List<String>?,
-  );
+  ClusterRegistry _copyWith({Object? clusterUuids = sdkOmittedValue}) =>
+      ClusterRegistry(
+        clusterUuids: identical(clusterUuids, sdkOmittedValue)
+            ? this.clusterUuids
+            : clusterUuids as List<String>?,
+      );
 
-  factory ClusterRegistry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ClusterRegistry(
-    clusterUuids: (json['cluster_uuids'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ClusterRegistry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ClusterRegistry(
+        clusterUuids:
+            (json['cluster_uuids'] as List?)?.map((e) => e as String).toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (clusterUuids case final value?) 'cluster_uuids': value,
-  };
+        if (clusterUuids case final value?) 'cluster_uuids': value,
+      };
 }

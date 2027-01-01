@@ -7,10 +7,12 @@ part of 'agent_platform_api_api_move.dart';
 class ApiMoveAgentsToWorkspaceInputPublic implements SdkJsonModel {
   /// Agent uuids
   final List<String>? agentUuids;
+
   /// Workspace uuid to move agents to
   final String? workspaceUuid;
 
-  const ApiMoveAgentsToWorkspaceInputPublic({this.agentUuids, this.workspaceUuid});
+  const ApiMoveAgentsToWorkspaceInputPublic(
+      {this.agentUuids, this.workspaceUuid});
 
   ApiMoveAgentsToWorkspaceInputPublic Function({
     List<String>? agentUuids,
@@ -20,22 +22,32 @@ class ApiMoveAgentsToWorkspaceInputPublic implements SdkJsonModel {
   ApiMoveAgentsToWorkspaceInputPublic _copyWith({
     Object? agentUuids = sdkOmittedValue,
     Object? workspaceUuid = sdkOmittedValue,
-  }) => ApiMoveAgentsToWorkspaceInputPublic(
-    agentUuids: identical(agentUuids, sdkOmittedValue) ? this.agentUuids : agentUuids as List<String>?,
-    workspaceUuid: identical(workspaceUuid, sdkOmittedValue) ? this.workspaceUuid : workspaceUuid as String?,
-  );
+  }) =>
+      ApiMoveAgentsToWorkspaceInputPublic(
+        agentUuids: identical(agentUuids, sdkOmittedValue)
+            ? this.agentUuids
+            : agentUuids as List<String>?,
+        workspaceUuid: identical(workspaceUuid, sdkOmittedValue)
+            ? this.workspaceUuid
+            : workspaceUuid as String?,
+      );
 
-  factory ApiMoveAgentsToWorkspaceInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiMoveAgentsToWorkspaceInputPublic(
-    agentUuids: (json['agent_uuids'] as List?)?.map((e) => e as String).toList(),
-    workspaceUuid: json['workspace_uuid'] as String?,
-  ), json);
+  factory ApiMoveAgentsToWorkspaceInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiMoveAgentsToWorkspaceInputPublic(
+            agentUuids: (json['agent_uuids'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            workspaceUuid: json['workspace_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentUuids case final value?) 'agent_uuids': value,
-    if (workspaceUuid case final value?) 'workspace_uuid': value,
-  };
+        if (agentUuids case final value?) 'agent_uuids': value,
+        if (workspaceUuid case final value?) 'workspace_uuid': value,
+      };
 }
 
 class ApiMoveAgentsToWorkspaceOutput implements SdkJsonModel {
@@ -43,19 +55,29 @@ class ApiMoveAgentsToWorkspaceOutput implements SdkJsonModel {
 
   const ApiMoveAgentsToWorkspaceOutput({this.workspace});
 
-  ApiMoveAgentsToWorkspaceOutput Function({ApiWorkspace? workspace}) get copyWith => _copyWith;
+  ApiMoveAgentsToWorkspaceOutput Function({ApiWorkspace? workspace})
+      get copyWith => _copyWith;
 
-  ApiMoveAgentsToWorkspaceOutput _copyWith({Object? workspace = sdkOmittedValue}) => ApiMoveAgentsToWorkspaceOutput(
-    workspace: identical(workspace, sdkOmittedValue) ? this.workspace : workspace as ApiWorkspace?,
-  );
+  ApiMoveAgentsToWorkspaceOutput _copyWith(
+          {Object? workspace = sdkOmittedValue}) =>
+      ApiMoveAgentsToWorkspaceOutput(
+        workspace: identical(workspace, sdkOmittedValue)
+            ? this.workspace
+            : workspace as ApiWorkspace?,
+      );
 
   factory ApiMoveAgentsToWorkspaceOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiMoveAgentsToWorkspaceOutput(
-    workspace: json['workspace'] != null ? ApiWorkspace.fromJson(json['workspace'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiMoveAgentsToWorkspaceOutput(
+            workspace: json['workspace'] != null
+                ? ApiWorkspace.fromJson(
+                    json['workspace'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (workspace case final value?) 'workspace': value.toJson(),
-  };
+        if (workspace case final value?) 'workspace': value.toJson(),
+      };
 }

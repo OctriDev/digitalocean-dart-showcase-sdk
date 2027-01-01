@@ -10,12 +10,15 @@ part of 'agent_platform_api_api_model.dart';
 /// on the parent ModelEvaluationResult and aren't repeated here.
 class ApiModelEvaluationEpochAttempt implements SdkJsonModel {
   final String? candidateRoutedTask;
+
   /// Per-metric scores and judge reasoning for this specific pass.
   final List<ApiEvaluationMetricResult>? metricResults;
+
   /// The response from the candidate model for this specific pass.
   final String? output;
 
-  const ApiModelEvaluationEpochAttempt({this.candidateRoutedTask, this.metricResults, this.output});
+  const ApiModelEvaluationEpochAttempt(
+      {this.candidateRoutedTask, this.metricResults, this.output});
 
   ApiModelEvaluationEpochAttempt Function({
     String? candidateRoutedTask,
@@ -27,31 +30,43 @@ class ApiModelEvaluationEpochAttempt implements SdkJsonModel {
     Object? candidateRoutedTask = sdkOmittedValue,
     Object? metricResults = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => ApiModelEvaluationEpochAttempt(
-    candidateRoutedTask: identical(
-      candidateRoutedTask,
-      sdkOmittedValue,
-    ) ? this.candidateRoutedTask : candidateRoutedTask as String?,
-    metricResults: identical(
-      metricResults,
-      sdkOmittedValue,
-    ) ? this.metricResults : metricResults as List<ApiEvaluationMetricResult>?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as String?,
-  );
+  }) =>
+      ApiModelEvaluationEpochAttempt(
+        candidateRoutedTask: identical(
+          candidateRoutedTask,
+          sdkOmittedValue,
+        )
+            ? this.candidateRoutedTask
+            : candidateRoutedTask as String?,
+        metricResults: identical(
+          metricResults,
+          sdkOmittedValue,
+        )
+            ? this.metricResults
+            : metricResults as List<ApiEvaluationMetricResult>?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as String?,
+      );
 
   factory ApiModelEvaluationEpochAttempt.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiModelEvaluationEpochAttempt(
-    candidateRoutedTask: json['candidate_routed_task'] as String?,
-    metricResults: (json['metric_results'] as List?)?.map(
-      (e) => ApiEvaluationMetricResult.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    output: json['output'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiModelEvaluationEpochAttempt(
+            candidateRoutedTask: json['candidate_routed_task'] as String?,
+            metricResults: (json['metric_results'] as List?)
+                ?.map((e) => ApiEvaluationMetricResult.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            output: json['output'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (candidateRoutedTask case final value?) 'candidate_routed_task': value,
-    if (metricResults case final value?) 'metric_results': value.map((item) => item.toJson()).toList(),
-    if (output case final value?) 'output': value,
-  };
+        if (candidateRoutedTask case final value?)
+          'candidate_routed_task': value,
+        if (metricResults case final value?)
+          'metric_results': value.map((item) => item.toJson()).toList(),
+        if (output case final value?) 'output': value,
+      };
 }

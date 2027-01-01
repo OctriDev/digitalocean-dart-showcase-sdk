@@ -6,16 +6,22 @@ part of 'add_ons.dart';
 class AddonsFeature implements SdkJsonModel {
   /// Unique identifier for the app feature.
   final int id;
+
   /// Name of the feature.
   final String name;
+
   /// Feature type, indicating the kind of data it holds.
   final AddonsFeatureType type;
+
   /// Unit of measurement for the feature, if applicable. Units apply to allowance features.
   final AddonsFeatureUnit? unit;
+
   /// Value of the feature, which can vary based on the type.
   final AddonsFeatureValue value;
+
   /// Timestamp when the feature was created.
   final String createdAt;
+
   /// Timestamp when the feature was last updated.
   final String updatedAt;
 
@@ -47,40 +53,61 @@ class AddonsFeature implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => AddonsFeature(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    type: identical(type, sdkOmittedValue) ? this.type : type as AddonsFeatureType,
-    unit: identical(unit, sdkOmittedValue) ? this.unit : unit as AddonsFeatureUnit?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as AddonsFeatureValue,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      AddonsFeature(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as AddonsFeatureType,
+        unit: identical(unit, sdkOmittedValue)
+            ? this.unit
+            : unit as AddonsFeatureUnit?,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as AddonsFeatureValue,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory AddonsFeature.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AddonsFeature(
-    id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    type: sdkRequired<AddonsFeatureType>(
-      json['type'] != null ? AddonsFeatureType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    unit: json['unit'] != null ? AddonsFeatureUnit.fromJson(json['unit'] as String) : null,
-    value: sdkRequired<AddonsFeatureValue>(
-      json['value'] != null ? AddonsFeatureValue.fromJson(json['value']) : null,
-      'value',
-    ),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory AddonsFeature.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AddonsFeature(
+        id: sdkRequired<int>((json['id'] as num?)?.toInt(), 'id'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        type: sdkRequired<AddonsFeatureType>(
+          json['type'] != null
+              ? AddonsFeatureType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        unit: json['unit'] != null
+            ? AddonsFeatureUnit.fromJson(json['unit'] as String)
+            : null,
+        value: sdkRequired<AddonsFeatureValue>(
+          json['value'] != null
+              ? AddonsFeatureValue.fromJson(json['value'])
+              : null,
+          'value',
+        ),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        updatedAt:
+            sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'type': type.toJson(),
-    if (unit case final value?) 'unit': value.toJson(),
-    'value': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'name': name,
+        'type': type.toJson(),
+        if (unit case final value?) 'unit': value.toJson(),
+        'value': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }

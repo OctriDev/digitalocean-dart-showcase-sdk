@@ -10,33 +10,52 @@ class AllVpcSubnets implements SdkJsonModel {
 
   const AllVpcSubnets({this.vpcSubnet, this.links, required this.meta});
 
-  AllVpcSubnets Function({List<VpcSubnet>? vpcSubnet, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  AllVpcSubnets Function(
+      {List<VpcSubnet>? vpcSubnet,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   AllVpcSubnets _copyWith({
     Object? vpcSubnet = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllVpcSubnets(
-    vpcSubnet: identical(vpcSubnet, sdkOmittedValue) ? this.vpcSubnet : vpcSubnet as List<VpcSubnet>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllVpcSubnets(
+        vpcSubnet: identical(vpcSubnet, sdkOmittedValue)
+            ? this.vpcSubnet
+            : vpcSubnet as List<VpcSubnet>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllVpcSubnets.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllVpcSubnets(
-    vpcSubnet: (json['vpc_subnet'] as List?)?.map((e) => VpcSubnet.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllVpcSubnets.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AllVpcSubnets(
+        vpcSubnet: (json['vpc_subnet'] as List?)
+            ?.map((e) => VpcSubnet.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcSubnet case final value?) 'vpc_subnet': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (vpcSubnet case final value?)
+          'vpc_subnet': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class SingleVpcSubnet implements SdkJsonModel {
@@ -46,37 +65,52 @@ class SingleVpcSubnet implements SdkJsonModel {
 
   SingleVpcSubnet Function({VpcSubnet? vpcSubnet}) get copyWith => _copyWith;
 
-  SingleVpcSubnet _copyWith({Object? vpcSubnet = sdkOmittedValue}) => SingleVpcSubnet(
-    vpcSubnet: identical(vpcSubnet, sdkOmittedValue) ? this.vpcSubnet : vpcSubnet as VpcSubnet?,
-  );
+  SingleVpcSubnet _copyWith({Object? vpcSubnet = sdkOmittedValue}) =>
+      SingleVpcSubnet(
+        vpcSubnet: identical(vpcSubnet, sdkOmittedValue)
+            ? this.vpcSubnet
+            : vpcSubnet as VpcSubnet?,
+      );
 
-  factory SingleVpcSubnet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SingleVpcSubnet(
-    vpcSubnet: json['vpc_subnet'] != null ? VpcSubnet.fromJson(json['vpc_subnet'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SingleVpcSubnet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SingleVpcSubnet(
+        vpcSubnet: json['vpc_subnet'] != null
+            ? VpcSubnet.fromJson(json['vpc_subnet'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcSubnet case final value?) 'vpc_subnet': value.toJson(),
-  };
+        if (vpcSubnet case final value?) 'vpc_subnet': value.toJson(),
+      };
 }
 
 class VpcSubnet implements SdkJsonModel {
   /// The unique identifier of the VPC subnet.
   final String id;
+
   /// The uniform resource name of the VPC subnet.
   final String urn;
+
   /// The human-readable name of the VPC subnet.
   final String name;
+
   /// The IPv4 range assigned to the subnet in CIDR notation.
   final String ipRange;
+
   /// Whether this is the default subnet for the VPC.
   final bool? default_;
+
   /// The type of the VPC subnet.
   final VpcSubnetType type;
+
   /// The slug of the region containing the VPC subnet.
   final String region;
+
   /// The time when the VPC subnet was created.
   final String createdAt;
+
   /// Additional information about the VPC subnet.
   final VpcSubnetMeta? meta;
 
@@ -114,72 +148,100 @@ class VpcSubnet implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => VpcSubnet(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    ipRange: identical(ipRange, sdkOmittedValue) ? this.ipRange : ipRange as String,
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as bool?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as VpcSubnetType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as VpcSubnetMeta?,
-  );
+  }) =>
+      VpcSubnet(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        urn: identical(urn, sdkOmittedValue) ? this.urn : urn as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        ipRange: identical(ipRange, sdkOmittedValue)
+            ? this.ipRange
+            : ipRange as String,
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as bool?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VpcSubnetType,
+        region:
+            identical(region, sdkOmittedValue) ? this.region : region as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as VpcSubnetMeta?,
+      );
 
-  factory VpcSubnet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcSubnet(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    urn: sdkRequired<String>(json['urn'] as String?, 'urn'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    ipRange: sdkRequired<String>(json['ip_range'] as String?, 'ip_range'),
-    default_: json['default'] as bool?,
-    type: sdkRequired<VpcSubnetType>(
-      json['type'] != null ? VpcSubnetType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: sdkRequired<String>(json['region'] as String?, 'region'),
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    meta: json['meta'] != null ? VpcSubnetMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-  ), json);
+  factory VpcSubnet.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcSubnet(
+        id: sdkRequired<String>(json['id'] as String?, 'id'),
+        urn: sdkRequired<String>(json['urn'] as String?, 'urn'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        ipRange: sdkRequired<String>(json['ip_range'] as String?, 'ip_range'),
+        default_: json['default'] as bool?,
+        type: sdkRequired<VpcSubnetType>(
+          json['type'] != null
+              ? VpcSubnetType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        region: sdkRequired<String>(json['region'] as String?, 'region'),
+        createdAt:
+            sdkRequired<String>(json['created_at'] as String?, 'created_at'),
+        meta: json['meta'] != null
+            ? VpcSubnetMeta.fromJson(json['meta'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'urn': urn,
-    'name': name,
-    'ip_range': ipRange,
-    if (default_ case final value?) 'default': value,
-    'type': type.toJson(),
-    'region': region,
-    'created_at': createdAt,
-    if (meta case final value?) 'meta': value.toJson(),
-  };
+        'id': id,
+        'urn': urn,
+        'name': name,
+        'ip_range': ipRange,
+        if (default_ case final value?) 'default': value,
+        'type': type.toJson(),
+        'region': region,
+        'created_at': createdAt,
+        if (meta case final value?) 'meta': value.toJson(),
+      };
 }
 
 class VpcSubnetCreate implements SdkJsonModel {
   /// The human-readable name of the VPC subnet.
   final String name;
+
   /// An RFC1918 CIDR range between /16 and /24 that does not overlap another team or VPC network.
   final String? ipRange;
 
   const VpcSubnetCreate({required this.name, this.ipRange});
 
-  VpcSubnetCreate Function({String name, String? ipRange}) get copyWith => _copyWith;
+  VpcSubnetCreate Function({String name, String? ipRange}) get copyWith =>
+      _copyWith;
 
-  VpcSubnetCreate _copyWith({Object? name = sdkOmittedValue, Object? ipRange = sdkOmittedValue}) => VpcSubnetCreate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    ipRange: identical(ipRange, sdkOmittedValue) ? this.ipRange : ipRange as String?,
-  );
+  VpcSubnetCreate _copyWith(
+          {Object? name = sdkOmittedValue,
+          Object? ipRange = sdkOmittedValue}) =>
+      VpcSubnetCreate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        ipRange: identical(ipRange, sdkOmittedValue)
+            ? this.ipRange
+            : ipRange as String?,
+      );
 
-  factory VpcSubnetCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcSubnetCreate(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    ipRange: json['ip_range'] as String?,
-  ), json);
+  factory VpcSubnetCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcSubnetCreate(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        ipRange: json['ip_range'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (ipRange case final value?) 'ip_range': value,
-  };
+        'name': name,
+        if (ipRange case final value?) 'ip_range': value,
+      };
 }
 
 class VpcSubnetMembers implements SdkJsonModel {
@@ -199,27 +261,45 @@ class VpcSubnetMembers implements SdkJsonModel {
     Object? members = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => VpcSubnetMembers(
-    members: identical(members, sdkOmittedValue) ? this.members : members as List<VpcMember>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      VpcSubnetMembers(
+        members: identical(members, sdkOmittedValue)
+            ? this.members
+            : members as List<VpcMember>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory VpcSubnetMembers.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcSubnetMembers(
-    members: (json['members'] as List?)?.map((e) => VpcMember.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory VpcSubnetMembers.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcSubnetMembers(
+            members: (json['members'] as List?)
+                ?.map((e) => VpcMember.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (members case final value?) 'members': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (members case final value?)
+          'members': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 /// Additional information about the VPC subnet.
@@ -229,32 +309,41 @@ class VpcSubnetMeta implements SdkJsonModel {
 
   const VpcSubnetMeta({this.stats});
 
-  VpcSubnetMeta Function({VpcSubnetStatistics? stats}) get copyWith => _copyWith;
+  VpcSubnetMeta Function({VpcSubnetStatistics? stats}) get copyWith =>
+      _copyWith;
 
   VpcSubnetMeta _copyWith({Object? stats = sdkOmittedValue}) => VpcSubnetMeta(
-    stats: identical(stats, sdkOmittedValue) ? this.stats : stats as VpcSubnetStatistics?,
-  );
+        stats: identical(stats, sdkOmittedValue)
+            ? this.stats
+            : stats as VpcSubnetStatistics?,
+      );
 
-  factory VpcSubnetMeta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcSubnetMeta(
-    stats: json['stats'] != null ? VpcSubnetStatistics.fromJson(json['stats'] as Map<String, dynamic>) : null,
-  ), json);
+  factory VpcSubnetMeta.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcSubnetMeta(
+        stats: json['stats'] != null
+            ? VpcSubnetStatistics.fromJson(
+                json['stats'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (stats case final value?) 'stats': value.toJson(),
-  };
+        if (stats case final value?) 'stats': value.toJson(),
+      };
 }
 
 final class VpcSubnetsListMembersResourceType {
-
   final String value;
 
   const VpcSubnetsListMembersResourceType._(this.value);
 
-  factory VpcSubnetsListMembersResourceType.fromJson(String value) => VpcSubnetsListMembersResourceType._(value);
+  factory VpcSubnetsListMembersResourceType.fromJson(String value) =>
+      VpcSubnetsListMembersResourceType._(value);
 
   static const droplet = VpcSubnetsListMembersResourceType._('droplet');
-  static const loadbalancer = VpcSubnetsListMembersResourceType._('loadbalancer');
+  static const loadbalancer =
+      VpcSubnetsListMembersResourceType._('loadbalancer');
   static const kubernetes = VpcSubnetsListMembersResourceType._('kubernetes');
   static const dbaas = VpcSubnetsListMembersResourceType._('dbaas');
   static const natGateway = VpcSubnetsListMembersResourceType._('nat_gateway');
@@ -263,45 +352,59 @@ final class VpcSubnetsListMembersResourceType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is VpcSubnetsListMembersResourceType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is VpcSubnetsListMembersResourceType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Member statistics, excluding resources the caller is not permitted to read.
 class VpcSubnetStatistics implements SdkJsonModel {
   /// The number of members in the VPC subnet.
   final int? members;
+
   /// The number of members grouped by resource type.
   final Map<String, int>? resources;
 
   const VpcSubnetStatistics({this.members, this.resources});
 
-  VpcSubnetStatistics Function({int? members, Map<String, int>? resources}) get copyWith => _copyWith;
+  VpcSubnetStatistics Function({int? members, Map<String, int>? resources})
+      get copyWith => _copyWith;
 
   VpcSubnetStatistics _copyWith({
     Object? members = sdkOmittedValue,
     Object? resources = sdkOmittedValue,
-  }) => VpcSubnetStatistics(
-    members: identical(members, sdkOmittedValue) ? this.members : members as int?,
-    resources: identical(resources, sdkOmittedValue) ? this.resources : resources as Map<String, int>?,
-  );
+  }) =>
+      VpcSubnetStatistics(
+        members: identical(members, sdkOmittedValue)
+            ? this.members
+            : members as int?,
+        resources: identical(resources, sdkOmittedValue)
+            ? this.resources
+            : resources as Map<String, int>?,
+      );
 
-  factory VpcSubnetStatistics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcSubnetStatistics(
-    members: (json['members'] as num?)?.toInt(),
-    resources: json['resources'] == null ? null : Map<String, dynamic>.from(json['resources'] as Map).map(
-      (key, value) => MapEntry(key, (value as num).toInt())
-    ),
-  ), json);
+  factory VpcSubnetStatistics.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VpcSubnetStatistics(
+            members: (json['members'] as num?)?.toInt(),
+            resources: json['resources'] == null
+                ? null
+                : Map<String, dynamic>.from(json['resources'] as Map)
+                    .map((key, value) => MapEntry(key, (value as num).toInt())),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (members case final value?) 'members': value,
-    if (resources case final value?) 'resources': value,
-  };
+        if (members case final value?) 'members': value,
+        if (resources case final value?) 'resources': value,
+      };
 }
 
 class VpcSubnetUpdate implements SdkJsonModel {
@@ -312,16 +415,19 @@ class VpcSubnetUpdate implements SdkJsonModel {
 
   VpcSubnetUpdate Function({String name}) get copyWith => _copyWith;
 
-  VpcSubnetUpdate _copyWith({Object? name = sdkOmittedValue}) => VpcSubnetUpdate(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  VpcSubnetUpdate _copyWith({Object? name = sdkOmittedValue}) =>
+      VpcSubnetUpdate(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory VpcSubnetUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcSubnetUpdate(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory VpcSubnetUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcSubnetUpdate(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }

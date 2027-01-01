@@ -37,35 +37,50 @@ class ApiSimulationTrajectoryToolCall implements SdkJsonModel {
     Object? ok = sdkOmittedValue,
     Object? output = sdkOmittedValue,
     Object? toolCallId = sdkOmittedValue,
-  }) => ApiSimulationTrajectoryToolCall(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    inputParameters: identical(
-      inputParameters,
-      sdkOmittedValue,
-    ) ? this.inputParameters : inputParameters as Map<String, dynamic>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    ok: identical(ok, sdkOmittedValue) ? this.ok : ok as bool?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as Map<String, dynamic>?,
-    toolCallId: identical(toolCallId, sdkOmittedValue) ? this.toolCallId : toolCallId as String?,
-  );
+  }) =>
+      ApiSimulationTrajectoryToolCall(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        inputParameters: identical(
+          inputParameters,
+          sdkOmittedValue,
+        )
+            ? this.inputParameters
+            : inputParameters as Map<String, dynamic>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        ok: identical(ok, sdkOmittedValue) ? this.ok : ok as bool?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as Map<String, dynamic>?,
+        toolCallId: identical(toolCallId, sdkOmittedValue)
+            ? this.toolCallId
+            : toolCallId as String?,
+      );
 
   factory ApiSimulationTrajectoryToolCall.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiSimulationTrajectoryToolCall(
-    description: json['description'] as String?,
-    inputParameters: json['input_parameters'] == null ? null : json['input_parameters'] as Map<String, dynamic>,
-    name: json['name'] as String?,
-    ok: json['ok'] as bool?,
-    output: json['output'] == null ? null : json['output'] as Map<String, dynamic>,
-    toolCallId: json['tool_call_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          ApiSimulationTrajectoryToolCall(
+            description: json['description'] as String?,
+            inputParameters: json['input_parameters'] == null
+                ? null
+                : json['input_parameters'] as Map<String, dynamic>,
+            name: json['name'] as String?,
+            ok: json['ok'] as bool?,
+            output: json['output'] == null
+                ? null
+                : json['output'] as Map<String, dynamic>,
+            toolCallId: json['tool_call_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (inputParameters case final value?) 'input_parameters': value,
-    if (name case final value?) 'name': value,
-    if (ok case final value?) 'ok': value,
-    if (output case final value?) 'output': value,
-    if (toolCallId case final value?) 'tool_call_id': value,
-  };
+        if (description case final value?) 'description': value,
+        if (inputParameters case final value?) 'input_parameters': value,
+        if (name case final value?) 'name': value,
+        if (ok case final value?) 'ok': value,
+        if (output case final value?) 'output': value,
+        if (toolCallId case final value?) 'tool_call_id': value,
+      };
 }

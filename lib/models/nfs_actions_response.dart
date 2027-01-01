@@ -12,19 +12,27 @@ class NfsActionsResponse implements SdkJsonModel {
 
   NfsActionsResponse Function({NfsAction2 action}) get copyWith => _copyWith;
 
-  NfsActionsResponse _copyWith({Object? action = sdkOmittedValue}) => NfsActionsResponse(
-    action: identical(action, sdkOmittedValue) ? this.action : action as NfsAction2,
-  );
+  NfsActionsResponse _copyWith({Object? action = sdkOmittedValue}) =>
+      NfsActionsResponse(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as NfsAction2,
+      );
 
-  factory NfsActionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsActionsResponse(
-    action: sdkRequired<NfsAction2>(
-      json['action'] != null ? NfsAction2.fromJson(json['action'] as Map<String, dynamic>) : null,
-      'action',
-    ),
-  ), json);
+  factory NfsActionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NfsActionsResponse(
+            action: sdkRequired<NfsAction2>(
+              json['action'] != null
+                  ? NfsAction2.fromJson(json['action'] as Map<String, dynamic>)
+                  : null,
+              'action',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'action': action.toJson(),
-  };
+        'action': action.toJson(),
+      };
 }

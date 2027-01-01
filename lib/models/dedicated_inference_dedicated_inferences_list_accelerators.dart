@@ -20,30 +20,47 @@ class AcceleratorsList implements SdkJsonModel {
     Object? accelerators = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AcceleratorsList(
-    accelerators: identical(
-      accelerators,
-      sdkOmittedValue,
-    ) ? this.accelerators : accelerators as List<DedicatedInferenceAccelerator>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AcceleratorsList(
+        accelerators: identical(
+          accelerators,
+          sdkOmittedValue,
+        )
+            ? this.accelerators
+            : accelerators as List<DedicatedInferenceAccelerator>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AcceleratorsList.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AcceleratorsList(
-    accelerators: (json['accelerators'] as List?)?.map(
-      (e) => DedicatedInferenceAccelerator.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AcceleratorsList.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AcceleratorsList(
+            accelerators: (json['accelerators'] as List?)
+                ?.map((e) => DedicatedInferenceAccelerator.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (accelerators case final value?) 'accelerators': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (accelerators case final value?)
+          'accelerators': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

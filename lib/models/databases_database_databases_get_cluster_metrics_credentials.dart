@@ -8,25 +8,33 @@ class DatabaseMetricsAuth implements SdkJsonModel {
 
   const DatabaseMetricsAuth({this.credentials});
 
-  DatabaseMetricsAuth Function({DatabaseMetricsCredentials? credentials}) get copyWith => _copyWith;
+  DatabaseMetricsAuth Function({DatabaseMetricsCredentials? credentials})
+      get copyWith => _copyWith;
 
-  DatabaseMetricsAuth _copyWith({Object? credentials = sdkOmittedValue}) => DatabaseMetricsAuth(
-    credentials: identical(
-      credentials,
-      sdkOmittedValue,
-    ) ? this.credentials : credentials as DatabaseMetricsCredentials?,
-  );
+  DatabaseMetricsAuth _copyWith({Object? credentials = sdkOmittedValue}) =>
+      DatabaseMetricsAuth(
+        credentials: identical(
+          credentials,
+          sdkOmittedValue,
+        )
+            ? this.credentials
+            : credentials as DatabaseMetricsCredentials?,
+      );
 
-  factory DatabaseMetricsAuth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseMetricsAuth(
-    credentials: json['credentials'] != null ? DatabaseMetricsCredentials.fromJson(
-      json['credentials'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DatabaseMetricsAuth.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseMetricsAuth(
+            credentials: json['credentials'] != null
+                ? DatabaseMetricsCredentials.fromJson(
+                    json['credentials'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (credentials case final value?) 'credentials': value.toJson(),
-  };
+        if (credentials case final value?) 'credentials': value.toJson(),
+      };
 }
 
 class DatabaseMetricsCredentials implements SdkJsonModel {
@@ -34,23 +42,32 @@ class DatabaseMetricsCredentials implements SdkJsonModel {
 
   const DatabaseMetricsCredentials({this.credentials});
 
-  DatabaseMetricsCredentials Function({DatabasesBasicAuthCredentials? credentials}) get copyWith => _copyWith;
+  DatabaseMetricsCredentials Function(
+      {DatabasesBasicAuthCredentials? credentials}) get copyWith => _copyWith;
 
-  DatabaseMetricsCredentials _copyWith({Object? credentials = sdkOmittedValue}) => DatabaseMetricsCredentials(
-    credentials: identical(
-      credentials,
-      sdkOmittedValue,
-    ) ? this.credentials : credentials as DatabasesBasicAuthCredentials?,
-  );
+  DatabaseMetricsCredentials _copyWith(
+          {Object? credentials = sdkOmittedValue}) =>
+      DatabaseMetricsCredentials(
+        credentials: identical(
+          credentials,
+          sdkOmittedValue,
+        )
+            ? this.credentials
+            : credentials as DatabasesBasicAuthCredentials?,
+      );
 
-  factory DatabaseMetricsCredentials.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseMetricsCredentials(
-    credentials: json['credentials'] != null ? DatabasesBasicAuthCredentials.fromJson(
-      json['credentials'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory DatabaseMetricsCredentials.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseMetricsCredentials(
+            credentials: json['credentials'] != null
+                ? DatabasesBasicAuthCredentials.fromJson(
+                    json['credentials'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (credentials case final value?) 'credentials': value.toJson(),
-  };
+        if (credentials case final value?) 'credentials': value.toJson(),
+      };
 }

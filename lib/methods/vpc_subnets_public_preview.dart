@@ -30,14 +30,16 @@ Future<AllVpcSubnets> vpcSubnetsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'vpcSubnetsList',
-          fromJsonRaw: (value) => AllVpcSubnets.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllVpcSubnets.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -63,14 +65,16 @@ Future<SingleVpcSubnet> vpcSubnetsCreate(ClientConfig config,
           config: config,
           body: {'name': name, 'ip_range': SdkUtils.optional(ipRange)},
           operationId: 'vpcSubnetsCreate',
-          fromJsonRaw: (value) => SingleVpcSubnet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SingleVpcSubnet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -86,20 +90,22 @@ Future<SingleVpcSubnet> vpcSubnetsGet(ClientConfig config,
   sdkValidateUuid('vpc_uuid', vpcUuid);
   sdkValidateUuid('subnet_uuid', subnetUuid);
 
-  return (await sdkRequest<SingleVpcSubnet>('GET',
+  return (await sdkRequest<SingleVpcSubnet>(
+          'GET',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
               '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
           config: config,
           operationId: 'vpcSubnetsGet',
-          fromJsonRaw: (value) => SingleVpcSubnet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SingleVpcSubnet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -119,20 +125,23 @@ Future<SingleVpcSubnet> vpcSubnetsUpdate(ClientConfig config,
   validateLength('name', name, max: 255);
   sdkValidatePattern('name', name, '^[a-zA-Z0-9_-]+\$');
 
-  return (await sdkRequest<SingleVpcSubnet>('PATCH',
+  return (await sdkRequest<SingleVpcSubnet>(
+          'PATCH',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
               '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
           config: config,
           body: {'name': name},
           operationId: 'vpcSubnetsUpdate',
-          fromJsonRaw: (value) => SingleVpcSubnet.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SingleVpcSubnet.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -149,7 +158,8 @@ Future<void> vpcSubnetsDelete(ClientConfig config,
   sdkValidateUuid('vpc_uuid', vpcUuid);
   sdkValidateUuid('subnet_uuid', subnetUuid);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
               '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}',
           config: config,
@@ -157,12 +167,12 @@ Future<void> vpcSubnetsDelete(ClientConfig config,
           operationId: 'vpcSubnetsDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -192,7 +202,8 @@ Future<VpcSubnetMembers> vpcSubnetsListMembers(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<VpcSubnetMembers>('GET',
+  return (await sdkRequest<VpcSubnetMembers>(
+          'GET',
           '/v2/vpcs/${SdkUtils.pathSegment('vpc_uuid', vpcUuid)}/subnets'
               '/${SdkUtils.pathSegment('subnet_uuid', subnetUuid)}/members',
           config: config,
@@ -202,14 +213,16 @@ Future<VpcSubnetMembers> vpcSubnetsListMembers(ClientConfig config,
             'page': page
           },
           operationId: 'vpcSubnetsListMembers',
-          fromJsonRaw: (value) => VpcSubnetMembers.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              VpcSubnetMembers.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

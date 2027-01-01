@@ -6,61 +6,72 @@ part of 'inline.dart';
 // Inline operation models
 /// Bandwidth (in Mbps) of the connection.
 final class PartnerAttachmentWritableConnectionBandwidthInMbps {
-
   final int value;
 
   const PartnerAttachmentWritableConnectionBandwidthInMbps._(this.value);
 
-  factory PartnerAttachmentWritableConnectionBandwidthInMbps.fromJson(int value) =>
-    PartnerAttachmentWritableConnectionBandwidthInMbps._(value);
+  factory PartnerAttachmentWritableConnectionBandwidthInMbps.fromJson(
+          int value) =>
+      PartnerAttachmentWritableConnectionBandwidthInMbps._(value);
 
-  static const v1000 = PartnerAttachmentWritableConnectionBandwidthInMbps._(1000);
-  static const v2000 = PartnerAttachmentWritableConnectionBandwidthInMbps._(2000);
-  static const v5000 = PartnerAttachmentWritableConnectionBandwidthInMbps._(5000);
-  static const v10000 = PartnerAttachmentWritableConnectionBandwidthInMbps._(10000);
+  static const v1000 =
+      PartnerAttachmentWritableConnectionBandwidthInMbps._(1000);
+  static const v2000 =
+      PartnerAttachmentWritableConnectionBandwidthInMbps._(2000);
+  static const v5000 =
+      PartnerAttachmentWritableConnectionBandwidthInMbps._(5000);
+  static const v10000 =
+      PartnerAttachmentWritableConnectionBandwidthInMbps._(10000);
 
   int toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PartnerAttachmentWritableConnectionBandwidthInMbps && other.value == value;
+  bool operator ==(Object other) =>
+      other is PartnerAttachmentWritableConnectionBandwidthInMbps &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional redundancy zone for the partner attachment.
 final class PartnerAttachmentWritableRedundancyZone {
-
   final String value;
 
   const PartnerAttachmentWritableRedundancyZone._(this.value);
 
   factory PartnerAttachmentWritableRedundancyZone.fromJson(String value) =>
-    PartnerAttachmentWritableRedundancyZone._(value);
+      PartnerAttachmentWritableRedundancyZone._(value);
 
-  static const megaportBlue = PartnerAttachmentWritableRedundancyZone._('MEGAPORT_BLUE');
-  static const megaportRed = PartnerAttachmentWritableRedundancyZone._('MEGAPORT_RED');
+  static const megaportBlue =
+      PartnerAttachmentWritableRedundancyZone._('MEGAPORT_BLUE');
+  static const megaportRed =
+      PartnerAttachmentWritableRedundancyZone._('MEGAPORT_RED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PartnerAttachmentWritableRedundancyZone && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PartnerAttachmentWritableRedundancyZone && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The region to create the partner attachment.
 final class PartnerAttachmentWritableRegion {
-
   final String value;
 
   const PartnerAttachmentWritableRegion._(this.value);
 
-  factory PartnerAttachmentWritableRegion.fromJson(String value) => PartnerAttachmentWritableRegion._(value);
+  factory PartnerAttachmentWritableRegion.fromJson(String value) =>
+      PartnerAttachmentWritableRegion._(value);
 
   static const nyc = PartnerAttachmentWritableRegion._('nyc');
   static const sfo = PartnerAttachmentWritableRegion._('sfo');
@@ -70,84 +81,96 @@ final class PartnerAttachmentWritableRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PartnerAttachmentWritableRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PartnerAttachmentWritableRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PendingDeploymentSpecStatus {
-
   final String value;
 
   const PendingDeploymentSpecStatus._(this.value);
 
-  factory PendingDeploymentSpecStatus.fromJson(String value) => PendingDeploymentSpecStatus._(value);
+  factory PendingDeploymentSpecStatus.fromJson(String value) =>
+      PendingDeploymentSpecStatus._(value);
 
   static const provisioning = PendingDeploymentSpecStatus._('provisioning');
   static const updating = PendingDeploymentSpecStatus._('updating');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PendingDeploymentSpecStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PendingDeploymentSpecStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PermissionFilesystemMode {
-
   final String value;
 
   const PermissionFilesystemMode._(this.value);
 
-  factory PermissionFilesystemMode.fromJson(String value) => PermissionFilesystemMode._(value);
+  factory PermissionFilesystemMode.fromJson(String value) =>
+      PermissionFilesystemMode._(value);
 
   static const readOnly = PermissionFilesystemMode._('read-only');
   static const workspaceWrite = PermissionFilesystemMode._('workspace-write');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PermissionFilesystemMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PermissionFilesystemMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PermissionNetworkDefault {
-
   final String value;
 
   const PermissionNetworkDefault._(this.value);
 
-  factory PermissionNetworkDefault.fromJson(String value) => PermissionNetworkDefault._(value);
+  factory PermissionNetworkDefault.fromJson(String value) =>
+      PermissionNetworkDefault._(value);
 
   static const allow = PermissionNetworkDefault._('allow');
   static const deny = PermissionNetworkDefault._('deny');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PermissionNetworkDefault && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PermissionNetworkDefault && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class PermissionRuleAction {
-
   final String value;
 
   const PermissionRuleAction._(this.value);
 
-  factory PermissionRuleAction.fromJson(String value) => PermissionRuleAction._(value);
+  factory PermissionRuleAction.fromJson(String value) =>
+      PermissionRuleAction._(value);
 
   static const allow = PermissionRuleAction._('allow');
   static const ask = PermissionRuleAction._('ask');
@@ -155,46 +178,52 @@ final class PermissionRuleAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PermissionRuleAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PermissionRuleAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// What happens when the agent cannot enforce the rule exactly. "strict" rejects the session; "best-effort" degrades to
 /// the closest more-restrictive form and warns (never widens). Defaults to strict for deny rules, best-effort
 /// otherwise.
 final class PermissionRuleEnforcement {
-
   final String value;
 
   const PermissionRuleEnforcement._(this.value);
 
-  factory PermissionRuleEnforcement.fromJson(String value) => PermissionRuleEnforcement._(value);
+  factory PermissionRuleEnforcement.fromJson(String value) =>
+      PermissionRuleEnforcement._(value);
 
   static const strict = PermissionRuleEnforcement._('strict');
   static const bestEffort = PermissionRuleEnforcement._('best-effort');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PermissionRuleEnforcement && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PermissionRuleEnforcement && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Disposition for tool calls that match no rule. Defaults to "ask" when omitted.
 final class PermissionsDefaultAction {
-
   final String value;
 
   const PermissionsDefaultAction._(this.value);
 
-  factory PermissionsDefaultAction.fromJson(String value) => PermissionsDefaultAction._(value);
+  factory PermissionsDefaultAction.fromJson(String value) =>
+      PermissionsDefaultAction._(value);
 
   static const allow = PermissionsDefaultAction._('allow');
   static const ask = PermissionsDefaultAction._('ask');
@@ -202,82 +231,97 @@ final class PermissionsDefaultAction {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PermissionsDefaultAction && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PermissionsDefaultAction && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// PGBouncer pool mode
 final class PgbouncerAdvancedConfigAutodbPoolMode {
-
   final String value;
 
   const PgbouncerAdvancedConfigAutodbPoolMode._(this.value);
 
   factory PgbouncerAdvancedConfigAutodbPoolMode.fromJson(String value) =>
-    PgbouncerAdvancedConfigAutodbPoolMode._(value);
+      PgbouncerAdvancedConfigAutodbPoolMode._(value);
 
   static const session = PgbouncerAdvancedConfigAutodbPoolMode._('session');
-  static const transaction = PgbouncerAdvancedConfigAutodbPoolMode._('transaction');
+  static const transaction =
+      PgbouncerAdvancedConfigAutodbPoolMode._('transaction');
   static const statement = PgbouncerAdvancedConfigAutodbPoolMode._('statement');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is PgbouncerAdvancedConfigAutodbPoolMode && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is PgbouncerAdvancedConfigAutodbPoolMode && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Enum of parameters to ignore when given in startup packet.
 final class PgbouncerAdvancedConfigIgnoreStartupParametersItem {
-
   final String value;
 
   const PgbouncerAdvancedConfigIgnoreStartupParametersItem._(this.value);
 
-  factory PgbouncerAdvancedConfigIgnoreStartupParametersItem.fromJson(String value) =>
-    PgbouncerAdvancedConfigIgnoreStartupParametersItem._(value);
+  factory PgbouncerAdvancedConfigIgnoreStartupParametersItem.fromJson(
+          String value) =>
+      PgbouncerAdvancedConfigIgnoreStartupParametersItem._(value);
 
-  static const extraFloatDigits = PgbouncerAdvancedConfigIgnoreStartupParametersItem._('extra_float_digits');
-  static const searchPath = PgbouncerAdvancedConfigIgnoreStartupParametersItem._('search_path');
+  static const extraFloatDigits =
+      PgbouncerAdvancedConfigIgnoreStartupParametersItem._(
+          'extra_float_digits');
+  static const searchPath =
+      PgbouncerAdvancedConfigIgnoreStartupParametersItem._('search_path');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PgbouncerAdvancedConfigIgnoreStartupParametersItem && other.value == value;
+  bool operator ==(Object other) =>
+      other is PgbouncerAdvancedConfigIgnoreStartupParametersItem &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Specifies the default TOAST compression method for values of compressible columns (the default is lz4).
 final class PostgresAdvancedConfigDefaultToastCompression {
-
   final String value;
 
   const PostgresAdvancedConfigDefaultToastCompression._(this.value);
 
-  factory PostgresAdvancedConfigDefaultToastCompression.fromJson(String value) =>
-    PostgresAdvancedConfigDefaultToastCompression._(value);
+  factory PostgresAdvancedConfigDefaultToastCompression.fromJson(
+          String value) =>
+      PostgresAdvancedConfigDefaultToastCompression._(value);
 
   static const lz4 = PostgresAdvancedConfigDefaultToastCompression._('lz4');
   static const pglz = PostgresAdvancedConfigDefaultToastCompression._('pglz');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is PostgresAdvancedConfigDefaultToastCompression && other.value == value;
+  bool operator ==(Object other) =>
+      other is PostgresAdvancedConfigDefaultToastCompression &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

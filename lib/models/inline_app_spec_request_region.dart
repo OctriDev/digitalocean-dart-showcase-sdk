@@ -6,12 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The slug form of the geographical origin of the app. Default: `nearest available`
 final class AppSpecRequestRegion {
-
   final String value;
 
   const AppSpecRequestRegion._(this.value);
 
-  factory AppSpecRequestRegion.fromJson(String value) => AppSpecRequestRegion._(value);
+  factory AppSpecRequestRegion.fromJson(String value) =>
+      AppSpecRequestRegion._(value);
 
   static const atl = AppSpecRequestRegion._('atl');
   static const nyc = AppSpecRequestRegion._('nyc');
@@ -26,71 +26,81 @@ final class AppSpecRequestRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppSpecRequestRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppSpecRequestRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// - RUN_TIME: Made available only at run-time
 /// - BUILD_TIME: Made available only at build-time
 /// - RUN_AND_BUILD_TIME: Made available at both build and run-time
 final class AppVariableDefinitionScope {
-
   final String value;
 
   const AppVariableDefinitionScope._(this.value);
 
-  factory AppVariableDefinitionScope.fromJson(String value) => AppVariableDefinitionScope._(value);
+  factory AppVariableDefinitionScope.fromJson(String value) =>
+      AppVariableDefinitionScope._(value);
 
   static const unset = AppVariableDefinitionScope._('UNSET');
   static const runTime = AppVariableDefinitionScope._('RUN_TIME');
   static const buildTime = AppVariableDefinitionScope._('BUILD_TIME');
-  static const runAndBuildTime = AppVariableDefinitionScope._('RUN_AND_BUILD_TIME');
+  static const runAndBuildTime =
+      AppVariableDefinitionScope._('RUN_AND_BUILD_TIME');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppVariableDefinitionScope && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppVariableDefinitionScope && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// - GENERAL: A plain-text environment variable
 /// - SECRET: A secret encrypted environment variable
 final class AppVariableDefinitionType {
-
   final String value;
 
   const AppVariableDefinitionType._(this.value);
 
-  factory AppVariableDefinitionType.fromJson(String value) => AppVariableDefinitionType._(value);
+  factory AppVariableDefinitionType.fromJson(String value) =>
+      AppVariableDefinitionType._(value);
 
   static const general = AppVariableDefinitionType._('GENERAL');
   static const secret = AppVariableDefinitionType._('SECRET');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppVariableDefinitionType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppVariableDefinitionType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the async invocation.
 final class AsyncInvokeResponseStatus {
-
   final String value;
 
   const AsyncInvokeResponseStatus._(this.value);
 
-  factory AsyncInvokeResponseStatus.fromJson(String value) => AsyncInvokeResponseStatus._(value);
+  factory AsyncInvokeResponseStatus.fromJson(String value) =>
+      AsyncInvokeResponseStatus._(value);
 
   static const queued = AsyncInvokeResponseStatus._('QUEUED');
   static const inProgress = AsyncInvokeResponseStatus._('IN_PROGRESS');
@@ -99,22 +109,25 @@ final class AsyncInvokeResponseStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AsyncInvokeResponseStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AsyncInvokeResponseStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the autoscale pool.
 final class AutoscalePoolStatus {
-
   final String value;
 
   const AutoscalePoolStatus._(this.value);
 
-  factory AutoscalePoolStatus.fromJson(String value) => AutoscalePoolStatus._(value);
+  factory AutoscalePoolStatus.fromJson(String value) =>
+      AutoscalePoolStatus._(value);
 
   static const active = AutoscalePoolStatus._('active');
   static const deleting = AutoscalePoolStatus._('deleting');
@@ -122,22 +135,25 @@ final class AutoscalePoolStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AutoscalePoolStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AutoscalePoolStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The datacenter in which all of the Droplets will be created.
 final class AutoscalePoolDropletTemplateRegion {
-
   final String value;
 
   const AutoscalePoolDropletTemplateRegion._(this.value);
 
-  factory AutoscalePoolDropletTemplateRegion.fromJson(String value) => AutoscalePoolDropletTemplateRegion._(value);
+  factory AutoscalePoolDropletTemplateRegion.fromJson(String value) =>
+      AutoscalePoolDropletTemplateRegion._(value);
 
   static const nyc1 = AutoscalePoolDropletTemplateRegion._('nyc1');
   static const nyc2 = AutoscalePoolDropletTemplateRegion._('nyc2');
@@ -156,36 +172,41 @@ final class AutoscalePoolDropletTemplateRegion {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AutoscalePoolDropletTemplateRegion && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AutoscalePoolDropletTemplateRegion && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BatchCompletionWindow {
-
   final String value;
 
   const BatchCompletionWindow._(this.value);
 
-  factory BatchCompletionWindow.fromJson(String value) => BatchCompletionWindow._(value);
+  factory BatchCompletionWindow.fromJson(String value) =>
+      BatchCompletionWindow._(value);
 
   static const v24h = BatchCompletionWindow._('24h');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BatchCompletionWindow && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BatchCompletionWindow && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class BatchProvider {
-
   final String value;
 
   const BatchProvider._(this.value);
@@ -197,17 +218,19 @@ final class BatchProvider {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BatchProvider && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BatchProvider && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Lifecycle status. Terminal states: `completed`, `failed`, `expired`, `cancelled`.
 final class BatchStatus {
-
   final String value;
 
   const BatchStatus._(this.value);
@@ -225,54 +248,64 @@ final class BatchStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BatchStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BatchStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Time window in which the job must complete. Jobs that do not finish in time transition to `expired`.
 final class BatchCreateRequestCompletionWindow {
-
   final String value;
 
   const BatchCreateRequestCompletionWindow._(this.value);
 
-  factory BatchCreateRequestCompletionWindow.fromJson(String value) => BatchCreateRequestCompletionWindow._(value);
+  factory BatchCreateRequestCompletionWindow.fromJson(String value) =>
+      BatchCreateRequestCompletionWindow._(value);
 
   static const v24h = BatchCreateRequestCompletionWindow._('24h');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BatchCreateRequestCompletionWindow && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BatchCreateRequestCompletionWindow && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Inference endpoint each request is dispatched to. **Required when `provider` is `openai` and must match the `url` on
 /// every JSONL line. Must be omitted when `provider` is `anthropic`.**
 final class BatchCreateRequestEndpoint {
-
   final String value;
 
   const BatchCreateRequestEndpoint._(this.value);
 
-  factory BatchCreateRequestEndpoint.fromJson(String value) => BatchCreateRequestEndpoint._(value);
+  factory BatchCreateRequestEndpoint.fromJson(String value) =>
+      BatchCreateRequestEndpoint._(value);
 
   static const v1Responses = BatchCreateRequestEndpoint._('/v1/responses');
-  static const v1ChatCompletions = BatchCreateRequestEndpoint._('/v1/chat/completions');
+  static const v1ChatCompletions =
+      BatchCreateRequestEndpoint._('/v1/chat/completions');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is BatchCreateRequestEndpoint && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is BatchCreateRequestEndpoint && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

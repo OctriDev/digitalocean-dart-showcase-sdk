@@ -24,14 +24,16 @@ Future<AllChecks> uptimeListChecks(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'uptimeListChecks',
-          fromJsonRaw: (value) => AllChecks.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllChecks.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -62,13 +64,15 @@ Future<ExistingCheck> uptimeCreateCheck(ClientConfig config,
             'enabled': enabled
           },
           operationId: 'uptimeCreateCheck',
-          fromJsonRaw: (value) => ExistingCheck.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingCheck.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -84,15 +88,16 @@ Future<ExistingCheck> uptimeGetCheck(ClientConfig config,
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}',
           config: config,
           operationId: 'uptimeGetCheck',
-          fromJsonRaw: (value) => ExistingCheck.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingCheck.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -126,14 +131,16 @@ Future<ExistingCheck> uptimeUpdateCheck(ClientConfig config,
             'enabled': SdkUtils.optional(enabled)
           },
           operationId: 'uptimeUpdateCheck',
-          fromJsonRaw: (value) => ExistingCheck.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingCheck.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -154,12 +161,12 @@ Future<void> uptimeDeleteCheck(ClientConfig config,
           operationId: 'uptimeDeleteCheck',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -174,15 +181,16 @@ Future<ExistingCheckState> uptimeGetCheckState(ClientConfig config,
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}/state',
           config: config,
           operationId: 'uptimeGetCheckState',
-          fromJsonRaw: (value) => ExistingCheckState.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingCheckState.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -204,20 +212,23 @@ Future<AllAlerts> uptimeListAlerts(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllAlerts>('GET',
+  return (await sdkRequest<AllAlerts>(
+          'GET',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
               '/alerts',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'uptimeListAlerts',
-          fromJsonRaw: (value) => AllAlerts.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllAlerts.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -244,7 +255,8 @@ Future<ExistingAlert> uptimeCreateAlert(ClientConfig config,
     RequestOptions? requestOptions}) async {
   sdkValidateUuid('check_id', checkId);
 
-  return (await sdkRequest<ExistingAlert>('POST',
+  return (await sdkRequest<ExistingAlert>(
+          'POST',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
               '/alerts',
           config: config,
@@ -257,14 +269,16 @@ Future<ExistingAlert> uptimeCreateAlert(ClientConfig config,
             'comparison': SdkUtils.optional(comparison)
           },
           operationId: 'uptimeCreateAlert',
-          fromJsonRaw: (value) => ExistingAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -280,20 +294,22 @@ Future<ExistingAlert> uptimeGetAlert(ClientConfig config,
   sdkValidateUuid('check_id', checkId);
   sdkValidateUuid('alert_id', alertId);
 
-  return (await sdkRequest<ExistingAlert>('GET',
+  return (await sdkRequest<ExistingAlert>(
+          'GET',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
               '/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
           operationId: 'uptimeGetAlert',
-          fromJsonRaw: (value) => ExistingAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -321,7 +337,8 @@ Future<ExistingAlert> uptimeUpdateAlert(ClientConfig config,
   sdkValidateUuid('check_id', checkId);
   sdkValidateUuid('alert_id', alertId);
 
-  return (await sdkRequest<ExistingAlert>('PUT',
+  return (await sdkRequest<ExistingAlert>(
+          'PUT',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
               '/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
@@ -334,14 +351,16 @@ Future<ExistingAlert> uptimeUpdateAlert(ClientConfig config,
             'comparison': SdkUtils.optional(comparison)
           },
           operationId: 'uptimeUpdateAlert',
-          fromJsonRaw: (value) => ExistingAlert.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingAlert.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -358,7 +377,8 @@ Future<void> uptimeDeleteAlert(ClientConfig config,
   sdkValidateUuid('check_id', checkId);
   sdkValidateUuid('alert_id', alertId);
 
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/uptime/checks/${SdkUtils.pathSegment('check_id', checkId)}'
               '/alerts/${SdkUtils.pathSegment('alert_id', alertId)}',
           config: config,
@@ -366,11 +386,11 @@ Future<void> uptimeDeleteAlert(ClientConfig config,
           operationId: 'uptimeDeleteAlert',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

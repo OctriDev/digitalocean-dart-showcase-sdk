@@ -4,47 +4,57 @@
 part of 'monitoring.dart';
 
 final class MonitoringGetDropletBandwidthMetricsDirection {
-
   final String value;
 
   const MonitoringGetDropletBandwidthMetricsDirection._(this.value);
 
-  factory MonitoringGetDropletBandwidthMetricsDirection.fromJson(String value) =>
-    MonitoringGetDropletBandwidthMetricsDirection._(value);
+  factory MonitoringGetDropletBandwidthMetricsDirection.fromJson(
+          String value) =>
+      MonitoringGetDropletBandwidthMetricsDirection._(value);
 
-  static const inbound = MonitoringGetDropletBandwidthMetricsDirection._('inbound');
-  static const outbound = MonitoringGetDropletBandwidthMetricsDirection._('outbound');
+  static const inbound =
+      MonitoringGetDropletBandwidthMetricsDirection._('inbound');
+  static const outbound =
+      MonitoringGetDropletBandwidthMetricsDirection._('outbound');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is MonitoringGetDropletBandwidthMetricsDirection && other.value == value;
+  bool operator ==(Object other) =>
+      other is MonitoringGetDropletBandwidthMetricsDirection &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class MonitoringGetDropletBandwidthMetricsInterface {
-
   final String value;
 
   const MonitoringGetDropletBandwidthMetricsInterface._(this.value);
 
-  factory MonitoringGetDropletBandwidthMetricsInterface.fromJson(String value) =>
-    MonitoringGetDropletBandwidthMetricsInterface._(value);
+  factory MonitoringGetDropletBandwidthMetricsInterface.fromJson(
+          String value) =>
+      MonitoringGetDropletBandwidthMetricsInterface._(value);
 
-  static const private = MonitoringGetDropletBandwidthMetricsInterface._('private');
-  static const public = MonitoringGetDropletBandwidthMetricsInterface._('public');
+  static const private =
+      MonitoringGetDropletBandwidthMetricsInterface._('private');
+  static const public =
+      MonitoringGetDropletBandwidthMetricsInterface._('public');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is MonitoringGetDropletBandwidthMetricsInterface && other.value == value;
+  bool operator ==(Object other) =>
+      other is MonitoringGetDropletBandwidthMetricsInterface &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

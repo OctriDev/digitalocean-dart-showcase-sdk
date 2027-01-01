@@ -9,27 +9,34 @@ class AppsDeploymentJob implements SdkJsonModel {
 
   const AppsDeploymentJob({this.name, this.sourceCommitHash});
 
-  AppsDeploymentJob Function({String? name, String? sourceCommitHash}) get copyWith => _copyWith;
+  AppsDeploymentJob Function({String? name, String? sourceCommitHash})
+      get copyWith => _copyWith;
 
   AppsDeploymentJob _copyWith({
     Object? name = sdkOmittedValue,
     Object? sourceCommitHash = sdkOmittedValue,
-  }) => AppsDeploymentJob(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    sourceCommitHash: identical(
-      sourceCommitHash,
-      sdkOmittedValue,
-    ) ? this.sourceCommitHash : sourceCommitHash as String?,
-  );
+  }) =>
+      AppsDeploymentJob(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        sourceCommitHash: identical(
+          sourceCommitHash,
+          sdkOmittedValue,
+        )
+            ? this.sourceCommitHash
+            : sourceCommitHash as String?,
+      );
 
-  factory AppsDeploymentJob.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeploymentJob(
-    name: json['name'] as String?,
-    sourceCommitHash: json['source_commit_hash'] as String?,
-  ), json);
+  factory AppsDeploymentJob.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeploymentJob(
+            name: json['name'] as String?,
+            sourceCommitHash: json['source_commit_hash'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (sourceCommitHash case final value?) 'source_commit_hash': value,
-  };
+        if (name case final value?) 'name': value,
+        if (sourceCommitHash case final value?) 'source_commit_hash': value,
+      };
 }

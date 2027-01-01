@@ -10,31 +10,50 @@ class VpcPeerings implements SdkJsonModel {
 
   const VpcPeerings({this.peerings, this.links, required this.meta});
 
-  VpcPeerings Function({List<VpcPeering>? peerings, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  VpcPeerings Function(
+      {List<VpcPeering>? peerings,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   VpcPeerings _copyWith({
     Object? peerings = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => VpcPeerings(
-    peerings: identical(peerings, sdkOmittedValue) ? this.peerings : peerings as List<VpcPeering>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      VpcPeerings(
+        peerings: identical(peerings, sdkOmittedValue)
+            ? this.peerings
+            : peerings as List<VpcPeering>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory VpcPeerings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VpcPeerings(
-    peerings: (json['peerings'] as List?)?.map((e) => VpcPeering.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory VpcPeerings.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      VpcPeerings(
+        peerings: (json['peerings'] as List?)
+            ?.map((e) => VpcPeering.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (peerings case final value?) 'peerings': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (peerings case final value?)
+          'peerings': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

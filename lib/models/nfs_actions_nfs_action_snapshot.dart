@@ -11,23 +11,28 @@ class NfsActionSnapshotParams implements SdkJsonModel {
 
   NfsActionSnapshotParams Function({String name}) get copyWith => _copyWith;
 
-  NfsActionSnapshotParams _copyWith({Object? name = sdkOmittedValue}) => NfsActionSnapshotParams(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  NfsActionSnapshotParams _copyWith({Object? name = sdkOmittedValue}) =>
+      NfsActionSnapshotParams(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory NfsActionSnapshotParams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsActionSnapshotParams(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory NfsActionSnapshotParams.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NfsActionSnapshotParams(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-  };
+        'name': name,
+      };
 }
 
 class NfsActionSnapshot implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;
+
   /// The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
   final String? region;
   final NfsActionSnapshotParams? params;
@@ -44,25 +49,40 @@ class NfsActionSnapshot implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? params = sdkOmittedValue,
-  }) => NfsActionSnapshot(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NfsActionType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-    params: identical(params, sdkOmittedValue) ? this.params : params as NfsActionSnapshotParams?,
-  );
+  }) =>
+      NfsActionSnapshot(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NfsActionType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+        params: identical(params, sdkOmittedValue)
+            ? this.params
+            : params as NfsActionSnapshotParams?,
+      );
 
-  factory NfsActionSnapshot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsActionSnapshot(
-    type: sdkRequired<NfsActionType>(
-      json['type'] != null ? NfsActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: json['region'] as String?,
-    params: json['params'] != null ? NfsActionSnapshotParams.fromJson(json['params'] as Map<String, dynamic>) : null,
-  ), json);
+  factory NfsActionSnapshot.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NfsActionSnapshot(
+            type: sdkRequired<NfsActionType>(
+              json['type'] != null
+                  ? NfsActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            region: json['region'] as String?,
+            params: json['params'] != null
+                ? NfsActionSnapshotParams.fromJson(
+                    json['params'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (region case final value?) 'region': value,
-    if (params case final value?) 'params': value.toJson(),
-  };
+        'type': type.toJson(),
+        if (region case final value?) 'region': value,
+        if (params case final value?) 'params': value.toJson(),
+      };
 }

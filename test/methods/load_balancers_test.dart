@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/load_balancers.dart' as load_balancers_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/load_balancers.dart'
+    as load_balancers_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,18 +16,23 @@ void main() {
       await load_balancers_methods.loadBalancersAddDroplets(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-        dropletIds: (example.argument('dropletIds') as List).map((element) => (element as num).toInt()).toList(),
+        dropletIds: (example.argument('dropletIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
     });
 
-    test('loadBalancersAddDroplets answers 401 with its declared error body', () async {
+    test('loadBalancersAddDroplets answers 401 with its declared error body',
+        () async {
       final example = MethodExample('loadBalancers_add_droplets', '401');
       await example.expectError(
         401,
         () => load_balancers_methods.loadBalancersAddDroplets(
           config,
           lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-          dropletIds: (example.argument('dropletIds') as List).map((element) => (element as num).toInt()).toList(),
+          dropletIds: (example.argument('dropletIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });
@@ -35,22 +42,26 @@ void main() {
       await load_balancers_methods.loadBalancersAddForwardingRules(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-        forwardingRules: (example.argument('forwardingRules') as List).map(
-          (element) => ForwardingRule.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        forwardingRules: (example.argument('forwardingRules') as List)
+            .map((element) => ForwardingRule.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
-    test('loadBalancersAddForwardingRules answers 401 with its declared error body', () async {
+    test(
+        'loadBalancersAddForwardingRules answers 401 with its declared error body',
+        () async {
       final example = MethodExample('loadBalancers_add_forwardingRules', '401');
       await example.expectError(
         401,
         () => load_balancers_methods.loadBalancersAddForwardingRules(
           config,
           lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-          forwardingRules: (example.argument('forwardingRules') as List).map(
-            (element) => ForwardingRule.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          forwardingRules: (example.argument('forwardingRules') as List)
+              .map((element) => ForwardingRule.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -59,43 +70,52 @@ void main() {
       final example = MethodExample('loadBalancers_create');
       final actual = await load_balancers_methods.loadBalancersCreate(
         config,
-        body: LoadBalancerCreateRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: LoadBalancerCreateRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('loadBalancersCreate answers 401 with its declared error body', () async {
+    test('loadBalancersCreate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('loadBalancers_create', '401');
       await example.expectError(
         401,
         () => load_balancers_methods.loadBalancersCreate(
           config,
-          body: LoadBalancerCreateRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: LoadBalancerCreateRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
     test('loadBalancersDelete', () async {
-      await load_balancers_methods.loadBalancersDelete(config, lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      await load_balancers_methods.loadBalancersDelete(config,
+          lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
     });
 
-    test('loadBalancersDelete answers 401 with its declared error body', () async {
+    test('loadBalancersDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('loadBalancers_delete', '401');
       await example.expectError(
         401,
-        () => load_balancers_methods.loadBalancersDelete(config, lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => load_balancers_methods.loadBalancersDelete(config,
+            lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
     test('loadBalancersDeleteCache', () async {
-      await load_balancers_methods.loadBalancersDeleteCache(config, lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
+      await load_balancers_methods.loadBalancersDeleteCache(config,
+          lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6');
     });
 
-    test('loadBalancersDeleteCache answers 401 with its declared error body', () async {
+    test('loadBalancersDeleteCache answers 401 with its declared error body',
+        () async {
       final example = MethodExample('loadBalancers_delete_cache', '401');
       await example.expectError(
         401,
-        () => load_balancers_methods.loadBalancersDeleteCache(config, lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => load_balancers_methods.loadBalancersDeleteCache(config,
+            lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
@@ -112,19 +132,25 @@ void main() {
       final example = MethodExample('loadBalancers_get', '401');
       await example.expectError(
         401,
-        () => load_balancers_methods.loadBalancersGet(config, lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
+        () => load_balancers_methods.loadBalancersGet(config,
+            lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6'),
       );
     });
 
     test('loadBalancersList', () async {
       final example = MethodExample('loadBalancers_list');
-      final actual = await load_balancers_methods.loadBalancersList(config, perPage: 2, page: 1);
+      final actual = await load_balancers_methods.loadBalancersList(config,
+          perPage: 2, page: 1);
       example.expectAnswer(actual);
     });
 
-    test('loadBalancersList answers 401 with its declared error body', () async {
+    test('loadBalancersList answers 401 with its declared error body',
+        () async {
       final example = MethodExample('loadBalancers_list', '401');
-      await example.expectError(401, () => load_balancers_methods.loadBalancersList(config, perPage: 2, page: 1));
+      await example.expectError(
+          401,
+          () => load_balancers_methods.loadBalancersList(config,
+              perPage: 2, page: 1));
     });
 
     test('loadBalancersRemoveDroplets', () async {
@@ -132,18 +158,23 @@ void main() {
       await load_balancers_methods.loadBalancersRemoveDroplets(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-        dropletIds: (example.argument('dropletIds') as List).map((element) => (element as num).toInt()).toList(),
+        dropletIds: (example.argument('dropletIds') as List)
+            .map((element) => (element as num).toInt())
+            .toList(),
       );
     });
 
-    test('loadBalancersRemoveDroplets answers 401 with its declared error body', () async {
+    test('loadBalancersRemoveDroplets answers 401 with its declared error body',
+        () async {
       final example = MethodExample('loadBalancers_remove_droplets', '401');
       await example.expectError(
         401,
         () => load_balancers_methods.loadBalancersRemoveDroplets(
           config,
           lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-          dropletIds: (example.argument('dropletIds') as List).map((element) => (element as num).toInt()).toList(),
+          dropletIds: (example.argument('dropletIds') as List)
+              .map((element) => (element as num).toInt())
+              .toList(),
         ),
       );
     });
@@ -153,22 +184,27 @@ void main() {
       await load_balancers_methods.loadBalancersRemoveForwardingRules(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-        forwardingRules: (example.argument('forwardingRules') as List).map(
-          (element) => ForwardingRule.fromJson((element as Map).cast<String, dynamic>())
-        ).toList(),
+        forwardingRules: (example.argument('forwardingRules') as List)
+            .map((element) => ForwardingRule.fromJson(
+                (element as Map).cast<String, dynamic>()))
+            .toList(),
       );
     });
 
-    test('loadBalancersRemoveForwardingRules answers 401 with its declared error body', () async {
-      final example = MethodExample('loadBalancers_remove_forwardingRules', '401');
+    test(
+        'loadBalancersRemoveForwardingRules answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('loadBalancers_remove_forwardingRules', '401');
       await example.expectError(
         401,
         () => load_balancers_methods.loadBalancersRemoveForwardingRules(
           config,
           lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-          forwardingRules: (example.argument('forwardingRules') as List).map(
-            (element) => ForwardingRule.fromJson((element as Map).cast<String, dynamic>())
-          ).toList(),
+          forwardingRules: (example.argument('forwardingRules') as List)
+              .map((element) => ForwardingRule.fromJson(
+                  (element as Map).cast<String, dynamic>()))
+              .toList(),
         ),
       );
     });
@@ -178,19 +214,22 @@ void main() {
       final actual = await load_balancers_methods.loadBalancersUpdate(
         config,
         lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-        body: LoadBalancerUpdateRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: LoadBalancerUpdateRequest.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('loadBalancersUpdate answers 401 with its declared error body', () async {
+    test('loadBalancersUpdate answers 401 with its declared error body',
+        () async {
       final example = MethodExample('loadBalancers_update', '401');
       await example.expectError(
         401,
         () => load_balancers_methods.loadBalancersUpdate(
           config,
           lbId: '4de7ac8b-495b-4884-9a69-1050c6793cd6',
-          body: LoadBalancerUpdateRequest.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: LoadBalancerUpdateRequest.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });

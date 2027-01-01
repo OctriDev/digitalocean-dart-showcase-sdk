@@ -6,15 +6,20 @@ part of 'databases_firewall.dart';
 class FirewallRule implements SdkJsonModel {
   /// A unique ID for the firewall rule itself.
   final String? uuid;
+
   /// A unique ID for the database cluster to which the rule is applied.
   final String? clusterUuid;
+
   /// The type of resource that the firewall rule allows to access the database cluster.
   final FirewallRuleType type;
+
   /// The ID of the specific resource, the name of a tag applied to a group of resources, or the IP address that the
   /// firewall rule allows to access the database cluster.
   final String value;
+
   /// A time value given in ISO8601 combined date and time format that represents when the firewall rule was created.
   final String? createdAt;
+
   /// A human-readable description of the rule.
   final String? description;
 
@@ -43,50 +48,67 @@ class FirewallRule implements SdkJsonModel {
     Object? value = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => FirewallRule(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    clusterUuid: identical(clusterUuid, sdkOmittedValue) ? this.clusterUuid : clusterUuid as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as FirewallRuleType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      FirewallRule(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        clusterUuid: identical(clusterUuid, sdkOmittedValue)
+            ? this.clusterUuid
+            : clusterUuid as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FirewallRuleType,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory FirewallRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallRule(
-    uuid: json['uuid'] as String?,
-    clusterUuid: json['cluster_uuid'] as String?,
-    type: sdkRequired<FirewallRuleType>(
-      json['type'] != null ? FirewallRuleType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-  ), json);
+  factory FirewallRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      FirewallRule(
+        uuid: json['uuid'] as String?,
+        clusterUuid: json['cluster_uuid'] as String?,
+        type: sdkRequired<FirewallRuleType>(
+          json['type'] != null
+              ? FirewallRuleType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        value: sdkRequired<String>(json['value'] as String?, 'value'),
+        createdAt: json['created_at'] as String?,
+        description: json['description'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-    if (clusterUuid case final value?) 'cluster_uuid': value,
-    'type': type.toJson(),
-    'value': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (description case final value?) 'description': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+        if (clusterUuid case final value?) 'cluster_uuid': value,
+        'type': type.toJson(),
+        'value': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (description case final value?) 'description': value,
+      };
 }
 
 class FirewallRuleRequest implements SdkJsonModel {
   /// A unique ID for the firewall rule itself.
   final String? uuid;
+
   /// The type of resource that the firewall rule allows to access the database cluster.
   final FirewallRuleRequestType type;
+
   /// The ID of the specific resource, the name of a tag applied to a group of resources, or the IP address that the
   /// firewall rule allows to access the database cluster.
   final String value;
+
   /// A human-readable description of the rule.
   final String? description;
 
-  const FirewallRuleRequest({this.uuid, required this.type, required this.value, this.description});
+  const FirewallRuleRequest(
+      {this.uuid, required this.type, required this.value, this.description});
 
   FirewallRuleRequest Function({
     String? uuid,
@@ -100,30 +122,40 @@ class FirewallRuleRequest implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
     Object? description = sdkOmittedValue,
-  }) => FirewallRuleRequest(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as FirewallRuleRequestType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as String,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  }) =>
+      FirewallRuleRequest(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FirewallRuleRequestType,
+        value: identical(value, sdkOmittedValue) ? this.value : value as String,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory FirewallRuleRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallRuleRequest(
-    uuid: json['uuid'] as String?,
-    type: sdkRequired<FirewallRuleRequestType>(
-      json['type'] != null ? FirewallRuleRequestType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<String>(json['value'] as String?, 'value'),
-    description: json['description'] as String?,
-  ), json);
+  factory FirewallRuleRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FirewallRuleRequest(
+            uuid: json['uuid'] as String?,
+            type: sdkRequired<FirewallRuleRequestType>(
+              json['type'] != null
+                  ? FirewallRuleRequestType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<String>(json['value'] as String?, 'value'),
+            description: json['description'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uuid case final value?) 'uuid': value,
-    'type': type.toJson(),
-    'value': value,
-    if (description case final value?) 'description': value,
-  };
+        if (uuid case final value?) 'uuid': value,
+        'type': type.toJson(),
+        'value': value,
+        if (description case final value?) 'description': value,
+      };
 }
 
 class FirewallRulesResponse implements SdkJsonModel {
@@ -131,18 +163,28 @@ class FirewallRulesResponse implements SdkJsonModel {
 
   const FirewallRulesResponse({this.rules});
 
-  FirewallRulesResponse Function({List<FirewallRule>? rules}) get copyWith => _copyWith;
+  FirewallRulesResponse Function({List<FirewallRule>? rules}) get copyWith =>
+      _copyWith;
 
-  FirewallRulesResponse _copyWith({Object? rules = sdkOmittedValue}) => FirewallRulesResponse(
-    rules: identical(rules, sdkOmittedValue) ? this.rules : rules as List<FirewallRule>?,
-  );
+  FirewallRulesResponse _copyWith({Object? rules = sdkOmittedValue}) =>
+      FirewallRulesResponse(
+        rules: identical(rules, sdkOmittedValue)
+            ? this.rules
+            : rules as List<FirewallRule>?,
+      );
 
-  factory FirewallRulesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FirewallRulesResponse(
-    rules: (json['rules'] as List?)?.map((e) => FirewallRule.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory FirewallRulesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FirewallRulesResponse(
+            rules: (json['rules'] as List?)
+                ?.map((e) => FirewallRule.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (rules case final value?) 'rules': value.map((item) => item.toJson()).toList(),
-  };
+        if (rules case final value?)
+          'rules': value.map((item) => item.toJson()).toList(),
+      };
 }

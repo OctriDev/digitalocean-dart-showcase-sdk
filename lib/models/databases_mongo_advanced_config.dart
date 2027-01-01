@@ -8,22 +8,26 @@ class MongoAdvancedConfig implements SdkJsonModel {
   /// may or may not have been acknowledged by all nodes in the replicaset depending on this value. Learn more
   /// [here](https://www.mongodb.com/docs/manual/reference/read-concern/).
   final MongoAdvancedConfigDefaultReadConcern? defaultReadConcern;
+
   /// Describes the level of acknowledgment requested from MongoDB for write operations clusters. This field can set to
   /// either `majority` or a number `0...n` which will describe the number of nodes that must acknowledge the write
   /// operation before it is fully accepted. Setting to `0` will request no acknowledgement of the write operation.
   /// Learn more [here](https://www.mongodb.com/docs/manual/reference/write-concern/).
   final String? defaultWriteConcern;
+
   /// Specifies the lifetime of multi-document transactions. Transactions that exceed this limit are considered expired
   /// and will be aborted by a periodic cleanup process. The cleanup process runs every
   /// `transactionLifetimeLimitSeconds/2 seconds` or at least once every 60 seconds. *Changing this parameter will lead
   /// to a restart of the MongoDB service.* Learn more
   /// [here](https://www.mongodb.com/docs/manual/reference/parameters/#mongodb-parameter-param.transactionLifetimeLimitSeconds).
   final int? transactionLifetimeLimitSeconds;
+
   /// Operations that run for longer than this threshold are considered slow which are then recorded to the diagnostic
   /// logs. Higher log levels (verbosity) will record all operations regardless of this threshold on the primary node.
   /// *Changing this parameter will lead to a restart of the MongoDB service.* Learn more
   /// [here](https://www.mongodb.com/docs/manual/reference/configuration-options/#mongodb-setting-operationProfiling.slowOpThresholdMs).
   final int? slowOpThresholdMs;
+
   /// The log message verbosity level. The verbosity level determines the amount of Informational and Debug messages
   /// MongoDB outputs. 0 includes informational messages while 1...5 increases the level to include debug messages.
   /// *Changing this parameter will lead to a restart of the MongoDB service.* Learn more
@@ -52,42 +56,61 @@ class MongoAdvancedConfig implements SdkJsonModel {
     Object? transactionLifetimeLimitSeconds = sdkOmittedValue,
     Object? slowOpThresholdMs = sdkOmittedValue,
     Object? verbosity = sdkOmittedValue,
-  }) => MongoAdvancedConfig(
-    defaultReadConcern: identical(
-      defaultReadConcern,
-      sdkOmittedValue,
-    ) ? this.defaultReadConcern : defaultReadConcern as MongoAdvancedConfigDefaultReadConcern?,
-    defaultWriteConcern: identical(
-      defaultWriteConcern,
-      sdkOmittedValue,
-    ) ? this.defaultWriteConcern : defaultWriteConcern as String?,
-    transactionLifetimeLimitSeconds: identical(
-      transactionLifetimeLimitSeconds,
-      sdkOmittedValue,
-    ) ? this.transactionLifetimeLimitSeconds : transactionLifetimeLimitSeconds as int?,
-    slowOpThresholdMs: identical(
-      slowOpThresholdMs,
-      sdkOmittedValue,
-    ) ? this.slowOpThresholdMs : slowOpThresholdMs as int?,
-    verbosity: identical(verbosity, sdkOmittedValue) ? this.verbosity : verbosity as int?,
-  );
+  }) =>
+      MongoAdvancedConfig(
+        defaultReadConcern: identical(
+          defaultReadConcern,
+          sdkOmittedValue,
+        )
+            ? this.defaultReadConcern
+            : defaultReadConcern as MongoAdvancedConfigDefaultReadConcern?,
+        defaultWriteConcern: identical(
+          defaultWriteConcern,
+          sdkOmittedValue,
+        )
+            ? this.defaultWriteConcern
+            : defaultWriteConcern as String?,
+        transactionLifetimeLimitSeconds: identical(
+          transactionLifetimeLimitSeconds,
+          sdkOmittedValue,
+        )
+            ? this.transactionLifetimeLimitSeconds
+            : transactionLifetimeLimitSeconds as int?,
+        slowOpThresholdMs: identical(
+          slowOpThresholdMs,
+          sdkOmittedValue,
+        )
+            ? this.slowOpThresholdMs
+            : slowOpThresholdMs as int?,
+        verbosity: identical(verbosity, sdkOmittedValue)
+            ? this.verbosity
+            : verbosity as int?,
+      );
 
-  factory MongoAdvancedConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MongoAdvancedConfig(
-    defaultReadConcern: json['default_read_concern'] != null
-      ? MongoAdvancedConfigDefaultReadConcern.fromJson(json['default_read_concern'] as String)
-      : null,
-    defaultWriteConcern: json['default_write_concern'] as String?,
-    transactionLifetimeLimitSeconds: (json['transaction_lifetime_limit_seconds'] as num?)?.toInt(),
-    slowOpThresholdMs: (json['slow_op_threshold_ms'] as num?)?.toInt(),
-    verbosity: (json['verbosity'] as num?)?.toInt(),
-  ), json);
+  factory MongoAdvancedConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          MongoAdvancedConfig(
+            defaultReadConcern: json['default_read_concern'] != null
+                ? MongoAdvancedConfigDefaultReadConcern.fromJson(
+                    json['default_read_concern'] as String)
+                : null,
+            defaultWriteConcern: json['default_write_concern'] as String?,
+            transactionLifetimeLimitSeconds:
+                (json['transaction_lifetime_limit_seconds'] as num?)?.toInt(),
+            slowOpThresholdMs: (json['slow_op_threshold_ms'] as num?)?.toInt(),
+            verbosity: (json['verbosity'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (defaultReadConcern case final value?) 'default_read_concern': value.toJson(),
-    if (defaultWriteConcern case final value?) 'default_write_concern': value,
-    if (transactionLifetimeLimitSeconds case final value?) 'transaction_lifetime_limit_seconds': value,
-    if (slowOpThresholdMs case final value?) 'slow_op_threshold_ms': value,
-    if (verbosity case final value?) 'verbosity': value,
-  };
+        if (defaultReadConcern case final value?)
+          'default_read_concern': value.toJson(),
+        if (defaultWriteConcern case final value?)
+          'default_write_concern': value,
+        if (transactionLifetimeLimitSeconds case final value?)
+          'transaction_lifetime_limit_seconds': value,
+        if (slowOpThresholdMs case final value?) 'slow_op_threshold_ms': value,
+        if (verbosity case final value?) 'verbosity': value,
+      };
 }

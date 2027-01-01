@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/reserved_ipv6_actions.dart' as reserved_ipv6_actions_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/reserved_ipv6_actions.dart'
+    as reserved_ipv6_actions_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -11,7 +13,8 @@ void main() {
   groupMethodTests('reserved_ipv6_actions', (config) {
     test('reservedIPv6ActionsPost', () async {
       final example = MethodExample('reservedIPv6Actions_post');
-      final actual = await reserved_ipv6_actions_methods.reservedIPv6ActionsPost(
+      final actual =
+          await reserved_ipv6_actions_methods.reservedIPv6ActionsPost(
         config,
         reservedIpv6: '2409:40d0:f7:1017:74b4:3a96:105e:4c6e',
         body: ReservedIPv6ActionsPostBody.fromJson({'type': 'unassign'}),
@@ -19,7 +22,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('reservedIPv6ActionsPost answers 401 with its declared error body', () async {
+    test('reservedIPv6ActionsPost answers 401 with its declared error body',
+        () async {
       final example = MethodExample('reservedIPv6Actions_post', '401');
       await example.expectError(
         401,

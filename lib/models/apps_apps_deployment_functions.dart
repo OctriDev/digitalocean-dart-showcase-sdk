@@ -5,12 +5,15 @@ part of 'apps_apps_deployment.dart';
 
 class AppsDeploymentFunctions implements SdkJsonModel {
   final String? name;
+
   /// The commit hash of the repository that was used to build this functions component.
   final String? sourceCommitHash;
+
   /// The namespace where the functions are deployed.
   final String? namespace;
 
-  const AppsDeploymentFunctions({this.name, this.sourceCommitHash, this.namespace});
+  const AppsDeploymentFunctions(
+      {this.name, this.sourceCommitHash, this.namespace});
 
   AppsDeploymentFunctions Function({
     String? name,
@@ -22,25 +25,33 @@ class AppsDeploymentFunctions implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? sourceCommitHash = sdkOmittedValue,
     Object? namespace = sdkOmittedValue,
-  }) => AppsDeploymentFunctions(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    sourceCommitHash: identical(
-      sourceCommitHash,
-      sdkOmittedValue,
-    ) ? this.sourceCommitHash : sourceCommitHash as String?,
-    namespace: identical(namespace, sdkOmittedValue) ? this.namespace : namespace as String?,
-  );
+  }) =>
+      AppsDeploymentFunctions(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        sourceCommitHash: identical(
+          sourceCommitHash,
+          sdkOmittedValue,
+        )
+            ? this.sourceCommitHash
+            : sourceCommitHash as String?,
+        namespace: identical(namespace, sdkOmittedValue)
+            ? this.namespace
+            : namespace as String?,
+      );
 
-  factory AppsDeploymentFunctions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeploymentFunctions(
-    name: json['name'] as String?,
-    sourceCommitHash: json['source_commit_hash'] as String?,
-    namespace: json['namespace'] as String?,
-  ), json);
+  factory AppsDeploymentFunctions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeploymentFunctions(
+            name: json['name'] as String?,
+            sourceCommitHash: json['source_commit_hash'] as String?,
+            namespace: json['namespace'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (sourceCommitHash case final value?) 'source_commit_hash': value,
-    if (namespace case final value?) 'namespace': value,
-  };
+        if (name case final value?) 'name': value,
+        if (sourceCommitHash case final value?) 'source_commit_hash': value,
+        if (namespace case final value?) 'namespace': value,
+      };
 }

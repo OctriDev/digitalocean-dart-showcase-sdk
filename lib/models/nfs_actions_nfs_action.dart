@@ -7,29 +7,41 @@ part of 'nfs_actions.dart';
 class NfsAction implements SdkJsonModel {
   /// The type of action to initiate for the NFS share (such as resize or snapshot).
   final NfsActionType type;
+
   /// The DigitalOcean region slug (e.g. atl1, nyc2) where the NFS snapshot resides.
   final String? region;
 
   const NfsAction({required this.type, this.region});
 
-  NfsAction Function({NfsActionType type, String? region}) get copyWith => _copyWith;
+  NfsAction Function({NfsActionType type, String? region}) get copyWith =>
+      _copyWith;
 
-  NfsAction _copyWith({Object? type = sdkOmittedValue, Object? region = sdkOmittedValue}) => NfsAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as NfsActionType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as String?,
-  );
+  NfsAction _copyWith(
+          {Object? type = sdkOmittedValue, Object? region = sdkOmittedValue}) =>
+      NfsAction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as NfsActionType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as String?,
+      );
 
-  factory NfsAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NfsAction(
-    type: sdkRequired<NfsActionType>(
-      json['type'] != null ? NfsActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: json['region'] as String?,
-  ), json);
+  factory NfsAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NfsAction(
+        type: sdkRequired<NfsActionType>(
+          json['type'] != null
+              ? NfsActionType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+        region: json['region'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (region case final value?) 'region': value,
-  };
+        'type': type.toJson(),
+        if (region case final value?) 'region': value,
+      };
 }

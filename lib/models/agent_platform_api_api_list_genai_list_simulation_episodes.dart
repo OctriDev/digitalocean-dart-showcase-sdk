@@ -7,16 +7,22 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListSimulationEpisodesOutput implements SdkJsonModel {
   /// Sort-by values available for this list request.
   final List<ApiSimulationEpisodeSortField>? availableSortBy;
+
   /// Sort-direction values available for this list request.
   final List<ApiSortDirection>? availableSortDirections;
+
   /// Statuses available for filtering this list request.
   final List<ApiSimulationEpisodeStatus>? availableStatuses;
+
   /// Verdicts available for filtering this list request.
   final List<ApiSimulationEpisodeVerdict>? availableVerdicts;
+
   /// The episodes for the current page.
   final List<ApiSimulationEpisode>? episodes;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
 
@@ -48,59 +54,84 @@ class ApiListSimulationEpisodesOutput implements SdkJsonModel {
     Object? episodes = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ApiListSimulationEpisodesOutput(
-    availableSortBy: identical(
-      availableSortBy,
-      sdkOmittedValue,
-    ) ? this.availableSortBy : availableSortBy as List<ApiSimulationEpisodeSortField>?,
-    availableSortDirections: identical(
-      availableSortDirections,
-      sdkOmittedValue,
-    ) ? this.availableSortDirections : availableSortDirections as List<ApiSortDirection>?,
-    availableStatuses: identical(
-      availableStatuses,
-      sdkOmittedValue,
-    ) ? this.availableStatuses : availableStatuses as List<ApiSimulationEpisodeStatus>?,
-    availableVerdicts: identical(
-      availableVerdicts,
-      sdkOmittedValue,
-    ) ? this.availableVerdicts : availableVerdicts as List<ApiSimulationEpisodeVerdict>?,
-    episodes: identical(episodes, sdkOmittedValue) ? this.episodes : episodes as List<ApiSimulationEpisode>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-  );
+  }) =>
+      ApiListSimulationEpisodesOutput(
+        availableSortBy: identical(
+          availableSortBy,
+          sdkOmittedValue,
+        )
+            ? this.availableSortBy
+            : availableSortBy as List<ApiSimulationEpisodeSortField>?,
+        availableSortDirections: identical(
+          availableSortDirections,
+          sdkOmittedValue,
+        )
+            ? this.availableSortDirections
+            : availableSortDirections as List<ApiSortDirection>?,
+        availableStatuses: identical(
+          availableStatuses,
+          sdkOmittedValue,
+        )
+            ? this.availableStatuses
+            : availableStatuses as List<ApiSimulationEpisodeStatus>?,
+        availableVerdicts: identical(
+          availableVerdicts,
+          sdkOmittedValue,
+        )
+            ? this.availableVerdicts
+            : availableVerdicts as List<ApiSimulationEpisodeVerdict>?,
+        episodes: identical(episodes, sdkOmittedValue)
+            ? this.episodes
+            : episodes as List<ApiSimulationEpisode>?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+      );
 
   factory ApiListSimulationEpisodesOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListSimulationEpisodesOutput(
-    availableSortBy: (json['available_sort_by'] as List?)?.map(
-      (e) => ApiSimulationEpisodeSortField.fromJson(e as String)
-    ).toList(),
-    availableSortDirections: (json['available_sort_directions'] as List?)?.map(
-      (e) => ApiSortDirection.fromJson(e as String)
-    ).toList(),
-    availableStatuses: (json['available_statuses'] as List?)?.map(
-      (e) => ApiSimulationEpisodeStatus.fromJson(e as String)
-    ).toList(),
-    availableVerdicts: (json['available_verdicts'] as List?)?.map(
-      (e) => ApiSimulationEpisodeVerdict.fromJson(e as String)
-    ).toList(),
-    episodes: (json['episodes'] as List?)?.map(
-      (e) => ApiSimulationEpisode.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          ApiListSimulationEpisodesOutput(
+            availableSortBy: (json['available_sort_by'] as List?)
+                ?.map(
+                    (e) => ApiSimulationEpisodeSortField.fromJson(e as String))
+                .toList(),
+            availableSortDirections:
+                (json['available_sort_directions'] as List?)
+                    ?.map((e) => ApiSortDirection.fromJson(e as String))
+                    .toList(),
+            availableStatuses: (json['available_statuses'] as List?)
+                ?.map((e) => ApiSimulationEpisodeStatus.fromJson(e as String))
+                .toList(),
+            availableVerdicts: (json['available_verdicts'] as List?)
+                ?.map((e) => ApiSimulationEpisodeVerdict.fromJson(e as String))
+                .toList(),
+            episodes: (json['episodes'] as List?)
+                ?.map((e) =>
+                    ApiSimulationEpisode.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (availableSortBy case final value?) 'available_sort_by': value.map((item) => item.toJson()).toList(),
-    if (
-      availableSortDirections case final value?
-    ) 'available_sort_directions': value.map((item) => item.toJson()).toList(),
-    if (availableStatuses case final value?) 'available_statuses': value.map((item) => item.toJson()).toList(),
-    if (availableVerdicts case final value?) 'available_verdicts': value.map((item) => item.toJson()).toList(),
-    if (episodes case final value?) 'episodes': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-  };
+        if (availableSortBy case final value?)
+          'available_sort_by': value.map((item) => item.toJson()).toList(),
+        if (availableSortDirections case final value?)
+          'available_sort_directions':
+              value.map((item) => item.toJson()).toList(),
+        if (availableStatuses case final value?)
+          'available_statuses': value.map((item) => item.toJson()).toList(),
+        if (availableVerdicts case final value?)
+          'available_verdicts': value.map((item) => item.toJson()).toList(),
+        if (episodes case final value?)
+          'episodes': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+      };
 }

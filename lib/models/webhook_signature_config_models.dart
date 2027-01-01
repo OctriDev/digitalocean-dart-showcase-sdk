@@ -7,13 +7,11 @@ part of 'webhook_signature_config.dart';
 /// request. `secret` is write-only: send the full value to set or rotate. Omit
 /// `secret` on update to keep the existing secret.
 class WebhookSignatureConfig implements SdkJsonModel {
-
   const WebhookSignatureConfig();
 
-  factory WebhookSignatureConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(WebhookSignatureConfig(
-  ), json);
+  factory WebhookSignatureConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(WebhookSignatureConfig(), json);
 
   @override
-  Map<String, dynamic> toJson() => {
-  };
+  Map<String, dynamic> toJson() => {};
 }

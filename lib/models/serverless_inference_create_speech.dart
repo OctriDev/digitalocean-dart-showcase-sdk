@@ -7,13 +7,17 @@ part of 'serverless_inference_create.dart';
 class CreateSpeechRequest implements SdkJsonModel {
   /// The text-to-speech model to use.
   final String model;
+
   /// The text to convert to speech.
   final String input;
+
   /// The voice to use for synthesis.
   final String? voice;
+
   /// The audio format to return. Supported values include `mp3` and `wav`. The API may return raw audio bytes or a JSON
   /// envelope with base64-encoded audio.
   final String? responseFormat;
+
   /// Optional style or delivery instructions for the synthesizer.
   final String? instructions;
 
@@ -39,28 +43,37 @@ class CreateSpeechRequest implements SdkJsonModel {
     Object? voice = sdkOmittedValue,
     Object? responseFormat = sdkOmittedValue,
     Object? instructions = sdkOmittedValue,
-  }) => CreateSpeechRequest(
-    model: identical(model, sdkOmittedValue) ? this.model : model as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as String,
-    voice: identical(voice, sdkOmittedValue) ? this.voice : voice as String?,
-    responseFormat: identical(responseFormat, sdkOmittedValue) ? this.responseFormat : responseFormat as String?,
-    instructions: identical(instructions, sdkOmittedValue) ? this.instructions : instructions as String?,
-  );
+  }) =>
+      CreateSpeechRequest(
+        model: identical(model, sdkOmittedValue) ? this.model : model as String,
+        input: identical(input, sdkOmittedValue) ? this.input : input as String,
+        voice:
+            identical(voice, sdkOmittedValue) ? this.voice : voice as String?,
+        responseFormat: identical(responseFormat, sdkOmittedValue)
+            ? this.responseFormat
+            : responseFormat as String?,
+        instructions: identical(instructions, sdkOmittedValue)
+            ? this.instructions
+            : instructions as String?,
+      );
 
-  factory CreateSpeechRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateSpeechRequest(
-    model: sdkRequired<String>(json['model'] as String?, 'model'),
-    input: sdkRequired<String>(json['input'] as String?, 'input'),
-    voice: json['voice'] as String?,
-    responseFormat: json['response_format'] as String?,
-    instructions: json['instructions'] as String?,
-  ), json);
+  factory CreateSpeechRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateSpeechRequest(
+            model: sdkRequired<String>(json['model'] as String?, 'model'),
+            input: sdkRequired<String>(json['input'] as String?, 'input'),
+            voice: json['voice'] as String?,
+            responseFormat: json['response_format'] as String?,
+            instructions: json['instructions'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'model': model,
-    'input': input,
-    if (voice case final value?) 'voice': value,
-    if (responseFormat case final value?) 'response_format': value,
-    if (instructions case final value?) 'instructions': value,
-  };
+        'model': model,
+        'input': input,
+        if (voice case final value?) 'voice': value,
+        if (responseFormat case final value?) 'response_format': value,
+        if (instructions case final value?) 'instructions': value,
+      };
 }

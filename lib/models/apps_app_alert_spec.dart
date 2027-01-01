@@ -5,14 +5,17 @@ part of 'apps_app_alert.dart';
 
 class AppAlertSpec implements SdkJsonModel {
   final AppAlertSpecRule? rule;
+
   /// Is the alert disabled?
   final bool? disabled;
   final AppAlertSpecOperator? operator_;
+
   /// Threshold value for alert
   final double? value;
   final AppAlertSpecWindow? window;
 
-  const AppAlertSpec({this.rule, this.disabled, this.operator_, this.value, this.window});
+  const AppAlertSpec(
+      {this.rule, this.disabled, this.operator_, this.value, this.window});
 
   AppAlertSpec Function({
     AppAlertSpecRule? rule,
@@ -28,28 +31,46 @@ class AppAlertSpec implements SdkJsonModel {
     Object? operator_ = sdkOmittedValue,
     Object? value = sdkOmittedValue,
     Object? window = sdkOmittedValue,
-  }) => AppAlertSpec(
-    rule: identical(rule, sdkOmittedValue) ? this.rule : rule as AppAlertSpecRule?,
-    disabled: identical(disabled, sdkOmittedValue) ? this.disabled : disabled as bool?,
-    operator_: identical(operator_, sdkOmittedValue) ? this.operator_ : operator_ as AppAlertSpecOperator?,
-    value: identical(value, sdkOmittedValue) ? this.value : value as double?,
-    window: identical(window, sdkOmittedValue) ? this.window : window as AppAlertSpecWindow?,
-  );
+  }) =>
+      AppAlertSpec(
+        rule: identical(rule, sdkOmittedValue)
+            ? this.rule
+            : rule as AppAlertSpecRule?,
+        disabled: identical(disabled, sdkOmittedValue)
+            ? this.disabled
+            : disabled as bool?,
+        operator_: identical(operator_, sdkOmittedValue)
+            ? this.operator_
+            : operator_ as AppAlertSpecOperator?,
+        value:
+            identical(value, sdkOmittedValue) ? this.value : value as double?,
+        window: identical(window, sdkOmittedValue)
+            ? this.window
+            : window as AppAlertSpecWindow?,
+      );
 
-  factory AppAlertSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppAlertSpec(
-    rule: json['rule'] != null ? AppAlertSpecRule.fromJson(json['rule'] as String) : null,
-    disabled: json['disabled'] as bool?,
-    operator_: json['operator'] != null ? AppAlertSpecOperator.fromJson(json['operator'] as String) : null,
-    value: (json['value'] as num?)?.toDouble(),
-    window: json['window'] != null ? AppAlertSpecWindow.fromJson(json['window'] as String) : null,
-  ), json);
+  factory AppAlertSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppAlertSpec(
+        rule: json['rule'] != null
+            ? AppAlertSpecRule.fromJson(json['rule'] as String)
+            : null,
+        disabled: json['disabled'] as bool?,
+        operator_: json['operator'] != null
+            ? AppAlertSpecOperator.fromJson(json['operator'] as String)
+            : null,
+        value: (json['value'] as num?)?.toDouble(),
+        window: json['window'] != null
+            ? AppAlertSpecWindow.fromJson(json['window'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (rule case final value?) 'rule': value.toJson(),
-    if (disabled case final value?) 'disabled': value,
-    if (operator_ case final value?) 'operator': value.toJson(),
-    if (value case final value?) 'value': value,
-    if (window case final value?) 'window': value.toJson(),
-  };
+        if (rule case final value?) 'rule': value.toJson(),
+        if (disabled case final value?) 'disabled': value,
+        if (operator_ case final value?) 'operator': value.toJson(),
+        if (value case final value?) 'value': value,
+        if (window case final value?) 'window': value.toJson(),
+      };
 }

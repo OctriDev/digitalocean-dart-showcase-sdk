@@ -40,48 +40,73 @@ class AppsDomain implements SdkJsonModel {
     Object? validations = sdkOmittedValue,
     Object? rotateValidationRecords = sdkOmittedValue,
     Object? certificateExpiresAt = sdkOmittedValue,
-  }) => AppsDomain(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    phase: identical(phase, sdkOmittedValue) ? this.phase : phase as AppsDomainPhase?,
-    progress: identical(progress, sdkOmittedValue) ? this.progress : progress as AppsDomainProgress?,
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppDomainSpec?,
-    validations: identical(validations, sdkOmittedValue) ? this.validations : validations as List<AppDomainValidation>?,
-    rotateValidationRecords: identical(
-      rotateValidationRecords,
-      sdkOmittedValue,
-    ) ? this.rotateValidationRecords : rotateValidationRecords as bool?,
-    certificateExpiresAt: identical(
-      certificateExpiresAt,
-      sdkOmittedValue,
-    ) ? this.certificateExpiresAt : certificateExpiresAt as String?,
-  );
+  }) =>
+      AppsDomain(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        phase: identical(phase, sdkOmittedValue)
+            ? this.phase
+            : phase as AppsDomainPhase?,
+        progress: identical(progress, sdkOmittedValue)
+            ? this.progress
+            : progress as AppsDomainProgress?,
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as AppDomainSpec?,
+        validations: identical(validations, sdkOmittedValue)
+            ? this.validations
+            : validations as List<AppDomainValidation>?,
+        rotateValidationRecords: identical(
+          rotateValidationRecords,
+          sdkOmittedValue,
+        )
+            ? this.rotateValidationRecords
+            : rotateValidationRecords as bool?,
+        certificateExpiresAt: identical(
+          certificateExpiresAt,
+          sdkOmittedValue,
+        )
+            ? this.certificateExpiresAt
+            : certificateExpiresAt as String?,
+      );
 
-  factory AppsDomain.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDomain(
-    id: json['id'] as String?,
-    phase: json['phase'] != null ? AppsDomainPhase.fromJson(json['phase'] as String) : null,
-    progress: json['progress'] != null ? AppsDomainProgress.fromJson(json['progress'] as Map<String, dynamic>) : null,
-    spec: json['spec'] != null ? AppDomainSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-    validations: (json['validations'] as List?)?.map(
-      (e) => AppDomainValidation.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    rotateValidationRecords: json['rotate_validation_records'] as bool?,
-    certificateExpiresAt: json['certificate_expires_at'] as String?,
-  ), json);
+  factory AppsDomain.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppsDomain(
+        id: json['id'] as String?,
+        phase: json['phase'] != null
+            ? AppsDomainPhase.fromJson(json['phase'] as String)
+            : null,
+        progress: json['progress'] != null
+            ? AppsDomainProgress.fromJson(
+                json['progress'] as Map<String, dynamic>)
+            : null,
+        spec: json['spec'] != null
+            ? AppDomainSpec.fromJson(json['spec'] as Map<String, dynamic>)
+            : null,
+        validations: (json['validations'] as List?)
+            ?.map(
+                (e) => AppDomainValidation.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        rotateValidationRecords: json['rotate_validation_records'] as bool?,
+        certificateExpiresAt: json['certificate_expires_at'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (phase case final value?) 'phase': value.toJson(),
-    if (progress case final value?) 'progress': value.toJson(),
-    if (spec case final value?) 'spec': value.toJson(),
-    if (validations case final value?) 'validations': value.map((item) => item.toJson()).toList(),
-    if (rotateValidationRecords case final value?) 'rotate_validation_records': value,
-    if (certificateExpiresAt case final value?) 'certificate_expires_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (phase case final value?) 'phase': value.toJson(),
+        if (progress case final value?) 'progress': value.toJson(),
+        if (spec case final value?) 'spec': value.toJson(),
+        if (validations case final value?)
+          'validations': value.map((item) => item.toJson()).toList(),
+        if (rotateValidationRecords case final value?)
+          'rotate_validation_records': value,
+        if (certificateExpiresAt case final value?)
+          'certificate_expires_at': value,
+      };
 }
 
 final class AppsDomainPhase {
-
   final String value;
 
   const AppsDomainPhase._(this.value);
@@ -96,12 +121,15 @@ final class AppsDomainPhase {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsDomainPhase && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsDomainPhase && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class AppsDomainProgress implements SdkJsonModel {
@@ -109,18 +137,27 @@ class AppsDomainProgress implements SdkJsonModel {
 
   const AppsDomainProgress({this.steps});
 
-  AppsDomainProgress Function({List<Map<String, dynamic>>? steps}) get copyWith => _copyWith;
+  AppsDomainProgress Function({List<Map<String, dynamic>>? steps})
+      get copyWith => _copyWith;
 
-  AppsDomainProgress _copyWith({Object? steps = sdkOmittedValue}) => AppsDomainProgress(
-    steps: identical(steps, sdkOmittedValue) ? this.steps : steps as List<Map<String, dynamic>>?,
-  );
+  AppsDomainProgress _copyWith({Object? steps = sdkOmittedValue}) =>
+      AppsDomainProgress(
+        steps: identical(steps, sdkOmittedValue)
+            ? this.steps
+            : steps as List<Map<String, dynamic>>?,
+      );
 
-  factory AppsDomainProgress.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDomainProgress(
-    steps: (json['steps'] as List?)?.map((e) => e as Map<String, dynamic>).toList(),
-  ), json);
+  factory AppsDomainProgress.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDomainProgress(
+            steps: (json['steps'] as List?)
+                ?.map((e) => e as Map<String, dynamic>)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (steps case final value?) 'steps': value,
-  };
+        if (steps case final value?) 'steps': value,
+      };
 }

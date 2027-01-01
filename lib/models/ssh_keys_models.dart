@@ -12,45 +12,61 @@ part of 'ssh_keys.dart';
 class SshKeys implements SdkJsonModel {
   /// A unique identification number for this key. Can be used to embed a specific SSH key into a Droplet.
   final int? id;
+
   /// A unique identifier that differentiates this key from other keys using a format that SSH recognizes. The
   /// fingerprint is created when the key is added to your account.
   final String? fingerprint;
+
   /// The entire public key string that was uploaded. Embedded into the root user's `authorized_keys` file if you
   /// include this key during Droplet creation.
   final String publicKey;
+
   /// A human-readable display name for this key, used to easily identify the SSH keys when they are displayed.
   final String name;
 
-  const SshKeys({this.id, this.fingerprint, required this.publicKey, required this.name});
+  const SshKeys(
+      {this.id, this.fingerprint, required this.publicKey, required this.name});
 
-  SshKeys Function({int? id, String? fingerprint, String publicKey, String name}) get copyWith => _copyWith;
+  SshKeys Function(
+      {int? id,
+      String? fingerprint,
+      String publicKey,
+      String name}) get copyWith => _copyWith;
 
   SshKeys _copyWith({
     Object? id = sdkOmittedValue,
     Object? fingerprint = sdkOmittedValue,
     Object? publicKey = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => SshKeys(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    fingerprint: identical(fingerprint, sdkOmittedValue) ? this.fingerprint : fingerprint as String?,
-    publicKey: identical(publicKey, sdkOmittedValue) ? this.publicKey : publicKey as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  }) =>
+      SshKeys(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        fingerprint: identical(fingerprint, sdkOmittedValue)
+            ? this.fingerprint
+            : fingerprint as String?,
+        publicKey: identical(publicKey, sdkOmittedValue)
+            ? this.publicKey
+            : publicKey as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory SshKeys.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SshKeys(
-    id: (json['id'] as num?)?.toInt(),
-    fingerprint: json['fingerprint'] as String?,
-    publicKey: sdkRequired<String>(json['public_key'] as String?, 'public_key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory SshKeys.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SshKeys(
+        id: (json['id'] as num?)?.toInt(),
+        fingerprint: json['fingerprint'] as String?,
+        publicKey:
+            sdkRequired<String>(json['public_key'] as String?, 'public_key'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (fingerprint case final value?) 'fingerprint': value,
-    'public_key': publicKey,
-    'name': name,
-  };
+        if (id case final value?) 'id': value,
+        if (fingerprint case final value?) 'fingerprint': value,
+        'public_key': publicKey,
+        'name': name,
+      };
 }
 
 class SshKeysAll implements SdkJsonModel {
@@ -60,33 +76,52 @@ class SshKeysAll implements SdkJsonModel {
 
   const SshKeysAll({this.sshKeys, this.links, required this.meta});
 
-  SshKeysAll Function({List<SshKeys>? sshKeys, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  SshKeysAll Function(
+      {List<SshKeys>? sshKeys,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   SshKeysAll _copyWith({
     Object? sshKeys = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => SshKeysAll(
-    sshKeys: identical(sshKeys, sdkOmittedValue) ? this.sshKeys : sshKeys as List<SshKeys>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      SshKeysAll(
+        sshKeys: identical(sshKeys, sdkOmittedValue)
+            ? this.sshKeys
+            : sshKeys as List<SshKeys>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory SshKeysAll.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SshKeysAll(
-    sshKeys: (json['ssh_keys'] as List?)?.map((e) => SshKeys.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory SshKeysAll.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SshKeysAll(
+        sshKeys: (json['ssh_keys'] as List?)
+            ?.map((e) => SshKeys.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+        meta: sdkRequired<MetaProperties>(
+          json['meta'] != null
+              ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>)
+              : null,
+          'meta',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sshKeys case final value?) 'ssh_keys': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (sshKeys case final value?)
+          'ssh_keys': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class SshKeysExisting implements SdkJsonModel {
@@ -96,25 +131,36 @@ class SshKeysExisting implements SdkJsonModel {
 
   SshKeysExisting Function({SshKeys? sshKey}) get copyWith => _copyWith;
 
-  SshKeysExisting _copyWith({Object? sshKey = sdkOmittedValue}) => SshKeysExisting(
-    sshKey: identical(sshKey, sdkOmittedValue) ? this.sshKey : sshKey as SshKeys?,
-  );
+  SshKeysExisting _copyWith({Object? sshKey = sdkOmittedValue}) =>
+      SshKeysExisting(
+        sshKey: identical(sshKey, sdkOmittedValue)
+            ? this.sshKey
+            : sshKey as SshKeys?,
+      );
 
-  factory SshKeysExisting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SshKeysExisting(
-    sshKey: json['ssh_key'] != null ? SshKeys.fromJson(json['ssh_key'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SshKeysExisting.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SshKeysExisting(
+        sshKey: json['ssh_key'] != null
+            ? SshKeys.fromJson(json['ssh_key'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sshKey case final value?) 'ssh_key': value.toJson(),
-  };
+        if (sshKey case final value?) 'ssh_key': value.toJson(),
+      };
 }
 
 sealed class SshKeysGetSshKeyIdentifier extends SdkUnion {
   const SshKeysGetSshKeyIdentifier();
   factory SshKeysGetSshKeyIdentifier.fromJson(Object? json) {
-    if (json is String) { return SshKeysGetSshKeyIdentifierString(json); }
-    if (json is num) { return SshKeysGetSshKeyIdentifierInt(json.toInt()); }
+    if (json is String) {
+      return SshKeysGetSshKeyIdentifierString(json);
+    }
+    if (json is num) {
+      return SshKeysGetSshKeyIdentifierInt(json.toInt());
+    }
     throw FormatException("No variant matched for SshKeysGetSshKeyIdentifier");
   }
 }
@@ -122,13 +168,16 @@ sealed class SshKeysGetSshKeyIdentifier extends SdkUnion {
 final class SshKeysGetSshKeyIdentifierInt extends SshKeysGetSshKeyIdentifier {
   final int value;
   const SshKeysGetSshKeyIdentifierInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
-final class SshKeysGetSshKeyIdentifierString extends SshKeysGetSshKeyIdentifier {
+final class SshKeysGetSshKeyIdentifierString
+    extends SshKeysGetSshKeyIdentifier {
   final String value;
   const SshKeysGetSshKeyIdentifierString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 class SshKeysNew implements SdkJsonModel {
@@ -139,43 +188,59 @@ class SshKeysNew implements SdkJsonModel {
   SshKeysNew Function({SshKeys? sshKey}) get copyWith => _copyWith;
 
   SshKeysNew _copyWith({Object? sshKey = sdkOmittedValue}) => SshKeysNew(
-    sshKey: identical(sshKey, sdkOmittedValue) ? this.sshKey : sshKey as SshKeys?,
-  );
+        sshKey: identical(sshKey, sdkOmittedValue)
+            ? this.sshKey
+            : sshKey as SshKeys?,
+      );
 
-  factory SshKeysNew.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SshKeysNew(
-    sshKey: json['ssh_key'] != null ? SshKeys.fromJson(json['ssh_key'] as Map<String, dynamic>) : null,
-  ), json);
+  factory SshKeysNew.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SshKeysNew(
+        sshKey: json['ssh_key'] != null
+            ? SshKeys.fromJson(json['ssh_key'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sshKey case final value?) 'ssh_key': value.toJson(),
-  };
+        if (sshKey case final value?) 'ssh_key': value.toJson(),
+      };
 }
 
 class SshKeysRequest implements SdkJsonModel {
   /// The entire public key string that was uploaded. Embedded into the root user's `authorized_keys` file if you
   /// include this key during Droplet creation.
   final String publicKey;
+
   /// A human-readable display name for this key, used to easily identify the SSH keys when they are displayed.
   final String name;
 
   const SshKeysRequest({required this.publicKey, required this.name});
 
-  SshKeysRequest Function({String publicKey, String name}) get copyWith => _copyWith;
+  SshKeysRequest Function({String publicKey, String name}) get copyWith =>
+      _copyWith;
 
-  SshKeysRequest _copyWith({Object? publicKey = sdkOmittedValue, Object? name = sdkOmittedValue}) => SshKeysRequest(
-    publicKey: identical(publicKey, sdkOmittedValue) ? this.publicKey : publicKey as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  SshKeysRequest _copyWith(
+          {Object? publicKey = sdkOmittedValue,
+          Object? name = sdkOmittedValue}) =>
+      SshKeysRequest(
+        publicKey: identical(publicKey, sdkOmittedValue)
+            ? this.publicKey
+            : publicKey as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory SshKeysRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SshKeysRequest(
-    publicKey: sdkRequired<String>(json['public_key'] as String?, 'public_key'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory SshKeysRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      SshKeysRequest(
+        publicKey:
+            sdkRequired<String>(json['public_key'] as String?, 'public_key'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'public_key': publicKey,
-    'name': name,
-  };
+        'public_key': publicKey,
+        'name': name,
+      };
 }

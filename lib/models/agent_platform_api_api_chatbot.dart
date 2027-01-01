@@ -8,6 +8,7 @@ class ApiChatbot implements SdkJsonModel {
   final List<String>? allowedDomains;
   final String? buttonBackgroundColor;
   final String? logo;
+
   /// Name of chatbot
   final String? name;
   final String? primaryColor;
@@ -42,37 +43,53 @@ class ApiChatbot implements SdkJsonModel {
     Object? primaryColor = sdkOmittedValue,
     Object? secondaryColor = sdkOmittedValue,
     Object? startingMessage = sdkOmittedValue,
-  }) => ApiChatbot(
-    allowedDomains: identical(allowedDomains, sdkOmittedValue) ? this.allowedDomains : allowedDomains as List<String>?,
-    buttonBackgroundColor: identical(
-      buttonBackgroundColor,
-      sdkOmittedValue,
-    ) ? this.buttonBackgroundColor : buttonBackgroundColor as String?,
-    logo: identical(logo, sdkOmittedValue) ? this.logo : logo as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    primaryColor: identical(primaryColor, sdkOmittedValue) ? this.primaryColor : primaryColor as String?,
-    secondaryColor: identical(secondaryColor, sdkOmittedValue) ? this.secondaryColor : secondaryColor as String?,
-    startingMessage: identical(startingMessage, sdkOmittedValue) ? this.startingMessage : startingMessage as String?,
-  );
+  }) =>
+      ApiChatbot(
+        allowedDomains: identical(allowedDomains, sdkOmittedValue)
+            ? this.allowedDomains
+            : allowedDomains as List<String>?,
+        buttonBackgroundColor: identical(
+          buttonBackgroundColor,
+          sdkOmittedValue,
+        )
+            ? this.buttonBackgroundColor
+            : buttonBackgroundColor as String?,
+        logo: identical(logo, sdkOmittedValue) ? this.logo : logo as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        primaryColor: identical(primaryColor, sdkOmittedValue)
+            ? this.primaryColor
+            : primaryColor as String?,
+        secondaryColor: identical(secondaryColor, sdkOmittedValue)
+            ? this.secondaryColor
+            : secondaryColor as String?,
+        startingMessage: identical(startingMessage, sdkOmittedValue)
+            ? this.startingMessage
+            : startingMessage as String?,
+      );
 
-  factory ApiChatbot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiChatbot(
-    allowedDomains: (json['allowed_domains'] as List?)?.map((e) => e as String).toList(),
-    buttonBackgroundColor: json['button_background_color'] as String?,
-    logo: json['logo'] as String?,
-    name: json['name'] as String?,
-    primaryColor: json['primary_color'] as String?,
-    secondaryColor: json['secondary_color'] as String?,
-    startingMessage: json['starting_message'] as String?,
-  ), json);
+  factory ApiChatbot.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiChatbot(
+        allowedDomains: (json['allowed_domains'] as List?)
+            ?.map((e) => e as String)
+            .toList(),
+        buttonBackgroundColor: json['button_background_color'] as String?,
+        logo: json['logo'] as String?,
+        name: json['name'] as String?,
+        primaryColor: json['primary_color'] as String?,
+        secondaryColor: json['secondary_color'] as String?,
+        startingMessage: json['starting_message'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowedDomains case final value?) 'allowed_domains': value,
-    if (buttonBackgroundColor case final value?) 'button_background_color': value,
-    if (logo case final value?) 'logo': value,
-    if (name case final value?) 'name': value,
-    if (primaryColor case final value?) 'primary_color': value,
-    if (secondaryColor case final value?) 'secondary_color': value,
-    if (startingMessage case final value?) 'starting_message': value,
-  };
+        if (allowedDomains case final value?) 'allowed_domains': value,
+        if (buttonBackgroundColor case final value?)
+          'button_background_color': value,
+        if (logo case final value?) 'logo': value,
+        if (name case final value?) 'name': value,
+        if (primaryColor case final value?) 'primary_color': value,
+        if (secondaryColor case final value?) 'secondary_color': value,
+        if (startingMessage case final value?) 'starting_message': value,
+      };
 }

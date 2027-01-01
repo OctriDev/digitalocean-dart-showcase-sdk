@@ -2,28 +2,33 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/snapshots.dart' as snapshots_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/snapshots.dart'
+    as snapshots_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
 void main() {
   groupMethodTests('snapshots', (config) {
     test('snapshotsDelete', () async {
-      await snapshots_methods.snapshotsDelete(config, snapshotId: SnapshotsGetSnapshotId.fromJson(6372321));
+      await snapshots_methods.snapshotsDelete(config,
+          snapshotId: SnapshotsGetSnapshotId.fromJson(6372321));
     });
 
     test('snapshotsDelete answers 400 with its declared error body', () async {
       final example = MethodExample('snapshots_delete', '400');
       await example.expectError(
         400,
-        () => snapshots_methods.snapshotsDelete(config, snapshotId: SnapshotsGetSnapshotId.fromJson(6372321)),
+        () => snapshots_methods.snapshotsDelete(config,
+            snapshotId: SnapshotsGetSnapshotId.fromJson(6372321)),
       );
     });
 
     test('snapshotsGet', () async {
       final example = MethodExample('snapshots_get');
-      final actual = await snapshots_methods.snapshotsGet(config, snapshotId: SnapshotsGetSnapshotId.fromJson(6372321));
+      final actual = await snapshots_methods.snapshotsGet(config,
+          snapshotId: SnapshotsGetSnapshotId.fromJson(6372321));
       example.expectAnswer(actual);
     });
 
@@ -31,7 +36,8 @@ void main() {
       final example = MethodExample('snapshots_get', '400');
       await example.expectError(
         400,
-        () => snapshots_methods.snapshotsGet(config, snapshotId: SnapshotsGetSnapshotId.fromJson(6372321)),
+        () => snapshots_methods.snapshotsGet(config,
+            snapshotId: SnapshotsGetSnapshotId.fromJson(6372321)),
       );
     });
 

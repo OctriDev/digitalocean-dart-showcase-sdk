@@ -6,90 +6,103 @@ part of 'inline.dart';
 // Inline operation models
 /// DigitalOcean extension for preferred inference speed. Ignored when not supported.
 final class MessagesCreateRequestSpeed {
-
   final String value;
 
   const MessagesCreateRequestSpeed._(this.value);
 
-  factory MessagesCreateRequestSpeed.fromJson(String value) => MessagesCreateRequestSpeed._(value);
+  factory MessagesCreateRequestSpeed.fromJson(String value) =>
+      MessagesCreateRequestSpeed._(value);
 
   static const standard = MessagesCreateRequestSpeed._('standard');
   static const fast = MessagesCreateRequestSpeed._('fast');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesCreateRequestSpeed && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesCreateRequestSpeed && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `assistant` for this response.
 final class MessagesCreateResponseRole {
-
   final String value;
 
   const MessagesCreateResponseRole._(this.value);
 
-  factory MessagesCreateResponseRole.fromJson(String value) => MessagesCreateResponseRole._(value);
+  factory MessagesCreateResponseRole.fromJson(String value) =>
+      MessagesCreateResponseRole._(value);
 
   static const assistant = MessagesCreateResponseRole._('assistant');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesCreateResponseRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesCreateResponseRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Why generation stopped.
 final class MessagesCreateResponseStopReason {
-
   final String value;
 
   const MessagesCreateResponseStopReason._(this.value);
 
-  factory MessagesCreateResponseStopReason.fromJson(String value) => MessagesCreateResponseStopReason._(value);
+  factory MessagesCreateResponseStopReason.fromJson(String value) =>
+      MessagesCreateResponseStopReason._(value);
 
   static const endTurn = MessagesCreateResponseStopReason._('end_turn');
   static const maxTokens = MessagesCreateResponseStopReason._('max_tokens');
-  static const stopSequence = MessagesCreateResponseStopReason._('stop_sequence');
+  static const stopSequence =
+      MessagesCreateResponseStopReason._('stop_sequence');
   static const toolUse = MessagesCreateResponseStopReason._('tool_use');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesCreateResponseStopReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesCreateResponseStopReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Object type discriminator.
 final class MessagesCreateResponseType {
-
   final String value;
 
   const MessagesCreateResponseType._(this.value);
 
-  factory MessagesCreateResponseType.fromJson(String value) => MessagesCreateResponseType._(value);
+  factory MessagesCreateResponseType.fromJson(String value) =>
+      MessagesCreateResponseType._(value);
 
   static const message = MessagesCreateResponseType._('message');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesCreateResponseType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesCreateResponseType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum MessagesImageBlockParamType {
@@ -97,14 +110,17 @@ enum MessagesImageBlockParamType {
 
   static MessagesImageBlockParamType fromJson(String value) {
     switch (value) {
-      case 'image': return MessagesImageBlockParamType.image;
-      default: throw ArgumentError('Unknown MessagesImageBlockParamType: $value');
+      case 'image':
+        return MessagesImageBlockParamType.image;
+      default:
+        throw ArgumentError('Unknown MessagesImageBlockParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessagesImageBlockParamType.image: return 'image';
+      case MessagesImageBlockParamType.image:
+        return 'image';
     }
   }
 
@@ -118,14 +134,18 @@ enum MessagesRequestTextBlockParamType {
 
   static MessagesRequestTextBlockParamType fromJson(String value) {
     switch (value) {
-      case 'text': return MessagesRequestTextBlockParamType.text;
-      default: throw ArgumentError('Unknown MessagesRequestTextBlockParamType: $value');
+      case 'text':
+        return MessagesRequestTextBlockParamType.text;
+      default:
+        throw ArgumentError(
+            'Unknown MessagesRequestTextBlockParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessagesRequestTextBlockParamType.text: return 'text';
+      case MessagesRequestTextBlockParamType.text:
+        return 'text';
     }
   }
 
@@ -138,14 +158,17 @@ enum MessagesResponseTextBlockType {
 
   static MessagesResponseTextBlockType fromJson(String value) {
     switch (value) {
-      case 'text': return MessagesResponseTextBlockType.text;
-      default: throw ArgumentError('Unknown MessagesResponseTextBlockType: $value');
+      case 'text':
+        return MessagesResponseTextBlockType.text;
+      default:
+        throw ArgumentError('Unknown MessagesResponseTextBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessagesResponseTextBlockType.text: return 'text';
+      case MessagesResponseTextBlockType.text:
+        return 'text';
     }
   }
 
@@ -158,14 +181,17 @@ enum MessagesResponseToolUseBlockType {
 
   static MessagesResponseToolUseBlockType fromJson(String value) {
     switch (value) {
-      case 'tool_use': return MessagesResponseToolUseBlockType.toolUse;
-      default: throw ArgumentError('Unknown MessagesResponseToolUseBlockType: $value');
+      case 'tool_use':
+        return MessagesResponseToolUseBlockType.toolUse;
+      default:
+        throw ArgumentError('Unknown MessagesResponseToolUseBlockType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessagesResponseToolUseBlockType.toolUse: return 'tool_use';
+      case MessagesResponseToolUseBlockType.toolUse:
+        return 'tool_use';
     }
   }
 
@@ -175,60 +201,69 @@ enum MessagesResponseToolUseBlockType {
 
 /// SSE event type.
 final class MessagesStreamEventType {
-
   final String value;
 
   const MessagesStreamEventType._(this.value);
 
-  factory MessagesStreamEventType.fromJson(String value) => MessagesStreamEventType._(value);
+  factory MessagesStreamEventType.fromJson(String value) =>
+      MessagesStreamEventType._(value);
 
   static const messageStart = MessagesStreamEventType._('message_start');
-  static const contentBlockStart = MessagesStreamEventType._('content_block_start');
-  static const contentBlockDelta = MessagesStreamEventType._('content_block_delta');
-  static const contentBlockStop = MessagesStreamEventType._('content_block_stop');
+  static const contentBlockStart =
+      MessagesStreamEventType._('content_block_start');
+  static const contentBlockDelta =
+      MessagesStreamEventType._('content_block_delta');
+  static const contentBlockStop =
+      MessagesStreamEventType._('content_block_stop');
   static const messageDelta = MessagesStreamEventType._('message_delta');
   static const messageStop = MessagesStreamEventType._('message_stop');
   static const ping = MessagesStreamEventType._('ping');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesStreamEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesStreamEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class MessagesStreamEventUsageSpeed {
-
   final String value;
 
   const MessagesStreamEventUsageSpeed._(this.value);
 
-  factory MessagesStreamEventUsageSpeed.fromJson(String value) => MessagesStreamEventUsageSpeed._(value);
+  factory MessagesStreamEventUsageSpeed.fromJson(String value) =>
+      MessagesStreamEventUsageSpeed._(value);
 
   static const standard = MessagesStreamEventUsageSpeed._('standard');
   static const fast = MessagesStreamEventUsageSpeed._('fast');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesStreamEventUsageSpeed && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesStreamEventUsageSpeed && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Tool selection mode.
 final class MessagesToolChoiceParamObjectType {
-
   final String value;
 
   const MessagesToolChoiceParamObjectType._(this.value);
 
-  factory MessagesToolChoiceParamObjectType.fromJson(String value) => MessagesToolChoiceParamObjectType._(value);
+  factory MessagesToolChoiceParamObjectType.fromJson(String value) =>
+      MessagesToolChoiceParamObjectType._(value);
 
   static const auto = MessagesToolChoiceParamObjectType._('auto');
   static const any = MessagesToolChoiceParamObjectType._('any');
@@ -236,12 +271,15 @@ final class MessagesToolChoiceParamObjectType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesToolChoiceParamObjectType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesToolChoiceParamObjectType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 enum MessagesToolResultBlockParamType {
@@ -249,14 +287,17 @@ enum MessagesToolResultBlockParamType {
 
   static MessagesToolResultBlockParamType fromJson(String value) {
     switch (value) {
-      case 'tool_result': return MessagesToolResultBlockParamType.toolResult;
-      default: throw ArgumentError('Unknown MessagesToolResultBlockParamType: $value');
+      case 'tool_result':
+        return MessagesToolResultBlockParamType.toolResult;
+      default:
+        throw ArgumentError('Unknown MessagesToolResultBlockParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessagesToolResultBlockParamType.toolResult: return 'tool_result';
+      case MessagesToolResultBlockParamType.toolResult:
+        return 'tool_result';
     }
   }
 
@@ -269,14 +310,17 @@ enum MessagesToolUseBlockParamType {
 
   static MessagesToolUseBlockParamType fromJson(String value) {
     switch (value) {
-      case 'tool_use': return MessagesToolUseBlockParamType.toolUse;
-      default: throw ArgumentError('Unknown MessagesToolUseBlockParamType: $value');
+      case 'tool_use':
+        return MessagesToolUseBlockParamType.toolUse;
+      default:
+        throw ArgumentError('Unknown MessagesToolUseBlockParamType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case MessagesToolUseBlockParamType.toolUse: return 'tool_use';
+      case MessagesToolUseBlockParamType.toolUse:
+        return 'tool_use';
     }
   }
 

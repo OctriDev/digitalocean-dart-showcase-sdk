@@ -20,27 +20,45 @@ class GetImageActionsResponse implements SdkJsonModel {
     Object? actions = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => GetImageActionsResponse(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<Action>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      GetImageActionsResponse(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<Action>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory GetImageActionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GetImageActionsResponse(
-    actions: (json['actions'] as List?)?.map((e) => Action.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory GetImageActionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          GetImageActionsResponse(
+            actions: (json['actions'] as List?)
+                ?.map((e) => Action.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class ImageActionBase implements SdkJsonModel {
@@ -49,23 +67,31 @@ class ImageActionBase implements SdkJsonModel {
 
   const ImageActionBase({required this.type});
 
-  ImageActionBase Function({ImageActionBaseType type}) get copyWith => _copyWith;
+  ImageActionBase Function({ImageActionBaseType type}) get copyWith =>
+      _copyWith;
 
-  ImageActionBase _copyWith({Object? type = sdkOmittedValue}) => ImageActionBase(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ImageActionBaseType,
-  );
+  ImageActionBase _copyWith({Object? type = sdkOmittedValue}) =>
+      ImageActionBase(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ImageActionBaseType,
+      );
 
-  factory ImageActionBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageActionBase(
-    type: sdkRequired<ImageActionBaseType>(
-      json['type'] != null ? ImageActionBaseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory ImageActionBase.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ImageActionBase(
+        type: sdkRequired<ImageActionBaseType>(
+          json['type'] != null
+              ? ImageActionBaseType.fromJson(json['type'] as String)
+              : null,
+          'type',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 sealed class ImageActionsPostBody extends SdkUnion {
@@ -74,13 +100,16 @@ sealed class ImageActionsPostBody extends SdkUnion {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<ImageActionsPostBody>(json, [
         () => ImageActionsPostBodyActionBase(ImageActionBase.fromJson(json)),
-        () => ImageActionsPostBodyActionTransfer(ImageActionTransfer.fromJson(json)),
+        () => ImageActionsPostBodyActionTransfer(
+            ImageActionTransfer.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"convert", "transfer"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"convert", "transfer"}.contains(json["type"])) {
       return UnknownImageActionsPostBody(json);
     }
     throw FormatException("No variant matched for ImageActionsPostBody");
@@ -90,55 +119,73 @@ sealed class ImageActionsPostBody extends SdkUnion {
 final class ImageActionsPostBodyActionBase extends ImageActionsPostBody {
   final ImageActionBase value;
   const ImageActionsPostBodyActionBase(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class ImageActionsPostBodyActionTransfer extends ImageActionsPostBody {
   final ImageActionTransfer value;
   const ImageActionsPostBodyActionTransfer(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [ImageActionsPostBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownImageActionsPostBody extends ImageActionsPostBody {
   final Map<String, dynamic> raw;
   const UnknownImageActionsPostBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }
 
 class ImageActionTransfer implements SdkJsonModel {
   /// The action to be taken on the image. Can be either `convert` or `transfer`.
   final ImageActionBaseType type;
+
   /// The slug identifier for the region where the resource will initially be available.
   final RegionSlug region;
 
   const ImageActionTransfer({required this.type, required this.region});
 
-  ImageActionTransfer Function({ImageActionBaseType type, RegionSlug region}) get copyWith => _copyWith;
+  ImageActionTransfer Function({ImageActionBaseType type, RegionSlug region})
+      get copyWith => _copyWith;
 
   ImageActionTransfer _copyWith({
     Object? type = sdkOmittedValue,
     Object? region = sdkOmittedValue,
-  }) => ImageActionTransfer(
-    type: identical(type, sdkOmittedValue) ? this.type : type as ImageActionBaseType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as RegionSlug,
-  );
+  }) =>
+      ImageActionTransfer(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as ImageActionBaseType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as RegionSlug,
+      );
 
-  factory ImageActionTransfer.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ImageActionTransfer(
-    type: sdkRequired<ImageActionBaseType>(
-      json['type'] != null ? ImageActionBaseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: sdkRequired<RegionSlug>(
-      json['region'] != null ? RegionSlug.fromJson(json['region'] as String) : null,
-      'region',
-    ),
-  ), json);
+  factory ImageActionTransfer.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ImageActionTransfer(
+            type: sdkRequired<ImageActionBaseType>(
+              json['type'] != null
+                  ? ImageActionBaseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            region: sdkRequired<RegionSlug>(
+              json['region'] != null
+                  ? RegionSlug.fromJson(json['region'] as String)
+                  : null,
+              'region',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'region': region.toJson(),
-  };
+        'type': type.toJson(),
+        'region': region.toJson(),
+      };
 }

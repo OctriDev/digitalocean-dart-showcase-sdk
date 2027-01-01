@@ -7,14 +7,21 @@ part of 'agent_platform_api_api_file.dart';
 class ApiFilePresignedUrlResponse implements SdkJsonModel {
   /// The time the url expires at.
   final String? expiresAt;
+
   /// The unique object key to store the file as.
   final String? objectKey;
+
   /// The original file name.
   final String? originalFileName;
+
   /// The actual presigned URL the client can use to upload the file directly.
   final String? presignedUrl;
 
-  const ApiFilePresignedUrlResponse({this.expiresAt, this.objectKey, this.originalFileName, this.presignedUrl});
+  const ApiFilePresignedUrlResponse(
+      {this.expiresAt,
+      this.objectKey,
+      this.originalFileName,
+      this.presignedUrl});
 
   ApiFilePresignedUrlResponse Function({
     String? expiresAt,
@@ -28,42 +35,57 @@ class ApiFilePresignedUrlResponse implements SdkJsonModel {
     Object? objectKey = sdkOmittedValue,
     Object? originalFileName = sdkOmittedValue,
     Object? presignedUrl = sdkOmittedValue,
-  }) => ApiFilePresignedUrlResponse(
-    expiresAt: identical(expiresAt, sdkOmittedValue) ? this.expiresAt : expiresAt as String?,
-    objectKey: identical(objectKey, sdkOmittedValue) ? this.objectKey : objectKey as String?,
-    originalFileName: identical(
-      originalFileName,
-      sdkOmittedValue,
-    ) ? this.originalFileName : originalFileName as String?,
-    presignedUrl: identical(presignedUrl, sdkOmittedValue) ? this.presignedUrl : presignedUrl as String?,
-  );
+  }) =>
+      ApiFilePresignedUrlResponse(
+        expiresAt: identical(expiresAt, sdkOmittedValue)
+            ? this.expiresAt
+            : expiresAt as String?,
+        objectKey: identical(objectKey, sdkOmittedValue)
+            ? this.objectKey
+            : objectKey as String?,
+        originalFileName: identical(
+          originalFileName,
+          sdkOmittedValue,
+        )
+            ? this.originalFileName
+            : originalFileName as String?,
+        presignedUrl: identical(presignedUrl, sdkOmittedValue)
+            ? this.presignedUrl
+            : presignedUrl as String?,
+      );
 
-  factory ApiFilePresignedUrlResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiFilePresignedUrlResponse(
-    expiresAt: json['expires_at'] as String?,
-    objectKey: json['object_key'] as String?,
-    originalFileName: json['original_file_name'] as String?,
-    presignedUrl: json['presigned_url'] as String?,
-  ), json);
+  factory ApiFilePresignedUrlResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiFilePresignedUrlResponse(
+            expiresAt: json['expires_at'] as String?,
+            objectKey: json['object_key'] as String?,
+            originalFileName: json['original_file_name'] as String?,
+            presignedUrl: json['presigned_url'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (expiresAt case final value?) 'expires_at': value,
-    if (objectKey case final value?) 'object_key': value,
-    if (originalFileName case final value?) 'original_file_name': value,
-    if (presignedUrl case final value?) 'presigned_url': value,
-  };
+        if (expiresAt case final value?) 'expires_at': value,
+        if (objectKey case final value?) 'object_key': value,
+        if (originalFileName case final value?) 'original_file_name': value,
+        if (presignedUrl case final value?) 'presigned_url': value,
+      };
 }
 
 /// File to upload as data source for knowledge base.
 class ApiFileUploadDataSource implements SdkJsonModel {
   /// The original file name
   final String? originalFileName;
+
   /// The size of the file in bytes
   final String? sizeInBytes;
+
   /// The object key the file was stored as
   final String? storedObjectKey;
 
-  const ApiFileUploadDataSource({this.originalFileName, this.sizeInBytes, this.storedObjectKey});
+  const ApiFileUploadDataSource(
+      {this.originalFileName, this.sizeInBytes, this.storedObjectKey});
 
   ApiFileUploadDataSource Function({
     String? originalFileName,
@@ -75,25 +97,35 @@ class ApiFileUploadDataSource implements SdkJsonModel {
     Object? originalFileName = sdkOmittedValue,
     Object? sizeInBytes = sdkOmittedValue,
     Object? storedObjectKey = sdkOmittedValue,
-  }) => ApiFileUploadDataSource(
-    originalFileName: identical(
-      originalFileName,
-      sdkOmittedValue,
-    ) ? this.originalFileName : originalFileName as String?,
-    sizeInBytes: identical(sizeInBytes, sdkOmittedValue) ? this.sizeInBytes : sizeInBytes as String?,
-    storedObjectKey: identical(storedObjectKey, sdkOmittedValue) ? this.storedObjectKey : storedObjectKey as String?,
-  );
+  }) =>
+      ApiFileUploadDataSource(
+        originalFileName: identical(
+          originalFileName,
+          sdkOmittedValue,
+        )
+            ? this.originalFileName
+            : originalFileName as String?,
+        sizeInBytes: identical(sizeInBytes, sdkOmittedValue)
+            ? this.sizeInBytes
+            : sizeInBytes as String?,
+        storedObjectKey: identical(storedObjectKey, sdkOmittedValue)
+            ? this.storedObjectKey
+            : storedObjectKey as String?,
+      );
 
-  factory ApiFileUploadDataSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiFileUploadDataSource(
-    originalFileName: json['original_file_name'] as String?,
-    sizeInBytes: json['size_in_bytes'] as String?,
-    storedObjectKey: json['stored_object_key'] as String?,
-  ), json);
+  factory ApiFileUploadDataSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiFileUploadDataSource(
+            originalFileName: json['original_file_name'] as String?,
+            sizeInBytes: json['size_in_bytes'] as String?,
+            storedObjectKey: json['stored_object_key'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (originalFileName case final value?) 'original_file_name': value,
-    if (sizeInBytes case final value?) 'size_in_bytes': value,
-    if (storedObjectKey case final value?) 'stored_object_key': value,
-  };
+        if (originalFileName case final value?) 'original_file_name': value,
+        if (sizeInBytes case final value?) 'size_in_bytes': value,
+        if (storedObjectKey case final value?) 'stored_object_key': value,
+      };
 }

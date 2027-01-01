@@ -6,15 +6,22 @@ part of 'agent_platform_api_api.dart';
 class ApiAgentSpan implements SdkJsonModel {
   /// Agent span
   final ApiAgentType? agentType;
+
   /// Common optional fields shared by all span types
   final ApiSpanCommon? common;
   final String? redactedInput;
   final String? redactedOutput;
+
   /// Child spans - must contain between 1 and 999 spans
   /// Allowed types: llm, tool, retriever
   final List<ApiTraceSpan>? spans;
 
-  const ApiAgentSpan({this.agentType, this.common, this.redactedInput, this.redactedOutput, this.spans});
+  const ApiAgentSpan(
+      {this.agentType,
+      this.common,
+      this.redactedInput,
+      this.redactedOutput,
+      this.spans});
 
   ApiAgentSpan Function({
     ApiAgentType? agentType,
@@ -30,28 +37,48 @@ class ApiAgentSpan implements SdkJsonModel {
     Object? redactedInput = sdkOmittedValue,
     Object? redactedOutput = sdkOmittedValue,
     Object? spans = sdkOmittedValue,
-  }) => ApiAgentSpan(
-    agentType: identical(agentType, sdkOmittedValue) ? this.agentType : agentType as ApiAgentType?,
-    common: identical(common, sdkOmittedValue) ? this.common : common as ApiSpanCommon?,
-    redactedInput: identical(redactedInput, sdkOmittedValue) ? this.redactedInput : redactedInput as String?,
-    redactedOutput: identical(redactedOutput, sdkOmittedValue) ? this.redactedOutput : redactedOutput as String?,
-    spans: identical(spans, sdkOmittedValue) ? this.spans : spans as List<ApiTraceSpan>?,
-  );
+  }) =>
+      ApiAgentSpan(
+        agentType: identical(agentType, sdkOmittedValue)
+            ? this.agentType
+            : agentType as ApiAgentType?,
+        common: identical(common, sdkOmittedValue)
+            ? this.common
+            : common as ApiSpanCommon?,
+        redactedInput: identical(redactedInput, sdkOmittedValue)
+            ? this.redactedInput
+            : redactedInput as String?,
+        redactedOutput: identical(redactedOutput, sdkOmittedValue)
+            ? this.redactedOutput
+            : redactedOutput as String?,
+        spans: identical(spans, sdkOmittedValue)
+            ? this.spans
+            : spans as List<ApiTraceSpan>?,
+      );
 
-  factory ApiAgentSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiAgentSpan(
-    agentType: json['agent_type'] != null ? ApiAgentType.fromJson(json['agent_type'] as String) : null,
-    common: json['common'] != null ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>) : null,
-    redactedInput: json['redacted_input'] as String?,
-    redactedOutput: json['redacted_output'] as String?,
-    spans: (json['spans'] as List?)?.map((e) => ApiTraceSpan.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiAgentSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiAgentSpan(
+        agentType: json['agent_type'] != null
+            ? ApiAgentType.fromJson(json['agent_type'] as String)
+            : null,
+        common: json['common'] != null
+            ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>)
+            : null,
+        redactedInput: json['redacted_input'] as String?,
+        redactedOutput: json['redacted_output'] as String?,
+        spans: (json['spans'] as List?)
+            ?.map((e) => ApiTraceSpan.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agentType case final value?) 'agent_type': value.toJson(),
-    if (common case final value?) 'common': value.toJson(),
-    if (redactedInput case final value?) 'redacted_input': value,
-    if (redactedOutput case final value?) 'redacted_output': value,
-    if (spans case final value?) 'spans': value.map((item) => item.toJson()).toList(),
-  };
+        if (agentType case final value?) 'agent_type': value.toJson(),
+        if (common case final value?) 'common': value.toJson(),
+        if (redactedInput case final value?) 'redacted_input': value,
+        if (redactedOutput case final value?) 'redacted_output': value,
+        if (spans case final value?)
+          'spans': value.map((item) => item.toJson()).toList(),
+      };
 }

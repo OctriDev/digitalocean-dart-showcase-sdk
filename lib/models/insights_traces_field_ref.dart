@@ -14,6 +14,7 @@ class TracesFieldRef implements SdkJsonModel {
   /// attribute key. Attribute keys may contain only letters, digits, and `.`, `_`, `-`, `/`, `:`, `@`.
   /// In traces `orderBy`, `name` must be a trace-level sort field instead; see the `orderBy` field description.
   final String name;
+
   /// Restricts the lookup to one attribute map (case-insensitive). `resource` (or `resource.attributes`) reads resource
   /// attributes; `attribute` (or `attributes`, `span.attributes`) reads span attributes. Omit to use the built-in
   /// column mapping described for `name`. Ignored in traces `orderBy`.
@@ -21,21 +22,30 @@ class TracesFieldRef implements SdkJsonModel {
 
   const TracesFieldRef({required this.name, this.scope});
 
-  TracesFieldRef Function({String name, TracesFieldRefScope? scope}) get copyWith => _copyWith;
+  TracesFieldRef Function({String name, TracesFieldRefScope? scope})
+      get copyWith => _copyWith;
 
-  TracesFieldRef _copyWith({Object? name = sdkOmittedValue, Object? scope = sdkOmittedValue}) => TracesFieldRef(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    scope: identical(scope, sdkOmittedValue) ? this.scope : scope as TracesFieldRefScope?,
-  );
+  TracesFieldRef _copyWith(
+          {Object? name = sdkOmittedValue, Object? scope = sdkOmittedValue}) =>
+      TracesFieldRef(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        scope: identical(scope, sdkOmittedValue)
+            ? this.scope
+            : scope as TracesFieldRefScope?,
+      );
 
-  factory TracesFieldRef.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesFieldRef(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    scope: json['scope'] != null ? TracesFieldRefScope.fromJson(json['scope'] as String) : null,
-  ), json);
+  factory TracesFieldRef.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TracesFieldRef(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        scope: json['scope'] != null
+            ? TracesFieldRefScope.fromJson(json['scope'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (scope case final value?) 'scope': value.toJson(),
-  };
+        'name': name,
+        if (scope case final value?) 'scope': value.toJson(),
+      };
 }

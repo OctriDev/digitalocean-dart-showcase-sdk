@@ -28,14 +28,16 @@ Future<AllVpcPeerings> vpcPeeringsList(ClientConfig config,
           config: config,
           query: {'per_page': perPage, 'page': page, 'region': region},
           operationId: 'vpcPeeringsList',
-          fromJsonRaw: (value) => AllVpcPeerings.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllVpcPeerings.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -58,13 +60,15 @@ Future<ProvisioningVpcPeering> vpcPeeringsCreate(ClientConfig config,
           config: config,
           body: {'name': name, 'vpc_ids': vpcIds},
           operationId: 'vpcPeeringsCreate',
-          fromJsonRaw: (value) => ProvisioningVpcPeering.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ProvisioningVpcPeering.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -76,20 +80,22 @@ Future<ActiveVpcPeering> vpcPeeringsGet(ClientConfig config,
     {required String vpcPeeringId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('vpc_peering_id', vpcPeeringId);
 
-  return (await sdkRequest<ActiveVpcPeering>('GET',
+  return (await sdkRequest<ActiveVpcPeering>(
+          'GET',
           '/v2/vpc_peerings'
               '/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
           config: config,
           operationId: 'vpcPeeringsGet',
-          fromJsonRaw: (value) => ActiveVpcPeering.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActiveVpcPeering.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -106,20 +112,23 @@ Future<ActiveVpcPeering> vpcPeeringsPatch(ClientConfig config,
   sdkValidateUuid('vpc_peering_id', vpcPeeringId);
   sdkValidatePattern('name', name, '^[a-zA-Z0-9\\-]+\$');
 
-  return (await sdkRequest<ActiveVpcPeering>('PATCH',
+  return (await sdkRequest<ActiveVpcPeering>(
+          'PATCH',
           '/v2/vpc_peerings'
               '/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
           config: config,
           body: {'name': name},
           operationId: 'vpcPeeringsPatch',
-          fromJsonRaw: (value) => ActiveVpcPeering.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ActiveVpcPeering.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -131,19 +140,21 @@ Future<DeletingVpcPeering> vpcPeeringsDelete(ClientConfig config,
     {required String vpcPeeringId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('vpc_peering_id', vpcPeeringId);
 
-  return (await sdkRequest<DeletingVpcPeering>('DELETE',
+  return (await sdkRequest<DeletingVpcPeering>(
+          'DELETE',
           '/v2/vpc_peerings'
               '/${SdkUtils.pathSegment('vpc_peering_id', vpcPeeringId)}',
           config: config,
           operationId: 'vpcPeeringsDelete',
-          fromJsonRaw: (value) => DeletingVpcPeering.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletingVpcPeering.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

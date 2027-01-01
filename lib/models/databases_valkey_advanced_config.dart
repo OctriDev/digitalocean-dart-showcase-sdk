@@ -12,21 +12,29 @@ class ValkeyAdvancedConfig implements SdkJsonModel {
   /// - `volatile_random`: Evict keys with expiration only in a random order.
   /// - `volatile_ttl`: Evict keys with expiration only, shortest time-to-live (TTL) first.
   final EvictionPolicyModel? valkeyMaxmemoryPolicy;
+
   /// Set output buffer limit for pub / sub clients in MB. The value is the hard limit, the soft limit is 1/4 of the
   /// hard limit. When setting the limit, be mindful of the available memory in the selected service plan.
   final int? valkeyPubsubClientOutputBufferLimit;
+
   /// Set number of valkey databases. Changing this will cause a restart of valkey service.
   final int? valkeyNumberOfDatabases;
+
   /// Valkey IO thread count
   final int? valkeyIoThreads;
+
   /// Counter logarithm factor for volatile-lfu and allkeys-lfu maxmemory-policies
   final int? valkeyLfuLogFactor;
+
   /// LFU maxmemory-policy counter decay time in minutes
   final int? valkeyLfuDecayTime;
+
   /// Require SSL to access Valkey
   final bool? valkeySsl;
+
   /// Valkey idle connection timeout in seconds
   final int? valkeyTimeout;
+
   /// Set notify-keyspace-events option. Requires at least `K` or `E` and accepts any combination of the following
   /// options. Setting the parameter to `""` disables notifications.
   /// - `K` &mdash; Keyspace events
@@ -45,20 +53,24 @@ class ValkeyAdvancedConfig implements SdkJsonModel {
   /// - `n` &mdash; New key events
   /// - `A` &mdash; Alias for `"g$lshztxed"`
   final String? valkeyNotifyKeyspaceEvents;
+
   /// When persistence is 'rdb', Valkey does RDB dumps each 10 minutes if any key is changed. Also RDB dumps are done
   /// according to backup schedule for backup purposes. When persistence is 'off', no RDB dumps and backups are done, so
   /// data can be lost at any moment if service is restarted for any reason, or if service is powered off. Also service
   /// can't be forked.
   final ValkeyAdvancedConfigValkeyPersistence? valkeyPersistence;
+
   /// Determines default pub/sub channels' ACL for new users if ACL is not supplied. When this option is not defined,
   /// all_channels is assumed to keep backward compatibility. This option doesn't affect Valkey configuration
   /// acl-pubsub-default.
   final ValkeyAdvancedConfigValkeyAclChannelsDefault? valkeyAclChannelsDefault;
+
   /// Frequent RDB snapshots
   /// When enabled, Valkey will create frequent local RDB snapshots. When disabled, Valkey will only take RDB snapshots
   /// when a backup is created, based on the backup schedule. This setting is ignored when valkey_persistence is set to
   /// off.
   final bool? frequentSnapshots;
+
   /// Active expire effort
   /// Valkey reclaims expired keys both when accessed and in the background. The background process scans for expired
   /// keys to free memory. Increasing the active-expire-effort setting (default 1, max 10) uses more CPU to reclaim
@@ -111,89 +123,139 @@ class ValkeyAdvancedConfig implements SdkJsonModel {
     Object? valkeyAclChannelsDefault = sdkOmittedValue,
     Object? frequentSnapshots = sdkOmittedValue,
     Object? valkeyActiveExpireEffort = sdkOmittedValue,
-  }) => ValkeyAdvancedConfig(
-    valkeyMaxmemoryPolicy: identical(
-      valkeyMaxmemoryPolicy,
-      sdkOmittedValue,
-    ) ? this.valkeyMaxmemoryPolicy : valkeyMaxmemoryPolicy as EvictionPolicyModel?,
-    valkeyPubsubClientOutputBufferLimit: identical(
-      valkeyPubsubClientOutputBufferLimit,
-      sdkOmittedValue,
-    ) ? this.valkeyPubsubClientOutputBufferLimit : valkeyPubsubClientOutputBufferLimit as int?,
-    valkeyNumberOfDatabases: identical(
-      valkeyNumberOfDatabases,
-      sdkOmittedValue,
-    ) ? this.valkeyNumberOfDatabases : valkeyNumberOfDatabases as int?,
-    valkeyIoThreads: identical(valkeyIoThreads, sdkOmittedValue) ? this.valkeyIoThreads : valkeyIoThreads as int?,
-    valkeyLfuLogFactor: identical(
-      valkeyLfuLogFactor,
-      sdkOmittedValue,
-    ) ? this.valkeyLfuLogFactor : valkeyLfuLogFactor as int?,
-    valkeyLfuDecayTime: identical(
-      valkeyLfuDecayTime,
-      sdkOmittedValue,
-    ) ? this.valkeyLfuDecayTime : valkeyLfuDecayTime as int?,
-    valkeySsl: identical(valkeySsl, sdkOmittedValue) ? this.valkeySsl : valkeySsl as bool?,
-    valkeyTimeout: identical(valkeyTimeout, sdkOmittedValue) ? this.valkeyTimeout : valkeyTimeout as int?,
-    valkeyNotifyKeyspaceEvents: identical(
-      valkeyNotifyKeyspaceEvents,
-      sdkOmittedValue,
-    ) ? this.valkeyNotifyKeyspaceEvents : valkeyNotifyKeyspaceEvents as String?,
-    valkeyPersistence: identical(
-      valkeyPersistence,
-      sdkOmittedValue,
-    ) ? this.valkeyPersistence : valkeyPersistence as ValkeyAdvancedConfigValkeyPersistence?,
-    valkeyAclChannelsDefault: identical(
-      valkeyAclChannelsDefault,
-      sdkOmittedValue,
-    ) ? this.valkeyAclChannelsDefault : valkeyAclChannelsDefault as ValkeyAdvancedConfigValkeyAclChannelsDefault?,
-    frequentSnapshots: identical(
-      frequentSnapshots,
-      sdkOmittedValue,
-    ) ? this.frequentSnapshots : frequentSnapshots as bool?,
-    valkeyActiveExpireEffort: identical(
-      valkeyActiveExpireEffort,
-      sdkOmittedValue,
-    ) ? this.valkeyActiveExpireEffort : valkeyActiveExpireEffort as int?,
-  );
+  }) =>
+      ValkeyAdvancedConfig(
+        valkeyMaxmemoryPolicy: identical(
+          valkeyMaxmemoryPolicy,
+          sdkOmittedValue,
+        )
+            ? this.valkeyMaxmemoryPolicy
+            : valkeyMaxmemoryPolicy as EvictionPolicyModel?,
+        valkeyPubsubClientOutputBufferLimit: identical(
+          valkeyPubsubClientOutputBufferLimit,
+          sdkOmittedValue,
+        )
+            ? this.valkeyPubsubClientOutputBufferLimit
+            : valkeyPubsubClientOutputBufferLimit as int?,
+        valkeyNumberOfDatabases: identical(
+          valkeyNumberOfDatabases,
+          sdkOmittedValue,
+        )
+            ? this.valkeyNumberOfDatabases
+            : valkeyNumberOfDatabases as int?,
+        valkeyIoThreads: identical(valkeyIoThreads, sdkOmittedValue)
+            ? this.valkeyIoThreads
+            : valkeyIoThreads as int?,
+        valkeyLfuLogFactor: identical(
+          valkeyLfuLogFactor,
+          sdkOmittedValue,
+        )
+            ? this.valkeyLfuLogFactor
+            : valkeyLfuLogFactor as int?,
+        valkeyLfuDecayTime: identical(
+          valkeyLfuDecayTime,
+          sdkOmittedValue,
+        )
+            ? this.valkeyLfuDecayTime
+            : valkeyLfuDecayTime as int?,
+        valkeySsl: identical(valkeySsl, sdkOmittedValue)
+            ? this.valkeySsl
+            : valkeySsl as bool?,
+        valkeyTimeout: identical(valkeyTimeout, sdkOmittedValue)
+            ? this.valkeyTimeout
+            : valkeyTimeout as int?,
+        valkeyNotifyKeyspaceEvents: identical(
+          valkeyNotifyKeyspaceEvents,
+          sdkOmittedValue,
+        )
+            ? this.valkeyNotifyKeyspaceEvents
+            : valkeyNotifyKeyspaceEvents as String?,
+        valkeyPersistence: identical(
+          valkeyPersistence,
+          sdkOmittedValue,
+        )
+            ? this.valkeyPersistence
+            : valkeyPersistence as ValkeyAdvancedConfigValkeyPersistence?,
+        valkeyAclChannelsDefault: identical(
+          valkeyAclChannelsDefault,
+          sdkOmittedValue,
+        )
+            ? this.valkeyAclChannelsDefault
+            : valkeyAclChannelsDefault
+                as ValkeyAdvancedConfigValkeyAclChannelsDefault?,
+        frequentSnapshots: identical(
+          frequentSnapshots,
+          sdkOmittedValue,
+        )
+            ? this.frequentSnapshots
+            : frequentSnapshots as bool?,
+        valkeyActiveExpireEffort: identical(
+          valkeyActiveExpireEffort,
+          sdkOmittedValue,
+        )
+            ? this.valkeyActiveExpireEffort
+            : valkeyActiveExpireEffort as int?,
+      );
 
-  factory ValkeyAdvancedConfig.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ValkeyAdvancedConfig(
-    valkeyMaxmemoryPolicy: json['valkey_maxmemory_policy'] != null ? EvictionPolicyModel.fromJson(
-      json['valkey_maxmemory_policy'] as String
-    ) : null,
-    valkeyPubsubClientOutputBufferLimit: (json['valkey_pubsub_client_output_buffer_limit'] as num?)?.toInt(),
-    valkeyNumberOfDatabases: (json['valkey_number_of_databases'] as num?)?.toInt(),
-    valkeyIoThreads: (json['valkey_io_threads'] as num?)?.toInt(),
-    valkeyLfuLogFactor: (json['valkey_lfu_log_factor'] as num?)?.toInt(),
-    valkeyLfuDecayTime: (json['valkey_lfu_decay_time'] as num?)?.toInt(),
-    valkeySsl: json['valkey_ssl'] as bool?,
-    valkeyTimeout: (json['valkey_timeout'] as num?)?.toInt(),
-    valkeyNotifyKeyspaceEvents: json['valkey_notify_keyspace_events'] as String?,
-    valkeyPersistence: json['valkey_persistence'] != null
-      ? ValkeyAdvancedConfigValkeyPersistence.fromJson(json['valkey_persistence'] as String)
-      : null,
-    valkeyAclChannelsDefault: json['valkey_acl_channels_default'] != null
-      ? ValkeyAdvancedConfigValkeyAclChannelsDefault.fromJson(
-      json['valkey_acl_channels_default'] as String
-    ) : null,
-    frequentSnapshots: json['frequent_snapshots'] as bool?,
-    valkeyActiveExpireEffort: (json['valkey_active_expire_effort'] as num?)?.toInt(),
-  ), json);
+  factory ValkeyAdvancedConfig.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ValkeyAdvancedConfig(
+            valkeyMaxmemoryPolicy: json['valkey_maxmemory_policy'] != null
+                ? EvictionPolicyModel.fromJson(
+                    json['valkey_maxmemory_policy'] as String)
+                : null,
+            valkeyPubsubClientOutputBufferLimit:
+                (json['valkey_pubsub_client_output_buffer_limit'] as num?)
+                    ?.toInt(),
+            valkeyNumberOfDatabases:
+                (json['valkey_number_of_databases'] as num?)?.toInt(),
+            valkeyIoThreads: (json['valkey_io_threads'] as num?)?.toInt(),
+            valkeyLfuLogFactor:
+                (json['valkey_lfu_log_factor'] as num?)?.toInt(),
+            valkeyLfuDecayTime:
+                (json['valkey_lfu_decay_time'] as num?)?.toInt(),
+            valkeySsl: json['valkey_ssl'] as bool?,
+            valkeyTimeout: (json['valkey_timeout'] as num?)?.toInt(),
+            valkeyNotifyKeyspaceEvents:
+                json['valkey_notify_keyspace_events'] as String?,
+            valkeyPersistence: json['valkey_persistence'] != null
+                ? ValkeyAdvancedConfigValkeyPersistence.fromJson(
+                    json['valkey_persistence'] as String)
+                : null,
+            valkeyAclChannelsDefault:
+                json['valkey_acl_channels_default'] != null
+                    ? ValkeyAdvancedConfigValkeyAclChannelsDefault.fromJson(
+                        json['valkey_acl_channels_default'] as String)
+                    : null,
+            frequentSnapshots: json['frequent_snapshots'] as bool?,
+            valkeyActiveExpireEffort:
+                (json['valkey_active_expire_effort'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (valkeyMaxmemoryPolicy case final value?) 'valkey_maxmemory_policy': value.toJson(),
-    if (valkeyPubsubClientOutputBufferLimit case final value?) 'valkey_pubsub_client_output_buffer_limit': value,
-    if (valkeyNumberOfDatabases case final value?) 'valkey_number_of_databases': value,
-    if (valkeyIoThreads case final value?) 'valkey_io_threads': value,
-    if (valkeyLfuLogFactor case final value?) 'valkey_lfu_log_factor': value,
-    if (valkeyLfuDecayTime case final value?) 'valkey_lfu_decay_time': value,
-    if (valkeySsl case final value?) 'valkey_ssl': value,
-    if (valkeyTimeout case final value?) 'valkey_timeout': value,
-    if (valkeyNotifyKeyspaceEvents case final value?) 'valkey_notify_keyspace_events': value,
-    if (valkeyPersistence case final value?) 'valkey_persistence': value.toJson(),
-    if (valkeyAclChannelsDefault case final value?) 'valkey_acl_channels_default': value.toJson(),
-    if (frequentSnapshots case final value?) 'frequent_snapshots': value,
-    if (valkeyActiveExpireEffort case final value?) 'valkey_active_expire_effort': value,
-  };
+        if (valkeyMaxmemoryPolicy case final value?)
+          'valkey_maxmemory_policy': value.toJson(),
+        if (valkeyPubsubClientOutputBufferLimit case final value?)
+          'valkey_pubsub_client_output_buffer_limit': value,
+        if (valkeyNumberOfDatabases case final value?)
+          'valkey_number_of_databases': value,
+        if (valkeyIoThreads case final value?) 'valkey_io_threads': value,
+        if (valkeyLfuLogFactor case final value?)
+          'valkey_lfu_log_factor': value,
+        if (valkeyLfuDecayTime case final value?)
+          'valkey_lfu_decay_time': value,
+        if (valkeySsl case final value?) 'valkey_ssl': value,
+        if (valkeyTimeout case final value?) 'valkey_timeout': value,
+        if (valkeyNotifyKeyspaceEvents case final value?)
+          'valkey_notify_keyspace_events': value,
+        if (valkeyPersistence case final value?)
+          'valkey_persistence': value.toJson(),
+        if (valkeyAclChannelsDefault case final value?)
+          'valkey_acl_channels_default': value.toJson(),
+        if (frequentSnapshots case final value?) 'frequent_snapshots': value,
+        if (valkeyActiveExpireEffort case final value?)
+          'valkey_active_expire_effort': value,
+      };
 }

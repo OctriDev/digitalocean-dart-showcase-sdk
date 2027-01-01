@@ -11,18 +11,29 @@ class DatabaseLayoutOptions implements SdkJsonModel {
 
   const DatabaseLayoutOptions({this.layouts});
 
-  DatabaseLayoutOptions Function({List<DatabaseLayoutOption>? layouts}) get copyWith => _copyWith;
+  DatabaseLayoutOptions Function({List<DatabaseLayoutOption>? layouts})
+      get copyWith => _copyWith;
 
-  DatabaseLayoutOptions _copyWith({Object? layouts = sdkOmittedValue}) => DatabaseLayoutOptions(
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  DatabaseLayoutOptions _copyWith({Object? layouts = sdkOmittedValue}) =>
+      DatabaseLayoutOptions(
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory DatabaseLayoutOptions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseLayoutOptions(
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory DatabaseLayoutOptions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseLayoutOptions(
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }

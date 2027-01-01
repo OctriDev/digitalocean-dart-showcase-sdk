@@ -9,23 +9,34 @@ class AppsVpc implements SdkJsonModel {
 
   const AppsVpc({this.id, this.egressIps});
 
-  AppsVpc Function({String? id, List<AppsVpcEgressIp>? egressIps}) get copyWith => _copyWith;
+  AppsVpc Function({String? id, List<AppsVpcEgressIp>? egressIps})
+      get copyWith => _copyWith;
 
-  AppsVpc _copyWith({Object? id = sdkOmittedValue, Object? egressIps = sdkOmittedValue}) => AppsVpc(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    egressIps: identical(egressIps, sdkOmittedValue) ? this.egressIps : egressIps as List<AppsVpcEgressIp>?,
-  );
+  AppsVpc _copyWith(
+          {Object? id = sdkOmittedValue,
+          Object? egressIps = sdkOmittedValue}) =>
+      AppsVpc(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        egressIps: identical(egressIps, sdkOmittedValue)
+            ? this.egressIps
+            : egressIps as List<AppsVpcEgressIp>?,
+      );
 
-  factory AppsVpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsVpc(
-    id: json['id'] as String?,
-    egressIps: (json['egress_ips'] as List?)?.map((e) => AppsVpcEgressIp.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AppsVpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppsVpc(
+        id: json['id'] as String?,
+        egressIps: (json['egress_ips'] as List?)
+            ?.map((e) => AppsVpcEgressIp.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (egressIps case final value?) 'egress_ips': value.map((item) => item.toJson()).toList(),
-  };
+        if (id case final value?) 'id': value,
+        if (egressIps case final value?)
+          'egress_ips': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AppsVpcEgressIp implements SdkJsonModel {
@@ -36,15 +47,17 @@ class AppsVpcEgressIp implements SdkJsonModel {
   AppsVpcEgressIp Function({String? ip}) get copyWith => _copyWith;
 
   AppsVpcEgressIp _copyWith({Object? ip = sdkOmittedValue}) => AppsVpcEgressIp(
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-  );
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+      );
 
-  factory AppsVpcEgressIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsVpcEgressIp(
-    ip: json['ip'] as String?,
-  ), json);
+  factory AppsVpcEgressIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppsVpcEgressIp(
+        ip: json['ip'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ip case final value?) 'ip': value,
-  };
+        if (ip case final value?) 'ip': value,
+      };
 }

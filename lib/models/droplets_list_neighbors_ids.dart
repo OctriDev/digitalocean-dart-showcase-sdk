@@ -9,20 +9,26 @@ class NeighborIds implements SdkJsonModel {
 
   const NeighborIds({this.neighborIds});
 
-  NeighborIds Function({List<List<int>>? neighborIds}) get copyWith => _copyWith;
+  NeighborIds Function({List<List<int>>? neighborIds}) get copyWith =>
+      _copyWith;
 
   NeighborIds _copyWith({Object? neighborIds = sdkOmittedValue}) => NeighborIds(
-    neighborIds: identical(neighborIds, sdkOmittedValue) ? this.neighborIds : neighborIds as List<List<int>>?,
-  );
+        neighborIds: identical(neighborIds, sdkOmittedValue)
+            ? this.neighborIds
+            : neighborIds as List<List<int>>?,
+      );
 
-  factory NeighborIds.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NeighborIds(
-    neighborIds: (json['neighbor_ids'] as List?)?.map(
-      (e) => (e as List).map((item) => (item as num).toInt()).toList()
-    ).toList(),
-  ), json);
+  factory NeighborIds.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      NeighborIds(
+        neighborIds: (json['neighbor_ids'] as List?)
+            ?.map((e) =>
+                (e as List).map((item) => (item as num).toInt()).toList())
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (neighborIds case final value?) 'neighbor_ids': value,
-  };
+        if (neighborIds case final value?) 'neighbor_ids': value,
+      };
 }

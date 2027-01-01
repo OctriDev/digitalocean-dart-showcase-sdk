@@ -8,18 +8,29 @@ class AppAlertProgress implements SdkJsonModel {
 
   const AppAlertProgress({this.steps});
 
-  AppAlertProgress Function({List<AppAlertProgressStep>? steps}) get copyWith => _copyWith;
+  AppAlertProgress Function({List<AppAlertProgressStep>? steps}) get copyWith =>
+      _copyWith;
 
-  AppAlertProgress _copyWith({Object? steps = sdkOmittedValue}) => AppAlertProgress(
-    steps: identical(steps, sdkOmittedValue) ? this.steps : steps as List<AppAlertProgressStep>?,
-  );
+  AppAlertProgress _copyWith({Object? steps = sdkOmittedValue}) =>
+      AppAlertProgress(
+        steps: identical(steps, sdkOmittedValue)
+            ? this.steps
+            : steps as List<AppAlertProgressStep>?,
+      );
 
-  factory AppAlertProgress.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppAlertProgress(
-    steps: (json['steps'] as List?)?.map((e) => AppAlertProgressStep.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AppAlertProgress.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppAlertProgress(
+            steps: (json['steps'] as List?)
+                ?.map((e) =>
+                    AppAlertProgressStep.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (steps case final value?) 'steps': value.map((item) => item.toJson()).toList(),
-  };
+        if (steps case final value?)
+          'steps': value.map((item) => item.toJson()).toList(),
+      };
 }

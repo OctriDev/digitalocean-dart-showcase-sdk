@@ -6,6 +6,7 @@ part of 'serverless_inference_messages.dart';
 class MessagesToolChoiceParamObject implements SdkJsonModel {
   /// Tool selection mode.
   final MessagesToolChoiceParamObjectType type;
+
   /// When `type` is `tool`, the tool name to use.
   final String? name;
 
@@ -19,33 +20,44 @@ class MessagesToolChoiceParamObject implements SdkJsonModel {
   MessagesToolChoiceParamObject _copyWith({
     Object? type = sdkOmittedValue,
     Object? name = sdkOmittedValue,
-  }) => MessagesToolChoiceParamObject(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesToolChoiceParamObjectType,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-  );
+  }) =>
+      MessagesToolChoiceParamObject(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesToolChoiceParamObjectType,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+      );
 
   factory MessagesToolChoiceParamObject.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessagesToolChoiceParamObject(
-    type: sdkRequired<MessagesToolChoiceParamObjectType>(
-      json['type'] != null ? MessagesToolChoiceParamObjectType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    name: json['name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          MessagesToolChoiceParamObject(
+            type: sdkRequired<MessagesToolChoiceParamObjectType>(
+              json['type'] != null
+                  ? MessagesToolChoiceParamObjectType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            name: json['name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (name case final value?) 'name': value,
-  };
+        'type': type.toJson(),
+        if (name case final value?) 'name': value,
+      };
 }
 
 sealed class MessagesToolChoiceParam extends SdkUnion {
   const MessagesToolChoiceParam();
   factory MessagesToolChoiceParam.fromJson(Object? json) {
-    if (json is String) { return MessagesToolChoiceParamString(json); }
+    if (json is String) {
+      return MessagesToolChoiceParamString(json);
+    }
     try {
-      return MessagesToolChoiceParamObjectModel(MessagesToolChoiceParamObject.fromJson(json as Map<String, dynamic>));
+      return MessagesToolChoiceParamObjectModel(
+          MessagesToolChoiceParamObject.fromJson(json as Map<String, dynamic>));
     } catch (_) {}
     throw FormatException("No variant matched for MessagesToolChoiceParam");
   }
@@ -54,11 +66,13 @@ sealed class MessagesToolChoiceParam extends SdkUnion {
 final class MessagesToolChoiceParamString extends MessagesToolChoiceParam {
   final String value;
   const MessagesToolChoiceParamString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class MessagesToolChoiceParamObjectModel extends MessagesToolChoiceParam {
   final MessagesToolChoiceParamObject value;
   const MessagesToolChoiceParamObjectModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

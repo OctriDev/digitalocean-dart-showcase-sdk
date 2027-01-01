@@ -9,12 +9,16 @@ part of 'nfs.dart';
 class AccessPolicy implements SdkJsonModel {
   /// UID used for squashed users. Currently only 65534 is supported.
   final int anonuid;
+
   /// GID used for squashed users. Currently only 65534 is supported.
   final int anongid;
+
   /// Allowed NFS protocols for this export.
   final List<AccessPolicyProtocolsItem> protocols;
+
   /// The squash mode applied to the access point export.
   final AccessPolicySquashConfig squashConfig;
+
   /// Whether identity enforcement is enabled for this export.
   final bool identityEnforcementEnabled;
 
@@ -40,43 +44,61 @@ class AccessPolicy implements SdkJsonModel {
     Object? protocols = sdkOmittedValue,
     Object? squashConfig = sdkOmittedValue,
     Object? identityEnforcementEnabled = sdkOmittedValue,
-  }) => AccessPolicy(
-    anonuid: identical(anonuid, sdkOmittedValue) ? this.anonuid : anonuid as int,
-    anongid: identical(anongid, sdkOmittedValue) ? this.anongid : anongid as int,
-    protocols: identical(protocols, sdkOmittedValue) ? this.protocols : protocols as List<AccessPolicyProtocolsItem>,
-    squashConfig: identical(
-      squashConfig,
-      sdkOmittedValue,
-    ) ? this.squashConfig : squashConfig as AccessPolicySquashConfig,
-    identityEnforcementEnabled: identical(
-      identityEnforcementEnabled,
-      sdkOmittedValue,
-    ) ? this.identityEnforcementEnabled : identityEnforcementEnabled as bool,
-  );
+  }) =>
+      AccessPolicy(
+        anonuid:
+            identical(anonuid, sdkOmittedValue) ? this.anonuid : anonuid as int,
+        anongid:
+            identical(anongid, sdkOmittedValue) ? this.anongid : anongid as int,
+        protocols: identical(protocols, sdkOmittedValue)
+            ? this.protocols
+            : protocols as List<AccessPolicyProtocolsItem>,
+        squashConfig: identical(
+          squashConfig,
+          sdkOmittedValue,
+        )
+            ? this.squashConfig
+            : squashConfig as AccessPolicySquashConfig,
+        identityEnforcementEnabled: identical(
+          identityEnforcementEnabled,
+          sdkOmittedValue,
+        )
+            ? this.identityEnforcementEnabled
+            : identityEnforcementEnabled as bool,
+      );
 
-  factory AccessPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessPolicy(
-    anonuid: sdkRequired<int>((json['anonuid'] as num?)?.toInt(), 'anonuid'),
-    anongid: sdkRequired<int>((json['anongid'] as num?)?.toInt(), 'anongid'),
-    protocols: sdkRequired<List<AccessPolicyProtocolsItem>>(
-      (json['protocols'] as List?)?.map((e) => AccessPolicyProtocolsItem.fromJson(e as String)).toList(),
-      'protocols',
-    ),
-    squashConfig: sdkRequired<AccessPolicySquashConfig>(
-      json['squash_config'] != null ? AccessPolicySquashConfig.fromJson(json['squash_config'] as String) : null,
-      'squash_config',
-    ),
-    identityEnforcementEnabled: sdkRequired<bool>(
-      json['identity_enforcement_enabled'] as bool?,
-      'identity_enforcement_enabled',
-    ),
-  ), json);
+  factory AccessPolicy.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AccessPolicy(
+        anonuid:
+            sdkRequired<int>((json['anonuid'] as num?)?.toInt(), 'anonuid'),
+        anongid:
+            sdkRequired<int>((json['anongid'] as num?)?.toInt(), 'anongid'),
+        protocols: sdkRequired<List<AccessPolicyProtocolsItem>>(
+          (json['protocols'] as List?)
+              ?.map((e) => AccessPolicyProtocolsItem.fromJson(e as String))
+              .toList(),
+          'protocols',
+        ),
+        squashConfig: sdkRequired<AccessPolicySquashConfig>(
+          json['squash_config'] != null
+              ? AccessPolicySquashConfig.fromJson(
+                  json['squash_config'] as String)
+              : null,
+          'squash_config',
+        ),
+        identityEnforcementEnabled: sdkRequired<bool>(
+          json['identity_enforcement_enabled'] as bool?,
+          'identity_enforcement_enabled',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'anonuid': anonuid,
-    'anongid': anongid,
-    'protocols': protocols.map((item) => item.toJson()).toList(),
-    'squash_config': squashConfig.toJson(),
-    'identity_enforcement_enabled': identityEnforcementEnabled,
-  };
+        'anonuid': anonuid,
+        'anongid': anongid,
+        'protocols': protocols.map((item) => item.toJson()).toList(),
+        'squash_config': squashConfig.toJson(),
+        'identity_enforcement_enabled': identityEnforcementEnabled,
+      };
 }

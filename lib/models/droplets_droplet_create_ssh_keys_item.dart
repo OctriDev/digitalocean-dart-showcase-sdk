@@ -6,8 +6,12 @@ part of 'droplets.dart';
 sealed class DropletCreateSshKeysItem extends SdkUnion {
   const DropletCreateSshKeysItem();
   factory DropletCreateSshKeysItem.fromJson(Object? json) {
-    if (json is String) { return DropletCreateSshKeysItemString(json); }
-    if (json is num) { return DropletCreateSshKeysItemInt(json.toInt()); }
+    if (json is String) {
+      return DropletCreateSshKeysItemString(json);
+    }
+    if (json is num) {
+      return DropletCreateSshKeysItemInt(json.toInt());
+    }
     throw FormatException("No variant matched for DropletCreateSshKeysItem");
   }
 }
@@ -15,11 +19,13 @@ sealed class DropletCreateSshKeysItem extends SdkUnion {
 final class DropletCreateSshKeysItemString extends DropletCreateSshKeysItem {
   final String value;
   const DropletCreateSshKeysItemString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class DropletCreateSshKeysItemInt extends DropletCreateSshKeysItem {
   final int value;
   const DropletCreateSshKeysItemInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

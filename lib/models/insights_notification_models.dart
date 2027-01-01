@@ -7,30 +7,38 @@ part of 'insights_notification.dart';
 class NotificationChannel implements SdkJsonModel {
   /// A unique identifier for the notification channel.
   final String id;
+
   /// A human-readable name for the notification channel.
   final String name;
+
   /// The configured channel type. Allowed values:
   /// - `CHANNEL_TYPE_EMAIL` = email
   /// - `CHANNEL_TYPE_SLACK` = slack
   /// - `CHANNEL_TYPE_WEBHOOK` = webhook
   final NotificationChannelChannelType channelType;
+
   /// Email notification channel configuration. Recipients must be verified team
   /// member email addresses.
   final EmailNotificationConfig? email;
+
   /// Slack notification channel configuration as returned in API responses. The
   /// webhook URL is never returned; `webhook_url_status` indicates whether it is
   /// configured.
   final SlackNotificationConfigResponse? slack;
+
   /// Generic HTTPS webhook notification channel configuration as returned in API
   /// responses. The URL and headers are returned in full. Credential secrets are
   /// never returned; nested `*_status` objects indicate whether they are
   /// configured.
   final WebhookNotificationConfigResponse? webhook;
+
   /// Output-only usage summary derived from alert rules that reference this
   /// notification channel.
   final NotificationChannelUsage? usage;
+
   /// Time the notification channel was created.
   final String createdAt;
+
   /// Time the notification channel was last updated.
   final String updatedAt;
 
@@ -68,52 +76,83 @@ class NotificationChannel implements SdkJsonModel {
     Object? usage = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => NotificationChannel(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    channelType: identical(
-      channelType,
-      sdkOmittedValue,
-    ) ? this.channelType : channelType as NotificationChannelChannelType,
-    email: identical(email, sdkOmittedValue) ? this.email : email as EmailNotificationConfig?,
-    slack: identical(slack, sdkOmittedValue) ? this.slack : slack as SlackNotificationConfigResponse?,
-    webhook: identical(webhook, sdkOmittedValue) ? this.webhook : webhook as WebhookNotificationConfigResponse?,
-    usage: identical(usage, sdkOmittedValue) ? this.usage : usage as NotificationChannelUsage?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String,
-  );
+  }) =>
+      NotificationChannel(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        channelType: identical(
+          channelType,
+          sdkOmittedValue,
+        )
+            ? this.channelType
+            : channelType as NotificationChannelChannelType,
+        email: identical(email, sdkOmittedValue)
+            ? this.email
+            : email as EmailNotificationConfig?,
+        slack: identical(slack, sdkOmittedValue)
+            ? this.slack
+            : slack as SlackNotificationConfigResponse?,
+        webhook: identical(webhook, sdkOmittedValue)
+            ? this.webhook
+            : webhook as WebhookNotificationConfigResponse?,
+        usage: identical(usage, sdkOmittedValue)
+            ? this.usage
+            : usage as NotificationChannelUsage?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String,
+      );
 
-  factory NotificationChannel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NotificationChannel(
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    channelType: sdkRequired<NotificationChannelChannelType>(
-      json['channel_type'] != null ? NotificationChannelChannelType.fromJson(json['channel_type'] as String) : null,
-      'channel_type',
-    ),
-    email: json['email'] != null ? EmailNotificationConfig.fromJson(json['email'] as Map<String, dynamic>) : null,
-    slack: json['slack'] != null
-      ? SlackNotificationConfigResponse.fromJson(json['slack'] as Map<String, dynamic>)
-      : null,
-    webhook: json['webhook'] != null
-      ? WebhookNotificationConfigResponse.fromJson(json['webhook'] as Map<String, dynamic>)
-      : null,
-    usage: json['usage'] != null ? NotificationChannelUsage.fromJson(json['usage'] as Map<String, dynamic>) : null,
-    createdAt: sdkRequired<String>(json['created_at'] as String?, 'created_at'),
-    updatedAt: sdkRequired<String>(json['updated_at'] as String?, 'updated_at'),
-  ), json);
+  factory NotificationChannel.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NotificationChannel(
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            channelType: sdkRequired<NotificationChannelChannelType>(
+              json['channel_type'] != null
+                  ? NotificationChannelChannelType.fromJson(
+                      json['channel_type'] as String)
+                  : null,
+              'channel_type',
+            ),
+            email: json['email'] != null
+                ? EmailNotificationConfig.fromJson(
+                    json['email'] as Map<String, dynamic>)
+                : null,
+            slack: json['slack'] != null
+                ? SlackNotificationConfigResponse.fromJson(
+                    json['slack'] as Map<String, dynamic>)
+                : null,
+            webhook: json['webhook'] != null
+                ? WebhookNotificationConfigResponse.fromJson(
+                    json['webhook'] as Map<String, dynamic>)
+                : null,
+            usage: json['usage'] != null
+                ? NotificationChannelUsage.fromJson(
+                    json['usage'] as Map<String, dynamic>)
+                : null,
+            createdAt: sdkRequired<String>(
+                json['created_at'] as String?, 'created_at'),
+            updatedAt: sdkRequired<String>(
+                json['updated_at'] as String?, 'updated_at'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'id': id,
-    'name': name,
-    'channel_type': channelType.toJson(),
-    if (email case final value?) 'email': value.toJson(),
-    if (slack case final value?) 'slack': value.toJson(),
-    if (webhook case final value?) 'webhook': value.toJson(),
-    if (usage case final value?) 'usage': value.toJson(),
-    'created_at': createdAt,
-    'updated_at': updatedAt,
-  };
+        'id': id,
+        'name': name,
+        'channel_type': channelType.toJson(),
+        if (email case final value?) 'email': value.toJson(),
+        if (slack case final value?) 'slack': value.toJson(),
+        if (webhook case final value?) 'webhook': value.toJson(),
+        if (usage case final value?) 'usage': value.toJson(),
+        'created_at': createdAt,
+        'updated_at': updatedAt,
+      };
 }
 
 /// Binding from an alert rule to a notification channel. When `notify_on` is
@@ -121,12 +160,14 @@ class NotificationChannel implements SdkJsonModel {
 class NotificationChannelBinding implements SdkJsonModel {
   /// ID of an existing notification channel owned by the account.
   final String notificationChannelId;
+
   /// Severities that trigger this channel. Allowed values:
   /// - `SEVERITY_WARNING` = warning
   /// - `SEVERITY_CRITICAL` = critical
   final List<NotificationChannelBindingNotifyOnItem>? notifyOn;
 
-  const NotificationChannelBinding({required this.notificationChannelId, this.notifyOn});
+  const NotificationChannelBinding(
+      {required this.notificationChannelId, this.notifyOn});
 
   NotificationChannelBinding Function({
     String notificationChannelId,
@@ -136,29 +177,41 @@ class NotificationChannelBinding implements SdkJsonModel {
   NotificationChannelBinding _copyWith({
     Object? notificationChannelId = sdkOmittedValue,
     Object? notifyOn = sdkOmittedValue,
-  }) => NotificationChannelBinding(
-    notificationChannelId: identical(
-      notificationChannelId,
-      sdkOmittedValue,
-    ) ? this.notificationChannelId : notificationChannelId as String,
-    notifyOn: identical(
-      notifyOn,
-      sdkOmittedValue,
-    ) ? this.notifyOn : notifyOn as List<NotificationChannelBindingNotifyOnItem>?,
-  );
+  }) =>
+      NotificationChannelBinding(
+        notificationChannelId: identical(
+          notificationChannelId,
+          sdkOmittedValue,
+        )
+            ? this.notificationChannelId
+            : notificationChannelId as String,
+        notifyOn: identical(
+          notifyOn,
+          sdkOmittedValue,
+        )
+            ? this.notifyOn
+            : notifyOn as List<NotificationChannelBindingNotifyOnItem>?,
+      );
 
-  factory NotificationChannelBinding.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NotificationChannelBinding(
-    notificationChannelId: sdkRequired<String>(json['notification_channel_id'] as String?, 'notification_channel_id'),
-    notifyOn: (json['notify_on'] as List?)?.map(
-      (e) => NotificationChannelBindingNotifyOnItem.fromJson(e as String)
-    ).toList(),
-  ), json);
+  factory NotificationChannelBinding.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NotificationChannelBinding(
+            notificationChannelId: sdkRequired<String>(
+                json['notification_channel_id'] as String?,
+                'notification_channel_id'),
+            notifyOn: (json['notify_on'] as List?)
+                ?.map((e) => NotificationChannelBindingNotifyOnItem.fromJson(
+                    e as String))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'notification_channel_id': notificationChannelId,
-    if (notifyOn case final value?) 'notify_on': value.map((item) => item.toJson()).toList(),
-  };
+        'notification_channel_id': notificationChannelId,
+        if (notifyOn case final value?)
+          'notify_on': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Create or update body for a notification channel. Provide a `name` and
@@ -168,13 +221,16 @@ class NotificationChannelBinding implements SdkJsonModel {
 class NotificationChannelRequestRequest implements SdkJsonModel {
   /// A human-readable name for the notification channel.
   final String name;
+
   /// Email notification channel configuration. Recipients must be verified team
   /// member email addresses.
   final EmailNotificationConfig? email;
+
   /// Slack notification channel configuration for create and update requests.
   /// `webhook_url` is write-only: send the full value to set or rotate. Omit
   /// `webhook_url` on update to keep the existing secret.
   final SlackNotificationConfigRequest? slack;
+
   /// Generic HTTPS webhook notification channel configuration for create and
   /// update requests. The URL must use HTTPS and must not include userinfo.
   /// Optionally configure either `basic_auth` or `bearer_token` (not both),
@@ -186,7 +242,8 @@ class NotificationChannelRequestRequest implements SdkJsonModel {
   /// objects instead of secret values.
   final WebhookNotificationConfigRequest? webhook;
 
-  const NotificationChannelRequestRequest({required this.name, this.email, this.slack, this.webhook});
+  const NotificationChannelRequestRequest(
+      {required this.name, this.email, this.slack, this.webhook});
 
   NotificationChannelRequestRequest Function({
     String name,
@@ -200,32 +257,47 @@ class NotificationChannelRequestRequest implements SdkJsonModel {
     Object? email = sdkOmittedValue,
     Object? slack = sdkOmittedValue,
     Object? webhook = sdkOmittedValue,
-  }) => NotificationChannelRequestRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    email: identical(email, sdkOmittedValue) ? this.email : email as EmailNotificationConfig?,
-    slack: identical(slack, sdkOmittedValue) ? this.slack : slack as SlackNotificationConfigRequest?,
-    webhook: identical(webhook, sdkOmittedValue) ? this.webhook : webhook as WebhookNotificationConfigRequest?,
-  );
+  }) =>
+      NotificationChannelRequestRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        email: identical(email, sdkOmittedValue)
+            ? this.email
+            : email as EmailNotificationConfig?,
+        slack: identical(slack, sdkOmittedValue)
+            ? this.slack
+            : slack as SlackNotificationConfigRequest?,
+        webhook: identical(webhook, sdkOmittedValue)
+            ? this.webhook
+            : webhook as WebhookNotificationConfigRequest?,
+      );
 
-  factory NotificationChannelRequestRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(NotificationChannelRequestRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    email: json['email'] != null ? EmailNotificationConfig.fromJson(json['email'] as Map<String, dynamic>) : null,
-    slack: json['slack'] != null
-      ? SlackNotificationConfigRequest.fromJson(json['slack'] as Map<String, dynamic>)
-      : null,
-    webhook: json['webhook'] != null
-      ? WebhookNotificationConfigRequest.fromJson(json['webhook'] as Map<String, dynamic>)
-      : null,
-  ), json);
+  factory NotificationChannelRequestRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NotificationChannelRequestRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            email: json['email'] != null
+                ? EmailNotificationConfig.fromJson(
+                    json['email'] as Map<String, dynamic>)
+                : null,
+            slack: json['slack'] != null
+                ? SlackNotificationConfigRequest.fromJson(
+                    json['slack'] as Map<String, dynamic>)
+                : null,
+            webhook: json['webhook'] != null
+                ? WebhookNotificationConfigRequest.fromJson(
+                    json['webhook'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (email case final value?) 'email': value.toJson(),
-    if (slack case final value?) 'slack': value.toJson(),
-    if (webhook case final value?) 'webhook': value.toJson(),
-  };
+        'name': name,
+        if (email case final value?) 'email': value.toJson(),
+        if (slack case final value?) 'slack': value.toJson(),
+        if (webhook case final value?) 'webhook': value.toJson(),
+      };
 }
 
 class NotificationChannelResponse implements SdkJsonModel {
@@ -234,28 +306,37 @@ class NotificationChannelResponse implements SdkJsonModel {
 
   const NotificationChannelResponse({required this.notificationChannel});
 
-  NotificationChannelResponse Function({NotificationChannel notificationChannel}) get copyWith => _copyWith;
+  NotificationChannelResponse Function(
+      {NotificationChannel notificationChannel}) get copyWith => _copyWith;
 
-  NotificationChannelResponse _copyWith({Object? notificationChannel = sdkOmittedValue}) => NotificationChannelResponse(
-    notificationChannel: identical(
-      notificationChannel,
-      sdkOmittedValue,
-    ) ? this.notificationChannel : notificationChannel as NotificationChannel,
-  );
+  NotificationChannelResponse _copyWith(
+          {Object? notificationChannel = sdkOmittedValue}) =>
+      NotificationChannelResponse(
+        notificationChannel: identical(
+          notificationChannel,
+          sdkOmittedValue,
+        )
+            ? this.notificationChannel
+            : notificationChannel as NotificationChannel,
+      );
 
-  factory NotificationChannelResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NotificationChannelResponse(
-    notificationChannel: sdkRequired<NotificationChannel>(
-      json['notification_channel'] != null ? NotificationChannel.fromJson(
-        json['notification_channel'] as Map<String, dynamic>
-      ) : null,
-      'notification_channel',
-    ),
-  ), json);
+  factory NotificationChannelResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NotificationChannelResponse(
+            notificationChannel: sdkRequired<NotificationChannel>(
+              json['notification_channel'] != null
+                  ? NotificationChannel.fromJson(
+                      json['notification_channel'] as Map<String, dynamic>)
+                  : null,
+              'notification_channel',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'notification_channel': notificationChannel.toJson(),
-  };
+        'notification_channel': notificationChannel.toJson(),
+      };
 }
 
 /// Output-only usage summary derived from alert rules that reference this
@@ -268,16 +349,22 @@ class NotificationChannelUsage implements SdkJsonModel {
 
   NotificationChannelUsage Function({int? ruleCount}) get copyWith => _copyWith;
 
-  NotificationChannelUsage _copyWith({Object? ruleCount = sdkOmittedValue}) => NotificationChannelUsage(
-    ruleCount: identical(ruleCount, sdkOmittedValue) ? this.ruleCount : ruleCount as int?,
-  );
+  NotificationChannelUsage _copyWith({Object? ruleCount = sdkOmittedValue}) =>
+      NotificationChannelUsage(
+        ruleCount: identical(ruleCount, sdkOmittedValue)
+            ? this.ruleCount
+            : ruleCount as int?,
+      );
 
-  factory NotificationChannelUsage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(NotificationChannelUsage(
-    ruleCount: (json['rule_count'] as num?)?.toInt(),
-  ), json);
+  factory NotificationChannelUsage.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          NotificationChannelUsage(
+            ruleCount: (json['rule_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ruleCount case final value?) 'rule_count': value,
-  };
+        if (ruleCount case final value?) 'rule_count': value,
+      };
 }

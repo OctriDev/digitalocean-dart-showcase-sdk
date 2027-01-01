@@ -12,16 +12,24 @@ class ApiRetrieverSpan implements SdkJsonModel {
 
   ApiRetrieverSpan Function({ApiSpanCommon? common}) get copyWith => _copyWith;
 
-  ApiRetrieverSpan _copyWith({Object? common = sdkOmittedValue}) => ApiRetrieverSpan(
-    common: identical(common, sdkOmittedValue) ? this.common : common as ApiSpanCommon?,
-  );
+  ApiRetrieverSpan _copyWith({Object? common = sdkOmittedValue}) =>
+      ApiRetrieverSpan(
+        common: identical(common, sdkOmittedValue)
+            ? this.common
+            : common as ApiSpanCommon?,
+      );
 
-  factory ApiRetrieverSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiRetrieverSpan(
-    common: json['common'] != null ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiRetrieverSpan.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiRetrieverSpan(
+            common: json['common'] != null
+                ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (common case final value?) 'common': value.toJson(),
-  };
+        if (common case final value?) 'common': value.toJson(),
+      };
 }

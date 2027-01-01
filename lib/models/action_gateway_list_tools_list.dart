@@ -7,14 +7,18 @@ part of 'action_gateway_list.dart';
 class ListToolsResponse implements SdkJsonModel {
   /// Catalog version identifier, for example `v1`.
   final String? version;
+
   /// Tools on this page, grouped by provider and sorted by name within a provider.
   final List<Tool>? tools;
+
   /// definitions[i] describes tools[i].
   final List<ToolDefinition>? definitions;
+
   /// page and `per_page` echo the values applied; total is the number of tools matching `toolkitId` across all pages.
   final Pagination? pagination;
 
-  const ListToolsResponse({this.version, this.tools, this.definitions, this.pagination});
+  const ListToolsResponse(
+      {this.version, this.tools, this.definitions, this.pagination});
 
   ListToolsResponse Function({
     String? version,
@@ -28,27 +32,46 @@ class ListToolsResponse implements SdkJsonModel {
     Object? tools = sdkOmittedValue,
     Object? definitions = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => ListToolsResponse(
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<Tool>?,
-    definitions: identical(definitions, sdkOmittedValue) ? this.definitions : definitions as List<ToolDefinition>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as Pagination?,
-  );
+  }) =>
+      ListToolsResponse(
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<Tool>?,
+        definitions: identical(definitions, sdkOmittedValue)
+            ? this.definitions
+            : definitions as List<ToolDefinition>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as Pagination?,
+      );
 
-  factory ListToolsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListToolsResponse(
-    version: json['version'] as String?,
-    tools: (json['tools'] as List?)?.map((e) => Tool.fromJson(e as Map<String, dynamic>)).toList(),
-    definitions: (json['definitions'] as List?)?.map(
-      (e) => ToolDefinition.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ListToolsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListToolsResponse(
+            version: json['version'] as String?,
+            tools: (json['tools'] as List?)
+                ?.map((e) => Tool.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            definitions: (json['definitions'] as List?)
+                ?.map((e) => ToolDefinition.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? Pagination.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (version case final value?) 'version': value,
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (definitions case final value?) 'definitions': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (version case final value?) 'version': value,
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (definitions case final value?)
+          'definitions': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

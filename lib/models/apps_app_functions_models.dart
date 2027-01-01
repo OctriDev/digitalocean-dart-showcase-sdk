@@ -3,7 +3,8 @@
 
 part of 'apps_app_functions.dart';
 
-class AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem implements SdkJsonModel {
+class AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem
+    implements SdkJsonModel {
   final String? metricLabel;
   final double? metricValue;
   final String? timeWindow;
@@ -24,80 +25,106 @@ class AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem implements 
     Object? metricLabel = sdkOmittedValue,
     Object? metricValue = sdkOmittedValue,
     Object? timeWindow = sdkOmittedValue,
-  }) => AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem(
-    metricLabel: identical(metricLabel, sdkOmittedValue) ? this.metricLabel : metricLabel as String?,
-    metricValue: identical(metricValue, sdkOmittedValue) ? this.metricValue : metricValue as double?,
-    timeWindow: identical(timeWindow, sdkOmittedValue) ? this.timeWindow : timeWindow as String?,
-  );
+  }) =>
+      AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem(
+        metricLabel: identical(metricLabel, sdkOmittedValue)
+            ? this.metricLabel
+            : metricLabel as String?,
+        metricValue: identical(metricValue, sdkOmittedValue)
+            ? this.metricValue
+            : metricValue as double?,
+        timeWindow: identical(timeWindow, sdkOmittedValue)
+            ? this.timeWindow
+            : timeWindow as String?,
+      );
 
-  factory AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem(
-    metricLabel: json['metric_label'] as String?,
-    metricValue: (json['metric_value'] as num?)?.toDouble(),
-    timeWindow: json['time_window'] as String?,
-  ), json);
+  factory AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem(
+            metricLabel: json['metric_label'] as String?,
+            metricValue: (json['metric_value'] as num?)?.toDouble(),
+            timeWindow: json['time_window'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (metricLabel case final value?) 'metric_label': value,
-    if (metricValue case final value?) 'metric_value': value,
-    if (timeWindow case final value?) 'time_window': value,
-  };
+        if (metricLabel case final value?) 'metric_label': value,
+        if (metricValue case final value?) 'metric_value': value,
+        if (timeWindow case final value?) 'time_window': value,
+      };
 }
 
 class AppFunctionsComponentHealth implements SdkJsonModel {
   final String? name;
-  final List<AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>? functionsComponentHealthMetrics;
+  final List<AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>?
+      functionsComponentHealthMetrics;
 
-  const AppFunctionsComponentHealth({this.name, this.functionsComponentHealthMetrics});
+  const AppFunctionsComponentHealth(
+      {this.name, this.functionsComponentHealthMetrics});
 
   AppFunctionsComponentHealth Function({
     String? name,
-    List<AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>? functionsComponentHealthMetrics,
+    List<AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>?
+        functionsComponentHealthMetrics,
   }) get copyWith => _copyWith;
 
   AppFunctionsComponentHealth _copyWith({
     Object? name = sdkOmittedValue,
     Object? functionsComponentHealthMetrics = sdkOmittedValue,
-  }) => AppFunctionsComponentHealth(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    functionsComponentHealthMetrics: identical(
-      functionsComponentHealthMetrics,
-      sdkOmittedValue,
-    )
-      ? this.functionsComponentHealthMetrics
-      : functionsComponentHealthMetrics as List<AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>?,
-  );
+  }) =>
+      AppFunctionsComponentHealth(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        functionsComponentHealthMetrics: identical(
+          functionsComponentHealthMetrics,
+          sdkOmittedValue,
+        )
+            ? this.functionsComponentHealthMetrics
+            : functionsComponentHealthMetrics as List<
+                AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem>?,
+      );
 
-  factory AppFunctionsComponentHealth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppFunctionsComponentHealth(
-    name: json['name'] as String?,
-    functionsComponentHealthMetrics: (json['functions_component_health_metrics'] as List?)?.map(
-      (e) => AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AppFunctionsComponentHealth.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppFunctionsComponentHealth(
+            name: json['name'] as String?,
+            functionsComponentHealthMetrics: (json[
+                    'functions_component_health_metrics'] as List?)
+                ?.map((e) =>
+                    AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem
+                        .fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (
-      functionsComponentHealthMetrics case final value?
-    ) 'functions_component_health_metrics': value.map((item) => item.toJson()).toList(),
-  };
+        if (name case final value?) 'name': value,
+        if (functionsComponentHealthMetrics case final value?)
+          'functions_component_health_metrics':
+              value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AppFunctionsSpecCors implements SdkJsonModel {
   /// The set of allowed CORS origins.
   final List<AppsStringMatch>? allowOrigins;
+
   /// The set of allowed HTTP methods. This configures the `Access-Control-Allow-Methods` header.
   final List<String>? allowMethods;
+
   /// The set of allowed HTTP request headers. This configures the `Access-Control-Allow-Headers` header.
   final List<String>? allowHeaders;
+
   /// The set of HTTP response headers that browsers are allowed to access. This configures the
   /// `Access-Control-Expose-Headers` header.
   final List<String>? exposeHeaders;
+
   /// An optional duration specifying how long browsers can cache the results of a preflight request. This configures
   /// the `Access-Control-Max-Age` header.
   final String? maxAge;
+
   /// Whether browsers should expose the response to the client-side JavaScript code when the request’s credentials mode
   /// is include. This configures the `Access-Control-Allow-Credentials` header.
   final bool? allowCredentials;
@@ -127,53 +154,82 @@ class AppFunctionsSpecCors implements SdkJsonModel {
     Object? exposeHeaders = sdkOmittedValue,
     Object? maxAge = sdkOmittedValue,
     Object? allowCredentials = sdkOmittedValue,
-  }) => AppFunctionsSpecCors(
-    allowOrigins: identical(allowOrigins, sdkOmittedValue) ? this.allowOrigins : allowOrigins as List<AppsStringMatch>?,
-    allowMethods: identical(allowMethods, sdkOmittedValue) ? this.allowMethods : allowMethods as List<String>?,
-    allowHeaders: identical(allowHeaders, sdkOmittedValue) ? this.allowHeaders : allowHeaders as List<String>?,
-    exposeHeaders: identical(exposeHeaders, sdkOmittedValue) ? this.exposeHeaders : exposeHeaders as List<String>?,
-    maxAge: identical(maxAge, sdkOmittedValue) ? this.maxAge : maxAge as String?,
-    allowCredentials: identical(allowCredentials, sdkOmittedValue) ? this.allowCredentials : allowCredentials as bool?,
-  );
+  }) =>
+      AppFunctionsSpecCors(
+        allowOrigins: identical(allowOrigins, sdkOmittedValue)
+            ? this.allowOrigins
+            : allowOrigins as List<AppsStringMatch>?,
+        allowMethods: identical(allowMethods, sdkOmittedValue)
+            ? this.allowMethods
+            : allowMethods as List<String>?,
+        allowHeaders: identical(allowHeaders, sdkOmittedValue)
+            ? this.allowHeaders
+            : allowHeaders as List<String>?,
+        exposeHeaders: identical(exposeHeaders, sdkOmittedValue)
+            ? this.exposeHeaders
+            : exposeHeaders as List<String>?,
+        maxAge: identical(maxAge, sdkOmittedValue)
+            ? this.maxAge
+            : maxAge as String?,
+        allowCredentials: identical(allowCredentials, sdkOmittedValue)
+            ? this.allowCredentials
+            : allowCredentials as bool?,
+      );
 
-  factory AppFunctionsSpecCors.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppFunctionsSpecCors(
-    allowOrigins: (json['allow_origins'] as List?)?.map(
-      (e) => AppsStringMatch.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    allowMethods: (json['allow_methods'] as List?)?.map((e) => e as String).toList(),
-    allowHeaders: (json['allow_headers'] as List?)?.map((e) => e as String).toList(),
-    exposeHeaders: (json['expose_headers'] as List?)?.map((e) => e as String).toList(),
-    maxAge: json['max_age'] as String?,
-    allowCredentials: json['allow_credentials'] as bool?,
-  ), json);
+  factory AppFunctionsSpecCors.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppFunctionsSpecCors(
+            allowOrigins: (json['allow_origins'] as List?)
+                ?.map(
+                    (e) => AppsStringMatch.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            allowMethods: (json['allow_methods'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            allowHeaders: (json['allow_headers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            exposeHeaders: (json['expose_headers'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            maxAge: json['max_age'] as String?,
+            allowCredentials: json['allow_credentials'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (allowOrigins case final value?) 'allow_origins': value.map((item) => item.toJson()).toList(),
-    if (allowMethods case final value?) 'allow_methods': value,
-    if (allowHeaders case final value?) 'allow_headers': value,
-    if (exposeHeaders case final value?) 'expose_headers': value,
-    if (maxAge case final value?) 'max_age': value,
-    if (allowCredentials case final value?) 'allow_credentials': value,
-  };
+        if (allowOrigins case final value?)
+          'allow_origins': value.map((item) => item.toJson()).toList(),
+        if (allowMethods case final value?) 'allow_methods': value,
+        if (allowHeaders case final value?) 'allow_headers': value,
+        if (exposeHeaders case final value?) 'expose_headers': value,
+        if (maxAge case final value?) 'max_age': value,
+        if (allowCredentials case final value?) 'allow_credentials': value,
+      };
 }
 
 class AppFunctionsSpec implements SdkJsonModel {
   final AppsCorsPolicy? cors;
+
   /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
   final List<AppRouteSpec>? routes;
+
   /// The name. Must be unique across all components within the same app.
   final String name;
+
   /// An optional path to the working directory to use for the build. For Dockerfile builds, this will be used as the
   /// build context. Must be relative to the root of the repo.
   final String? sourceDir;
   final List<AppAlertSpec>? alerts;
+
   /// A list of environment variables made available to the component.
   final List<AppVariableDefinition>? envs;
   final AppsGitSourceSpec? git;
   final AppsGithubSourceSpec? github;
   final AppsGitlabSourceSpec? gitlab;
   final AppsBitbucketSourceSpec? bitbucket;
+
   /// A list of configured log forwarding destinations.
   final List<AppLogDestinationDefinition>? logDestinations;
 
@@ -217,53 +273,101 @@ class AppFunctionsSpec implements SdkJsonModel {
     Object? gitlab = sdkOmittedValue,
     Object? bitbucket = sdkOmittedValue,
     Object? logDestinations = sdkOmittedValue,
-  }) => AppFunctionsSpec(
-    cors: identical(cors, sdkOmittedValue) ? this.cors : cors as AppsCorsPolicy?,
-    routes: identical(routes, sdkOmittedValue) ? this.routes : routes as List<AppRouteSpec>?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    sourceDir: identical(sourceDir, sdkOmittedValue) ? this.sourceDir : sourceDir as String?,
-    alerts: identical(alerts, sdkOmittedValue) ? this.alerts : alerts as List<AppAlertSpec>?,
-    envs: identical(envs, sdkOmittedValue) ? this.envs : envs as List<AppVariableDefinition>?,
-    git: identical(git, sdkOmittedValue) ? this.git : git as AppsGitSourceSpec?,
-    github: identical(github, sdkOmittedValue) ? this.github : github as AppsGithubSourceSpec?,
-    gitlab: identical(gitlab, sdkOmittedValue) ? this.gitlab : gitlab as AppsGitlabSourceSpec?,
-    bitbucket: identical(bitbucket, sdkOmittedValue) ? this.bitbucket : bitbucket as AppsBitbucketSourceSpec?,
-    logDestinations: identical(
-      logDestinations,
-      sdkOmittedValue,
-    ) ? this.logDestinations : logDestinations as List<AppLogDestinationDefinition>?,
-  );
+  }) =>
+      AppFunctionsSpec(
+        cors: identical(cors, sdkOmittedValue)
+            ? this.cors
+            : cors as AppsCorsPolicy?,
+        routes: identical(routes, sdkOmittedValue)
+            ? this.routes
+            : routes as List<AppRouteSpec>?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        sourceDir: identical(sourceDir, sdkOmittedValue)
+            ? this.sourceDir
+            : sourceDir as String?,
+        alerts: identical(alerts, sdkOmittedValue)
+            ? this.alerts
+            : alerts as List<AppAlertSpec>?,
+        envs: identical(envs, sdkOmittedValue)
+            ? this.envs
+            : envs as List<AppVariableDefinition>?,
+        git: identical(git, sdkOmittedValue)
+            ? this.git
+            : git as AppsGitSourceSpec?,
+        github: identical(github, sdkOmittedValue)
+            ? this.github
+            : github as AppsGithubSourceSpec?,
+        gitlab: identical(gitlab, sdkOmittedValue)
+            ? this.gitlab
+            : gitlab as AppsGitlabSourceSpec?,
+        bitbucket: identical(bitbucket, sdkOmittedValue)
+            ? this.bitbucket
+            : bitbucket as AppsBitbucketSourceSpec?,
+        logDestinations: identical(
+          logDestinations,
+          sdkOmittedValue,
+        )
+            ? this.logDestinations
+            : logDestinations as List<AppLogDestinationDefinition>?,
+      );
 
-  factory AppFunctionsSpec.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppFunctionsSpec(
-    cors: json['cors'] != null ? AppsCorsPolicy.fromJson(json['cors'] as Map<String, dynamic>) : null,
-    routes: (json['routes'] as List?)?.map((e) => AppRouteSpec.fromJson(e as Map<String, dynamic>)).toList(),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    sourceDir: json['source_dir'] as String?,
-    alerts: (json['alerts'] as List?)?.map((e) => AppAlertSpec.fromJson(e as Map<String, dynamic>)).toList(),
-    envs: (json['envs'] as List?)?.map((e) => AppVariableDefinition.fromJson(e as Map<String, dynamic>)).toList(),
-    git: json['git'] != null ? AppsGitSourceSpec.fromJson(json['git'] as Map<String, dynamic>) : null,
-    github: json['github'] != null ? AppsGithubSourceSpec.fromJson(json['github'] as Map<String, dynamic>) : null,
-    gitlab: json['gitlab'] != null ? AppsGitlabSourceSpec.fromJson(json['gitlab'] as Map<String, dynamic>) : null,
-    bitbucket: json['bitbucket'] != null ? AppsBitbucketSourceSpec.fromJson(
-      json['bitbucket'] as Map<String, dynamic>
-    ) : null,
-    logDestinations: (json['log_destinations'] as List?)?.map(
-      (e) => AppLogDestinationDefinition.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory AppFunctionsSpec.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppFunctionsSpec(
+            cors: json['cors'] != null
+                ? AppsCorsPolicy.fromJson(json['cors'] as Map<String, dynamic>)
+                : null,
+            routes: (json['routes'] as List?)
+                ?.map((e) => AppRouteSpec.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            sourceDir: json['source_dir'] as String?,
+            alerts: (json['alerts'] as List?)
+                ?.map((e) => AppAlertSpec.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            envs: (json['envs'] as List?)
+                ?.map((e) =>
+                    AppVariableDefinition.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            git: json['git'] != null
+                ? AppsGitSourceSpec.fromJson(
+                    json['git'] as Map<String, dynamic>)
+                : null,
+            github: json['github'] != null
+                ? AppsGithubSourceSpec.fromJson(
+                    json['github'] as Map<String, dynamic>)
+                : null,
+            gitlab: json['gitlab'] != null
+                ? AppsGitlabSourceSpec.fromJson(
+                    json['gitlab'] as Map<String, dynamic>)
+                : null,
+            bitbucket: json['bitbucket'] != null
+                ? AppsBitbucketSourceSpec.fromJson(
+                    json['bitbucket'] as Map<String, dynamic>)
+                : null,
+            logDestinations: (json['log_destinations'] as List?)
+                ?.map((e) => AppLogDestinationDefinition.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (cors case final value?) 'cors': value.toJson(),
-    if (routes case final value?) 'routes': value.map((item) => item.toJson()).toList(),
-    'name': name,
-    if (sourceDir case final value?) 'source_dir': value,
-    if (alerts case final value?) 'alerts': value.map((item) => item.toJson()).toList(),
-    if (envs case final value?) 'envs': value.map((item) => item.toJson()).toList(),
-    if (git case final value?) 'git': value.toJson(),
-    if (github case final value?) 'github': value.toJson(),
-    if (gitlab case final value?) 'gitlab': value.toJson(),
-    if (bitbucket case final value?) 'bitbucket': value.toJson(),
-    if (logDestinations case final value?) 'log_destinations': value.map((item) => item.toJson()).toList(),
-  };
+        if (cors case final value?) 'cors': value.toJson(),
+        if (routes case final value?)
+          'routes': value.map((item) => item.toJson()).toList(),
+        'name': name,
+        if (sourceDir case final value?) 'source_dir': value,
+        if (alerts case final value?)
+          'alerts': value.map((item) => item.toJson()).toList(),
+        if (envs case final value?)
+          'envs': value.map((item) => item.toJson()).toList(),
+        if (git case final value?) 'git': value.toJson(),
+        if (github case final value?) 'github': value.toJson(),
+        if (gitlab case final value?) 'gitlab': value.toJson(),
+        if (bitbucket case final value?) 'bitbucket': value.toJson(),
+        if (logDestinations case final value?)
+          'log_destinations': value.map((item) => item.toJson()).toList(),
+      };
 }

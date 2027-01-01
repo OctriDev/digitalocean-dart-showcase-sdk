@@ -6,31 +6,41 @@ part of 'kubernetes.dart';
 class User2KubernetesClusterUser implements SdkJsonModel {
   /// The username for the cluster admin user.
   final String? username;
+
   /// A list of in-cluster groups that the user belongs to.
   final List<String>? groups;
 
   const User2KubernetesClusterUser({this.username, this.groups});
 
-  User2KubernetesClusterUser Function({String? username, List<String>? groups}) get copyWith => _copyWith;
+  User2KubernetesClusterUser Function({String? username, List<String>? groups})
+      get copyWith => _copyWith;
 
   User2KubernetesClusterUser _copyWith({
     Object? username = sdkOmittedValue,
     Object? groups = sdkOmittedValue,
-  }) => User2KubernetesClusterUser(
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-    groups: identical(groups, sdkOmittedValue) ? this.groups : groups as List<String>?,
-  );
+  }) =>
+      User2KubernetesClusterUser(
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+        groups: identical(groups, sdkOmittedValue)
+            ? this.groups
+            : groups as List<String>?,
+      );
 
-  factory User2KubernetesClusterUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(User2KubernetesClusterUser(
-    username: json['username'] as String?,
-    groups: (json['groups'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory User2KubernetesClusterUser.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          User2KubernetesClusterUser(
+            username: json['username'] as String?,
+            groups: (json['groups'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (username case final value?) 'username': value,
-    if (groups case final value?) 'groups': value,
-  };
+        if (username case final value?) 'username': value,
+        if (groups case final value?) 'groups': value,
+      };
 }
 
 class User2 implements SdkJsonModel {
@@ -38,23 +48,30 @@ class User2 implements SdkJsonModel {
 
   const User2({this.kubernetesClusterUser});
 
-  User2 Function({User2KubernetesClusterUser? kubernetesClusterUser}) get copyWith => _copyWith;
+  User2 Function({User2KubernetesClusterUser? kubernetesClusterUser})
+      get copyWith => _copyWith;
 
   User2 _copyWith({Object? kubernetesClusterUser = sdkOmittedValue}) => User2(
-    kubernetesClusterUser: identical(
-      kubernetesClusterUser,
-      sdkOmittedValue,
-    ) ? this.kubernetesClusterUser : kubernetesClusterUser as User2KubernetesClusterUser?,
-  );
+        kubernetesClusterUser: identical(
+          kubernetesClusterUser,
+          sdkOmittedValue,
+        )
+            ? this.kubernetesClusterUser
+            : kubernetesClusterUser as User2KubernetesClusterUser?,
+      );
 
-  factory User2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(User2(
-    kubernetesClusterUser: json['kubernetes_cluster_user'] != null ? User2KubernetesClusterUser.fromJson(
-      json['kubernetes_cluster_user'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory User2.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      User2(
+        kubernetesClusterUser: json['kubernetes_cluster_user'] != null
+            ? User2KubernetesClusterUser.fromJson(
+                json['kubernetes_cluster_user'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (kubernetesClusterUser case final value?) 'kubernetes_cluster_user': value.toJson(),
-  };
+        if (kubernetesClusterUser case final value?)
+          'kubernetes_cluster_user': value.toJson(),
+      };
 }

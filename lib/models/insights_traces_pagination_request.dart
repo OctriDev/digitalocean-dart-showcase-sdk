@@ -14,16 +14,20 @@ class TracesPaginationRequest implements SdkJsonModel {
 
   TracesPaginationRequest Function({int? limit}) get copyWith => _copyWith;
 
-  TracesPaginationRequest _copyWith({Object? limit = sdkOmittedValue}) => TracesPaginationRequest(
-    limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
-  );
+  TracesPaginationRequest _copyWith({Object? limit = sdkOmittedValue}) =>
+      TracesPaginationRequest(
+        limit: identical(limit, sdkOmittedValue) ? this.limit : limit as int?,
+      );
 
-  factory TracesPaginationRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesPaginationRequest(
-    limit: (json['limit'] as num?)?.toInt(),
-  ), json);
+  factory TracesPaginationRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesPaginationRequest(
+            limit: (json['limit'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (limit case final value?) 'limit': value,
-  };
+        if (limit case final value?) 'limit': value,
+      };
 }

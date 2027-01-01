@@ -6,14 +6,18 @@ part of 'agent_platform_api_api_get.dart';
 /// Gets the full results of an evaluation run with all prompts.
 class ApiGetEvaluationRunResultsOutput implements SdkJsonModel {
   final ApiEvaluationRun? evaluationRun;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// The prompt level results.
   final List<ApiPrompt>? prompts;
 
-  const ApiGetEvaluationRunResultsOutput({this.evaluationRun, this.links, this.meta, this.prompts});
+  const ApiGetEvaluationRunResultsOutput(
+      {this.evaluationRun, this.links, this.meta, this.prompts});
 
   ApiGetEvaluationRunResultsOutput Function({
     ApiEvaluationRun? evaluationRun,
@@ -27,28 +31,45 @@ class ApiGetEvaluationRunResultsOutput implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? prompts = sdkOmittedValue,
-  }) => ApiGetEvaluationRunResultsOutput(
-    evaluationRun: identical(evaluationRun, sdkOmittedValue) ? this.evaluationRun : evaluationRun as ApiEvaluationRun?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    prompts: identical(prompts, sdkOmittedValue) ? this.prompts : prompts as List<ApiPrompt>?,
-  );
+  }) =>
+      ApiGetEvaluationRunResultsOutput(
+        evaluationRun: identical(evaluationRun, sdkOmittedValue)
+            ? this.evaluationRun
+            : evaluationRun as ApiEvaluationRun?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        prompts: identical(prompts, sdkOmittedValue)
+            ? this.prompts
+            : prompts as List<ApiPrompt>?,
+      );
 
-  factory ApiGetEvaluationRunResultsOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiGetEvaluationRunResultsOutput(
-    evaluationRun: json['evaluation_run'] != null ? ApiEvaluationRun.fromJson(
-      json['evaluation_run'] as Map<String, dynamic>
-    ) : null,
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    prompts: (json['prompts'] as List?)?.map((e) => ApiPrompt.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiGetEvaluationRunResultsOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetEvaluationRunResultsOutput(
+            evaluationRun: json['evaluation_run'] != null
+                ? ApiEvaluationRun.fromJson(
+                    json['evaluation_run'] as Map<String, dynamic>)
+                : null,
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            prompts: (json['prompts'] as List?)
+                ?.map((e) => ApiPrompt.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (evaluationRun case final value?) 'evaluation_run': value.toJson(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (prompts case final value?) 'prompts': value.map((item) => item.toJson()).toList(),
-  };
+        if (evaluationRun case final value?) 'evaluation_run': value.toJson(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (prompts case final value?)
+          'prompts': value.map((item) => item.toJson()).toList(),
+      };
 }

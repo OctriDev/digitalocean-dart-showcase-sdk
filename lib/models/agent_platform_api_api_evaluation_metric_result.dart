@@ -6,17 +6,23 @@ part of 'agent_platform_api_api_evaluation.dart';
 class ApiEvaluationMetricResult implements SdkJsonModel {
   /// Error description if the metric could not be calculated.
   final String? errorDescription;
+
   /// Metric name
   final String? metricName;
+
   /// Metric UUID (built-in or custom); stable key for results UI and aggregation.
   final String? metricUuid;
   final ApiEvaluationMetricValueType? metricValueType;
+
   /// The value of the metric as a number.
   final double? numberValue;
+
   /// Reasoning of the metric result.
   final String? reasoning;
+
   /// Outcome of scoring a single metric for one prompt or span.
   final ApiEvaluationMetricResultStatus? status;
+
   /// The value of the metric as a string.
   final String? stringValue;
 
@@ -51,45 +57,70 @@ class ApiEvaluationMetricResult implements SdkJsonModel {
     Object? reasoning = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? stringValue = sdkOmittedValue,
-  }) => ApiEvaluationMetricResult(
-    errorDescription: identical(
-      errorDescription,
-      sdkOmittedValue,
-    ) ? this.errorDescription : errorDescription as String?,
-    metricName: identical(metricName, sdkOmittedValue) ? this.metricName : metricName as String?,
-    metricUuid: identical(metricUuid, sdkOmittedValue) ? this.metricUuid : metricUuid as String?,
-    metricValueType: identical(
-      metricValueType,
-      sdkOmittedValue,
-    ) ? this.metricValueType : metricValueType as ApiEvaluationMetricValueType?,
-    numberValue: identical(numberValue, sdkOmittedValue) ? this.numberValue : numberValue as double?,
-    reasoning: identical(reasoning, sdkOmittedValue) ? this.reasoning : reasoning as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiEvaluationMetricResultStatus?,
-    stringValue: identical(stringValue, sdkOmittedValue) ? this.stringValue : stringValue as String?,
-  );
+  }) =>
+      ApiEvaluationMetricResult(
+        errorDescription: identical(
+          errorDescription,
+          sdkOmittedValue,
+        )
+            ? this.errorDescription
+            : errorDescription as String?,
+        metricName: identical(metricName, sdkOmittedValue)
+            ? this.metricName
+            : metricName as String?,
+        metricUuid: identical(metricUuid, sdkOmittedValue)
+            ? this.metricUuid
+            : metricUuid as String?,
+        metricValueType: identical(
+          metricValueType,
+          sdkOmittedValue,
+        )
+            ? this.metricValueType
+            : metricValueType as ApiEvaluationMetricValueType?,
+        numberValue: identical(numberValue, sdkOmittedValue)
+            ? this.numberValue
+            : numberValue as double?,
+        reasoning: identical(reasoning, sdkOmittedValue)
+            ? this.reasoning
+            : reasoning as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiEvaluationMetricResultStatus?,
+        stringValue: identical(stringValue, sdkOmittedValue)
+            ? this.stringValue
+            : stringValue as String?,
+      );
 
-  factory ApiEvaluationMetricResult.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiEvaluationMetricResult(
-    errorDescription: json['error_description'] as String?,
-    metricName: json['metric_name'] as String?,
-    metricUuid: json['metric_uuid'] as String?,
-    metricValueType: json['metric_value_type'] != null
-      ? ApiEvaluationMetricValueType.fromJson(json['metric_value_type'] as String)
-      : null,
-    numberValue: (json['number_value'] as num?)?.toDouble(),
-    reasoning: json['reasoning'] as String?,
-    status: json['status'] != null ? ApiEvaluationMetricResultStatus.fromJson(json['status'] as String) : null,
-    stringValue: json['string_value'] as String?,
-  ), json);
+  factory ApiEvaluationMetricResult.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiEvaluationMetricResult(
+            errorDescription: json['error_description'] as String?,
+            metricName: json['metric_name'] as String?,
+            metricUuid: json['metric_uuid'] as String?,
+            metricValueType: json['metric_value_type'] != null
+                ? ApiEvaluationMetricValueType.fromJson(
+                    json['metric_value_type'] as String)
+                : null,
+            numberValue: (json['number_value'] as num?)?.toDouble(),
+            reasoning: json['reasoning'] as String?,
+            status: json['status'] != null
+                ? ApiEvaluationMetricResultStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            stringValue: json['string_value'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (errorDescription case final value?) 'error_description': value,
-    if (metricName case final value?) 'metric_name': value,
-    if (metricUuid case final value?) 'metric_uuid': value,
-    if (metricValueType case final value?) 'metric_value_type': value.toJson(),
-    if (numberValue case final value?) 'number_value': value,
-    if (reasoning case final value?) 'reasoning': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (stringValue case final value?) 'string_value': value,
-  };
+        if (errorDescription case final value?) 'error_description': value,
+        if (metricName case final value?) 'metric_name': value,
+        if (metricUuid case final value?) 'metric_uuid': value,
+        if (metricValueType case final value?)
+          'metric_value_type': value.toJson(),
+        if (numberValue case final value?) 'number_value': value,
+        if (reasoning case final value?) 'reasoning': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (stringValue case final value?) 'string_value': value,
+      };
 }

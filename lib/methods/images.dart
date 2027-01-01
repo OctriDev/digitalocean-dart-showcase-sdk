@@ -47,13 +47,15 @@ Future<AllImages> imagesList(ClientConfig config,
             'page': page
           },
           operationId: 'imagesList',
-          fromJsonRaw: (value) => AllImages.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllImages.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -67,14 +69,15 @@ Future<NewCustomImage> imagesCreateCustom(ClientConfig config,
           config: config,
           body: body,
           operationId: 'imagesCreateCustom',
-          fromJsonRaw: (value) => NewCustomImage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              NewCustomImage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -89,15 +92,16 @@ Future<ExistingImage> imagesGet(ClientConfig config,
           'GET', '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}',
           config: config,
           operationId: 'imagesGet',
-          fromJsonRaw: (value) => ExistingImage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExistingImage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -130,14 +134,16 @@ Future<UpdatedImage> imagesUpdate(ClientConfig config,
             'description': SdkUtils.optional(description)
           },
           operationId: 'imagesUpdate',
-          fromJsonRaw: (value) => UpdatedImage.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdatedImage.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -155,12 +161,12 @@ Future<void> imagesDelete(ClientConfig config,
           operationId: 'imagesDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -179,27 +185,29 @@ Future<void> imagesDelete(ClientConfig config,
 ///
 /// [imageId] A unique number that can be used to identify and reference a
 ///   specific image.
-Future<ImagesPostAccountTransferCreated>
-    imagesPostAccountTransferCreate(ClientConfig config,
-        {required int imageId,
-        required ImagesPostAccountTransferCreate body,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<ImagesPostAccountTransferCreated>('POST',
+Future<ImagesPostAccountTransferCreated> imagesPostAccountTransferCreate(
+    ClientConfig config,
+    {required int imageId,
+    required ImagesPostAccountTransferCreate body,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<ImagesPostAccountTransferCreated>(
+          'POST',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}'
               '/account_transfer',
           config: config,
           body: body,
           operationId: 'imagesPostAccountTransferCreate',
-          fromJsonRaw: (value) => ImagesPostAccountTransferCreated.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ImagesPostAccountTransferCreated.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -211,7 +219,8 @@ Future<void> imagesPostAccountTransferAccept(ClientConfig config,
     {required int imageId,
     required ImagesPostAccountTransferAccept body,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}'
               '/account_transfer/accept',
           config: config,
@@ -220,13 +229,13 @@ Future<void> imagesPostAccountTransferAccept(ClientConfig config,
           operationId: 'imagesPostAccountTransferAccept',
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -242,7 +251,8 @@ Future<void> imagesPostAccountTransferCancel(ClientConfig config,
     {required int imageId,
     required int transferId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}'
               '/account_transfer/cancel',
           config: config,
@@ -256,7 +266,8 @@ Future<void> imagesPostAccountTransferCancel(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -273,7 +284,8 @@ Future<void> imagesPostAccountTransferDecline(ClientConfig config,
     {required int imageId,
     required int transferId,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('POST',
+  return (await sdkRequest<void>(
+          'POST',
           '/v2/images/${SdkUtils.pathSegment('image_id', imageId)}'
               '/account_transfer/decline',
           config: config,
@@ -287,7 +299,8 @@ Future<void> imagesPostAccountTransferDecline(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

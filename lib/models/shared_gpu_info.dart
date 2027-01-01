@@ -6,6 +6,7 @@ part of 'shared.dart';
 class GpuInfoVram implements SdkJsonModel {
   /// The amount of VRAM allocated to the GPU.
   final int? amount;
+
   /// The unit of measure for the VRAM.
   final String? unit;
 
@@ -13,55 +14,69 @@ class GpuInfoVram implements SdkJsonModel {
 
   GpuInfoVram Function({int? amount, String? unit}) get copyWith => _copyWith;
 
-  GpuInfoVram _copyWith({Object? amount = sdkOmittedValue, Object? unit = sdkOmittedValue}) => GpuInfoVram(
-    amount: identical(amount, sdkOmittedValue) ? this.amount : amount as int?,
-    unit: identical(unit, sdkOmittedValue) ? this.unit : unit as String?,
-  );
+  GpuInfoVram _copyWith(
+          {Object? amount = sdkOmittedValue, Object? unit = sdkOmittedValue}) =>
+      GpuInfoVram(
+        amount:
+            identical(amount, sdkOmittedValue) ? this.amount : amount as int?,
+        unit: identical(unit, sdkOmittedValue) ? this.unit : unit as String?,
+      );
 
-  factory GpuInfoVram.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GpuInfoVram(
-    amount: (json['amount'] as num?)?.toInt(),
-    unit: json['unit'] as String?,
-  ), json);
+  factory GpuInfoVram.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GpuInfoVram(
+        amount: (json['amount'] as num?)?.toInt(),
+        unit: json['unit'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (amount case final value?) 'amount': value,
-    if (unit case final value?) 'unit': value,
-  };
+        if (amount case final value?) 'amount': value,
+        if (unit case final value?) 'unit': value,
+      };
 }
 
 /// An object containing information about the GPU capabilities of Droplets created with this size.
 class GpuInfo implements SdkJsonModel {
   /// The number of GPUs allocated to the Droplet.
   final int? count;
+
   /// The model of the GPU.
   final String? model;
   final GpuInfoVram? vram;
 
   const GpuInfo({this.count, this.model, this.vram});
 
-  GpuInfo Function({int? count, String? model, GpuInfoVram? vram}) get copyWith => _copyWith;
+  GpuInfo Function({int? count, String? model, GpuInfoVram? vram})
+      get copyWith => _copyWith;
 
   GpuInfo _copyWith({
     Object? count = sdkOmittedValue,
     Object? model = sdkOmittedValue,
     Object? vram = sdkOmittedValue,
-  }) => GpuInfo(
-    count: identical(count, sdkOmittedValue) ? this.count : count as int?,
-    model: identical(model, sdkOmittedValue) ? this.model : model as String?,
-    vram: identical(vram, sdkOmittedValue) ? this.vram : vram as GpuInfoVram?,
-  );
+  }) =>
+      GpuInfo(
+        count: identical(count, sdkOmittedValue) ? this.count : count as int?,
+        model:
+            identical(model, sdkOmittedValue) ? this.model : model as String?,
+        vram:
+            identical(vram, sdkOmittedValue) ? this.vram : vram as GpuInfoVram?,
+      );
 
-  factory GpuInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(GpuInfo(
-    count: (json['count'] as num?)?.toInt(),
-    model: json['model'] as String?,
-    vram: json['vram'] != null ? GpuInfoVram.fromJson(json['vram'] as Map<String, dynamic>) : null,
-  ), json);
+  factory GpuInfo.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      GpuInfo(
+        count: (json['count'] as num?)?.toInt(),
+        model: json['model'] as String?,
+        vram: json['vram'] != null
+            ? GpuInfoVram.fromJson(json['vram'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (count case final value?) 'count': value,
-    if (model case final value?) 'model': value,
-    if (vram case final value?) 'vram': value.toJson(),
-  };
+        if (count case final value?) 'count': value,
+        if (model case final value?) 'model': value,
+        if (vram case final value?) 'vram': value.toJson(),
+      };
 }

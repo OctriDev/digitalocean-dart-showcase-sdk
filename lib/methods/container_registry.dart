@@ -12,21 +12,23 @@ import '../types.dart';
 /// registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<RegistryInfo> registryGet(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<RegistryInfo>('GET', '/v2/registry',
           config: config,
           operationId: 'registryGet',
-          fromJsonRaw: (value) => RegistryInfo.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RegistryInfo.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -44,7 +46,8 @@ Future<RegistryInfo> registryGet(ClientConfig config,
 ///   provided, a region will be selected.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<RegistryInfo> registryCreate(ClientConfig config,
     {required String name,
     required RegistryCreateSubscriptionTierSlug subscriptionTierSlug,
@@ -61,13 +64,15 @@ Future<RegistryInfo> registryCreate(ClientConfig config,
             'region': SdkUtils.optional(region)
           },
           operationId: 'registryCreate',
-          fromJsonRaw: (value) => RegistryInfo.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RegistryInfo.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -77,7 +82,8 @@ Future<RegistryInfo> registryCreate(ClientConfig config,
 /// is not compatible with multiple registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> registryDelete(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<void>('DELETE', '/v2/registry',
@@ -86,13 +92,13 @@ Future<void> registryDelete(ClientConfig config,
           operationId: 'registryDelete',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -101,21 +107,23 @@ Future<void> registryDelete(ClientConfig config,
 /// GET request to `/v2/registry/subscription`.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<SubscriptionResponse> registryGetSubscription(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<SubscriptionResponse>(
           'GET', '/v2/registry/subscription',
           config: config,
           operationId: 'registryGetSubscription',
-          fromJsonRaw: (value) => SubscriptionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubscriptionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -126,7 +134,8 @@ Future<SubscriptionResponse> registryGetSubscription(ClientConfig config,
 /// [tierSlug] The slug of the subscription tier to sign up for.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<SubscriptionResponse> registryUpdateSubscription(ClientConfig config,
     {RegistryUpdateSubscriptionRequestBodyTierSlug? tierSlug,
     RequestOptions? requestOptions}) async {
@@ -135,14 +144,16 @@ Future<SubscriptionResponse> registryUpdateSubscription(ClientConfig config,
           config: config,
           body: {'tier_slug': SdkUtils.optional(tierSlug)},
           operationId: 'registryUpdateSubscription',
-          fromJsonRaw: (value) => SubscriptionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              SubscriptionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '412': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -165,7 +176,8 @@ Future<SubscriptionResponse> registryUpdateSubscription(ClientConfig config,
 ///   Set this query parameter to `true` to obtain read-write credentials.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<DockerCredentials> registryGetDockerCredentials(ClientConfig config,
     {int? expirySeconds,
     bool? readWrite,
@@ -179,13 +191,15 @@ Future<DockerCredentials> registryGetDockerCredentials(ClientConfig config,
           config: config,
           query: {'expiry_seconds': expirySeconds, 'read_write': readWrite},
           operationId: 'registryGetDockerCredentials',
-          fromJsonRaw: (value) => DockerCredentials.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DockerCredentials.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -200,7 +214,8 @@ Future<DockerCredentials> registryGetDockerCredentials(ClientConfig config,
 ///   characters.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> registryValidateName(ClientConfig config,
     {required String name, RequestOptions? requestOptions}) async {
   validateLength('name', name, max: 63);
@@ -217,7 +232,8 @@ Future<void> registryValidateName(ClientConfig config,
             '409': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -231,7 +247,8 @@ Future<void> registryValidateName(ClientConfig config,
 /// [page] Which 'page' of paginated results to return.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<AllRepositories> registryListRepositories(ClientConfig config,
     {required String registryName,
     int? perPage,
@@ -244,20 +261,23 @@ Future<AllRepositories> registryListRepositories(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllRepositories>('GET',
+  return (await sdkRequest<AllRepositories>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/repositories',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositories',
-          fromJsonRaw: (value) => AllRepositories.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllRepositories.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -273,7 +293,8 @@ Future<AllRepositories> registryListRepositories(ClientConfig config,
 ///   quickly than using 'page'.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
     {required String registryName,
     int? perPage,
@@ -287,13 +308,15 @@ Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<AllRepositoriesV2>('GET',
+  return (await sdkRequest<AllRepositoriesV2>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/repositoriesV2',
           config: config,
           query: {'per_page': perPage, 'page': page, 'page_token': pageToken},
           operationId: 'registryListRepositoriesV2',
-          fromJsonRaw: (value) => AllRepositoriesV2.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AllRepositoriesV2.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -301,7 +324,8 @@ Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -319,7 +343,8 @@ Future<AllRepositoriesV2> registryListRepositoriesV2(ClientConfig config,
 /// [page] Which 'page' of paginated results to return.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<RepositoryTags> registryListRepositoryTags(ClientConfig config,
     {required String registryName,
     required String repositoryName,
@@ -333,21 +358,24 @@ Future<RepositoryTags> registryListRepositoryTags(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<RepositoryTags>('GET',
+  return (await sdkRequest<RepositoryTags>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/repositories'
               '/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositoryTags',
-          fromJsonRaw: (value) => RepositoryTags.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryTags.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -365,13 +393,15 @@ Future<RepositoryTags> registryListRepositoryTags(ClientConfig config,
 /// [repositoryTag] The name of a container registry repository tag.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> registryDeleteRepositoryTag(ClientConfig config,
     {required String registryName,
     required String repositoryName,
     required String repositoryTag,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/repositories'
               '/${SdkUtils.pathSegment('repository_name', repositoryName)}/tags'
@@ -381,12 +411,12 @@ Future<void> registryDeleteRepositoryTag(ClientConfig config,
           operationId: 'registryDeleteRepositoryTag',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -404,7 +434,8 @@ Future<void> registryDeleteRepositoryTag(ClientConfig config,
 /// [page] Which 'page' of paginated results to return.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<RepositoryManifests> registryListRepositoryManifests(ClientConfig config,
     {required String registryName,
     required String repositoryName,
@@ -418,21 +449,24 @@ Future<RepositoryManifests> registryListRepositoryManifests(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<RepositoryManifests>('GET',
+  return (await sdkRequest<RepositoryManifests>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/repositories'
               '/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListRepositoryManifests',
-          fromJsonRaw: (value) => RepositoryManifests.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RepositoryManifests.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -451,13 +485,15 @@ Future<RepositoryManifests> registryListRepositoryManifests(ClientConfig config,
 /// [manifestDigest] The manifest digest of a container registry repository tag.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<void> registryDeleteRepositoryManifest(ClientConfig config,
     {required String registryName,
     required String repositoryName,
     required String manifestDigest,
     RequestOptions? requestOptions}) async {
-  return (await sdkRequest<void>('DELETE',
+  return (await sdkRequest<void>(
+          'DELETE',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/repositories'
               '/${SdkUtils.pathSegment('repository_name', repositoryName)}/digests'
@@ -467,12 +503,12 @@ Future<void> registryDeleteRepositoryManifest(ClientConfig config,
           operationId: 'registryDeleteRepositoryManifest',
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -494,26 +530,30 @@ Future<void> registryDeleteRepositoryManifest(ClientConfig config,
 /// [type] Type of the garbage collection to run against this registry
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
-Future<GarbageCollectionResponse>
-    registryRunGarbageCollection(ClientConfig config,
-        {required String registryName,
-        RegistryRunGcType? type,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GarbageCollectionResponse>('POST',
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
+Future<GarbageCollectionResponse> registryRunGarbageCollection(
+    ClientConfig config,
+    {required String registryName,
+    RegistryRunGcType? type,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<GarbageCollectionResponse>(
+          'POST',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/garbage-collection',
           config: config,
           body: {'type': SdkUtils.optional(type)},
           operationId: 'registryRunGarbageCollection',
-          fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -525,23 +565,28 @@ Future<GarbageCollectionResponse>
 /// [registryName] The name of a container registry.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
-Future<GarbageCollectionResponse> registryGetGarbageCollection(ClientConfig config,
-    {required String registryName, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GarbageCollectionResponse>('GET',
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
+Future<GarbageCollectionResponse> registryGetGarbageCollection(
+    ClientConfig config,
+    {required String registryName,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<GarbageCollectionResponse>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/garbage-collection',
           config: config,
           operationId: 'registryGetGarbageCollection',
-          fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -553,7 +598,8 @@ Future<GarbageCollectionResponse> registryGetGarbageCollection(ClientConfig conf
 /// [page] Which 'page' of paginated results to return.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
     {required String registryName,
     int? perPage,
@@ -566,20 +612,23 @@ Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
     validateRange('page', page, min: 1);
   }
 
-  return (await sdkRequest<GarbageCollections>('GET',
+  return (await sdkRequest<GarbageCollections>(
+          'GET',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/garbage-collections',
           config: config,
           query: {'per_page': perPage, 'page': page},
           operationId: 'registryListGarbageCollections',
-          fromJsonRaw: (value) => GarbageCollections.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GarbageCollections.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -594,28 +643,32 @@ Future<GarbageCollections> registryListGarbageCollections(ClientConfig config,
 ///   cancelled.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
-Future<GarbageCollectionResponse>
-    registryUpdateGarbageCollection(ClientConfig config,
-        {required String registryName,
-        required String garbageCollectionUuid,
-        bool? cancel,
-        RequestOptions? requestOptions}) async {
-  return (await sdkRequest<GarbageCollectionResponse>('PUT',
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
+Future<GarbageCollectionResponse> registryUpdateGarbageCollection(
+    ClientConfig config,
+    {required String registryName,
+    required String garbageCollectionUuid,
+    bool? cancel,
+    RequestOptions? requestOptions}) async {
+  return (await sdkRequest<GarbageCollectionResponse>(
+          'PUT',
           '/v2/registry/${SdkUtils.pathSegment('registry_name', registryName)}'
               '/garbage-collection'
               '/${SdkUtils.pathSegment('garbage_collection_uuid', garbageCollectionUuid)}',
           config: config,
           body: {'cancel': SdkUtils.optional(cancel)},
           operationId: 'registryUpdateGarbageCollection',
-          fromJsonRaw: (value) => GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              GarbageCollectionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -629,20 +682,22 @@ Future<GarbageCollectionResponse>
 /// options, send a GET request to `/v2/registry/options`.
 ///
 /// **Deprecated:** this operation is deprecated and may be removed in a future release.
-@Deprecated('This operation is deprecated and may be removed in a future release.')
+@Deprecated(
+    'This operation is deprecated and may be removed in a future release.')
 Future<RegistryOptionsResponse> registryGetOptions(ClientConfig config,
     {RequestOptions? requestOptions}) async {
   return (await sdkRequest<RegistryOptionsResponse>(
           'GET', '/v2/registry/options',
           config: config,
           operationId: 'registryGetOptions',
-          fromJsonRaw: (value) => RegistryOptionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              RegistryOptionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

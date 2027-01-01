@@ -6,12 +6,15 @@ part of 'block_storage_actions.dart';
 class VolumeActionPostResize implements SdkJsonModel {
   /// The volume action to initiate.
   final VolumeActionPostBaseType type;
+
   /// The slug identifier for the region where the resource will initially be available.
   final RegionSlug? region;
+
   /// The new size of the block storage volume in GiB (1024^3).
   final int sizeGigabytes;
 
-  const VolumeActionPostResize({required this.type, this.region, required this.sizeGigabytes});
+  const VolumeActionPostResize(
+      {required this.type, this.region, required this.sizeGigabytes});
 
   VolumeActionPostResize Function({
     VolumeActionPostBaseType type,
@@ -23,27 +26,42 @@ class VolumeActionPostResize implements SdkJsonModel {
     Object? type = sdkOmittedValue,
     Object? region = sdkOmittedValue,
     Object? sizeGigabytes = sdkOmittedValue,
-  }) => VolumeActionPostResize(
-    type: identical(type, sdkOmittedValue) ? this.type : type as VolumeActionPostBaseType,
-    region: identical(region, sdkOmittedValue) ? this.region : region as RegionSlug?,
-    sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue) ? this.sizeGigabytes : sizeGigabytes as int,
-  );
+  }) =>
+      VolumeActionPostResize(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as VolumeActionPostBaseType,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as RegionSlug?,
+        sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue)
+            ? this.sizeGigabytes
+            : sizeGigabytes as int,
+      );
 
-  factory VolumeActionPostResize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeActionPostResize(
-    type: sdkRequired<VolumeActionPostBaseType>(
-      json['type'] != null ? VolumeActionPostBaseType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    region: json['region'] != null ? RegionSlug.fromJson(json['region'] as String) : null,
-    sizeGigabytes: sdkRequired<int>((json['size_gigabytes'] as num?)?.toInt(), 'size_gigabytes'),
-  ), json);
+  factory VolumeActionPostResize.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumeActionPostResize(
+            type: sdkRequired<VolumeActionPostBaseType>(
+              json['type'] != null
+                  ? VolumeActionPostBaseType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            region: json['region'] != null
+                ? RegionSlug.fromJson(json['region'] as String)
+                : null,
+            sizeGigabytes: sdkRequired<int>(
+                (json['size_gigabytes'] as num?)?.toInt(), 'size_gigabytes'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    if (region case final value?) 'region': value.toJson(),
-    'size_gigabytes': sizeGigabytes,
-  };
+        'type': type.toJson(),
+        if (region case final value?) 'region': value.toJson(),
+        'size_gigabytes': sizeGigabytes,
+      };
 }
 
 sealed class VolumeActionsPostByIdBody extends SdkUnion {
@@ -51,47 +69,60 @@ sealed class VolumeActionsPostByIdBody extends SdkUnion {
   factory VolumeActionsPostByIdBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<VolumeActionsPostByIdBody>(json, [
-        () => VolumeActionsPostByIdBodyActionAttach(VolumeActionPostAttach.fromJson(json)),
-        () => VolumeActionsPostByIdBodyActionDetach(VolumeActionPostDetach.fromJson(json)),
-        () => VolumeActionsPostByIdBodyActionResize(VolumeActionPostResize.fromJson(json)),
+        () => VolumeActionsPostByIdBodyActionAttach(
+            VolumeActionPostAttach.fromJson(json)),
+        () => VolumeActionsPostByIdBodyActionDetach(
+            VolumeActionPostDetach.fromJson(json)),
+        () => VolumeActionsPostByIdBodyActionResize(
+            VolumeActionPostResize.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "attach",
-        "detach",
-        "resize",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "attach",
+          "detach",
+          "resize",
+        }.contains(json["type"])) {
       return UnknownVolumeActionsPostByIdBody(json);
     }
     throw FormatException("No variant matched for VolumeActionsPostByIdBody");
   }
 }
 
-final class VolumeActionsPostByIdBodyActionAttach extends VolumeActionsPostByIdBody {
+final class VolumeActionsPostByIdBodyActionAttach
+    extends VolumeActionsPostByIdBody {
   final VolumeActionPostAttach value;
   const VolumeActionsPostByIdBodyActionAttach(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class VolumeActionsPostByIdBodyActionDetach extends VolumeActionsPostByIdBody {
+final class VolumeActionsPostByIdBodyActionDetach
+    extends VolumeActionsPostByIdBody {
   final VolumeActionPostDetach value;
   const VolumeActionsPostByIdBodyActionDetach(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class VolumeActionsPostByIdBodyActionResize extends VolumeActionsPostByIdBody {
+final class VolumeActionsPostByIdBodyActionResize
+    extends VolumeActionsPostByIdBody {
   final VolumeActionPostResize value;
   const VolumeActionsPostByIdBodyActionResize(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [VolumeActionsPostByIdBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownVolumeActionsPostByIdBody extends VolumeActionsPostByIdBody {
   final Map<String, dynamic> raw;
   const UnknownVolumeActionsPostByIdBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

@@ -6,14 +6,18 @@ part of 'action_gateway.dart';
 class UserSessionsItem implements SdkJsonModel {
   /// Session URN.
   final String? sessionUrn;
+
   /// Session name.
   final String? name;
+
   /// When the session was created.
   final String? createdAt;
+
   /// When the session was last modified.
   final String? updatedAt;
 
-  const UserSessionsItem({this.sessionUrn, this.name, this.createdAt, this.updatedAt});
+  const UserSessionsItem(
+      {this.sessionUrn, this.name, this.createdAt, this.updatedAt});
 
   UserSessionsItem Function({
     String? sessionUrn,
@@ -27,58 +31,82 @@ class UserSessionsItem implements SdkJsonModel {
     Object? name = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => UserSessionsItem(
-    sessionUrn: identical(sessionUrn, sdkOmittedValue) ? this.sessionUrn : sessionUrn as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      UserSessionsItem(
+        sessionUrn: identical(sessionUrn, sdkOmittedValue)
+            ? this.sessionUrn
+            : sessionUrn as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory UserSessionsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserSessionsItem(
-    sessionUrn: json['session_urn'] as String?,
-    name: json['name'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory UserSessionsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserSessionsItem(
+            sessionUrn: json['session_urn'] as String?,
+            name: json['name'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (sessionUrn case final value?) 'session_urn': value,
-    if (name case final value?) 'name': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (sessionUrn case final value?) 'session_urn': value,
+        if (name case final value?) 'name': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 class UserConnectionsItem implements SdkJsonModel {
   /// Opaque connection ID.
   final String? id;
+
   /// Provider slug, for example `jira`.
   final String? provider;
+
   /// Human-readable provider name, for example `Jira`.
   final String? providerDisplayName;
+
   /// Your identifier for the user the connection acts for.
   final String? userId;
+
   /// Provider scopes granted, or requested while pending.
   final List<String>? scopes;
+
   /// pending, active, revoked, or expired.
   final UserConnectionsItemStatus? status;
+
   /// When the user completed authorization.
   final String? grantedAt;
+
   /// When the connection was revoked.
   final String? revokedAt;
+
   /// When the connection was created.
   final String? createdAt;
+
   /// When the connection was last modified.
   final String? updatedAt;
+
   /// Non-sensitive provider configuration.
   final Map<String, dynamic>? connectionParameters;
+
   /// `digitalocean_oauth`, `private_oauth`, or `team_api_key`.
   final UserConnectionsItemCredentialKind? credentialKind;
+
   /// ID of the team provider credential the connection uses; empty for DigitalOcean's shared application.
   final String? credentialId;
+
   /// Private network the connection's calls use, when configured.
   final ConnectionNetwork? network;
+
   /// DigitalOcean user ID of the user who created the connection, when recorded.
   final String? owningUserId;
 
@@ -134,81 +162,123 @@ class UserConnectionsItem implements SdkJsonModel {
     Object? credentialId = sdkOmittedValue,
     Object? network = sdkOmittedValue,
     Object? owningUserId = sdkOmittedValue,
-  }) => UserConnectionsItem(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String?,
-    providerDisplayName: identical(
-      providerDisplayName,
-      sdkOmittedValue,
-    ) ? this.providerDisplayName : providerDisplayName as String?,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    scopes: identical(scopes, sdkOmittedValue) ? this.scopes : scopes as List<String>?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as UserConnectionsItemStatus?,
-    grantedAt: identical(grantedAt, sdkOmittedValue) ? this.grantedAt : grantedAt as String?,
-    revokedAt: identical(revokedAt, sdkOmittedValue) ? this.revokedAt : revokedAt as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-    connectionParameters: identical(
-      connectionParameters,
-      sdkOmittedValue,
-    ) ? this.connectionParameters : connectionParameters as Map<String, dynamic>?,
-    credentialKind: identical(
-      credentialKind,
-      sdkOmittedValue,
-    ) ? this.credentialKind : credentialKind as UserConnectionsItemCredentialKind?,
-    credentialId: identical(credentialId, sdkOmittedValue) ? this.credentialId : credentialId as String?,
-    network: identical(network, sdkOmittedValue) ? this.network : network as ConnectionNetwork?,
-    owningUserId: identical(owningUserId, sdkOmittedValue) ? this.owningUserId : owningUserId as String?,
-  );
+  }) =>
+      UserConnectionsItem(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String?,
+        providerDisplayName: identical(
+          providerDisplayName,
+          sdkOmittedValue,
+        )
+            ? this.providerDisplayName
+            : providerDisplayName as String?,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        scopes: identical(scopes, sdkOmittedValue)
+            ? this.scopes
+            : scopes as List<String>?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as UserConnectionsItemStatus?,
+        grantedAt: identical(grantedAt, sdkOmittedValue)
+            ? this.grantedAt
+            : grantedAt as String?,
+        revokedAt: identical(revokedAt, sdkOmittedValue)
+            ? this.revokedAt
+            : revokedAt as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+        connectionParameters: identical(
+          connectionParameters,
+          sdkOmittedValue,
+        )
+            ? this.connectionParameters
+            : connectionParameters as Map<String, dynamic>?,
+        credentialKind: identical(
+          credentialKind,
+          sdkOmittedValue,
+        )
+            ? this.credentialKind
+            : credentialKind as UserConnectionsItemCredentialKind?,
+        credentialId: identical(credentialId, sdkOmittedValue)
+            ? this.credentialId
+            : credentialId as String?,
+        network: identical(network, sdkOmittedValue)
+            ? this.network
+            : network as ConnectionNetwork?,
+        owningUserId: identical(owningUserId, sdkOmittedValue)
+            ? this.owningUserId
+            : owningUserId as String?,
+      );
 
-  factory UserConnectionsItem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(UserConnectionsItem(
-    id: json['id'] as String?,
-    provider: json['provider'] as String?,
-    providerDisplayName: json['provider_display_name'] as String?,
-    userId: json['user_id'] as String?,
-    scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
-    status: json['status'] != null ? UserConnectionsItemStatus.fromJson(json['status'] as String) : null,
-    grantedAt: json['granted_at'] as String?,
-    revokedAt: json['revoked_at'] as String?,
-    createdAt: json['created_at'] as String?,
-    updatedAt: json['updated_at'] as String?,
-    connectionParameters: json['connection_parameters'] == null
-      ? null
-      : json['connection_parameters'] as Map<String, dynamic>,
-    credentialKind: json['credential_kind'] != null
-      ? UserConnectionsItemCredentialKind.fromJson(json['credential_kind'] as String)
-      : null,
-    credentialId: json['credential_id'] as String?,
-    network: json['network'] != null ? ConnectionNetwork.fromJson(json['network'] as Map<String, dynamic>) : null,
-    owningUserId: json['owning_user_id'] as String?,
-  ), json);
+  factory UserConnectionsItem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          UserConnectionsItem(
+            id: json['id'] as String?,
+            provider: json['provider'] as String?,
+            providerDisplayName: json['provider_display_name'] as String?,
+            userId: json['user_id'] as String?,
+            scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
+            status: json['status'] != null
+                ? UserConnectionsItemStatus.fromJson(json['status'] as String)
+                : null,
+            grantedAt: json['granted_at'] as String?,
+            revokedAt: json['revoked_at'] as String?,
+            createdAt: json['created_at'] as String?,
+            updatedAt: json['updated_at'] as String?,
+            connectionParameters: json['connection_parameters'] == null
+                ? null
+                : json['connection_parameters'] as Map<String, dynamic>,
+            credentialKind: json['credential_kind'] != null
+                ? UserConnectionsItemCredentialKind.fromJson(
+                    json['credential_kind'] as String)
+                : null,
+            credentialId: json['credential_id'] as String?,
+            network: json['network'] != null
+                ? ConnectionNetwork.fromJson(
+                    json['network'] as Map<String, dynamic>)
+                : null,
+            owningUserId: json['owning_user_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (provider case final value?) 'provider': value,
-    if (providerDisplayName case final value?) 'provider_display_name': value,
-    if (userId case final value?) 'user_id': value,
-    if (scopes case final value?) 'scopes': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (grantedAt case final value?) 'granted_at': value,
-    if (revokedAt case final value?) 'revoked_at': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (updatedAt case final value?) 'updated_at': value,
-    if (connectionParameters case final value?) 'connection_parameters': value,
-    if (credentialKind case final value?) 'credential_kind': value.toJson(),
-    if (credentialId case final value?) 'credential_id': value,
-    if (network case final value?) 'network': value.toJson(),
-    if (owningUserId case final value?) 'owning_user_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (provider case final value?) 'provider': value,
+        if (providerDisplayName case final value?)
+          'provider_display_name': value,
+        if (userId case final value?) 'user_id': value,
+        if (scopes case final value?) 'scopes': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (grantedAt case final value?) 'granted_at': value,
+        if (revokedAt case final value?) 'revoked_at': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (updatedAt case final value?) 'updated_at': value,
+        if (connectionParameters case final value?)
+          'connection_parameters': value,
+        if (credentialKind case final value?) 'credential_kind': value.toJson(),
+        if (credentialId case final value?) 'credential_id': value,
+        if (network case final value?) 'network': value.toJson(),
+        if (owningUserId case final value?) 'owning_user_id': value,
+      };
 }
 
 /// One of your team's users, as seen across its sessions and connections.
 class User implements SdkJsonModel {
   /// The user ID: a session `actor_id` or a connection `user_id`.
   final String? userId;
+
   /// Sessions bound to the user, oldest first.
   final List<UserSessionsItem>? sessions;
+
   /// The user's connections that are not revoked, sorted by provider.
   final List<UserConnectionsItem>? connections;
 
@@ -224,24 +294,38 @@ class User implements SdkJsonModel {
     Object? userId = sdkOmittedValue,
     Object? sessions = sdkOmittedValue,
     Object? connections = sdkOmittedValue,
-  }) => User(
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-    sessions: identical(sessions, sdkOmittedValue) ? this.sessions : sessions as List<UserSessionsItem>?,
-    connections: identical(connections, sdkOmittedValue) ? this.connections : connections as List<UserConnectionsItem>?,
-  );
+  }) =>
+      User(
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+        sessions: identical(sessions, sdkOmittedValue)
+            ? this.sessions
+            : sessions as List<UserSessionsItem>?,
+        connections: identical(connections, sdkOmittedValue)
+            ? this.connections
+            : connections as List<UserConnectionsItem>?,
+      );
 
-  factory User.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(User(
-    userId: json['user_id'] as String?,
-    sessions: (json['sessions'] as List?)?.map((e) => UserSessionsItem.fromJson(e as Map<String, dynamic>)).toList(),
-    connections: (json['connections'] as List?)?.map(
-      (e) => UserConnectionsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory User.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      User(
+        userId: json['user_id'] as String?,
+        sessions: (json['sessions'] as List?)
+            ?.map((e) => UserSessionsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        connections: (json['connections'] as List?)
+            ?.map(
+                (e) => UserConnectionsItem.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (userId case final value?) 'user_id': value,
-    if (sessions case final value?) 'sessions': value.map((item) => item.toJson()).toList(),
-    if (connections case final value?) 'connections': value.map((item) => item.toJson()).toList(),
-  };
+        if (userId case final value?) 'user_id': value,
+        if (sessions case final value?)
+          'sessions': value.map((item) => item.toJson()).toList(),
+        if (connections case final value?)
+          'connections': value.map((item) => item.toJson()).toList(),
+      };
 }

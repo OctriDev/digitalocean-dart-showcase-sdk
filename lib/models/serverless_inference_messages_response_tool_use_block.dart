@@ -8,10 +8,15 @@ class MessagesResponseToolUseBlock implements SdkJsonModel {
   final MessagesResponseToolUseBlockType type;
   final String id;
   final String name;
+
   /// Arguments for the tool invocation.
   final Map<String, Object?> input;
 
-  const MessagesResponseToolUseBlock({required this.type, required this.id, required this.name, required this.input});
+  const MessagesResponseToolUseBlock(
+      {required this.type,
+      required this.id,
+      required this.name,
+      required this.input});
 
   MessagesResponseToolUseBlock Function({
     MessagesResponseToolUseBlockType type,
@@ -25,34 +30,45 @@ class MessagesResponseToolUseBlock implements SdkJsonModel {
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? input = sdkOmittedValue,
-  }) => MessagesResponseToolUseBlock(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesResponseToolUseBlockType,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    input: identical(input, sdkOmittedValue) ? this.input : input as Map<String, Object?>,
-  );
+  }) =>
+      MessagesResponseToolUseBlock(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesResponseToolUseBlockType,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as Map<String, Object?>,
+      );
 
   factory MessagesResponseToolUseBlock.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessagesResponseToolUseBlock(
-    type: sdkRequired<MessagesResponseToolUseBlockType>(
-      json['type'] != null ? MessagesResponseToolUseBlockType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    id: sdkRequired<String>(json['id'] as String?, 'id'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    input: sdkRequired<Map<String, Object?>>(
-      json['input'] == null
-        ? null
-        : Map<String, dynamic>.from(json['input'] as Map).map((key, value) => MapEntry(key, value)),
-      'input',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          MessagesResponseToolUseBlock(
+            type: sdkRequired<MessagesResponseToolUseBlockType>(
+              json['type'] != null
+                  ? MessagesResponseToolUseBlockType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            id: sdkRequired<String>(json['id'] as String?, 'id'),
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            input: sdkRequired<Map<String, Object?>>(
+              json['input'] == null
+                  ? null
+                  : Map<String, dynamic>.from(json['input'] as Map)
+                      .map((key, value) => MapEntry(key, value)),
+              'input',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'id': id,
-    'name': name,
-    'input': input,
-  };
+        'type': type.toJson(),
+        'id': id,
+        'name': name,
+        'input': input,
+      };
 }

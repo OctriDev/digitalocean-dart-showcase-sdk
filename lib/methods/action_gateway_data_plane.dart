@@ -34,18 +34,25 @@ Future<ListSessionToolsResponse> gatewayToolsList(ClientConfig config,
   return (await sdkRequest<ListSessionToolsResponse>('GET', '/tools',
           config: config,
           query: {'page_size': pageSize, 'page_token': pageToken},
-          extraHeaders: SdkUtils.serializeHeaders({'X-Session-Id': xSessionId, 'If-None-Match': ifNoneMatch}),
+          extraHeaders: SdkUtils.serializeHeaders(
+              {'X-Session-Id': xSessionId, 'If-None-Match': ifNoneMatch}),
           operationId: 'gatewayToolsList',
-          fromJsonRaw: (value) => ListSessionToolsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListSessionToolsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '403': (value) => Forbidden.fromJson(value),
-            '412': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -63,29 +70,32 @@ Future<ListSessionToolsResponse> gatewayToolsList(ClientConfig config,
 ///   only valid for the session that received it.
 /// [ifNoneMatch] The `ETag` from a previous response for the same page. If the
 ///   page is unchanged, the response is `304 Not Modified` with no body.
-Stream<SessionTool> gatewayToolsListPaginated(
-  ClientConfig config,
-  {required String xSessionId, int? pageSize, String? pageToken, String? ifNoneMatch, RequestOptions? requestOptions}
-) async* {
-  await for (
-    final sdkPage in gatewayToolsListPages(
-      config,
-      xSessionId: xSessionId,
-      pageSize: pageSize,
-      pageToken: pageToken,
-      ifNoneMatch: ifNoneMatch,
-      requestOptions: requestOptions,
-    )
-  ) {
+Stream<SessionTool> gatewayToolsListPaginated(ClientConfig config,
+    {required String xSessionId,
+    int? pageSize,
+    String? pageToken,
+    String? ifNoneMatch,
+    RequestOptions? requestOptions}) async* {
+  await for (final sdkPage in gatewayToolsListPages(
+    config,
+    xSessionId: xSessionId,
+    pageSize: pageSize,
+    pageToken: pageToken,
+    ifNoneMatch: ifNoneMatch,
+    requestOptions: requestOptions,
+  )) {
     yield* Stream.fromIterable(sdkPage.items);
   }
 }
 
 /// The pages of [gatewayToolsListPaginated], each with the answer it came in.
 Stream<SdkPage<ListSessionToolsResponse, SessionTool>> gatewayToolsListPages(
-  ClientConfig config,
-  {required String xSessionId, int? pageSize, String? pageToken, String? ifNoneMatch, RequestOptions? requestOptions}
-) async* {
+    ClientConfig config,
+    {required String xSessionId,
+    int? pageSize,
+    String? pageToken,
+    String? ifNoneMatch,
+    RequestOptions? requestOptions}) async* {
   var sdkCursor = pageToken;
   while (true) {
     final sdkPage = await gatewayToolsList(
@@ -145,17 +155,24 @@ Future<DataPlaneSearchToolsResponse> gatewayToolsListSearch(ClientConfig config,
           },
           extraHeaders: SdkUtils.serializeHeaders({'X-Session-Id': xSessionId}),
           operationId: 'gatewayToolsListSearch',
-          fromJsonRaw: (value) => DataPlaneSearchToolsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => DataPlaneSearchToolsResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '403': (value) => Forbidden.fromJson(value),
-            '412': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -188,18 +205,26 @@ Future<InvokeToolsResponse> gatewayToolsRun(ClientConfig config,
           body: {'tools': tools, 'rationale': SdkUtils.optional(rationale)},
           extraHeaders: SdkUtils.serializeHeaders({'X-Session-Id': xSessionId}),
           operationId: 'gatewayToolsRun',
-          fromJsonRaw: (value) => InvokeToolsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              InvokeToolsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '402': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '402': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
             '403': (value) => Forbidden.fromJson(value),
-            '412': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -230,18 +255,26 @@ Future<ExecuteCodeResponse> gatewayCodeRun(ClientConfig config,
           body: {'code': code},
           extraHeaders: SdkUtils.serializeHeaders({'X-Session-Id': xSessionId}),
           operationId: 'gatewayCodeRun',
-          fromJsonRaw: (value) => ExecuteCodeResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExecuteCodeResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '403': (value) => Forbidden.fromJson(value),
-            '412': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '413': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '504': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '413': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '504': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -259,33 +292,42 @@ Future<ExecuteCodeResponse> gatewayCodeRun(ClientConfig config,
 /// [approvalId] The `approval_id` from a tool result whose `_meta.status` is
 ///   `requires_approval`.
 /// [decision] Whether to let the pending call run.
-Future<ApprovalDecisionResponse>
-    gatewaySessionApprovalsUpdate(ClientConfig config,
-        {required String sessionId,
-        required String approvalId,
-        required ApprovalDecisionDecision decision,
-        RequestOptions? requestOptions}) async {
+Future<ApprovalDecisionResponse> gatewaySessionApprovalsUpdate(
+    ClientConfig config,
+    {required String sessionId,
+    required String approvalId,
+    required ApprovalDecisionDecision decision,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('session_id', sessionId);
   sdkValidateUuid('approval_id', approvalId);
 
-  return (await sdkRequest<ApprovalDecisionResponse>('POST',
+  return (await sdkRequest<ApprovalDecisionResponse>(
+          'POST',
           '/approvals/session/${SdkUtils.pathSegment('session_id', sessionId)}'
               '/${SdkUtils.pathSegment('approval_id', approvalId)}',
           config: config,
           body: {'decision': decision},
           operationId: 'gatewaySessionApprovalsUpdate',
-          fromJsonRaw: (value) => ApprovalDecisionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApprovalDecisionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '403': (value) => Forbidden.fromJson(value),
-            '404': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -314,18 +356,26 @@ Future<ApprovalDecisionResponse> gatewayApprovalsUpdate(ClientConfig config,
           body: {'decision': decision},
           extraHeaders: SdkUtils.serializeHeaders({'X-Session-Id': xSessionId}),
           operationId: 'gatewayApprovalsUpdate',
-          fromJsonRaw: (value) => ApprovalDecisionResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ApprovalDecisionResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '400': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '403': (value) => Forbidden.fromJson(value),
-            '404': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '409': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '412': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
-            '503': (value) => ToolResultError.fromJson(value as Map<String, dynamic>),
+            '404': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '409': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '412': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '429': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '500': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
+            '503': (value) =>
+                ToolResultError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }

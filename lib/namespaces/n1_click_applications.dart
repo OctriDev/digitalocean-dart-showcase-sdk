@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class N1ClickApplicationsNamespace {
   final ClientConfig _config;
   N1ClickApplicationsNamespace(ClientConfig config) : _config = config;
+
   /// To list all available 1-Click applications, send a GET request to `/v2/1-clicks`. The `type` may be provided as
   /// query paramater in order to restrict results to a certain type of 1-Click, for example:
   /// `/v2/1-clicks?type=droplet`. Current supported types are `kubernetes` and `droplet`. The response will be a JSON
@@ -13,7 +14,8 @@ class N1ClickApplicationsNamespace {
   /// contain the the slug and type for the 1-Click.
   Future<OneClicksAll> oneClicksList(
       {OneClicksListType? type, RequestOptions? requestOptions}) async {
-    return sdk_1_click_applications_methods.oneClicksList(_config, type: type, requestOptions: requestOptions);
+    return sdk_1_click_applications_methods.oneClicksList(_config,
+        type: type, requestOptions: requestOptions);
   }
 
   /// To install a Kubernetes 1-Click application on a cluster, send a POST request to `/v2/1-clicks/kubernetes`. The
@@ -31,5 +33,4 @@ class N1ClickApplicationsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

@@ -11,23 +11,30 @@ class ApiEpochResultSummary implements SdkJsonModel {
   /// Equals overall_score_percent; this is the primary result for a
   /// multi-epoch run ("how often does it work").
   final double? avgAtKPercent;
+
   /// Fraction of rows where a strict majority of scored epochs passed
   /// ("what does the model typically answer"). An even-k tie counts as fail.
   final double? consAtKPercent;
+
   /// Number of passes per dataset row (k).
   final int? epochs;
+
   /// Unbiased estimate of the probability that at least one of k epochs
   /// passes ("can it work at all, given retries"). Always the most generous
   /// of the three.
   final double? passAtKPercent;
+
   /// Each epoch's own standalone score, persisted next to the aggregate.
   final List<ApiPerEpochResultSummary>? perEpoch;
+
   /// Rows where every epoch failed or was skipped, so the row contributes to
   /// no score. Not a random sample of difficulty — surface this explicitly.
   final int? rowsExcluded;
+
   /// Rows with at least one scored epoch. The effective N behind every
   /// percentage above; always display alongside them.
   final int? rowsScored;
+
   /// Population standard deviation of the k per-epoch scores below — the
   /// signal for whether a difference between runs is real or noise.
   final double? scoreStddevPercent;
@@ -63,58 +70,85 @@ class ApiEpochResultSummary implements SdkJsonModel {
     Object? rowsExcluded = sdkOmittedValue,
     Object? rowsScored = sdkOmittedValue,
     Object? scoreStddevPercent = sdkOmittedValue,
-  }) => ApiEpochResultSummary(
-    avgAtKPercent: identical(avgAtKPercent, sdkOmittedValue) ? this.avgAtKPercent : avgAtKPercent as double?,
-    consAtKPercent: identical(consAtKPercent, sdkOmittedValue) ? this.consAtKPercent : consAtKPercent as double?,
-    epochs: identical(epochs, sdkOmittedValue) ? this.epochs : epochs as int?,
-    passAtKPercent: identical(passAtKPercent, sdkOmittedValue) ? this.passAtKPercent : passAtKPercent as double?,
-    perEpoch: identical(perEpoch, sdkOmittedValue) ? this.perEpoch : perEpoch as List<ApiPerEpochResultSummary>?,
-    rowsExcluded: identical(rowsExcluded, sdkOmittedValue) ? this.rowsExcluded : rowsExcluded as int?,
-    rowsScored: identical(rowsScored, sdkOmittedValue) ? this.rowsScored : rowsScored as int?,
-    scoreStddevPercent: identical(
-      scoreStddevPercent,
-      sdkOmittedValue,
-    ) ? this.scoreStddevPercent : scoreStddevPercent as double?,
-  );
+  }) =>
+      ApiEpochResultSummary(
+        avgAtKPercent: identical(avgAtKPercent, sdkOmittedValue)
+            ? this.avgAtKPercent
+            : avgAtKPercent as double?,
+        consAtKPercent: identical(consAtKPercent, sdkOmittedValue)
+            ? this.consAtKPercent
+            : consAtKPercent as double?,
+        epochs:
+            identical(epochs, sdkOmittedValue) ? this.epochs : epochs as int?,
+        passAtKPercent: identical(passAtKPercent, sdkOmittedValue)
+            ? this.passAtKPercent
+            : passAtKPercent as double?,
+        perEpoch: identical(perEpoch, sdkOmittedValue)
+            ? this.perEpoch
+            : perEpoch as List<ApiPerEpochResultSummary>?,
+        rowsExcluded: identical(rowsExcluded, sdkOmittedValue)
+            ? this.rowsExcluded
+            : rowsExcluded as int?,
+        rowsScored: identical(rowsScored, sdkOmittedValue)
+            ? this.rowsScored
+            : rowsScored as int?,
+        scoreStddevPercent: identical(
+          scoreStddevPercent,
+          sdkOmittedValue,
+        )
+            ? this.scoreStddevPercent
+            : scoreStddevPercent as double?,
+      );
 
-  factory ApiEpochResultSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiEpochResultSummary(
-    avgAtKPercent: (json['avg_at_k_percent'] as num?)?.toDouble(),
-    consAtKPercent: (json['cons_at_k_percent'] as num?)?.toDouble(),
-    epochs: (json['epochs'] as num?)?.toInt(),
-    passAtKPercent: (json['pass_at_k_percent'] as num?)?.toDouble(),
-    perEpoch: (json['per_epoch'] as List?)?.map(
-      (e) => ApiPerEpochResultSummary.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    rowsExcluded: (json['rows_excluded'] as num?)?.toInt(),
-    rowsScored: (json['rows_scored'] as num?)?.toInt(),
-    scoreStddevPercent: (json['score_stddev_percent'] as num?)?.toDouble(),
-  ), json);
+  factory ApiEpochResultSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiEpochResultSummary(
+            avgAtKPercent: (json['avg_at_k_percent'] as num?)?.toDouble(),
+            consAtKPercent: (json['cons_at_k_percent'] as num?)?.toDouble(),
+            epochs: (json['epochs'] as num?)?.toInt(),
+            passAtKPercent: (json['pass_at_k_percent'] as num?)?.toDouble(),
+            perEpoch: (json['per_epoch'] as List?)
+                ?.map((e) => ApiPerEpochResultSummary.fromJson(
+                    e as Map<String, dynamic>))
+                .toList(),
+            rowsExcluded: (json['rows_excluded'] as num?)?.toInt(),
+            rowsScored: (json['rows_scored'] as num?)?.toInt(),
+            scoreStddevPercent:
+                (json['score_stddev_percent'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avgAtKPercent case final value?) 'avg_at_k_percent': value,
-    if (consAtKPercent case final value?) 'cons_at_k_percent': value,
-    if (epochs case final value?) 'epochs': value,
-    if (passAtKPercent case final value?) 'pass_at_k_percent': value,
-    if (perEpoch case final value?) 'per_epoch': value.map((item) => item.toJson()).toList(),
-    if (rowsExcluded case final value?) 'rows_excluded': value,
-    if (rowsScored case final value?) 'rows_scored': value,
-    if (scoreStddevPercent case final value?) 'score_stddev_percent': value,
-  };
+        if (avgAtKPercent case final value?) 'avg_at_k_percent': value,
+        if (consAtKPercent case final value?) 'cons_at_k_percent': value,
+        if (epochs case final value?) 'epochs': value,
+        if (passAtKPercent case final value?) 'pass_at_k_percent': value,
+        if (perEpoch case final value?)
+          'per_epoch': value.map((item) => item.toJson()).toList(),
+        if (rowsExcluded case final value?) 'rows_excluded': value,
+        if (rowsScored case final value?) 'rows_scored': value,
+        if (scoreStddevPercent case final value?) 'score_stddev_percent': value,
+      };
 }
 
 /// Latency metrics for candidate model invocations (in milliseconds).
 class ApiLatencyMetrics implements SdkJsonModel {
   /// Average end-to-end latency across all invocations.
   final double? avgE2eLatencyMs;
+
   /// Maximum end-to-end latency observed.
   final double? maxE2eLatencyMs;
+
   /// Minimum end-to-end latency observed.
   final double? minE2eLatencyMs;
+
   /// P50 (median) latency.
   final double? p50LatencyMs;
+
   /// P90 latency.
   final double? p90LatencyMs;
+
   /// P95 latency.
   final double? p95LatencyMs;
 
@@ -143,33 +177,49 @@ class ApiLatencyMetrics implements SdkJsonModel {
     Object? p50LatencyMs = sdkOmittedValue,
     Object? p90LatencyMs = sdkOmittedValue,
     Object? p95LatencyMs = sdkOmittedValue,
-  }) => ApiLatencyMetrics(
-    avgE2eLatencyMs: identical(avgE2eLatencyMs, sdkOmittedValue) ? this.avgE2eLatencyMs : avgE2eLatencyMs as double?,
-    maxE2eLatencyMs: identical(maxE2eLatencyMs, sdkOmittedValue) ? this.maxE2eLatencyMs : maxE2eLatencyMs as double?,
-    minE2eLatencyMs: identical(minE2eLatencyMs, sdkOmittedValue) ? this.minE2eLatencyMs : minE2eLatencyMs as double?,
-    p50LatencyMs: identical(p50LatencyMs, sdkOmittedValue) ? this.p50LatencyMs : p50LatencyMs as double?,
-    p90LatencyMs: identical(p90LatencyMs, sdkOmittedValue) ? this.p90LatencyMs : p90LatencyMs as double?,
-    p95LatencyMs: identical(p95LatencyMs, sdkOmittedValue) ? this.p95LatencyMs : p95LatencyMs as double?,
-  );
+  }) =>
+      ApiLatencyMetrics(
+        avgE2eLatencyMs: identical(avgE2eLatencyMs, sdkOmittedValue)
+            ? this.avgE2eLatencyMs
+            : avgE2eLatencyMs as double?,
+        maxE2eLatencyMs: identical(maxE2eLatencyMs, sdkOmittedValue)
+            ? this.maxE2eLatencyMs
+            : maxE2eLatencyMs as double?,
+        minE2eLatencyMs: identical(minE2eLatencyMs, sdkOmittedValue)
+            ? this.minE2eLatencyMs
+            : minE2eLatencyMs as double?,
+        p50LatencyMs: identical(p50LatencyMs, sdkOmittedValue)
+            ? this.p50LatencyMs
+            : p50LatencyMs as double?,
+        p90LatencyMs: identical(p90LatencyMs, sdkOmittedValue)
+            ? this.p90LatencyMs
+            : p90LatencyMs as double?,
+        p95LatencyMs: identical(p95LatencyMs, sdkOmittedValue)
+            ? this.p95LatencyMs
+            : p95LatencyMs as double?,
+      );
 
-  factory ApiLatencyMetrics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiLatencyMetrics(
-    avgE2eLatencyMs: (json['avg_e2e_latency_ms'] as num?)?.toDouble(),
-    maxE2eLatencyMs: (json['max_e2e_latency_ms'] as num?)?.toDouble(),
-    minE2eLatencyMs: (json['min_e2e_latency_ms'] as num?)?.toDouble(),
-    p50LatencyMs: (json['p50_latency_ms'] as num?)?.toDouble(),
-    p90LatencyMs: (json['p90_latency_ms'] as num?)?.toDouble(),
-    p95LatencyMs: (json['p95_latency_ms'] as num?)?.toDouble(),
-  ), json);
+  factory ApiLatencyMetrics.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiLatencyMetrics(
+            avgE2eLatencyMs: (json['avg_e2e_latency_ms'] as num?)?.toDouble(),
+            maxE2eLatencyMs: (json['max_e2e_latency_ms'] as num?)?.toDouble(),
+            minE2eLatencyMs: (json['min_e2e_latency_ms'] as num?)?.toDouble(),
+            p50LatencyMs: (json['p50_latency_ms'] as num?)?.toDouble(),
+            p90LatencyMs: (json['p90_latency_ms'] as num?)?.toDouble(),
+            p95LatencyMs: (json['p95_latency_ms'] as num?)?.toDouble(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avgE2eLatencyMs case final value?) 'avg_e2e_latency_ms': value,
-    if (maxE2eLatencyMs case final value?) 'max_e2e_latency_ms': value,
-    if (minE2eLatencyMs case final value?) 'min_e2e_latency_ms': value,
-    if (p50LatencyMs case final value?) 'p50_latency_ms': value,
-    if (p90LatencyMs case final value?) 'p90_latency_ms': value,
-    if (p95LatencyMs case final value?) 'p95_latency_ms': value,
-  };
+        if (avgE2eLatencyMs case final value?) 'avg_e2e_latency_ms': value,
+        if (maxE2eLatencyMs case final value?) 'max_e2e_latency_ms': value,
+        if (minE2eLatencyMs case final value?) 'min_e2e_latency_ms': value,
+        if (p50LatencyMs case final value?) 'p50_latency_ms': value,
+        if (p90LatencyMs case final value?) 'p90_latency_ms': value,
+        if (p95LatencyMs case final value?) 'p95_latency_ms': value,
+      };
 }
 
 /// Per-metric aggregated pass/fail statistics across all prompts.
@@ -182,19 +232,23 @@ class ApiMetricResultSummary implements SdkJsonModel {
   final double? avgAtKPercent;
   final double? consAtKPercent;
   final String? description;
+
   /// Rows where the metric failed to score or completed below the threshold.
   final int? failCount;
   final double? failPercent;
   final String? metricName;
   final String? metricUuid;
   final double? passAtKPercent;
+
   /// Rows where the metric completed and passed the configured threshold.
   final int? passCount;
   final double? passPercent;
+
   /// Percentage of rows that were skipped for this metric, computed as
   /// skipped_count divided by the total rows the metric saw
   /// (pass_count + fail_count + skipped_count).
   final double? skipPercent;
+
   /// Rows where the metric was not evaluated for this prompt.
   final int? skippedCount;
 
@@ -241,51 +295,79 @@ class ApiMetricResultSummary implements SdkJsonModel {
     Object? passPercent = sdkOmittedValue,
     Object? skipPercent = sdkOmittedValue,
     Object? skippedCount = sdkOmittedValue,
-  }) => ApiMetricResultSummary(
-    avgAtKPercent: identical(avgAtKPercent, sdkOmittedValue) ? this.avgAtKPercent : avgAtKPercent as double?,
-    consAtKPercent: identical(consAtKPercent, sdkOmittedValue) ? this.consAtKPercent : consAtKPercent as double?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    failCount: identical(failCount, sdkOmittedValue) ? this.failCount : failCount as int?,
-    failPercent: identical(failPercent, sdkOmittedValue) ? this.failPercent : failPercent as double?,
-    metricName: identical(metricName, sdkOmittedValue) ? this.metricName : metricName as String?,
-    metricUuid: identical(metricUuid, sdkOmittedValue) ? this.metricUuid : metricUuid as String?,
-    passAtKPercent: identical(passAtKPercent, sdkOmittedValue) ? this.passAtKPercent : passAtKPercent as double?,
-    passCount: identical(passCount, sdkOmittedValue) ? this.passCount : passCount as int?,
-    passPercent: identical(passPercent, sdkOmittedValue) ? this.passPercent : passPercent as double?,
-    skipPercent: identical(skipPercent, sdkOmittedValue) ? this.skipPercent : skipPercent as double?,
-    skippedCount: identical(skippedCount, sdkOmittedValue) ? this.skippedCount : skippedCount as int?,
-  );
+  }) =>
+      ApiMetricResultSummary(
+        avgAtKPercent: identical(avgAtKPercent, sdkOmittedValue)
+            ? this.avgAtKPercent
+            : avgAtKPercent as double?,
+        consAtKPercent: identical(consAtKPercent, sdkOmittedValue)
+            ? this.consAtKPercent
+            : consAtKPercent as double?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        failCount: identical(failCount, sdkOmittedValue)
+            ? this.failCount
+            : failCount as int?,
+        failPercent: identical(failPercent, sdkOmittedValue)
+            ? this.failPercent
+            : failPercent as double?,
+        metricName: identical(metricName, sdkOmittedValue)
+            ? this.metricName
+            : metricName as String?,
+        metricUuid: identical(metricUuid, sdkOmittedValue)
+            ? this.metricUuid
+            : metricUuid as String?,
+        passAtKPercent: identical(passAtKPercent, sdkOmittedValue)
+            ? this.passAtKPercent
+            : passAtKPercent as double?,
+        passCount: identical(passCount, sdkOmittedValue)
+            ? this.passCount
+            : passCount as int?,
+        passPercent: identical(passPercent, sdkOmittedValue)
+            ? this.passPercent
+            : passPercent as double?,
+        skipPercent: identical(skipPercent, sdkOmittedValue)
+            ? this.skipPercent
+            : skipPercent as double?,
+        skippedCount: identical(skippedCount, sdkOmittedValue)
+            ? this.skippedCount
+            : skippedCount as int?,
+      );
 
-  factory ApiMetricResultSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiMetricResultSummary(
-    avgAtKPercent: (json['avg_at_k_percent'] as num?)?.toDouble(),
-    consAtKPercent: (json['cons_at_k_percent'] as num?)?.toDouble(),
-    description: json['description'] as String?,
-    failCount: (json['fail_count'] as num?)?.toInt(),
-    failPercent: (json['fail_percent'] as num?)?.toDouble(),
-    metricName: json['metric_name'] as String?,
-    metricUuid: json['metric_uuid'] as String?,
-    passAtKPercent: (json['pass_at_k_percent'] as num?)?.toDouble(),
-    passCount: (json['pass_count'] as num?)?.toInt(),
-    passPercent: (json['pass_percent'] as num?)?.toDouble(),
-    skipPercent: (json['skip_percent'] as num?)?.toDouble(),
-    skippedCount: (json['skipped_count'] as num?)?.toInt(),
-  ), json);
+  factory ApiMetricResultSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiMetricResultSummary(
+            avgAtKPercent: (json['avg_at_k_percent'] as num?)?.toDouble(),
+            consAtKPercent: (json['cons_at_k_percent'] as num?)?.toDouble(),
+            description: json['description'] as String?,
+            failCount: (json['fail_count'] as num?)?.toInt(),
+            failPercent: (json['fail_percent'] as num?)?.toDouble(),
+            metricName: json['metric_name'] as String?,
+            metricUuid: json['metric_uuid'] as String?,
+            passAtKPercent: (json['pass_at_k_percent'] as num?)?.toDouble(),
+            passCount: (json['pass_count'] as num?)?.toInt(),
+            passPercent: (json['pass_percent'] as num?)?.toDouble(),
+            skipPercent: (json['skip_percent'] as num?)?.toDouble(),
+            skippedCount: (json['skipped_count'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (avgAtKPercent case final value?) 'avg_at_k_percent': value,
-    if (consAtKPercent case final value?) 'cons_at_k_percent': value,
-    if (description case final value?) 'description': value,
-    if (failCount case final value?) 'fail_count': value,
-    if (failPercent case final value?) 'fail_percent': value,
-    if (metricName case final value?) 'metric_name': value,
-    if (metricUuid case final value?) 'metric_uuid': value,
-    if (passAtKPercent case final value?) 'pass_at_k_percent': value,
-    if (passCount case final value?) 'pass_count': value,
-    if (passPercent case final value?) 'pass_percent': value,
-    if (skipPercent case final value?) 'skip_percent': value,
-    if (skippedCount case final value?) 'skipped_count': value,
-  };
+        if (avgAtKPercent case final value?) 'avg_at_k_percent': value,
+        if (consAtKPercent case final value?) 'cons_at_k_percent': value,
+        if (description case final value?) 'description': value,
+        if (failCount case final value?) 'fail_count': value,
+        if (failPercent case final value?) 'fail_percent': value,
+        if (metricName case final value?) 'metric_name': value,
+        if (metricUuid case final value?) 'metric_uuid': value,
+        if (passAtKPercent case final value?) 'pass_at_k_percent': value,
+        if (passCount case final value?) 'pass_count': value,
+        if (passPercent case final value?) 'pass_percent': value,
+        if (skipPercent case final value?) 'skip_percent': value,
+        if (skippedCount case final value?) 'skipped_count': value,
+      };
 }
 
 /// All performance metrics are for the candidate model unless noted otherwise.
@@ -304,26 +386,37 @@ class ApiPerformanceMetrics implements SdkJsonModel {
   ApiPerformanceMetrics _copyWith({
     Object? candidateLatency = sdkOmittedValue,
     Object? tokenUsage = sdkOmittedValue,
-  }) => ApiPerformanceMetrics(
-    candidateLatency: identical(
-      candidateLatency,
-      sdkOmittedValue,
-    ) ? this.candidateLatency : candidateLatency as ApiLatencyMetrics?,
-    tokenUsage: identical(tokenUsage, sdkOmittedValue) ? this.tokenUsage : tokenUsage as ApiTokenUsage?,
-  );
+  }) =>
+      ApiPerformanceMetrics(
+        candidateLatency: identical(
+          candidateLatency,
+          sdkOmittedValue,
+        )
+            ? this.candidateLatency
+            : candidateLatency as ApiLatencyMetrics?,
+        tokenUsage: identical(tokenUsage, sdkOmittedValue)
+            ? this.tokenUsage
+            : tokenUsage as ApiTokenUsage?,
+      );
 
-  factory ApiPerformanceMetrics.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiPerformanceMetrics(
-    candidateLatency: json['candidate_latency'] != null ? ApiLatencyMetrics.fromJson(
-      json['candidate_latency'] as Map<String, dynamic>
-    ) : null,
-    tokenUsage: json['token_usage'] != null ? ApiTokenUsage.fromJson(
-      json['token_usage'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiPerformanceMetrics.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiPerformanceMetrics(
+            candidateLatency: json['candidate_latency'] != null
+                ? ApiLatencyMetrics.fromJson(
+                    json['candidate_latency'] as Map<String, dynamic>)
+                : null,
+            tokenUsage: json['token_usage'] != null
+                ? ApiTokenUsage.fromJson(
+                    json['token_usage'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (candidateLatency case final value?) 'candidate_latency': value.toJson(),
-    if (tokenUsage case final value?) 'token_usage': value.toJson(),
-  };
+        if (candidateLatency case final value?)
+          'candidate_latency': value.toJson(),
+        if (tokenUsage case final value?) 'token_usage': value.toJson(),
+      };
 }

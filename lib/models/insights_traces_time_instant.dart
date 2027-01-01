@@ -8,6 +8,7 @@ class TracesTimeInstant implements SdkJsonModel {
   /// An absolute timestamp, either RFC3339 (with optional fractional seconds) or a Unix epoch integer as a decimal
   /// string. Epoch precision is inferred from magnitude: seconds, milliseconds, microseconds, or nanoseconds.
   final String? absolute;
+
   /// A time relative to now. Use `now` for the current time, a bare duration such as `15m` or `24h` to look back from
   /// now, or an offset such as `now-2h` or `now+30m`. Supported units are `s`, `m`, `h`, `d`, and `w`; decimal amounts
   /// such as `1.5h` are allowed.
@@ -15,24 +16,33 @@ class TracesTimeInstant implements SdkJsonModel {
 
   const TracesTimeInstant({this.absolute, this.relative});
 
-  TracesTimeInstant Function({String? absolute, String? relative}) get copyWith => _copyWith;
+  TracesTimeInstant Function({String? absolute, String? relative})
+      get copyWith => _copyWith;
 
   TracesTimeInstant _copyWith({
     Object? absolute = sdkOmittedValue,
     Object? relative = sdkOmittedValue,
-  }) => TracesTimeInstant(
-    absolute: identical(absolute, sdkOmittedValue) ? this.absolute : absolute as String?,
-    relative: identical(relative, sdkOmittedValue) ? this.relative : relative as String?,
-  );
+  }) =>
+      TracesTimeInstant(
+        absolute: identical(absolute, sdkOmittedValue)
+            ? this.absolute
+            : absolute as String?,
+        relative: identical(relative, sdkOmittedValue)
+            ? this.relative
+            : relative as String?,
+      );
 
-  factory TracesTimeInstant.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TracesTimeInstant(
-    absolute: json['absolute'] as String?,
-    relative: json['relative'] as String?,
-  ), json);
+  factory TracesTimeInstant.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TracesTimeInstant(
+            absolute: json['absolute'] as String?,
+            relative: json['relative'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (absolute case final value?) 'absolute': value,
-    if (relative case final value?) 'relative': value,
-  };
+        if (absolute case final value?) 'absolute': value,
+        if (relative case final value?) 'relative': value,
+      };
 }

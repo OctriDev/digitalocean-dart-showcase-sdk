@@ -4,7 +4,6 @@
 part of 'apps_apps_create.dart';
 
 final class AppsCreateAccept {
-
   final String value;
 
   const AppsCreateAccept._(this.value);
@@ -16,80 +15,106 @@ final class AppsCreateAccept {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsCreateAccept && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsCreateAccept && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class AppsCreateAppRequest implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpec spec;
+
   /// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
   /// &lt;br&gt;&lt;br&gt;Requires `project:assign_resource` and `project:update` scopes.
   final String? projectId;
 
   const AppsCreateAppRequest({required this.spec, this.projectId});
 
-  AppsCreateAppRequest Function({AppSpec spec, String? projectId}) get copyWith => _copyWith;
+  AppsCreateAppRequest Function({AppSpec spec, String? projectId})
+      get copyWith => _copyWith;
 
   AppsCreateAppRequest _copyWith({
     Object? spec = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => AppsCreateAppRequest(
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpec,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      AppsCreateAppRequest(
+        spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpec,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
-  factory AppsCreateAppRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsCreateAppRequest(
-    spec: sdkRequired<AppSpec>(
-      json['spec'] != null ? AppSpec.fromJson(json['spec'] as Map<String, dynamic>) : null,
-      'spec',
-    ),
-    projectId: json['project_id'] as String?,
-  ), json);
+  factory AppsCreateAppRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsCreateAppRequest(
+            spec: sdkRequired<AppSpec>(
+              json['spec'] != null
+                  ? AppSpec.fromJson(json['spec'] as Map<String, dynamic>)
+                  : null,
+              'spec',
+            ),
+            projectId: json['project_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'spec': spec.toJson(),
-    if (projectId case final value?) 'project_id': value,
-  };
+        'spec': spec.toJson(),
+        if (projectId case final value?) 'project_id': value,
+      };
 }
 
 class AppsCreateAppRequestRequest implements SdkJsonModel {
   /// The desired configuration of an application.
   final AppSpecRequest spec;
+
   /// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default project.
   /// &lt;br&gt;&lt;br&gt;Requires `project:assign_resource` and `project:update` scopes.
   final String? projectId;
 
   const AppsCreateAppRequestRequest({required this.spec, this.projectId});
 
-  AppsCreateAppRequestRequest Function({AppSpecRequest spec, String? projectId}) get copyWith => _copyWith;
+  AppsCreateAppRequestRequest Function({AppSpecRequest spec, String? projectId})
+      get copyWith => _copyWith;
 
   AppsCreateAppRequestRequest _copyWith({
     Object? spec = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => AppsCreateAppRequestRequest(
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as AppSpecRequest,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      AppsCreateAppRequestRequest(
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as AppSpecRequest,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
-  factory AppsCreateAppRequestRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsCreateAppRequestRequest(
-    spec: sdkRequired<AppSpecRequest>(
-      json['spec'] != null ? AppSpecRequest.fromJson(json['spec'] as Map<String, dynamic>) : null,
-      'spec',
-    ),
-    projectId: json['project_id'] as String?,
-  ), json);
+  factory AppsCreateAppRequestRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsCreateAppRequestRequest(
+            spec: sdkRequired<AppSpecRequest>(
+              json['spec'] != null
+                  ? AppSpecRequest.fromJson(
+                      json['spec'] as Map<String, dynamic>)
+                  : null,
+              'spec',
+            ),
+            projectId: json['project_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'spec': spec.toJson(),
-    if (projectId case final value?) 'project_id': value,
-  };
+        'spec': spec.toJson(),
+        if (projectId case final value?) 'project_id': value,
+      };
 }
 
 class AppsCreateDeploymentRequest implements SdkJsonModel {
@@ -97,18 +122,26 @@ class AppsCreateDeploymentRequest implements SdkJsonModel {
 
   const AppsCreateDeploymentRequest({this.forceBuild});
 
-  AppsCreateDeploymentRequest Function({bool? forceBuild}) get copyWith => _copyWith;
+  AppsCreateDeploymentRequest Function({bool? forceBuild}) get copyWith =>
+      _copyWith;
 
-  AppsCreateDeploymentRequest _copyWith({Object? forceBuild = sdkOmittedValue}) => AppsCreateDeploymentRequest(
-    forceBuild: identical(forceBuild, sdkOmittedValue) ? this.forceBuild : forceBuild as bool?,
-  );
+  AppsCreateDeploymentRequest _copyWith(
+          {Object? forceBuild = sdkOmittedValue}) =>
+      AppsCreateDeploymentRequest(
+        forceBuild: identical(forceBuild, sdkOmittedValue)
+            ? this.forceBuild
+            : forceBuild as bool?,
+      );
 
-  factory AppsCreateDeploymentRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsCreateDeploymentRequest(
-    forceBuild: json['force_build'] as bool?,
-  ), json);
+  factory AppsCreateDeploymentRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsCreateDeploymentRequest(
+            forceBuild: json['force_build'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (forceBuild case final value?) 'force_build': value,
-  };
+        if (forceBuild case final value?) 'force_build': value,
+      };
 }

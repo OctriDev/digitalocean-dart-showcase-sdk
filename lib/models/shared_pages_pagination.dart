@@ -10,16 +10,23 @@ class PagesPagination implements SdkJsonModel {
 
   PagesPagination Function({PageLinks? links}) get copyWith => _copyWith;
 
-  PagesPagination _copyWith({Object? links = sdkOmittedValue}) => PagesPagination(
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-  );
+  PagesPagination _copyWith({Object? links = sdkOmittedValue}) =>
+      PagesPagination(
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+      );
 
-  factory PagesPagination.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PagesPagination(
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-  ), json);
+  factory PagesPagination.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PagesPagination(
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (links case final value?) 'links': value.toJson(),
-  };
+        if (links case final value?) 'links': value.toJson(),
+      };
 }

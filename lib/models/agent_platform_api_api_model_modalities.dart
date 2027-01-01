@@ -10,24 +10,33 @@ class ApiModelModalities implements SdkJsonModel {
 
   const ApiModelModalities({this.input, this.output});
 
-  ApiModelModalities Function({List<String>? input, List<String>? output}) get copyWith => _copyWith;
+  ApiModelModalities Function({List<String>? input, List<String>? output})
+      get copyWith => _copyWith;
 
   ApiModelModalities _copyWith({
     Object? input = sdkOmittedValue,
     Object? output = sdkOmittedValue,
-  }) => ApiModelModalities(
-    input: identical(input, sdkOmittedValue) ? this.input : input as List<String>?,
-    output: identical(output, sdkOmittedValue) ? this.output : output as List<String>?,
-  );
+  }) =>
+      ApiModelModalities(
+        input: identical(input, sdkOmittedValue)
+            ? this.input
+            : input as List<String>?,
+        output: identical(output, sdkOmittedValue)
+            ? this.output
+            : output as List<String>?,
+      );
 
-  factory ApiModelModalities.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiModelModalities(
-    input: (json['input'] as List?)?.map((e) => e as String).toList(),
-    output: (json['output'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ApiModelModalities.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiModelModalities(
+            input: (json['input'] as List?)?.map((e) => e as String).toList(),
+            output: (json['output'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (input case final value?) 'input': value,
-    if (output case final value?) 'output': value,
-  };
+        if (input case final value?) 'input': value,
+        if (output case final value?) 'output': value,
+      };
 }

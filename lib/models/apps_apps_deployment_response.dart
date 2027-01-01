@@ -8,18 +8,28 @@ class AppsDeploymentResponse implements SdkJsonModel {
 
   const AppsDeploymentResponse({this.deployment});
 
-  AppsDeploymentResponse Function({AppsDeployment? deployment}) get copyWith => _copyWith;
+  AppsDeploymentResponse Function({AppsDeployment? deployment}) get copyWith =>
+      _copyWith;
 
-  AppsDeploymentResponse _copyWith({Object? deployment = sdkOmittedValue}) => AppsDeploymentResponse(
-    deployment: identical(deployment, sdkOmittedValue) ? this.deployment : deployment as AppsDeployment?,
-  );
+  AppsDeploymentResponse _copyWith({Object? deployment = sdkOmittedValue}) =>
+      AppsDeploymentResponse(
+        deployment: identical(deployment, sdkOmittedValue)
+            ? this.deployment
+            : deployment as AppsDeployment?,
+      );
 
-  factory AppsDeploymentResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDeploymentResponse(
-    deployment: json['deployment'] != null ? AppsDeployment.fromJson(json['deployment'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AppsDeploymentResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDeploymentResponse(
+            deployment: json['deployment'] != null
+                ? AppsDeployment.fromJson(
+                    json['deployment'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (deployment case final value?) 'deployment': value.toJson(),
-  };
+        if (deployment case final value?) 'deployment': value.toJson(),
+      };
 }

@@ -6,13 +6,17 @@ part of 'databases_database.dart';
 class DatabaseUser implements SdkJsonModel {
   /// The name of a database user.
   final String name;
+
   /// A string representing the database user's role. The value will be either
   /// "primary" or "normal".
   final DatabaseUserRole? role;
+
   /// A randomly generated password for the database user.&lt;br&gt;Requires `database:view_credentials` scope.
   final String? password;
+
   /// Access certificate for TLS client authentication. (Kafka only)
   final String? accessCert;
+
   /// Access key for TLS client authentication. (Kafka only)
   final String? accessKey;
   final MysqlSettings? mysqlSettings;
@@ -46,36 +50,56 @@ class DatabaseUser implements SdkJsonModel {
     Object? accessKey = sdkOmittedValue,
     Object? mysqlSettings = sdkOmittedValue,
     Object? settings = sdkOmittedValue,
-  }) => DatabaseUser(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as DatabaseUserRole?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    accessCert: identical(accessCert, sdkOmittedValue) ? this.accessCert : accessCert as String?,
-    accessKey: identical(accessKey, sdkOmittedValue) ? this.accessKey : accessKey as String?,
-    mysqlSettings: identical(mysqlSettings, sdkOmittedValue) ? this.mysqlSettings : mysqlSettings as MysqlSettings?,
-    settings: identical(settings, sdkOmittedValue) ? this.settings : settings as UserSettings?,
-  );
+  }) =>
+      DatabaseUser(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as DatabaseUserRole?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        accessCert: identical(accessCert, sdkOmittedValue)
+            ? this.accessCert
+            : accessCert as String?,
+        accessKey: identical(accessKey, sdkOmittedValue)
+            ? this.accessKey
+            : accessKey as String?,
+        mysqlSettings: identical(mysqlSettings, sdkOmittedValue)
+            ? this.mysqlSettings
+            : mysqlSettings as MysqlSettings?,
+        settings: identical(settings, sdkOmittedValue)
+            ? this.settings
+            : settings as UserSettings?,
+      );
 
-  factory DatabaseUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseUser(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    role: json['role'] != null ? DatabaseUserRole.fromJson(json['role'] as String) : null,
-    password: json['password'] as String?,
-    accessCert: json['access_cert'] as String?,
-    accessKey: json['access_key'] as String?,
-    mysqlSettings: json['mysql_settings'] != null ? MysqlSettings.fromJson(
-      json['mysql_settings'] as Map<String, dynamic>
-    ) : null,
-    settings: json['settings'] != null ? UserSettings.fromJson(json['settings'] as Map<String, dynamic>) : null,
-  ), json);
+  factory DatabaseUser.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      DatabaseUser(
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+        role: json['role'] != null
+            ? DatabaseUserRole.fromJson(json['role'] as String)
+            : null,
+        password: json['password'] as String?,
+        accessCert: json['access_cert'] as String?,
+        accessKey: json['access_key'] as String?,
+        mysqlSettings: json['mysql_settings'] != null
+            ? MysqlSettings.fromJson(
+                json['mysql_settings'] as Map<String, dynamic>)
+            : null,
+        settings: json['settings'] != null
+            ? UserSettings.fromJson(json['settings'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (role case final value?) 'role': value.toJson(),
-    if (password case final value?) 'password': value,
-    if (accessCert case final value?) 'access_cert': value,
-    if (accessKey case final value?) 'access_key': value,
-    if (mysqlSettings case final value?) 'mysql_settings': value.toJson(),
-    if (settings case final value?) 'settings': value.toJson(),
-  };
+        'name': name,
+        if (role case final value?) 'role': value.toJson(),
+        if (password case final value?) 'password': value,
+        if (accessCert case final value?) 'access_cert': value,
+        if (accessKey case final value?) 'access_key': value,
+        if (mysqlSettings case final value?) 'mysql_settings': value.toJson(),
+        if (settings case final value?) 'settings': value.toJson(),
+      };
 }

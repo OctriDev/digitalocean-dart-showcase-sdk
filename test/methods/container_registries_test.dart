@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/container_registries.dart' as container_registries_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/container_registries.dart'
+    as container_registries_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,7 +16,8 @@ void main() {
       final actual = await container_registries_methods.registriesCreate(
         config,
         name: 'example',
-        subscriptionTierSlug: MultiregistryCreateSubscriptionTierSlug.fromJson('basic'),
+        subscriptionTierSlug:
+            MultiregistryCreateSubscriptionTierSlug.fromJson('basic'),
         region: MultiregistryCreateRegion.fromJson('fra1'),
       );
       example.expectAnswer(actual);
@@ -27,21 +30,24 @@ void main() {
         () => container_registries_methods.registriesCreate(
           config,
           name: 'example',
-          subscriptionTierSlug: MultiregistryCreateSubscriptionTierSlug.fromJson('basic'),
+          subscriptionTierSlug:
+              MultiregistryCreateSubscriptionTierSlug.fromJson('basic'),
           region: MultiregistryCreateRegion.fromJson('fra1'),
         ),
       );
     });
 
     test('registriesDelete', () async {
-      await container_registries_methods.registriesDelete(config, registryName: 'example');
+      await container_registries_methods.registriesDelete(config,
+          registryName: 'example');
     });
 
     test('registriesDelete answers 401 with its declared error body', () async {
       final example = MethodExample('registries_delete', '401');
       await example.expectError(
         401,
-        () => container_registries_methods.registriesDelete(config, registryName: 'example'),
+        () => container_registries_methods.registriesDelete(config,
+            registryName: 'example'),
       );
     });
 
@@ -53,7 +59,8 @@ void main() {
       );
     });
 
-    test('registriesDeleteRepository answers 401 with its declared error body', () async {
+    test('registriesDeleteRepository answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_delete_repository', '401');
       await example.expectError(
         401,
@@ -70,19 +77,24 @@ void main() {
         config,
         registryName: 'example',
         repositoryName: 'repo-1',
-        manifestDigest: 'sha256:cb8a924afdf0229ef7515d9e5b3024e23b3eb03ddbba287f4a19c6ac90b8d221',
+        manifestDigest:
+            'sha256:cb8a924afdf0229ef7515d9e5b3024e23b3eb03ddbba287f4a19c6ac90b8d221',
       );
     });
 
-    test('registriesDeleteRepositoryManifest answers 401 with its declared error body', () async {
-      final example = MethodExample('registries_delete_repositoryManifest', '401');
+    test(
+        'registriesDeleteRepositoryManifest answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('registries_delete_repositoryManifest', '401');
       await example.expectError(
         401,
         () => container_registries_methods.registriesDeleteRepositoryManifest(
           config,
           registryName: 'example',
           repositoryName: 'repo-1',
-          manifestDigest: 'sha256:cb8a924afdf0229ef7515d9e5b3024e23b3eb03ddbba287f4a19c6ac90b8d221',
+          manifestDigest:
+              'sha256:cb8a924afdf0229ef7515d9e5b3024e23b3eb03ddbba287f4a19c6ac90b8d221',
         ),
       );
     });
@@ -96,7 +108,9 @@ void main() {
       );
     });
 
-    test('registriesDeleteRepositoryTag answers 401 with its declared error body', () async {
+    test(
+        'registriesDeleteRepositoryTag answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_delete_repositoryTag', '401');
       await example.expectError(
         401,
@@ -111,63 +125,81 @@ void main() {
 
     test('registriesGet', () async {
       final example = MethodExample('registries_get');
-      final actual = await container_registries_methods.registriesGet(config, registryName: 'example');
+      final actual = await container_registries_methods.registriesGet(config,
+          registryName: 'example');
       example.expectAnswer(actual);
     });
 
     test('registriesGet answers 401 with its declared error body', () async {
       final example = MethodExample('registries_get', '401');
-      await example.expectError(401, () => container_registries_methods.registriesGet(config, registryName: 'example'));
+      await example.expectError(
+          401,
+          () => container_registries_methods.registriesGet(config,
+              registryName: 'example'));
     });
 
     test('registriesGetDockerCredentials', () async {
       final example = MethodExample('registries_get_dockerCredentials');
-      final actual = await container_registries_methods.registriesGetDockerCredentials(config, registryName: 'example');
+      final actual = await container_registries_methods
+          .registriesGetDockerCredentials(config, registryName: 'example');
       example.expectAnswer(actual);
     });
 
-    test('registriesGetDockerCredentials answers 401 with its declared error body', () async {
+    test(
+        'registriesGetDockerCredentials answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_get_dockerCredentials', '401');
       await example.expectError(
         401,
-        () => container_registries_methods.registriesGetDockerCredentials(config, registryName: 'example'),
+        () => container_registries_methods
+            .registriesGetDockerCredentials(config, registryName: 'example'),
       );
     });
 
     test('registriesGetGarbageCollection', () async {
       final example = MethodExample('registries_get_garbageCollection');
-      final actual = await container_registries_methods.registriesGetGarbageCollection(config, registryName: 'example');
+      final actual = await container_registries_methods
+          .registriesGetGarbageCollection(config, registryName: 'example');
       example.expectAnswer(actual);
     });
 
-    test('registriesGetGarbageCollection answers 401 with its declared error body', () async {
+    test(
+        'registriesGetGarbageCollection answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_get_garbageCollection', '401');
       await example.expectError(
         401,
-        () => container_registries_methods.registriesGetGarbageCollection(config, registryName: 'example'),
+        () => container_registries_methods
+            .registriesGetGarbageCollection(config, registryName: 'example'),
       );
     });
 
     test('registriesGetOptions', () async {
       final example = MethodExample('registries_get_options');
-      final actual = await container_registries_methods.registriesGetOptions(config);
+      final actual =
+          await container_registries_methods.registriesGetOptions(config);
       example.expectAnswer(actual);
     });
 
-    test('registriesGetOptions answers 401 with its declared error body', () async {
+    test('registriesGetOptions answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_get_options', '401');
-      await example.expectError(401, () => container_registries_methods.registriesGetOptions(config));
+      await example.expectError(
+          401, () => container_registries_methods.registriesGetOptions(config));
     });
 
     test('registriesGetSubscription', () async {
       final example = MethodExample('registries_get_subscription');
-      final actual = await container_registries_methods.registriesGetSubscription(config);
+      final actual =
+          await container_registries_methods.registriesGetSubscription(config);
       example.expectAnswer(actual);
     });
 
-    test('registriesGetSubscription answers 401 with its declared error body', () async {
+    test('registriesGetSubscription answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_get_subscription', '401');
-      await example.expectError(401, () => container_registries_methods.registriesGetSubscription(config));
+      await example.expectError(401,
+          () => container_registries_methods.registriesGetSubscription(config));
     });
 
     test('registriesList', () async {
@@ -178,12 +210,14 @@ void main() {
 
     test('registriesList answers 401 with its declared error body', () async {
       final example = MethodExample('registries_list', '401');
-      await example.expectError(401, () => container_registries_methods.registriesList(config));
+      await example.expectError(
+          401, () => container_registries_methods.registriesList(config));
     });
 
     test('registriesListGarbageCollections', () async {
       final example = MethodExample('registries_list_garbageCollections');
-      final actual = await container_registries_methods.registriesListGarbageCollections(
+      final actual =
+          await container_registries_methods.registriesListGarbageCollections(
         config,
         registryName: 'example',
         perPage: 2,
@@ -192,8 +226,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('registriesListGarbageCollections answers 401 with its declared error body', () async {
-      final example = MethodExample('registries_list_garbageCollections', '401');
+    test(
+        'registriesListGarbageCollections answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('registries_list_garbageCollections', '401');
       await example.expectError(
         401,
         () => container_registries_methods.registriesListGarbageCollections(
@@ -207,7 +244,8 @@ void main() {
 
     test('registriesListRepositoriesV2', () async {
       final example = MethodExample('registries_list_repositoriesV2');
-      final actual = await container_registries_methods.registriesListRepositoriesV2(
+      final actual =
+          await container_registries_methods.registriesListRepositoriesV2(
         config,
         registryName: 'example',
         perPage: 2,
@@ -217,7 +255,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('registriesListRepositoriesV2 answers 400 with its declared error body', () async {
+    test(
+        'registriesListRepositoriesV2 answers 400 with its declared error body',
+        () async {
       final example = MethodExample('registries_list_repositoriesV2', '400');
       await example.expectError(
         400,
@@ -233,7 +273,8 @@ void main() {
 
     test('registriesListRepositoryManifests', () async {
       final example = MethodExample('registries_list_repositoryManifests');
-      final actual = await container_registries_methods.registriesListRepositoryManifests(
+      final actual =
+          await container_registries_methods.registriesListRepositoryManifests(
         config,
         registryName: 'example',
         repositoryName: 'repo-1',
@@ -243,8 +284,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('registriesListRepositoryManifests answers 401 with its declared error body', () async {
-      final example = MethodExample('registries_list_repositoryManifests', '401');
+    test(
+        'registriesListRepositoryManifests answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('registries_list_repositoryManifests', '401');
       await example.expectError(
         401,
         () => container_registries_methods.registriesListRepositoryManifests(
@@ -259,7 +303,8 @@ void main() {
 
     test('registriesListRepositoryTags', () async {
       final example = MethodExample('registries_list_repositoryTags');
-      final actual = await container_registries_methods.registriesListRepositoryTags(
+      final actual =
+          await container_registries_methods.registriesListRepositoryTags(
         config,
         registryName: 'example',
         repositoryName: 'repo-1',
@@ -269,7 +314,9 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('registriesListRepositoryTags answers 401 with its declared error body', () async {
+    test(
+        'registriesListRepositoryTags answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_list_repositoryTags', '401');
       await example.expectError(
         401,
@@ -285,21 +332,26 @@ void main() {
 
     test('registriesRunGarbageCollection', () async {
       final example = MethodExample('registries_run_garbageCollection');
-      final actual = await container_registries_methods.registriesRunGarbageCollection(config, registryName: 'example');
+      final actual = await container_registries_methods
+          .registriesRunGarbageCollection(config, registryName: 'example');
       example.expectAnswer(actual);
     });
 
-    test('registriesRunGarbageCollection answers 401 with its declared error body', () async {
+    test(
+        'registriesRunGarbageCollection answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_run_garbageCollection', '401');
       await example.expectError(
         401,
-        () => container_registries_methods.registriesRunGarbageCollection(config, registryName: 'example'),
+        () => container_registries_methods
+            .registriesRunGarbageCollection(config, registryName: 'example'),
       );
     });
 
     test('registriesUpdateGarbageCollection', () async {
       final example = MethodExample('registries_update_garbageCollection');
-      final actual = await container_registries_methods.registriesUpdateGarbageCollection(
+      final actual =
+          await container_registries_methods.registriesUpdateGarbageCollection(
         config,
         registryName: 'example',
         garbageCollectionUuid: 'eff0feee-49c7-4e8f-ba5c-a320c109c8a8',
@@ -308,8 +360,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('registriesUpdateGarbageCollection answers 401 with its declared error body', () async {
-      final example = MethodExample('registries_update_garbageCollection', '401');
+    test(
+        'registriesUpdateGarbageCollection answers 401 with its declared error body',
+        () async {
+      final example =
+          MethodExample('registries_update_garbageCollection', '401');
       await example.expectError(
         401,
         () => container_registries_methods.registriesUpdateGarbageCollection(
@@ -323,33 +378,41 @@ void main() {
 
     test('registriesUpdateSubscription', () async {
       final example = MethodExample('registries_update_subscription');
-      final actual = await container_registries_methods.registriesUpdateSubscription(
+      final actual =
+          await container_registries_methods.registriesUpdateSubscription(
         config,
-        tierSlug: RegistriesUpdateSubscriptionRequestBodyTierSlug.fromJson('basic'),
+        tierSlug:
+            RegistriesUpdateSubscriptionRequestBodyTierSlug.fromJson('basic'),
       );
       example.expectAnswer(actual);
     });
 
-    test('registriesUpdateSubscription answers 401 with its declared error body', () async {
+    test(
+        'registriesUpdateSubscription answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_update_subscription', '401');
       await example.expectError(
         401,
         () => container_registries_methods.registriesUpdateSubscription(
           config,
-          tierSlug: RegistriesUpdateSubscriptionRequestBodyTierSlug.fromJson('basic'),
+          tierSlug:
+              RegistriesUpdateSubscriptionRequestBodyTierSlug.fromJson('basic'),
         ),
       );
     });
 
     test('registriesValidateName', () async {
-      await container_registries_methods.registriesValidateName(config, name: 'example');
+      await container_registries_methods.registriesValidateName(config,
+          name: 'example');
     });
 
-    test('registriesValidateName answers 401 with its declared error body', () async {
+    test('registriesValidateName answers 401 with its declared error body',
+        () async {
       final example = MethodExample('registries_validate_name', '401');
       await example.expectError(
         401,
-        () => container_registries_methods.registriesValidateName(config, name: 'example'),
+        () => container_registries_methods.registriesValidateName(config,
+            name: 'example'),
       );
     });
   });

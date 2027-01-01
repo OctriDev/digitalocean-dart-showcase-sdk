@@ -9,7 +9,8 @@ class TracesFilterValueWithTypeString implements SdkJsonModel {
   final TracesFilterValueWithTypeStringType type;
   final TracesFilterValueWithTypeStringValue value;
 
-  const TracesFilterValueWithTypeString({required this.type, required this.value});
+  const TracesFilterValueWithTypeString(
+      {required this.type, required this.value});
 
   TracesFilterValueWithTypeString Function({
     TracesFilterValueWithTypeStringType type,
@@ -19,28 +20,40 @@ class TracesFilterValueWithTypeString implements SdkJsonModel {
   TracesFilterValueWithTypeString _copyWith({
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => TracesFilterValueWithTypeString(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TracesFilterValueWithTypeStringType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as TracesFilterValueWithTypeStringValue,
-  );
+  }) =>
+      TracesFilterValueWithTypeString(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TracesFilterValueWithTypeStringType,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as TracesFilterValueWithTypeStringValue,
+      );
 
   factory TracesFilterValueWithTypeString.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TracesFilterValueWithTypeString(
-    type: sdkRequired<TracesFilterValueWithTypeStringType>(
-      json['type'] != null ? TracesFilterValueWithTypeStringType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<TracesFilterValueWithTypeStringValue>(
-      json['value'] != null ? TracesFilterValueWithTypeStringValue.fromJson(json['value']) : null,
-      'value',
-    ),
-  ), json);
+      sdkKeepRawJson(
+          TracesFilterValueWithTypeString(
+            type: sdkRequired<TracesFilterValueWithTypeStringType>(
+              json['type'] != null
+                  ? TracesFilterValueWithTypeStringType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<TracesFilterValueWithTypeStringValue>(
+              json['value'] != null
+                  ? TracesFilterValueWithTypeStringValue.fromJson(json['value'])
+                  : null,
+              'value',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'value': value.toJson(),
-  };
+        'type': type.toJson(),
+        'value': value.toJson(),
+      };
 }
 
 /// A typed string list, used with the `in` operator.
@@ -58,42 +71,65 @@ class TracesFilterValueStringArray implements SdkJsonModel {
   TracesFilterValueStringArray _copyWith({
     Object? type = sdkOmittedValue,
     Object? value = sdkOmittedValue,
-  }) => TracesFilterValueStringArray(
-    type: identical(type, sdkOmittedValue) ? this.type : type as TracesFilterValueStringArrayType,
-    value: identical(value, sdkOmittedValue) ? this.value : value as List<String>,
-  );
+  }) =>
+      TracesFilterValueStringArray(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as TracesFilterValueStringArrayType,
+        value: identical(value, sdkOmittedValue)
+            ? this.value
+            : value as List<String>,
+      );
 
   factory TracesFilterValueStringArray.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(TracesFilterValueStringArray(
-    type: sdkRequired<TracesFilterValueStringArrayType>(
-      json['type'] != null ? TracesFilterValueStringArrayType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    value: sdkRequired<List<String>>((json['value'] as List?)?.map((e) => e as String).toList(), 'value'),
-  ), json);
+      sdkKeepRawJson(
+          TracesFilterValueStringArray(
+            type: sdkRequired<TracesFilterValueStringArrayType>(
+              json['type'] != null
+                  ? TracesFilterValueStringArrayType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            value: sdkRequired<List<String>>(
+                (json['value'] as List?)?.map((e) => e as String).toList(),
+                'value'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'value': value,
-  };
+        'type': type.toJson(),
+        'value': value,
+      };
 }
 
 sealed class TracesFilterValue extends SdkUnion {
   const TracesFilterValue();
   factory TracesFilterValue.fromJson(Object? json) {
-    if (json is String) { return TracesFilterValueString(json); }
-    if (json is num) { return TracesFilterValueDouble(json.toDouble()); }
-    if (json is bool) { return TracesFilterValueBool(json); }
+    if (json is String) {
+      return TracesFilterValueString(json);
+    }
+    if (json is num) {
+      return TracesFilterValueDouble(json.toDouble());
+    }
+    if (json is bool) {
+      return TracesFilterValueBool(json);
+    }
     if (json is List) {
-      return TracesFilterValueList(json.map((item) => TracesFilterValueItem.fromJson(item)).toList());
+      return TracesFilterValueList(
+          json.map((item) => TracesFilterValueItem.fromJson(item)).toList());
     }
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<TracesFilterValue>(json, [
-        () => TracesFilterValueWithTypeStringModel(TracesFilterValueWithTypeString.fromJson(json)),
-        () => TracesFilterValueStringArrayModel(TracesFilterValueStringArray.fromJson(json)),
+        () => TracesFilterValueWithTypeStringModel(
+            TracesFilterValueWithTypeString.fromJson(json)),
+        () => TracesFilterValueStringArrayModel(
+            TracesFilterValueStringArray.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
     throw FormatException("No variant matched for TracesFilterValue");
   }
@@ -102,35 +138,41 @@ sealed class TracesFilterValue extends SdkUnion {
 final class TracesFilterValueString extends TracesFilterValue {
   final String value;
   const TracesFilterValueString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class TracesFilterValueDouble extends TracesFilterValue {
   final double value;
   const TracesFilterValueDouble(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class TracesFilterValueBool extends TracesFilterValue {
   final bool value;
   const TracesFilterValueBool(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class TracesFilterValueList extends TracesFilterValue {
   final List<TracesFilterValueItem> value;
   const TracesFilterValueList(this.value);
-  @override Object? toJson() => value.map((item) => item.toJson()).toList();
+  @override
+  Object? toJson() => value.map((item) => item.toJson()).toList();
 }
 
 final class TracesFilterValueWithTypeStringModel extends TracesFilterValue {
   final TracesFilterValueWithTypeString value;
   const TracesFilterValueWithTypeStringModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 final class TracesFilterValueStringArrayModel extends TracesFilterValue {
   final TracesFilterValueStringArray value;
   const TracesFilterValueStringArrayModel(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }

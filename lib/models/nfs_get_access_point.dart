@@ -10,21 +10,31 @@ class AccessPointGetResponse implements SdkJsonModel {
 
   const AccessPointGetResponse({required this.accessPoint});
 
-  AccessPointGetResponse Function({AccessPointResponse accessPoint}) get copyWith => _copyWith;
+  AccessPointGetResponse Function({AccessPointResponse accessPoint})
+      get copyWith => _copyWith;
 
-  AccessPointGetResponse _copyWith({Object? accessPoint = sdkOmittedValue}) => AccessPointGetResponse(
-    accessPoint: identical(accessPoint, sdkOmittedValue) ? this.accessPoint : accessPoint as AccessPointResponse,
-  );
+  AccessPointGetResponse _copyWith({Object? accessPoint = sdkOmittedValue}) =>
+      AccessPointGetResponse(
+        accessPoint: identical(accessPoint, sdkOmittedValue)
+            ? this.accessPoint
+            : accessPoint as AccessPointResponse,
+      );
 
-  factory AccessPointGetResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AccessPointGetResponse(
-    accessPoint: sdkRequired<AccessPointResponse>(
-      json['access_point'] != null ? AccessPointResponse.fromJson(json['access_point'] as Map<String, dynamic>) : null,
-      'access_point',
-    ),
-  ), json);
+  factory AccessPointGetResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AccessPointGetResponse(
+            accessPoint: sdkRequired<AccessPointResponse>(
+              json['access_point'] != null
+                  ? AccessPointResponse.fromJson(
+                      json['access_point'] as Map<String, dynamic>)
+                  : null,
+              'access_point',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'access_point': accessPoint.toJson(),
-  };
+        'access_point': accessPoint.toJson(),
+      };
 }

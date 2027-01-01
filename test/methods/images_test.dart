@@ -3,7 +3,8 @@
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
 import 'package:octridev_digitalocean/methods/images.dart' as images_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -13,18 +14,21 @@ void main() {
       final example = MethodExample('images_create_custom');
       final actual = await images_methods.imagesCreateCustom(
         config,
-        body: ImageNewCustom.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: ImageNewCustom.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
       example.expectAnswer(actual);
     });
 
-    test('imagesCreateCustom answers 401 with its declared error body', () async {
+    test('imagesCreateCustom answers 401 with its declared error body',
+        () async {
       final example = MethodExample('images_create_custom', '401');
       await example.expectError(
         401,
         () => images_methods.imagesCreateCustom(
           config,
-          body: ImageNewCustom.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: ImageNewCustom.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
@@ -35,12 +39,14 @@ void main() {
 
     test('imagesDelete answers 401 with its declared error body', () async {
       final example = MethodExample('images_delete', '401');
-      await example.expectError(401, () => images_methods.imagesDelete(config, imageId: 62137902));
+      await example.expectError(
+          401, () => images_methods.imagesDelete(config, imageId: 62137902));
     });
 
     test('imagesGet', () async {
       final example = MethodExample('images_get');
-      final actual = await images_methods.imagesGet(config, imageId: ImagesGetImageId.fromJson(62137902));
+      final actual = await images_methods.imagesGet(config,
+          imageId: ImagesGetImageId.fromJson(62137902));
       example.expectAnswer(actual);
     });
 
@@ -48,7 +54,8 @@ void main() {
       final example = MethodExample('images_get', '401');
       await example.expectError(
         401,
-        () => images_methods.imagesGet(config, imageId: ImagesGetImageId.fromJson(62137902)),
+        () => images_methods.imagesGet(config,
+            imageId: ImagesGetImageId.fromJson(62137902)),
       );
     });
 
@@ -85,31 +92,41 @@ void main() {
       await images_methods.imagesPostAccountTransferAccept(
         config,
         imageId: 62137902,
-        body: ImagesPostAccountTransferAccept.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+        body: ImagesPostAccountTransferAccept.fromJson(
+            (example.argument('body') as Map).cast<String, dynamic>()),
       );
     });
 
-    test('imagesPostAccountTransferAccept answers 400 with its declared error body', () async {
-      final example = MethodExample('images_post_account_transfer_accept', '400');
+    test(
+        'imagesPostAccountTransferAccept answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('images_post_account_transfer_accept', '400');
       await example.expectError(
         400,
         () => images_methods.imagesPostAccountTransferAccept(
           config,
           imageId: 62137902,
-          body: ImagesPostAccountTransferAccept.fromJson((example.argument('body') as Map).cast<String, dynamic>()),
+          body: ImagesPostAccountTransferAccept.fromJson(
+              (example.argument('body') as Map).cast<String, dynamic>()),
         ),
       );
     });
 
     test('imagesPostAccountTransferCancel', () async {
-      await images_methods.imagesPostAccountTransferCancel(config, imageId: 62137902, transferId: 3164444);
+      await images_methods.imagesPostAccountTransferCancel(config,
+          imageId: 62137902, transferId: 3164444);
     });
 
-    test('imagesPostAccountTransferCancel answers 400 with its declared error body', () async {
-      final example = MethodExample('images_post_account_transfer_cancel', '400');
+    test(
+        'imagesPostAccountTransferCancel answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('images_post_account_transfer_cancel', '400');
       await example.expectError(
         400,
-        () => images_methods.imagesPostAccountTransferCancel(config, imageId: 62137902, transferId: 3164444),
+        () => images_methods.imagesPostAccountTransferCancel(config,
+            imageId: 62137902, transferId: 3164444),
       );
     });
 
@@ -118,32 +135,42 @@ void main() {
       final actual = await images_methods.imagesPostAccountTransferCreate(
         config,
         imageId: 62137902,
-        body: ImagesPostAccountTransferCreate.fromJson({'recipient_email': 'alice@example.com'}),
+        body: ImagesPostAccountTransferCreate.fromJson(
+            {'recipient_email': 'alice@example.com'}),
       );
       example.expectAnswer(actual);
     });
 
-    test('imagesPostAccountTransferCreate answers 400 with its declared error body', () async {
-      final example = MethodExample('images_post_account_transfer_create', '400');
+    test(
+        'imagesPostAccountTransferCreate answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('images_post_account_transfer_create', '400');
       await example.expectError(
         400,
         () => images_methods.imagesPostAccountTransferCreate(
           config,
           imageId: 62137902,
-          body: ImagesPostAccountTransferCreate.fromJson({'recipient_email': 'alice@example.com'}),
+          body: ImagesPostAccountTransferCreate.fromJson(
+              {'recipient_email': 'alice@example.com'}),
         ),
       );
     });
 
     test('imagesPostAccountTransferDecline', () async {
-      await images_methods.imagesPostAccountTransferDecline(config, imageId: 62137902, transferId: 3164444);
+      await images_methods.imagesPostAccountTransferDecline(config,
+          imageId: 62137902, transferId: 3164444);
     });
 
-    test('imagesPostAccountTransferDecline answers 400 with its declared error body', () async {
-      final example = MethodExample('images_post_account_transfer_decline', '400');
+    test(
+        'imagesPostAccountTransferDecline answers 400 with its declared error body',
+        () async {
+      final example =
+          MethodExample('images_post_account_transfer_decline', '400');
       await example.expectError(
         400,
-        () => images_methods.imagesPostAccountTransferDecline(config, imageId: 62137902, transferId: 3164444),
+        () => images_methods.imagesPostAccountTransferDecline(config,
+            imageId: 62137902, transferId: 3164444),
       );
     });
 

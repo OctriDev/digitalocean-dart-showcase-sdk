@@ -11,15 +11,19 @@ class ExistingAlert implements SdkJsonModel {
   ExistingAlert Function({Alert? alert}) get copyWith => _copyWith;
 
   ExistingAlert _copyWith({Object? alert = sdkOmittedValue}) => ExistingAlert(
-    alert: identical(alert, sdkOmittedValue) ? this.alert : alert as Alert?,
-  );
+        alert: identical(alert, sdkOmittedValue) ? this.alert : alert as Alert?,
+      );
 
-  factory ExistingAlert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingAlert(
-    alert: json['alert'] != null ? Alert.fromJson(json['alert'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ExistingAlert.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExistingAlert(
+        alert: json['alert'] != null
+            ? Alert.fromJson(json['alert'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (alert case final value?) 'alert': value.toJson(),
-  };
+        if (alert case final value?) 'alert': value.toJson(),
+      };
 }

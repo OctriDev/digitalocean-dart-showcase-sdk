@@ -8,7 +8,8 @@ class ListAlertInstancesResponse implements SdkJsonModel {
   final PageLinks? links;
   final MetaProperties meta;
 
-  const ListAlertInstancesResponse({this.alertInstances, this.links, required this.meta});
+  const ListAlertInstancesResponse(
+      {this.alertInstances, this.links, required this.meta});
 
   ListAlertInstancesResponse Function({
     List<AlertInstance>? alertInstances,
@@ -20,32 +21,48 @@ class ListAlertInstancesResponse implements SdkJsonModel {
     Object? alertInstances = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ListAlertInstancesResponse(
-    alertInstances: identical(
-      alertInstances,
-      sdkOmittedValue,
-    ) ? this.alertInstances : alertInstances as List<AlertInstance>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      ListAlertInstancesResponse(
+        alertInstances: identical(
+          alertInstances,
+          sdkOmittedValue,
+        )
+            ? this.alertInstances
+            : alertInstances as List<AlertInstance>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory ListAlertInstancesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAlertInstancesResponse(
-    alertInstances: (json['alert_instances'] as List?)?.map(
-      (e) => AlertInstance.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory ListAlertInstancesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListAlertInstancesResponse(
+            alertInstances: (json['alert_instances'] as List?)
+                ?.map((e) => AlertInstance.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (alertInstances case final value?) 'alert_instances': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (alertInstances case final value?)
+          'alert_instances': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class ListAlertRules implements SdkJsonModel {
@@ -53,23 +70,31 @@ class ListAlertRules implements SdkJsonModel {
 
   const ListAlertRules({required this.alertRules});
 
-  ListAlertRules Function({List<AlertRule> alertRules}) get copyWith => _copyWith;
+  ListAlertRules Function({List<AlertRule> alertRules}) get copyWith =>
+      _copyWith;
 
-  ListAlertRules _copyWith({Object? alertRules = sdkOmittedValue}) => ListAlertRules(
-    alertRules: identical(alertRules, sdkOmittedValue) ? this.alertRules : alertRules as List<AlertRule>,
-  );
+  ListAlertRules _copyWith({Object? alertRules = sdkOmittedValue}) =>
+      ListAlertRules(
+        alertRules: identical(alertRules, sdkOmittedValue)
+            ? this.alertRules
+            : alertRules as List<AlertRule>,
+      );
 
-  factory ListAlertRules.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListAlertRules(
-    alertRules: sdkRequired<List<AlertRule>>(
-      (json['alert_rules'] as List?)?.map((e) => AlertRule.fromJson(e as Map<String, dynamic>)).toList(),
-      'alert_rules',
-    ),
-  ), json);
+  factory ListAlertRules.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ListAlertRules(
+        alertRules: sdkRequired<List<AlertRule>>(
+          (json['alert_rules'] as List?)
+              ?.map((e) => AlertRule.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'alert_rules',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'alert_rules': alertRules.map((item) => item.toJson()).toList(),
-  };
+        'alert_rules': alertRules.map((item) => item.toJson()).toList(),
+      };
 }
 
 class ListNotificationChannels implements SdkJsonModel {
@@ -77,26 +102,37 @@ class ListNotificationChannels implements SdkJsonModel {
 
   const ListNotificationChannels({required this.notificationChannels});
 
-  ListNotificationChannels Function({List<NotificationChannel> notificationChannels}) get copyWith => _copyWith;
+  ListNotificationChannels Function(
+          {List<NotificationChannel> notificationChannels})
+      get copyWith => _copyWith;
 
-  ListNotificationChannels _copyWith({Object? notificationChannels = sdkOmittedValue}) => ListNotificationChannels(
-    notificationChannels: identical(
-      notificationChannels,
-      sdkOmittedValue,
-    ) ? this.notificationChannels : notificationChannels as List<NotificationChannel>,
-  );
+  ListNotificationChannels _copyWith(
+          {Object? notificationChannels = sdkOmittedValue}) =>
+      ListNotificationChannels(
+        notificationChannels: identical(
+          notificationChannels,
+          sdkOmittedValue,
+        )
+            ? this.notificationChannels
+            : notificationChannels as List<NotificationChannel>,
+      );
 
-  factory ListNotificationChannels.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListNotificationChannels(
-    notificationChannels: sdkRequired<List<NotificationChannel>>(
-      (json['notification_channels'] as List?)?.map(
-        (e) => NotificationChannel.fromJson(e as Map<String, dynamic>)
-      ).toList(),
-      'notification_channels',
-    ),
-  ), json);
+  factory ListNotificationChannels.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ListNotificationChannels(
+            notificationChannels: sdkRequired<List<NotificationChannel>>(
+              (json['notification_channels'] as List?)
+                  ?.map((e) =>
+                      NotificationChannel.fromJson(e as Map<String, dynamic>))
+                  .toList(),
+              'notification_channels',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'notification_channels': notificationChannels.map((item) => item.toJson()).toList(),
-  };
+        'notification_channels':
+            notificationChannels.map((item) => item.toJson()).toList(),
+      };
 }

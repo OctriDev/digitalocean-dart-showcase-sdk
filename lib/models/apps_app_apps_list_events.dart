@@ -9,21 +9,36 @@ class AppEvents implements SdkJsonModel {
 
   const AppEvents({this.events, this.links});
 
-  AppEvents Function({List<AppEvent>? events, PageLinks? links}) get copyWith => _copyWith;
+  AppEvents Function({List<AppEvent>? events, PageLinks? links}) get copyWith =>
+      _copyWith;
 
-  AppEvents _copyWith({Object? events = sdkOmittedValue, Object? links = sdkOmittedValue}) => AppEvents(
-    events: identical(events, sdkOmittedValue) ? this.events : events as List<AppEvent>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-  );
+  AppEvents _copyWith(
+          {Object? events = sdkOmittedValue,
+          Object? links = sdkOmittedValue}) =>
+      AppEvents(
+        events: identical(events, sdkOmittedValue)
+            ? this.events
+            : events as List<AppEvent>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+      );
 
-  factory AppEvents.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppEvents(
-    events: (json['events'] as List?)?.map((e) => AppEvent.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-  ), json);
+  factory AppEvents.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppEvents(
+        events: (json['events'] as List?)
+            ?.map((e) => AppEvent.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        links: json['links'] != null
+            ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (events case final value?) 'events': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-  };
+        if (events case final value?)
+          'events': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+      };
 }

@@ -6,17 +6,21 @@ part of 'agent_platform_api_api_update.dart';
 /// Request to update custom model metadata (public)
 class ApiUpdateCustomModelMetadataInputPublic implements SdkJsonModel {
   final String? description;
+
   /// Optional new input modalities for the model (replaces existing list when non-empty).
   /// Spaces-imported models only.
   final List<String>? inputModalities;
   final String? license;
   final String? name;
+
   /// Optional new output modalities for the model (replaces existing list when non-empty).
   /// Spaces-imported models only.
   final List<String>? outputModalities;
   final String? parameters;
+
   /// User-defined tags for organizing models
   final CustomModelTags? tags;
+
   /// UUID of the custom model to update
   final String? uuid;
 
@@ -51,46 +55,68 @@ class ApiUpdateCustomModelMetadataInputPublic implements SdkJsonModel {
     Object? parameters = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
     Object? uuid = sdkOmittedValue,
-  }) => ApiUpdateCustomModelMetadataInputPublic(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    inputModalities: identical(
-      inputModalities,
-      sdkOmittedValue,
-    ) ? this.inputModalities : inputModalities as List<String>?,
-    license: identical(license, sdkOmittedValue) ? this.license : license as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    outputModalities: identical(
-      outputModalities,
-      sdkOmittedValue,
-    ) ? this.outputModalities : outputModalities as List<String>?,
-    parameters: identical(parameters, sdkOmittedValue) ? this.parameters : parameters as String?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as CustomModelTags?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-  );
+  }) =>
+      ApiUpdateCustomModelMetadataInputPublic(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        inputModalities: identical(
+          inputModalities,
+          sdkOmittedValue,
+        )
+            ? this.inputModalities
+            : inputModalities as List<String>?,
+        license: identical(license, sdkOmittedValue)
+            ? this.license
+            : license as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        outputModalities: identical(
+          outputModalities,
+          sdkOmittedValue,
+        )
+            ? this.outputModalities
+            : outputModalities as List<String>?,
+        parameters: identical(parameters, sdkOmittedValue)
+            ? this.parameters
+            : parameters as String?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as CustomModelTags?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+      );
 
-  factory ApiUpdateCustomModelMetadataInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateCustomModelMetadataInputPublic(
-    description: json['description'] as String?,
-    inputModalities: (json['input_modalities'] as List?)?.map((e) => e as String).toList(),
-    license: json['license'] as String?,
-    name: json['name'] as String?,
-    outputModalities: (json['output_modalities'] as List?)?.map((e) => e as String).toList(),
-    parameters: json['parameters'] as String?,
-    tags: json['tags'] != null ? CustomModelTags.fromJson(json['tags'] as Map<String, dynamic>) : null,
-    uuid: json['uuid'] as String?,
-  ), json);
+  factory ApiUpdateCustomModelMetadataInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateCustomModelMetadataInputPublic(
+            description: json['description'] as String?,
+            inputModalities: (json['input_modalities'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            license: json['license'] as String?,
+            name: json['name'] as String?,
+            outputModalities: (json['output_modalities'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+            parameters: json['parameters'] as String?,
+            tags: json['tags'] != null
+                ? CustomModelTags.fromJson(json['tags'] as Map<String, dynamic>)
+                : null,
+            uuid: json['uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-    if (inputModalities case final value?) 'input_modalities': value,
-    if (license case final value?) 'license': value,
-    if (name case final value?) 'name': value,
-    if (outputModalities case final value?) 'output_modalities': value,
-    if (parameters case final value?) 'parameters': value,
-    if (tags case final value?) 'tags': value.toJson(),
-    if (uuid case final value?) 'uuid': value,
-  };
+        if (description case final value?) 'description': value,
+        if (inputModalities case final value?) 'input_modalities': value,
+        if (license case final value?) 'license': value,
+        if (name case final value?) 'name': value,
+        if (outputModalities case final value?) 'output_modalities': value,
+        if (parameters case final value?) 'parameters': value,
+        if (tags case final value?) 'tags': value.toJson(),
+        if (uuid case final value?) 'uuid': value,
+      };
 }
 
 /// Response containing the updated custom model (public)
@@ -100,21 +126,29 @@ class ApiUpdateCustomModelMetadataOutputPublic implements SdkJsonModel {
 
   const ApiUpdateCustomModelMetadataOutputPublic({this.model});
 
-  ApiUpdateCustomModelMetadataOutputPublic Function({ApiCustomModel? model}) get copyWith => _copyWith;
+  ApiUpdateCustomModelMetadataOutputPublic Function({ApiCustomModel? model})
+      get copyWith => _copyWith;
 
   ApiUpdateCustomModelMetadataOutputPublic _copyWith(
-    {Object? model = sdkOmittedValue}
-  ) => ApiUpdateCustomModelMetadataOutputPublic(
-    model: identical(model, sdkOmittedValue) ? this.model : model as ApiCustomModel?,
-  );
+          {Object? model = sdkOmittedValue}) =>
+      ApiUpdateCustomModelMetadataOutputPublic(
+        model: identical(model, sdkOmittedValue)
+            ? this.model
+            : model as ApiCustomModel?,
+      );
 
-  factory ApiUpdateCustomModelMetadataOutputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateCustomModelMetadataOutputPublic(
-    model: json['model'] != null ? ApiCustomModel.fromJson(json['model'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiUpdateCustomModelMetadataOutputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateCustomModelMetadataOutputPublic(
+            model: json['model'] != null
+                ? ApiCustomModel.fromJson(json['model'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (model case final value?) 'model': value.toJson(),
-  };
+        if (model case final value?) 'model': value.toJson(),
+      };
 }

@@ -10,40 +10,54 @@ class OpensearchConfigRequestCredentials implements SdkJsonModel {
 
   const OpensearchConfigRequestCredentials({this.username, this.password});
 
-  OpensearchConfigRequestCredentials Function({String? username, String? password}) get copyWith => _copyWith;
+  OpensearchConfigRequestCredentials Function(
+      {String? username, String? password}) get copyWith => _copyWith;
 
   OpensearchConfigRequestCredentials _copyWith({
     Object? username = sdkOmittedValue,
     Object? password = sdkOmittedValue,
-  }) => OpensearchConfigRequestCredentials(
-    username: identical(username, sdkOmittedValue) ? this.username : username as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-  );
+  }) =>
+      OpensearchConfigRequestCredentials(
+        username: identical(username, sdkOmittedValue)
+            ? this.username
+            : username as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+      );
 
-  factory OpensearchConfigRequestCredentials.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(OpensearchConfigRequestCredentials(
-    username: json['username'] as String?,
-    password: json['password'] as String?,
-  ), json);
+  factory OpensearchConfigRequestCredentials.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OpensearchConfigRequestCredentials(
+            username: json['username'] as String?,
+            password: json['password'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (username case final value?) 'username': value,
-    if (password case final value?) 'password': value,
-  };
+        if (username case final value?) 'username': value,
+        if (password case final value?) 'password': value,
+      };
 }
 
 class OpensearchConfigRequest implements SdkJsonModel {
   /// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
   final OpensearchConfigRequestCredentials? credentials;
+
   /// host of the OpenSearch cluster
   final String endpoint;
+
   /// A unique identifier for a managed OpenSearch cluster.
   final String? clusterUuid;
+
   /// Name of a managed OpenSearch cluster.
   final String? clusterName;
+
   /// OpenSearch index to send logs to.
   final String? indexName;
+
   /// Number of days to retain logs in an OpenSearch cluster.
   final int? retentionDays;
 
@@ -72,36 +86,54 @@ class OpensearchConfigRequest implements SdkJsonModel {
     Object? clusterName = sdkOmittedValue,
     Object? indexName = sdkOmittedValue,
     Object? retentionDays = sdkOmittedValue,
-  }) => OpensearchConfigRequest(
-    credentials: identical(
-      credentials,
-      sdkOmittedValue,
-    ) ? this.credentials : credentials as OpensearchConfigRequestCredentials?,
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String,
-    clusterUuid: identical(clusterUuid, sdkOmittedValue) ? this.clusterUuid : clusterUuid as String?,
-    clusterName: identical(clusterName, sdkOmittedValue) ? this.clusterName : clusterName as String?,
-    indexName: identical(indexName, sdkOmittedValue) ? this.indexName : indexName as String?,
-    retentionDays: identical(retentionDays, sdkOmittedValue) ? this.retentionDays : retentionDays as int?,
-  );
+  }) =>
+      OpensearchConfigRequest(
+        credentials: identical(
+          credentials,
+          sdkOmittedValue,
+        )
+            ? this.credentials
+            : credentials as OpensearchConfigRequestCredentials?,
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String,
+        clusterUuid: identical(clusterUuid, sdkOmittedValue)
+            ? this.clusterUuid
+            : clusterUuid as String?,
+        clusterName: identical(clusterName, sdkOmittedValue)
+            ? this.clusterName
+            : clusterName as String?,
+        indexName: identical(indexName, sdkOmittedValue)
+            ? this.indexName
+            : indexName as String?,
+        retentionDays: identical(retentionDays, sdkOmittedValue)
+            ? this.retentionDays
+            : retentionDays as int?,
+      );
 
-  factory OpensearchConfigRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OpensearchConfigRequest(
-    credentials: json['credentials'] != null ? OpensearchConfigRequestCredentials.fromJson(
-      json['credentials'] as Map<String, dynamic>
-    ) : null,
-    endpoint: sdkRequired<String>(json['endpoint'] as String?, 'endpoint'),
-    clusterUuid: json['cluster_uuid'] as String?,
-    clusterName: json['cluster_name'] as String?,
-    indexName: json['index_name'] as String?,
-    retentionDays: (json['retention_days'] as num?)?.toInt(),
-  ), json);
+  factory OpensearchConfigRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OpensearchConfigRequest(
+            credentials: json['credentials'] != null
+                ? OpensearchConfigRequestCredentials.fromJson(
+                    json['credentials'] as Map<String, dynamic>)
+                : null,
+            endpoint:
+                sdkRequired<String>(json['endpoint'] as String?, 'endpoint'),
+            clusterUuid: json['cluster_uuid'] as String?,
+            clusterName: json['cluster_name'] as String?,
+            indexName: json['index_name'] as String?,
+            retentionDays: (json['retention_days'] as num?)?.toInt(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (credentials case final value?) 'credentials': value.toJson(),
-    'endpoint': endpoint,
-    if (clusterUuid case final value?) 'cluster_uuid': value,
-    if (clusterName case final value?) 'cluster_name': value,
-    if (indexName case final value?) 'index_name': value,
-    if (retentionDays case final value?) 'retention_days': value,
-  };
+        if (credentials case final value?) 'credentials': value.toJson(),
+        'endpoint': endpoint,
+        if (clusterUuid case final value?) 'cluster_uuid': value,
+        if (clusterName case final value?) 'cluster_name': value,
+        if (indexName case final value?) 'index_name': value,
+        if (retentionDays case final value?) 'retention_days': value,
+      };
 }

@@ -20,33 +20,41 @@ class AppsDedicatedEgressIp implements SdkJsonModel {
     Object? ip = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? status = sdkOmittedValue,
-  }) => AppsDedicatedEgressIp(
-    ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as AppsDedicatedEgressIpStatus?,
-  );
+  }) =>
+      AppsDedicatedEgressIp(
+        ip: identical(ip, sdkOmittedValue) ? this.ip : ip as String?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as AppsDedicatedEgressIpStatus?,
+      );
 
-  factory AppsDedicatedEgressIp.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsDedicatedEgressIp(
-    ip: json['ip'] as String?,
-    id: json['id'] as String?,
-    status: json['status'] != null ? AppsDedicatedEgressIpStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory AppsDedicatedEgressIp.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsDedicatedEgressIp(
+            ip: json['ip'] as String?,
+            id: json['id'] as String?,
+            status: json['status'] != null
+                ? AppsDedicatedEgressIpStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (ip case final value?) 'ip': value,
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (ip case final value?) 'ip': value,
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+      };
 }
 
 final class AppsDedicatedEgressIpStatus {
-
   final String value;
 
   const AppsDedicatedEgressIpStatus._(this.value);
 
-  factory AppsDedicatedEgressIpStatus.fromJson(String value) => AppsDedicatedEgressIpStatus._(value);
+  factory AppsDedicatedEgressIpStatus.fromJson(String value) =>
+      AppsDedicatedEgressIpStatus._(value);
 
   static const unknown = AppsDedicatedEgressIpStatus._('UNKNOWN');
   static const assigning = AppsDedicatedEgressIpStatus._('ASSIGNING');
@@ -55,10 +63,13 @@ final class AppsDedicatedEgressIpStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsDedicatedEgressIpStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsDedicatedEgressIpStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

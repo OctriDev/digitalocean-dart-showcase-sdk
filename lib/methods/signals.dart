@@ -22,14 +22,16 @@ Future<ListConsents> signalsListConsents(ClientConfig config,
           config: config,
           query: {'source': source},
           operationId: 'signalsListConsents',
-          fromJsonRaw: (value) => ListConsents.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListConsents.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -54,14 +56,16 @@ Future<UpdateTeamConsentResponse> signalsUpdateTeamConsent(ClientConfig config,
           query: {'source': source},
           body: {'enabled': enabled},
           operationId: 'signalsUpdateTeamConsent',
-          fromJsonRaw: (value) => UpdateTeamConsentResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdateTeamConsentResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -81,16 +85,17 @@ Future<AgentConsent> signalsGetConsent(ClientConfig config,
           'GET', '/v1/consent/${SdkUtils.pathSegment('agent_id', agentId)}',
           config: config,
           operationId: 'signalsGetConsent',
-          fromJsonRaw: (value) => AgentConsent.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              AgentConsent.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -112,7 +117,8 @@ Future<UpdateConsentResponse> signalsUpdateConsent(ClientConfig config,
           config: config,
           body: {'enabled': enabled},
           operationId: 'signalsUpdateConsent',
-          fromJsonRaw: (value) => UpdateConsentResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              UpdateConsentResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -120,7 +126,8 @@ Future<UpdateConsentResponse> signalsUpdateConsent(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -139,15 +146,15 @@ Future<UpdateConsentResponse> signalsUpdateConsent(ClientConfig config,
 ///   3339).
 /// [signalType] Filter results by signal type. Use the export options endpoint
 ///   to list available signal types.
-Future<ListSessionsResponseResponse>
-    signalsListAgentSessions(ClientConfig config,
-        {required String agentId,
-        int? limit,
-        String? after,
-        String? startTime,
-        String? endTime,
-        String? signalType,
-        RequestOptions? requestOptions}) async {
+Future<ListSessionsResponseResponse> signalsListAgentSessions(
+    ClientConfig config,
+    {required String agentId,
+    int? limit,
+    String? after,
+    String? startTime,
+    String? endTime,
+    String? signalType,
+    RequestOptions? requestOptions}) async {
   sdkValidateUuid('agent_id', agentId);
   if (limit != null) {
     validateRange('limit', limit, min: 1, max: 100);
@@ -159,7 +166,8 @@ Future<ListSessionsResponseResponse>
     sdkValidateDateTime('end_time', endTime);
   }
 
-  return (await sdkRequest<ListSessionsResponseResponse>('GET',
+  return (await sdkRequest<ListSessionsResponseResponse>(
+          'GET',
           '/v1/signals/agents/${SdkUtils.pathSegment('agent_id', agentId)}'
               '/sessions',
           config: config,
@@ -171,14 +179,16 @@ Future<ListSessionsResponseResponse>
             'signal_type': signalType
           },
           operationId: 'signalsListAgentSessions',
-          fromJsonRaw: (value) => ListSessionsResponseResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) => ListSessionsResponseResponse.fromJson(
+              value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -216,7 +226,8 @@ Future<ListDialoguesResponse> signalsListSessionDialogues(ClientConfig config,
     sdkValidateDateTime('end_time', endTime);
   }
 
-  return (await sdkRequest<ListDialoguesResponse>('GET',
+  return (await sdkRequest<ListDialoguesResponse>(
+          'GET',
           '/v1/signals/sessions'
               '/${SdkUtils.pathSegment('session_id', sessionId)}/dialogues',
           config: config,
@@ -228,14 +239,16 @@ Future<ListDialoguesResponse> signalsListSessionDialogues(ClientConfig config,
             'signal_type': signalType
           },
           operationId: 'signalsListSessionDialogues',
-          fromJsonRaw: (value) => ListDialoguesResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListDialoguesResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -256,13 +269,15 @@ Future<ListExportsResponse> signalsListExports(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after},
           operationId: 'signalsListExports',
-          fromJsonRaw: (value) => ListExportsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListExportsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -316,7 +331,8 @@ Future<ExportJob> signalsCreateExport(ClientConfig config,
             'end_time': SdkUtils.optional(endTime)
           },
           operationId: 'signalsCreateExport',
-          fromJsonRaw: (value) => ExportJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExportJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -324,7 +340,8 @@ Future<ExportJob> signalsCreateExport(ClientConfig config,
             '422': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -337,14 +354,15 @@ Future<ExportOptions> signalsGetExportOptions(ClientConfig config,
   return (await sdkRequest<ExportOptions>('GET', '/v1/signals/exports/options',
           config: config,
           operationId: 'signalsGetExportOptions',
-          fromJsonRaw: (value) => ExportOptions.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExportOptions.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -359,15 +377,16 @@ Future<ExportJob> signalsGetExport(ClientConfig config,
           '/v1/signals/exports/${SdkUtils.pathSegment('export_id', exportId)}',
           config: config,
           operationId: 'signalsGetExport',
-          fromJsonRaw: (value) => ExportJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExportJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -380,20 +399,22 @@ Future<ExportDownload> signalsGetExportDownload(ClientConfig config,
     {required String exportId, RequestOptions? requestOptions}) async {
   sdkValidateUuid('export_id', exportId);
 
-  return (await sdkRequest<ExportDownload>('GET',
+  return (await sdkRequest<ExportDownload>(
+          'GET',
           '/v1/signals/exports/${SdkUtils.pathSegment('export_id', exportId)}'
               '/download',
           config: config,
           operationId: 'signalsGetExportDownload',
-          fromJsonRaw: (value) => ExportDownload.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ExportDownload.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }
 
@@ -414,14 +435,16 @@ Future<ListDeletionsResponse> signalsListDeletions(ClientConfig config,
           config: config,
           query: {'limit': limit, 'after': after},
           operationId: 'signalsListDeletions',
-          fromJsonRaw: (value) => ListDeletionsResponse.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              ListDeletionsResponse.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -470,7 +493,8 @@ Future<DeletionJob> signalsCreateDeletion(ClientConfig config,
             'agent_id': SdkUtils.optional(agentId)
           },
           operationId: 'signalsCreateDeletion',
-          fromJsonRaw: (value) => DeletionJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletionJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
             '400': (value) => ApiError.fromJson(value as Map<String, dynamic>),
@@ -479,7 +503,8 @@ Future<DeletionJob> signalsCreateDeletion(ClientConfig config,
             '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
             '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+            'default': (value) =>
+                ApiError.fromJson(value as Map<String, dynamic>),
           }))
       .data;
 }
@@ -489,19 +514,21 @@ Future<DeletionJob> signalsCreateDeletion(ClientConfig config,
 /// [deletionId] A unique identifier for a data deletion job.
 Future<DeletionJob> signalsGetDeletion(ClientConfig config,
     {required String deletionId, RequestOptions? requestOptions}) async {
-  return (await sdkRequest<DeletionJob>('GET',
+  return (await sdkRequest<DeletionJob>(
+          'GET',
           '/v1/signals/deletions'
               '/${SdkUtils.pathSegment('deletion_id', deletionId)}',
           config: config,
           operationId: 'signalsGetDeletion',
-          fromJsonRaw: (value) => DeletionJob.fromJson(value as Map<String, dynamic>),
+          fromJsonRaw: (value) =>
+              DeletionJob.fromJson(value as Map<String, dynamic>),
           options: requestOptions,
           errors: {
-            '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-            'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
-          }))
+        '401': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '404': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '429': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        '500': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+        'default': (value) => ApiError.fromJson(value as Map<String, dynamic>),
+      }))
       .data;
 }

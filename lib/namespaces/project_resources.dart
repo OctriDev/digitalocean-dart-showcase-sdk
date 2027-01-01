@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class ProjectResourcesNamespace {
   final ClientConfig _config;
   ProjectResourcesNamespace(ClientConfig config) : _config = config;
+
   /// To list all your resources in a project, send a GET request to `/v2/projects/$PROJECT_ID/resources`. This endpoint
   /// will only return resources that you are authorized to see. For example, to see Droplets in a project, include the
   /// `droplet:read` scope.
@@ -44,7 +45,8 @@ class ProjectResourcesNamespace {
   /// `droplet:read` scope.
   Future<ResourcesList> projectsListResourcesDefault(
       {RequestOptions? requestOptions}) async {
-    return project_resources_methods.projectsListResourcesDefault(_config, requestOptions: requestOptions);
+    return project_resources_methods.projectsListResourcesDefault(_config,
+        requestOptions: requestOptions);
   }
 
   /// To assign resources to your default project, send a POST request to `/v2/projects/default/resources`. You must
@@ -59,5 +61,4 @@ class ProjectResourcesNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

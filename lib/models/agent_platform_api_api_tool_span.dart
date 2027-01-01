@@ -11,21 +11,33 @@ class ApiToolSpan implements SdkJsonModel {
 
   const ApiToolSpan({this.common, this.toolCallId});
 
-  ApiToolSpan Function({ApiSpanCommon? common, String? toolCallId}) get copyWith => _copyWith;
+  ApiToolSpan Function({ApiSpanCommon? common, String? toolCallId})
+      get copyWith => _copyWith;
 
-  ApiToolSpan _copyWith({Object? common = sdkOmittedValue, Object? toolCallId = sdkOmittedValue}) => ApiToolSpan(
-    common: identical(common, sdkOmittedValue) ? this.common : common as ApiSpanCommon?,
-    toolCallId: identical(toolCallId, sdkOmittedValue) ? this.toolCallId : toolCallId as String?,
-  );
+  ApiToolSpan _copyWith(
+          {Object? common = sdkOmittedValue,
+          Object? toolCallId = sdkOmittedValue}) =>
+      ApiToolSpan(
+        common: identical(common, sdkOmittedValue)
+            ? this.common
+            : common as ApiSpanCommon?,
+        toolCallId: identical(toolCallId, sdkOmittedValue)
+            ? this.toolCallId
+            : toolCallId as String?,
+      );
 
-  factory ApiToolSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiToolSpan(
-    common: json['common'] != null ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>) : null,
-    toolCallId: json['tool_call_id'] as String?,
-  ), json);
+  factory ApiToolSpan.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ApiToolSpan(
+        common: json['common'] != null
+            ? ApiSpanCommon.fromJson(json['common'] as Map<String, dynamic>)
+            : null,
+        toolCallId: json['tool_call_id'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (common case final value?) 'common': value.toJson(),
-    if (toolCallId case final value?) 'tool_call_id': value,
-  };
+        if (common case final value?) 'common': value.toJson(),
+        if (toolCallId case final value?) 'tool_call_id': value,
+      };
 }

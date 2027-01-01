@@ -11,36 +11,44 @@ part of 'shared.dart';
 class Kernel implements SdkJsonModel {
   /// A unique number used to identify and reference a specific kernel.
   final int? id;
+
   /// The display name of the kernel. This is shown in the web UI and is generally a descriptive title for the kernel in
   /// question.
   final String? name;
+
   /// A standard kernel version string representing the version, patch, and release information.
   final String? version;
 
   const Kernel({this.id, this.name, this.version});
 
-  Kernel Function({int? id, String? name, String? version}) get copyWith => _copyWith;
+  Kernel Function({int? id, String? name, String? version}) get copyWith =>
+      _copyWith;
 
   Kernel _copyWith({
     Object? id = sdkOmittedValue,
     Object? name = sdkOmittedValue,
     Object? version = sdkOmittedValue,
-  }) => Kernel(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-  );
+  }) =>
+      Kernel(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+      );
 
-  factory Kernel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Kernel(
-    id: (json['id'] as num?)?.toInt(),
-    name: json['name'] as String?,
-    version: json['version'] as String?,
-  ), json);
+  factory Kernel.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Kernel(
+        id: (json['id'] as num?)?.toInt(),
+        name: json['name'] as String?,
+        version: json['version'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (version case final value?) 'version': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (version case final value?) 'version': value,
+      };
 }

@@ -6,12 +6,15 @@ part of 'database.dart';
 class DatabaseKafkaSchemaCreate implements SdkJsonModel {
   /// The name of the schema subject.
   final String? subjectName;
+
   /// The type of the schema.
   final DatabaseKafkaSchemaCreateSchemaType? schemaType;
+
   /// The schema definition in the specified format.
   final String? schema;
 
-  const DatabaseKafkaSchemaCreate({this.subjectName, this.schemaType, this.schema});
+  const DatabaseKafkaSchemaCreate(
+      {this.subjectName, this.schemaType, this.schema});
 
   DatabaseKafkaSchemaCreate Function({
     String? subjectName,
@@ -23,27 +26,38 @@ class DatabaseKafkaSchemaCreate implements SdkJsonModel {
     Object? subjectName = sdkOmittedValue,
     Object? schemaType = sdkOmittedValue,
     Object? schema = sdkOmittedValue,
-  }) => DatabaseKafkaSchemaCreate(
-    subjectName: identical(subjectName, sdkOmittedValue) ? this.subjectName : subjectName as String?,
-    schemaType: identical(
-      schemaType,
-      sdkOmittedValue,
-    ) ? this.schemaType : schemaType as DatabaseKafkaSchemaCreateSchemaType?,
-    schema: identical(schema, sdkOmittedValue) ? this.schema : schema as String?,
-  );
+  }) =>
+      DatabaseKafkaSchemaCreate(
+        subjectName: identical(subjectName, sdkOmittedValue)
+            ? this.subjectName
+            : subjectName as String?,
+        schemaType: identical(
+          schemaType,
+          sdkOmittedValue,
+        )
+            ? this.schemaType
+            : schemaType as DatabaseKafkaSchemaCreateSchemaType?,
+        schema: identical(schema, sdkOmittedValue)
+            ? this.schema
+            : schema as String?,
+      );
 
-  factory DatabaseKafkaSchemaCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(DatabaseKafkaSchemaCreate(
-    subjectName: json['subject_name'] as String?,
-    schemaType: json['schema_type'] != null
-      ? DatabaseKafkaSchemaCreateSchemaType.fromJson(json['schema_type'] as String)
-      : null,
-    schema: json['schema'] as String?,
-  ), json);
+  factory DatabaseKafkaSchemaCreate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DatabaseKafkaSchemaCreate(
+            subjectName: json['subject_name'] as String?,
+            schemaType: json['schema_type'] != null
+                ? DatabaseKafkaSchemaCreateSchemaType.fromJson(
+                    json['schema_type'] as String)
+                : null,
+            schema: json['schema'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (subjectName case final value?) 'subject_name': value,
-    if (schemaType case final value?) 'schema_type': value.toJson(),
-    if (schema case final value?) 'schema': value,
-  };
+        if (subjectName case final value?) 'subject_name': value,
+        if (schemaType case final value?) 'schema_type': value.toJson(),
+        if (schema case final value?) 'schema': value,
+      };
 }

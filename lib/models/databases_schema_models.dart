@@ -6,19 +6,25 @@ part of 'databases_schema.dart';
 class SchemaRegistryConnection implements SdkJsonModel {
   /// This is provided as a convenience and should be able to be constructed by the other attributes.
   final String? uri;
+
   /// The FQDN pointing to the schema registry connection uri.
   final String? host;
+
   /// The port on which the schema registry is listening.
   final int? port;
+
   /// The default user for the schema registry.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials` scope.
   final String? user;
+
   /// The randomly generated password for the schema registry.&lt;br&gt;&lt;br&gt;Requires `database:view_credentials`
   /// scope.
   final String? password;
+
   /// A boolean value indicating if the connection should be made over SSL.
   final bool? ssl;
 
-  const SchemaRegistryConnection({this.uri, this.host, this.port, this.user, this.password, this.ssl});
+  const SchemaRegistryConnection(
+      {this.uri, this.host, this.port, this.user, this.password, this.ssl});
 
   SchemaRegistryConnection Function({
     String? uri,
@@ -36,44 +42,47 @@ class SchemaRegistryConnection implements SdkJsonModel {
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
     Object? ssl = sdkOmittedValue,
-  }) => SchemaRegistryConnection(
-    uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-    ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
-  );
+  }) =>
+      SchemaRegistryConnection(
+        uri: identical(uri, sdkOmittedValue) ? this.uri : uri as String?,
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+        ssl: identical(ssl, sdkOmittedValue) ? this.ssl : ssl as bool?,
+      );
 
-  factory SchemaRegistryConnection.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(SchemaRegistryConnection(
-    uri: json['uri'] as String?,
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-    ssl: json['ssl'] as bool?,
-  ), json);
+  factory SchemaRegistryConnection.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          SchemaRegistryConnection(
+            uri: json['uri'] as String?,
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+            ssl: json['ssl'] as bool?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (uri case final value?) 'uri': value,
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-    if (ssl case final value?) 'ssl': value,
-  };
+        if (uri case final value?) 'uri': value,
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+        if (ssl case final value?) 'ssl': value,
+      };
 }
 
 class SchemaRegistryConnectionRequest implements SdkJsonModel {
-
   const SchemaRegistryConnectionRequest();
 
   factory SchemaRegistryConnectionRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SchemaRegistryConnectionRequest(
-  ), json);
+      sdkKeepRawJson(SchemaRegistryConnectionRequest(), json);
 
   @override
-  Map<String, dynamic> toJson() => {
-  };
+  Map<String, dynamic> toJson() => {};
 }

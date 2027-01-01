@@ -8,21 +8,30 @@ class SinglePartnerAttachmentDeleting implements SdkJsonModel {
 
   const SinglePartnerAttachmentDeleting({this.partnerAttachment});
 
-  SinglePartnerAttachmentDeleting Function({PartnerAttachment? partnerAttachment}) get copyWith => _copyWith;
+  SinglePartnerAttachmentDeleting Function(
+      {PartnerAttachment? partnerAttachment}) get copyWith => _copyWith;
 
-  SinglePartnerAttachmentDeleting _copyWith({
-    Object? partnerAttachment = sdkOmittedValue
-  }) => SinglePartnerAttachmentDeleting(
-    partnerAttachment: identical(partnerAttachment, sdkOmittedValue) ? this.partnerAttachment : partnerAttachment as PartnerAttachment?,
-  );
+  SinglePartnerAttachmentDeleting _copyWith(
+          {Object? partnerAttachment = sdkOmittedValue}) =>
+      SinglePartnerAttachmentDeleting(
+        partnerAttachment: identical(partnerAttachment, sdkOmittedValue)
+            ? this.partnerAttachment
+            : partnerAttachment as PartnerAttachment?,
+      );
 
   factory SinglePartnerAttachmentDeleting.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(SinglePartnerAttachmentDeleting(
-    partnerAttachment: json['partner_attachment'] != null ? PartnerAttachment.fromJson(json['partner_attachment'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          SinglePartnerAttachmentDeleting(
+            partnerAttachment: json['partner_attachment'] != null
+                ? PartnerAttachment.fromJson(
+                    json['partner_attachment'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (partnerAttachment case final value?) 'partner_attachment': value.toJson(),
-  };
+        if (partnerAttachment case final value?)
+          'partner_attachment': value.toJson(),
+      };
 }

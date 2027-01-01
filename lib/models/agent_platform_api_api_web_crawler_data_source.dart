@@ -7,6 +7,7 @@ part of 'agent_platform_api_api.dart';
 class ApiWebCrawlerDataSource implements SdkJsonModel {
   /// The base url to crawl.
   final String? baseUrl;
+
   /// Options for specifying how URLs found on pages should be handled.
   ///  - UNKNOWN: Default unknown value
   ///  - SCOPED: Only include the base URL.
@@ -15,12 +16,15 @@ class ApiWebCrawlerDataSource implements SdkJsonModel {
   ///  - SUBDOMAINS: Crawl the base URL and linked pages for any subdomain.
   ///  - SITEMAP: Crawl URLs discovered in the sitemap.
   final ApiCrawlingOption? crawlingOption;
+
   /// Whether to ingest and index media (images, etc.) on web pages.
   final bool? embedMedia;
+
   /// Declaring which tags to exclude in web pages while webcrawling
   final List<String>? excludeTags;
 
-  const ApiWebCrawlerDataSource({this.baseUrl, this.crawlingOption, this.embedMedia, this.excludeTags});
+  const ApiWebCrawlerDataSource(
+      {this.baseUrl, this.crawlingOption, this.embedMedia, this.excludeTags});
 
   ApiWebCrawlerDataSource Function({
     String? baseUrl,
@@ -34,30 +38,44 @@ class ApiWebCrawlerDataSource implements SdkJsonModel {
     Object? crawlingOption = sdkOmittedValue,
     Object? embedMedia = sdkOmittedValue,
     Object? excludeTags = sdkOmittedValue,
-  }) => ApiWebCrawlerDataSource(
-    baseUrl: identical(baseUrl, sdkOmittedValue) ? this.baseUrl : baseUrl as String?,
-    crawlingOption: identical(
-      crawlingOption,
-      sdkOmittedValue,
-    ) ? this.crawlingOption : crawlingOption as ApiCrawlingOption?,
-    embedMedia: identical(embedMedia, sdkOmittedValue) ? this.embedMedia : embedMedia as bool?,
-    excludeTags: identical(excludeTags, sdkOmittedValue) ? this.excludeTags : excludeTags as List<String>?,
-  );
+  }) =>
+      ApiWebCrawlerDataSource(
+        baseUrl: identical(baseUrl, sdkOmittedValue)
+            ? this.baseUrl
+            : baseUrl as String?,
+        crawlingOption: identical(
+          crawlingOption,
+          sdkOmittedValue,
+        )
+            ? this.crawlingOption
+            : crawlingOption as ApiCrawlingOption?,
+        embedMedia: identical(embedMedia, sdkOmittedValue)
+            ? this.embedMedia
+            : embedMedia as bool?,
+        excludeTags: identical(excludeTags, sdkOmittedValue)
+            ? this.excludeTags
+            : excludeTags as List<String>?,
+      );
 
-  factory ApiWebCrawlerDataSource.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiWebCrawlerDataSource(
-    baseUrl: json['base_url'] as String?,
-    crawlingOption: json['crawling_option'] != null
-      ? ApiCrawlingOption.fromJson(json['crawling_option'] as String)
-      : null,
-    embedMedia: json['embed_media'] as bool?,
-    excludeTags: (json['exclude_tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ApiWebCrawlerDataSource.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiWebCrawlerDataSource(
+            baseUrl: json['base_url'] as String?,
+            crawlingOption: json['crawling_option'] != null
+                ? ApiCrawlingOption.fromJson(json['crawling_option'] as String)
+                : null,
+            embedMedia: json['embed_media'] as bool?,
+            excludeTags: (json['exclude_tags'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (baseUrl case final value?) 'base_url': value,
-    if (crawlingOption case final value?) 'crawling_option': value.toJson(),
-    if (embedMedia case final value?) 'embed_media': value,
-    if (excludeTags case final value?) 'exclude_tags': value,
-  };
+        if (baseUrl case final value?) 'base_url': value,
+        if (crawlingOption case final value?) 'crawling_option': value.toJson(),
+        if (embedMedia case final value?) 'embed_media': value,
+        if (excludeTags case final value?) 'exclude_tags': value,
+      };
 }

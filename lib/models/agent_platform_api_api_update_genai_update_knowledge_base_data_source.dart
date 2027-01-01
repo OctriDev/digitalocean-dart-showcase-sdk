@@ -7,8 +7,10 @@ part of 'agent_platform_api_api_update.dart';
 class ApiUpdateKnowledgeBaseDataSourceInputPublic implements SdkJsonModel {
   final ApiChunkingAlgorithm? chunkingAlgorithm;
   final ApiChunkingOptions? chunkingOptions;
+
   /// Data Source ID (Path Parameter)
   final String? dataSourceUuid;
+
   /// Knowledge Base ID (Path Parameter)
   final String? knowledgeBaseUuid;
 
@@ -31,41 +33,57 @@ class ApiUpdateKnowledgeBaseDataSourceInputPublic implements SdkJsonModel {
     Object? chunkingOptions = sdkOmittedValue,
     Object? dataSourceUuid = sdkOmittedValue,
     Object? knowledgeBaseUuid = sdkOmittedValue,
-  }) => ApiUpdateKnowledgeBaseDataSourceInputPublic(
-    chunkingAlgorithm: identical(
-      chunkingAlgorithm,
-      sdkOmittedValue,
-    ) ? this.chunkingAlgorithm : chunkingAlgorithm as ApiChunkingAlgorithm?,
-    chunkingOptions: identical(
-      chunkingOptions,
-      sdkOmittedValue,
-    ) ? this.chunkingOptions : chunkingOptions as ApiChunkingOptions?,
-    dataSourceUuid: identical(dataSourceUuid, sdkOmittedValue) ? this.dataSourceUuid : dataSourceUuid as String?,
-    knowledgeBaseUuid: identical(
-      knowledgeBaseUuid,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseUuid : knowledgeBaseUuid as String?,
-  );
+  }) =>
+      ApiUpdateKnowledgeBaseDataSourceInputPublic(
+        chunkingAlgorithm: identical(
+          chunkingAlgorithm,
+          sdkOmittedValue,
+        )
+            ? this.chunkingAlgorithm
+            : chunkingAlgorithm as ApiChunkingAlgorithm?,
+        chunkingOptions: identical(
+          chunkingOptions,
+          sdkOmittedValue,
+        )
+            ? this.chunkingOptions
+            : chunkingOptions as ApiChunkingOptions?,
+        dataSourceUuid: identical(dataSourceUuid, sdkOmittedValue)
+            ? this.dataSourceUuid
+            : dataSourceUuid as String?,
+        knowledgeBaseUuid: identical(
+          knowledgeBaseUuid,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseUuid
+            : knowledgeBaseUuid as String?,
+      );
 
-  factory ApiUpdateKnowledgeBaseDataSourceInputPublic.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateKnowledgeBaseDataSourceInputPublic(
-    chunkingAlgorithm: json['chunking_algorithm'] != null
-      ? ApiChunkingAlgorithm.fromJson(json['chunking_algorithm'] as String)
-      : null,
-    chunkingOptions: json['chunking_options'] != null ? ApiChunkingOptions.fromJson(
-      json['chunking_options'] as Map<String, dynamic>
-    ) : null,
-    dataSourceUuid: json['data_source_uuid'] as String?,
-    knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
-  ), json);
+  factory ApiUpdateKnowledgeBaseDataSourceInputPublic.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateKnowledgeBaseDataSourceInputPublic(
+            chunkingAlgorithm: json['chunking_algorithm'] != null
+                ? ApiChunkingAlgorithm.fromJson(
+                    json['chunking_algorithm'] as String)
+                : null,
+            chunkingOptions: json['chunking_options'] != null
+                ? ApiChunkingOptions.fromJson(
+                    json['chunking_options'] as Map<String, dynamic>)
+                : null,
+            dataSourceUuid: json['data_source_uuid'] as String?,
+            knowledgeBaseUuid: json['knowledge_base_uuid'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (chunkingAlgorithm case final value?) 'chunking_algorithm': value.toJson(),
-    if (chunkingOptions case final value?) 'chunking_options': value.toJson(),
-    if (dataSourceUuid case final value?) 'data_source_uuid': value,
-    if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
-  };
+        if (chunkingAlgorithm case final value?)
+          'chunking_algorithm': value.toJson(),
+        if (chunkingOptions case final value?)
+          'chunking_options': value.toJson(),
+        if (dataSourceUuid case final value?) 'data_source_uuid': value,
+        if (knowledgeBaseUuid case final value?) 'knowledge_base_uuid': value,
+      };
 }
 
 /// Update a data source of a knowledge base with change in chunking algorithm/options
@@ -75,28 +93,35 @@ class ApiUpdateKnowledgeBaseDataSourceOutput implements SdkJsonModel {
 
   const ApiUpdateKnowledgeBaseDataSourceOutput({this.knowledgeBaseDataSource});
 
-  ApiUpdateKnowledgeBaseDataSourceOutput Function({
-    ApiKnowledgeBaseDataSource? knowledgeBaseDataSource
-  }) get copyWith => _copyWith;
+  ApiUpdateKnowledgeBaseDataSourceOutput Function(
+          {ApiKnowledgeBaseDataSource? knowledgeBaseDataSource})
+      get copyWith => _copyWith;
 
-  ApiUpdateKnowledgeBaseDataSourceOutput _copyWith({
-    Object? knowledgeBaseDataSource = sdkOmittedValue
-  }) => ApiUpdateKnowledgeBaseDataSourceOutput(
-    knowledgeBaseDataSource: identical(
-      knowledgeBaseDataSource,
-      sdkOmittedValue,
-    ) ? this.knowledgeBaseDataSource : knowledgeBaseDataSource as ApiKnowledgeBaseDataSource?,
-  );
+  ApiUpdateKnowledgeBaseDataSourceOutput _copyWith(
+          {Object? knowledgeBaseDataSource = sdkOmittedValue}) =>
+      ApiUpdateKnowledgeBaseDataSourceOutput(
+        knowledgeBaseDataSource: identical(
+          knowledgeBaseDataSource,
+          sdkOmittedValue,
+        )
+            ? this.knowledgeBaseDataSource
+            : knowledgeBaseDataSource as ApiKnowledgeBaseDataSource?,
+      );
 
-  factory ApiUpdateKnowledgeBaseDataSourceOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiUpdateKnowledgeBaseDataSourceOutput(
-    knowledgeBaseDataSource: json['knowledge_base_data_source'] != null ? ApiKnowledgeBaseDataSource.fromJson(
-      json['knowledge_base_data_source'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ApiUpdateKnowledgeBaseDataSourceOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiUpdateKnowledgeBaseDataSourceOutput(
+            knowledgeBaseDataSource: json['knowledge_base_data_source'] != null
+                ? ApiKnowledgeBaseDataSource.fromJson(
+                    json['knowledge_base_data_source'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (knowledgeBaseDataSource case final value?) 'knowledge_base_data_source': value.toJson(),
-  };
+        if (knowledgeBaseDataSource case final value?)
+          'knowledge_base_data_source': value.toJson(),
+      };
 }

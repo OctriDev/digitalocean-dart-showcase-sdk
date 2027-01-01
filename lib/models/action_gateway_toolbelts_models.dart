@@ -4,12 +4,12 @@
 part of 'action_gateway_toolbelts.dart';
 
 final class ToolbeltsListStatus {
-
   final String value;
 
   const ToolbeltsListStatus._(this.value);
 
-  factory ToolbeltsListStatus.fromJson(String value) => ToolbeltsListStatus._(value);
+  factory ToolbeltsListStatus.fromJson(String value) =>
+      ToolbeltsListStatus._(value);
 
   static const active = ToolbeltsListStatus._('active');
   static const deprecated = ToolbeltsListStatus._('deprecated');
@@ -17,41 +17,62 @@ final class ToolbeltsListStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ToolbeltsListStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ToolbeltsListStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// One page of your team's toolbelts.
 class ToolbeltsResponse implements SdkJsonModel {
   /// Toolbelts sorted by name.
   final List<ToolbeltSummary>? toolbelts;
+
   /// Paging applied to this response and the total number of toolbelts.
   final Pagination? pagination;
 
   const ToolbeltsResponse({this.toolbelts, this.pagination});
 
-  ToolbeltsResponse Function({List<ToolbeltSummary>? toolbelts, Pagination? pagination}) get copyWith => _copyWith;
+  ToolbeltsResponse Function(
+      {List<ToolbeltSummary>? toolbelts,
+      Pagination? pagination}) get copyWith => _copyWith;
 
   ToolbeltsResponse _copyWith({
     Object? toolbelts = sdkOmittedValue,
     Object? pagination = sdkOmittedValue,
-  }) => ToolbeltsResponse(
-    toolbelts: identical(toolbelts, sdkOmittedValue) ? this.toolbelts : toolbelts as List<ToolbeltSummary>?,
-    pagination: identical(pagination, sdkOmittedValue) ? this.pagination : pagination as Pagination?,
-  );
+  }) =>
+      ToolbeltsResponse(
+        toolbelts: identical(toolbelts, sdkOmittedValue)
+            ? this.toolbelts
+            : toolbelts as List<ToolbeltSummary>?,
+        pagination: identical(pagination, sdkOmittedValue)
+            ? this.pagination
+            : pagination as Pagination?,
+      );
 
-  factory ToolbeltsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolbeltsResponse(
-    toolbelts: (json['toolbelts'] as List?)?.map((e) => ToolbeltSummary.fromJson(e as Map<String, dynamic>)).toList(),
-    pagination: json['pagination'] != null ? Pagination.fromJson(json['pagination'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ToolbeltsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolbeltsResponse(
+            toolbelts: (json['toolbelts'] as List?)
+                ?.map(
+                    (e) => ToolbeltSummary.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pagination: json['pagination'] != null
+                ? Pagination.fromJson(
+                    json['pagination'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (toolbelts case final value?) 'toolbelts': value.map((item) => item.toJson()).toList(),
-    if (pagination case final value?) 'pagination': value.toJson(),
-  };
+        if (toolbelts case final value?)
+          'toolbelts': value.map((item) => item.toJson()).toList(),
+        if (pagination case final value?) 'pagination': value.toJson(),
+      };
 }

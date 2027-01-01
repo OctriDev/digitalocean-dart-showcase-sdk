@@ -7,18 +7,27 @@ class VolumeBaseRequest implements SdkJsonModel {
   /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers, letters and
   /// "-", up to a limit of 64 characters. The name must begin with a letter.
   final String? name;
+
   /// An optional free-form text field to describe a block storage volume.
   final String? description;
+
   /// The size of the block storage volume in GiB (1024^3). This field does not apply when creating a volume from a
   /// snapshot.
   final int? sizeGigabytes;
+
   /// A flat array of tag names as strings to be applied to the resource. Tag names may be for either existing or new
   /// tags. &lt;br&gt;&lt;br&gt;Requires `tag:create` scope.
   final List<String>? tags;
+
   /// The fields to send as null, by the names the API gives them. Any other null is left out.
   final Set<String> clear;
 
-  const VolumeBaseRequest({this.name, this.description, this.sizeGigabytes, this.tags, this.clear = const {}});
+  const VolumeBaseRequest(
+      {this.name,
+      this.description,
+      this.sizeGigabytes,
+      this.tags,
+      this.clear = const {}});
 
   VolumeBaseRequest Function({
     String? name,
@@ -32,27 +41,37 @@ class VolumeBaseRequest implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? sizeGigabytes = sdkOmittedValue,
     Object? tags = sdkOmittedValue,
-  }) => VolumeBaseRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue) ? this.sizeGigabytes : sizeGigabytes as int?,
-    tags: identical(tags, sdkOmittedValue) ? this.tags : tags as List<String>?,
-    clear: clear,
-  );
+  }) =>
+      VolumeBaseRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        sizeGigabytes: identical(sizeGigabytes, sdkOmittedValue)
+            ? this.sizeGigabytes
+            : sizeGigabytes as int?,
+        tags: identical(tags, sdkOmittedValue)
+            ? this.tags
+            : tags as List<String>?,
+        clear: clear,
+      );
 
-  factory VolumeBaseRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(VolumeBaseRequest(
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    sizeGigabytes: (json['size_gigabytes'] as num?)?.toInt(),
-    tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory VolumeBaseRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          VolumeBaseRequest(
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            sizeGigabytes: (json['size_gigabytes'] as num?)?.toInt(),
+            tags: (json['tags'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    ...sdkClearedFields(clear, const {'tags'}),
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (sizeGigabytes case final value?) 'size_gigabytes': value,
-    if (tags case final value?) 'tags': value,
-  };
+        ...sdkClearedFields(clear, const {'tags'}),
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (sizeGigabytes case final value?) 'size_gigabytes': value,
+        if (tags case final value?) 'tags': value,
+      };
 }

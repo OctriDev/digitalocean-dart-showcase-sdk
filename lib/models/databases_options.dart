@@ -6,8 +6,10 @@ part of 'databases.dart';
 class OptionsOptionsKafka implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
@@ -25,31 +27,49 @@ class OptionsOptionsKafka implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsKafka(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsKafka(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsKafka.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsKafka(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsKafka.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsKafka(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OptionsOptionsMongodb implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
@@ -67,31 +87,49 @@ class OptionsOptionsMongodb implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsMongodb(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsMongodb(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsMongodb.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsMongodb(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsMongodb.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsMongodb(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OptionsOptionsPg implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
@@ -109,31 +147,49 @@ class OptionsOptionsPg implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsPg(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsPg(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsPg.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsPg(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsPg.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsPg(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OptionsOptionsMysql implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
@@ -151,31 +207,49 @@ class OptionsOptionsMysql implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsMysql(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsMysql(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsMysql.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsMysql(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsMysql.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsMysql(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OptionsOptionsRedis implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
@@ -193,31 +267,49 @@ class OptionsOptionsRedis implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsRedis(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsRedis(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsRedis.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsRedis(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsRedis.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsRedis(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OptionsOptionsValkey implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
@@ -235,31 +327,49 @@ class OptionsOptionsValkey implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsValkey(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsValkey(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsValkey.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsValkey(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsValkey.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsValkey(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OptionsOptionsOpensearch implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
@@ -277,31 +387,49 @@ class OptionsOptionsOpensearch implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsOpensearch(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsOpensearch(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsOpensearch.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsOpensearch(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsOpensearch.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsOpensearch(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OptionsOptionsAdvancedPg implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
@@ -319,37 +447,56 @@ class OptionsOptionsAdvancedPg implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsAdvancedPg(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsAdvancedPg(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsAdvancedPg.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsAdvancedPg(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsAdvancedPg.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsAdvancedPg(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class OptionsOptionsAdvancedMysql implements SdkJsonModel {
   /// An array of strings containing the names of available regions
   final List<String>? regions;
+
   /// An array of strings containing the names of available regions
   final List<String>? versions;
+
   /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
   /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in that
   /// order).
   final List<DatabaseLayoutOption>? layouts;
 
-  const OptionsOptionsAdvancedMysql({this.regions, this.versions, this.layouts});
+  const OptionsOptionsAdvancedMysql(
+      {this.regions, this.versions, this.layouts});
 
   OptionsOptionsAdvancedMysql Function({
     List<String>? regions,
@@ -361,22 +508,38 @@ class OptionsOptionsAdvancedMysql implements SdkJsonModel {
     Object? regions = sdkOmittedValue,
     Object? versions = sdkOmittedValue,
     Object? layouts = sdkOmittedValue,
-  }) => OptionsOptionsAdvancedMysql(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<String>?,
-    versions: identical(versions, sdkOmittedValue) ? this.versions : versions as List<String>?,
-    layouts: identical(layouts, sdkOmittedValue) ? this.layouts : layouts as List<DatabaseLayoutOption>?,
-  );
+  }) =>
+      OptionsOptionsAdvancedMysql(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<String>?,
+        versions: identical(versions, sdkOmittedValue)
+            ? this.versions
+            : versions as List<String>?,
+        layouts: identical(layouts, sdkOmittedValue)
+            ? this.layouts
+            : layouts as List<DatabaseLayoutOption>?,
+      );
 
-  factory OptionsOptionsAdvancedMysql.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OptionsOptionsAdvancedMysql(
-    regions: (json['regions'] as List?)?.map((e) => e as String).toList(),
-    versions: (json['versions'] as List?)?.map((e) => e as String).toList(),
-    layouts: (json['layouts'] as List?)?.map((e) => DatabaseLayoutOption.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory OptionsOptionsAdvancedMysql.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OptionsOptionsAdvancedMysql(
+            regions:
+                (json['regions'] as List?)?.map((e) => e as String).toList(),
+            versions:
+                (json['versions'] as List?)?.map((e) => e as String).toList(),
+            layouts: (json['layouts'] as List?)
+                ?.map((e) =>
+                    DatabaseLayoutOption.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value,
-    if (versions case final value?) 'versions': value,
-    if (layouts case final value?) 'layouts': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?) 'regions': value,
+        if (versions case final value?) 'versions': value,
+        if (layouts case final value?)
+          'layouts': value.map((item) => item.toJson()).toList(),
+      };
 }

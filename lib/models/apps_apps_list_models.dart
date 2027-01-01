@@ -8,55 +8,72 @@ class AppsListAlertsResponse implements SdkJsonModel {
 
   const AppsListAlertsResponse({this.alerts});
 
-  AppsListAlertsResponse Function({List<AppAlert>? alerts}) get copyWith => _copyWith;
+  AppsListAlertsResponse Function({List<AppAlert>? alerts}) get copyWith =>
+      _copyWith;
 
-  AppsListAlertsResponse _copyWith({Object? alerts = sdkOmittedValue}) => AppsListAlertsResponse(
-    alerts: identical(alerts, sdkOmittedValue) ? this.alerts : alerts as List<AppAlert>?,
-  );
+  AppsListAlertsResponse _copyWith({Object? alerts = sdkOmittedValue}) =>
+      AppsListAlertsResponse(
+        alerts: identical(alerts, sdkOmittedValue)
+            ? this.alerts
+            : alerts as List<AppAlert>?,
+      );
 
-  factory AppsListAlertsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsListAlertsResponse(
-    alerts: (json['alerts'] as List?)?.map((e) => AppAlert.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AppsListAlertsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsListAlertsResponse(
+            alerts: (json['alerts'] as List?)
+                ?.map((e) => AppAlert.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (alerts case final value?) 'alerts': value.map((item) => item.toJson()).toList(),
-  };
+        if (alerts case final value?)
+          'alerts': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 final class AppsListDeploymentsDeploymentType {
-
   final String value;
 
   const AppsListDeploymentsDeploymentType._(this.value);
 
-  factory AppsListDeploymentsDeploymentType.fromJson(String value) => AppsListDeploymentsDeploymentType._(value);
+  factory AppsListDeploymentsDeploymentType.fromJson(String value) =>
+      AppsListDeploymentsDeploymentType._(value);
 
   static const manual = AppsListDeploymentsDeploymentType._('MANUAL');
-  static const deployOnPush = AppsListDeploymentsDeploymentType._('DEPLOY_ON_PUSH');
+  static const deployOnPush =
+      AppsListDeploymentsDeploymentType._('DEPLOY_ON_PUSH');
   static const maintenance = AppsListDeploymentsDeploymentType._('MAINTENANCE');
-  static const manualRollback = AppsListDeploymentsDeploymentType._('MANUAL_ROLLBACK');
-  static const autoRollback = AppsListDeploymentsDeploymentType._('AUTO_ROLLBACK');
-  static const updateDatabaseTrustedSources = AppsListDeploymentsDeploymentType._('UPDATE_DATABASE_TRUSTED_SOURCES');
+  static const manualRollback =
+      AppsListDeploymentsDeploymentType._('MANUAL_ROLLBACK');
+  static const autoRollback =
+      AppsListDeploymentsDeploymentType._('AUTO_ROLLBACK');
+  static const updateDatabaseTrustedSources =
+      AppsListDeploymentsDeploymentType._('UPDATE_DATABASE_TRUSTED_SOURCES');
   static const autoscaled = AppsListDeploymentsDeploymentType._('AUTOSCALED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsListDeploymentsDeploymentType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsListDeploymentsDeploymentType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class AppsListEventsEventType {
-
   final String value;
 
   const AppsListEventsEventType._(this.value);
 
-  factory AppsListEventsEventType.fromJson(String value) => AppsListEventsEventType._(value);
+  factory AppsListEventsEventType.fromJson(String value) =>
+      AppsListEventsEventType._(value);
 
   static const unknown = AppsListEventsEventType._('UNKNOWN');
   static const deployment = AppsListEventsEventType._('DEPLOYMENT');
@@ -64,19 +81,23 @@ final class AppsListEventsEventType {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is AppsListEventsEventType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is AppsListEventsEventType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 class AppsListInstanceSizesResponse implements SdkJsonModel {
   final double? discountPercent;
   final List<AppsInstanceSize>? instanceSizes;
 
-  const AppsListInstanceSizesResponse({this.discountPercent, this.instanceSizes});
+  const AppsListInstanceSizesResponse(
+      {this.discountPercent, this.instanceSizes});
 
   AppsListInstanceSizesResponse Function({
     double? discountPercent,
@@ -86,27 +107,36 @@ class AppsListInstanceSizesResponse implements SdkJsonModel {
   AppsListInstanceSizesResponse _copyWith({
     Object? discountPercent = sdkOmittedValue,
     Object? instanceSizes = sdkOmittedValue,
-  }) => AppsListInstanceSizesResponse(
-    discountPercent: identical(discountPercent, sdkOmittedValue) ? this.discountPercent : discountPercent as double?,
-    instanceSizes: identical(
-      instanceSizes,
-      sdkOmittedValue,
-    ) ? this.instanceSizes : instanceSizes as List<AppsInstanceSize>?,
-  );
+  }) =>
+      AppsListInstanceSizesResponse(
+        discountPercent: identical(discountPercent, sdkOmittedValue)
+            ? this.discountPercent
+            : discountPercent as double?,
+        instanceSizes: identical(
+          instanceSizes,
+          sdkOmittedValue,
+        )
+            ? this.instanceSizes
+            : instanceSizes as List<AppsInstanceSize>?,
+      );
 
   factory AppsListInstanceSizesResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppsListInstanceSizesResponse(
-    discountPercent: (json['discount_percent'] as num?)?.toDouble(),
-    instanceSizes: (json['instance_sizes'] as List?)?.map(
-      (e) => AppsInstanceSize.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+      sdkKeepRawJson(
+          AppsListInstanceSizesResponse(
+            discountPercent: (json['discount_percent'] as num?)?.toDouble(),
+            instanceSizes: (json['instance_sizes'] as List?)
+                ?.map(
+                    (e) => AppsInstanceSize.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (discountPercent case final value?) 'discount_percent': value,
-    if (instanceSizes case final value?) 'instance_sizes': value.map((item) => item.toJson()).toList(),
-  };
+        if (discountPercent case final value?) 'discount_percent': value,
+        if (instanceSizes case final value?)
+          'instance_sizes': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class AppsListRegionsResponse implements SdkJsonModel {
@@ -114,18 +144,28 @@ class AppsListRegionsResponse implements SdkJsonModel {
 
   const AppsListRegionsResponse({this.regions});
 
-  AppsListRegionsResponse Function({List<AppsRegion>? regions}) get copyWith => _copyWith;
+  AppsListRegionsResponse Function({List<AppsRegion>? regions}) get copyWith =>
+      _copyWith;
 
-  AppsListRegionsResponse _copyWith({Object? regions = sdkOmittedValue}) => AppsListRegionsResponse(
-    regions: identical(regions, sdkOmittedValue) ? this.regions : regions as List<AppsRegion>?,
-  );
+  AppsListRegionsResponse _copyWith({Object? regions = sdkOmittedValue}) =>
+      AppsListRegionsResponse(
+        regions: identical(regions, sdkOmittedValue)
+            ? this.regions
+            : regions as List<AppsRegion>?,
+      );
 
-  factory AppsListRegionsResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppsListRegionsResponse(
-    regions: (json['regions'] as List?)?.map((e) => AppsRegion.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AppsListRegionsResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppsListRegionsResponse(
+            regions: (json['regions'] as List?)
+                ?.map((e) => AppsRegion.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (regions case final value?) 'regions': value.map((item) => item.toJson()).toList(),
-  };
+        if (regions case final value?)
+          'regions': value.map((item) => item.toJson()).toList(),
+      };
 }

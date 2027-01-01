@@ -12,16 +12,23 @@ class ApiGetAgentOutput implements SdkJsonModel {
 
   ApiGetAgentOutput Function({ApiAgent? agent}) get copyWith => _copyWith;
 
-  ApiGetAgentOutput _copyWith({Object? agent = sdkOmittedValue}) => ApiGetAgentOutput(
-    agent: identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
-  );
+  ApiGetAgentOutput _copyWith({Object? agent = sdkOmittedValue}) =>
+      ApiGetAgentOutput(
+        agent:
+            identical(agent, sdkOmittedValue) ? this.agent : agent as ApiAgent?,
+      );
 
-  factory ApiGetAgentOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiGetAgentOutput(
-    agent: json['agent'] != null ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiGetAgentOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiGetAgentOutput(
+            agent: json['agent'] != null
+                ? ApiAgent.fromJson(json['agent'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (agent case final value?) 'agent': value.toJson(),
-  };
+        if (agent case final value?) 'agent': value.toJson(),
+      };
 }

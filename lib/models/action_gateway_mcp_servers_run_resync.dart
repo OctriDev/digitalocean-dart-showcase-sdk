@@ -7,16 +7,20 @@ part of 'action_gateway.dart';
 class ResyncMcpServerResponse implements SdkJsonModel {
   /// The server, including `syncStatus` and `syncError`.
   final McpServer? mcpServer;
+
   /// Every tool discovered on the server when discovery finished in time; empty when pending is true.
   final List<McpServerTool>? tools;
+
   /// True when discovery is still running (HTTP 202). Poll the server to see the outcome.
   final bool? pending;
+
   /// Set when discovery could not run because `user_id` has no authorized connection to this server yet. It carries the
   /// remedy — send the user to `connect_url` — so the caller acts on this response rather than parsing the server's
   /// `syncError`.
   final ConnectionAuthorization? authorization;
 
-  const ResyncMcpServerResponse({this.mcpServer, this.tools, this.pending, this.authorization});
+  const ResyncMcpServerResponse(
+      {this.mcpServer, this.tools, this.pending, this.authorization});
 
   ResyncMcpServerResponse Function({
     McpServer? mcpServer,
@@ -30,30 +34,48 @@ class ResyncMcpServerResponse implements SdkJsonModel {
     Object? tools = sdkOmittedValue,
     Object? pending = sdkOmittedValue,
     Object? authorization = sdkOmittedValue,
-  }) => ResyncMcpServerResponse(
-    mcpServer: identical(mcpServer, sdkOmittedValue) ? this.mcpServer : mcpServer as McpServer?,
-    tools: identical(tools, sdkOmittedValue) ? this.tools : tools as List<McpServerTool>?,
-    pending: identical(pending, sdkOmittedValue) ? this.pending : pending as bool?,
-    authorization: identical(
-      authorization,
-      sdkOmittedValue,
-    ) ? this.authorization : authorization as ConnectionAuthorization?,
-  );
+  }) =>
+      ResyncMcpServerResponse(
+        mcpServer: identical(mcpServer, sdkOmittedValue)
+            ? this.mcpServer
+            : mcpServer as McpServer?,
+        tools: identical(tools, sdkOmittedValue)
+            ? this.tools
+            : tools as List<McpServerTool>?,
+        pending: identical(pending, sdkOmittedValue)
+            ? this.pending
+            : pending as bool?,
+        authorization: identical(
+          authorization,
+          sdkOmittedValue,
+        )
+            ? this.authorization
+            : authorization as ConnectionAuthorization?,
+      );
 
-  factory ResyncMcpServerResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ResyncMcpServerResponse(
-    mcpServer: json['mcpServer'] != null ? McpServer.fromJson(json['mcpServer'] as Map<String, dynamic>) : null,
-    tools: (json['tools'] as List?)?.map((e) => McpServerTool.fromJson(e as Map<String, dynamic>)).toList(),
-    pending: json['pending'] as bool?,
-    authorization: json['authorization'] != null ? ConnectionAuthorization.fromJson(
-      json['authorization'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ResyncMcpServerResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ResyncMcpServerResponse(
+            mcpServer: json['mcpServer'] != null
+                ? McpServer.fromJson(json['mcpServer'] as Map<String, dynamic>)
+                : null,
+            tools: (json['tools'] as List?)
+                ?.map((e) => McpServerTool.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            pending: json['pending'] as bool?,
+            authorization: json['authorization'] != null
+                ? ConnectionAuthorization.fromJson(
+                    json['authorization'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mcpServer case final value?) 'mcpServer': value.toJson(),
-    if (tools case final value?) 'tools': value.map((item) => item.toJson()).toList(),
-    if (pending case final value?) 'pending': value,
-    if (authorization case final value?) 'authorization': value.toJson(),
-  };
+        if (mcpServer case final value?) 'mcpServer': value.toJson(),
+        if (tools case final value?)
+          'tools': value.map((item) => item.toJson()).toList(),
+        if (pending case final value?) 'pending': value,
+        if (authorization case final value?) 'authorization': value.toJson(),
+      };
 }

@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class FloatingIpActionsNamespace {
   final ClientConfig _config;
   FloatingIpActionsNamespace(ClientConfig config) : _config = config;
+
   /// To retrieve all actions that have been executed on a floating IP, send a GET request to
   /// `/v2/floating_ips/$FLOATING_IP/actions`.
   Future<FloatingIpActions> list(
@@ -49,5 +50,4 @@ class FloatingIpActionsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

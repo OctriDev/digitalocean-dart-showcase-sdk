@@ -6,10 +6,12 @@ part of '../digital_ocean.dart';
 class ReservedIpsNamespace {
   final ClientConfig _config;
   ReservedIpsNamespace(ClientConfig config) : _config = config;
+
   /// To list all of the reserved IPs available on your account, send a GET request to `/v2/reserved_ips`.
   Future<ReservedIpList> list(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return reserved_ips_methods.reservedIpsList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return reserved_ips_methods.reservedIpsList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// Creates a reserved IP and either assigns it to a Droplet or reserves it to a region. Provide `droplet_id` for a
@@ -23,13 +25,15 @@ class ReservedIpsNamespace {
   /// attribute.
   Future<ReservedIpCreated> create(
       {required ReservedIpCreate body, RequestOptions? requestOptions}) async {
-    return reserved_ips_methods.reservedIpsCreate(_config, body: body, requestOptions: requestOptions);
+    return reserved_ips_methods.reservedIpsCreate(_config,
+        body: body, requestOptions: requestOptions);
   }
 
   /// To show information about a reserved IP, send a GET request to `/v2/reserved_ips/$RESERVED_IP_ADDR`.
   Future<ReservedIpResponse> get(
       {required String reservedIp, RequestOptions? requestOptions}) async {
-    return reserved_ips_methods.reservedIpsGet(_config, reservedIp: reservedIp, requestOptions: requestOptions);
+    return reserved_ips_methods.reservedIpsGet(_config,
+        reservedIp: reservedIp, requestOptions: requestOptions);
   }
 
   /// To delete a reserved IP and remove it from your account, send a DELETE request to
@@ -37,7 +41,7 @@ class ReservedIpsNamespace {
   /// response. This indicates that the request was processed successfully.
   Future<void> delete(
       {required String reservedIp, RequestOptions? requestOptions}) async {
-    return reserved_ips_methods.reservedIpsDelete(_config, reservedIp: reservedIp, requestOptions: requestOptions);
+    return reserved_ips_methods.reservedIpsDelete(_config,
+        reservedIp: reservedIp, requestOptions: requestOptions);
   }
-
 }

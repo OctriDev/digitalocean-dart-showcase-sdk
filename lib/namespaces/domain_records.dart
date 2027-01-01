@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class DomainRecordsNamespace {
   final ClientConfig _config;
   DomainRecordsNamespace(ClientConfig config) : _config = config;
+
   /// To get a listing of all records configured for a domain, send a GET request to `/v2/domains/$DOMAIN_NAME/records`.
   /// The list of records returned can be filtered by using the `name` and `type` query parameters. For example, to only
   /// include A records for a domain, send a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a
@@ -140,5 +141,4 @@ class DomainRecordsNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

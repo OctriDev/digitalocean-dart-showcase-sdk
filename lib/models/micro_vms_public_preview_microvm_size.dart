@@ -8,35 +8,42 @@ part of 'micro_vms_public_preview.dart';
 class MicrovmSize implements SdkJsonModel {
   /// The number of vCPUs.
   final int cpu;
+
   /// The amount of memory, in MiB.
   final int memory;
+
   /// The size of the disk, in GB. Set by the size.
   final int? disk;
 
   const MicrovmSize({required this.cpu, required this.memory, this.disk});
 
-  MicrovmSize Function({int cpu, int memory, int? disk}) get copyWith => _copyWith;
+  MicrovmSize Function({int cpu, int memory, int? disk}) get copyWith =>
+      _copyWith;
 
   MicrovmSize _copyWith({
     Object? cpu = sdkOmittedValue,
     Object? memory = sdkOmittedValue,
     Object? disk = sdkOmittedValue,
-  }) => MicrovmSize(
-    cpu: identical(cpu, sdkOmittedValue) ? this.cpu : cpu as int,
-    memory: identical(memory, sdkOmittedValue) ? this.memory : memory as int,
-    disk: identical(disk, sdkOmittedValue) ? this.disk : disk as int?,
-  );
+  }) =>
+      MicrovmSize(
+        cpu: identical(cpu, sdkOmittedValue) ? this.cpu : cpu as int,
+        memory:
+            identical(memory, sdkOmittedValue) ? this.memory : memory as int,
+        disk: identical(disk, sdkOmittedValue) ? this.disk : disk as int?,
+      );
 
-  factory MicrovmSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(MicrovmSize(
-    cpu: sdkRequired<int>((json['cpu'] as num?)?.toInt(), 'cpu'),
-    memory: sdkRequired<int>((json['memory'] as num?)?.toInt(), 'memory'),
-    disk: (json['disk'] as num?)?.toInt(),
-  ), json);
+  factory MicrovmSize.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      MicrovmSize(
+        cpu: sdkRequired<int>((json['cpu'] as num?)?.toInt(), 'cpu'),
+        memory: sdkRequired<int>((json['memory'] as num?)?.toInt(), 'memory'),
+        disk: (json['disk'] as num?)?.toInt(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'cpu': cpu,
-    'memory': memory,
-    if (disk case final value?) 'disk': value,
-  };
+        'cpu': cpu,
+        'memory': memory,
+        if (disk case final value?) 'disk': value,
+      };
 }

@@ -20,30 +20,46 @@ class AllLoadBalancers implements SdkJsonModel {
     Object? loadBalancers = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllLoadBalancers(
-    loadBalancers: identical(
-      loadBalancers,
-      sdkOmittedValue,
-    ) ? this.loadBalancers : loadBalancers as List<LoadBalancer>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllLoadBalancers(
+        loadBalancers: identical(
+          loadBalancers,
+          sdkOmittedValue,
+        )
+            ? this.loadBalancers
+            : loadBalancers as List<LoadBalancer>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllLoadBalancers.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllLoadBalancers(
-    loadBalancers: (json['load_balancers'] as List?)?.map(
-      (e) => LoadBalancer.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllLoadBalancers.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllLoadBalancers(
+            loadBalancers: (json['load_balancers'] as List?)
+                ?.map((e) => LoadBalancer.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (loadBalancers case final value?) 'load_balancers': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (loadBalancers case final value?)
+          'load_balancers': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

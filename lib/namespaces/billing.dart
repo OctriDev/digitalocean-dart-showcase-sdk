@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class BillingNamespace {
   final ClientConfig _config;
   BillingNamespace(ClientConfig config) : _config = config;
+
   /// To retrieve the balances on a customer's account, send a GET request to `/v2/customers/my/balance`.
   Future<Balance> balanceGet({RequestOptions? requestOptions}) async {
     return billing_methods.balanceGet(_config, requestOptions: requestOptions);
@@ -15,26 +16,30 @@ class BillingNamespace {
   /// request to `/v2/customers/my/prepayment_config`.
   Future<PrepaymentConfigResponse> prepaymentConfigGet(
       {RequestOptions? requestOptions}) async {
-    return billing_methods.prepaymentConfigGet(_config, requestOptions: requestOptions);
+    return billing_methods.prepaymentConfigGet(_config,
+        requestOptions: requestOptions);
   }
 
   /// To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
   /// `/v2/customers/my/prepayment_status`.
   Future<PrepaymentStatusResponse> prepaymentStatusGet(
       {RequestOptions? requestOptions}) async {
-    return billing_methods.prepaymentStatusGet(_config, requestOptions: requestOptions);
+    return billing_methods.prepaymentStatusGet(_config,
+        requestOptions: requestOptions);
   }
 
   /// To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
   Future<BillingHistoryResponse> historyList(
       {RequestOptions? requestOptions}) async {
-    return billing_methods.billingHistoryList(_config, requestOptions: requestOptions);
+    return billing_methods.billingHistoryList(_config,
+        requestOptions: requestOptions);
   }
 
   /// To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
   Future<Invoices> invoicesList(
       {int? perPage, int? page, RequestOptions? requestOptions}) async {
-    return billing_methods.invoicesList(_config, perPage: perPage, page: page, requestOptions: requestOptions);
+    return billing_methods.invoicesList(_config,
+        perPage: perPage, page: page, requestOptions: requestOptions);
   }
 
   /// To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
@@ -55,19 +60,22 @@ class BillingNamespace {
   /// To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
   Future<String> invoicesGetCsvByUuid(
       {required String invoiceUuid, RequestOptions? requestOptions}) async {
-    return billing_methods.invoicesGetCsvByUuid(_config, invoiceUuid: invoiceUuid, requestOptions: requestOptions);
+    return billing_methods.invoicesGetCsvByUuid(_config,
+        invoiceUuid: invoiceUuid, requestOptions: requestOptions);
   }
 
   /// To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
   Future<List<int>> invoicesGetPdfByUuid(
       {required String invoiceUuid, RequestOptions? requestOptions}) async {
-    return billing_methods.invoicesGetPdfByUuid(_config, invoiceUuid: invoiceUuid, requestOptions: requestOptions);
+    return billing_methods.invoicesGetPdfByUuid(_config,
+        invoiceUuid: invoiceUuid, requestOptions: requestOptions);
   }
 
   /// To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
   Future<InvoiceSummary> invoicesGetSummaryByUuid(
       {required String invoiceUuid, RequestOptions? requestOptions}) async {
-    return billing_methods.invoicesGetSummaryByUuid(_config, invoiceUuid: invoiceUuid, requestOptions: requestOptions);
+    return billing_methods.invoicesGetSummaryByUuid(_config,
+        invoiceUuid: invoiceUuid, requestOptions: requestOptions);
   }
 
   /// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
@@ -114,5 +122,4 @@ class BillingNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

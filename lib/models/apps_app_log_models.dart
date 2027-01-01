@@ -7,46 +7,63 @@ part of 'apps_app_log.dart';
 class AppLogDestinationDatadogSpec implements SdkJsonModel {
   /// Datadog HTTP log intake endpoint.
   final String? endpoint;
+
   /// Datadog API key.
   final String apiKey;
 
   const AppLogDestinationDatadogSpec({this.endpoint, required this.apiKey});
 
-  AppLogDestinationDatadogSpec Function({String? endpoint, String apiKey}) get copyWith => _copyWith;
+  AppLogDestinationDatadogSpec Function({String? endpoint, String apiKey})
+      get copyWith => _copyWith;
 
   AppLogDestinationDatadogSpec _copyWith({
     Object? endpoint = sdkOmittedValue,
     Object? apiKey = sdkOmittedValue,
-  }) => AppLogDestinationDatadogSpec(
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    apiKey: identical(apiKey, sdkOmittedValue) ? this.apiKey : apiKey as String,
-  );
+  }) =>
+      AppLogDestinationDatadogSpec(
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        apiKey:
+            identical(apiKey, sdkOmittedValue) ? this.apiKey : apiKey as String,
+      );
 
   factory AppLogDestinationDatadogSpec.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppLogDestinationDatadogSpec(
-    endpoint: json['endpoint'] as String?,
-    apiKey: sdkRequired<String>(json['api_key'] as String?, 'api_key'),
-  ), json);
+      sdkKeepRawJson(
+          AppLogDestinationDatadogSpec(
+            endpoint: json['endpoint'] as String?,
+            apiKey: sdkRequired<String>(json['api_key'] as String?, 'api_key'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (endpoint case final value?) 'endpoint': value,
-    'api_key': apiKey,
-  };
+        if (endpoint case final value?) 'endpoint': value,
+        'api_key': apiKey,
+      };
 }
 
 class AppLogDestinationDefinition implements SdkJsonModel {
   final String name;
+
   /// Papertrail configuration.
   final AppLogDestinationPapertrailSpec? papertrail;
+
   /// DataDog configuration.
   final AppLogDestinationDatadogSpec? datadog;
+
   /// Logtail configuration.
   final AppLogDestinationLogtailSpec? logtail;
+
   /// OpenSearch configuration.
   final AppLogDestinationOpenSearchSpec? openSearch;
 
-  const AppLogDestinationDefinition({required this.name, this.papertrail, this.datadog, this.logtail, this.openSearch});
+  const AppLogDestinationDefinition(
+      {required this.name,
+      this.papertrail,
+      this.datadog,
+      this.logtail,
+      this.openSearch});
 
   AppLogDestinationDefinition Function({
     String name,
@@ -62,44 +79,60 @@ class AppLogDestinationDefinition implements SdkJsonModel {
     Object? datadog = sdkOmittedValue,
     Object? logtail = sdkOmittedValue,
     Object? openSearch = sdkOmittedValue,
-  }) => AppLogDestinationDefinition(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    papertrail: identical(
-      papertrail,
-      sdkOmittedValue,
-    ) ? this.papertrail : papertrail as AppLogDestinationPapertrailSpec?,
-    datadog: identical(datadog, sdkOmittedValue) ? this.datadog : datadog as AppLogDestinationDatadogSpec?,
-    logtail: identical(logtail, sdkOmittedValue) ? this.logtail : logtail as AppLogDestinationLogtailSpec?,
-    openSearch: identical(
-      openSearch,
-      sdkOmittedValue,
-    ) ? this.openSearch : openSearch as AppLogDestinationOpenSearchSpec?,
-  );
+  }) =>
+      AppLogDestinationDefinition(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        papertrail: identical(
+          papertrail,
+          sdkOmittedValue,
+        )
+            ? this.papertrail
+            : papertrail as AppLogDestinationPapertrailSpec?,
+        datadog: identical(datadog, sdkOmittedValue)
+            ? this.datadog
+            : datadog as AppLogDestinationDatadogSpec?,
+        logtail: identical(logtail, sdkOmittedValue)
+            ? this.logtail
+            : logtail as AppLogDestinationLogtailSpec?,
+        openSearch: identical(
+          openSearch,
+          sdkOmittedValue,
+        )
+            ? this.openSearch
+            : openSearch as AppLogDestinationOpenSearchSpec?,
+      );
 
-  factory AppLogDestinationDefinition.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppLogDestinationDefinition(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    papertrail: json['papertrail'] != null ? AppLogDestinationPapertrailSpec.fromJson(
-      json['papertrail'] as Map<String, dynamic>
-    ) : null,
-    datadog: json['datadog'] != null
-      ? AppLogDestinationDatadogSpec.fromJson(json['datadog'] as Map<String, dynamic>)
-      : null,
-    logtail: json['logtail'] != null
-      ? AppLogDestinationLogtailSpec.fromJson(json['logtail'] as Map<String, dynamic>)
-      : null,
-    openSearch: json['open_search'] != null ? AppLogDestinationOpenSearchSpec.fromJson(
-      json['open_search'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory AppLogDestinationDefinition.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppLogDestinationDefinition(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            papertrail: json['papertrail'] != null
+                ? AppLogDestinationPapertrailSpec.fromJson(
+                    json['papertrail'] as Map<String, dynamic>)
+                : null,
+            datadog: json['datadog'] != null
+                ? AppLogDestinationDatadogSpec.fromJson(
+                    json['datadog'] as Map<String, dynamic>)
+                : null,
+            logtail: json['logtail'] != null
+                ? AppLogDestinationLogtailSpec.fromJson(
+                    json['logtail'] as Map<String, dynamic>)
+                : null,
+            openSearch: json['open_search'] != null
+                ? AppLogDestinationOpenSearchSpec.fromJson(
+                    json['open_search'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (papertrail case final value?) 'papertrail': value.toJson(),
-    if (datadog case final value?) 'datadog': value.toJson(),
-    if (logtail case final value?) 'logtail': value.toJson(),
-    if (openSearch case final value?) 'open_search': value.toJson(),
-  };
+        'name': name,
+        if (papertrail case final value?) 'papertrail': value.toJson(),
+        if (datadog case final value?) 'datadog': value.toJson(),
+        if (logtail case final value?) 'logtail': value.toJson(),
+        if (openSearch case final value?) 'open_search': value.toJson(),
+      };
 }
 
 /// Logtail configuration.
@@ -109,21 +142,26 @@ class AppLogDestinationLogtailSpec implements SdkJsonModel {
 
   const AppLogDestinationLogtailSpec({this.token});
 
-  AppLogDestinationLogtailSpec Function({String? token}) get copyWith => _copyWith;
+  AppLogDestinationLogtailSpec Function({String? token}) get copyWith =>
+      _copyWith;
 
-  AppLogDestinationLogtailSpec _copyWith({Object? token = sdkOmittedValue}) => AppLogDestinationLogtailSpec(
-    token: identical(token, sdkOmittedValue) ? this.token : token as String?,
-  );
+  AppLogDestinationLogtailSpec _copyWith({Object? token = sdkOmittedValue}) =>
+      AppLogDestinationLogtailSpec(
+        token:
+            identical(token, sdkOmittedValue) ? this.token : token as String?,
+      );
 
   factory AppLogDestinationLogtailSpec.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppLogDestinationLogtailSpec(
-    token: json['token'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          AppLogDestinationLogtailSpec(
+            token: json['token'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (token case final value?) 'token': value,
-  };
+        if (token case final value?) 'token': value,
+      };
 }
 
 /// OpenSearch configuration.
@@ -131,15 +169,19 @@ class AppLogDestinationOpenSearchSpec implements SdkJsonModel {
   /// OpenSearch API Endpoint. Only HTTPS is supported. Format: https://&lt;host&gt;:&lt;port&gt;.
   /// Cannot be specified if `cluster_name` is also specified.
   final String? endpoint;
+
   /// Configure Username and/or Password for Basic authentication.
   final AppLogDestinationOpenSearchSpecBasicAuth? basicAuth;
+
   /// The index name to use for the logs. If not set, the default index name is "logs".
   final String? indexName;
+
   /// The name of a DigitalOcean DBaaS OpenSearch cluster to use as a log forwarding destination.
   /// Cannot be specified if `endpoint` is also specified.
   final String? clusterName;
 
-  const AppLogDestinationOpenSearchSpec({this.endpoint, this.basicAuth, this.indexName, this.clusterName});
+  const AppLogDestinationOpenSearchSpec(
+      {this.endpoint, this.basicAuth, this.indexName, this.clusterName});
 
   AppLogDestinationOpenSearchSpec Function({
     String? endpoint,
@@ -153,33 +195,45 @@ class AppLogDestinationOpenSearchSpec implements SdkJsonModel {
     Object? basicAuth = sdkOmittedValue,
     Object? indexName = sdkOmittedValue,
     Object? clusterName = sdkOmittedValue,
-  }) => AppLogDestinationOpenSearchSpec(
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String?,
-    basicAuth: identical(
-      basicAuth,
-      sdkOmittedValue,
-    ) ? this.basicAuth : basicAuth as AppLogDestinationOpenSearchSpecBasicAuth?,
-    indexName: identical(indexName, sdkOmittedValue) ? this.indexName : indexName as String?,
-    clusterName: identical(clusterName, sdkOmittedValue) ? this.clusterName : clusterName as String?,
-  );
+  }) =>
+      AppLogDestinationOpenSearchSpec(
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String?,
+        basicAuth: identical(
+          basicAuth,
+          sdkOmittedValue,
+        )
+            ? this.basicAuth
+            : basicAuth as AppLogDestinationOpenSearchSpecBasicAuth?,
+        indexName: identical(indexName, sdkOmittedValue)
+            ? this.indexName
+            : indexName as String?,
+        clusterName: identical(clusterName, sdkOmittedValue)
+            ? this.clusterName
+            : clusterName as String?,
+      );
 
   factory AppLogDestinationOpenSearchSpec.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppLogDestinationOpenSearchSpec(
-    endpoint: json['endpoint'] as String?,
-    basicAuth: json['basic_auth'] != null ? AppLogDestinationOpenSearchSpecBasicAuth.fromJson(
-      json['basic_auth'] as Map<String, dynamic>
-    ) : null,
-    indexName: json['index_name'] as String?,
-    clusterName: json['cluster_name'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          AppLogDestinationOpenSearchSpec(
+            endpoint: json['endpoint'] as String?,
+            basicAuth: json['basic_auth'] != null
+                ? AppLogDestinationOpenSearchSpecBasicAuth.fromJson(
+                    json['basic_auth'] as Map<String, dynamic>)
+                : null,
+            indexName: json['index_name'] as String?,
+            clusterName: json['cluster_name'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (endpoint case final value?) 'endpoint': value,
-    if (basicAuth case final value?) 'basic_auth': value.toJson(),
-    if (indexName case final value?) 'index_name': value,
-    if (clusterName case final value?) 'cluster_name': value,
-  };
+        if (endpoint case final value?) 'endpoint': value,
+        if (basicAuth case final value?) 'basic_auth': value.toJson(),
+        if (indexName case final value?) 'index_name': value,
+        if (clusterName case final value?) 'cluster_name': value,
+      };
 }
 
 /// Configure Username and/or Password for Basic authentication.
@@ -187,33 +241,41 @@ class AppLogDestinationOpenSearchSpecBasicAuth implements SdkJsonModel {
   /// Username to authenticate with. Only required when `endpoint` is set.
   /// Defaults to `doadmin` when `cluster_name` is set.
   final String? user;
+
   /// Password for user defined in User. Is required when `endpoint` is set.
   /// Cannot be set if using a DigitalOcean DBaaS OpenSearch cluster.
   final String? password;
 
   const AppLogDestinationOpenSearchSpecBasicAuth({this.user, this.password});
 
-  AppLogDestinationOpenSearchSpecBasicAuth Function({String? user, String? password}) get copyWith => _copyWith;
+  AppLogDestinationOpenSearchSpecBasicAuth Function(
+      {String? user, String? password}) get copyWith => _copyWith;
 
   AppLogDestinationOpenSearchSpecBasicAuth _copyWith({
     Object? user = sdkOmittedValue,
     Object? password = sdkOmittedValue,
-  }) => AppLogDestinationOpenSearchSpecBasicAuth(
-    user: identical(user, sdkOmittedValue) ? this.user : user as String?,
-    password: identical(password, sdkOmittedValue) ? this.password : password as String?,
-  );
+  }) =>
+      AppLogDestinationOpenSearchSpecBasicAuth(
+        user: identical(user, sdkOmittedValue) ? this.user : user as String?,
+        password: identical(password, sdkOmittedValue)
+            ? this.password
+            : password as String?,
+      );
 
-  factory AppLogDestinationOpenSearchSpecBasicAuth.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppLogDestinationOpenSearchSpecBasicAuth(
-    user: json['user'] as String?,
-    password: json['password'] as String?,
-  ), json);
+  factory AppLogDestinationOpenSearchSpecBasicAuth.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppLogDestinationOpenSearchSpecBasicAuth(
+            user: json['user'] as String?,
+            password: json['password'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (user case final value?) 'user': value,
-    if (password case final value?) 'password': value,
-  };
+        if (user case final value?) 'user': value,
+        if (password case final value?) 'password': value,
+      };
 }
 
 /// Papertrail configuration.
@@ -223,19 +285,27 @@ class AppLogDestinationPapertrailSpec implements SdkJsonModel {
 
   const AppLogDestinationPapertrailSpec({required this.endpoint});
 
-  AppLogDestinationPapertrailSpec Function({String endpoint}) get copyWith => _copyWith;
+  AppLogDestinationPapertrailSpec Function({String endpoint}) get copyWith =>
+      _copyWith;
 
-  AppLogDestinationPapertrailSpec _copyWith({Object? endpoint = sdkOmittedValue}) => AppLogDestinationPapertrailSpec(
-    endpoint: identical(endpoint, sdkOmittedValue) ? this.endpoint : endpoint as String,
-  );
+  AppLogDestinationPapertrailSpec _copyWith(
+          {Object? endpoint = sdkOmittedValue}) =>
+      AppLogDestinationPapertrailSpec(
+        endpoint: identical(endpoint, sdkOmittedValue)
+            ? this.endpoint
+            : endpoint as String,
+      );
 
   factory AppLogDestinationPapertrailSpec.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(AppLogDestinationPapertrailSpec(
-    endpoint: sdkRequired<String>(json['endpoint'] as String?, 'endpoint'),
-  ), json);
+      sdkKeepRawJson(
+          AppLogDestinationPapertrailSpec(
+            endpoint:
+                sdkRequired<String>(json['endpoint'] as String?, 'endpoint'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'endpoint': endpoint,
-  };
+        'endpoint': endpoint,
+      };
 }

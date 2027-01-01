@@ -10,17 +10,23 @@ class ToolbeltProviderSummary implements SdkJsonModel {
   /// The provider ID. Members recorded without a provider are grouped under `_legacy`, which is also accepted in the
   /// provider path.
   final String? provider;
+
   /// How many toolbelt members belong to this provider.
   final int? toolCount;
+
   /// Equals provider; present so the entry has the same shape as a toolkit.
   final String? id;
+
   /// The provider's display name. Empty for `_legacy`.
   final String? name;
+
   /// Provider description. Empty for `_legacy`.
   final String? description;
+
   /// The distinct tool categories among this toolbelt's members for the provider (sorted). Empty for `_legacy` or when
   /// no member has a category.
   final List<String>? categories;
+
   /// When the provider was added to the catalog. Unset for `_legacy`.
   final String? createdAt;
 
@@ -52,34 +58,49 @@ class ToolbeltProviderSummary implements SdkJsonModel {
     Object? description = sdkOmittedValue,
     Object? categories = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => ToolbeltProviderSummary(
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String?,
-    toolCount: identical(toolCount, sdkOmittedValue) ? this.toolCount : toolCount as int?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    categories: identical(categories, sdkOmittedValue) ? this.categories : categories as List<String>?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      ToolbeltProviderSummary(
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String?,
+        toolCount: identical(toolCount, sdkOmittedValue)
+            ? this.toolCount
+            : toolCount as int?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        categories: identical(categories, sdkOmittedValue)
+            ? this.categories
+            : categories as List<String>?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
-  factory ToolbeltProviderSummary.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolbeltProviderSummary(
-    provider: json['provider'] as String?,
-    toolCount: (json['tool_count'] as num?)?.toInt(),
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    description: json['description'] as String?,
-    categories: (json['categories'] as List?)?.map((e) => e as String).toList(),
-    createdAt: json['created_at'] as String?,
-  ), json);
+  factory ToolbeltProviderSummary.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolbeltProviderSummary(
+            provider: json['provider'] as String?,
+            toolCount: (json['tool_count'] as num?)?.toInt(),
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            description: json['description'] as String?,
+            categories:
+                (json['categories'] as List?)?.map((e) => e as String).toList(),
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (provider case final value?) 'provider': value,
-    if (toolCount case final value?) 'tool_count': value,
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (description case final value?) 'description': value,
-    if (categories case final value?) 'categories': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (provider case final value?) 'provider': value,
+        if (toolCount case final value?) 'tool_count': value,
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (description case final value?) 'description': value,
+        if (categories case final value?) 'categories': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }

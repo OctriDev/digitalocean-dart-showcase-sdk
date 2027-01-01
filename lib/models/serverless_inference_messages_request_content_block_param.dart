@@ -8,55 +8,73 @@ sealed class MessagesRequestContentBlockParam extends SdkUnion {
   factory MessagesRequestContentBlockParam.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<MessagesRequestContentBlockParam>(json, [
-        () => MessagesRequestContentBlockParamText(MessagesRequestTextBlockParam.fromJson(json)),
-        () => MessagesRequestContentBlockParamImage(MessagesImageBlockParam.fromJson(json)),
-        () => MessagesRequestContentBlockParamToolUse(MessagesToolUseBlockParam.fromJson(json)),
-        () => MessagesRequestContentBlockParamToolResult(MessagesToolResultBlockParam.fromJson(json)),
+        () => MessagesRequestContentBlockParamText(
+            MessagesRequestTextBlockParam.fromJson(json)),
+        () => MessagesRequestContentBlockParamImage(
+            MessagesImageBlockParam.fromJson(json)),
+        () => MessagesRequestContentBlockParamToolUse(
+            MessagesToolUseBlockParam.fromJson(json)),
+        () => MessagesRequestContentBlockParamToolResult(
+            MessagesToolResultBlockParam.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {
-        "text",
-        "image",
-        "tool_use",
-        "tool_result",
-      }.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {
+          "text",
+          "image",
+          "tool_use",
+          "tool_result",
+        }.contains(json["type"])) {
       return UnknownMessagesRequestContentBlockParam(json);
     }
-    throw FormatException("No variant matched for MessagesRequestContentBlockParam");
+    throw FormatException(
+        "No variant matched for MessagesRequestContentBlockParam");
   }
 }
 
-final class MessagesRequestContentBlockParamText extends MessagesRequestContentBlockParam {
+final class MessagesRequestContentBlockParamText
+    extends MessagesRequestContentBlockParam {
   final MessagesRequestTextBlockParam value;
   const MessagesRequestContentBlockParamText(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessagesRequestContentBlockParamImage extends MessagesRequestContentBlockParam {
+final class MessagesRequestContentBlockParamImage
+    extends MessagesRequestContentBlockParam {
   final MessagesImageBlockParam value;
   const MessagesRequestContentBlockParamImage(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessagesRequestContentBlockParamToolUse extends MessagesRequestContentBlockParam {
+final class MessagesRequestContentBlockParamToolUse
+    extends MessagesRequestContentBlockParam {
   final MessagesToolUseBlockParam value;
   const MessagesRequestContentBlockParamToolUse(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class MessagesRequestContentBlockParamToolResult extends MessagesRequestContentBlockParam {
+final class MessagesRequestContentBlockParamToolResult
+    extends MessagesRequestContentBlockParam {
   final MessagesToolResultBlockParam value;
   const MessagesRequestContentBlockParamToolResult(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [MessagesRequestContentBlockParam] whose `type` names no branch this SDK knows, kept as received.
-final class UnknownMessagesRequestContentBlockParam extends MessagesRequestContentBlockParam {
+final class UnknownMessagesRequestContentBlockParam
+    extends MessagesRequestContentBlockParam {
   final Map<String, dynamic> raw;
   const UnknownMessagesRequestContentBlockParam(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

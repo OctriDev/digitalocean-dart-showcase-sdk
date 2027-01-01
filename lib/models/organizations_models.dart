@@ -7,6 +7,7 @@ part of 'organizations.dart';
 class CreateTeam implements SdkJsonModel {
   /// A unique universal identifier for the newly created team.
   final String uuid;
+
   /// The human-readable name for the newly created team.
   final String name;
 
@@ -14,59 +15,73 @@ class CreateTeam implements SdkJsonModel {
 
   CreateTeam Function({String uuid, String name}) get copyWith => _copyWith;
 
-  CreateTeam _copyWith({Object? uuid = sdkOmittedValue, Object? name = sdkOmittedValue}) => CreateTeam(
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-  );
+  CreateTeam _copyWith(
+          {Object? uuid = sdkOmittedValue, Object? name = sdkOmittedValue}) =>
+      CreateTeam(
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+      );
 
-  factory CreateTeam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTeam(
-    uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-  ), json);
+  factory CreateTeam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CreateTeam(
+        uuid: sdkRequired<String>(json['uuid'] as String?, 'uuid'),
+        name: sdkRequired<String>(json['name'] as String?, 'name'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'uuid': uuid,
-    'name': name,
-  };
+        'uuid': uuid,
+        'name': name,
+      };
 }
 
 class CreateTeamRequest implements SdkJsonModel {
   /// The human-readable name for the team to create.
   final String name;
+
   /// Optional invitations to send when creating the team. Each invitation includes an email address and a role. The
   /// `owner` role cannot be assigned via invitation.
   final List<TeamInvitation>? invitations;
 
   const CreateTeamRequest({required this.name, this.invitations});
 
-  CreateTeamRequest Function({String name, List<TeamInvitation>? invitations}) get copyWith => _copyWith;
+  CreateTeamRequest Function({String name, List<TeamInvitation>? invitations})
+      get copyWith => _copyWith;
 
   CreateTeamRequest _copyWith({
     Object? name = sdkOmittedValue,
     Object? invitations = sdkOmittedValue,
-  }) => CreateTeamRequest(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String,
-    invitations: identical(invitations, sdkOmittedValue) ? this.invitations : invitations as List<TeamInvitation>?,
-  );
+  }) =>
+      CreateTeamRequest(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String,
+        invitations: identical(invitations, sdkOmittedValue)
+            ? this.invitations
+            : invitations as List<TeamInvitation>?,
+      );
 
-  factory CreateTeamRequest.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTeamRequest(
-    name: sdkRequired<String>(json['name'] as String?, 'name'),
-    invitations: (json['invitations'] as List?)?.map(
-      (e) => TeamInvitation.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory CreateTeamRequest.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTeamRequest(
+            name: sdkRequired<String>(json['name'] as String?, 'name'),
+            invitations: (json['invitations'] as List?)
+                ?.map((e) => TeamInvitation.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'name': name,
-    if (invitations case final value?) 'invitations': value.map((item) => item.toJson()).toList(),
-  };
+        'name': name,
+        if (invitations case final value?)
+          'invitations': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 class CreateTeamResponse implements SdkJsonModel {
   /// The team resource returned when a team is created in an organization.
   final CreateTeam team;
+
   /// A map of invitee email addresses to invitation status results.
   final Map<String, TeamInvitationStatus>? invitations;
 
@@ -80,29 +95,43 @@ class CreateTeamResponse implements SdkJsonModel {
   CreateTeamResponse _copyWith({
     Object? team = sdkOmittedValue,
     Object? invitations = sdkOmittedValue,
-  }) => CreateTeamResponse(
-    team: identical(team, sdkOmittedValue) ? this.team : team as CreateTeam,
-    invitations: identical(
-      invitations,
-      sdkOmittedValue,
-    ) ? this.invitations : invitations as Map<String, TeamInvitationStatus>?,
-  );
+  }) =>
+      CreateTeamResponse(
+        team: identical(team, sdkOmittedValue) ? this.team : team as CreateTeam,
+        invitations: identical(
+          invitations,
+          sdkOmittedValue,
+        )
+            ? this.invitations
+            : invitations as Map<String, TeamInvitationStatus>?,
+      );
 
-  factory CreateTeamResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CreateTeamResponse(
-    team: sdkRequired<CreateTeam>(
-      json['team'] != null ? CreateTeam.fromJson(json['team'] as Map<String, dynamic>) : null,
-      'team',
-    ),
-    invitations: json['invitations'] == null ? null : Map<String, dynamic>.from(json['invitations'] as Map).map(
-      (key, value) => MapEntry(key, TeamInvitationStatus.fromJson(value as Map<String, dynamic>))
-    ),
-  ), json);
+  factory CreateTeamResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          CreateTeamResponse(
+            team: sdkRequired<CreateTeam>(
+              json['team'] != null
+                  ? CreateTeam.fromJson(json['team'] as Map<String, dynamic>)
+                  : null,
+              'team',
+            ),
+            invitations: json['invitations'] == null
+                ? null
+                : Map<String, dynamic>.from(json['invitations'] as Map).map(
+                    (key, value) => MapEntry(
+                        key,
+                        TeamInvitationStatus.fromJson(
+                            value as Map<String, dynamic>))),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'team': team.toJson(),
-    if (invitations case final value?) 'invitations': value.map((key, value) => MapEntry(key, value.toJson())),
-  };
+        'team': team.toJson(),
+        if (invitations case final value?)
+          'invitations':
+              value.map((key, value) => MapEntry(key, value.toJson())),
+      };
 }
 
 class ListTeams implements SdkJsonModel {
@@ -113,38 +142,51 @@ class ListTeams implements SdkJsonModel {
   ListTeams Function({List<OrganizationTeam> teams}) get copyWith => _copyWith;
 
   ListTeams _copyWith({Object? teams = sdkOmittedValue}) => ListTeams(
-    teams: identical(teams, sdkOmittedValue) ? this.teams : teams as List<OrganizationTeam>,
-  );
+        teams: identical(teams, sdkOmittedValue)
+            ? this.teams
+            : teams as List<OrganizationTeam>,
+      );
 
-  factory ListTeams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ListTeams(
-    teams: sdkRequired<List<OrganizationTeam>>(
-      (json['teams'] as List?)?.map((e) => OrganizationTeam.fromJson(e as Map<String, dynamic>)).toList(),
-      'teams',
-    ),
-  ), json);
+  factory ListTeams.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ListTeams(
+        teams: sdkRequired<List<OrganizationTeam>>(
+          (json['teams'] as List?)
+              ?.map((e) => OrganizationTeam.fromJson(e as Map<String, dynamic>))
+              .toList(),
+          'teams',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'teams': teams.map((item) => item.toJson()).toList(),
-  };
+        'teams': teams.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// A team that belongs to an organization.
 class OrganizationTeam implements SdkJsonModel {
   /// A unique identifier for the team.
   final BigInt? id;
+
   /// A unique universal identifier for the team.
   final String? uuid;
+
   /// The human-readable name for the team.
   final String? name;
+
   /// The email address associated with the team.
   final String? email;
+
   /// The number of members on the team.
   final BigInt? memberCount;
+
   /// The team's membership status within the organization.
   final OrganizationTeamStatus? status;
+
   /// A time value given in ISO8601 combined date and time format that represents when the team joined the organization.
   final String? joinedOrganizationAt;
+
   /// The company name associated with the team, if set.
   final String? company;
 
@@ -179,73 +221,101 @@ class OrganizationTeam implements SdkJsonModel {
     Object? status = sdkOmittedValue,
     Object? joinedOrganizationAt = sdkOmittedValue,
     Object? company = sdkOmittedValue,
-  }) => OrganizationTeam(
-    id: identical(id, sdkOmittedValue) ? this.id : id as BigInt?,
-    uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    email: identical(email, sdkOmittedValue) ? this.email : email as String?,
-    memberCount: identical(memberCount, sdkOmittedValue) ? this.memberCount : memberCount as BigInt?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as OrganizationTeamStatus?,
-    joinedOrganizationAt: identical(
-      joinedOrganizationAt,
-      sdkOmittedValue,
-    ) ? this.joinedOrganizationAt : joinedOrganizationAt as String?,
-    company: identical(company, sdkOmittedValue) ? this.company : company as String?,
-  );
+  }) =>
+      OrganizationTeam(
+        id: identical(id, sdkOmittedValue) ? this.id : id as BigInt?,
+        uuid: identical(uuid, sdkOmittedValue) ? this.uuid : uuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        email:
+            identical(email, sdkOmittedValue) ? this.email : email as String?,
+        memberCount: identical(memberCount, sdkOmittedValue)
+            ? this.memberCount
+            : memberCount as BigInt?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as OrganizationTeamStatus?,
+        joinedOrganizationAt: identical(
+          joinedOrganizationAt,
+          sdkOmittedValue,
+        )
+            ? this.joinedOrganizationAt
+            : joinedOrganizationAt as String?,
+        company: identical(company, sdkOmittedValue)
+            ? this.company
+            : company as String?,
+      );
 
-  factory OrganizationTeam.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(OrganizationTeam(
-    id: json['id'] == null ? null : BigInt.parse(json['id'].toString()),
-    uuid: json['uuid'] as String?,
-    name: json['name'] as String?,
-    email: json['email'] as String?,
-    memberCount: json['member_count'] == null ? null : BigInt.parse(json['member_count'].toString()),
-    status: json['status'] != null ? OrganizationTeamStatus.fromJson(json['status'] as String) : null,
-    joinedOrganizationAt: json['joined_organization_at'] as String?,
-    company: json['company'] as String?,
-  ), json);
+  factory OrganizationTeam.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          OrganizationTeam(
+            id: json['id'] == null ? null : BigInt.parse(json['id'].toString()),
+            uuid: json['uuid'] as String?,
+            name: json['name'] as String?,
+            email: json['email'] as String?,
+            memberCount: json['member_count'] == null
+                ? null
+                : BigInt.parse(json['member_count'].toString()),
+            status: json['status'] != null
+                ? OrganizationTeamStatus.fromJson(json['status'] as String)
+                : null,
+            joinedOrganizationAt: json['joined_organization_at'] as String?,
+            company: json['company'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (uuid case final value?) 'uuid': value,
-    if (name case final value?) 'name': value,
-    if (email case final value?) 'email': value,
-    if (memberCount case final value?) 'member_count': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (joinedOrganizationAt case final value?) 'joined_organization_at': value,
-    if (company case final value?) 'company': value,
-  };
+        if (id case final value?) 'id': value,
+        if (uuid case final value?) 'uuid': value,
+        if (name case final value?) 'name': value,
+        if (email case final value?) 'email': value,
+        if (memberCount case final value?) 'member_count': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (joinedOrganizationAt case final value?)
+          'joined_organization_at': value,
+        if (company case final value?) 'company': value,
+      };
 }
 
 /// An invitation to join a newly created team.
 class TeamInvitation implements SdkJsonModel {
   /// The email address of the user to invite.
   final String email;
+
   /// The role to assign to the invited user. The `owner` role cannot be assigned via invitation.
   final TeamInvitationRole role;
 
   const TeamInvitation({required this.email, required this.role});
 
-  TeamInvitation Function({String email, TeamInvitationRole role}) get copyWith => _copyWith;
+  TeamInvitation Function({String email, TeamInvitationRole role})
+      get copyWith => _copyWith;
 
-  TeamInvitation _copyWith({Object? email = sdkOmittedValue, Object? role = sdkOmittedValue}) => TeamInvitation(
-    email: identical(email, sdkOmittedValue) ? this.email : email as String,
-    role: identical(role, sdkOmittedValue) ? this.role : role as TeamInvitationRole,
-  );
+  TeamInvitation _copyWith(
+          {Object? email = sdkOmittedValue, Object? role = sdkOmittedValue}) =>
+      TeamInvitation(
+        email: identical(email, sdkOmittedValue) ? this.email : email as String,
+        role: identical(role, sdkOmittedValue)
+            ? this.role
+            : role as TeamInvitationRole,
+      );
 
-  factory TeamInvitation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamInvitation(
-    email: sdkRequired<String>(json['email'] as String?, 'email'),
-    role: sdkRequired<TeamInvitationRole>(
-      json['role'] != null ? TeamInvitationRole.fromJson(json['role'] as String) : null,
-      'role',
-    ),
-  ), json);
+  factory TeamInvitation.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      TeamInvitation(
+        email: sdkRequired<String>(json['email'] as String?, 'email'),
+        role: sdkRequired<TeamInvitationRole>(
+          json['role'] != null
+              ? TeamInvitationRole.fromJson(json['role'] as String)
+              : null,
+          'role',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'email': email,
-    'role': role.toJson(),
-  };
+        'email': email,
+        'role': role.toJson(),
+      };
 }
 
 /// The result of attempting to send a team invitation.
@@ -255,18 +325,27 @@ class TeamInvitationStatus implements SdkJsonModel {
 
   const TeamInvitationStatus({this.status});
 
-  TeamInvitationStatus Function({TeamInvitationStatusStatus? status}) get copyWith => _copyWith;
+  TeamInvitationStatus Function({TeamInvitationStatusStatus? status})
+      get copyWith => _copyWith;
 
-  TeamInvitationStatus _copyWith({Object? status = sdkOmittedValue}) => TeamInvitationStatus(
-    status: identical(status, sdkOmittedValue) ? this.status : status as TeamInvitationStatusStatus?,
-  );
+  TeamInvitationStatus _copyWith({Object? status = sdkOmittedValue}) =>
+      TeamInvitationStatus(
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as TeamInvitationStatusStatus?,
+      );
 
-  factory TeamInvitationStatus.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(TeamInvitationStatus(
-    status: json['status'] != null ? TeamInvitationStatusStatus.fromJson(json['status'] as String) : null,
-  ), json);
+  factory TeamInvitationStatus.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          TeamInvitationStatus(
+            status: json['status'] != null
+                ? TeamInvitationStatusStatus.fromJson(json['status'] as String)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (status case final value?) 'status': value.toJson(),
-  };
+        if (status case final value?) 'status': value.toJson(),
+      };
 }

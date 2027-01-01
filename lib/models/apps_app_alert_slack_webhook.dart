@@ -9,24 +9,31 @@ class AppAlertSlackWebhook implements SdkJsonModel {
 
   const AppAlertSlackWebhook({this.url, this.channel});
 
-  AppAlertSlackWebhook Function({String? url, String? channel}) get copyWith => _copyWith;
+  AppAlertSlackWebhook Function({String? url, String? channel}) get copyWith =>
+      _copyWith;
 
   AppAlertSlackWebhook _copyWith({
     Object? url = sdkOmittedValue,
     Object? channel = sdkOmittedValue,
-  }) => AppAlertSlackWebhook(
-    url: identical(url, sdkOmittedValue) ? this.url : url as String?,
-    channel: identical(channel, sdkOmittedValue) ? this.channel : channel as String?,
-  );
+  }) =>
+      AppAlertSlackWebhook(
+        url: identical(url, sdkOmittedValue) ? this.url : url as String?,
+        channel: identical(channel, sdkOmittedValue)
+            ? this.channel
+            : channel as String?,
+      );
 
-  factory AppAlertSlackWebhook.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppAlertSlackWebhook(
-    url: json['url'] as String?,
-    channel: json['channel'] as String?,
-  ), json);
+  factory AppAlertSlackWebhook.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AppAlertSlackWebhook(
+            url: json['url'] as String?,
+            channel: json['channel'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (url case final value?) 'url': value,
-    if (channel case final value?) 'channel': value,
-  };
+        if (url case final value?) 'url': value,
+        if (channel case final value?) 'channel': value,
+      };
 }

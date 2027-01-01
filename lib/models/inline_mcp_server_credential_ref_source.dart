@@ -7,12 +7,12 @@ part of 'inline.dart';
 /// How requests to the server authenticate: none, secret (a key or token sent in the Authorization header), or
 /// connection (each user's own OAuth authorization).
 final class McpServerCredentialRefSource {
-
   final String value;
 
   const McpServerCredentialRefSource._(this.value);
 
-  factory McpServerCredentialRefSource.fromJson(String value) => McpServerCredentialRefSource._(value);
+  factory McpServerCredentialRefSource.fromJson(String value) =>
+      McpServerCredentialRefSource._(value);
 
   static const none = McpServerCredentialRefSource._('none');
   static const secret = McpServerCredentialRefSource._('secret');
@@ -20,70 +20,80 @@ final class McpServerCredentialRefSource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is McpServerCredentialRefSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is McpServerCredentialRefSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Outcome of the latest discovery: pending (no discovery has finished yet), ok, failed, or `unsupported_protocol`. It
 /// is not reset while a resync runs.
 final class McpServerSyncStatus {
-
   final String value;
 
   const McpServerSyncStatus._(this.value);
 
-  factory McpServerSyncStatus.fromJson(String value) => McpServerSyncStatus._(value);
+  factory McpServerSyncStatus.fromJson(String value) =>
+      McpServerSyncStatus._(value);
 
   static const pending = McpServerSyncStatus._('pending');
   static const ok = McpServerSyncStatus._('ok');
   static const failed = McpServerSyncStatus._('failed');
-  static const unsupportedProtocol = McpServerSyncStatus._('unsupported_protocol');
+  static const unsupportedProtocol =
+      McpServerSyncStatus._('unsupported_protocol');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is McpServerSyncStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is McpServerSyncStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Always `streamable_http`.
 final class McpServerTransport {
-
   final String value;
 
   const McpServerTransport._(this.value);
 
-  factory McpServerTransport.fromJson(String value) => McpServerTransport._(value);
+  factory McpServerTransport.fromJson(String value) =>
+      McpServerTransport._(value);
 
   static const streamableHttp = McpServerTransport._('streamable_http');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is McpServerTransport && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is McpServerTransport && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How requests to the server authenticate: none (the default), secret, or connection. With secret, the value from
 /// `credentialRef` or `api_key` is sent in the Authorization header, prefixed with "Bearer " unless it already contains
 /// a space.
 final class McpServerCreateCredentialRefSource {
-
   final String value;
 
   const McpServerCreateCredentialRefSource._(this.value);
 
-  factory McpServerCreateCredentialRefSource.fromJson(String value) => McpServerCreateCredentialRefSource._(value);
+  factory McpServerCreateCredentialRefSource.fromJson(String value) =>
+      McpServerCreateCredentialRefSource._(value);
 
   static const none = McpServerCreateCredentialRefSource._('none');
   static const secret = McpServerCreateCredentialRefSource._('secret');
@@ -91,108 +101,123 @@ final class McpServerCreateCredentialRefSource {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is McpServerCreateCredentialRefSource && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is McpServerCreateCredentialRefSource && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional. `streamable_http`, the default and only accepted value.
 final class McpServerCreateTransport {
-
   final String value;
 
   const McpServerCreateTransport._(this.value);
 
-  factory McpServerCreateTransport.fromJson(String value) => McpServerCreateTransport._(value);
+  factory McpServerCreateTransport.fromJson(String value) =>
+      McpServerCreateTransport._(value);
 
   static const streamableHttp = McpServerCreateTransport._('streamable_http');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is McpServerCreateTransport && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is McpServerCreateTransport && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// How requests to the server authenticate: none (the default), secret, or connection. With secret, the value from
 /// `credentialRef` or `api_key` is sent in the Authorization header, prefixed with "Bearer " unless it already contains
 /// a space.
 final class McpServerCreateRequestCredentialRefSource {
-
   final String value;
 
   const McpServerCreateRequestCredentialRefSource._(this.value);
 
   factory McpServerCreateRequestCredentialRefSource.fromJson(String value) =>
-    McpServerCreateRequestCredentialRefSource._(value);
+      McpServerCreateRequestCredentialRefSource._(value);
 
   static const none = McpServerCreateRequestCredentialRefSource._('none');
   static const secret = McpServerCreateRequestCredentialRefSource._('secret');
-  static const connection = McpServerCreateRequestCredentialRefSource._('connection');
+  static const connection =
+      McpServerCreateRequestCredentialRefSource._('connection');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
   @override
-  bool operator ==(Object other) => other is McpServerCreateRequestCredentialRefSource && other.value == value;
+  bool operator ==(Object other) =>
+      other is McpServerCreateRequestCredentialRefSource &&
+      other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Optional. `streamable_http`, the default and only accepted value.
 final class McpServerCreateRequestTransport {
-
   final String value;
 
   const McpServerCreateRequestTransport._(this.value);
 
-  factory McpServerCreateRequestTransport.fromJson(String value) => McpServerCreateRequestTransport._(value);
+  factory McpServerCreateRequestTransport.fromJson(String value) =>
+      McpServerCreateRequestTransport._(value);
 
-  static const streamableHttp = McpServerCreateRequestTransport._('streamable_http');
+  static const streamableHttp =
+      McpServerCreateRequestTransport._('streamable_http');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is McpServerCreateRequestTransport && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is McpServerCreateRequestTransport && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The health status of the Droplet.
 final class MemberHealthStatus {
-
   final String value;
 
   const MemberHealthStatus._(this.value);
 
-  factory MemberHealthStatus.fromJson(String value) => MemberHealthStatus._(value);
+  factory MemberHealthStatus.fromJson(String value) =>
+      MemberHealthStatus._(value);
 
   static const healthy = MemberHealthStatus._('healthy');
   static const unhealthy = MemberHealthStatus._('unhealthy');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MemberHealthStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MemberHealthStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The power status of the Droplet.
 final class MemberStatus {
-
   final String value;
 
   const MemberStatus._(this.value);
@@ -206,64 +231,73 @@ final class MemberStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MemberStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MemberStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Speaker role for this message.
 final class MessagesApiMessageParamRole {
-
   final String value;
 
   const MessagesApiMessageParamRole._(this.value);
 
-  factory MessagesApiMessageParamRole.fromJson(String value) => MessagesApiMessageParamRole._(value);
+  factory MessagesApiMessageParamRole.fromJson(String value) =>
+      MessagesApiMessageParamRole._(value);
 
   static const user = MessagesApiMessageParamRole._('user');
   static const assistant = MessagesApiMessageParamRole._('assistant');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesApiMessageParamRole && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesApiMessageParamRole && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 final class MessagesCreateErrorResponseType {
-
   final String value;
 
   const MessagesCreateErrorResponseType._(this.value);
 
-  factory MessagesCreateErrorResponseType.fromJson(String value) => MessagesCreateErrorResponseType._(value);
+  factory MessagesCreateErrorResponseType.fromJson(String value) =>
+      MessagesCreateErrorResponseType._(value);
 
   static const error = MessagesCreateErrorResponseType._('error');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesCreateErrorResponseType && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesCreateErrorResponseType && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// DigitalOcean extension for reasoning-capable models. Ignored by executors that do not support it.
 final class MessagesCreateRequestReasoningEffort {
-
   final String value;
 
   const MessagesCreateRequestReasoningEffort._(this.value);
 
-  factory MessagesCreateRequestReasoningEffort.fromJson(String value) => MessagesCreateRequestReasoningEffort._(value);
+  factory MessagesCreateRequestReasoningEffort.fromJson(String value) =>
+      MessagesCreateRequestReasoningEffort._(value);
 
   static const none = MessagesCreateRequestReasoningEffort._('none');
   static const minimal = MessagesCreateRequestReasoningEffort._('minimal');
@@ -274,10 +308,13 @@ final class MessagesCreateRequestReasoningEffort {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is MessagesCreateRequestReasoningEffort && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is MessagesCreateRequestReasoningEffort && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

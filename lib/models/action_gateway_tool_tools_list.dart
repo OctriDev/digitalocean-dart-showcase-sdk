@@ -7,27 +7,37 @@ part of 'action_gateway_tool.dart';
 class Tool implements SdkJsonModel {
   /// Tool name, without the provider prefix.
   final String? name;
+
   /// ID of the provider that offers the tool. For a tool from one of your team's MCP servers it is that server's
   /// `serverRef`.
   final String? toolkitId;
+
   /// The provider-qualified, stable tool identifier `&lt;toolkit_id&gt;_&lt;name&gt;`. Pass this value back verbatim to
   /// the toolbelt add/remove endpoints; clients should treat it as opaque rather than reconstructing it from
   /// `toolkitId` and name.
   final String? toolSlug;
+
   /// Human-readable tool title.
   final String? title;
+
   /// What the tool does.
   final String? description;
+
   /// Released version, for example `v3`.
   final String? version;
+
   /// JSON Schema the tool's arguments must satisfy.
   final Map<String, dynamic>? inputSchema;
+
   /// JSON Schema of the tool's result, when declared.
   final Map<String, dynamic>? outputSchema;
+
   /// Advisory behavior hints for the tool.
   final ToolAnnotations? annotations;
+
   /// Catalog hint that calls to the tool may run in parallel.
   final bool? parallelizable;
+
   /// Catalog hint that the tool's result can be streamed.
   final bool? streamingSafe;
 
@@ -71,50 +81,77 @@ class Tool implements SdkJsonModel {
     Object? annotations = sdkOmittedValue,
     Object? parallelizable = sdkOmittedValue,
     Object? streamingSafe = sdkOmittedValue,
-  }) => Tool(
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    toolkitId: identical(toolkitId, sdkOmittedValue) ? this.toolkitId : toolkitId as String?,
-    toolSlug: identical(toolSlug, sdkOmittedValue) ? this.toolSlug : toolSlug as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, dynamic>?,
-    outputSchema: identical(outputSchema, sdkOmittedValue) ? this.outputSchema : outputSchema as Map<String, dynamic>?,
-    annotations: identical(annotations, sdkOmittedValue) ? this.annotations : annotations as ToolAnnotations?,
-    parallelizable: identical(parallelizable, sdkOmittedValue) ? this.parallelizable : parallelizable as bool?,
-    streamingSafe: identical(streamingSafe, sdkOmittedValue) ? this.streamingSafe : streamingSafe as bool?,
-  );
+  }) =>
+      Tool(
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        toolkitId: identical(toolkitId, sdkOmittedValue)
+            ? this.toolkitId
+            : toolkitId as String?,
+        toolSlug: identical(toolSlug, sdkOmittedValue)
+            ? this.toolSlug
+            : toolSlug as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, dynamic>?,
+        outputSchema: identical(outputSchema, sdkOmittedValue)
+            ? this.outputSchema
+            : outputSchema as Map<String, dynamic>?,
+        annotations: identical(annotations, sdkOmittedValue)
+            ? this.annotations
+            : annotations as ToolAnnotations?,
+        parallelizable: identical(parallelizable, sdkOmittedValue)
+            ? this.parallelizable
+            : parallelizable as bool?,
+        streamingSafe: identical(streamingSafe, sdkOmittedValue)
+            ? this.streamingSafe
+            : streamingSafe as bool?,
+      );
 
-  factory Tool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Tool(
-    name: json['name'] as String?,
-    toolkitId: json['toolkitId'] as String?,
-    toolSlug: json['toolSlug'] as String?,
-    title: json['title'] as String?,
-    description: json['description'] as String?,
-    version: json['version'] as String?,
-    inputSchema: json['inputSchema'] == null ? null : json['inputSchema'] as Map<String, dynamic>,
-    outputSchema: json['outputSchema'] == null ? null : json['outputSchema'] as Map<String, dynamic>,
-    annotations: json['annotations'] != null ? ToolAnnotations.fromJson(
-      json['annotations'] as Map<String, dynamic>
-    ) : null,
-    parallelizable: json['parallelizable'] as bool?,
-    streamingSafe: json['streamingSafe'] as bool?,
-  ), json);
+  factory Tool.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Tool(
+        name: json['name'] as String?,
+        toolkitId: json['toolkitId'] as String?,
+        toolSlug: json['toolSlug'] as String?,
+        title: json['title'] as String?,
+        description: json['description'] as String?,
+        version: json['version'] as String?,
+        inputSchema: json['inputSchema'] == null
+            ? null
+            : json['inputSchema'] as Map<String, dynamic>,
+        outputSchema: json['outputSchema'] == null
+            ? null
+            : json['outputSchema'] as Map<String, dynamic>,
+        annotations: json['annotations'] != null
+            ? ToolAnnotations.fromJson(
+                json['annotations'] as Map<String, dynamic>)
+            : null,
+        parallelizable: json['parallelizable'] as bool?,
+        streamingSafe: json['streamingSafe'] as bool?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (name case final value?) 'name': value,
-    if (toolkitId case final value?) 'toolkitId': value,
-    if (toolSlug case final value?) 'toolSlug': value,
-    if (title case final value?) 'title': value,
-    if (description case final value?) 'description': value,
-    if (version case final value?) 'version': value,
-    if (inputSchema case final value?) 'inputSchema': value,
-    if (outputSchema case final value?) 'outputSchema': value,
-    if (annotations case final value?) 'annotations': value.toJson(),
-    if (parallelizable case final value?) 'parallelizable': value,
-    if (streamingSafe case final value?) 'streamingSafe': value,
-  };
+        if (name case final value?) 'name': value,
+        if (toolkitId case final value?) 'toolkitId': value,
+        if (toolSlug case final value?) 'toolSlug': value,
+        if (title case final value?) 'title': value,
+        if (description case final value?) 'description': value,
+        if (version case final value?) 'version': value,
+        if (inputSchema case final value?) 'inputSchema': value,
+        if (outputSchema case final value?) 'outputSchema': value,
+        if (annotations case final value?) 'annotations': value.toJson(),
+        if (parallelizable case final value?) 'parallelizable': value,
+        if (streamingSafe case final value?) 'streamingSafe': value,
+      };
 }
 
 /// Names the provider account the tool acts through and the scopes it requests.
@@ -122,65 +159,91 @@ class ToolDefinitionAuth implements SdkJsonModel {
   /// Lists how the tool authenticates: oauth (a user connection), `user_token` (a key your team supplies), `shared_key`
   /// (a key DigitalOcean supplies), or none.
   final List<String>? modes;
+
   /// The provider slug a connection is created for. Empty when the tool needs no provider account.
   final String? provider;
+
   /// The provider permissions the tool requests.
   final List<String>? scopes;
 
   const ToolDefinitionAuth({this.modes, this.provider, this.scopes});
 
-  ToolDefinitionAuth Function({List<String>? modes, String? provider, List<String>? scopes}) get copyWith => _copyWith;
+  ToolDefinitionAuth Function(
+      {List<String>? modes,
+      String? provider,
+      List<String>? scopes}) get copyWith => _copyWith;
 
   ToolDefinitionAuth _copyWith({
     Object? modes = sdkOmittedValue,
     Object? provider = sdkOmittedValue,
     Object? scopes = sdkOmittedValue,
-  }) => ToolDefinitionAuth(
-    modes: identical(modes, sdkOmittedValue) ? this.modes : modes as List<String>?,
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String?,
-    scopes: identical(scopes, sdkOmittedValue) ? this.scopes : scopes as List<String>?,
-  );
+  }) =>
+      ToolDefinitionAuth(
+        modes: identical(modes, sdkOmittedValue)
+            ? this.modes
+            : modes as List<String>?,
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String?,
+        scopes: identical(scopes, sdkOmittedValue)
+            ? this.scopes
+            : scopes as List<String>?,
+      );
 
-  factory ToolDefinitionAuth.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolDefinitionAuth(
-    modes: (json['modes'] as List?)?.map((e) => e as String).toList(),
-    provider: json['provider'] as String?,
-    scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ToolDefinitionAuth.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ToolDefinitionAuth(
+            modes: (json['modes'] as List?)?.map((e) => e as String).toList(),
+            provider: json['provider'] as String?,
+            scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (modes case final value?) 'modes': value,
-    if (provider case final value?) 'provider': value,
-    if (scopes case final value?) 'scopes': value,
-  };
+        if (modes case final value?) 'modes': value,
+        if (provider case final value?) 'provider': value,
+        if (scopes case final value?) 'scopes': value,
+      };
 }
 
 /// Describes a tool you can call.
 class ToolDefinition implements SdkJsonModel {
   /// The opaque identity of this released tool version.
   final String? toolId;
+
   /// The tool name without the provider prefix.
   final String? name;
+
   /// The ID of the provider that offers the tool. For a tool from one of your team's MCP servers it is that server's
   /// `serverRef`.
   final String? toolkitId;
+
   /// The provider-qualified tool identifier `&lt;toolkit_id&gt;_&lt;name&gt;`. Treat it as opaque and pass it back
   /// verbatim.
   final String? toolSlug;
+
   /// Human-readable tool title.
   final String? title;
+
   /// What the tool does.
   final String? description;
+
   /// The JSON Schema the tool's arguments must satisfy.
   final Map<String, dynamic>? inputSchema;
+
   /// The JSON Schema of the tool's result, when declared.
   final Map<String, dynamic>? outputSchema;
+
   /// Advisory behavior hints for the tool.
   final ToolAnnotations? annotations;
+
   /// The released version, for example `v3`.
   final String? version;
+
   /// Names the provider account the tool acts through and the scopes it requests.
   final ToolDefinitionAuth? auth;
+
   /// Classifies the provider: native, `managed_api`, `customer_mcp`, sandbox, or `byo_mcp` (one of your team's MCP
   /// servers).
   final String? providerKind;
@@ -228,51 +291,82 @@ class ToolDefinition implements SdkJsonModel {
     Object? version = sdkOmittedValue,
     Object? auth = sdkOmittedValue,
     Object? providerKind = sdkOmittedValue,
-  }) => ToolDefinition(
-    toolId: identical(toolId, sdkOmittedValue) ? this.toolId : toolId as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    toolkitId: identical(toolkitId, sdkOmittedValue) ? this.toolkitId : toolkitId as String?,
-    toolSlug: identical(toolSlug, sdkOmittedValue) ? this.toolSlug : toolSlug as String?,
-    title: identical(title, sdkOmittedValue) ? this.title : title as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    inputSchema: identical(inputSchema, sdkOmittedValue) ? this.inputSchema : inputSchema as Map<String, dynamic>?,
-    outputSchema: identical(outputSchema, sdkOmittedValue) ? this.outputSchema : outputSchema as Map<String, dynamic>?,
-    annotations: identical(annotations, sdkOmittedValue) ? this.annotations : annotations as ToolAnnotations?,
-    version: identical(version, sdkOmittedValue) ? this.version : version as String?,
-    auth: identical(auth, sdkOmittedValue) ? this.auth : auth as ToolDefinitionAuth?,
-    providerKind: identical(providerKind, sdkOmittedValue) ? this.providerKind : providerKind as String?,
-  );
+  }) =>
+      ToolDefinition(
+        toolId: identical(toolId, sdkOmittedValue)
+            ? this.toolId
+            : toolId as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        toolkitId: identical(toolkitId, sdkOmittedValue)
+            ? this.toolkitId
+            : toolkitId as String?,
+        toolSlug: identical(toolSlug, sdkOmittedValue)
+            ? this.toolSlug
+            : toolSlug as String?,
+        title:
+            identical(title, sdkOmittedValue) ? this.title : title as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        inputSchema: identical(inputSchema, sdkOmittedValue)
+            ? this.inputSchema
+            : inputSchema as Map<String, dynamic>?,
+        outputSchema: identical(outputSchema, sdkOmittedValue)
+            ? this.outputSchema
+            : outputSchema as Map<String, dynamic>?,
+        annotations: identical(annotations, sdkOmittedValue)
+            ? this.annotations
+            : annotations as ToolAnnotations?,
+        version: identical(version, sdkOmittedValue)
+            ? this.version
+            : version as String?,
+        auth: identical(auth, sdkOmittedValue)
+            ? this.auth
+            : auth as ToolDefinitionAuth?,
+        providerKind: identical(providerKind, sdkOmittedValue)
+            ? this.providerKind
+            : providerKind as String?,
+      );
 
-  factory ToolDefinition.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ToolDefinition(
-    toolId: json['toolId'] as String?,
-    name: json['name'] as String?,
-    toolkitId: json['toolkitId'] as String?,
-    toolSlug: json['toolSlug'] as String?,
-    title: json['title'] as String?,
-    description: json['description'] as String?,
-    inputSchema: json['inputSchema'] == null ? null : json['inputSchema'] as Map<String, dynamic>,
-    outputSchema: json['outputSchema'] == null ? null : json['outputSchema'] as Map<String, dynamic>,
-    annotations: json['annotations'] != null ? ToolAnnotations.fromJson(
-      json['annotations'] as Map<String, dynamic>
-    ) : null,
-    version: json['version'] as String?,
-    auth: json['auth'] != null ? ToolDefinitionAuth.fromJson(json['auth'] as Map<String, dynamic>) : null,
-    providerKind: json['providerKind'] as String?,
-  ), json);
+  factory ToolDefinition.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ToolDefinition(
+        toolId: json['toolId'] as String?,
+        name: json['name'] as String?,
+        toolkitId: json['toolkitId'] as String?,
+        toolSlug: json['toolSlug'] as String?,
+        title: json['title'] as String?,
+        description: json['description'] as String?,
+        inputSchema: json['inputSchema'] == null
+            ? null
+            : json['inputSchema'] as Map<String, dynamic>,
+        outputSchema: json['outputSchema'] == null
+            ? null
+            : json['outputSchema'] as Map<String, dynamic>,
+        annotations: json['annotations'] != null
+            ? ToolAnnotations.fromJson(
+                json['annotations'] as Map<String, dynamic>)
+            : null,
+        version: json['version'] as String?,
+        auth: json['auth'] != null
+            ? ToolDefinitionAuth.fromJson(json['auth'] as Map<String, dynamic>)
+            : null,
+        providerKind: json['providerKind'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (toolId case final value?) 'toolId': value,
-    if (name case final value?) 'name': value,
-    if (toolkitId case final value?) 'toolkitId': value,
-    if (toolSlug case final value?) 'toolSlug': value,
-    if (title case final value?) 'title': value,
-    if (description case final value?) 'description': value,
-    if (inputSchema case final value?) 'inputSchema': value,
-    if (outputSchema case final value?) 'outputSchema': value,
-    if (annotations case final value?) 'annotations': value.toJson(),
-    if (version case final value?) 'version': value,
-    if (auth case final value?) 'auth': value.toJson(),
-    if (providerKind case final value?) 'providerKind': value,
-  };
+        if (toolId case final value?) 'toolId': value,
+        if (name case final value?) 'name': value,
+        if (toolkitId case final value?) 'toolkitId': value,
+        if (toolSlug case final value?) 'toolSlug': value,
+        if (title case final value?) 'title': value,
+        if (description case final value?) 'description': value,
+        if (inputSchema case final value?) 'inputSchema': value,
+        if (outputSchema case final value?) 'outputSchema': value,
+        if (annotations case final value?) 'annotations': value.toJson(),
+        if (version case final value?) 'version': value,
+        if (auth case final value?) 'auth': value.toJson(),
+        if (providerKind case final value?) 'providerKind': value,
+      };
 }

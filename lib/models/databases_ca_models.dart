@@ -12,17 +12,22 @@ class Ca implements SdkJsonModel {
   Ca Function({String certificate}) get copyWith => _copyWith;
 
   Ca _copyWith({Object? certificate = sdkOmittedValue}) => Ca(
-    certificate: identical(certificate, sdkOmittedValue) ? this.certificate : certificate as String,
-  );
+        certificate: identical(certificate, sdkOmittedValue)
+            ? this.certificate
+            : certificate as String,
+      );
 
-  factory Ca.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(Ca(
-    certificate: sdkRequired<String>(json['certificate'] as String?, 'certificate'),
-  ), json);
+  factory Ca.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      Ca(
+        certificate:
+            sdkRequired<String>(json['certificate'] as String?, 'certificate'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'certificate': certificate,
-  };
+        'certificate': certificate,
+      };
 }
 
 class CaResponse implements SdkJsonModel {
@@ -33,15 +38,21 @@ class CaResponse implements SdkJsonModel {
   CaResponse Function({Ca ca}) get copyWith => _copyWith;
 
   CaResponse _copyWith({Object? ca = sdkOmittedValue}) => CaResponse(
-    ca: identical(ca, sdkOmittedValue) ? this.ca : ca as Ca,
-  );
+        ca: identical(ca, sdkOmittedValue) ? this.ca : ca as Ca,
+      );
 
-  factory CaResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(CaResponse(
-    ca: sdkRequired<Ca>(json['ca'] != null ? Ca.fromJson(json['ca'] as Map<String, dynamic>) : null, 'ca'),
-  ), json);
+  factory CaResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      CaResponse(
+        ca: sdkRequired<Ca>(
+            json['ca'] != null
+                ? Ca.fromJson(json['ca'] as Map<String, dynamic>)
+                : null,
+            'ca'),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'ca': ca.toJson(),
-  };
+        'ca': ca.toJson(),
+      };
 }

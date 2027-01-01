@@ -2,8 +2,10 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import 'package:octridev_digitalocean/octridev_digitalocean.dart';
-import 'package:octridev_digitalocean/methods/action_gateway.dart' as action_gateway_methods;
-import 'package:test/test.dart' hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
+import 'package:octridev_digitalocean/methods/action_gateway.dart'
+    as action_gateway_methods;
+import 'package:test/test.dart'
+    hide Description, Matcher, OnPlatform, Retry, Skip, Tags, TestOn, Timeout;
 
 import '../method_example.dart';
 
@@ -14,32 +16,43 @@ void main() {
       final actual = await action_gateway_methods.actorLimitsDelete(
         config,
         actorId: 'alice',
-        categories: [LimitCategory.fromJson('LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE')],
+        categories: [
+          LimitCategory.fromJson(
+              'LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE')
+        ],
       );
       example.expectAnswer(actual);
     });
 
-    test('actorLimitsDelete answers 400 with its declared error body', () async {
+    test('actorLimitsDelete answers 400 with its declared error body',
+        () async {
       final example = MethodExample('actorLimits_delete', '400');
       await example.expectError(
         400,
         () => action_gateway_methods.actorLimitsDelete(
           config,
           actorId: 'alice',
-          categories: [LimitCategory.fromJson('LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE')],
+          categories: [
+            LimitCategory.fromJson(
+                'LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE')
+          ],
         ),
       );
     });
 
     test('actorLimitsGet', () async {
       final example = MethodExample('actorLimits_get');
-      final actual = await action_gateway_methods.actorLimitsGet(config, actorId: 'alice');
+      final actual =
+          await action_gateway_methods.actorLimitsGet(config, actorId: 'alice');
       example.expectAnswer(actual);
     });
 
     test('actorLimitsGet answers 400 with its declared error body', () async {
       final example = MethodExample('actorLimits_get', '400');
-      await example.expectError(400, () => action_gateway_methods.actorLimitsGet(config, actorId: 'alice'));
+      await example.expectError(
+          400,
+          () =>
+              action_gateway_methods.actorLimitsGet(config, actorId: 'alice'));
     });
 
     test('actorLimitsUpdate', () async {
@@ -57,7 +70,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('actorLimitsUpdate answers 400 with its declared error body', () async {
+    test('actorLimitsUpdate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('actorLimits_update', '400');
       await example.expectError(
         400,
@@ -82,13 +96,15 @@ void main() {
         userId: 'alice',
         scopes: ['write:jira-work'],
         connectionParameters: {'site_url': 'https://example.atlassian.net'},
-        credential: ConnectionCreateCredential.fromJson({'digitalocean_oauth': <String, dynamic>{}}),
+        credential: ConnectionCreateCredential.fromJson(
+            {'digitalocean_oauth': <String, dynamic>{}}),
         network: null,
       );
       example.expectAnswer(actual);
     });
 
-    test('connectionsCreate answers 400 with its declared error body', () async {
+    test('connectionsCreate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('connections_create', '400');
       await example.expectError(
         400,
@@ -98,7 +114,8 @@ void main() {
           userId: 'alice',
           scopes: ['write:jira-work'],
           connectionParameters: {'site_url': 'https://example.atlassian.net'},
-          credential: ConnectionCreateCredential.fromJson({'digitalocean_oauth': <String, dynamic>{}}),
+          credential: ConnectionCreateCredential.fromJson(
+              {'digitalocean_oauth': <String, dynamic>{}}),
           network: null,
         ),
       );
@@ -106,21 +123,25 @@ void main() {
 
     test('connectionsDelete', () async {
       final example = MethodExample('connections_delete');
-      final actual = await action_gateway_methods.connectionsDelete(config, id: '39f9f768-a7f9-4c91-9557-3328c53dd054');
+      final actual = await action_gateway_methods.connectionsDelete(config,
+          id: '39f9f768-a7f9-4c91-9557-3328c53dd054');
       example.expectAnswer(actual);
     });
 
-    test('connectionsDelete answers 401 with its declared error body', () async {
+    test('connectionsDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('connections_delete', '401');
       await example.expectError(
         401,
-        () => action_gateway_methods.connectionsDelete(config, id: '39f9f768-a7f9-4c91-9557-3328c53dd054'),
+        () => action_gateway_methods.connectionsDelete(config,
+            id: '39f9f768-a7f9-4c91-9557-3328c53dd054'),
       );
     });
 
     test('connectionsGet', () async {
       final example = MethodExample('connections_get');
-      final actual = await action_gateway_methods.connectionsGet(config, id: '39f9f768-a7f9-4c91-9557-3328c53dd054');
+      final actual = await action_gateway_methods.connectionsGet(config,
+          id: '39f9f768-a7f9-4c91-9557-3328c53dd054');
       example.expectAnswer(actual);
     });
 
@@ -128,7 +149,8 @@ void main() {
       final example = MethodExample('connections_get', '401');
       await example.expectError(
         401,
-        () => action_gateway_methods.connectionsGet(config, id: '39f9f768-a7f9-4c91-9557-3328c53dd054'),
+        () => action_gateway_methods.connectionsGet(config,
+            id: '39f9f768-a7f9-4c91-9557-3328c53dd054'),
       );
     });
 
@@ -171,7 +193,8 @@ void main() {
         serverRef: 'docs',
         endpoint: 'https://mcp.example.com/mcp',
         transport: null,
-        credentialRefSource: McpServerCreateRequestCredentialRefSource.fromJson('secret'),
+        credentialRefSource:
+            McpServerCreateRequestCredentialRefSource.fromJson('secret'),
         description: 'Internal documentation search.',
         credentialRef: null,
         apiKey: 'sk_live_example',
@@ -194,7 +217,8 @@ void main() {
           serverRef: 'docs',
           endpoint: 'https://mcp.example.com/mcp',
           transport: null,
-          credentialRefSource: McpServerCreateRequestCredentialRefSource.fromJson('secret'),
+          credentialRefSource:
+              McpServerCreateRequestCredentialRefSource.fromJson('secret'),
           description: 'Internal documentation search.',
           credentialRef: null,
           apiKey: 'sk_live_example',
@@ -210,24 +234,32 @@ void main() {
 
     test('mcpServersDelete', () async {
       final example = MethodExample('mcpServers_delete');
-      final actual = await action_gateway_methods.mcpServersDelete(config, serverRef: 'docs');
+      final actual = await action_gateway_methods.mcpServersDelete(config,
+          serverRef: 'docs');
       example.expectAnswer(actual);
     });
 
     test('mcpServersDelete answers 401 with its declared error body', () async {
       final example = MethodExample('mcpServers_delete', '401');
-      await example.expectError(401, () => action_gateway_methods.mcpServersDelete(config, serverRef: 'docs'));
+      await example.expectError(
+          401,
+          () => action_gateway_methods.mcpServersDelete(config,
+              serverRef: 'docs'));
     });
 
     test('mcpServersGet', () async {
       final example = MethodExample('mcpServers_get');
-      final actual = await action_gateway_methods.mcpServersGet(config, serverRef: 'docs');
+      final actual =
+          await action_gateway_methods.mcpServersGet(config, serverRef: 'docs');
       example.expectAnswer(actual);
     });
 
     test('mcpServersGet answers 401 with its declared error body', () async {
       final example = MethodExample('mcpServers_get', '401');
-      await example.expectError(401, () => action_gateway_methods.mcpServersGet(config, serverRef: 'docs'));
+      await example.expectError(
+          401,
+          () =>
+              action_gateway_methods.mcpServersGet(config, serverRef: 'docs'));
     });
 
     test('mcpServersList', () async {
@@ -238,18 +270,24 @@ void main() {
 
     test('mcpServersList answers 401 with its declared error body', () async {
       final example = MethodExample('mcpServers_list', '401');
-      await example.expectError(401, () => action_gateway_methods.mcpServersList(config));
+      await example.expectError(
+          401, () => action_gateway_methods.mcpServersList(config));
     });
 
     test('mcpServersListTools', () async {
       final example = MethodExample('mcpServers_list_tools');
-      final actual = await action_gateway_methods.mcpServersListTools(config, serverRef: 'docs');
+      final actual = await action_gateway_methods.mcpServersListTools(config,
+          serverRef: 'docs');
       example.expectAnswer(actual);
     });
 
-    test('mcpServersListTools answers 401 with its declared error body', () async {
+    test('mcpServersListTools answers 401 with its declared error body',
+        () async {
       final example = MethodExample('mcpServers_list_tools', '401');
-      await example.expectError(401, () => action_gateway_methods.mcpServersListTools(config, serverRef: 'docs'));
+      await example.expectError(
+          401,
+          () => action_gateway_methods.mcpServersListTools(config,
+              serverRef: 'docs'));
     });
 
     test('mcpServersPatch', () async {
@@ -276,15 +314,18 @@ void main() {
 
     test('mcpServersRunResync', () async {
       final example = MethodExample('mcpServers_run_resync');
-      final actual = await action_gateway_methods.mcpServersRunResync(config, serverRef: 'docs', userId: null);
+      final actual = await action_gateway_methods.mcpServersRunResync(config,
+          serverRef: 'docs', userId: null);
       example.expectAnswer(actual);
     });
 
-    test('mcpServersRunResync answers 400 with its declared error body', () async {
+    test('mcpServersRunResync answers 400 with its declared error body',
+        () async {
       final example = MethodExample('mcpServers_run_resync', '400');
       await example.expectError(
         400,
-        () => action_gateway_methods.mcpServersRunResync(config, serverRef: 'docs', userId: null),
+        () => action_gateway_methods.mcpServersRunResync(config,
+            serverRef: 'docs', userId: null),
       );
     });
 
@@ -299,7 +340,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('mcpServersUpdateTools answers 400 with its declared error body', () async {
+    test('mcpServersUpdateTools answers 400 with its declared error body',
+        () async {
       final example = MethodExample('mcpServers_update_tools', '400');
       await example.expectError(
         400,
@@ -325,7 +367,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('outputViewsCreate answers 400 with its declared error body', () async {
+    test('outputViewsCreate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('outputViews_create', '400');
       await example.expectError(
         400,
@@ -349,17 +392,20 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('outputViewsDelete answers 401 with its declared error body', () async {
+    test('outputViewsDelete answers 401 with its declared error body',
+        () async {
       final example = MethodExample('outputViews_delete', '401');
       await example.expectError(
         401,
-        () => action_gateway_methods.outputViewsDelete(config, viewId: 'ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7'),
+        () => action_gateway_methods.outputViewsDelete(config,
+            viewId: 'ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7'),
       );
     });
 
     test('outputViewsGet', () async {
       final example = MethodExample('outputViews_get');
-      final actual = await action_gateway_methods.outputViewsGet(config, viewId: 'ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7');
+      final actual = await action_gateway_methods.outputViewsGet(config,
+          viewId: 'ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7');
       example.expectAnswer(actual);
     });
 
@@ -367,7 +413,8 @@ void main() {
       final example = MethodExample('outputViews_get', '401');
       await example.expectError(
         401,
-        () => action_gateway_methods.outputViewsGet(config, viewId: 'ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7'),
+        () => action_gateway_methods.outputViewsGet(config,
+            viewId: 'ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7'),
       );
     });
 
@@ -410,7 +457,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('outputViewsValidate answers 400 with its declared error body', () async {
+    test('outputViewsValidate answers 400 with its declared error body',
+        () async {
       final example = MethodExample('outputViews_validate', '400');
       await example.expectError(
         400,
@@ -431,9 +479,13 @@ void main() {
         config,
         name: 'support-bot-alice',
         actorId: 'alice',
-        policy: SessionPolicy.fromJson((example.argument('policy') as Map).cast<String, dynamic>()),
+        policy: SessionPolicy.fromJson(
+            (example.argument('policy') as Map).cast<String, dynamic>()),
         tools: ['toolbelt:search-toolbelt@1', 'jira_create_issue'],
-        config_: {'preloadTools': ['exa_web_search'], 'outputViews': {'exa_web_search': 'titles-and-urls'}},
+        config_: {
+          'preloadTools': ['exa_web_search'],
+          'outputViews': {'exa_web_search': 'titles-and-urls'}
+        },
         network: null,
         insights: null,
       );
@@ -448,9 +500,13 @@ void main() {
           config,
           name: 'support-bot-alice',
           actorId: 'alice',
-          policy: SessionPolicy.fromJson((example.argument('policy') as Map).cast<String, dynamic>()),
+          policy: SessionPolicy.fromJson(
+              (example.argument('policy') as Map).cast<String, dynamic>()),
           tools: ['toolbelt:search-toolbelt@1', 'jira_create_issue'],
-          config_: {'preloadTools': ['exa_web_search'], 'outputViews': {'exa_web_search': 'titles-and-urls'}},
+          config_: {
+            'preloadTools': ['exa_web_search'],
+            'outputViews': {'exa_web_search': 'titles-and-urls'}
+          },
           network: null,
           insights: null,
         ),
@@ -461,7 +517,8 @@ void main() {
       final example = MethodExample('sessions_delete');
       final actual = await action_gateway_methods.sessionsDelete(
         config,
-        sessionUrn: 'do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
+        sessionUrn:
+            'do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
       );
       example.expectAnswer(actual);
     });
@@ -472,14 +529,16 @@ void main() {
         400,
         () => action_gateway_methods.sessionsDelete(
           config,
-          sessionUrn: 'do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
+          sessionUrn:
+              'do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b',
         ),
       );
     });
 
     test('sessionsList', () async {
       final example = MethodExample('sessions_list');
-      final actual = await action_gateway_methods.sessionsList(config, endUserId: 'alice', page: 1, perPage: 20);
+      final actual = await action_gateway_methods.sessionsList(config,
+          endUserId: 'alice', page: 1, perPage: 20);
       example.expectAnswer(actual);
     });
 
@@ -487,7 +546,8 @@ void main() {
       final example = MethodExample('sessions_list', '401');
       await example.expectError(
         401,
-        () => action_gateway_methods.sessionsList(config, endUserId: 'alice', page: 1, perPage: 20),
+        () => action_gateway_methods.sessionsList(config,
+            endUserId: 'alice', page: 1, perPage: 20),
       );
     });
 
@@ -503,7 +563,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('sessionsListSearch answers 400 with its declared error body', () async {
+    test('sessionsListSearch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('sessions_list_search', '400');
       await example.expectError(
         400,
@@ -527,11 +588,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolbeltsAddTools answers 400 with its declared error body', () async {
+    test('toolbeltsAddTools answers 400 with its declared error body',
+        () async {
       final example = MethodExample('toolbelts_add_tools', '400');
       await example.expectError(
         400,
-        () => action_gateway_methods.toolbeltsAddTools(config, name: 'search-toolbelt', tools: ['jira_create_issue']),
+        () => action_gateway_methods.toolbeltsAddTools(config,
+            name: 'search-toolbelt', tools: ['jira_create_issue']),
       );
     });
 
@@ -565,13 +628,17 @@ void main() {
 
     test('toolbeltsDelete', () async {
       final example = MethodExample('toolbelts_delete');
-      final actual = await action_gateway_methods.toolbeltsDelete(config, name: 'search-toolbelt');
+      final actual = await action_gateway_methods.toolbeltsDelete(config,
+          name: 'search-toolbelt');
       example.expectAnswer(actual);
     });
 
     test('toolbeltsDelete answers 401 with its declared error body', () async {
       final example = MethodExample('toolbelts_delete', '401');
-      await example.expectError(401, () => action_gateway_methods.toolbeltsDelete(config, name: 'search-toolbelt'));
+      await example.expectError(
+          401,
+          () => action_gateway_methods.toolbeltsDelete(config,
+              name: 'search-toolbelt'));
     });
 
     test('toolbeltsDeleteTools', () async {
@@ -584,11 +651,13 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolbeltsDeleteTools answers 400 with its declared error body', () async {
+    test('toolbeltsDeleteTools answers 400 with its declared error body',
+        () async {
       final example = MethodExample('toolbelts_delete_tools', '400');
       await example.expectError(
         400,
-        () => action_gateway_methods.toolbeltsDeleteTools(config, name: 'search-toolbelt', tools: ['exa_web_fetch']),
+        () => action_gateway_methods.toolbeltsDeleteTools(config,
+            name: 'search-toolbelt', tools: ['exa_web_fetch']),
       );
     });
 
@@ -657,7 +726,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolbeltsListProviders answers 400 with its declared error body', () async {
+    test('toolbeltsListProviders answers 400 with its declared error body',
+        () async {
       final example = MethodExample('toolbelts_list_providers', '400');
       await example.expectError(
         400,
@@ -686,7 +756,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolbeltsListProviderTools answers 400 with its declared error body', () async {
+    test('toolbeltsListProviderTools answers 400 with its declared error body',
+        () async {
       final example = MethodExample('toolbelts_list_provider_tools', '400');
       await example.expectError(
         400,
@@ -714,7 +785,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolbeltsListSearch answers 400 with its declared error body', () async {
+    test('toolbeltsListSearch answers 400 with its declared error body',
+        () async {
       final example = MethodExample('toolbelts_list_search', '400');
       await example.expectError(
         400,
@@ -754,7 +826,8 @@ void main() {
 
     test('toolsList', () async {
       final example = MethodExample('tools_list');
-      final actual = await action_gateway_methods.toolsList(config, toolkitId: 'exa', page: 1, perPage: 100);
+      final actual = await action_gateway_methods.toolsList(config,
+          toolkitId: 'exa', page: 1, perPage: 100);
       example.expectAnswer(actual);
     });
 
@@ -762,7 +835,8 @@ void main() {
       final example = MethodExample('tools_list', '401');
       await example.expectError(
         401,
-        () => action_gateway_methods.toolsList(config, toolkitId: 'exa', page: 1, perPage: 100),
+        () => action_gateway_methods.toolsList(config,
+            toolkitId: 'exa', page: 1, perPage: 100),
       );
     });
 
@@ -804,7 +878,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolsListHealthProviders answers 400 with its declared error body', () async {
+    test('toolsListHealthProviders answers 400 with its declared error body',
+        () async {
       final example = MethodExample('tools_list_health_providers', '400');
       await example.expectError(
         400,
@@ -824,9 +899,11 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolsListProviders answers 401 with its declared error body', () async {
+    test('toolsListProviders answers 401 with its declared error body',
+        () async {
       final example = MethodExample('tools_list_providers', '401');
-      await example.expectError(401, () => action_gateway_methods.toolsListProviders(config));
+      await example.expectError(
+          401, () => action_gateway_methods.toolsListProviders(config));
     });
 
     test('toolsListSearch', () async {
@@ -868,7 +945,8 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolsListSearchProviders answers 400 with its declared error body', () async {
+    test('toolsListSearchProviders answers 400 with its declared error body',
+        () async {
       final example = MethodExample('tools_list_search_providers', '400');
       await example.expectError(
         400,
@@ -887,20 +965,24 @@ void main() {
       example.expectAnswer(actual);
     });
 
-    test('toolsListToolkits answers 401 with its declared error body', () async {
+    test('toolsListToolkits answers 401 with its declared error body',
+        () async {
       final example = MethodExample('tools_list_toolkits', '401');
-      await example.expectError(401, () => action_gateway_methods.toolsListToolkits(config));
+      await example.expectError(
+          401, () => action_gateway_methods.toolsListToolkits(config));
     });
 
     test('usersGet', () async {
       final example = MethodExample('users_get');
-      final actual = await action_gateway_methods.usersGet(config, userId: 'alice');
+      final actual =
+          await action_gateway_methods.usersGet(config, userId: 'alice');
       example.expectAnswer(actual);
     });
 
     test('usersGet answers 401 with its declared error body', () async {
       final example = MethodExample('users_get', '401');
-      await example.expectError(401, () => action_gateway_methods.usersGet(config, userId: 'alice'));
+      await example.expectError(
+          401, () => action_gateway_methods.usersGet(config, userId: 'alice'));
     });
 
     test('usersList', () async {

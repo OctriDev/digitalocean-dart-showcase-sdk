@@ -7,6 +7,7 @@ part of 'serverless_inference_messages.dart';
 class MessagesRequestTextBlockParam implements SdkJsonModel {
   /// Block type identifier.
   final MessagesRequestTextBlockParamType type;
+
   /// Plain text for this block.
   final String text;
 
@@ -20,23 +21,31 @@ class MessagesRequestTextBlockParam implements SdkJsonModel {
   MessagesRequestTextBlockParam _copyWith({
     Object? type = sdkOmittedValue,
     Object? text = sdkOmittedValue,
-  }) => MessagesRequestTextBlockParam(
-    type: identical(type, sdkOmittedValue) ? this.type : type as MessagesRequestTextBlockParamType,
-    text: identical(text, sdkOmittedValue) ? this.text : text as String,
-  );
+  }) =>
+      MessagesRequestTextBlockParam(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as MessagesRequestTextBlockParamType,
+        text: identical(text, sdkOmittedValue) ? this.text : text as String,
+      );
 
   factory MessagesRequestTextBlockParam.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(MessagesRequestTextBlockParam(
-    type: sdkRequired<MessagesRequestTextBlockParamType>(
-      json['type'] != null ? MessagesRequestTextBlockParamType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    text: sdkRequired<String>(json['text'] as String?, 'text'),
-  ), json);
+      sdkKeepRawJson(
+          MessagesRequestTextBlockParam(
+            type: sdkRequired<MessagesRequestTextBlockParamType>(
+              json['type'] != null
+                  ? MessagesRequestTextBlockParamType.fromJson(
+                      json['type'] as String)
+                  : null,
+              'type',
+            ),
+            text: sdkRequired<String>(json['text'] as String?, 'text'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'text': text,
-  };
+        'type': type.toJson(),
+        'text': text,
+      };
 }

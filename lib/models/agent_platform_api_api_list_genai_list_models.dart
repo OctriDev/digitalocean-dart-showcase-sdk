@@ -7,8 +7,10 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListModelsOutputPublic implements SdkJsonModel {
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// The models
   final List<ApiModelPublic>? models;
 
@@ -24,22 +26,36 @@ class ApiListModelsOutputPublic implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? models = sdkOmittedValue,
-  }) => ApiListModelsOutputPublic(
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    models: identical(models, sdkOmittedValue) ? this.models : models as List<ApiModelPublic>?,
-  );
+  }) =>
+      ApiListModelsOutputPublic(
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        models: identical(models, sdkOmittedValue)
+            ? this.models
+            : models as List<ApiModelPublic>?,
+      );
 
-  factory ApiListModelsOutputPublic.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiListModelsOutputPublic(
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    models: (json['models'] as List?)?.map((e) => ApiModelPublic.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiListModelsOutputPublic.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListModelsOutputPublic(
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            models: (json['models'] as List?)
+                ?.map((e) => ApiModelPublic.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (models case final value?) 'models': value.map((item) => item.toJson()).toList(),
-  };
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (models case final value?)
+          'models': value.map((item) => item.toJson()).toList(),
+      };
 }

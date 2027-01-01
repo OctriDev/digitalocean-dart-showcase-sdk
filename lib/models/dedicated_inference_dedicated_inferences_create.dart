@@ -6,10 +6,12 @@ part of 'dedicated_inference.dart';
 class DedicatedInferenceCreateRequestRequest implements SdkJsonModel {
   /// Structured configuration for a Dedicated Inference deployment.
   final DedicatedInferenceSpecRequest spec;
+
   /// Key-value pairs for provider tokens (e.g. Hugging Face).
   final Map<String, String>? accessTokens;
 
-  const DedicatedInferenceCreateRequestRequest({required this.spec, this.accessTokens});
+  const DedicatedInferenceCreateRequestRequest(
+      {required this.spec, this.accessTokens});
 
   DedicatedInferenceCreateRequestRequest Function({
     DedicatedInferenceSpecRequest spec,
@@ -19,32 +21,45 @@ class DedicatedInferenceCreateRequestRequest implements SdkJsonModel {
   DedicatedInferenceCreateRequestRequest _copyWith({
     Object? spec = sdkOmittedValue,
     Object? accessTokens = sdkOmittedValue,
-  }) => DedicatedInferenceCreateRequestRequest(
-    spec: identical(spec, sdkOmittedValue) ? this.spec : spec as DedicatedInferenceSpecRequest,
-    accessTokens: identical(accessTokens, sdkOmittedValue) ? this.accessTokens : accessTokens as Map<String, String>?,
-  );
+  }) =>
+      DedicatedInferenceCreateRequestRequest(
+        spec: identical(spec, sdkOmittedValue)
+            ? this.spec
+            : spec as DedicatedInferenceSpecRequest,
+        accessTokens: identical(accessTokens, sdkOmittedValue)
+            ? this.accessTokens
+            : accessTokens as Map<String, String>?,
+      );
 
-  factory DedicatedInferenceCreateRequestRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceCreateRequestRequest(
-    spec: sdkRequired<DedicatedInferenceSpecRequest>(
-      json['spec'] != null ? DedicatedInferenceSpecRequest.fromJson(json['spec'] as Map<String, dynamic>) : null,
-      'spec',
-    ),
-    accessTokens: json['access_tokens'] == null ? null : Map<String, dynamic>.from(json['access_tokens'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-  ), json);
+  factory DedicatedInferenceCreateRequestRequest.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          DedicatedInferenceCreateRequestRequest(
+            spec: sdkRequired<DedicatedInferenceSpecRequest>(
+              json['spec'] != null
+                  ? DedicatedInferenceSpecRequest.fromJson(
+                      json['spec'] as Map<String, dynamic>)
+                  : null,
+              'spec',
+            ),
+            accessTokens: json['access_tokens'] == null
+                ? null
+                : Map<String, dynamic>.from(json['access_tokens'] as Map)
+                    .map((key, value) => MapEntry(key, value as String)),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'spec': spec.toJson(),
-    if (accessTokens case final value?) 'access_tokens': value,
-  };
+        'spec': spec.toJson(),
+        if (accessTokens case final value?) 'access_tokens': value,
+      };
 }
 
 class DedicatedInferenceProvisioning implements SdkJsonModel {
   /// A Dedicated Inference instance.
   final DedicatedInference? dedicatedInference;
+
   /// Access token for authenticating to Dedicated Inference endpoints.
   final DedicatedInferenceAccessToken? token;
 
@@ -58,25 +73,37 @@ class DedicatedInferenceProvisioning implements SdkJsonModel {
   DedicatedInferenceProvisioning _copyWith({
     Object? dedicatedInference = sdkOmittedValue,
     Object? token = sdkOmittedValue,
-  }) => DedicatedInferenceProvisioning(
-    dedicatedInference: identical(
-      dedicatedInference,
-      sdkOmittedValue,
-    ) ? this.dedicatedInference : dedicatedInference as DedicatedInference?,
-    token: identical(token, sdkOmittedValue) ? this.token : token as DedicatedInferenceAccessToken?,
-  );
+  }) =>
+      DedicatedInferenceProvisioning(
+        dedicatedInference: identical(
+          dedicatedInference,
+          sdkOmittedValue,
+        )
+            ? this.dedicatedInference
+            : dedicatedInference as DedicatedInference?,
+        token: identical(token, sdkOmittedValue)
+            ? this.token
+            : token as DedicatedInferenceAccessToken?,
+      );
 
   factory DedicatedInferenceProvisioning.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceProvisioning(
-    dedicatedInference: json['dedicated_inference'] != null ? DedicatedInference.fromJson(
-      json['dedicated_inference'] as Map<String, dynamic>
-    ) : null,
-    token: json['token'] != null ? DedicatedInferenceAccessToken.fromJson(json['token'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          DedicatedInferenceProvisioning(
+            dedicatedInference: json['dedicated_inference'] != null
+                ? DedicatedInference.fromJson(
+                    json['dedicated_inference'] as Map<String, dynamic>)
+                : null,
+            token: json['token'] != null
+                ? DedicatedInferenceAccessToken.fromJson(
+                    json['token'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (dedicatedInference case final value?) 'dedicated_inference': value.toJson(),
-    if (token case final value?) 'token': value.toJson(),
-  };
+        if (dedicatedInference case final value?)
+          'dedicated_inference': value.toJson(),
+        if (token case final value?) 'token': value.toJson(),
+      };
 }

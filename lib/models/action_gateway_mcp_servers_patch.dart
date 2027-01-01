@@ -12,16 +12,21 @@ class McpServerUpdate implements SdkJsonModel {
 
   McpServerUpdate Function({String? description}) get copyWith => _copyWith;
 
-  McpServerUpdate _copyWith({Object? description = sdkOmittedValue}) => McpServerUpdate(
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-  );
+  McpServerUpdate _copyWith({Object? description = sdkOmittedValue}) =>
+      McpServerUpdate(
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+      );
 
-  factory McpServerUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpServerUpdate(
-    description: json['description'] as String?,
-  ), json);
+  factory McpServerUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      McpServerUpdate(
+        description: json['description'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (description case final value?) 'description': value,
-  };
+        if (description case final value?) 'description': value,
+      };
 }

@@ -6,8 +6,10 @@ part of 'vector_databases.dart';
 class VectordbUpdateVectorDBRequest implements SdkJsonModel {
   /// VectorDBConfig holds optional, advanced cluster settings.
   final VectordbVectorDBConfig? config;
+
   /// ID of the vector database.
   final String? id;
+
   /// Optional. New project UUID to assign the database to.
   final String? projectId;
 
@@ -23,25 +25,35 @@ class VectordbUpdateVectorDBRequest implements SdkJsonModel {
     Object? config = sdkOmittedValue,
     Object? id = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => VectordbUpdateVectorDBRequest(
-    config: identical(config, sdkOmittedValue) ? this.config : config as VectordbVectorDBConfig?,
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      VectordbUpdateVectorDBRequest(
+        config: identical(config, sdkOmittedValue)
+            ? this.config
+            : config as VectordbVectorDBConfig?,
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
   factory VectordbUpdateVectorDBRequest.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbUpdateVectorDBRequest(
-    config: json['config'] != null ? VectordbVectorDBConfig.fromJson(json['config'] as Map<String, dynamic>) : null,
-    id: json['id'] as String?,
-    projectId: json['project_id'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          VectordbUpdateVectorDBRequest(
+            config: json['config'] != null
+                ? VectordbVectorDBConfig.fromJson(
+                    json['config'] as Map<String, dynamic>)
+                : null,
+            id: json['id'] as String?,
+            projectId: json['project_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (config case final value?) 'config': value.toJson(),
-    if (id case final value?) 'id': value,
-    if (projectId case final value?) 'project_id': value,
-  };
+        if (config case final value?) 'config': value.toJson(),
+        if (id case final value?) 'id': value,
+        if (projectId case final value?) 'project_id': value,
+      };
 }
 
 class VectordbUpdateVectorDBResponse implements SdkJsonModel {
@@ -50,19 +62,29 @@ class VectordbUpdateVectorDBResponse implements SdkJsonModel {
 
   const VectordbUpdateVectorDBResponse({this.vectorDb});
 
-  VectordbUpdateVectorDBResponse Function({VectordbVectorDB? vectorDb}) get copyWith => _copyWith;
+  VectordbUpdateVectorDBResponse Function({VectordbVectorDB? vectorDb})
+      get copyWith => _copyWith;
 
-  VectordbUpdateVectorDBResponse _copyWith({Object? vectorDb = sdkOmittedValue}) => VectordbUpdateVectorDBResponse(
-    vectorDb: identical(vectorDb, sdkOmittedValue) ? this.vectorDb : vectorDb as VectordbVectorDB?,
-  );
+  VectordbUpdateVectorDBResponse _copyWith(
+          {Object? vectorDb = sdkOmittedValue}) =>
+      VectordbUpdateVectorDBResponse(
+        vectorDb: identical(vectorDb, sdkOmittedValue)
+            ? this.vectorDb
+            : vectorDb as VectordbVectorDB?,
+      );
 
   factory VectordbUpdateVectorDBResponse.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(VectordbUpdateVectorDBResponse(
-    vectorDb: json['vector_db'] != null ? VectordbVectorDB.fromJson(json['vector_db'] as Map<String, dynamic>) : null,
-  ), json);
+      sdkKeepRawJson(
+          VectordbUpdateVectorDBResponse(
+            vectorDb: json['vector_db'] != null
+                ? VectordbVectorDB.fromJson(
+                    json['vector_db'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vectorDb case final value?) 'vector_db': value.toJson(),
-  };
+        if (vectorDb case final value?) 'vector_db': value.toJson(),
+      };
 }

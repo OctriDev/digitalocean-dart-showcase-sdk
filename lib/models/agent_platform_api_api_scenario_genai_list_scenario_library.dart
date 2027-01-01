@@ -8,24 +8,32 @@ class ApiScenarioLibraryEntry implements SdkJsonModel {
   /// Optional grouping for catalog browsing (e.g. "Billing", "Onboarding").
   /// Empty when uncategorized.
   final String? category;
+
   /// Time created at.
   final String? createdAt;
+
   /// Curated description.
   final String? description;
+
   /// The goal this scenario set demonstrates, shown as context alongside
   /// goal-driven generation.
   final String? goalDescription;
+
   /// UUID of the library entry.
   final String? libraryScenarioUuid;
+
   /// Curated display name.
   final String? name;
+
   /// Number of scenarios in the library entry.
   final int? scenarioCount;
+
   /// Lifecycle status of a Common Scenario & Goal Library entry.
   ///  - SCENARIO_LIBRARY_ENTRY_STATUS_ACTIVE: Visible in the library and available to copy into a scenario set.
   ///  - SCENARIO_LIBRARY_ENTRY_STATUS_ARCHIVED: Hidden from the library catalog. Existing scenario sets created from
   /// this entry keep their provenance.
   final ApiScenarioLibraryEntryStatus? status;
+
   /// Time last updated at.
   final String? updatedAt;
 
@@ -63,42 +71,66 @@ class ApiScenarioLibraryEntry implements SdkJsonModel {
     Object? scenarioCount = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? updatedAt = sdkOmittedValue,
-  }) => ApiScenarioLibraryEntry(
-    category: identical(category, sdkOmittedValue) ? this.category : category as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-    description: identical(description, sdkOmittedValue) ? this.description : description as String?,
-    goalDescription: identical(goalDescription, sdkOmittedValue) ? this.goalDescription : goalDescription as String?,
-    libraryScenarioUuid: identical(libraryScenarioUuid, sdkOmittedValue) ? this.libraryScenarioUuid : libraryScenarioUuid as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    scenarioCount: identical(scenarioCount, sdkOmittedValue) ? this.scenarioCount : scenarioCount as int?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as ApiScenarioLibraryEntryStatus?,
-    updatedAt: identical(updatedAt, sdkOmittedValue) ? this.updatedAt : updatedAt as String?,
-  );
+  }) =>
+      ApiScenarioLibraryEntry(
+        category: identical(category, sdkOmittedValue)
+            ? this.category
+            : category as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+        description: identical(description, sdkOmittedValue)
+            ? this.description
+            : description as String?,
+        goalDescription: identical(goalDescription, sdkOmittedValue)
+            ? this.goalDescription
+            : goalDescription as String?,
+        libraryScenarioUuid: identical(libraryScenarioUuid, sdkOmittedValue)
+            ? this.libraryScenarioUuid
+            : libraryScenarioUuid as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        scenarioCount: identical(scenarioCount, sdkOmittedValue)
+            ? this.scenarioCount
+            : scenarioCount as int?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as ApiScenarioLibraryEntryStatus?,
+        updatedAt: identical(updatedAt, sdkOmittedValue)
+            ? this.updatedAt
+            : updatedAt as String?,
+      );
 
-  factory ApiScenarioLibraryEntry.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiScenarioLibraryEntry(
-    category: json['category'] as String?,
-    createdAt: json['created_at'] as String?,
-    description: json['description'] as String?,
-    goalDescription: json['goal_description'] as String?,
-    libraryScenarioUuid: json['library_scenario_uuid'] as String?,
-    name: json['name'] as String?,
-    scenarioCount: (json['scenario_count'] as num?)?.toInt(),
-    status: json['status'] != null ? ApiScenarioLibraryEntryStatus.fromJson(json['status'] as String) : null,
-    updatedAt: json['updated_at'] as String?,
-  ), json);
+  factory ApiScenarioLibraryEntry.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiScenarioLibraryEntry(
+            category: json['category'] as String?,
+            createdAt: json['created_at'] as String?,
+            description: json['description'] as String?,
+            goalDescription: json['goal_description'] as String?,
+            libraryScenarioUuid: json['library_scenario_uuid'] as String?,
+            name: json['name'] as String?,
+            scenarioCount: (json['scenario_count'] as num?)?.toInt(),
+            status: json['status'] != null
+                ? ApiScenarioLibraryEntryStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            updatedAt: json['updated_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (category case final value?) 'category': value,
-    if (createdAt case final value?) 'created_at': value,
-    if (description case final value?) 'description': value,
-    if (goalDescription case final value?) 'goal_description': value,
-    if (libraryScenarioUuid case final value?) 'library_scenario_uuid': value,
-    if (name case final value?) 'name': value,
-    if (scenarioCount case final value?) 'scenario_count': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (updatedAt case final value?) 'updated_at': value,
-  };
+        if (category case final value?) 'category': value,
+        if (createdAt case final value?) 'created_at': value,
+        if (description case final value?) 'description': value,
+        if (goalDescription case final value?) 'goal_description': value,
+        if (libraryScenarioUuid case final value?)
+          'library_scenario_uuid': value,
+        if (name case final value?) 'name': value,
+        if (scenarioCount case final value?) 'scenario_count': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (updatedAt case final value?) 'updated_at': value,
+      };
 }
 
 /// Lifecycle status of a Common Scenario & Goal Library entry.
@@ -106,57 +138,61 @@ class ApiScenarioLibraryEntry implements SdkJsonModel {
 ///  - SCENARIO_LIBRARY_ENTRY_STATUS_ARCHIVED: Hidden from the library catalog. Existing scenario sets created from
 /// this entry keep their provenance.
 final class ApiScenarioLibraryEntryStatus {
-
   final String value;
 
   const ApiScenarioLibraryEntryStatus._(this.value);
 
-  factory ApiScenarioLibraryEntryStatus.fromJson(String value) => ApiScenarioLibraryEntryStatus._(value);
+  factory ApiScenarioLibraryEntryStatus.fromJson(String value) =>
+      ApiScenarioLibraryEntryStatus._(value);
 
-  static const scenarioLibraryEntryStatusUnspecified = ApiScenarioLibraryEntryStatus._(
-    'SCENARIO_LIBRARY_ENTRY_STATUS_UNSPECIFIED'
-  );
+  static const scenarioLibraryEntryStatusUnspecified =
+      ApiScenarioLibraryEntryStatus._(
+          'SCENARIO_LIBRARY_ENTRY_STATUS_UNSPECIFIED');
   static const scenarioLibraryEntryStatusActive =
-    ApiScenarioLibraryEntryStatus._('SCENARIO_LIBRARY_ENTRY_STATUS_ACTIVE');
-  static const scenarioLibraryEntryStatusArchived = ApiScenarioLibraryEntryStatus._(
-    'SCENARIO_LIBRARY_ENTRY_STATUS_ARCHIVED'
-  );
+      ApiScenarioLibraryEntryStatus._('SCENARIO_LIBRARY_ENTRY_STATUS_ACTIVE');
+  static const scenarioLibraryEntryStatusArchived =
+      ApiScenarioLibraryEntryStatus._('SCENARIO_LIBRARY_ENTRY_STATUS_ARCHIVED');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiScenarioLibraryEntryStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiScenarioLibraryEntryStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// Sortable fields for listing the scenario library.
 ///  - SCENARIO_LIBRARY_SORT_FIELD_NAME: Sort by customer-facing name (case-insensitive). Default.
 ///  - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort by creation date.
 final class ApiScenarioLibrarySortField {
-
   final String value;
 
   const ApiScenarioLibrarySortField._(this.value);
 
-  factory ApiScenarioLibrarySortField.fromJson(String value) => ApiScenarioLibrarySortField._(value);
+  factory ApiScenarioLibrarySortField.fromJson(String value) =>
+      ApiScenarioLibrarySortField._(value);
 
-  static const scenarioLibrarySortFieldUnspecified = ApiScenarioLibrarySortField._(
-    'SCENARIO_LIBRARY_SORT_FIELD_UNSPECIFIED'
-  );
-  static const scenarioLibrarySortFieldName = ApiScenarioLibrarySortField._('SCENARIO_LIBRARY_SORT_FIELD_NAME');
-  static const scenarioLibrarySortFieldCreatedAt = ApiScenarioLibrarySortField._(
-    'SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT'
-  );
+  static const scenarioLibrarySortFieldUnspecified =
+      ApiScenarioLibrarySortField._('SCENARIO_LIBRARY_SORT_FIELD_UNSPECIFIED');
+  static const scenarioLibrarySortFieldName =
+      ApiScenarioLibrarySortField._('SCENARIO_LIBRARY_SORT_FIELD_NAME');
+  static const scenarioLibrarySortFieldCreatedAt =
+      ApiScenarioLibrarySortField._('SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ApiScenarioLibrarySortField && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ApiScenarioLibrarySortField && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

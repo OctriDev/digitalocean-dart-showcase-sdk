@@ -6,22 +6,30 @@ part of 'floating_ip_actions.dart';
 class FloatingIpActionAction implements SdkJsonModel {
   /// A unique numeric ID that can be used to identify and reference an action.
   final int? id;
+
   /// The current status of the action. This can be "in-progress", "completed", or "errored".
   final FloatingIpActionActionStatus? status;
+
   /// This is the type of action that the object represents. For example, this could be "transfer" to represent the
   /// state of an image transfer action.
   final String? type;
+
   /// A time value given in ISO8601 combined date and time format that represents when the action was initiated.
   final String? startedAt;
+
   /// A time value given in ISO8601 combined date and time format that represents when the action was completed.
   final String? completedAt;
+
   /// A unique identifier for the resource that the action is associated with.
   final int? resourceId;
+
   /// The type of resource that the action is associated with.
   final String? resourceType;
   final Region? region;
+
   /// A human-readable string that is used as a unique identifier for each region.
   final String? regionSlug;
+
   /// The UUID of the project to which the reserved IP currently belongs.
   final String? projectId;
 
@@ -62,45 +70,70 @@ class FloatingIpActionAction implements SdkJsonModel {
     Object? region = sdkOmittedValue,
     Object? regionSlug = sdkOmittedValue,
     Object? projectId = sdkOmittedValue,
-  }) => FloatingIpActionAction(
-    id: identical(id, sdkOmittedValue) ? this.id : id as int?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as FloatingIpActionActionStatus?,
-    type: identical(type, sdkOmittedValue) ? this.type : type as String?,
-    startedAt: identical(startedAt, sdkOmittedValue) ? this.startedAt : startedAt as String?,
-    completedAt: identical(completedAt, sdkOmittedValue) ? this.completedAt : completedAt as String?,
-    resourceId: identical(resourceId, sdkOmittedValue) ? this.resourceId : resourceId as int?,
-    resourceType: identical(resourceType, sdkOmittedValue) ? this.resourceType : resourceType as String?,
-    region: identical(region, sdkOmittedValue) ? this.region : region as Region?,
-    regionSlug: identical(regionSlug, sdkOmittedValue) ? this.regionSlug : regionSlug as String?,
-    projectId: identical(projectId, sdkOmittedValue) ? this.projectId : projectId as String?,
-  );
+  }) =>
+      FloatingIpActionAction(
+        id: identical(id, sdkOmittedValue) ? this.id : id as int?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as FloatingIpActionActionStatus?,
+        type: identical(type, sdkOmittedValue) ? this.type : type as String?,
+        startedAt: identical(startedAt, sdkOmittedValue)
+            ? this.startedAt
+            : startedAt as String?,
+        completedAt: identical(completedAt, sdkOmittedValue)
+            ? this.completedAt
+            : completedAt as String?,
+        resourceId: identical(resourceId, sdkOmittedValue)
+            ? this.resourceId
+            : resourceId as int?,
+        resourceType: identical(resourceType, sdkOmittedValue)
+            ? this.resourceType
+            : resourceType as String?,
+        region: identical(region, sdkOmittedValue)
+            ? this.region
+            : region as Region?,
+        regionSlug: identical(regionSlug, sdkOmittedValue)
+            ? this.regionSlug
+            : regionSlug as String?,
+        projectId: identical(projectId, sdkOmittedValue)
+            ? this.projectId
+            : projectId as String?,
+      );
 
-  factory FloatingIpActionAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIpActionAction(
-    id: (json['id'] as num?)?.toInt(),
-    status: json['status'] != null ? FloatingIpActionActionStatus.fromJson(json['status'] as String) : null,
-    type: json['type'] as String?,
-    startedAt: json['started_at'] as String?,
-    completedAt: json['completed_at'] as String?,
-    resourceId: (json['resource_id'] as num?)?.toInt(),
-    resourceType: json['resource_type'] as String?,
-    region: json['region'] != null ? Region.fromJson(json['region'] as Map<String, dynamic>) : null,
-    regionSlug: json['region_slug'] as String?,
-    projectId: json['project_id'] as String?,
-  ), json);
+  factory FloatingIpActionAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FloatingIpActionAction(
+            id: (json['id'] as num?)?.toInt(),
+            status: json['status'] != null
+                ? FloatingIpActionActionStatus.fromJson(
+                    json['status'] as String)
+                : null,
+            type: json['type'] as String?,
+            startedAt: json['started_at'] as String?,
+            completedAt: json['completed_at'] as String?,
+            resourceId: (json['resource_id'] as num?)?.toInt(),
+            resourceType: json['resource_type'] as String?,
+            region: json['region'] != null
+                ? Region.fromJson(json['region'] as Map<String, dynamic>)
+                : null,
+            regionSlug: json['region_slug'] as String?,
+            projectId: json['project_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (status case final value?) 'status': value.toJson(),
-    if (type case final value?) 'type': value,
-    if (startedAt case final value?) 'started_at': value,
-    if (completedAt case final value?) 'completed_at': value,
-    if (resourceId case final value?) 'resource_id': value,
-    if (resourceType case final value?) 'resource_type': value,
-    if (region case final value?) 'region': value.toJson(),
-    if (regionSlug case final value?) 'region_slug': value,
-    if (projectId case final value?) 'project_id': value,
-  };
+        if (id case final value?) 'id': value,
+        if (status case final value?) 'status': value.toJson(),
+        if (type case final value?) 'type': value,
+        if (startedAt case final value?) 'started_at': value,
+        if (completedAt case final value?) 'completed_at': value,
+        if (resourceId case final value?) 'resource_id': value,
+        if (resourceType case final value?) 'resource_type': value,
+        if (region case final value?) 'region': value.toJson(),
+        if (regionSlug case final value?) 'region_slug': value,
+        if (projectId case final value?) 'project_id': value,
+      };
 }
 
 class FloatingIpAction implements SdkJsonModel {
@@ -108,53 +141,76 @@ class FloatingIpAction implements SdkJsonModel {
 
   const FloatingIpAction({this.action});
 
-  FloatingIpAction Function({FloatingIpActionAction? action}) get copyWith => _copyWith;
+  FloatingIpAction Function({FloatingIpActionAction? action}) get copyWith =>
+      _copyWith;
 
-  FloatingIpAction _copyWith({Object? action = sdkOmittedValue}) => FloatingIpAction(
-    action: identical(action, sdkOmittedValue) ? this.action : action as FloatingIpActionAction?,
-  );
+  FloatingIpAction _copyWith({Object? action = sdkOmittedValue}) =>
+      FloatingIpAction(
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as FloatingIpActionAction?,
+      );
 
-  factory FloatingIpAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIpAction(
-    action: json['action'] != null ? FloatingIpActionAction.fromJson(json['action'] as Map<String, dynamic>) : null,
-  ), json);
+  factory FloatingIpAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FloatingIpAction(
+            action: json['action'] != null
+                ? FloatingIpActionAction.fromJson(
+                    json['action'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (action case final value?) 'action': value.toJson(),
-  };
+        if (action case final value?) 'action': value.toJson(),
+      };
 }
 
 class FloatingIpActionAssign implements SdkJsonModel {
   /// The type of action to initiate for the floating IP.
   final FloatingIPsActionType type;
+
   /// The ID of the Droplet that the floating IP will be assigned to.
   final int dropletId;
 
   const FloatingIpActionAssign({required this.type, required this.dropletId});
 
-  FloatingIpActionAssign Function({FloatingIPsActionType type, int dropletId}) get copyWith => _copyWith;
+  FloatingIpActionAssign Function({FloatingIPsActionType type, int dropletId})
+      get copyWith => _copyWith;
 
   FloatingIpActionAssign _copyWith({
     Object? type = sdkOmittedValue,
     Object? dropletId = sdkOmittedValue,
-  }) => FloatingIpActionAssign(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FloatingIPsActionType,
-    dropletId: identical(dropletId, sdkOmittedValue) ? this.dropletId : dropletId as int,
-  );
+  }) =>
+      FloatingIpActionAssign(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FloatingIPsActionType,
+        dropletId: identical(dropletId, sdkOmittedValue)
+            ? this.dropletId
+            : dropletId as int,
+      );
 
-  factory FloatingIpActionAssign.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIpActionAssign(
-    type: sdkRequired<FloatingIPsActionType>(
-      json['type'] != null ? FloatingIPsActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-    dropletId: sdkRequired<int>((json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
-  ), json);
+  factory FloatingIpActionAssign.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FloatingIpActionAssign(
+            type: sdkRequired<FloatingIPsActionType>(
+              json['type'] != null
+                  ? FloatingIPsActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+            dropletId: sdkRequired<int>(
+                (json['droplet_id'] as num?)?.toInt(), 'droplet_id'),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-    'droplet_id': dropletId,
-  };
+        'type': type.toJson(),
+        'droplet_id': dropletId,
+      };
 }
 
 class FloatingIpActions implements SdkJsonModel {
@@ -164,33 +220,54 @@ class FloatingIpActions implements SdkJsonModel {
 
   const FloatingIpActions({this.actions, this.links, required this.meta});
 
-  FloatingIpActions Function({List<Action>? actions, PageLinks? links, MetaProperties meta}) get copyWith => _copyWith;
+  FloatingIpActions Function(
+      {List<Action>? actions,
+      PageLinks? links,
+      MetaProperties meta}) get copyWith => _copyWith;
 
   FloatingIpActions _copyWith({
     Object? actions = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => FloatingIpActions(
-    actions: identical(actions, sdkOmittedValue) ? this.actions : actions as List<Action>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      FloatingIpActions(
+        actions: identical(actions, sdkOmittedValue)
+            ? this.actions
+            : actions as List<Action>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory FloatingIpActions.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIpActions(
-    actions: (json['actions'] as List?)?.map((e) => Action.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory FloatingIpActions.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FloatingIpActions(
+            actions: (json['actions'] as List?)
+                ?.map((e) => Action.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (actions case final value?) 'actions': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (actions case final value?)
+          'actions': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }
 
 class FloatingIpActionUnassign implements SdkJsonModel {
@@ -199,23 +276,32 @@ class FloatingIpActionUnassign implements SdkJsonModel {
 
   const FloatingIpActionUnassign({required this.type});
 
-  FloatingIpActionUnassign Function({FloatingIPsActionType type}) get copyWith => _copyWith;
+  FloatingIpActionUnassign Function({FloatingIPsActionType type})
+      get copyWith => _copyWith;
 
-  FloatingIpActionUnassign _copyWith({Object? type = sdkOmittedValue}) => FloatingIpActionUnassign(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FloatingIPsActionType,
-  );
+  FloatingIpActionUnassign _copyWith({Object? type = sdkOmittedValue}) =>
+      FloatingIpActionUnassign(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FloatingIPsActionType,
+      );
 
-  factory FloatingIpActionUnassign.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIpActionUnassign(
-    type: sdkRequired<FloatingIPsActionType>(
-      json['type'] != null ? FloatingIPsActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory FloatingIpActionUnassign.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FloatingIpActionUnassign(
+            type: sdkRequired<FloatingIPsActionType>(
+              json['type'] != null
+                  ? FloatingIPsActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 class FloatingIPsAction implements SdkJsonModel {
@@ -224,23 +310,32 @@ class FloatingIPsAction implements SdkJsonModel {
 
   const FloatingIPsAction({required this.type});
 
-  FloatingIPsAction Function({FloatingIPsActionType type}) get copyWith => _copyWith;
+  FloatingIPsAction Function({FloatingIPsActionType type}) get copyWith =>
+      _copyWith;
 
-  FloatingIPsAction _copyWith({Object? type = sdkOmittedValue}) => FloatingIPsAction(
-    type: identical(type, sdkOmittedValue) ? this.type : type as FloatingIPsActionType,
-  );
+  FloatingIPsAction _copyWith({Object? type = sdkOmittedValue}) =>
+      FloatingIPsAction(
+        type: identical(type, sdkOmittedValue)
+            ? this.type
+            : type as FloatingIPsActionType,
+      );
 
-  factory FloatingIPsAction.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(FloatingIPsAction(
-    type: sdkRequired<FloatingIPsActionType>(
-      json['type'] != null ? FloatingIPsActionType.fromJson(json['type'] as String) : null,
-      'type',
-    ),
-  ), json);
+  factory FloatingIPsAction.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          FloatingIPsAction(
+            type: sdkRequired<FloatingIPsActionType>(
+              json['type'] != null
+                  ? FloatingIPsActionType.fromJson(json['type'] as String)
+                  : null,
+              'type',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'type': type.toJson(),
-  };
+        'type': type.toJson(),
+      };
 }
 
 sealed class FloatingIPsActionPostBody extends SdkUnion {
@@ -248,36 +343,46 @@ sealed class FloatingIPsActionPostBody extends SdkUnion {
   factory FloatingIPsActionPostBody.fromJson(Object? json) {
     if (json is Map<String, dynamic>) {
       final closest = sdkClosestMember<FloatingIPsActionPostBody>(json, [
-        () => FloatingIPsActionPostBodyIpUnassign(FloatingIpActionUnassign.fromJson(json)),
-        () => FloatingIPsActionPostBodyIpAssign(FloatingIpActionAssign.fromJson(json)),
+        () => FloatingIPsActionPostBodyIpUnassign(
+            FloatingIpActionUnassign.fromJson(json)),
+        () => FloatingIPsActionPostBodyIpAssign(
+            FloatingIpActionAssign.fromJson(json)),
       ]);
-      if (closest != null) { return closest; }
+      if (closest != null) {
+        return closest;
+      }
     }
-    if (
-      json is Map<String, dynamic> && json["type"] is String && !const {"unassign", "assign"}.contains(json["type"])
-    ) {
+    if (json is Map<String, dynamic> &&
+        json["type"] is String &&
+        !const {"unassign", "assign"}.contains(json["type"])) {
       return UnknownFloatingIPsActionPostBody(json);
     }
     throw FormatException("No variant matched for FloatingIPsActionPostBody");
   }
 }
 
-final class FloatingIPsActionPostBodyIpUnassign extends FloatingIPsActionPostBody {
+final class FloatingIPsActionPostBodyIpUnassign
+    extends FloatingIPsActionPostBody {
   final FloatingIpActionUnassign value;
   const FloatingIPsActionPostBodyIpUnassign(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
-final class FloatingIPsActionPostBodyIpAssign extends FloatingIPsActionPostBody {
+final class FloatingIPsActionPostBodyIpAssign
+    extends FloatingIPsActionPostBody {
   final FloatingIpActionAssign value;
   const FloatingIPsActionPostBodyIpAssign(this.value);
-  @override Object? toJson() => value.toJson();
+  @override
+  Object? toJson() => value.toJson();
 }
 
 /// A [FloatingIPsActionPostBody] whose `type` names no branch this SDK knows, kept as received.
 final class UnknownFloatingIPsActionPostBody extends FloatingIPsActionPostBody {
   final Map<String, dynamic> raw;
   const UnknownFloatingIPsActionPostBody(this.raw);
-  @override bool get isUnknown => true;
-  @override Object? toJson() => raw;
+  @override
+  bool get isUnknown => true;
+  @override
+  Object? toJson() => raw;
 }

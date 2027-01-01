@@ -6,28 +6,39 @@ part of 'kubernetes_status.dart';
 class StatusMessages implements SdkJsonModel {
   /// Status information about the cluster which impacts it's lifecycle.
   final String? message;
+
   /// A timestamp in ISO8601 format that represents when the status message was emitted.
   final String? timestamp;
 
   const StatusMessages({this.message, this.timestamp});
 
-  StatusMessages Function({String? message, String? timestamp}) get copyWith => _copyWith;
+  StatusMessages Function({String? message, String? timestamp}) get copyWith =>
+      _copyWith;
 
-  StatusMessages _copyWith({Object? message = sdkOmittedValue, Object? timestamp = sdkOmittedValue}) => StatusMessages(
-    message: identical(message, sdkOmittedValue) ? this.message : message as String?,
-    timestamp: identical(timestamp, sdkOmittedValue) ? this.timestamp : timestamp as String?,
-  );
+  StatusMessages _copyWith(
+          {Object? message = sdkOmittedValue,
+          Object? timestamp = sdkOmittedValue}) =>
+      StatusMessages(
+        message: identical(message, sdkOmittedValue)
+            ? this.message
+            : message as String?,
+        timestamp: identical(timestamp, sdkOmittedValue)
+            ? this.timestamp
+            : timestamp as String?,
+      );
 
-  factory StatusMessages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StatusMessages(
-    message: json['message'] as String?,
-    timestamp: json['timestamp'] as String?,
-  ), json);
+  factory StatusMessages.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      StatusMessages(
+        message: json['message'] as String?,
+        timestamp: json['timestamp'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (message case final value?) 'message': value,
-    if (timestamp case final value?) 'timestamp': value,
-  };
+        if (message case final value?) 'message': value,
+        if (timestamp case final value?) 'timestamp': value,
+      };
 }
 
 class StatusMessagesResponse implements SdkJsonModel {
@@ -35,18 +46,28 @@ class StatusMessagesResponse implements SdkJsonModel {
 
   const StatusMessagesResponse({this.messages});
 
-  StatusMessagesResponse Function({List<StatusMessages>? messages}) get copyWith => _copyWith;
+  StatusMessagesResponse Function({List<StatusMessages>? messages})
+      get copyWith => _copyWith;
 
-  StatusMessagesResponse _copyWith({Object? messages = sdkOmittedValue}) => StatusMessagesResponse(
-    messages: identical(messages, sdkOmittedValue) ? this.messages : messages as List<StatusMessages>?,
-  );
+  StatusMessagesResponse _copyWith({Object? messages = sdkOmittedValue}) =>
+      StatusMessagesResponse(
+        messages: identical(messages, sdkOmittedValue)
+            ? this.messages
+            : messages as List<StatusMessages>?,
+      );
 
-  factory StatusMessagesResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(StatusMessagesResponse(
-    messages: (json['messages'] as List?)?.map((e) => StatusMessages.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory StatusMessagesResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          StatusMessagesResponse(
+            messages: (json['messages'] as List?)
+                ?.map((e) => StatusMessages.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (messages case final value?) 'messages': value.map((item) => item.toJson()).toList(),
-  };
+        if (messages case final value?)
+          'messages': value.map((item) => item.toJson()).toList(),
+      };
 }

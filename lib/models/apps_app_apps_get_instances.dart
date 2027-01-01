@@ -6,14 +6,21 @@ part of 'apps_app.dart';
 class AppInstance implements SdkJsonModel {
   /// Name of the component, from the app spec.
   final String? componentName;
+
   /// Supported compute component by DigitalOcean App Platform.
   final AppInstanceComponentType? componentType;
+
   /// Name of the instance, which is a unique identifier for the instance.
   final String? instanceName;
+
   /// Readable identifier, an alias of the instance name, reference for mapping insights to instance names.
   final String? instanceAlias;
 
-  const AppInstance({this.componentName, this.componentType, this.instanceName, this.instanceAlias});
+  const AppInstance(
+      {this.componentName,
+      this.componentType,
+      this.instanceName,
+      this.instanceAlias});
 
   AppInstance Function({
     String? componentName,
@@ -27,32 +34,44 @@ class AppInstance implements SdkJsonModel {
     Object? componentType = sdkOmittedValue,
     Object? instanceName = sdkOmittedValue,
     Object? instanceAlias = sdkOmittedValue,
-  }) => AppInstance(
-    componentName: identical(componentName, sdkOmittedValue) ? this.componentName : componentName as String?,
-    componentType: identical(
-      componentType,
-      sdkOmittedValue,
-    ) ? this.componentType : componentType as AppInstanceComponentType?,
-    instanceName: identical(instanceName, sdkOmittedValue) ? this.instanceName : instanceName as String?,
-    instanceAlias: identical(instanceAlias, sdkOmittedValue) ? this.instanceAlias : instanceAlias as String?,
-  );
+  }) =>
+      AppInstance(
+        componentName: identical(componentName, sdkOmittedValue)
+            ? this.componentName
+            : componentName as String?,
+        componentType: identical(
+          componentType,
+          sdkOmittedValue,
+        )
+            ? this.componentType
+            : componentType as AppInstanceComponentType?,
+        instanceName: identical(instanceName, sdkOmittedValue)
+            ? this.instanceName
+            : instanceName as String?,
+        instanceAlias: identical(instanceAlias, sdkOmittedValue)
+            ? this.instanceAlias
+            : instanceAlias as String?,
+      );
 
-  factory AppInstance.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppInstance(
-    componentName: json['component_name'] as String?,
-    componentType: json['component_type'] != null
-      ? AppInstanceComponentType.fromJson(json['component_type'] as String)
-      : null,
-    instanceName: json['instance_name'] as String?,
-    instanceAlias: json['instance_alias'] as String?,
-  ), json);
+  factory AppInstance.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppInstance(
+        componentName: json['component_name'] as String?,
+        componentType: json['component_type'] != null
+            ? AppInstanceComponentType.fromJson(
+                json['component_type'] as String)
+            : null,
+        instanceName: json['instance_name'] as String?,
+        instanceAlias: json['instance_alias'] as String?,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (componentName case final value?) 'component_name': value,
-    if (componentType case final value?) 'component_type': value.toJson(),
-    if (instanceName case final value?) 'instance_name': value,
-    if (instanceAlias case final value?) 'instance_alias': value,
-  };
+        if (componentName case final value?) 'component_name': value,
+        if (componentType case final value?) 'component_type': value.toJson(),
+        if (instanceName case final value?) 'instance_name': value,
+        if (instanceAlias case final value?) 'instance_alias': value,
+      };
 }
 
 class AppInstances implements SdkJsonModel {
@@ -60,18 +79,26 @@ class AppInstances implements SdkJsonModel {
 
   const AppInstances({this.instances});
 
-  AppInstances Function({List<AppInstance>? instances}) get copyWith => _copyWith;
+  AppInstances Function({List<AppInstance>? instances}) get copyWith =>
+      _copyWith;
 
   AppInstances _copyWith({Object? instances = sdkOmittedValue}) => AppInstances(
-    instances: identical(instances, sdkOmittedValue) ? this.instances : instances as List<AppInstance>?,
-  );
+        instances: identical(instances, sdkOmittedValue)
+            ? this.instances
+            : instances as List<AppInstance>?,
+      );
 
-  factory AppInstances.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AppInstances(
-    instances: (json['instances'] as List?)?.map((e) => AppInstance.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory AppInstances.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      AppInstances(
+        instances: (json['instances'] as List?)
+            ?.map((e) => AppInstance.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (instances case final value?) 'instances': value.map((item) => item.toJson()).toList(),
-  };
+        if (instances case final value?)
+          'instances': value.map((item) => item.toJson()).toList(),
+      };
 }

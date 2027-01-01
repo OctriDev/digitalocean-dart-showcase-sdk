@@ -8,7 +8,8 @@ class AllAutoscalePools implements SdkJsonModel {
   final PageLinks? links;
   final MetaProperties meta;
 
-  const AllAutoscalePools({this.autoscalePools, this.links, required this.meta});
+  const AllAutoscalePools(
+      {this.autoscalePools, this.links, required this.meta});
 
   AllAutoscalePools Function({
     List<AutoscalePool>? autoscalePools,
@@ -20,30 +21,46 @@ class AllAutoscalePools implements SdkJsonModel {
     Object? autoscalePools = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => AllAutoscalePools(
-    autoscalePools: identical(
-      autoscalePools,
-      sdkOmittedValue,
-    ) ? this.autoscalePools : autoscalePools as List<AutoscalePool>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as PageLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as MetaProperties,
-  );
+  }) =>
+      AllAutoscalePools(
+        autoscalePools: identical(
+          autoscalePools,
+          sdkOmittedValue,
+        )
+            ? this.autoscalePools
+            : autoscalePools as List<AutoscalePool>?,
+        links: identical(links, sdkOmittedValue)
+            ? this.links
+            : links as PageLinks?,
+        meta: identical(meta, sdkOmittedValue)
+            ? this.meta
+            : meta as MetaProperties,
+      );
 
-  factory AllAutoscalePools.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(AllAutoscalePools(
-    autoscalePools: (json['autoscale_pools'] as List?)?.map(
-      (e) => AutoscalePool.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-    links: json['links'] != null ? PageLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: sdkRequired<MetaProperties>(
-      json['meta'] != null ? MetaProperties.fromJson(json['meta'] as Map<String, dynamic>) : null,
-      'meta',
-    ),
-  ), json);
+  factory AllAutoscalePools.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          AllAutoscalePools(
+            autoscalePools: (json['autoscale_pools'] as List?)
+                ?.map((e) => AutoscalePool.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? PageLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: sdkRequired<MetaProperties>(
+              json['meta'] != null
+                  ? MetaProperties.fromJson(
+                      json['meta'] as Map<String, dynamic>)
+                  : null,
+              'meta',
+            ),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (autoscalePools case final value?) 'autoscale_pools': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    'meta': meta.toJson(),
-  };
+        if (autoscalePools case final value?)
+          'autoscale_pools': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        'meta': meta.toJson(),
+      };
 }

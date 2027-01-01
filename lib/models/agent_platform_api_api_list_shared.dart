@@ -7,12 +7,15 @@ part of 'agent_platform_api_api_list.dart';
 class ApiListKnowledgeBaseIndexingJobsOutput implements SdkJsonModel {
   /// The indexing jobs
   final List<ApiIndexingJob>? jobs;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
 
-  const ApiListKnowledgeBaseIndexingJobsOutput({this.jobs, this.links, this.meta});
+  const ApiListKnowledgeBaseIndexingJobsOutput(
+      {this.jobs, this.links, this.meta});
 
   ApiListKnowledgeBaseIndexingJobsOutput Function({
     List<ApiIndexingJob>? jobs,
@@ -24,37 +27,55 @@ class ApiListKnowledgeBaseIndexingJobsOutput implements SdkJsonModel {
     Object? jobs = sdkOmittedValue,
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
-  }) => ApiListKnowledgeBaseIndexingJobsOutput(
-    jobs: identical(jobs, sdkOmittedValue) ? this.jobs : jobs as List<ApiIndexingJob>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-  );
+  }) =>
+      ApiListKnowledgeBaseIndexingJobsOutput(
+        jobs: identical(jobs, sdkOmittedValue)
+            ? this.jobs
+            : jobs as List<ApiIndexingJob>?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+      );
 
-  factory ApiListKnowledgeBaseIndexingJobsOutput.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ApiListKnowledgeBaseIndexingJobsOutput(
-    jobs: (json['jobs'] as List?)?.map((e) => ApiIndexingJob.fromJson(e as Map<String, dynamic>)).toList(),
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ApiListKnowledgeBaseIndexingJobsOutput.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListKnowledgeBaseIndexingJobsOutput(
+            jobs: (json['jobs'] as List?)
+                ?.map((e) => ApiIndexingJob.fromJson(e as Map<String, dynamic>))
+                .toList(),
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (jobs case final value?) 'jobs': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-  };
+        if (jobs case final value?)
+          'jobs': value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+      };
 }
 
 /// Output for listing the scenarios in a scenario set.
 class ApiListScenariosOutput implements SdkJsonModel {
   /// Sort-by values available for this list request.
   final List<ApiScenarioSortField>? availableSortBy;
+
   /// Sort-direction values available for this list request.
   final List<ApiSortDirection>? availableSortDirections;
+
   /// Links to other pages
   final ApiLinks? links;
+
   /// Meta information about the data set
   final ApiMeta? meta;
+
   /// The scenarios for the current page.
   final List<ApiScenario>? scenarios;
 
@@ -80,40 +101,60 @@ class ApiListScenariosOutput implements SdkJsonModel {
     Object? links = sdkOmittedValue,
     Object? meta = sdkOmittedValue,
     Object? scenarios = sdkOmittedValue,
-  }) => ApiListScenariosOutput(
-    availableSortBy: identical(
-      availableSortBy,
-      sdkOmittedValue,
-    ) ? this.availableSortBy : availableSortBy as List<ApiScenarioSortField>?,
-    availableSortDirections: identical(
-      availableSortDirections,
-      sdkOmittedValue,
-    ) ? this.availableSortDirections : availableSortDirections as List<ApiSortDirection>?,
-    links: identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
-    meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
-    scenarios: identical(scenarios, sdkOmittedValue) ? this.scenarios : scenarios as List<ApiScenario>?,
-  );
+  }) =>
+      ApiListScenariosOutput(
+        availableSortBy: identical(
+          availableSortBy,
+          sdkOmittedValue,
+        )
+            ? this.availableSortBy
+            : availableSortBy as List<ApiScenarioSortField>?,
+        availableSortDirections: identical(
+          availableSortDirections,
+          sdkOmittedValue,
+        )
+            ? this.availableSortDirections
+            : availableSortDirections as List<ApiSortDirection>?,
+        links:
+            identical(links, sdkOmittedValue) ? this.links : links as ApiLinks?,
+        meta: identical(meta, sdkOmittedValue) ? this.meta : meta as ApiMeta?,
+        scenarios: identical(scenarios, sdkOmittedValue)
+            ? this.scenarios
+            : scenarios as List<ApiScenario>?,
+      );
 
-  factory ApiListScenariosOutput.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ApiListScenariosOutput(
-    availableSortBy: (json['available_sort_by'] as List?)?.map(
-      (e) => ApiScenarioSortField.fromJson(e as String)
-    ).toList(),
-    availableSortDirections: (json['available_sort_directions'] as List?)?.map(
-      (e) => ApiSortDirection.fromJson(e as String)
-    ).toList(),
-    links: json['links'] != null ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>) : null,
-    meta: json['meta'] != null ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>) : null,
-    scenarios: (json['scenarios'] as List?)?.map((e) => ApiScenario.fromJson(e as Map<String, dynamic>)).toList(),
-  ), json);
+  factory ApiListScenariosOutput.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ApiListScenariosOutput(
+            availableSortBy: (json['available_sort_by'] as List?)
+                ?.map((e) => ApiScenarioSortField.fromJson(e as String))
+                .toList(),
+            availableSortDirections:
+                (json['available_sort_directions'] as List?)
+                    ?.map((e) => ApiSortDirection.fromJson(e as String))
+                    .toList(),
+            links: json['links'] != null
+                ? ApiLinks.fromJson(json['links'] as Map<String, dynamic>)
+                : null,
+            meta: json['meta'] != null
+                ? ApiMeta.fromJson(json['meta'] as Map<String, dynamic>)
+                : null,
+            scenarios: (json['scenarios'] as List?)
+                ?.map((e) => ApiScenario.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (availableSortBy case final value?) 'available_sort_by': value.map((item) => item.toJson()).toList(),
-    if (
-      availableSortDirections case final value?
-    ) 'available_sort_directions': value.map((item) => item.toJson()).toList(),
-    if (links case final value?) 'links': value.toJson(),
-    if (meta case final value?) 'meta': value.toJson(),
-    if (scenarios case final value?) 'scenarios': value.map((item) => item.toJson()).toList(),
-  };
+        if (availableSortBy case final value?)
+          'available_sort_by': value.map((item) => item.toJson()).toList(),
+        if (availableSortDirections case final value?)
+          'available_sort_directions':
+              value.map((item) => item.toJson()).toList(),
+        if (links case final value?) 'links': value.toJson(),
+        if (meta case final value?) 'meta': value.toJson(),
+        if (scenarios case final value?)
+          'scenarios': value.map((item) => item.toJson()).toList(),
+      };
 }

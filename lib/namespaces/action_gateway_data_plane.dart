@@ -6,6 +6,7 @@ part of '../digital_ocean.dart';
 class ActionGatewayDataPlaneNamespace {
   final ClientConfig _config;
   ActionGatewayDataPlaneNamespace(ClientConfig config) : _config = config;
+
   /// Lists the catalog tools that a session can call, ordered by name. The list applies the session's `tools` selection
   /// and omits tools that its policy always denies. Each page includes an `ETag` header. Send it in `If-None-Match` to
   /// receive `304 Not Modified` while the page is unchanged.
@@ -146,5 +147,4 @@ class ActionGatewayDataPlaneNamespace {
       requestOptions: requestOptions,
     );
   }
-
 }

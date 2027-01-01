@@ -11,27 +11,35 @@ class ExistingImage implements SdkJsonModel {
   ExistingImage Function({Image image}) get copyWith => _copyWith;
 
   ExistingImage _copyWith({Object? image = sdkOmittedValue}) => ExistingImage(
-    image: identical(image, sdkOmittedValue) ? this.image : image as Image,
-  );
+        image: identical(image, sdkOmittedValue) ? this.image : image as Image,
+      );
 
-  factory ExistingImage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ExistingImage(
-    image: sdkRequired<Image>(
-      json['image'] != null ? Image.fromJson(json['image'] as Map<String, dynamic>) : null,
-      'image',
-    ),
-  ), json);
+  factory ExistingImage.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      ExistingImage(
+        image: sdkRequired<Image>(
+          json['image'] != null
+              ? Image.fromJson(json['image'] as Map<String, dynamic>)
+              : null,
+          'image',
+        ),
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'image': image.toJson(),
-  };
+        'image': image.toJson(),
+      };
 }
 
 sealed class ImagesGetImageId extends SdkUnion {
   const ImagesGetImageId();
   factory ImagesGetImageId.fromJson(Object? json) {
-    if (json is String) { return ImagesGetImageIdString(json); }
-    if (json is num) { return ImagesGetImageIdInt(json.toInt()); }
+    if (json is String) {
+      return ImagesGetImageIdString(json);
+    }
+    if (json is num) {
+      return ImagesGetImageIdInt(json.toInt());
+    }
     throw FormatException("No variant matched for ImagesGetImageId");
   }
 }
@@ -39,11 +47,13 @@ sealed class ImagesGetImageId extends SdkUnion {
 final class ImagesGetImageIdInt extends ImagesGetImageId {
   final int value;
   const ImagesGetImageIdInt(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }
 
 final class ImagesGetImageIdString extends ImagesGetImageId {
   final String value;
   const ImagesGetImageIdString(this.value);
-  @override Object? toJson() => value;
+  @override
+  Object? toJson() => value;
 }

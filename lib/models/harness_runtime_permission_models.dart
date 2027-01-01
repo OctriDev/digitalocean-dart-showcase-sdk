@@ -6,31 +6,45 @@ part of 'harness_runtime_permission.dart';
 /// Filesystem boundary, enforced by the microVM (read-only root + bind-mounted writable roots) for every agent.
 class PermissionFilesystem implements SdkJsonModel {
   final PermissionFilesystemMode? mode;
+
   /// Additional writable paths beyond the workspace. Values must not contain shell-style ${VAR}/$VAR expansions.
   final List<String>? allowWrite;
 
   const PermissionFilesystem({this.mode, this.allowWrite});
 
-  PermissionFilesystem Function({PermissionFilesystemMode? mode, List<String>? allowWrite}) get copyWith => _copyWith;
+  PermissionFilesystem Function(
+      {PermissionFilesystemMode? mode,
+      List<String>? allowWrite}) get copyWith => _copyWith;
 
   PermissionFilesystem _copyWith({
     Object? mode = sdkOmittedValue,
     Object? allowWrite = sdkOmittedValue,
-  }) => PermissionFilesystem(
-    mode: identical(mode, sdkOmittedValue) ? this.mode : mode as PermissionFilesystemMode?,
-    allowWrite: identical(allowWrite, sdkOmittedValue) ? this.allowWrite : allowWrite as List<String>?,
-  );
+  }) =>
+      PermissionFilesystem(
+        mode: identical(mode, sdkOmittedValue)
+            ? this.mode
+            : mode as PermissionFilesystemMode?,
+        allowWrite: identical(allowWrite, sdkOmittedValue)
+            ? this.allowWrite
+            : allowWrite as List<String>?,
+      );
 
-  factory PermissionFilesystem.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PermissionFilesystem(
-    mode: json['mode'] != null ? PermissionFilesystemMode.fromJson(json['mode'] as String) : null,
-    allowWrite: (json['allowWrite'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory PermissionFilesystem.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PermissionFilesystem(
+            mode: json['mode'] != null
+                ? PermissionFilesystemMode.fromJson(json['mode'] as String)
+                : null,
+            allowWrite:
+                (json['allowWrite'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (mode case final value?) 'mode': value.toJson(),
-    if (allowWrite case final value?) 'allowWrite': value,
-  };
+        if (mode case final value?) 'mode': value.toJson(),
+        if (allowWrite case final value?) 'allowWrite': value,
+      };
 }
 
 /// Network boundary. Narrows (subtract-only) spec.sandbox.egress; link-local/internal addresses stay blocked by the
@@ -41,41 +55,56 @@ class PermissionNetwork implements SdkJsonModel {
 
   const PermissionNetwork({this.default_, this.allow});
 
-  PermissionNetwork Function({PermissionNetworkDefault? default_, List<String>? allow}) get copyWith => _copyWith;
+  PermissionNetwork Function(
+      {PermissionNetworkDefault? default_,
+      List<String>? allow}) get copyWith => _copyWith;
 
   PermissionNetwork _copyWith({
     Object? default_ = sdkOmittedValue,
     Object? allow = sdkOmittedValue,
-  }) => PermissionNetwork(
-    default_: identical(default_, sdkOmittedValue) ? this.default_ : default_ as PermissionNetworkDefault?,
-    allow: identical(allow, sdkOmittedValue) ? this.allow : allow as List<String>?,
-  );
+  }) =>
+      PermissionNetwork(
+        default_: identical(default_, sdkOmittedValue)
+            ? this.default_
+            : default_ as PermissionNetworkDefault?,
+        allow: identical(allow, sdkOmittedValue)
+            ? this.allow
+            : allow as List<String>?,
+      );
 
-  factory PermissionNetwork.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PermissionNetwork(
-    default_: json['default'] != null ? PermissionNetworkDefault.fromJson(json['default'] as String) : null,
-    allow: (json['allow'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory PermissionNetwork.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          PermissionNetwork(
+            default_: json['default'] != null
+                ? PermissionNetworkDefault.fromJson(json['default'] as String)
+                : null,
+            allow: (json['allow'] as List?)?.map((e) => e as String).toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (default_ case final value?) 'default': value.toJson(),
-    if (allow case final value?) 'allow': value,
-  };
+        if (default_ case final value?) 'default': value.toJson(),
+        if (allow case final value?) 'allow': value,
+      };
 }
 
 class PermissionRule implements SdkJsonModel {
   /// Tool taxonomy this rule matches (e.g. bash, file.read, file.write, web.fetch, git.*, mcp).
   final String tool;
+
   /// Optional keys narrowing the rule (e.g. {"command": "npm run deploy"} for bash). Values are globs and must not
   /// contain shell-style ${VAR}/$VAR expansions.
   final Map<String, String>? match;
   final PermissionRuleAction action;
+
   /// What happens when the agent cannot enforce the rule exactly. "strict" rejects the session; "best-effort" degrades
   /// to the closest more-restrictive form and warns (never widens). Defaults to strict for deny rules, best-effort
   /// otherwise.
   final PermissionRuleEnforcement? enforcement;
 
-  const PermissionRule({required this.tool, this.match, required this.action, this.enforcement});
+  const PermissionRule(
+      {required this.tool, this.match, required this.action, this.enforcement});
 
   PermissionRule Function({
     String tool,
@@ -89,30 +118,44 @@ class PermissionRule implements SdkJsonModel {
     Object? match = sdkOmittedValue,
     Object? action = sdkOmittedValue,
     Object? enforcement = sdkOmittedValue,
-  }) => PermissionRule(
-    tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String,
-    match: identical(match, sdkOmittedValue) ? this.match : match as Map<String, String>?,
-    action: identical(action, sdkOmittedValue) ? this.action : action as PermissionRuleAction,
-    enforcement: identical(enforcement, sdkOmittedValue) ? this.enforcement : enforcement as PermissionRuleEnforcement?,
-  );
+  }) =>
+      PermissionRule(
+        tool: identical(tool, sdkOmittedValue) ? this.tool : tool as String,
+        match: identical(match, sdkOmittedValue)
+            ? this.match
+            : match as Map<String, String>?,
+        action: identical(action, sdkOmittedValue)
+            ? this.action
+            : action as PermissionRuleAction,
+        enforcement: identical(enforcement, sdkOmittedValue)
+            ? this.enforcement
+            : enforcement as PermissionRuleEnforcement?,
+      );
 
-  factory PermissionRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(PermissionRule(
-    tool: sdkRequired<String>(json['tool'] as String?, 'tool'),
-    match: json['match'] == null ? null : Map<String, dynamic>.from(json['match'] as Map).map(
-      (key, value) => MapEntry(key, value as String)
-    ),
-    action: sdkRequired<PermissionRuleAction>(
-      json['action'] != null ? PermissionRuleAction.fromJson(json['action'] as String) : null,
-      'action',
-    ),
-    enforcement: json['enforcement'] != null ? PermissionRuleEnforcement.fromJson(json['enforcement'] as String) : null,
-  ), json);
+  factory PermissionRule.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(
+      PermissionRule(
+        tool: sdkRequired<String>(json['tool'] as String?, 'tool'),
+        match: json['match'] == null
+            ? null
+            : Map<String, dynamic>.from(json['match'] as Map)
+                .map((key, value) => MapEntry(key, value as String)),
+        action: sdkRequired<PermissionRuleAction>(
+          json['action'] != null
+              ? PermissionRuleAction.fromJson(json['action'] as String)
+              : null,
+          'action',
+        ),
+        enforcement: json['enforcement'] != null
+            ? PermissionRuleEnforcement.fromJson(json['enforcement'] as String)
+            : null,
+      ),
+      json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'tool': tool,
-    if (match case final value?) 'match': value,
-    'action': action.toJson(),
-    if (enforcement case final value?) 'enforcement': value.toJson(),
-  };
+        'tool': tool,
+        if (match case final value?) 'match': value,
+        'action': action.toJson(),
+        if (enforcement case final value?) 'enforcement': value.toJson(),
+      };
 }

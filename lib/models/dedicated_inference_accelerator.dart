@@ -7,17 +7,22 @@ part of 'dedicated_inference.dart';
 class DedicatedInferenceAccelerator implements SdkJsonModel {
   /// Unique ID of the accelerator.
   final String? id;
+
   /// Name of the accelerator.
   final String? name;
+
   /// DigitalOcean GPU slug.
   final String? slug;
+
   /// Role of the accelerator (e.g. prefill_decode).
   final String? role;
+
   /// Status of the accelerator.
   final String? status;
   final String? createdAt;
 
-  const DedicatedInferenceAccelerator({this.id, this.name, this.slug, this.role, this.status, this.createdAt});
+  const DedicatedInferenceAccelerator(
+      {this.id, this.name, this.slug, this.role, this.status, this.createdAt});
 
   DedicatedInferenceAccelerator Function({
     String? id,
@@ -35,32 +40,39 @@ class DedicatedInferenceAccelerator implements SdkJsonModel {
     Object? role = sdkOmittedValue,
     Object? status = sdkOmittedValue,
     Object? createdAt = sdkOmittedValue,
-  }) => DedicatedInferenceAccelerator(
-    id: identical(id, sdkOmittedValue) ? this.id : id as String?,
-    name: identical(name, sdkOmittedValue) ? this.name : name as String?,
-    slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
-    role: identical(role, sdkOmittedValue) ? this.role : role as String?,
-    status: identical(status, sdkOmittedValue) ? this.status : status as String?,
-    createdAt: identical(createdAt, sdkOmittedValue) ? this.createdAt : createdAt as String?,
-  );
+  }) =>
+      DedicatedInferenceAccelerator(
+        id: identical(id, sdkOmittedValue) ? this.id : id as String?,
+        name: identical(name, sdkOmittedValue) ? this.name : name as String?,
+        slug: identical(slug, sdkOmittedValue) ? this.slug : slug as String?,
+        role: identical(role, sdkOmittedValue) ? this.role : role as String?,
+        status: identical(status, sdkOmittedValue)
+            ? this.status
+            : status as String?,
+        createdAt: identical(createdAt, sdkOmittedValue)
+            ? this.createdAt
+            : createdAt as String?,
+      );
 
   factory DedicatedInferenceAccelerator.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(DedicatedInferenceAccelerator(
-    id: json['id'] as String?,
-    name: json['name'] as String?,
-    slug: json['slug'] as String?,
-    role: json['role'] as String?,
-    status: json['status'] as String?,
-    createdAt: json['created_at'] as String?,
-  ), json);
+      sdkKeepRawJson(
+          DedicatedInferenceAccelerator(
+            id: json['id'] as String?,
+            name: json['name'] as String?,
+            slug: json['slug'] as String?,
+            role: json['role'] as String?,
+            status: json['status'] as String?,
+            createdAt: json['created_at'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (id case final value?) 'id': value,
-    if (name case final value?) 'name': value,
-    if (slug case final value?) 'slug': value,
-    if (role case final value?) 'role': value,
-    if (status case final value?) 'status': value,
-    if (createdAt case final value?) 'created_at': value,
-  };
+        if (id case final value?) 'id': value,
+        if (name case final value?) 'name': value,
+        if (slug case final value?) 'slug': value,
+        if (role case final value?) 'role': value,
+        if (status case final value?) 'status': value,
+        if (createdAt case final value?) 'created_at': value,
+      };
 }

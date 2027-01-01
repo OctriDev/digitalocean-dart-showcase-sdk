@@ -10,33 +10,41 @@ class ConnectionCreateCredentialTeamCredential implements SdkJsonModel {
 
   const ConnectionCreateCredentialTeamCredential({this.credentialId});
 
-  ConnectionCreateCredentialTeamCredential Function({String? credentialId}) get copyWith => _copyWith;
+  ConnectionCreateCredentialTeamCredential Function({String? credentialId})
+      get copyWith => _copyWith;
 
   ConnectionCreateCredentialTeamCredential _copyWith(
-    {Object? credentialId = sdkOmittedValue}
-  ) => ConnectionCreateCredentialTeamCredential(
-    credentialId: identical(credentialId, sdkOmittedValue) ? this.credentialId : credentialId as String?,
-  );
+          {Object? credentialId = sdkOmittedValue}) =>
+      ConnectionCreateCredentialTeamCredential(
+        credentialId: identical(credentialId, sdkOmittedValue)
+            ? this.credentialId
+            : credentialId as String?,
+      );
 
-  factory ConnectionCreateCredentialTeamCredential.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConnectionCreateCredentialTeamCredential(
-    credentialId: json['credential_id'] as String?,
-  ), json);
+  factory ConnectionCreateCredentialTeamCredential.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionCreateCredentialTeamCredential(
+            credentialId: json['credential_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (credentialId case final value?) 'credential_id': value,
-  };
+        if (credentialId case final value?) 'credential_id': value,
+      };
 }
 
 /// Optional credential to connect through. Omitted uses DigitalOcean's shared OAuth application.
 class ConnectionCreateCredential implements SdkJsonModel {
   /// Use DigitalOcean's shared OAuth application.
   final Map<String, dynamic>? digitaloceanOauth;
+
   /// Use one of your team's provider credentials.
   final ConnectionCreateCredentialTeamCredential? teamCredential;
 
-  const ConnectionCreateCredential({this.digitaloceanOauth, this.teamCredential});
+  const ConnectionCreateCredential(
+      {this.digitaloceanOauth, this.teamCredential});
 
   ConnectionCreateCredential Function({
     Map<String, dynamic>? digitaloceanOauth,
@@ -46,40 +54,54 @@ class ConnectionCreateCredential implements SdkJsonModel {
   ConnectionCreateCredential _copyWith({
     Object? digitaloceanOauth = sdkOmittedValue,
     Object? teamCredential = sdkOmittedValue,
-  }) => ConnectionCreateCredential(
-    digitaloceanOauth: identical(
-      digitaloceanOauth,
-      sdkOmittedValue,
-    ) ? this.digitaloceanOauth : digitaloceanOauth as Map<String, dynamic>?,
-    teamCredential: identical(
-      teamCredential,
-      sdkOmittedValue,
-    ) ? this.teamCredential : teamCredential as ConnectionCreateCredentialTeamCredential?,
-  );
+  }) =>
+      ConnectionCreateCredential(
+        digitaloceanOauth: identical(
+          digitaloceanOauth,
+          sdkOmittedValue,
+        )
+            ? this.digitaloceanOauth
+            : digitaloceanOauth as Map<String, dynamic>?,
+        teamCredential: identical(
+          teamCredential,
+          sdkOmittedValue,
+        )
+            ? this.teamCredential
+            : teamCredential as ConnectionCreateCredentialTeamCredential?,
+      );
 
-  factory ConnectionCreateCredential.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionCreateCredential(
-    digitaloceanOauth: json['digitalocean_oauth'] == null ? null : json['digitalocean_oauth'] as Map<String, dynamic>,
-    teamCredential: json['team_credential'] != null ? ConnectionCreateCredentialTeamCredential.fromJson(
-      json['team_credential'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ConnectionCreateCredential.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionCreateCredential(
+            digitaloceanOauth: json['digitalocean_oauth'] == null
+                ? null
+                : json['digitalocean_oauth'] as Map<String, dynamic>,
+            teamCredential: json['team_credential'] != null
+                ? ConnectionCreateCredentialTeamCredential.fromJson(
+                    json['team_credential'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (digitaloceanOauth case final value?) 'digitalocean_oauth': value,
-    if (teamCredential case final value?) 'team_credential': value.toJson(),
-  };
+        if (digitaloceanOauth case final value?) 'digitalocean_oauth': value,
+        if (teamCredential case final value?) 'team_credential': value.toJson(),
+      };
 }
 
 class ConnectionCreateNetworkVpcDestinationsItem implements SdkJsonModel {
   /// Host name or IP address. It must resolve only to private addresses.
   final String? host;
+
   /// Port, 1 to 65535.
   final int? port;
+
   /// Optional CIDR ranges; when set, every address the host resolves to must fall within one of them.
   final List<String>? allowedIpCidrs;
 
-  const ConnectionCreateNetworkVpcDestinationsItem({this.host, this.port, this.allowedIpCidrs});
+  const ConnectionCreateNetworkVpcDestinationsItem(
+      {this.host, this.port, this.allowedIpCidrs});
 
   ConnectionCreateNetworkVpcDestinationsItem Function({
     String? host,
@@ -91,31 +113,40 @@ class ConnectionCreateNetworkVpcDestinationsItem implements SdkJsonModel {
     Object? host = sdkOmittedValue,
     Object? port = sdkOmittedValue,
     Object? allowedIpCidrs = sdkOmittedValue,
-  }) => ConnectionCreateNetworkVpcDestinationsItem(
-    host: identical(host, sdkOmittedValue) ? this.host : host as String?,
-    port: identical(port, sdkOmittedValue) ? this.port : port as int?,
-    allowedIpCidrs: identical(allowedIpCidrs, sdkOmittedValue) ? this.allowedIpCidrs : allowedIpCidrs as List<String>?,
-  );
+  }) =>
+      ConnectionCreateNetworkVpcDestinationsItem(
+        host: identical(host, sdkOmittedValue) ? this.host : host as String?,
+        port: identical(port, sdkOmittedValue) ? this.port : port as int?,
+        allowedIpCidrs: identical(allowedIpCidrs, sdkOmittedValue)
+            ? this.allowedIpCidrs
+            : allowedIpCidrs as List<String>?,
+      );
 
-  factory ConnectionCreateNetworkVpcDestinationsItem.fromJson(Map<String, dynamic> json) =>
-    sdkKeepRawJson(ConnectionCreateNetworkVpcDestinationsItem(
-    host: json['host'] as String?,
-    port: (json['port'] as num?)?.toInt(),
-    allowedIpCidrs: (json['allowed_ip_cidrs'] as List?)?.map((e) => e as String).toList(),
-  ), json);
+  factory ConnectionCreateNetworkVpcDestinationsItem.fromJson(
+          Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionCreateNetworkVpcDestinationsItem(
+            host: json['host'] as String?,
+            port: (json['port'] as num?)?.toInt(),
+            allowedIpCidrs: (json['allowed_ip_cidrs'] as List?)
+                ?.map((e) => e as String)
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (host case final value?) 'host': value,
-    if (port case final value?) 'port': value,
-    if (allowedIpCidrs case final value?) 'allowed_ip_cidrs': value,
-  };
+        if (host case final value?) 'host': value,
+        if (port case final value?) 'port': value,
+        if (allowedIpCidrs case final value?) 'allowed_ip_cidrs': value,
+      };
 }
 
 /// Route through a VPC.
 class ConnectionCreateNetworkVpc implements SdkJsonModel {
   /// UUID of a VPC owned by your team.
   final String? vpcUuid;
+
   /// Private hosts the connection's calls may reach through the VPC. At least one is required.
   final List<ConnectionCreateNetworkVpcDestinationsItem>? destinations;
 
@@ -129,26 +160,37 @@ class ConnectionCreateNetworkVpc implements SdkJsonModel {
   ConnectionCreateNetworkVpc _copyWith({
     Object? vpcUuid = sdkOmittedValue,
     Object? destinations = sdkOmittedValue,
-  }) => ConnectionCreateNetworkVpc(
-    vpcUuid: identical(vpcUuid, sdkOmittedValue) ? this.vpcUuid : vpcUuid as String?,
-    destinations: identical(
-      destinations,
-      sdkOmittedValue,
-    ) ? this.destinations : destinations as List<ConnectionCreateNetworkVpcDestinationsItem>?,
-  );
+  }) =>
+      ConnectionCreateNetworkVpc(
+        vpcUuid: identical(vpcUuid, sdkOmittedValue)
+            ? this.vpcUuid
+            : vpcUuid as String?,
+        destinations: identical(
+          destinations,
+          sdkOmittedValue,
+        )
+            ? this.destinations
+            : destinations as List<ConnectionCreateNetworkVpcDestinationsItem>?,
+      );
 
-  factory ConnectionCreateNetworkVpc.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionCreateNetworkVpc(
-    vpcUuid: json['vpc_uuid'] as String?,
-    destinations: (json['destinations'] as List?)?.map(
-      (e) => ConnectionCreateNetworkVpcDestinationsItem.fromJson(e as Map<String, dynamic>)
-    ).toList(),
-  ), json);
+  factory ConnectionCreateNetworkVpc.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionCreateNetworkVpc(
+            vpcUuid: json['vpc_uuid'] as String?,
+            destinations: (json['destinations'] as List?)
+                ?.map((e) =>
+                    ConnectionCreateNetworkVpcDestinationsItem.fromJson(
+                        e as Map<String, dynamic>))
+                .toList(),
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpcUuid case final value?) 'vpc_uuid': value,
-    if (destinations case final value?) 'destinations': value.map((item) => item.toJson()).toList(),
-  };
+        if (vpcUuid case final value?) 'vpc_uuid': value,
+        if (destinations case final value?)
+          'destinations': value.map((item) => item.toJson()).toList(),
+      };
 }
 
 /// Optional private network for the connection's calls. Requires VPC networking to be enabled for your account (403
@@ -159,36 +201,51 @@ class ConnectionCreateNetwork implements SdkJsonModel {
 
   const ConnectionCreateNetwork({this.vpc});
 
-  ConnectionCreateNetwork Function({ConnectionCreateNetworkVpc? vpc}) get copyWith => _copyWith;
+  ConnectionCreateNetwork Function({ConnectionCreateNetworkVpc? vpc})
+      get copyWith => _copyWith;
 
-  ConnectionCreateNetwork _copyWith({Object? vpc = sdkOmittedValue}) => ConnectionCreateNetwork(
-    vpc: identical(vpc, sdkOmittedValue) ? this.vpc : vpc as ConnectionCreateNetworkVpc?,
-  );
+  ConnectionCreateNetwork _copyWith({Object? vpc = sdkOmittedValue}) =>
+      ConnectionCreateNetwork(
+        vpc: identical(vpc, sdkOmittedValue)
+            ? this.vpc
+            : vpc as ConnectionCreateNetworkVpc?,
+      );
 
-  factory ConnectionCreateNetwork.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionCreateNetwork(
-    vpc: json['vpc'] != null ? ConnectionCreateNetworkVpc.fromJson(json['vpc'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ConnectionCreateNetwork.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionCreateNetwork(
+            vpc: json['vpc'] != null
+                ? ConnectionCreateNetworkVpc.fromJson(
+                    json['vpc'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (vpc case final value?) 'vpc': value.toJson(),
-  };
+        if (vpc case final value?) 'vpc': value.toJson(),
+      };
 }
 
 /// Describes a connection to create.
 class ConnectionCreate implements SdkJsonModel {
   /// Required provider slug, from the provider list.
   final String provider;
+
   /// Required. Your identifier for the user the connection acts for: 1 to 64 characters from `[A-Za-z0-9._-]`. A
   /// session whose `actor_id` equals it uses this connection.
   final String userId;
+
   /// Optional OAuth scopes to request. Defaults to every scope the provider offers; scopes outside that set are
   /// rejected. Ignored for API-key credentials.
   final List<String>? scopes;
+
   /// Values for the provider's `connection_parameters`, validated against their specifications.
   final Map<String, dynamic>? connectionParameters;
+
   /// Optional credential to connect through. Omitted uses DigitalOcean's shared OAuth application.
   final ConnectionCreateCredential? credential;
+
   /// Optional private network for the connection's calls. Requires VPC networking to be enabled for your account (403
   /// otherwise).
   final ConnectionCreateNetwork? network;
@@ -218,46 +275,68 @@ class ConnectionCreate implements SdkJsonModel {
     Object? connectionParameters = sdkOmittedValue,
     Object? credential = sdkOmittedValue,
     Object? network = sdkOmittedValue,
-  }) => ConnectionCreate(
-    provider: identical(provider, sdkOmittedValue) ? this.provider : provider as String,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String,
-    scopes: identical(scopes, sdkOmittedValue) ? this.scopes : scopes as List<String>?,
-    connectionParameters: identical(
-      connectionParameters,
-      sdkOmittedValue,
-    ) ? this.connectionParameters : connectionParameters as Map<String, dynamic>?,
-    credential: identical(credential, sdkOmittedValue) ? this.credential : credential as ConnectionCreateCredential?,
-    network: identical(network, sdkOmittedValue) ? this.network : network as ConnectionCreateNetwork?,
-  );
+  }) =>
+      ConnectionCreate(
+        provider: identical(provider, sdkOmittedValue)
+            ? this.provider
+            : provider as String,
+        userId:
+            identical(userId, sdkOmittedValue) ? this.userId : userId as String,
+        scopes: identical(scopes, sdkOmittedValue)
+            ? this.scopes
+            : scopes as List<String>?,
+        connectionParameters: identical(
+          connectionParameters,
+          sdkOmittedValue,
+        )
+            ? this.connectionParameters
+            : connectionParameters as Map<String, dynamic>?,
+        credential: identical(credential, sdkOmittedValue)
+            ? this.credential
+            : credential as ConnectionCreateCredential?,
+        network: identical(network, sdkOmittedValue)
+            ? this.network
+            : network as ConnectionCreateNetwork?,
+      );
 
-  factory ConnectionCreate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionCreate(
-    provider: sdkRequired<String>(json['provider'] as String?, 'provider'),
-    userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
-    scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
-    connectionParameters: json['connection_parameters'] == null
-      ? null
-      : json['connection_parameters'] as Map<String, dynamic>,
-    credential: json['credential'] != null ? ConnectionCreateCredential.fromJson(
-      json['credential'] as Map<String, dynamic>
-    ) : null,
-    network: json['network'] != null ? ConnectionCreateNetwork.fromJson(json['network'] as Map<String, dynamic>) : null,
-  ), json);
+  factory ConnectionCreate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionCreate(
+            provider:
+                sdkRequired<String>(json['provider'] as String?, 'provider'),
+            userId: sdkRequired<String>(json['user_id'] as String?, 'user_id'),
+            scopes: (json['scopes'] as List?)?.map((e) => e as String).toList(),
+            connectionParameters: json['connection_parameters'] == null
+                ? null
+                : json['connection_parameters'] as Map<String, dynamic>,
+            credential: json['credential'] != null
+                ? ConnectionCreateCredential.fromJson(
+                    json['credential'] as Map<String, dynamic>)
+                : null,
+            network: json['network'] != null
+                ? ConnectionCreateNetwork.fromJson(
+                    json['network'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'provider': provider,
-    'user_id': userId,
-    if (scopes case final value?) 'scopes': value,
-    if (connectionParameters case final value?) 'connection_parameters': value,
-    if (credential case final value?) 'credential': value.toJson(),
-    if (network case final value?) 'network': value.toJson(),
-  };
+        'provider': provider,
+        'user_id': userId,
+        if (scopes case final value?) 'scopes': value,
+        if (connectionParameters case final value?)
+          'connection_parameters': value,
+        if (credential case final value?) 'credential': value.toJson(),
+        if (network case final value?) 'network': value.toJson(),
+      };
 }
 
 /// Returns the connection and any authorization still needed.
 class ConnectionResponse implements SdkJsonModel {
   /// The connection.
   final Connection? connection;
+
   /// Present only while the connection is pending.
   final ConnectionAuthorization? authorization;
 
@@ -271,24 +350,36 @@ class ConnectionResponse implements SdkJsonModel {
   ConnectionResponse _copyWith({
     Object? connection = sdkOmittedValue,
     Object? authorization = sdkOmittedValue,
-  }) => ConnectionResponse(
-    connection: identical(connection, sdkOmittedValue) ? this.connection : connection as Connection?,
-    authorization: identical(
-      authorization,
-      sdkOmittedValue,
-    ) ? this.authorization : authorization as ConnectionAuthorization?,
-  );
+  }) =>
+      ConnectionResponse(
+        connection: identical(connection, sdkOmittedValue)
+            ? this.connection
+            : connection as Connection?,
+        authorization: identical(
+          authorization,
+          sdkOmittedValue,
+        )
+            ? this.authorization
+            : authorization as ConnectionAuthorization?,
+      );
 
-  factory ConnectionResponse.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(ConnectionResponse(
-    connection: json['connection'] != null ? Connection.fromJson(json['connection'] as Map<String, dynamic>) : null,
-    authorization: json['authorization'] != null ? ConnectionAuthorization.fromJson(
-      json['authorization'] as Map<String, dynamic>
-    ) : null,
-  ), json);
+  factory ConnectionResponse.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          ConnectionResponse(
+            connection: json['connection'] != null
+                ? Connection.fromJson(
+                    json['connection'] as Map<String, dynamic>)
+                : null,
+            authorization: json['authorization'] != null
+                ? ConnectionAuthorization.fromJson(
+                    json['authorization'] as Map<String, dynamic>)
+                : null,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    if (connection case final value?) 'connection': value.toJson(),
-    if (authorization case final value?) 'authorization': value.toJson(),
-  };
+        if (connection case final value?) 'connection': value.toJson(),
+        if (authorization case final value?) 'authorization': value.toJson(),
+      };
 }

@@ -6,13 +6,12 @@ part of 'inline.dart';
 // Inline operation models
 /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
 final class FirewallRulesOutboundRulesItemProtocol {
-
   final String value;
 
   const FirewallRulesOutboundRulesItemProtocol._(this.value);
 
   factory FirewallRulesOutboundRulesItemProtocol.fromJson(String value) =>
-    FirewallRulesOutboundRulesItemProtocol._(value);
+      FirewallRulesOutboundRulesItemProtocol._(value);
 
   static const tcp = FirewallRulesOutboundRulesItemProtocol._('tcp');
   static const udp = FirewallRulesOutboundRulesItemProtocol._('udp');
@@ -20,22 +19,25 @@ final class FirewallRulesOutboundRulesItemProtocol {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FirewallRulesOutboundRulesItemProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FirewallRulesOutboundRulesItemProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of the action. This can be "in-progress", "completed", or "errored".
 final class FloatingIpActionActionStatus {
-
   final String value;
 
   const FloatingIpActionActionStatus._(this.value);
 
-  factory FloatingIpActionActionStatus.fromJson(String value) => FloatingIpActionActionStatus._(value);
+  factory FloatingIpActionActionStatus.fromJson(String value) =>
+      FloatingIpActionActionStatus._(value);
 
   static const inProgress = FloatingIpActionActionStatus._('in-progress');
   static const completed = FloatingIpActionActionStatus._('completed');
@@ -43,12 +45,15 @@ final class FloatingIpActionActionStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is FloatingIpActionActionStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is FloatingIpActionActionStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The type of action to initiate for the floating IP.
@@ -58,16 +63,21 @@ enum FloatingIPsActionType {
 
   static FloatingIPsActionType fromJson(String value) {
     switch (value) {
-      case 'assign': return FloatingIPsActionType.assign;
-      case 'unassign': return FloatingIPsActionType.unassign;
-      default: throw ArgumentError('Unknown FloatingIPsActionType: $value');
+      case 'assign':
+        return FloatingIPsActionType.assign;
+      case 'unassign':
+        return FloatingIPsActionType.unassign;
+      default:
+        throw ArgumentError('Unknown FloatingIPsActionType: $value');
     }
   }
 
   String toJson() {
     switch (this) {
-      case FloatingIPsActionType.assign: return 'assign';
-      case FloatingIPsActionType.unassign: return 'unassign';
+      case FloatingIPsActionType.assign:
+        return 'assign';
+      case FloatingIPsActionType.unassign:
+        return 'unassign';
     }
   }
 
@@ -80,12 +90,12 @@ enum FloatingIPsActionType {
 /// UDP, the load balancer requires that you set up a health check with a port that uses TCP, HTTP, or HTTPS to work
 /// properly.
 final class ForwardingRuleEntryProtocol {
-
   final String value;
 
   const ForwardingRuleEntryProtocol._(this.value);
 
-  factory ForwardingRuleEntryProtocol.fromJson(String value) => ForwardingRuleEntryProtocol._(value);
+  factory ForwardingRuleEntryProtocol.fromJson(String value) =>
+      ForwardingRuleEntryProtocol._(value);
 
   static const http = ForwardingRuleEntryProtocol._('http');
   static const https = ForwardingRuleEntryProtocol._('https');
@@ -96,12 +106,15 @@ final class ForwardingRuleEntryProtocol {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ForwardingRuleEntryProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ForwardingRuleEntryProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The protocol used for traffic from the load balancer to the backend Droplets. The possible values are: `http`,
@@ -109,12 +122,12 @@ final class ForwardingRuleEntryProtocol {
 /// `udp`. When using UDP, the load balancer requires that you set up a health check with a port that uses TCP, HTTP, or
 /// HTTPS to work properly.
 final class ForwardingRuleTargetProtocol {
-
   final String value;
 
   const ForwardingRuleTargetProtocol._(this.value);
 
-  factory ForwardingRuleTargetProtocol.fromJson(String value) => ForwardingRuleTargetProtocol._(value);
+  factory ForwardingRuleTargetProtocol.fromJson(String value) =>
+      ForwardingRuleTargetProtocol._(value);
 
   static const http = ForwardingRuleTargetProtocol._('http');
   static const https = ForwardingRuleTargetProtocol._('https');
@@ -124,27 +137,33 @@ final class ForwardingRuleTargetProtocol {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ForwardingRuleTargetProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ForwardingRuleTargetProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The current status of this garbage collection.
 final class GarbageCollectionStatus {
-
   final String value;
 
   const GarbageCollectionStatus._(this.value);
 
-  factory GarbageCollectionStatus.fromJson(String value) => GarbageCollectionStatus._(value);
+  factory GarbageCollectionStatus.fromJson(String value) =>
+      GarbageCollectionStatus._(value);
 
   static const requested = GarbageCollectionStatus._('requested');
-  static const waitingForWriteJwtsToExpire = GarbageCollectionStatus._('waiting for write JWTs to expire');
-  static const scanningManifests = GarbageCollectionStatus._('scanning manifests');
-  static const deletingUnreferencedBlobs = GarbageCollectionStatus._('deleting unreferenced blobs');
+  static const waitingForWriteJwtsToExpire =
+      GarbageCollectionStatus._('waiting for write JWTs to expire');
+  static const scanningManifests =
+      GarbageCollectionStatus._('scanning manifests');
+  static const deletingUnreferencedBlobs =
+      GarbageCollectionStatus._('deleting unreferenced blobs');
   static const cancelling = GarbageCollectionStatus._('cancelling');
   static const failed = GarbageCollectionStatus._('failed');
   static const succeeded = GarbageCollectionStatus._('succeeded');
@@ -152,23 +171,26 @@ final class GarbageCollectionStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GarbageCollectionStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GarbageCollectionStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values are
 /// `http`, `https` and `http2`.
 final class GlbSettingsTargetProtocol {
-
   final String value;
 
   const GlbSettingsTargetProtocol._(this.value);
 
-  factory GlbSettingsTargetProtocol.fromJson(String value) => GlbSettingsTargetProtocol._(value);
+  factory GlbSettingsTargetProtocol.fromJson(String value) =>
+      GlbSettingsTargetProtocol._(value);
 
   static const http = GlbSettingsTargetProtocol._('http');
   static const https = GlbSettingsTargetProtocol._('https');
@@ -176,22 +198,25 @@ final class GlbSettingsTargetProtocol {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is GlbSettingsTargetProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is GlbSettingsTargetProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The protocol used for health checks sent to the backend Droplets. The possible values are `http`, `https`, or `tcp`.
 final class HealthCheckProtocol {
-
   final String value;
 
   const HealthCheckProtocol._(this.value);
 
-  factory HealthCheckProtocol.fromJson(String value) => HealthCheckProtocol._(value);
+  factory HealthCheckProtocol.fromJson(String value) =>
+      HealthCheckProtocol._(value);
 
   static const http = HealthCheckProtocol._('http');
   static const https = HealthCheckProtocol._('https');
@@ -199,40 +224,47 @@ final class HealthCheckProtocol {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is HealthCheckProtocol && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is HealthCheckProtocol && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// `HEALTH_DATA_STATUS_AVAILABLE` when the window has calls to measure; `HEALTH_DATA_STATUS_NO_DATA` when it has none,
 /// in which case the metrics are null. Do not treat no data as healthy.
 final class HealthMetricsDataStatus {
-
   final String value;
 
   const HealthMetricsDataStatus._(this.value);
 
-  factory HealthMetricsDataStatus.fromJson(String value) => HealthMetricsDataStatus._(value);
+  factory HealthMetricsDataStatus.fromJson(String value) =>
+      HealthMetricsDataStatus._(value);
 
-  static const healthDataStatusAvailable = HealthMetricsDataStatus._('HEALTH_DATA_STATUS_AVAILABLE');
-  static const healthDataStatusNoData = HealthMetricsDataStatus._('HEALTH_DATA_STATUS_NO_DATA');
+  static const healthDataStatusAvailable =
+      HealthMetricsDataStatus._('HEALTH_DATA_STATUS_AVAILABLE');
+  static const healthDataStatusNoData =
+      HealthMetricsDataStatus._('HEALTH_DATA_STATUS_NO_DATA');
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is HealthMetricsDataStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is HealthMetricsDataStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The reason for the scaling event.
 final class HistoryReason {
-
   final String value;
 
   const HistoryReason._(this.value);
@@ -245,17 +277,19 @@ final class HistoryReason {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is HistoryReason && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is HistoryReason && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// The status of the scaling event.
 final class HistoryStatus {
-
   final String value;
 
   const HistoryStatus._(this.value);
@@ -268,18 +302,20 @@ final class HistoryStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is HistoryStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is HistoryStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }
 
 /// A status string indicating the state of a custom image. This may be `NEW`,
 ///  `available`, `pending`, `deleted`, or `retired`.
 final class ImageStatus {
-
   final String value;
 
   const ImageStatus._(this.value);
@@ -294,10 +330,13 @@ final class ImageStatus {
 
   String toJson() => value;
 
-  @override String toString() => value.toString();
+  @override
+  String toString() => value.toString();
 
-  @override bool operator ==(Object other) => other is ImageStatus && other.value == value;
+  @override
+  bool operator ==(Object other) =>
+      other is ImageStatus && other.value == value;
 
-  @override int get hashCode => value.hashCode;
-
+  @override
+  int get hashCode => value.hashCode;
 }

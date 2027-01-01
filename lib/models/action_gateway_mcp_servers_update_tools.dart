@@ -8,36 +8,48 @@ class McpServerToolsUpdate implements SdkJsonModel {
   /// The complete set of tool slugs (`&lt;server_ref&gt;_&lt;name&gt;`) to enable; every other tool of the server is
   /// disabled. Empty disables every tool.
   final List<String> enabledToolSlugs;
+
   /// Required for a server registered with `credentialRefSource` connection when a tool needs verification against the
   /// live server, which can only be reached as a user who has authorized it. Ignored otherwise.
   final String? userId;
 
   const McpServerToolsUpdate({required this.enabledToolSlugs, this.userId});
 
-  McpServerToolsUpdate Function({List<String> enabledToolSlugs, String? userId}) get copyWith => _copyWith;
+  McpServerToolsUpdate Function({List<String> enabledToolSlugs, String? userId})
+      get copyWith => _copyWith;
 
   McpServerToolsUpdate _copyWith({
     Object? enabledToolSlugs = sdkOmittedValue,
     Object? userId = sdkOmittedValue,
-  }) => McpServerToolsUpdate(
-    enabledToolSlugs: identical(
-      enabledToolSlugs,
-      sdkOmittedValue,
-    ) ? this.enabledToolSlugs : enabledToolSlugs as List<String>,
-    userId: identical(userId, sdkOmittedValue) ? this.userId : userId as String?,
-  );
+  }) =>
+      McpServerToolsUpdate(
+        enabledToolSlugs: identical(
+          enabledToolSlugs,
+          sdkOmittedValue,
+        )
+            ? this.enabledToolSlugs
+            : enabledToolSlugs as List<String>,
+        userId: identical(userId, sdkOmittedValue)
+            ? this.userId
+            : userId as String?,
+      );
 
-  factory McpServerToolsUpdate.fromJson(Map<String, dynamic> json) => sdkKeepRawJson(McpServerToolsUpdate(
-    enabledToolSlugs: sdkRequired<List<String>>(
-      (json['enabledToolSlugs'] as List?)?.map((e) => e as String).toList(),
-      'enabledToolSlugs',
-    ),
-    userId: json['user_id'] as String?,
-  ), json);
+  factory McpServerToolsUpdate.fromJson(Map<String, dynamic> json) =>
+      sdkKeepRawJson(
+          McpServerToolsUpdate(
+            enabledToolSlugs: sdkRequired<List<String>>(
+              (json['enabledToolSlugs'] as List?)
+                  ?.map((e) => e as String)
+                  .toList(),
+              'enabledToolSlugs',
+            ),
+            userId: json['user_id'] as String?,
+          ),
+          json);
 
   @override
   Map<String, dynamic> toJson() => {
-    'enabledToolSlugs': enabledToolSlugs,
-    if (userId case final value?) 'user_id': value,
-  };
+        'enabledToolSlugs': enabledToolSlugs,
+        if (userId case final value?) 'user_id': value,
+      };
 }
